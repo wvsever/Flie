@@ -1,0 +1,486 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ddc5f56f4b99c3f8c02626f5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "53460f639680da9e84d6d81d45dc589f2e31ae83",
+  "startedAt": "2026-12-24T22:13:24Z",
+  "completedAt": "2026-12-24T22:24:41Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+    "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+    "lk-6198cbd3-00df-44c5-8244-23f09375d333",
+    "lk-627f89d2-8d75-4af6-98ee-6dcf14602124"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6",
+      "inputSha256": "92efd2af1b7e0e89a0be8d59904fe9021d9f6dea5abd57639e5ed85fe8d6c6ce",
+      "outputSha256": "87c46e38223cc0458ec2f45c954648cda06a0d4dde04adf0606478afd95c9c28",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record bundles six separate per-item fine rates (art. 13.4.7 par. 1 first paragraph 20 deg-25 deg, each with its own unit, cap and annex point), eight separate non-cumulation rules, the overall maximum and the 250 euro de minimis threshold, and is an arbitrary excerpt that starts at item 20 while items 1-19 are not recorded anywhere else.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into atomic records: the reporter fine schedule (whole of par. 1 first paragraph, items 1-25, or coherent groups), the non-cumulation rules, the maximum (10 euro per m3 protected volume, at most 20,000 euro) and the 250 euro threshold.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: § 1, first paragraph lists 25 items, followed by eight non-cumulation paragraphs, the maximum fine and the 250 euro minimum total, and § 2 has its own halving rule (p-1a262cc0187d1d6909e27ed9, p-4b635ddde11d70c6673968c4, p-f50126bd0cf867a5c1ac8b6c). Split into lk-3453a663-643e-4742-badf-1a0853148f6f (the whole item list 1° to 25°, now including 1° to 19°), lk-0e515778-4d8e-4d09-be61-86c983a6734f (non-cumulation rules), lk-43391dac-82b6-47e7-8491-779c8a8689ad (maximum), lk-556e2f24-443e-488f-91e4-96bdcea8c163 (250 euro minimum total) and lk-10b86675-59f5-4427-a0f1-9564dac988df (§ 2); the original is marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e7",
+            "e15",
+            "e16",
+            "p-1a262cc0187d1d6909e27ed9",
+            "p-4b635ddde11d70c6673968c4",
+            "p-f50126bd0cf867a5c1ac8b6c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The operative trigger and limits are missing: VEKA imposes the fine on the verslaggever when a control shows the EPB declaration does not match reality, only up to five years after the declaration was filed; par. 2 halves the fine (minimum 250 euro) for declarations on buildings whose start declaration was filed in 2006.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State VEKA as the authority, the control-mismatch trigger, the five-year window and the par. 2 reduction in the successor records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: the § 1 opening sentence reads 'Als bij controle blijkt dat de EPB-aangifte niet met de werkelijkheid overeenstemt, legt het VEKA tot vijf jaar na het indienen van de EPB-aangifte de verslaggever een administratieve geldboete op' and § 2 halves the fine with a minimum of 250 euro for 2006 start declarations. lk-3453a663-643e-4742-badf-1a0853148f6f states VEKA, the reporter (with the art. 1.1.3, 127° definition), the trigger and the five-year limit; lk-10b86675-59f5-4427-a0f1-9564dac988df states § 2.",
+          "resolutionEvidence": [
+            "p-1a262cc0187d1d6909e27ed9",
+            "p-f50126bd0cf867a5c1ac8b6c",
+            "p-ce289a8c65f644aa07002043"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f3] The archived consolidation renders the unit of the maximum as 'm(R)'; the parallel art. 13.4.6 uses 'per m3 ... beschermd volume'. Keeping the unit as unverified is correct, but the limitation should name the comparison.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep the limitation and note the art. 13.4.6 parallel; verify against the Belgian Official Gazette text.",
+          "resolutionNote": "Accepted: lk-43391dac-82b6-47e7-8491-779c8a8689ad keeps the unit unverified ('m®' as archived) and its limitation names the parallel maximum of art. 13.4.6 (archived version 1490038), which reads 'per m3 nieuw gecreëerd beschermd volume'; the Official Gazette text is not archived, so no per-m3 cap is stated.",
+          "resolutionEvidence": ["e15", "p-4b635ddde11d70c6673968c4"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states fine components and caps but omits the operative conditions of art. 13.4.7, § 1, first paragraph (version 1540876 from 21 March 2026): the fine is imposed by VEKA on the EPB reporter only when a check shows that the EPB declaration does not match reality, and only up to five years after the declaration was filed; it also omits § 2 (for declarations on buildings whose start declaration was filed in 2006 the fine is halved, minimum EUR 250). The actor is backed only by e1, which does not mention the reporter.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e15", "e16"],
+          "proposedCorrection": "Add the trigger (check shows the EPB declaration does not match reality), the actor (VEKA imposes on the verslaggever), the five-year limit after filing and the § 2 halving for 2006 start declarations, with evidence from p-1a262cc0187d1d6909e27ed9 and p-f50126bd0cf867a5c1ac8b6c.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same evidence as the first reviewer's f2: the trigger, VEKA as authority, the reporter as actor and the five-year limit are in lk-3453a663-643e-4742-badf-1a0853148f6f; the § 2 halving with the 250 euro minimum is in lk-10b86675-59f5-4427-a0f1-9564dac988df.",
+          "resolutionEvidence": ["p-1a262cc0187d1d6909e27ed9", "p-f50126bd0cf867a5c1ac8b6c"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The record covers only items 20°-25° of the 25-item list, yet its non-cumulation rules (e7-e14), the overall cap (e15) and the EUR 250 threshold (e16) apply to the whole § 1 list and refer to items 1°, 2°, 3°, 5° and 21°. Items 1°-19° (for example EUR 60 per W/K insulation and K-level, EUR 0.24 per MJ/year, EUR 4 per m3/h ventilation) are not stated in this or, as far as a search of propositions/ found, any other record, so the fine cannot be computed or the non-cumulation rules understood from the corpus.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e15", "e16"],
+          "proposedCorrection": "Either add items 1°-19° to this record or create a sibling record for them and link it, so that the non-cumulation rules, the cap and the threshold apply to a complete component list; keep the m® cap unit as an explicit unknown until the authentic text is checked.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Accepted: items 1° to 19° are in passage p-1a262cc0187d1d6909e27ed9 and were not in any record; lk-3453a663-643e-4742-badf-1a0853148f6f now quotes and states all 25 items with their units, caps and annex points, and lk-0e515778-4d8e-4d09-be61-86c983a6734f, lk-43391dac-82b6-47e7-8491-779c8a8689ad and lk-556e2f24-443e-488f-91e4-96bdcea8c163 link to it with typed edges. The 'm®' unit stays an explicit unknown in lk-43391dac-82b6-47e7-8491-779c8a8689ad.",
+          "resolutionEvidence": ["p-1a262cc0187d1d6909e27ed9", "p-4b635ddde11d70c6673968c4"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence/14",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] The archived consolidation prints m® in the volume cap. The actual published 17 February 2017 amending decree, art. 23, 5°, reproduced in the Belgian Staatsblad of 30 March 2017 p. 42708, visibly prints m³. The binding cap is €10 per cubic metre of protected volume newly built, renovated or subject to change of use, with €20,000 overall ceiling. Source intake is not yet complete in the repository.",
+          "proposedCorrection": "Acquire the printed official-gazette page from https://emis.vito.be/sites/emis/files/legislation/3331/2017/sb300317-2.pdf (PDF page 5, printed p.42708), preserve raw original Codex extraction, register the authoritative amendment and passage, and cite both. Verify the cap's amendment history before changing the proposition; no silent quote repair.",
+          "rootCause": "EXTRACTION",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e15"],
+          "missingSource": "Belgian Staatsblad 30 March 2017 p. 42708, decree of 17 February 2017, art. 23, 5° (NUMAC 2017011332).",
+          "resolutionNote": "The Official Gazette page of 30 March 2017 (p. 42708) the reviewer cites is not archived in legal-sources/ and was not read, so its 'm³' cannot be used as evidence; the archived quotation e15 is kept unchanged ('10 euro per m® beschermd volume'), and lk-43391dac-82b6-47e7-8491-779c8a8689ad states the cap with the unit unverified, names the missing Official Gazette text and the art. 13.4.6 parallel, and warns not to rely on a per-m3 cap until the authentic text is archived. Acquiring the source is left open.",
+          "resolutionEvidence": ["e15", "p-4b635ddde11d70c6673968c4"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] Art. 13.4.7 §1 limits sanctioning of the reporter to five years following submission when control shows discrepancy with reality; §2 contains a historical half-fine rule with minimum €250 for start declarations filed in 2006. Neither qualification appears in the operative claim.",
+          "proposedCorrection": "Add the five-year trigger and clearly historical §2 exception; link earlier items 1–19 and full Annex section 2, and preserve non-cumulation and the €250 assessment floor. Keep the formula non-executable until all components are verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "resolutionNote": "Accepted: the five-year limit is a timing entry of lk-3453a663-643e-4742-badf-1a0853148f6f; § 2 (start declarations filed in 2006, half the amount, at least 250 euro) is lk-10b86675-59f5-4427-a0f1-9564dac988df, marked historical. The non-cumulation rules (lk-0e515778-4d8e-4d09-be61-86c983a6734f) and the 250 euro minimum total (lk-556e2f24-443e-488f-91e4-96bdcea8c163) are kept and linked to the complete item list in lk-3453a663-643e-4742-badf-1a0853148f6f. No formula is executable.",
+          "resolutionEvidence": [
+            "p-1a262cc0187d1d6909e27ed9",
+            "p-4b635ddde11d70c6673968c4",
+            "p-f50126bd0cf867a5c1ac8b6c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d068f2266a4f7e42d388716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the Energy Decree articles and of the decree of 17 February 2017 (art. 23, 5°) cited by the GPT-6.2 reviewer: not archived, not read; the archived Codex consolidation was used.",
+        "The annex to the Energy Decree (points 2.1.1 to 2.12 on how deviations are determined): not archived, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-3453a663-643e-4742-badf-1a0853148f6f, lk-0e515778-4d8e-4d09-be61-86c983a6734f, lk-43391dac-82b6-47e7-8491-779c8a8689ad, lk-556e2f24-443e-488f-91e4-96bdcea8c163 and lk-10b86675-59f5-4427-a0f1-9564dac988df; original marked SPLIT.",
+      "successorIds": [
+        "lk-3453a663-643e-4742-badf-1a0853148f6f",
+        "lk-0e515778-4d8e-4d09-be61-86c983a6734f",
+        "lk-43391dac-82b6-47e7-8491-779c8a8689ad",
+        "lk-556e2f24-443e-488f-91e4-96bdcea8c163",
+        "lk-10b86675-59f5-4427-a0f1-9564dac988df"
+      ]
+    },
+    {
+      "propositionId": "lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a",
+      "inputSha256": "5452d3d512f980e5c2b73d3a926f8b72abec570e724b7633a2a3ace370a70393",
+      "outputSha256": "b0a85e31bdc4aaab1ebb68f8910adc70dce67e4a4f98aefd4d92e09e4be80518",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 13.4.10 par. 3, par. 3/1 and par. 3/2 are three distinct sanctions with different actors, predicates, ranges and conditions: par. 3 owner who did not transfer or make available a valid EPC under art. 11.2.2 (500-5,000 euro, after hearing; no cumulation with par. 2); par. 3/1 advertising data missing or inconsistent (owner/user 500-5,000 euro, 'kan'; the agent instead when one was used, 750-5,000 euro, 'legt op'; no cumulation with par. 2 or 3 for the owner/user); par. 3/2 instrumenting official or third party breaching obligations under art. 11.2.2 par. 3 (250-5,000 euro, after hearing). The record merges them and only says hearing and non-cumulation 'apply as specified'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into three records (par. 3, par. 3/1, par. 3/2), each with its own actor, trigger, range, modality, hearing condition and non-cumulation rule; note par. 4 (procedure of art. 13.4.8 applies).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; all three reviewers agree and the text supports them: § 3 (owner, 'legt ... op', hearing, 500 to 5,000 euro, no cumulation with § 2), § 3/1 (owner or user 'kan', 500 to 5,000 euro; by derogation the contractor, agent or proxy 'legt ... op', 750 to 5,000 euro; no cumulation with § 2 or § 3 for the owner or user) and § 3/2 (instrumenting official or third party, hearing, 'kan', 250 to 5,000 euro). Split into lk-3f22f18c-d9f9-4686-980f-763ddb67a97e (§ 3), lk-49c8dc19-9d19-48a2-a12a-3b651b46305e (§ 3/1) and lk-bacf13e3-a57e-4cb4-9645-02832947a281 (§ 3/2), each with the § 4 reference to the art. 13.4.8 procedure.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e11",
+            "p-98d31684e3ee09b60910b22c",
+            "p-11dcd52568b9b8585b8b35a9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/5",
+          "explanation": "[Opus claude-w25-rev-a f2] Evidence e6-e10 quote par. 3/1/1 (minimum-label sanction), which the record says is documented separately (lk-49c28c76) and which the action does not state; the actor cites only e1.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove e6-e10 and bind the actor to the evidence of each successor.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "resolutionNote": "Accepted: e6 to e10 quote § 3/1/1, which lk-49c28c76-fae4-4862-aa8d-89324d7898d5 covers; the successors do not carry them and each binds its actor to its own quotations. The SPLIT original keeps its evidence unchanged for history.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines three distinct sanction rules of art. 13.4.10 (version 1540880 from 21 March 2026) with different actors, predicates and ranges: § 3 (owner who did not transfer or make available a valid EPC, mandatory fine EUR 500-5,000, not cumulated with § 2), § 3/1 (missing or incorrect EPC data in advertising: owner or user EUR 500-5,000 at VEKA's discretion, or the mandated agent EUR 750-5,000, not cumulated for the owner/user with §§ 2-3) and § 3/2 (instrumenting official or third party in breach of art. 11.2.2, § 3, EUR 250-5,000). The actor field 'as applicable' cannot be bound to one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e11"],
+          "proposedCorrection": "Split into three records (§ 3; § 3/1 with its agent derogation; § 3/2), each with its own actor, condition, hearing requirement, modality (§ 3 'legt op' is mandatory, § 3/1 first paragraph 'kan' is discretionary) and non-cumulation rule; note that § 4 applies the procedure of art. 13.4.8.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the first reviewer's f1: lk-3f22f18c-d9f9-4686-980f-763ddb67a97e (§ 3, mandatory), lk-49c8dc19-9d19-48a2-a12a-3b651b46305e (§ 3/1, discretionary for the owner or user, mandatory for the agent) and lk-bacf13e3-a57e-4cb4-9645-02832947a281 (§ 3/2, discretionary), with their own actor, condition, hearing requirement, range and non-cumulation rule; § 4 noted in each.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e11", "p-11dcd52568b9b8585b8b35a9"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus claude-w25-rev-b f2] Evidence e6-e10 quote § 3/1/1 (minimum energy label sanction, EUR 500-200,000), which the action does not state and which lk-49c28c76-fae4-4862-aa8d-89324d7898d5 covers; they are cited in /action/evidenceIds without supporting any stated claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Remove e6-e10 from this record (or its successors) and leave the minimum-label sanction to lk-49c28c76-fae4-4862-aa8d-89324d7898d5.",
+          "resolutionNote": "Accepted: e6 to e10 are not in the successors; the minimum-label sanction stays with lk-49c28c76-fae4-4862-aa8d-89324d7898d5.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f1] Art. 13.4.10 §§3, 3/1 and 3/2 concern distinct sanction predicates, actors and legal modalities: owner's failure to transfer or make EPC available; advertising deficiency by owner/user; mandatory alternative penalty for specified representative; official/third-party breach.",
+          "proposedCorrection": "Split into actor-specific sanctions, retaining each range, hearing requirement where expressly stated, discretionary versus mandatory effect, and distinct non-cumulation rules. Preserve art. 11.2.2 §§1–3 and art. 11.2.1 §3 references.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e11"],
+          "resolutionNote": "Accepted: split into lk-3f22f18c-d9f9-4686-980f-763ddb67a97e, lk-49c8dc19-9d19-48a2-a12a-3b651b46305e and lk-bacf13e3-a57e-4cb4-9645-02832947a281, keeping each range, the hearing requirement only where the text states it (§ 3 and § 3/2; § 3/1 states none), the discretionary or mandatory wording and the distinct non-cumulation rules; the art. 11.2.2 and art. 11.2.1, § 3 references are kept.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e11", "p-98d31684e3ee09b60910b22c"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[GPT-6.2 chatgpt-p1-011-20261214-review f2] e6–e10 are minimum-label enforcement under §3/1/1 and overlap lk-49c28c76-fae4-4862-aa8d-89324d7898d5; they do not evidence the listed transfer/advertising/official sanctions.",
+          "proposedCorrection": "Retain these in the minimum-label canonical proposition and immutable history rather than carrying them as evidence for unrelated claims.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "resolutionNote": "Accepted: e6 to e10 are not carried to the successors; they stay in lk-49c28c76-fae4-4862-aa8d-89324d7898d5 and in the unchanged history of the SPLIT original.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-98d31684e3ee09b60910b22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11dcd52568b9b8585b8b35a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7b2b1d538e7eaf6bd0d364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8f5f6bf2fe43b400aeeaa67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70cbff03ee4356d3001f642d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e5af68e6edc6cf584259e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of art. 13.4.10 of the Energy Decree: not read; the archived Codex consolidation was used.",
+        "Flemish Government implementing rules under art. 11.2.2 (transfer, availability and instrumenting-official obligations): not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-3f22f18c-d9f9-4686-980f-763ddb67a97e (§ 3), lk-49c8dc19-9d19-48a2-a12a-3b651b46305e (§ 3/1) and lk-bacf13e3-a57e-4cb4-9645-02832947a281 (§ 3/2); original marked SPLIT.",
+      "successorIds": [
+        "lk-3f22f18c-d9f9-4686-980f-763ddb67a97e",
+        "lk-49c8dc19-9d19-48a2-a12a-3b651b46305e",
+        "lk-bacf13e3-a57e-4cb4-9645-02832947a281"
+      ]
+    },
+    {
+      "propositionId": "lk-6198cbd3-00df-44c5-8244-23f09375d333",
+      "inputSha256": "7edbb519a22d0b4cf2530eb63dc3febf1aa569bdcd3f51fbeb64e31846384b12",
+      "outputSha256": "112e50e17c0639c8b9ade36713e43b18d057fceb4d2d3f8d8c45435b372c4809",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 14.3.5 is in title XIV chapter 3 and applies only to the levy that art. 14.3.1 imposes on operating an authorised direct line crossing the own-site boundary (art. 4.5.1 par. 2); the levy payer is the direct-line operator. The record calls it a generic 'energy levy' and leaves 'levy type' to verify, so it can be misapplied to other title XIV levies.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Scope the title, actor and condition to the art. 14.3.1 direct-line levy and its operator as heffingsplichtige.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted: art. 14.3.5 is in title XIV, chapter 3, and art. 14.3.1 introduces the levy on operating an authorised direct line crossing the boundaries of its own site (art. 4.5.1, § 2) in the Flemish Region, payable by the direct-line operator as heffingsplichtige. Title, actor, action and a scope condition now name that levy and operator, with quotations e6 and e7 from art. 14.3.1.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "e7",
+            "p-3e2b0a82b11f536af92c9474",
+            "p-0752401d8da4c1c0861dd5d2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The record merges the administration's roll deadline (before 1 April of the following year) with the payer's two-month payment deadline; these could be separate records with distinct actors. Par. 2 (administrative appeal to the Flemish Tax Service within three months of dispatch) and par. 3 (title III of the Flemish Tax Code applies) are related context.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Consider separating the payer's payment deadline; cross-refer to par. 2 and par. 3.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept as one record: § 1 sets one assessment sequence (roll before 1 April, notices sent in execution of the roll, payment within two months after the notice is sent), and the payment period runs from the notice the roll triggers. The record now names the actor of each step in the actor field and in separate timing entries. The § 2 appeal (three months after the notice was sent, to the Flemish Tax Service) and the § 3 application of title III of the Flemish Tax Code were added with quotations e8 and e9. A separate payer-only record can still be made if a later review requires it.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e8",
+            "e9",
+            "p-8855c8981be4759d9e9996f4",
+            "p-ee9c48ce0b60fa4a9ba8a48f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title calls it an 'Energy levy', but Title XIV chapter 3 (arts. 14.3.1-14.3.5) concerns only the levy on operating an authorised direct line crossing the own-site boundary (art. 14.3.1), payable by the direct-line operator; the record also does not mention the three-month appeal of art. 14.3.5, § 2 or the subsidiary application of Title III of the Flemish Tax Code (§ 3).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the direct-line levy of art. 14.3.1 in the title and actor, and add the § 2 appeal deadline and § 3 reference as limitations or linked records.",
+          "resolutionNote": "Same correction as the first reviewer's f1: the direct-line levy of art. 14.3.1 is named in the title, actor and condition; the § 2 appeal period and the § 3 reference are added as a timing entry and a condition.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0752401d8da4c1c0861dd5d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8855c8981be4759d9e9996f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9c48ce0b60fa4a9ba8a48f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e2b0a82b11f536af92c9474",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of title XIV, chapter 3 of the Energy Decree: not read; the archived Codex consolidation was used.",
+        "Title III of the Flemish Tax Code of 13 December 2013 and the Flemish Government rules on the § 2 appeal: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: scoped to the art. 14.3.1 direct-line levy and its operator as levy payer; § 2 appeal period and § 3 Flemish Tax Code reference added."
+    },
+    {
+      "propositionId": "lk-627f89d2-8d75-4af6-98ee-6dcf14602124",
+      "inputSha256": "9392224cbb131b9527e94855a4ab87b6d0a621b7126e9e8b0a6459370fd24a11",
+      "outputSha256": "da38a7dc7289db796fde6eaffd848cdaeb42138367763432588230a133b0ab6b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines two separate rules of art. 4.7.2: (a) the allocation of contractual relationships (users contract only with the private-network operator; upstream operators only with that operator), and (b) the single-connection-point rule with its exception for multiple connections with the operators' consent. They have different actors, modality and exception.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into a contractual-relationship record (paragraphs 1-2) and a single-connection-point record with the consent exception (paragraph 3).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: art. 4.7.2 has three sentences; the first two allocate contractual relationships (users only with the private-network operator; upstream operators only with that operator), the third sets the single connection point 'tenzij de betrokken beheerders toestemming verlenen voor een meervoudige verbinding'. Split into lk-f4a685ae-c821-4c45-9b80-66fb26136876 (first and second paragraphs) and lk-ef80f0f7-c2dc-428c-a04c-3aa5b8de45dc (third paragraph with the consent exception); the original is marked SPLIT. The second reviewer's PASS has no finding against this.",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-a8d224bac3db9b96f610a209"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 4.7.1 (version 1540846 from 2026-03-21) prohibits private distribution networks in principle and allows only networks where distribution is inherent and ancillary to other services, and vehicle charging points; this scope is needed to read art. 4.7.2.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 4.7.1 scope to the successors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted: both successors quote art. 4.7.1 § 1 (prohibition in principle) and § 2, 1° and 2° (ancillary distribution and vehicle charging points) from archived version 1540846 and carry a DEPENDS_ON edge to lk-f8309631-9650-4389-a7f3-c58ea029d981, which states that prohibition.",
+          "resolutionEvidence": ["p-676f6c7ad2801aa2cc389340", "p-73c4159b553688da0b29791b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8d224bac3db9b96f610a209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-676f6c7ad2801aa2cc389340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c4159b553688da0b29791b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic text of arts. 4.7.1 and 4.7.2 of the Energy Decree: not read; the archived Codex consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-f4a685ae-c821-4c45-9b80-66fb26136876 (contractual relationships) and lk-ef80f0f7-c2dc-428c-a04c-3aa5b8de45dc (single connection point with the consent exception); original marked SPLIT.",
+      "successorIds": [
+        "lk-f4a685ae-c821-4c45-9b80-66fb26136876",
+        "lk-ef80f0f7-c2dc-428c-a04c-3aa5b8de45dc"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9803 propositions, worktree at main 53460f639680 with the corrections and 10 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9803 records, 4049 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-fbf2ed23-bcfc-44cc-8995-a77b2bdb7fb5 and validate.history fr-3fa68578-edb2-4cd3-9403-5861995a75eb",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 14 records at main f8fae55dc4b5, 0 errors, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-ddc5f56f4b99c3f8c02626f5, fence 2351 (scope improvement:lp-1e858cfaa01add3f935b7109), routed by improvement.plan fr-6bbf2e60-dc7f-44a2-894e-f5b8f9747562. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b and the GPT-6.2 result chatgpt-p1-011-20261214-review; all MAJOR and MINOR findings resolved or bounded, none dismissed. Splits: lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6 into lk-3453a663-643e-4742-badf-1a0853148f6f, lk-0e515778-4d8e-4d09-be61-86c983a6734f, lk-43391dac-82b6-47e7-8491-779c8a8689ad, lk-556e2f24-443e-488f-91e4-96bdcea8c163, lk-10b86675-59f5-4427-a0f1-9564dac988df; lk-59d74758-68d9-4ad3-b7bd-ac93a79e3d3a into lk-3f22f18c-d9f9-4686-980f-763ddb67a97e, lk-49c8dc19-9d19-48a2-a12a-3b651b46305e, lk-bacf13e3-a57e-4cb4-9645-02832947a281; lk-627f89d2-8d75-4af6-98ee-6dcf14602124 into lk-f4a685ae-c821-4c45-9b80-66fb26136876, lk-ef80f0f7-c2dc-428c-a04c-3aa5b8de45dc (review null, no secondOpinions); lk-6198cbd3-00df-44c5-8244-23f09375d333 corrected. No typed edge in the corpus points to a split original; lk-06c61f8c-a21d-47ff-922c-f404dfa3e397 names lk-58d38ec8-dd4f-4f4d-9888-b791b7134ad6 in a limitation (item 25°, now in lk-3453a663-643e-4742-badf-1a0853148f6f). Twin not edited (outside the package): lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa (art. 14.3.5 roll particulars) has the same generic 'energy levy' title without the art. 14.3.1 direct-line scope."
+}

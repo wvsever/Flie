@@ -1,0 +1,615 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c5df24af01c930e197bd81b5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7ed1b8e757557f16983bd020595135628c85bba8",
+  "startedAt": "2026-12-24T22:13:23Z",
+  "completedAt": "2026-12-24T22:30:59Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+    },
+    {
+      "sourceId": "mvp-guidance-windows-doors",
+      "sourceSha256": "e35a9009769dca9939873adbe7f3b1a6d690ecbe3b4a36c1a68ce120b556b619"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2022",
+      "sourceSha256": "56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c"
+    },
+    {
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+    }
+  ],
+  "assigned": [
+    "lk-012b15f9-cddc-447a-9c40-0af7eb26eb04",
+    "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
+    "lk-e04b32e1-8d02-4850-b84f-c20135304f9a",
+    "lk-efea4d7b-4465-4963-80d7-16e3825658c2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-012b15f9-cddc-447a-9c40-0af7eb26eb04",
+      "inputSha256": "f90a0c411e666b12e13d459904844051815eec97b663f89b9abd16b740036831",
+      "outputSha256": "acb93c4ed62c6c901a6613d9146cdc99d39c67787dd42f6307d7c183e875ca36",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independent work categories with different triggers, conditions and file contents: floor or basement-ceiling insulation (art. 3, 5° and art. 6, 5° of the ministerial decree of 25 February 2026, Energiebesluit art. 6.4.1/1 §1 first paragraph 5°, R >= 2 m2K/W) and surface glazing (art. 3, 6° and art. 6, 6°, Energiebesluit 6°, U <= 1.0 W/m2K, veranda exclusion, NBN EN 673). Each point is independently amendable; the title's 'the same Rd, lambda, area and heated-space rules apply' for floors is also not self-contained.",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e19", "e20"],
+          "proposedCorrection": "Split into one record for floor/basement-ceiling insulation (art. 3, 5° and art. 6, 5°) and one for glazing (art. 3, 6° and art. 6, 6°), each stating its own conditions, minimum value and file contents; keep this record as the SPLIT composite with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; rev-b f1 agrees. Floor or basement-ceiling insulation (art. 3, 5° and art. 6, 5°) and surface glazing (art. 3, 6° and art. 6, 6°) are separate numbered categories with their own Energiebesluit criteria (art. 6.4.1/1, § 1, first paragraph, 5° R >= 2 m2K/W; 6° U <= 1.0 W/m2K). Split into lk-2f7d19ec-98d9-4cc0-9455-af9b5e86eea3 (floor) and lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a (glazing); each states its own conditions, minimum value and full file list and keeps the scope condition on arts. 3 and 6. Original marked SPLIT with successorIds; successors carry SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-7d58df3e39354d818e41cebc",
+            "p-8df5cffd76635044c13ceb83",
+            "p-f93bc197723d722760ce2cd6",
+            "p-fddcf9c3f713787d95b6f22f",
+            "p-893a202e173824c08b9cbd68",
+            "p-648b5d0470274538d4c83dad"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] For glazing the decree requires the file to contain items 1) to 10) (art. 3, 6°, f)) and 11) to 20) (art. 6, 6°, l)); the record cites only date, brand and type and cost and omits mandatory items that are in the bundle (p-cd8986e39e69cf8f96d9bad2, p-513ce14a605cc44ec0284e2d): area of glazing, Ug or U value, replaced glazing type where applicable, declarations on no veranda, on the standard used and on heated spaces, and a dated photo of the placed glass that clearly shows the building. 'At least' hides that these are compulsory for a contractor's certificate.",
+          "evidenceIds": ["e10", "e12", "e13"],
+          "proposedCorrection": "In the glazing successor, list all mandatory file items of art. 3, 6°, f) 1)-10) and art. 6, 6°, l) 11)-20), citing p-cd8986e39e69cf8f96d9bad2 and p-513ce14a605cc44ec0284e2d, including the dated photo.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; rev-b f2 agrees. The glazing successor lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a lists all ten minimum items of art. 3, 6°, f) 1)-10) (blocks 98-100 of p-8df5cffd76635044c13ceb83 and 101-107 of p-cd8986e39e69cf8f96d9bad2) and notes that art. 6, 6°, l) lists them as 11)-20) (p-fddcf9c3f713787d95b6f22f, p-513ce14a605cc44ec0284e2d), including the dated photo of the placed glass clearly showing the building; quoted verbatim.",
+          "resolutionEvidence": [
+            "p-8df5cffd76635044c13ceb83",
+            "p-cd8986e39e69cf8f96d9bad2",
+            "p-fddcf9c3f713787d95b6f22f",
+            "p-513ce14a605cc44ec0284e2d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e4", "e19", "e20"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independent premium categories with their own criteria and amendable rules: floor or basement-ceiling insulation (MD 25 February 2026 art. 3, 5° and art. 6, 5°; Energiebesluit art. 6.4.1/1, § 1, first paragraph, 5°; BVCW art. 5.189, § 2, 4°, a)) and surface glazing (art. 3, 6° and art. 6, 6°; Energiebesluit 6°; BVCW 3°, a) and d)). They share no actor-specific trigger beyond the common heated-space rule; the corresponding historical rules of the ministerial decree of 26 June 2025 are held in separate records (lk-a7914ac8 floor, lk-45dadece glazing).",
+          "proposedCorrection": "Split into one record for floor/basement-ceiling insulation (art. 3, 5° a)-e) and art. 6, 5° f)-j)) and one for glazing (art. 3, 6° a)-f) and art. 6, 6° g)-l)), keeping the scope condition on arts. 3 and 6 in both.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (same as rev-a f1): split into lk-2f7d19ec-98d9-4cc0-9455-af9b5e86eea3 (art. 3, 5° a)-e) and art. 6, 5° f)-j)) and lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a (art. 3, 6° a)-f) and art. 6, 6° g)-l)), both keeping the scope condition on arts. 3 and 6; BVCW art. 5.189, § 2, 4°, a) and 3°, a) and d) are quoted in the successors.",
+          "resolutionEvidence": [
+            "p-7d58df3e39354d818e41cebc",
+            "p-8df5cffd76635044c13ceb83",
+            "p-fddcf9c3f713787d95b6f22f",
+            "p-8570c1348485bbb5715fb9ec"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3", "e10", "e11", "e12", "e13"],
+          "explanation": "[Opus claude-w25-rev-b f2] Title and action present the file contents as 'at least the date, brand and type, and cost of material and placing'. The archived decree requires a longer minimum for glazing (art. 3, 6°, f), 4)-10) and art. 6, 6°, l), 14)-20)): the m² of glazing, plates or domes; the Ug or U value; where applicable the type of glazing replaced; a declaration that the glass was not placed in a veranda; a declaration on the NBN EN 673 / 16153 / 1873 method; a declaration that the invoices concern only heated spaces; and a dated photo of the placed glass clearly showing the building. For floor insulation art. 3, 5°, e) 1)-9) also requires kind, m², thickness, Rd and three declarations. Stating a shorter 'at least' list understates the legal minimum, and a contractor relying on it could leave out required items such as the dated photo. The limitation says these items were not cited although they are archived.",
+          "missingSource": "mvp-technical-ministerial-decree-2026 art. 3, 6°, f), 4)-10) (p-cd8986e39e69cf8f96d9bad2) and art. 6, 6°, l), 14)-20) (p-513ce14a605cc44ec0284e2d)",
+          "proposedCorrection": "List the full minimum file contents per category with quotes from p-cd8986e39e69cf8f96d9bad2 and p-513ce14a605cc44ec0284e2d, including the dated photo.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a gives the full glazing minimum (art. 3, 6°, f) 1)-10); art. 6, 6°, l) 11)-20)) including the dated photo; lk-2f7d19ec-98d9-4cc0-9455-af9b5e86eea3 gives the full floor minimum (art. 3, 5°, e) 1)-9) with kind, m2, thickness, Rd and the three declarations; art. 6, 5°, j) 10)-18)). Both quote the whole lists.",
+          "resolutionEvidence": [
+            "p-8df5cffd76635044c13ceb83",
+            "p-cd8986e39e69cf8f96d9bad2",
+            "p-fddcf9c3f713787d95b6f22f",
+            "p-513ce14a605cc44ec0284e2d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e18"],
+          "explanation": "[Opus claude-w25-rev-b f3] 'the same Rd, lambda, area and heated-space rules apply' refers to rules the record does not state, so it is not self-contained: art. 3, 5°, a) and b) (existing and finishing layers not counted; lambda per ETA or CE/DoP) are not quoted.",
+          "proposedCorrection": "State the floor rules a)-d) directly and quote a) and b).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. lk-2f7d19ec-98d9-4cc0-9455-af9b5e86eea3 states rules a)-d) of art. 3, 5° (f)-i) of art. 6, 5°) directly and quotes a) and b) (existing and finishing layers not counted; lambda per ETA or CE/DoP); the cross-reference 'the same rules apply' is gone.",
+          "resolutionEvidence": ["p-7d58df3e39354d818e41cebc", "p-f93bc197723d722760ce2cd6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8df5cffd76635044c13ceb83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd8986e39e69cf8f96d9bad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026: not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-2f7d19ec-98d9-4cc0-9455-af9b5e86eea3 (art. 3, 5° and art. 6, 5°, floor and basement-ceiling insulation) and lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a (art. 3, 6° and art. 6, 6°, surface glazing, full file list with dated photo, veranda definition); original marked SPLIT.",
+      "successorIds": [
+        "lk-2f7d19ec-98d9-4cc0-9455-af9b5e86eea3",
+        "lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a"
+      ]
+    },
+    {
+      "propositionId": "lk-0f5b23f0-24a4-4c08-944e-728af591c98f",
+      "inputSha256": "73db6f6b8a602b4008a5cfa6d64e095a42a9bb9fb1d70dc7b199e6d39a3f2f22",
+      "outputSha256": "95300eee0e5f9a0c19d644ef5c88f4066e253671e233296206c3643404ae53a0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins outside insulation of an outer wall (art. 3, 3° / art. 6, 3°; Energiebesluit 3°, Rd >= 3 m2K/W; file items 1)-9) without any qualification declaration) and inside insulation (art. 3, 4° / art. 6, 4°; Energiebesluit 4°, R >= 2 m2K/W; item 10) / 20) architect-or-certified-contractor declaration). They are distinct triggers with different thresholds and an extra obligation only for inside insulation, and the title is centred on the inside-wall declaration.",
+          "evidenceIds": ["e1", "e2", "e8", "e13", "e14", "e15"],
+          "proposedCorrection": "Split into an outside-wall insulation record (3°) and an inside-wall insulation record (4°) that carries the architect or certificate-of-competence declaration (art. 8.5.1 §1 8° Energiebesluit); keep this record as the SPLIT composite with successor edges and update the IMPLEMENTS edge of lk-415d1600.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Reviewers disagree (rev-b f1 MINOR: non-split defensible). The text supports separate records: art. 3, 3° and 4° (art. 6, 3° and 4°) are separately numbered categories tied to different Energiebesluit criteria (art. 6.4.1/1, § 1, first paragraph, 3° Rd >= 3 m2K/W; 4° R >= 2 m2K/W) and only 4° carries item 10) / 20), the architect-or-certified-contractor declaration. Split into lk-5672d69b-afc4-46a3-9214-48a49ab329ef (outside) and lk-0ebf1175-6fcd-4687-bda2-c974b674fd12 (inside, with the art. 8.5.1, § 1, 8° certificate). The IMPLEMENTS edge of lk-415d1600-f492-4df2-b5a2-ba776e5d3c64 to the original is outside this package and was not edited (reported; graph warning only).",
+          "resolutionEvidence": [
+            "p-7e3376ce720750c15229d546",
+            "p-7d58df3e39354d818e41cebc",
+            "p-7663b6b1b853ccb496f6e27b",
+            "p-f93bc197723d722760ce2cd6",
+            "p-893a202e173824c08b9cbd68",
+            "p-5deac2a72663e3285c32b6ec"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e8"],
+          "explanation": "[Opus claude-w25-rev-b f1] Outside (3°) and inside (4°) outer-wall insulation are separate premium categories; the non-split is defensible because points a)-f) are word for word the same, but the inside-only architect-or-certificate declaration (art. 3, 4°, f), 10); art. 6, 4°, 20)) is independently amendable.",
+          "proposedCorrection": "Optionally keep the inside-only declaration in its own record or state the reason for the non-split.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the split requested in rev-a f1: the inside-only declaration (art. 3, 4°, f), 10); art. 6, 4°, 20)) is now in its own record lk-0ebf1175-6fcd-4687-bda2-c974b674fd12, separate from the outside insulation record lk-5672d69b-afc4-46a3-9214-48a49ab329ef.",
+          "resolutionEvidence": ["p-7d58df3e39354d818e41cebc", "p-f93bc197723d722760ce2cd6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3376ce720750c15229d546",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d58df3e39354d818e41cebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7663b6b1b853ccb496f6e27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f93bc197723d722760ce2cd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026: not read; the archived Codex Vlaanderen consolidation was used.",
+        "Energiebesluit art. 8.5.1, §§ 2 to 7 (how the certificate of competence is obtained): read in the bundle, not turned into claims."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-5672d69b-afc4-46a3-9214-48a49ab329ef (art. 3, 3° and art. 6, 3°, outside) and lk-0ebf1175-6fcd-4687-bda2-c974b674fd12 (art. 3, 4° and art. 6, 4°, inside, with the architect-or-certified-contractor declaration); original marked SPLIT.",
+      "successorIds": [
+        "lk-5672d69b-afc4-46a3-9214-48a49ab329ef",
+        "lk-0ebf1175-6fcd-4687-bda2-c974b674fd12"
+      ]
+    },
+    {
+      "propositionId": "lk-e04b32e1-8d02-4850-b84f-c20135304f9a",
+      "inputSha256": "1ad3f1e0312c72bfb174ef5704d9e370ea9bf41e28df89101276e337e816bea1",
+      "outputSha256": "ee2766c9aaee9f91b3382e4e3c11658e508fe092b4a74aa013e944c552c480f1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The proof of the ventilation requirement is set by binding text that is archived: art. 5 of the ministerial decree of 28 June 2022 (version from 1 July 2025) admits only (1) an invoice for a ventilation system or for separately placed grilles showing the annex IX air-supply requirements are met for the living rooms, bedrooms, studies, playrooms or similar rooms where the joinery is placed, or (2) a residential EPC dated from 2 January 2024 and after the works showing part IX.2 of annex 18/4. The record states as conditions the guidance sheet's different list (measurement report, EPB declaration number with photo, 'dry rooms', loan intent), and its exception 'not eligible: ventilation grilles not built into the new windows' reads as excluding grilles that art. 5, 1 expressly accepts as proof; in the sheet that line only concerns which costs count. Guidance leads where the law is available.",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8", "e10"],
+          "proposedCorrection": "Lead with art. 5.189 §2 fourth and fifth paragraphs BVCW and art. 5 of the 2022 decree (or depend on lk-35558040 and lk-e402136b); keep the sheet's proof routes and the grille line only as guidance, stating where they differ from art. 5 and that the grille exclusion concerns eligible costs.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; rev-b f1 agrees. The sheet's proof routes moved to lk-539db5fe-9237-4af6-801a-3a2a7a12eecc, which leads with the binding proof list of art. 5 of the ministerial decree of 28 June 2022 (version from 1 July 2025: invoice for a ventilation system or separate grilles meeting annex IX for the rooms concerned, or a residential EPC from 2 January 2024 and after the works), DEPENDS_ON lk-35558040-4906-4204-ab1b-54d38afa8eba, and states where the sheet differs (separate grilles accepted by the decree; measurement report and EPB declaration not in it). The grille line is in lk-8496503d-1101-4a38-9c7b-6dce029309aa as a cost-eligibility line, stated not to limit the proof. The requirement itself leads in lk-49859f35-9d34-49b2-938e-2713be68ba41 (DEPENDS_ON lk-e402136b-c00f-49e4-83a6-37285d059bd8).",
+          "resolutionEvidence": [
+            "p-9c60ca8940341fc657c1f8f0",
+            "p-1459c0367d2506cff31218ce",
+            "p-617bd647639864e56b3e205a",
+            "p-a736bdfcb1d95dad4cb74267"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The record joins the ventilation condition and its claimed glazing-only fallback, the proof methods (premium and loan), the cost ineligibility of separate grilles, the veranda exclusion and the Ug/U maximum: several independent rules with different sources and authority.",
+          "proposedCorrection": "Split: keep one guidance record on the fallback contradiction (a CONFLICT/open point for human decision), and move proof, cost-eligibility and veranda rules to separate records or to the existing binding records.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Split into lk-49859f35-9d34-49b2-938e-2713be68ba41 (ventilation condition led by BVCW art. 5.189, § 2, fourth and fifth paragraphs, with the contested glazing-only fallback as a guidance reading), lk-539db5fe-9237-4af6-801a-3a2a7a12eecc (proof routes vs art. 5 of the 2022 decree) and lk-8496503d-1101-4a38-9c7b-6dce029309aa (cost-eligibility lines on grilles and verandas, with the binding veranda exclusion and definition of the 2026 decree). The U value is held from the Energiebesluit in lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a.",
+          "resolutionEvidence": [
+            "p-1459c0367d2506cff31218ce",
+            "p-9c60ca8940341fc657c1f8f0",
+            "p-a736bdfcb1d95dad4cb74267",
+            "p-fd6bf2aa795b4c80d94a7264",
+            "p-0239bd4a3f5e7803c12a6240"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e15"],
+          "explanation": "[Opus claude-w25-rev-b f1] The proof of the ventilation requirement of BVCW art. 5.189, § 2, fourth paragraph is set by binding law, art. 5 of the ministerial decree of 28 June 2022 (version from 1 July 2025, archived; held in lk-35558040): either an invoice mentioning the placing of a ventilation system or of separate grilles meeting the air-supply requirements of Energiebesluit annex IX for the rooms concerned, or a residential EPC dated from 2 January 2024 and after the works. The condition states the sheet's list instead (an invoice for new windows with grilles; measurement report; EPB declaration number with cover-page photo) and the limitation leaves the comparison unchecked although the binding text is archived. The sheet's list departs from the decree in both directions (the decree accepts separate grilles and does not list measurement reports or EPB declarations), so the binding text does not lead.",
+          "missingSource": "mvp-technical-ministerial-decree-2022 art. 5 (p-9c60ca8940341fc657c1f8f0)",
+          "proposedCorrection": "Lead with the binding proof list of MD 28 June 2022 art. 5 (quote it or link lk-35558040) and mark the sheet-only items as guidance not found in the decree.",
+          "resolution": "RESOLVED",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Accepted (same as rev-a f1): lk-539db5fe-9237-4af6-801a-3a2a7a12eecc leads with art. 5 of the ministerial decree of 28 June 2022 (quoted in full, p-9c60ca8940341fc657c1f8f0) and marks the sheet-only items (measurement report, EPB declaration number with cover-page photo, loan intent) as guidance not found in the decree; the binding loan proof was not read and is stated as such.",
+          "resolutionEvidence": [
+            "p-9c60ca8940341fc657c1f8f0",
+            "p-617bd647639864e56b3e205a",
+            "p-dac76564cedcc262e0f06524"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e3", "e14", "e15", "e16", "e18", "e19"],
+          "explanation": "[Opus claude-w25-rev-b f2] The glazing-only fallback is recorded as an exception on the sheet's authority, and the title leads with it. On their wording the binding texts give it no basis: Energiebesluit art. 6.4.1/1, § 1, seventh paragraph attaches the ventilation requirement to the glazing premium itself when new glazing goes with replaced joinery (applications 1 July 2025 to 28 February 2026); BVCW art. 5.189, § 2, first paragraph, 3°, d) covers only glazing placed 'in het bestaande buitenschrijnwerk'; and the fourth paragraph makes the requirement a condition of 3°, a). The agency's windows page agrees with the binding text. Under D-047877e9 the instrument in force is the default; the sheet's fallback should be kept as conflicting guidance without a basis in the binding wording, not as an exception.",
+          "proposedCorrection": "Move the fallback out of exceptions into a limitation or conflict note ('guidance only; not supported by the wording of Energiebesluit art. 6.4.1/1, § 1, seventh paragraph and BVCW art. 5.189, § 2, first paragraph, 3°, a) and d)'), and lead the title with the binding requirement.",
+          "resolution": "RESOLVED",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Accepted, verified on the wording. In lk-49859f35-9d34-49b2-938e-2713be68ba41 the title and claims lead with BVCW art. 5.189, § 2, fourth paragraph (requirement for 3°, a) and b) works) and 3°, d) (glazing 'in het bestaande buitenschrijnwerk', not referred to by the fourth paragraph); the energy-premium rule of art. 6.4.1/1, § 1 for glazing with replaced joinery (applications 1 July 2025 to 28 February 2026) is a condition. The fallback is no longer an exception: it is kept as the sheet's guidance reading (timing claim and limitation), with the windows page's dated reading, stated as not provided by the binding wording read; the instrument's reading is the default and the point is left for a human to record as an open question.",
+          "resolutionEvidence": [
+            "p-1459c0367d2506cff31218ce",
+            "p-8570c1348485bbb5715fb9ec",
+            "p-648b5d0470274538d4c83dad",
+            "p-a736bdfcb1d95dad4cb74267",
+            "p-37f9873a98d50f618aeeaf7b",
+            "p-404256a5f613849e7f17f9b9"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e17"],
+          "explanation": "[Opus claude-w25-rev-b f3] The 1.0 W/m²K maximum is cited from the agency page although the binding Energiebesluit art. 6.4.1/1, § 1, first paragraph, 6° (U of new glazing at most 1.0 W/m²K), to which BVCW art. 5.189, § 2, 3°, a) and d) refer, is archived.",
+          "proposedCorrection": "Cite the Energiebesluit for the value; keep the page as secondary.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The 1.0 W/m2K maximum is no longer stated from the agency page; it is held, quoted from Energiebesluit art. 6.4.1/1, § 1, first paragraph, 6°, in the glazing record lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a.",
+          "resolutionEvidence": ["p-648b5d0470274538d4c83dad"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f4] The record also bundles cost-eligibility exclusions (grilles not built into the windows, verandas), loan-intent guidance and the U value with the ventilation rule.",
+          "proposedCorrection": "Keep the exclusions and loan guidance in separate guidance records.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted: cost exclusions are in lk-8496503d-1101-4a38-9c7b-6dce029309aa, the loan intent with the proof routes in lk-539db5fe-9237-4af6-801a-3a2a7a12eecc, the U value in lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a; lk-49859f35-9d34-49b2-938e-2713be68ba41 holds only the ventilation rule.",
+          "resolutionEvidence": [
+            "p-fd6bf2aa795b4c80d94a7264",
+            "p-a736bdfcb1d95dad4cb74267",
+            "p-617bd647639864e56b3e205a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c60ca8940341fc657c1f8f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a736bdfcb1d95dad4cb74267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac76564cedcc262e0f06524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-694bd42d193569c5c8132947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37f9873a98d50f618aeeaf7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-404256a5f613849e7f17f9b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6d1b021564b826a16fdf09a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22df52f0f244a7c5126deda3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea710ca3a7ed2eac07b4f4c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e402136b-c00f-49e4-83a6-37285d059bd8": "379567485ec9a5e8eca5018fb79644d027b9d1292a3b1c692269938e0a06b775",
+        "lk-35558040-4906-4204-ab1b-54d38afa8eba": "1482d14423a1418ecf67cac8fa5b3ffa3fb6ed84baca112d9d454950db4a3c57"
+      },
+      "unreadSources": [
+        "Energiebesluit annex IX and part IX.2 of annex 18/4 of the ministerial decree of 28 December 2018: not read.",
+        "Binding rules on the proof of the ventilation requirement for the renovation loan and on eligible costs for windows and doors: not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-49859f35-9d34-49b2-938e-2713be68ba41 (ventilation condition, binding text first, fallback as contested guidance; DEPENDS_ON lk-e402136b), lk-539db5fe-9237-4af6-801a-3a2a7a12eecc (sheet proof routes vs art. 5 of the 2022 decree; DEPENDS_ON lk-35558040) and lk-8496503d-1101-4a38-9c7b-6dce029309aa (cost-eligibility lines); U value held in lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a; original marked SPLIT.",
+      "successorIds": [
+        "lk-49859f35-9d34-49b2-938e-2713be68ba41",
+        "lk-539db5fe-9237-4af6-801a-3a2a7a12eecc",
+        "lk-8496503d-1101-4a38-9c7b-6dce029309aa"
+      ]
+    },
+    {
+      "propositionId": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
+      "inputSha256": "bb788506dbc3c3062f1c5e7a7a4352909ea331dd1bdccf85f4d9b4f27a712b3f",
+      "outputSha256": "5afad7baab9985ebca8345ea09f5d4ddf9c8cef8985276b24e07ca538bc44099",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f1] The substitution by the Region or municipality when the owner refuses necessary works is art. 240 §2, a separate power, not a condition of the contribution in §§1 and 4; the title cites only §§1 and 4.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the §2 substitution to a limitation or a separate record and drop e4 from the conditions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; rev-b f1 (MAJOR) agrees. Art. 240, § 2 (owner refuses the necessary works of § 1: the Region or municipality may act in its place, with cost recovery) is a separate power, not a condition of the §§ 1 and 4 contribution. Condition 3 and its quotation e4 removed; § 2 is kept as a limitation stating it is a separate power, with the cost-recovery steps as the article has them.",
+          "resolutionEvidence": ["p-2512de123ec4d9030f21e1d1"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e4"],
+          "explanation": "[Opus claude-w25-rev-b f1] The third condition ('If the owner refuses to have the necessary works carried out, the Region or the municipality may act in its place') is art. 240, § 2, a separate power with its own trigger (owner refusal) and consequences (substitution, cost recovery, recovery by warrant). It is not a prerequisite of the cost contribution of §§ 1 and 4 that the title covers, and listing it as a condition misstates the logic of the subsidy rule.",
+          "proposedCorrection": "Remove it from conditions (it is already in the limitations) or move § 2 into its own record.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (same as rev-a f1): the § 2 substitution is removed from the conditions (it was already in the limitations, now rewritten as a separate power with the recovery steps of § 2).",
+          "resolutionEvidence": ["p-2512de123ec4d9030f21e1d1"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[Opus claude-w25-rev-b f2] §§ 1 and 4 empower the Region and the municipality to contribute but do not name the beneficiary; the owner as beneficiary is an inference (the conditions are left to the Government).",
+          "proposedCorrection": "Mark the beneficiary as 'not named in the article; set by Government decree'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. §§ 1 and 4 empower the Region and municipality without naming a beneficiary; art. 241 leaves the conditions of the subsidy, the file and the procedure to the Government. The actor now says the article does not name the beneficiary and that the Government sets the conditions.",
+          "resolutionEvidence": ["p-2512de123ec4d9030f21e1d1", "p-37fa9a8c182a0d2325a5954d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2512de123ec4d9030f21e1d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37fa9a8c182a0d2325a5954d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decrees setting the conditions of the art. 240 contributions: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: § 2 substitution removed from the conditions (quotation e4 dropped) and kept as a limitation; actor no longer names the owner as beneficiary; formal review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9800 propositions, worktree at main 53460f639680 with the 4 corrections and 7 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9800 records, 4042 edges, 0 errors, 0 dependency cycles, 49 warnings; the only one on these records is IMPLEMENTS from the unassigned lk-415d1600-f492-4df2-b5a2-ba776e5d3c64 to the split original lk-0f5b23f0"
+    },
+    {
+      "command": "Factory validate.proposition fr-fe68167d-f349-4805-b0a2-c896bf486c3d and validate.history fr-0552a0e2-382c-42ff-ad9a-6357c0339adf",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 11 records at main 7ed1b8e75755, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests and no chain for the 7 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-c5df24af01c930e197bd81b5, fence 2357 (scope improvement:lp-ce44ec33361bd16013b1e915), routed by improvement.plan fr-26e0d2e3-85c4-4411-8f29-01ff1f99203f. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. Where the reviewers disagreed (lk-0f5b23f0 split; lk-e04b32e1 SPLIT vs CORRECT) the split follows the numbered categories and the binding wording. Successors (review null, no secondOpinions): lk-2f7d19ec-98d9-4cc0-9455-af9b5e86eea3, lk-c5d7f0b3-c5c1-40c5-a576-4da8d360279a (from lk-012b15f9); lk-5672d69b-afc4-46a3-9214-48a49ab329ef, lk-0ebf1175-6fcd-4687-bda2-c974b674fd12 (from lk-0f5b23f0); lk-49859f35-9d34-49b2-938e-2713be68ba41, lk-539db5fe-9237-4af6-801a-3a2a7a12eecc, lk-8496503d-1101-4a38-9c7b-6dce029309aa (from lk-e04b32e1). Typed edges to split originals: only lk-415d1600-f492-4df2-b5a2-ba776e5d3c64 IMPLEMENTS lk-0f5b23f0 (unassigned, not edited; should point to the two successors). The REMARKS records lk-243bac97, lk-52699fd6 and lk-dd025dbd were not edited. The glazing-only fallback conflict between the agency sheet and windows page is not in the open-question register; recording it is left to a human."
+}
