@@ -1,0 +1,954 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d1d9b24070f840802d048ca",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "2a90dd5ee051fa571e03502e3a255ab4a3e9b14b",
+  "startedAt": "2026-12-24T22:14:35Z",
+  "completedAt": "2026-12-24T22:14:35Z",
+  "assigned": [
+    "lk-012551bf-c5ec-4065-ac2d-aa1fde844012",
+    "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+    "lk-0658a512-647b-4368-87f5-accc26d837b7",
+    "lk-0676a592-0c03-4591-ad6d-10b59a66547b",
+    "lk-0a9adbbc-2ba6-4ad4-a32c-88bf3dcf1902",
+    "lk-0b160003-a110-4e16-8016-00000000d5ad",
+    "lk-0b160003-a110-4e16-8016-00000000dacb",
+    "lk-0f770868-0043-49c3-82a0-b54c16805caa",
+    "lk-0ffa9b86-08f3-4d37-bfd5-51bb4643692f",
+    "lk-122f2f2d-6bc9-49fe-bcbf-0a1c5c8166d7",
+    "lk-145306cb-57a9-4b86-91df-048c49515639",
+    "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+    "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+    "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+    "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+    "lk-c60c9d99-3f03-4aa0-b3c1-4e8a8c97982f",
+    "lk-c95251d9-51de-4cd8-a05d-6e5a6bda3e4d",
+    "lk-cacec1a9-7155-4eca-8c4c-ccf579947d90",
+    "lk-d2b4122e-4a56-47cb-88d0-902e90da5bdb",
+    "lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2",
+    "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+    "lk-fb285b2c-3574-4bed-a872-14eec54696c1",
+    "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+    "lk-ffb708ce-fe48-483e-b9d1-c824323f996f",
+    "lk-ffd6353d-e799-4525-a826-e03746455450"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-012551bf-c5ec-4065-ac2d-aa1fde844012",
+      "inputSha256": "95a66c8f826984c968bbfa0369793b17c847cb26f77ae8f7373c72892fb74172",
+      "outputSha256": "95d1dd02c7034216af5818d293c79bf58d9f9fbe222ae8c12c47aa5057a7f69b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-07-23. Start of Art. 9 § 1/1 of the GIPOD Decree of 4 April 2014, inserted by Art. 13 of the Decree of 3 July 2026. When exactly the entry must be made is not stated.",
+          "resolutionEvidence": [
+            "p-1dcd9118e5e22edf62c2ff7a",
+            "p-bbd975ccceb24f468bf032a6",
+            "p-6db8908ee5b05f887ebb5b51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dcd9118e5e22edf62c2ff7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd975ccceb24f468bf032a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2",
+      "inputSha256": "040da63c51f17607d771b5a20680c17156d8e1da5da7e50ba8d932d8772c65e8",
+      "outputSha256": "241891feb3340efe6f19c90bf2d7006d5a2e65fd7dbcfa5e7358deb3af549138",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-07-23. Latest start among the parts this record states: Art. 3 of the Omgevingshandhavingsbesluit of 23 May 2025, which names Regulation (EU) 2024/573. The infringement list itself, Annex 1, Art. 28, applies from 1 April 2026, and the duty to keep records in the EU regulations is older. Whether the list also covers the new regulation stays open, as the record says.",
+          "resolutionEvidence": ["p-4e7edad199579e18abe6860c", "p-34fc72a794ef32b0eb20e226"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e7edad199579e18abe6860c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc72a794ef32b0eb20e226",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0658a512-647b-4368-87f5-accc26d837b7",
+      "inputSha256": "abf554a120a0bd63b91e13036105a4161320cc6ee16241b17747fcbd16720db8",
+      "outputSha256": "57fc47b73a6f9d4709d70a48801233c083f1ff3854f096683c3e174371a02791",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-04-15. Start of Art. 10.3.19 of the heritage decree of 16 May 2014, in force on 15 April 2026 (Art. 32 of the Decree of 3 April 2026). Art. 16 of that decree added the article, so there was no earlier version.",
+          "resolutionEvidence": [
+            "p-e400b4feb485097dc06fd806",
+            "p-b8fa338279a7a83515644b12",
+            "p-1ab3c055b908df02664e0955",
+            "p-d371d3dc3db90efbb37f2f9c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0676a592-0c03-4591-ad6d-10b59a66547b",
+      "inputSha256": "f9f1ab9b5ee603912d4d908c1e5651ae7f7e0812e16989934b9e1978bc2dd674",
+      "outputSha256": "74b9d99b1883ad0aca2134cc228b880aef04e75ead19701c1cf5a0b005c61a1d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2025-01-01. First application stated in Art. 10.1.43, second paragraph, of the heritage decree of 16 May 2014: indexation from 1 January 2025. The Codex version of the article dates from 1 January 2023, but this paragraph had no effect before 2025.",
+          "resolutionEvidence": ["p-dc23f07574d91d4100cc3a14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc23f07574d91d4100cc3a14",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0a9adbbc-2ba6-4ad4-a32c-88bf3dcf1902",
+      "inputSha256": "53b49b18ab2b13a0150accb50713bfb24598e75df764cf2a00a743da52ce4fe5",
+      "outputSha256": "e5a39dcd200870a266b3e1c3fc480e0a8eef3d98c4a62ef800d3ef5729ca9011",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-11-03. Start that the archived Codex text shows for Annex 1, Art. 12 of the Omgevingshandhavingsbesluit of 23 May 2025. The enforcement decree itself applies from 1 April 2026, and an earlier version of the list may have applied. The archive shows no start date for Art. 5.60.1 of VLAREM II.",
+          "resolutionEvidence": ["p-ebe74952adfbc4561d38629c", "p-8f669aa46c59c63588c9369e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d5ad",
+      "inputSha256": "5c1d2e808512852164b71983302e32b0297ec2ee9a07ea5cb35db67bfa09846a",
+      "outputSha256": "7185d678539055caf1bca8eb20799d47062abceb1607ebb320906a469457a9ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-04-15. Start of Art. 10.3.1 of the heritage decree of 16 May 2014 in the wording of the Decree of 3 April 2026, in force on 15 April 2026 (its Art. 32). Calls launched before that date keep the earlier rules (its Art. 30). An earlier wording may have applied before.",
+          "resolutionEvidence": [
+            "p-f711f36dd8a991feffb13f01",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-7dd6385670316275e32659bc",
+            "p-996f5890128302222f49aea6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f711f36dd8a991feffb13f01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-996f5890128302222f49aea6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dacb",
+      "inputSha256": "b997040b412e1b04f6cac26a057a5fe6cc3d8bcd54b0960ff184c37ce8acedd8",
+      "outputSha256": "f0ccec8c9ba9bc067c706c1ce2bcf717b8664c7b2a0427a41ad049ba08193d63",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-04-15. Start of Art. 10.3.13 § 3 of the heritage decree of 16 May 2014 in the wording of the Decree of 3 April 2026, in force on 15 April 2026 (its Art. 32). Calls launched before that date keep the earlier rules (its Art. 30). An earlier wording may have applied before.",
+          "resolutionEvidence": [
+            "p-f16daf121e88784c9277c1ae",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-7dd6385670316275e32659bc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f16daf121e88784c9277c1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0f770868-0043-49c3-82a0-b54c16805caa",
+      "inputSha256": "912f09b83c5003eab1bc720c38656ccfe79f5f269e056125798f1ba3956be11e",
+      "outputSha256": "2c9197f27bef3430643481a1450a1b4c165a0db412005462b7bf07a4b377cca5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-04-15. Start of Arts. 10.3.6 and 10.3.10 of the heritage decree of 16 May 2014 in the wording of the Decree of 3 April 2026, in force on 15 April 2026 (its Art. 32). Calls launched before that date keep the earlier rules (its Art. 30). An earlier wording may have applied before.",
+          "resolutionEvidence": [
+            "p-07165031a254463291158cde",
+            "p-36d769862251ffbb050f7b50",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-7dd6385670316275e32659bc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07165031a254463291158cde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0ffa9b86-08f3-4d37-bfd5-51bb4643692f",
+      "inputSha256": "8d417889dae21150c9f93ae4826b4e5dbd0b038172f7ff58666f2612ccb9ff12",
+      "outputSha256": "bece7a6f3d755ccefea0c668de39afc8c88532a31178f31d28de8042faf8a390",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-01-01. Start of the present wording of Art. 10.1.12 of the heritage decree of 16 May 2014, changed by the Decree of 2 September 2022 with effect from 1 January 2026 (its Art. 94, a)). Transitional rule (Art. 92 of the same decree): until 1 January 2027 services recognised, or with a running agreement concluded, before 1 January 2026 stay under the earlier rules, so for them this rule does not apply from this date.",
+          "resolutionEvidence": [
+            "p-bf6b82922ffbc318adf3997a",
+            "p-4307bba4e6b3180e441d2cee",
+            "p-05a16f88647e86e770458410",
+            "p-3cf81165dfd58070517cc72a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf6b82922ffbc318adf3997a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05a16f88647e86e770458410",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-122f2f2d-6bc9-49fe-bcbf-0a1c5c8166d7",
+      "inputSha256": "b422ef4d9910431f9790d525e87f4f87590ae62f278b37e789694becd1545c91",
+      "outputSha256": "e8aa7a26b3d9a4091ef0502a3df50a8e565df93fd79329ac6f0feda9645afa0b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-01-01. Start of the present wording of Art. 10.1.10 of the heritage decree of 16 May 2014, changed by the Decree of 2 September 2022 with effect from 1 January 2026 (its Art. 94, a)). Transitional rule (Art. 92 of the same decree): until 1 January 2027 services recognised, or with a running agreement concluded, before 1 January 2026 stay under the earlier rules, so for them this rule does not apply from this date. The yearly indexation of this amount starts only on 1 January 2028.",
+          "resolutionEvidence": [
+            "p-703e5af54f6932e46926809c",
+            "p-4307bba4e6b3180e441d2cee",
+            "p-3cf81165dfd58070517cc72a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-703e5af54f6932e46926809c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4307bba4e6b3180e441d2cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cf81165dfd58070517cc72a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-145306cb-57a9-4b86-91df-048c49515639",
+      "inputSha256": "3255bae4fca6181dc14d7ec9110d6ab956006e9908339926978657a48002e628",
+      "outputSha256": "2b9aae900d4462bf8cc8c7efb29fb6995af848a53a93a45e71033b11c35b9e88",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-04-15. Start of the Codex Vlaanderen version of Art. 11.1.2 of the heritage decree of 16 May 2014, changed by the Decree of 3 April 2026 (in force on 15 April 2026, its Art. 32), which put the project subsidy back in the list. The rest of the list may have applied before. Calls for that subsidy launched before that date keep the earlier rules (its Art. 30).",
+          "resolutionEvidence": [
+            "p-467b84663d4bffd011691638",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-7dd6385670316275e32659bc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-467b84663d4bffd011691638",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5dc39719-ed92-4826-8c79-07ef5a2af5be",
+      "inputSha256": "eb2799db941c81590f574f9b5786b563dbc2425a81aeebdf0e87fff41b9450c8",
+      "outputSha256": "97003d0864afb91b30df9727e9d2c2cd9a14c797378c0520ae8b8c1e8c89ff8f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-02-01. Art. 3 of the Decree of 30 January 2026 puts its Art. 2 into force on 1 February 2026, and the Codex shows Art. 3/1 of the fee decree from that date. The decree was published only on 5 February 2026 and the Justel header gives 15 February 2026 for the decree in general, so the effect on requests made from 1 to 14 February 2026 is uncertain.",
+          "resolutionEvidence": ["p-b14677bf6c033592689fcdd9", "p-7ba42d4895f00703105b50d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b14677bf6c033592689fcdd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba42d4895f00703105b50d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+      "inputSha256": "71662030e830587749b9508e637a3e886c799ad1b6488b7ccc1a49804faeade4",
+      "outputSha256": "9e2b5a4c93a094bc4e14b6e402c7eb4d546da7fadb29681f99a95de031efcad8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-11-03. Latest start among the parts this record states: Art. 5.1.1, 10° and 11° of the Decree of 5 April 1995 (DABM), which the exceptions rely on. The infringement itself, Annex 1, Art. 20 of the Omgevingshandhavingsbesluit of 23 May 2025, applies from 1 April 2026.",
+          "resolutionEvidence": ["p-a3b8677900575155d26288ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+      "inputSha256": "4c7f47874685c65b5dc4bd2396d473dcaf078c4fa4852eea158acd6ddca417c5",
+      "outputSha256": "1417181f5418c0870621231ef8a257d5ec370aaf7bac807b91c3b97c28183cb9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-11-03. Start that the archived Codex text shows for Annex 1, Art. 12 of the Omgevingshandhavingsbesluit of 23 May 2025. The enforcement decree itself applies from 1 April 2026, and an earlier version of the list may have applied. The register duty in VLAREM II is older; the archive shows no start date for its version.",
+          "resolutionEvidence": ["p-ebe74952adfbc4561d38629c", "p-8f669aa46c59c63588c9369e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c38afa0f-03cd-494e-a4ce-f407756e9d99",
+      "inputSha256": "3b583ef24c1d30e19082a1e0049761812cb3d66a0327f7d9b24e9252d06669e9",
+      "outputSha256": "b66dc8e2e257c64dd591d11eba1bf193870037f502671d643619c0e536daa746",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-04-01. Start of the Omgevingshandhavingsbesluit of 23 May 2025, set by its Art. 25, 3°. Only Art. 18, which this record does not use, started earlier. The interim powers of the High Council under Art. 21 last until the restoration council is composed; the extended mandates run until 1 April 2027 at the latest.",
+          "resolutionEvidence": ["p-7a3b7d9c4ceabaf187d71e15", "p-6f8087d30fe7dc6f055357d0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f8087d30fe7dc6f055357d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c60c9d99-3f03-4aa0-b3c1-4e8a8c97982f",
+      "inputSha256": "417c64ed9d390b1703e6188655a2c29ec88869f5affe77697541336845dba08d",
+      "outputSha256": "58ea419c0c431ff32f35f846ce97bb8ab17724c5d4f7181f992f96f4d31832ea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-04-01. Start that the archived Codex text shows for Annex 1, Art. 21 and Art. 5 of the Omgevingshandhavingsbesluit of 23 May 2025 and for Art. 16.6.6 of the DABM. The duty in Art. 104 of VLAREBO has its present wording since 23 January 2025.",
+          "resolutionEvidence": [
+            "p-fc76ea0e8a62b1feb2ad5083",
+            "p-03288790f59fac47d915894f",
+            "p-77dfa1b9752c21bcd7357a64"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc76ea0e8a62b1feb2ad5083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c95251d9-51de-4cd8-a05d-6e5a6bda3e4d",
+      "inputSha256": "77512c820499cfac64b063e783651890afd285641925251fcf91eed96f264865",
+      "outputSha256": "fd49f07d0c9b828b8cd1bb7ff9f01a0eb8bcdea72f8d33c26ae54a533e6aae55",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2017-01-01. Start of Art. 5 of the GIPOD implementing decree of 9 December 2016, set by its Art. 9. The archive holds only this version of Art. 5. Some duties whose breach it covers started later: Arts. 9 and 12 of the GIPOD Decree entered into force on 1 June 2021 (Art. 8 of the implementing decree).",
+          "resolutionEvidence": ["p-9ecd975e8673189c934d48e0", "p-f7ea911ef6c876803c389bd2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7ea911ef6c876803c389bd2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cacec1a9-7155-4eca-8c4c-ccf579947d90",
+      "inputSha256": "4d56ce519ab2371f59fb96f2a42c0c0a18fced85aa19cabe5dca29ce4a7d1673",
+      "outputSha256": "eddf5cb1085eb576a538edeba95e32a7d541520bad897a6000e7cc63f272a98b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2017-01-01. Start of Art. 5 of the GIPOD implementing decree of 9 December 2016, set by its Art. 9. The archive holds only this version of Art. 5. Art. 16 of the GIPOD Decree, on the fine itself, is archived only in its version of 10 May 2021.",
+          "resolutionEvidence": ["p-9ecd975e8673189c934d48e0", "p-f7ea911ef6c876803c389bd2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ecd975e8673189c934d48e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7ea911ef6c876803c389bd2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d2b4122e-4a56-47cb-88d0-902e90da5bdb",
+      "inputSha256": "0e551cc442bb9838a65cdbaeebf5dce0eff3a444a87f110cf87734c53aa4d422",
+      "outputSha256": "818119b71679eaa0fef34ce3dd4bc25eaa42c49c93ef4762a390c553fb0ec801",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2022-11-13. Latest start among the parts this record states: the exceptions in Arts. 3/1, 3/4 and 3/6 of the GIPOD implementing decree of 9 December 2016. The fine itself, Art. 16 of the GIPOD Decree of 4 April 2014, has its present version since 10 May 2021, and Art. 5 of the implementing decree applies from 1 January 2017.",
+          "resolutionEvidence": [
+            "p-9124e3d03ffe1aaa5b927841",
+            "p-cb7df2ba234f5c50c9c3969c",
+            "p-f4485e513dc3cafe28391e6d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9124e3d03ffe1aaa5b927841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7df2ba234f5c50c9c3969c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4485e513dc3cafe28391e6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e73145bd-8fe0-4d7b-9c44-3a22b20687c2",
+      "inputSha256": "354e835e95d35bf2fe1b540cc5b096bd32f3df8fb17c7b31d06b47971909e8c3",
+      "outputSha256": "d1e94b3f29f9548dcc6b95ee8cad9d3a7a10356d1aee6ebc5bd61f986d97cd9b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-07-23. Latest start among the parts this record states: Arts. 3 and 8 § 5 of the GIPOD Decree of 4 April 2014 in their versions of 23 July 2026. The duty itself, Art. 9/3, fourth paragraph, has its present version since 1 January 2022.",
+          "resolutionEvidence": [
+            "p-99f3481021252dffe47169d6",
+            "p-6db8908ee5b05f887ebb5b51",
+            "p-1c8c431b2d38c28b946ed7bd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8c431b2d38c28b946ed7bd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f9cec5b0-5ad8-4681-aaee-022bd4e5f6a7",
+      "inputSha256": "c4e94c53ea899569f7b793c6ef705e3bd5322274165d5fd89eafb6294881ed0a",
+      "outputSha256": "c4e32f414eca3f1fea4e57a1eef88673db1d0d3371ea4eb0d8fcdfc1612816b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2022-09-01. Start of the Codex Vlaanderen version of Art. 7.9.2/0 of the Energy Order of 19 November 2010. The conditions in Art. 7.9.2/0/1 have their present version since 2 January 2022. An earlier wording may have applied before. The rule covers only homes acquired by inheritance or gift from 1 January 2021 to 31 December 2022, but it still matters for running loans.",
+          "resolutionEvidence": [
+            "p-f9cec5b05ad8d6811aee022b",
+            "p-bc7d68d911463f477a2418e6",
+            "p-cf445c85783899851a888001"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9cec5b05ad8d6811aee022b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc7d68d911463f477a2418e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf445c85783899851a888001",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fb285b2c-3574-4bed-a872-14eec54696c1",
+      "inputSha256": "62268a308304291052e65c273b21dde94a0faee353cafdc69b675605f03321ff",
+      "outputSha256": "7b310be0d0b29ecd52480572f9750f4706b42277a8999823bd2babff6dad496f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2021-08-13. Start of the Codex Vlaanderen version of Arts. 7.6.2, 7.6.3 and 7.6.4 of the Energy Order of 19 November 2010. Art. 7.6.1 has its present version since 31 August 2020. An earlier wording may have applied before. The rules for applications filed before 13 August 2021 are not verified.",
+          "resolutionEvidence": [
+            "p-748597dc7674d9b6163404bf",
+            "p-759878b865dc8db7c23eb41e",
+            "p-d6b14946d87ca6856d7e5e7d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-748597dc7674d9b6163404bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-759878b865dc8db7c23eb41e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b14946d87ca6856d7e5e7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461",
+      "inputSha256": "6935c44c28beada8c2dca4c0b7145e2248d0f0e25fad68093fd5c0e9b71469f9",
+      "outputSha256": "c4855de6b85f2551de0d57d0feb51a575b9a6311ae6cf2c998efcd9b34e47fad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2026-07-20. Latest start among the parts this record states: the exceptions and definitions in Arts. 1.1.1, 9.1.17, 9.1.20, 9.1.22 to 9.1.24 and 9.1.30 of the Energy Order of 19 November 2010 in their versions of 20 July 2026. The main rule, Art. 9.1.15, has its present version since 1 January 2021, so it already applied before with exceptions whose older text is not archived.",
+          "resolutionEvidence": [
+            "p-d6b6c7e2cea067d78e571d59",
+            "p-8e9d81d8ca86855053b497fa",
+            "p-6dacdbcb13c083f40cd39c3c",
+            "p-2a1fd55609c7df725d968b04",
+            "p-0a1ee4ad800e1e551cfa4c48"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6b6c7e2cea067d78e571d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d81d8ca86855053b497fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dacdbcb13c083f40cd39c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ffb708ce-fe48-483e-b9d1-c824323f996f",
+      "inputSha256": "b68e2ccfe7b84bbf84c8ab7f5236c60d4be6a29197b0835a7c3fb53cba690909",
+      "outputSha256": "d2a38faa457faf325e9c402cac61d01e6f6067d9e4ea9ea37717d9b3173053a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2021-06-07. Start of the Codex Vlaanderen version of Art. 6.2/3.1 of the Energy Order of 19 November 2010. The exception in Art. 6.2/3.9 has its present version since 17 August 2019. An earlier wording may have applied before.",
+          "resolutionEvidence": [
+            "p-a06a986db7a9d962551d406e",
+            "p-540e0d6393a737e5f0f406c3",
+            "p-fd036a002dc25f85d10f86db"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a06a986db7a9d962551d406e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540e0d6393a737e5f0f406c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd036a002dc25f85d10f86db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ffd6353d-e799-4525-a826-e03746455450",
+      "inputSha256": "85beba2cebb37ae7fb289de671c5d0bb0bce309690082b20658b56274cc5f042",
+      "outputSha256": "44e5e80787c6c798eddb020ffb6dbda8d5dcca843324bd2e4751d75b7e2da032",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "applicationFrom 2027-01-01. Future rule: start of the version of Art. 6.4.1/6 of the Energy Order of 19 November 2010 from 1 January 2027, the date Art. 69 of the Decree of 29 May 2026 sets for its Arts. 17 and 18. According to the record the quoted words are the same in the version before, so the restriction already applies until then (lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1). Art. 66 keeps the older text for certain applications made before 1 January 2027.",
+          "resolutionEvidence": [
+            "p-db54228601a030646c1d5822",
+            "p-af3bdf0dcf39ffa497ece9d5",
+            "p-1ba85ef08a11d2f6708239f4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db54228601a030646c1d5822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-7a4b08b7-44b3-491d-9818-7db4cbd254d4 and validate.history fr-0d559002-d89b-49f8-a83d-20cfffc2cbbd",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}
