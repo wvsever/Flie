@@ -1,0 +1,155 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T09:42:18Z",
+  "executorCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+  "requestCommit": "2217738cfc52494bb2b53c7db1ba84f470444b5d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 7787010665,
+   "processPeakRssBytes": 809558016,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 7787010545,
+   "waitedChildCpuNanoseconds": 1625254000,
+   "waitedChildPeakRssBytes": 809558016
+  },
+  "runAttempt": "1",
+  "runId": "51557809026",
+  "startedAt": "2026-12-24T09:42:08Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-e1b1caa4-2151-44e0-a27e-4f62d2cfb054",
+ "requestSha256": "480bbd5c3c65d07f0ca19d7687b43d09355351d6511b38dea673412ba5f8368f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "b43d5f7a8c15f4f77e729e1591b5c6db87d1b2096e3724335c9d49d8d3265877",
+   "digestVersion": "2",
+   "executorCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+   "mainCommit": "20ee02a0698d842403edfbfb8eaebe507c23b270",
+   "propositionDigests": {
+    "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf": "4a758122a894c9bcee4fd23865e4c591bbd75da26077dda5b67ce5a31ec75c80"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "e80ec9042b0cb4e588f83c1741a2a0172232e151981d9639068e110736e1ab6e",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 752622393c7e; main is 20ee02a0698d",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "0f2d9c9956aa1887b89aec0d1fa3790c08ccaaa5a7e4726bb33ad35e63fd106e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0f2d9c9956aa; this record has 4a758122a894",
+      "propositionId": "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4a758122a894c9bcee4fd23865e4c591bbd75da26077dda5b67ce5a31ec75c80",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-32a956e5f9a96d92793b5555",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
