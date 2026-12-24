@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-973e21e792e1823a20c73f21",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "625fe0f89e60cbc03e9f17b758199e39c822191c",
+  "startedAt": "2026-12-24T11:44:27Z",
+  "completedAt": "2026-12-24T11:56:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    }
+  ],
+  "assigned": [
+    "lk-981ff420-40eb-4599-8f7f-ba902eda61a9",
+    "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+    "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+    "lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-981ff420-40eb-4599-8f7f-ba902eda61a9",
+      "inputSha256": "dc8ad9d1a672e8a724fcd11f8e59cf43d2f4157a8b12fd4f906673ea61c199aa",
+      "outputSha256": "e49f2c420d0021ef48fde9563407d749e8c7aee8f2b2d00128772ca817821765",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] Art. 24 says the public transport, waste collection and emergency services are warned 'gelijktijdig met het stadsbestuur' of the actual start date of the works and of its consequences; the condition only says they are also notified five working days before, without the content (actual start date and consequences) or the simultaneity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ],
+          "proposedCorrection": "Add that the services are warned at the same time as the City of the actual start date of the works and of its consequences.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in the continuation of art. 24 (p-85da86c78ed141e59baf6f88): the services are warned 'gelijktijdig met het stadsbestuur ... van de werkelijke begindatum van de werken evenals van de gevolgen hiervan'. Condition 3 and the title now state that they are warned at the same time as the City of the actual start date and its consequences; quotation added as e13.",
+          "resolutionEvidence": [
+            "p-85da86c78ed141e59baf6f88",
+            "p-21bb3846f13cf40bf6396722"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-21bb3846f13cf40bf6396722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85da86c78ed141e59baf6f88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8d52e3674027e8ae6009c51",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+      "inputSha256": "3a2abc71115fba1de0e4269301ee438004c67445b0cffaa47a13c2d08299c96e",
+      "outputSha256": "3fecdc876f17324605bc59ff946ff8586553c7460c01e3883c985837895474a6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e9",
+            "e10",
+            "e16",
+            "e17"
+          ],
+          "explanation": "[Opus a f1] The record joins independently amendable duties of art. 26 with different triggers, addressees and terms: the residents' letter at the latest 7 calendar days before the start where mobility or accessibility of streets is affected (Ghent supplementary provision); direct contact with operators of shops, catering, businesses or community facilities at the latest 5 calendar days before the start where their access, permitted terraces or utility supply is affected; written information to residents at least 48 hours before the start for category 1, 2 and specific works (art. 26.2); a digital copy of that letter to the City before the start; and a site board with the client's name, phone, start and expected end date. Each has its own trigger or consequence and can change separately, and the corpus already holds the parallel category 3 duties of art. 26.3 as separate records (cf8911aa, 2d02afc8, de8ffefa).",
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) content and 7-calendar-day residents' letter for works affecting mobility/accessibility (Ghent supplementary provision, applicable to category 1, 2 and specific works by the 26.2 Ghent provision unless the permit or prior agreements provide otherwise); (2) 5-calendar-day direct contact with operators; (3) 48-hour written residents' information with its listed content for category 1, 2 and specific works and the digital copy to the City; (4) site board for category 1, 2 and specific works. State the art. 26.3 exception for urgent and isolated category 3 works and the art. 26.4 refusal/postponement/stop power in each, or once in a linked record.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 26 (Ghent supplementary provision, p-7683de519c08418c654d433f and p-ebf7f2dbc7f56f0ed74e3fbf; art. 26.2, p-ebf7f2dbc7f56f0ed74e3fbf and p-f76a9bcdf6b63d95926d69d0; art. 26.4, p-4976ed2df784129f371f56a6). Split into six successors, one duty each, following reviewer b's finer split, which the text supports (the additional later-phase letter and the copy to the City have their own trigger or recipient): content of the communication and 7-calendar-day residents' letter (lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983); 5-calendar-day direct contact with operators (lk-b97aac9b-0b3a-4475-a405-465d6950aea5); additional residents' letter for later-phase works (lk-24e0abe9-6295-4d0b-8295-3597a4c846fa); 48-hour written information of art. 26.2 with its listed content (lk-b327aeee-cb07-4981-9b7f-9283695613de); digital copy of that letter to the City before the start (lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b); site board of art. 26.2 (lk-be938796-19a7-4539-9dd1-2d3179a6f183). The successors of the supplementary provision state the art. 26.3 adapted-rules carve-out for urgent and category 3 works not part of a wider project, the art. 26.2 proviso (permit or prior agreements may provide otherwise) and the City's refusal/stop power; the 26.2 successors state the art. 26.4 postponement or stop power or the power to urge placing the boards where the text ties them. Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-7683de519c08418c654d433f",
+            "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "p-f76a9bcdf6b63d95926d69d0",
+            "p-4976ed2df784129f371f56a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins several independently amendable duties of art. 26 with different triggers, recipients and sources (Ghent supplementary provision versus Code text of art. 26.2): (a) the residents' letter at the latest 7 calendar days before works that affect mobility or accessibility of streets; (b) direct contact with operators of shops, catering, businesses, community facilities or terraces at the latest 5 calendar days before, or where utility supply is interrupted; (c) the extra residents' letter for later-phase connections; (d) for category 1, 2 and specific works the written information to residents at least 48 hours before the start; (e) the digital copy of that letter to the City before the start; and (f) a site board with client name, phone number, start date and expected end date. Each has its own actor-recipient, trigger and consequence, and the site board is not an information duty to residents at all. The protocol requires a separate record for each distinct trigger or independently amendable consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "e9",
+            "e10",
+            "e16",
+            "e17"
+          ],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) content and timing of the Ghent residents' communication with the 7-calendar-day letter for works affecting mobility or accessibility (supplementary provision, with the art. 26.2 derogation that permits or prior agreements may provide otherwise and the art. 26.3 adapted rules for urgent and stand-alone category 3 works); (2) the 5-calendar-day direct contact with operators; (3) the extra residents' letter for later-phase works; (4) art. 26.2 48-hour written information for category 1, 2 and specific works with its listed contents; (5) the digital copy to the City; (6) the art. 26.2 site board. Keep the refusal or stop power (supplementary provision and art. 26.4) as a limitation or its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983, lk-b97aac9b-0b3a-4475-a405-465d6950aea5, lk-24e0abe9-6295-4d0b-8295-3597a4c846fa, lk-b327aeee-cb07-4981-9b7f-9283695613de, lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b, lk-be938796-19a7-4539-9dd1-2d3179a6f183.",
+          "resolutionEvidence": [
+            "p-7683de519c08418c654d433f",
+            "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "p-f76a9bcdf6b63d95926d69d0",
+            "p-4976ed2df784129f371f56a6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983",
+        "lk-b97aac9b-0b3a-4475-a405-465d6950aea5",
+        "lk-24e0abe9-6295-4d0b-8295-3597a4c846fa",
+        "lk-b327aeee-cb07-4981-9b7f-9283695613de",
+        "lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b",
+        "lk-be938796-19a7-4539-9dd1-2d3179a6f183"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983, lk-b97aac9b-0b3a-4475-a405-465d6950aea5, lk-24e0abe9-6295-4d0b-8295-3597a4c846fa, lk-b327aeee-cb07-4981-9b7f-9283695613de, lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b, lk-be938796-19a7-4539-9dd1-2d3179a6f183; original kept as SPLIT. No typed edges to this record exist in the corpus; lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272 and lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d (unassigned, not edited) name it in condition text as the home of the general art. 26 rules."
+    },
+    {
+      "propositionId": "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+      "inputSha256": "e99ac8fba312d00d2db1739d5708f4b531b756410323420d77bd212df7046752",
+      "outputSha256": "6c07b0053940eecf971592223aae3fb6253340516c7964fb08777a3651649089",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e15",
+            "e16"
+          ],
+          "explanation": "[Opus a f1] Art. 34.1 lists separate hindrance-reduction measures and the record states five of them as one obligation: permanent pedestrian access to homes and shops (fill or pedestrian bridge), an intact protected footpath along the route, garage access interrupted as briefly as possible and restored at the end of each day, trench filling and re-paving following laying with a 250 m maximum open trench without express City permission, and the pre-weekend/holiday rule (all trenches and pits filled to paving level and less than 50 m left to re-pave in built-up areas, with its own urgent-works and technical-reasons exceptions). These have different triggers (continuous, end of each day, before a weekend or holiday of at least two calendar days), different quantities and exceptions, and different modality (the 250 m and weekend rules are firm limits, the others measures to be taken into account, as the limitation itself notes); each is independently amendable.",
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) pedestrian access to homes and shops and an intact, protected footpath along the route (with the protection between footpath, site and street); (2) garage entrances interrupted as briefly as possible and access restored at the end of each day unless otherwise agreed; (3) trench filling and re-paving as close as possible to laying, with no more than 250 m open trench without express City permission; (4) the pre-weekend/holiday filling and under-50 m re-paving rule with the urgent-works exception and the technical-reasons exception tied to it. Keep the art. 34.3 enforcement and art. 66 § 4 reference as limitations.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 34.1 (p-011d392986bdc83267611a47, p-11fb3f72bd9ff76763bc360c, p-89bbb28ec197e9f88cdaf21e). Both reviewers proposed the same four-way split, which the text supports: pedestrian access to homes and shops and the intact protected footpath, with the protection between footpath, site and street (lk-07b8be04-244b-4277-978e-f6ef746dc662); garage access interrupted as briefly as possible and restored at the end of each day unless otherwise agreed (lk-f85e1298-aa48-4d9e-a227-cb8e20119743); trench filling and re-paving following laying with the 250 m open-trench limit unless expressly allowed (lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd); the rules before a weekend or holiday of at least two calendar days with the urgent-works carve-out and the technical-reasons exception (lk-a245d8cd-51e6-4b17-a622-b6d68af48d81). Each successor keeps the 'rekening houden met' framing, the art. 34.3 enforcement and the art. 66 § 4 annual-authorisation reference as limitations; the technical-reasons exception stays tied to the weekend rules with its wider reach unknown. Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-011d392986bdc83267611a47",
+            "p-11fb3f72bd9ff76763bc360c",
+            "p-89bbb28ec197e9f88cdaf21e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins five separately listed measures of art. 34.1 with different triggers and exceptions: permanent pedestrian access to homes and shops via filled trench or pedestrian bridge; an intact protected footpath along the route; garage access interrupted as briefly as possible and restored at the end of each day unless agreed otherwise; trench filling and re-paving closely after laying with the 250 m open-trench limit unless the City expressly allows more; and the rules before a weekend or holiday of at least two calendar days (all trenches and pits filled to paving level; inside built-up areas less than 50 m left to re-pave, with signalling), which alone carry the urgent-works carve-out and the technical-reasons exception. The weekend/holiday rule has its own trigger and exceptions, and the 250 m limit has its own permission route, so they are independently amendable requirements that need their own records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e15",
+            "e16"
+          ],
+          "proposedCorrection": "Keep this record as SPLIT history and create successors: (1) permanent pedestrian access to homes and shops and the intact protected footpath along the route; (2) garage access interrupted as briefly as possible and restored at the end of each day unless agreed otherwise; (3) filling and re-paving following laying closely with the 250 m open-trench limit unless expressly allowed by the City; (4) before a weekend or holiday period of at least two calendar days, trenches and pits filled to paving level and, inside built-up areas, less than 50 m left to re-pave with signalling, with the urgent-works carve-out for the re-paving rule and the technical-reasons exception in consultation with the City's contact person (scope beyond the weekend rules kept unknown). Keep the art. 34.1 'rekening houden met' framing and the art. 34.3 enforcement in each successor's limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-07b8be04-244b-4277-978e-f6ef746dc662, lk-f85e1298-aa48-4d9e-a227-cb8e20119743, lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd, lk-a245d8cd-51e6-4b17-a622-b6d68af48d81.",
+          "resolutionEvidence": [
+            "p-011d392986bdc83267611a47",
+            "p-11fb3f72bd9ff76763bc360c",
+            "p-89bbb28ec197e9f88cdaf21e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28cec38bca482112ca74ff2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d969d5facbffdab07e45ea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ecfa17794aec7337e7f871",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-07b8be04-244b-4277-978e-f6ef746dc662",
+        "lk-f85e1298-aa48-4d9e-a227-cb8e20119743",
+        "lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd",
+        "lk-a245d8cd-51e6-4b17-a622-b6d68af48d81"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-07b8be04-244b-4277-978e-f6ef746dc662, lk-f85e1298-aa48-4d9e-a227-cb8e20119743, lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd, lk-a245d8cd-51e6-4b17-a622-b6d68af48d81; original kept as SPLIT. No typed edges or text references to this record exist in other records."
+    },
+    {
+      "propositionId": "lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75",
+      "inputSha256": "dbb3e5a3068dae19a8557e8860efe01434644879f248f50323df3af7bb70b96f",
+      "outputSha256": "1f9ef684ce00493c7e04a3bea7fed9f560115d5e112808c6b2dd7f42b34c64b3",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus a f1] The limitation points to lk-3429a2d5 for the mayor's art. 10 power to impose execution outside normal working hours, but lk-3429a2d5 is now a SPLIT history record; that power is stated in its active successor lk-fa7495b8.",
+          "proposedCorrection": "Refer to lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 instead of lk-3429a2d5-47c0-4e63-b348-be7c61595bf6.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6 is SPLIT; its ACTIVE successor lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 states the mayor's art. 10 power (last paragraph). Limitation 5 now points to lk-fa7495b8 and names it as a successor of the split record.",
+          "resolutionEvidence": [
+            "p-b285d69e351670c4c9e74b50"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus b f1] The improvement note says the mayor's power under art. 10 of the works police regulation to impose execution outside normal working hours is stated in lk-3429a2d5-47c0-4e63-b348-be7c61595bf6, but that record is now SPLIT history; the ACTIVE successor stating that power is lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point the cross-reference to lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 (art. 10, last paragraph).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6 is SPLIT; its ACTIVE successor lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 states the mayor's art. 10 power (last paragraph). Limitation 5 now points to lk-fa7495b8 and names it as a successor of the split record.",
+          "resolutionEvidence": [
+            "p-b285d69e351670c4c9e74b50"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. 29 ends with 'De Stad Gent kan voor specifieke situaties ook specifieke uren voor uitvoering van de werken opleggen'; the record states the restrict/extend power of the Ghent supplementary provision but not this power to impose specific hours for specific situations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the City's power condition that it may also impose specific execution hours for specific situations.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified: art. 29 ends 'De Stad Gent kan voor specifieke situaties ook specifieke uren voor uitvoering van de werken opleggen.' (p-f30c9f7623d98a431c8ad1e4). The City's power condition and the title now include it; quotation added as e12.",
+          "resolutionEvidence": [
+            "p-f30c9f7623d98a431c8ad1e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30c9f7623d98a431c8ad1e4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9492 propositions, no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9492 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-eb45a324-4291-4ada-833f-5c8c7c0902c9; validate.history fr-4eedbcb6-6c2d-4f32-a4ab-72281ad086a6",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true for 14 records; no ERROR diagnostics"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scr-claude-w25-imp-lp-973e21e792e1823a20c73f21/result",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Successor records: lk-af5874ec-2555-4a6b-9dcd-179269958290 -> lk-0c88a6c3-8a8f-46d2-87a5-fdc0a8721983, lk-b97aac9b-0b3a-4475-a405-465d6950aea5, lk-24e0abe9-6295-4d0b-8295-3597a4c846fa, lk-b327aeee-cb07-4981-9b7f-9283695613de, lk-59a629d1-5f6d-4613-bdb1-65d5926eb08b, lk-be938796-19a7-4539-9dd1-2d3179a6f183; lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba -> lk-07b8be04-244b-4277-978e-f6ef746dc662, lk-f85e1298-aa48-4d9e-a227-cb8e20119743, lk-929f719b-1b9a-4ecc-bcfc-35832c6c0dbd, lk-a245d8cd-51e6-4b17-a622-b6d68af48d81. No typed edges to either split original; text references to lk-af5874ec-2555-4a6b-9dcd-179269958290 in unassigned lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272, lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d (not edited). No twin defects found."
+}
