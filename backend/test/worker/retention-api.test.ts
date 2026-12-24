@@ -238,11 +238,16 @@ describe('nightly time-record sweep', () => {
         env.DB.prepare(
           "INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata) VALUES (?, ?, 'agency-invoice.line-added', 'agency-invoice-line', ?, ?, '{}')",
         ).bind(crypto.randomUUID(), DEMO.admin, id, at),
+        env.DB.prepare(
+          "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, ?, 'own', 420, ?)",
+        ).bind(id, ROBIN, monday, at),
       ]),
     ]);
     await setYears(admin, 1);
     await runMaintenance();
 
+    expect(await count('travel_days', 'id = ?', oldLine)).toBe(0);
+    expect(await count('travel_days', 'id = ?', keptLine)).toBe(1);
     expect(await count('agency_invoice_lines', 'id = ?', oldLine)).toBe(0);
     expect(await count('agency_invoice_lines', 'id = ?', keptLine)).toBe(1);
     expect(await count('audit_events', 'resource_id = ?', oldLine)).toBe(0);
@@ -250,7 +255,10 @@ describe('nightly time-record sweep', () => {
     const sweep = await env.DB.prepare(
       "SELECT metadata FROM audit_events WHERE action = 'retention.sweep'",
     ).first<{ metadata: string }>();
-    expect(JSON.parse(sweep?.metadata ?? '{}')).toMatchObject({ agencyInvoiceLines: 1 });
+    expect(JSON.parse(sweep?.metadata ?? '{}')).toMatchObject({
+      agencyInvoiceLines: 1,
+      travelDays: 1,
+    });
   });
 
   it('never deletes a week that is not approved, nor anything after it', async () => {

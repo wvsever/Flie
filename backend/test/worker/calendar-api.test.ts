@@ -16,6 +16,8 @@ interface Entry {
   startsOn: string;
   endsOn: string;
   origin?: string;
+  worksiteId?: string;
+  region?: string;
 }
 interface PlanShift {
   id: string;
@@ -281,5 +283,90 @@ describe('days off on Today', () => {
     });
     expect(schedule.daysOff).toEqual([withoutOrigin(rest), withoutOrigin(holiday)]);
     expect(JSON.stringify(schedule)).not.toContain(ORIGIN);
+  });
+});
+
+// ADR 0033 amendment of 23 December 2026 (migration 0125).
+describe('a day off of one site or region', () => {
+  const list = async () =>
+    json<{ entries: Entry[]; siteEntries: Entry[] }>(
+      await call(`/api/v1/calendar?from=${restDay()}&to=${restDay()}`, { cookie: admin }),
+    );
+
+  it('is listed apart from the company days off and replays with its scope', async () => {
+    const company = entry();
+    const site = entry({ name: 'Site closed', worksiteId: HARBOUR });
+    const region = entry({ name: 'Region closed', region: 'wallonia' });
+    expect((await post('/calendar/entries', { entries: [company, site, region] })).status).toBe(
+      201,
+    );
+    const listed = await list();
+    expect(listed.entries).toEqual([company]);
+    expect(listed.siteEntries).toHaveLength(2);
+    expect(listed.siteEntries).toEqual(expect.arrayContaining([site, region]));
+    const week = await json<{ calendar: Entry[]; siteCalendar: Entry[] }>(
+      await call(`/api/v1/plan?from=${restDay()}&to=${restDay()}`, { cookie: admin }),
+    );
+    expect(week.calendar).toEqual([company]);
+    expect(week.siteCalendar).toHaveLength(2);
+
+    expect((await post('/calendar/entries', { entries: [site] })).status).toBe(201);
+    const withoutSite = { ...site, worksiteId: null };
+    expect(await reason(await post('/calendar/entries', { entries: [withoutSite] }))).toBe(
+      'mutation-reused',
+    );
+  });
+
+  it('refuses an unknown site or region, and both together', async () => {
+    const problem = async (overrides: Partial<Entry>) => {
+      const response = await post('/calendar/entries', { entries: [entry(), entry(overrides)] });
+      expect(response.status).toBe(422);
+      const { field, reason: why } = await json<{ field: string; reason: string }>(response);
+      return [field, why];
+    };
+    expect(await problem({ worksiteId: crypto.randomUUID() })).toEqual([
+      'entries[1].worksiteId',
+      'unknown',
+    ]);
+    expect(await problem({ worksiteId: 'harbour' })).toEqual(['entries[1].worksiteId', 'uuid']);
+    expect(await problem({ region: 'atlantis' })).toEqual(['entries[1].region', 'unknown']);
+    expect(await problem({ worksiteId: HARBOUR, region: 'flanders' })).toEqual([
+      'entries[1].region',
+      'one-scope',
+    ]);
+    expect(await list()).toEqual({ entries: [], siteEntries: [] });
+  });
+
+  it('keeps a reason only for a shift at a site the day off reaches', async () => {
+    const why = 'Urgent repair (test)';
+    const planned = async (startsAt: string, endsAt: string) => {
+      const response = await post('/plan/shifts', shift({ startsAt, endsAt, dayOffReason: why }));
+      expect(response.status, await response.clone().text()).toBe(201);
+      return (await json<{ shift: PlanShift }>(response)).shift.dayOffReason;
+    };
+    await env.DB.prepare('UPDATE worksites SET region = NULL WHERE id = ?').bind(HARBOUR).run();
+    const region = entry({ region: 'flanders' });
+    expect((await post('/calendar/entries', { entries: [region] })).status).toBe(201);
+    // The site's region is not recorded, so the region's day off does not reach it.
+    expect(await planned('05:00', '06:00')).toBeNull();
+    await env.DB.prepare("UPDATE worksites SET region = 'brussels' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    expect(await planned('06:00', '07:00')).toBeNull();
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    expect(await planned('07:00', '08:00')).toBe(why);
+  });
+
+  it('is not a company day off for a worker', async () => {
+    const robin = await signIn(DEMO.employee);
+    expect(
+      (await post('/calendar/entries', { entries: [entry({ worksiteId: HARBOUR })] })).status,
+    ).toBe(201);
+    const schedule = await json<{ daysOff: Entry[] }>(
+      await call('/api/v1/me/schedule', { cookie: robin }),
+    );
+    expect(schedule.daysOff).toEqual([]);
   });
 });
