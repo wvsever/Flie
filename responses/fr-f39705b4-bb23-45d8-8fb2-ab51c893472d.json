@@ -1,0 +1,570 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T01:06:27Z",
+  "executorCommit": "ee22c7d9d2736c244249d4459c530e94af246613",
+  "requestCommit": "f4990a6c158fa75aceaaa5f1849680d68d96733b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 489544521,
+   "processPeakRssBytes": 778539008,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 489544762,
+   "waitedChildCpuNanoseconds": 4289000,
+   "waitedChildPeakRssBytes": 778539008
+  },
+  "runAttempt": "1",
+  "runId": "51478966642",
+  "startedAt": "2026-12-24T01:06:27Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-f39705b4-bb23-45d8-8fb2-ab51c893472d",
+ "requestSha256": "1d2e128f5933e3fde9fb389dedd7d3d073eec55216e57c4eb4f92e5e42bac308",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "b99f60081b6a06d19f9be3843d08fa3cdd62e640f335b67ad76f4501407f9fad",
+   "digestVersion": "2",
+   "executorCommit": "ee22c7d9d2736c244249d4459c530e94af246613",
+   "mainCommit": "ee22c7d9d2736c244249d4459c530e94af246613",
+   "propositionDigests": {
+    "lk-66714027-7f80-4cd2-945d-b04826de9e10": "659400ce3237e68275db6881a7db50171b2fbd87503a267362442ae98db2bec4",
+    "lk-7809be0b-4986-464f-ac4a-bcc279b400ca": "d5c13b2c2973dd323451dd55c515db0cbf5d302d65392ee28a152258e6501213",
+    "lk-c55d8418-e48e-475c-a095-feb18a8ac2e2": "94a1f6a3a77e34d7c30f5b8626101fed83ff99e8bc6ed74cd0c1a129adcac3ba",
+    "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9": "626b9bf2abe08258553809af033fb15bab3c2677f2beccc1fd5fb19d6ae8248b",
+    "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c": "41f32932b3cc7034048481072100fdc1990b7344f57ff50d60f9eafd155abe99",
+    "lk-ffd44207-075e-4225-85eb-2c519d82b381": "1f86813c4ed2cc8de7e85b91eafc7f2c51751ceb045fcca6f5ffdae8c7c72d8e"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "4a1a7a2ca7283611731bd8c63df4b2cab74351b5330fef69c6d18c2771e09327",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "eb21d9218592ef9d657f3eaadfce8a978950d6869b15e5c9fce10fec9a198d53"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1ffb200abb82bf8e507cc36c15bd2f6f4cdcdba89c4da46ec1fa40f17b8d7f29",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1ffb200abb82; this record has d5c13b2c2973",
+      "propositionId": "lk-7809be0b-4986-464f-ac4a-bcc279b400ca",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d5c13b2c2973dd323451dd55c515db0cbf5d302d65392ee28a152258e6501213",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3f6401a0afbb1fb4270d4e06",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3f6401a0afbb1fb4270d4e06",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8c3f8bee1a54d24470a2503d",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8c3f8bee1a54d24470a2503d",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8c3f8bee1a54d24470a2503d",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-515e720f7f4f9fc6d97859a3",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8c3f8bee1a54d24470a2503d",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7809be0b-4986-464f-ac4a-bcc279b400ca",
+    "valid": true
+   },
+   {
+    "currentDigest": "0fcf0a5c1ccb679cd0f57977080404d54be71ca7b7041a57ac89e22332a969a9",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0fcf0a5c1ccb; this record has 94a1f6a3a77e",
+      "propositionId": "lk-c55d8418-e48e-475c-a095-feb18a8ac2e2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "94a1f6a3a77e34d7c30f5b8626101fed83ff99e8bc6ed74cd0c1a129adcac3ba",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-89dd4f980dffb05748376fcb",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-89dd4f980dffb05748376fcb",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-89dd4f980dffb05748376fcb",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-89dd4f980dffb05748376fcb",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-18982cf9c145b3edc33bfa04",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-18982cf9c145b3edc33bfa04",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9bdf5f20376c001a03a4afce",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-388f82c6f62020a408995c50",
+      "sourceId": "health-insurance-royal-decree-1996-07-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-89dd4f980dffb05748376fcb",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-388f82c6f62020a408995c50",
+      "sourceId": "health-insurance-royal-decree-1996-07-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-18982cf9c145b3edc33bfa04",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-9bdf5f20376c001a03a4afce",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c55d8418-e48e-475c-a095-feb18a8ac2e2",
+    "valid": true
+   },
+   {
+    "currentDigest": "098f1043cb4630b40766d1d3c27143abe0c6ca1dd087084f4aa813f1e6cda8f0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 098f1043cb46; this record has 659400ce3237",
+      "propositionId": "lk-66714027-7f80-4cd2-945d-b04826de9e10",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "659400ce3237e68275db6881a7db50171b2fbd87503a267362442ae98db2bec4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-896712f6a138c9561dd43683",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-896712f6a138c9561dd43683",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-896712f6a138c9561dd43683",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-66714027-7f80-4cd2-945d-b04826de9e10",
+    "valid": true
+   },
+   {
+    "currentDigest": "d0ff7940457d2f3adffe1017f40432db340b3a7273dc764b85ba0dcfde051c08",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d0ff7940457d; this record has 1f86813c4ed2",
+      "propositionId": "lk-ffd44207-075e-4225-85eb-2c519d82b381",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1f86813c4ed2cc8de7e85b91eafc7f2c51751ceb045fcca6f5ffdae8c7c72d8e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-45625552f7df22d516941265",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-45625552f7df22d516941265",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ef00b64a8c9a60772b1f4775",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8be670a9a4bfd16086a6af7f",
+      "sourceId": "employment-contracts-act-1978",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ffd44207-075e-4225-85eb-2c519d82b381",
+    "valid": true
+   },
+   {
+    "currentDigest": "4b6f3608091fd7291633e6d08cfa520981e11c824992641ef3331fb188d01ee3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 4b6f3608091f; this record has 41f32932b3cc",
+      "propositionId": "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "41f32932b3cc7034048481072100fdc1990b7344f57ff50d60f9eafd155abe99",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1b994f21f1c9887cb802b504",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1b994f21f1c9887cb802b504",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-44ecc03c887f0a7defe74706",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-44ecc03c887f0a7defe74706",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-44ecc03c887f0a7defe74706",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1b994f21f1c9887cb802b504",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1b994f21f1c9887cb802b504",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-44ecc03c887f0a7defe74706",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-35f3e7f1003edaec5652d066",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c",
+    "valid": true
+   },
+   {
+    "currentDigest": "199394643aa6187fa654e3ed2cbaad92c6eb05fd88df9077358125cf08cee83e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 199394643aa6; this record has 626b9bf2abe0",
+      "propositionId": "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "626b9bf2abe08258553809af033fb15bab3c2677f2beccc1fd5fb19d6ae8248b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1dba838aa51da8aac7c180d1",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1dba838aa51da8aac7c180d1",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-77612cd457f3cdae436b6fdf",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-77612cd457f3cdae436b6fdf",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-7969b13e5276744cd56138c7",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7969b13e5276744cd56138c7",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7969b13e5276744cd56138c7",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-77612cd457f3cdae436b6fdf",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d5e68ef60a65925295f74e91",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d5e68ef60a65925295f74e91",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 6,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 6,
+   "valid": 6
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
