@@ -9815,6 +9815,23 @@ paths:
                         statementReceived: { type: boolean }
                         documentsSettled:
                           { type: boolean, description: Complete or reported missing. }
+                  starts:
+                    type: array
+                    description: >-
+                      Administrators only (BC11, ADR 0032 amendment of 24 December 2026): the open sites in Belgium with a
+                      recorded region and a permit, whose first planned day in the draft is after today and at most 60 days
+                      ahead. Which notice is due by when is worked out in the browser, as advice.
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, region, firstOn, permits]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        region: { type: string, enum: [flanders, brussels, wallonia] }
+                        firstOn: { type: string, format: date }
+                        permits:
+                          type: array
+                          items: { $ref: '#/components/schemas/SitePermit' }
                   pipelineWorks:
                     type: array
                     description: >-

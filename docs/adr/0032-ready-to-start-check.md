@@ -184,3 +184,16 @@ Accepted by the agent on 7 December 2026 with the [ADR 0046 amendment of 7 Decem
 ## Note, 23 December 2026: direct subcontractors in Flanders
 
 While the company's choice is on, `GET /ready-check` also returns `chainChecks` to administrators, and the check adds one open question per direct subcontractor with no day recorded for its statement or documents. The [ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-23-december-2026-the-flemish-chain-check-as-a-company-choice) owns the detail; the owner accepted it.
+
+## Amendment, 24 December 2026: one countdown of the notices before a start
+
+Built from the extension of [BC11](../belgian-construction-plan.md#ticket-bc11) that the owner accepted on 6 December 2026 ([D-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776](../decisions-details.md#d-afb0994f-6af7-4eb8-9c6f-ca0cb7db2776)); the choices below were accepted by the agent.
+
+- **What it reads.** `GET /ready-check` also returns `starts`, to administrators only: the open sites in Belgium with a recorded region and at least one permit, whose first planned day in the draft is after today and at most 60 days ahead, with no shift there before today. The browser works out the terms from the permit dates of [ADR 0036](0036-site-permits.md). No new record type and no migration.
+- **Which terms.** Only those already read and recorded in [regional permits and road works](../regulations-details.md): Flanders, entered in GIPOD four weeks before; Brussels, the notice on site and the start letter eight days before; Wallonia, the start letter fifteen days before and the notice before the opening (shown as due the day before). The days are calendar days, which can only be too early, never too late, compared with a count that skips the first day.
+- **No applicability is decided.** A planning permit has no kind of its own, so the Brussels and Walloon lines show for a permit of kind *other* and say "if … is a planning permit". The GIPOD line shows for a road closure or signalling permit, or for another kind of permit on which something about GIPOD is recorded, and names the works the four weeks hold for.
+- **Late, due or done.** Each line reads "was due by", "due by" or "done on". **Done today** writes today's date on the permit through the existing `PATCH /site-permits/{id}`, with its version check and audit; another day is typed on the site page.
+- **Shown for the office only,** on the Plan page's check, also when nobody is planned that day. It is not counted among the gaps and open questions, blocks no planning and sends nothing.
+- **What stays where it is.** The phone call to pipeline operators and the Flemish chain check remain items of the same check, because they do not hang on a site's first planned day in the same way. GIPOD's sixty-day project request is not counted down: it depends on facts Flie does not record.
+- **Limits.** A site planned further ahead than 60 days, with no region or with no permit recorded, shows nothing. The [BC12](../belgian-construction-plan.md#ticket-bc12) calendar is not used, because none of these terms is in working days.
+- **Not validated** by a specialist; the Dutch and French texts need a native speaker's review.

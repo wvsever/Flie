@@ -99,6 +99,7 @@ describe('SiteSnags', () => {
       'Accept',
     );
     expect(button('Mark fixed')).toBeTruthy();
+    expect(root.textContent).not.toContain('ten-year insurance');
   });
 
   it('offers accepting and reopening to a manager', async () => {
@@ -146,5 +147,11 @@ describe('SiteSnags', () => {
     expect(root.querySelector('.snag-handover')?.textContent).toContain(
       '1 open, 0 fixed and waiting for acceptance, 1 accepted.',
     );
+
+    // For administrators, beside the list and never on the print (ADR 0040, 24 December 2026).
+    fixture.componentRef.setInput('admin', true);
+    fixture.detectChanges();
+    expect(root.textContent).toContain('ten-year insurance excludes defects');
+    expect(root.querySelector('.snag-handover')?.textContent).not.toContain('insurance');
   });
 });

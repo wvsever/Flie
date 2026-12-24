@@ -517,10 +517,15 @@ test('Kevin Vermeulen sees who and what is not ready to start', async ({ page })
   await expect(section).toContainText(
     'zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat',
   );
+  // BC11: Schuur Waver starts in a few weeks, with neither Walloon notice recorded yet.
+  const letter = section.locator('[data-notice="wallonia-letter"]');
+  await expect(letter).toContainText('Schuur Waver');
+  await expect(letter).toContainText('Uiterlijk op');
+  await expect(section.locator('[data-notice="wallonia-notice"]')).toContainText('Uiterlijk op');
   // The plan has working days only; check the next one of today and tomorrow.
   const day = workday(1) ? 1 : workday(0) ? 0 : null;
   test.skip(day === null, 'Neither today nor tomorrow is a working day.');
-  if (day === 0) await section.getByRole('button', { name: 'Vandaag' }).click();
+  if (day === 0) await section.getByRole('button', { name: 'Vandaag', exact: true }).click();
   // Appartementen Mechelen has no declaration of works: a gap, with the site page to record it.
   const mechelen = section
     .getByRole('listitem')

@@ -545,6 +545,63 @@ describe('the ready-to-start check reads the ground works planned that day', () 
     expect((await read(employee)).status).toBe(403);
   });
 
+  // ADR 0032 amendment of 24 December 2026: the countdown of notices before a site starts.
+  it('gives the office the coming starts with their permits, and a supervisor none', async () => {
+    const start = addDays(today(), 20);
+    const shiftOn = (worksiteId: string, date: string) =>
+      post('/plan/shifts', {
+        id: crypto.randomUUID(),
+        workerId: ROBIN,
+        worksiteId,
+        date,
+        startsAt: '07:00',
+        endsAt: '12:00',
+      });
+    const starts = async (cookie = admin) =>
+      (await json<{ starts?: Record<string, unknown>[] }>(await read(cookie))).starts;
+    expect((await shiftOn(SITE.harbour, start)).status).toBe(201);
+    expect((await shiftOn(SITE.harbour, addDays(start, 1))).status).toBe(201);
+    const permit = await post('/site-permits', {
+      id: crypto.randomUUID(),
+      worksiteId: SITE.harbour,
+      kind: 'other',
+      label: 'Planning permit (synthetic)',
+      authority: null,
+      reference: null,
+      validFrom: today(),
+      validUntil: addDays(today(), 90),
+      conditions: null,
+    });
+    expect(permit.status, await permit.clone().text()).toBe(201);
+
+    // Without a recorded region no regional term applies.
+    await env.DB.prepare('UPDATE worksites SET region = NULL WHERE id = ?')
+      .bind(SITE.harbour)
+      .run();
+    expect(await starts()).toEqual([]);
+    await env.DB.prepare("UPDATE worksites SET region = 'wallonia' WHERE id = ?")
+      .bind(SITE.harbour)
+      .run();
+    expect(await starts()).toMatchObject([
+      {
+        worksiteId: SITE.harbour,
+        region: 'wallonia',
+        firstOn: start,
+        permits: [{ kind: 'other', startLetterSentOn: null }],
+      },
+    ]);
+    // The rest of the check stays about the day itself.
+    expect((await json<Answer>(await read(admin))).permits).toEqual([]);
+    await publish();
+    expect(await starts(supervisor)).toBeUndefined();
+
+    // Someone was planned there before: the site has already started.
+    await env.DB.prepare('UPDATE shifts SET shift_date = ? WHERE shift_date = ?')
+      .bind(addDays(today(), -30), addDays(start, 1))
+      .run();
+    expect(await starts()).toEqual([]);
+  });
+
   // ADR 0090: near a transport pipeline, from the checked day to two weeks later.
   it('gives the coming orders near a transport pipeline in scope, as steps and never days', async () => {
     const near = { nearPipeline: true, operatorsNotifiedOn: addDays(today(), -20) };

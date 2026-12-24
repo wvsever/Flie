@@ -23,6 +23,8 @@
  * works, in the same scope, with their site's region and whether a plans-received day is
  * recorded; never the day, the KLIP reference or a finding. Of the orders near a transport
  * pipeline planned in the two weeks from that day (ADR 0090), which steps have a day recorded.
+ * An administrator also gets the sites whose first planned day is still ahead, with their permits,
+ * for the countdown of notices before a start (amendment of 24 December 2026).
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import {
@@ -161,6 +163,22 @@ export interface ReadyGroundWorks {
 /** Three working days, whatever weekends and public holidays fall between them (ADR 0090). */
 export const PIPELINE_LOOKAHEAD_DAYS = 14;
 
+/** The longest term read is four weeks; a month more, so a line shows before it is due. */
+export const START_LOOKAHEAD_DAYS = 60;
+
+/**
+ * An open site in Belgium with a recorded region, first planned after today, with the permits
+ * recorded for it. The browser works out which notice is due by when, as advice.
+ */
+export interface ComingStart {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly region: SiteRegion;
+  /** The first day anyone is planned there in the draft; nobody was planned before it. */
+  readonly firstOn: string;
+  readonly permits: readonly SitePermit[];
+}
+
 /** A planned site's coordination facts as the check reads them (BC23, ADR 0046 amendment). */
 export interface ReadyCoordination {
   readonly worksiteId: string;
@@ -223,6 +241,8 @@ export interface ReadyCheckAnswer {
   readonly pipelineWorks: readonly PipelineWorks[];
   /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
   readonly coordination: readonly ReadyCoordination[];
+  /** Administrators only: the coming starts with a permit recorded, soonest first. */
+  readonly starts?: readonly ComingStart[];
   /** Administrators only: the abroad days and stays, from `from` on (ADR 0048 amendments). */
   readonly abroad?: AbroadAnswer;
 }
@@ -369,6 +389,7 @@ export async function readyCheckInputs(
   let unpublished = false;
   /** A supervisor's own sites that day; null for an administrator, who sees every site. */
   let scope: ReadonlySet<string> | null = null;
+  let starts: readonly ComingStart[] | null = null;
   if (admin) {
     const [draft, [latest], upcoming] = await Promise.all([
       deps.planning.shiftsBetween(date, date),
@@ -378,6 +399,7 @@ export async function readyCheckInputs(
     shifts = draft;
     const published = latest?.shifts.filter((shift) => shift.date >= first) ?? [];
     unpublished = diffShifts(published, upcoming).length > 0;
+    starts = await comingStarts(deps, upcoming, first);
   } else {
     const [[latest], supervised] = await Promise.all([
       deps.planning.latestRevisions(1),
@@ -581,8 +603,48 @@ export async function readyCheckInputs(
       noticeSentOn: facts.noticeSentOn,
       coordinatorAppointedOn: facts.coordinatorAppointedOn,
     })),
+    ...(starts === null ? {} : { starts }),
     ...(abroad === null ? {} : { abroad }),
   });
+}
+
+/** The sites that start within START_LOOKAHEAD_DAYS and have a permit recorded. */
+async function comingStarts(
+  deps: ReadyCheckDeps,
+  upcoming: readonly PlannedShift[],
+  first: LocalDate,
+): Promise<ComingStart[]> {
+  const until = addDays(first, START_LOOKAHEAD_DAYS);
+  const firstOn = new Map<string, string>();
+  for (const shift of upcoming) {
+    const known = firstOn.get(shift.worksiteId);
+    if (known === undefined || shift.date < known) firstOn.set(shift.worksiteId, shift.date);
+  }
+  const ahead = [...firstOn].filter(([, day]) => day > first && day <= until).map(([id]) => id);
+  if (ahead.length === 0) return [];
+  const started = new Set(await deps.planning.sitesPlannedBefore(ahead, first));
+  const fresh = ahead.filter((id) => !started.has(id));
+  if (fresh.length === 0) return [];
+  const [sites, permits] = await Promise.all([
+    deps.store.listWorksites(fresh),
+    deps.permits.list(fresh),
+  ]);
+  return sites
+    .flatMap((site): ComingStart[] => {
+      const own = permits.filter((permit) => permit.worksiteId === site.id);
+      if (site.state !== 'active' || site.country !== HOME_COUNTRY) return [];
+      if (site.region === null || own.length === 0) return [];
+      return [
+        {
+          worksiteId: site.id,
+          worksiteLabel: site.label,
+          region: site.region,
+          firstOn: firstOn.get(site.id) ?? first,
+          permits: own,
+        },
+      ];
+    })
+    .sort((a, b) => a.firstOn.localeCompare(b.firstOn) || a.worksiteId.localeCompare(b.worksiteId));
 }
 
 async function openChainChecks(

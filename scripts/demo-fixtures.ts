@@ -240,6 +240,8 @@ export interface DemoText {
    * A site in a Dutch town and two of the company's own workers planned there (BC28, ADR 0048);
    * an invented street with an example postcode, and invented names.
    */
+  /** A Walloon site that starts in a few weeks (BC11). */
+  readonly comingSite: { readonly label: string; readonly address: string };
   readonly abroad: {
     readonly site: string;
     readonly address: string;
@@ -551,6 +553,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       prevention: 'Externe dienst (verzonnen): preventie@example.invalid',
       workRulesPlace: 'Op kantoor en in de werfkeet.',
     },
+    comingSite: {
+      label: 'Schuur Waver (demo)',
+      address: 'Voorbeeldstraat 7, 1300 Waver',
+    },
     abroad: {
       site: 'Werf Breda (demo, Nederland)',
       address: 'Voorbeeldstraat 1, 4811 Breda, Nederland',
@@ -796,6 +802,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       boxPlace: 'Dans chaque camionnette, derrière le siège du conducteur, et dans la baraque.',
       prevention: 'Service externe (inventé) : prevention@example.invalid',
       workRulesPlace: 'Au bureau et dans la baraque de chantier.',
+    },
+    comingSite: {
+      label: 'Grange Wavre (démo)',
+      address: 'Rue de l’Exemple 7, 1300 Wavre',
     },
     abroad: {
       site: 'Chantier Breda (démo, Pays-Bas)',

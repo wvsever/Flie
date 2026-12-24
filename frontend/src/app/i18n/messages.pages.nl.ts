@@ -2495,6 +2495,19 @@ export const pagesNl: PageMessages = {
     'Vink elke werkgever aan die een uitzendkantoor is. Zijn werknemers staan onder Medewerkers met het uitzendkantoor als werkgever en de gedateerde tewerkstelling.',
   'agency.noEmployers':
     'Er zijn nog geen andere werkgevers. Voeg het uitzendkantoor toe onder Medewerkers.',
+  'agency.limits': 'Voor je uitzendkrachten vraagt',
+  'agency.limits.unemployment':
+    'Bij tijdelijke werkloosheid door gebrek aan werk of slecht weer mogen uitzendkrachten het werk niet doen dat je tijdelijk werkloze arbeiders normaal doen (wet van 24 juli 1987, art. 1, § 2, 1°; cao PC 124 van 4 december 2014, art. 12).',
+  'agency.limits.dismissal':
+    'Tot 6 maanden na een collectief ontslag mag de onderneming geen uitzendkrachten inzetten (cao, art. 12).',
+  'agency.limits.former':
+    'Wie je onderneming in de 12 maanden voor de aanvraag heeft ontslagen, mag niet als uitzendkracht terugkomen (cao, art. 13).',
+  'agency.limits.length':
+    'Een contract voor één dag is niet toegestaan. Bij een tijdelijke vermeerdering van werk mag een uitzendkracht hoogstens 6 maanden blijven, en een onderneming met meer dan 10 arbeiders mag hoogstens 10% van de werkbare mandagen van vorig jaar gebruiken (cao, art. 10 en 11).',
+  'agency.limits.user':
+    'Zolang een uitzendkracht bij je werkt, staat je onderneming in voor de arbeidsregels op de werkplek, zoals arbeidsduur, feestdagen en arbeidsreglement (wet van 24 juli 1987, art. 19).',
+  'agency.limits.source':
+    'Herinneringen voor de bouw (PC 124), geen controles: Flie houdt niet bij waarom je een uitzendkracht vraagt. Of de cao na 2015 is gewijzigd, is niet nagegaan. Niet gevalideerd door een specialist.',
   'agency.notes':
     'Flie bewaart de referentie van de factuur en de uren die je typt, nooit een kopie van de factuur. Facturen ontvangen via Peppol komt later. Officiële aanwezigheidsregistraties voor een uitzendkracht gebruiken het nummer dat onder Officiële nummers voor het uitzendkantoor staat; vraag je adviseur of de jouwe het uitzendkantoor moeten vermelden. In de bouw (PC 124) moet de gebruiker erop toezien dat de uitzendkracht een veiligheidspas kan voorleggen voor een veiligheidsopleiding van ten minste 16 uur, behoudens uitzondering (cao PC 124 van 4 december 2014, art. 3). Een AI-lezing, geen juridisch advies.',
   'agency.noTime': 'Geen tijd geregistreerd',
@@ -3242,6 +3255,8 @@ export const pagesNl: PageMessages = {
   'snags.photos': "Foto's",
   'snags.since': 'sinds {date}',
   'snags.summary': '{open} open, {fixed} hersteld en te aanvaarden, {accepted} aanvaard.',
+  'snags.knownDefects':
+    'De verplichte tienjarige verzekering sluit gebreken uit die zichtbaar zijn of die de verzekerde kent bij de voorlopige oplevering (wet van 31 mei 2017, art. 3, 5°). Bewaar de lijst die je die dag afdrukt. Flie trekt er geen juridisch besluit uit. Niet gevalideerd door een specialist.',
   'snags.noLegal':
     'Een lijst die in Flie wordt bijgehouden voor de oplevering. Het is geen formele aanvaarding van de werken.',
   'snags.state.open': 'Open',
@@ -4066,6 +4081,23 @@ export const pagesNl: PageMessages = {
   'ready.next': 'Volgende stap: {action}.',
   'ready.readyWorkers': 'Klaar: {names}.',
   'ready.readySites': 'Werven klaar: {names}.',
+  'startNotices.title': 'Meldingen voor een werf start',
+  'startNotices.hint':
+    'Voor werven waarvan de eerste geplande dag binnen 60 dagen valt. De laatste dag is geteld in kalenderdagen terug vanaf die eerste dag in de planning, en schuift dus mee met de planning. Flie verstuurt niets en beslist niet of de melding voor uw werken geldt. Niet gevalideerd door een specialist.',
+  'startNotices.due': 'Uiterlijk op {date}',
+  'startNotices.late': 'Moest uiterlijk op {date}',
+  'startNotices.doneOn': 'Gedaan op {date}',
+  'startNotices.done': 'Vandaag gedaan',
+  'startNotices.rule.gipod-entered':
+    'voer de werken in GIPOD in, voor “{permit}”. Start gepland op {start}. Vier weken vooraf, voor werken van meer dan een dag die een rijstrook innemen of een straat afsluiten, of die meer dan 3 m² of 10 meter weg openleggen (besluit van 9 december 2016, art. 3/1 en 3/4). Kleinere of dringende grondwerken hebben kortere termijnen, de grootste langere.',
+  'startNotices.rule.brussels-notice':
+    'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen voor de opening van de werf (besluit van 8 september 2011, art. 4).',
+  'startNotices.rule.brussels-letter':
+    'verstuur de startbrief aangetekend, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen vooraf (BWRO, art. 194/2).',
+  'startNotices.rule.wallonia-letter':
+    'de vergunninghouder meldt de start aan de gemeente en de gemachtigde ambtenaar, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Vijftien dagen vooraf (CoDT, art. D.IV.71).',
+  'startNotices.rule.wallonia-notice':
+    'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Voor de opening van de werf (CoDT, art. D.IV.70).',
   'ready.noClaim':
     'Flie controleert alleen wat hier is ingevuld. Het controleert niets bij een overheidsdienst en zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat. Of een aangifte van werken nodig is, staat op de pagina Verplichtingen; deze controle toont het nog niet.',
   'ready.openSite': 'De werf openen',
@@ -5873,6 +5905,38 @@ export const pagesNl: PageMessages = {
   'invoices.hint':
     'Maak facturen en creditnota’s voor je klanten op basis van goedgekeurde uren, geboekt materiaal, aanvaarde werkbonnen en offertelijnen, en vordering op de contractwaarde. Flie drukt ze af en maakt een CSV voor je boekhouding; het verstuurt niets.',
   'invoices.list': 'Facturen en creditnota’s',
+  'priceRevision.title': 'Prijsherziening berekenen',
+  'priceRevision.hint':
+    'Bereken een herziene prijs met de formule uit uw contract. U vult de gewichten en de indexwaarden in; Flie heeft er zelf geen en bewaart niets op deze pagina.',
+  'priceRevision.contract': 'Uit uw contract',
+  'priceRevision.formula':
+    'Herziene prijs = prijs × (gewicht lonen × S nu / S bij ondertekening + gewicht materialen × I nu / I bij ondertekening + het deel dat niet wordt herzien)',
+  'priceRevision.amount': 'Te herziene prijs, zonder btw (€)',
+  'priceRevision.wageWeight': 'Gewicht lonen (bijvoorbeeld 0,4; 0 als lonen niet worden herzien)',
+  'priceRevision.wageStart': 'Loonindex S bij ondertekening',
+  'priceRevision.wageNow': 'Loonindex S bij de herziening',
+  'priceRevision.materialWeight':
+    'Gewicht materialen (bijvoorbeeld 0,4; 0 als materialen niet worden herzien)',
+  'priceRevision.materialStart': 'Materiaalindex I bij ondertekening',
+  'priceRevision.materialNow': 'Materiaalindex I bij de herziening',
+  'priceRevision.invalid':
+    'Vul een positief getal in, met hoogstens vijf decimalen, of twee voor de prijs.',
+  'priceRevision.result': 'Herziene prijs',
+  'priceRevision.revised': 'Herziene prijs: {amount}, zonder btw',
+  'priceRevision.more': '{amount} meer dan de ingevulde prijs.',
+  'priceRevision.less': '{amount} minder dan de ingevulde prijs.',
+  'priceRevision.same': 'De prijs verandert niet.',
+  'priceRevision.weights': 'De twee gewichten zijn samen meer dan 1. Kijk ze na in uw contract.',
+  'priceRevision.incomplete': 'Vul de prijs, beide gewichten en de indexwaarden die meetellen in.',
+  'priceRevision.note.contract':
+    'Alleen uw contract zegt of de prijs wordt herzien, met welke formule en op welke datums. Een andere formule geeft een ander resultaat. De herziene prijs wordt één keer afgerond, op de cent; uw contract kan anders afronden.',
+  'priceRevision.note.public':
+    'Overheidsopdrachten voor werken: de opdrachtdocumenten bevatten een herzieningsclausule op basis van de uurlonen met sociale lasten en van elementen zoals materiaalprijzen. Ze is niet verplicht voor een opdracht die op minder dan € 120.000 is geraamd en ook minder dan 120 werkdagen of 180 kalenderdagen duurt (koninklijk besluit van 14 januari 2013, art. 38/7).',
+  'priceRevision.note.private':
+    'Private contracten: artikel 57 van de wet van 30 maart 1976 legt eigen regels op voor prijsherziening. Flie heeft die tekst niet gelezen en controleert ze niet.',
+  'priceRevision.note.index':
+    'De FOD Economie publiceert de indexen S en I-2021 op haar website. Dit type formule komt uit haar nota over index I-2021: een toelichting, geen wet. De berekening dekt de overschakeling van de oude index I tijdens een contract niet.',
+  'priceRevision.note.status': 'Niet gevalideerd door een specialist.',
   'invoices.none': 'Nog geen facturen.',
   'invoices.new': 'Nieuwe factuur',
   'invoices.setupFirst':

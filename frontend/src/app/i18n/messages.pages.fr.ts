@@ -2524,6 +2524,19 @@ export const pagesFr: PageMessages = {
     'Cochez chaque employeur qui est une agence d’intérim. Ses travailleurs sont enregistrés sous Travailleurs avec l’agence comme employeur et l’occupation datée.',
   'agency.noEmployers':
     'Il n’y a pas encore d’autre employeur. Ajoutez l’agence sous Travailleurs.',
+  'agency.limits': 'Avant de demander des intérimaires',
+  'agency.limits.unemployment':
+    'En cas de chômage temporaire par manque de travail ou intempéries, des intérimaires ne peuvent pas faire le travail que font normalement vos ouvriers en chômage temporaire (loi du 24 juillet 1987, art. 1er, § 2, 1° ; CCT CP 124 du 4 décembre 2014, art. 12).',
+  'agency.limits.dismissal':
+    'Pendant les 6 mois qui suivent un licenciement collectif, l’entreprise ne peut pas faire appel à des intérimaires (CCT, art. 12).',
+  'agency.limits.former':
+    'Une personne licenciée par votre entreprise dans les 12 mois avant la demande ne peut pas revenir comme intérimaire (CCT, art. 13).',
+  'agency.limits.length':
+    'Un contrat d’une seule journée n’est pas permis. Pour un surcroît temporaire de travail, un intérimaire peut rester 6 mois au maximum, et une entreprise de plus de 10 ouvriers peut utiliser au maximum 10 % des jours ouvrables de l’année précédente (CCT, art. 10 et 11).',
+  'agency.limits.user':
+    'Tant qu’un intérimaire travaille chez vous, votre entreprise répond des règles du travail sur le lieu de travail, comme la durée du travail, les jours fériés et le règlement de travail (loi du 24 juillet 1987, art. 19).',
+  'agency.limits.source':
+    'Des rappels pour la construction (CP 124), pas des contrôles : Flie n’enregistre pas pourquoi vous demandez un intérimaire. Il n’a pas été vérifié si la CCT a changé après 2015. Non validé par un spécialiste.',
   'agency.notes':
     'Flie garde la référence de la facture et les heures que vous saisissez, jamais une copie de la facture. La réception des factures via Peppol viendra plus tard. Les enregistrements officiels de présence d’un intérimaire utilisent le numéro enregistré pour l’agence sous Numéros officiels ; demandez à votre conseiller si les vôtres doivent mentionner l’agence. Dans la construction (CP 124), l’utilisateur doit veiller à ce que l’intérimaire puisse présenter un passeport de sécurité attestant une formation à la sécurité d’au moins 16 heures, sauf exception (CCT CP 124 du 4 décembre 2014, art. 3). Une lecture par une IA, pas un avis juridique.',
   'agency.noTime': 'Aucun temps enregistré',
@@ -3277,6 +3290,8 @@ export const pagesFr: PageMessages = {
   'snags.photos': 'Photos',
   'snags.since': 'depuis le {date}',
   'snags.summary': '{open} ouvertes, {fixed} levées et à accepter, {accepted} acceptées.',
+  'snags.knownDefects':
+    'L’assurance décennale obligatoire exclut les défauts visibles ou connus de l’assuré à la réception provisoire (loi du 31 mai 2017, art. 3, 5°). Gardez la liste que vous imprimez ce jour-là. Flie n’en tire aucune conclusion juridique. Non validé par un spécialiste.',
   'snags.noLegal':
     'Une liste tenue dans Flie pour la réception. Ce n’est pas une réception formelle des travaux.',
   'snags.state.open': 'Ouverte',
@@ -4103,6 +4118,23 @@ export const pagesFr: PageMessages = {
   'ready.next': 'Étape suivante : {action}.',
   'ready.readyWorkers': 'Prêts : {names}.',
   'ready.readySites': 'Chantiers prêts : {names}.',
+  'startNotices.title': 'Avis avant le début d’un chantier',
+  'startNotices.hint':
+    'Pour les chantiers dont le premier jour planifié tombe dans les 60 jours. Le dernier jour est compté en jours calendrier à rebours de ce premier jour du planning, et bouge donc avec lui. Flie n’envoie rien et ne décide pas si l’avis s’applique à vos travaux. Non validé par un spécialiste.',
+  'startNotices.due': 'Au plus tard le {date}',
+  'startNotices.late': 'Devait être fait le {date} au plus tard',
+  'startNotices.doneOn': 'Fait le {date}',
+  'startNotices.done': 'Fait aujourd’hui',
+  'startNotices.rule.gipod-entered':
+    'encodez les travaux dans GIPOD, pour « {permit} ». Début prévu le {start}. Quatre semaines avant, pour des travaux de plus d’un jour qui occupent une bande de circulation ou ferment une rue, ou qui ouvrent plus de 3 m² ou 10 mètres de voirie (arrêté du 9 décembre 2016, art. 3/1 et 3/4). Les terrassements plus petits ou urgents ont des délais plus courts, les plus grands des délais plus longs.',
+  'startNotices.rule.brussels-notice':
+    'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant l’ouverture du chantier (arrêté du 8 septembre 2011, art. 4).',
+  'startNotices.rule.brussels-letter':
+    'envoyez la lettre de début par recommandé, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant (CoBAT, art. 194/2).',
+  'startNotices.rule.wallonia-letter':
+    'le titulaire du permis avertit le collège communal et le fonctionnaire délégué du début, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Quinze jours avant (CoDT, art. D.IV.71).',
+  'startNotices.rule.wallonia-notice':
+    'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Avant l’ouverture du chantier (CoDT, art. D.IV.70).',
   'ready.noClaim':
     'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux figure sur la page Obligations ; ce contrôle ne la liste pas encore.',
   'ready.openSite': 'Ouvrir le chantier',
@@ -5929,6 +5961,40 @@ export const pagesFr: PageMessages = {
   'invoices.hint':
     'Préparez des factures et des notes de crédit pour vos clients à partir des heures approuvées, du matériel enregistré, des bons de travail et lignes de devis acceptés, et de l’avancement sur la valeur du contrat. Flie les imprime et exporte un CSV pour votre comptabilité ; il n’envoie rien.',
   'invoices.list': 'Factures et notes de crédit',
+  'priceRevision.title': 'Calculer une révision de prix',
+  'priceRevision.hint':
+    'Calculez un prix révisé avec la formule de votre contrat. Vous encodez les poids et les valeurs des indices ; Flie n’en contient aucune et n’enregistre rien sur cette page.',
+  'priceRevision.contract': 'Dans votre contrat',
+  'priceRevision.formula':
+    'Prix révisé = prix × (poids des salaires × S actuel / S à la signature + poids des matériaux × I actuel / I à la signature + la partie non révisée)',
+  'priceRevision.amount': 'Prix à réviser, hors TVA (€)',
+  'priceRevision.wageWeight':
+    'Poids des salaires (par exemple 0,4 ; 0 si les salaires ne sont pas révisés)',
+  'priceRevision.wageStart': 'Indice des salaires S à la signature',
+  'priceRevision.wageNow': 'Indice des salaires S à la révision',
+  'priceRevision.materialWeight':
+    'Poids des matériaux (par exemple 0,4 ; 0 si les matériaux ne sont pas révisés)',
+  'priceRevision.materialStart': 'Indice des matériaux I à la signature',
+  'priceRevision.materialNow': 'Indice des matériaux I à la révision',
+  'priceRevision.invalid':
+    'Indiquez un nombre positif, avec cinq décimales au maximum, ou deux pour le prix.',
+  'priceRevision.result': 'Prix révisé',
+  'priceRevision.revised': 'Prix révisé : {amount}, hors TVA',
+  'priceRevision.more': '{amount} de plus que le prix indiqué.',
+  'priceRevision.less': '{amount} de moins que le prix indiqué.',
+  'priceRevision.same': 'Le prix ne change pas.',
+  'priceRevision.weights': 'Les deux poids dépassent 1 ensemble. Vérifiez-les dans votre contrat.',
+  'priceRevision.incomplete':
+    'Indiquez le prix, les deux poids et les valeurs des indices qui comptent.',
+  'priceRevision.note.contract':
+    'Seul votre contrat dit si le prix est révisé, avec quelle formule et à quelles dates. Une autre formule donne un autre résultat. Le prix révisé est arrondi une seule fois, au cent ; votre contrat peut arrondir autrement.',
+  'priceRevision.note.public':
+    'Marchés publics de travaux : les documents du marché contiennent une clause de révision fondée sur les salaires horaires avec charges sociales et sur des éléments comme le prix des matériaux. Elle n’est pas obligatoire pour un marché estimé à moins de 120 000 € qui dure aussi moins de 120 jours ouvrables ou 180 jours de calendrier (arrêté royal du 14 janvier 2013, art. 38/7).',
+  'priceRevision.note.private':
+    'Contrats privés : l’article 57 de la loi du 30 mars 1976 fixe ses propres règles pour la révision des prix. Flie n’a pas lu ce texte et ne les vérifie pas.',
+  'priceRevision.note.index':
+    'Le SPF Économie publie les indices S et I-2021 sur son site. Ce type de formule vient de sa note sur l’indice I-2021 : une explication, pas une loi. Le calcul ne couvre pas le passage de l’ancien indice I pendant un contrat.',
+  'priceRevision.note.status': 'Non validé par un spécialiste.',
   'invoices.none': 'Pas encore de factures.',
   'invoices.new': 'Nouvelle facture',
   'invoices.setupFirst':

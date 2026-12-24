@@ -21,6 +21,7 @@ import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
 import { confirmStartBy } from './ground-works-notes';
 import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
+import type { ComingStart } from './start-notices-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 import { shiftDays } from '../shared/today';
 import {
@@ -294,6 +295,8 @@ export interface ReadyCheckAnswer {
   readonly chainChecks?: readonly ReadyChainCheck[];
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
+  /** Administrators only: the coming starts, for the countdown of notices (BC11, ADR 0032). */
+  readonly starts?: readonly ComingStart[];
   /** Administrators only (BC28, ADR 0048 amendment): days planned or worked abroad. */
   readonly abroad?: AbroadAnswer;
 }

@@ -2454,6 +2454,19 @@ export const pagesEn = {
   'agency.whichHint':
     'Tick each employer that is a temporary work agency. Its workers are recorded under the agency as employer, with the dated engagement, on Workers.',
   'agency.noEmployers': 'There are no other employers yet. Add the agency on Workers.',
+  'agency.limits': 'Before you ask for agency workers',
+  'agency.limits.unemployment':
+    'During temporary unemployment for lack of work or bad weather, agency workers may not do the work your workers on temporary unemployment normally do (Act of 24 July 1987, art. 1, § 2, 1°; PC 124 agreement of 4 December 2014, art. 12).',
+  'agency.limits.dismissal':
+    'For 6 months after a collective dismissal, the company may not use agency workers (agreement, art. 12).',
+  'agency.limits.former':
+    'Someone your company dismissed in the 12 months before the request may not come back as an agency worker (agreement, art. 13).',
+  'agency.limits.length':
+    'A contract for a single day is not allowed. For a temporary increase in work, one agency worker may stay at most 6 months, and a company with more than 10 workers may use at most 10% of last year’s workable days (agreement, arts. 10 and 11).',
+  'agency.limits.user':
+    'While an agency worker works for you, your company answers for the labour rules at the workplace, such as working time, public holidays and work rules (Act of 24 July 1987, art. 19).',
+  'agency.limits.source':
+    'Reminders for construction (PC 124), not checks: Flie does not record why you ask for an agency worker. Whether the agreement changed after 2015 was not verified. Not validated by a specialist.',
   'agency.notes':
     'Flie keeps the invoice’s reference and the hours you type, never a copy of the invoice. Receiving invoices over Peppol comes later. Official attendance registrations for an agency worker use the number recorded for the agency under Official numbers; ask your adviser whether yours should name the agency. In construction (PC 124) the user company must see that an agency worker can show a safety pass for at least 16 hours of safety training, unless an exception applies (PC 124 agreement of 4 December 2014, art. 3). An AI reading, not legal advice.',
   'agency.noTime': 'No time recorded',
@@ -3190,6 +3203,8 @@ export const pagesEn = {
   'snags.photos': 'Photos',
   'snags.since': 'since {date}',
   'snags.summary': '{open} open, {fixed} fixed and waiting for acceptance, {accepted} accepted.',
+  'snags.knownDefects':
+    'The mandatory ten-year insurance excludes defects that are visible or that the insured knows of at provisional acceptance (Act of 31 May 2017, art. 3, 5°). Keep the list you print that day. Flie draws no legal conclusion from it. Not validated by a specialist.',
   'snags.noLegal':
     'A list kept in Flie for the handover. It is not a formal acceptance of the works.',
   'snags.state.open': 'Open',
@@ -4000,6 +4015,23 @@ export const pagesEn = {
   'ready.next': 'Next: {action}.',
   'ready.readyWorkers': 'Ready: {names}.',
   'ready.readySites': 'Sites ready: {names}.',
+  'startNotices.title': 'Notices before a site starts',
+  'startNotices.hint':
+    'For sites whose first planned day is within 60 days. The last day is counted in calendar days back from that first day in the plan, so it moves when the plan moves. Flie sends nothing and does not decide whether the notice applies to your works. Not validated by a specialist.',
+  'startNotices.due': 'Due by {date}',
+  'startNotices.late': 'Was due by {date}',
+  'startNotices.doneOn': 'Done on {date}',
+  'startNotices.done': 'Done today',
+  'startNotices.rule.gipod-entered':
+    'enter the works in GIPOD, for “{permit}”. Start planned on {start}. Four weeks before, for works of more than a day that take up a lane or close a street, or that open up more than 3 m² or 10 metres of road (government decree of 9 December 2016, arts. 3/1 and 3/4). Smaller or urgent ground works have shorter terms, the largest ones longer.',
+  'startNotices.rule.brussels-notice':
+    'post the notice on site, if “{permit}” is an urban planning permit. Start planned on {start}. At least eight days before the site opens (government decree of 8 September 2011, art. 4).',
+  'startNotices.rule.brussels-letter':
+    'send the start letter by registered post, if “{permit}” is an urban planning permit. Start planned on {start}. At least eight days before (COBAT, art. 194/2).',
+  'startNotices.rule.wallonia-letter':
+    'the permit holder notifies the municipality and the delegated official of the start, if “{permit}” is a planning permit. Start planned on {start}. Fifteen days before (CoDT, art. D.IV.71).',
+  'startNotices.rule.wallonia-notice':
+    'post the notice on site, if “{permit}” is a planning permit. Start planned on {start}. Before the site opens (CoDT, art. D.IV.70).',
   'ready.noClaim':
     'Flie checks only what is recorded here. It does not check with any government service and never says that a declaration, Limosa notification or Dimona exists. Whether a declaration of works is required is shown on the Obligations page; this check does not list it yet.',
   'ready.openSite': 'Open the site',
@@ -5770,6 +5802,38 @@ export const pagesEn = {
   'invoices.hint':
     'Draft invoices and credit notes for your customers from approved hours, booked material, accepted work orders and quotation lines, and progress on the contract value. Flie prints them and exports a CSV for your accounting; it sends nothing.',
   'invoices.list': 'Invoices and credit notes',
+  'priceRevision.title': 'Price revision calculator',
+  'priceRevision.hint':
+    'Work out a revised price from the formula in your contract. You type the weights and the index values; Flie holds none and saves nothing on this page.',
+  'priceRevision.contract': 'From your contract',
+  'priceRevision.formula':
+    'Revised price = price × (wage weight × S now / S at signing + material weight × I now / I at signing + the part that is not revised)',
+  'priceRevision.amount': 'Price to revise, excluding VAT (€)',
+  'priceRevision.wageWeight': 'Wage weight (for example 0.4; 0 if wages are not revised)',
+  'priceRevision.wageStart': 'Wage index S at signing',
+  'priceRevision.wageNow': 'Wage index S at the revision',
+  'priceRevision.materialWeight':
+    'Material weight (for example 0.4; 0 if materials are not revised)',
+  'priceRevision.materialStart': 'Material index I at signing',
+  'priceRevision.materialNow': 'Material index I at the revision',
+  'priceRevision.invalid':
+    'Type a positive number, with at most five decimals, or two for the price.',
+  'priceRevision.result': 'Revised price',
+  'priceRevision.revised': 'Revised price: {amount}, excluding VAT',
+  'priceRevision.more': '{amount} more than the price you typed.',
+  'priceRevision.less': '{amount} less than the price you typed.',
+  'priceRevision.same': 'The price does not change.',
+  'priceRevision.weights': 'The two weights together are more than 1. Check them in your contract.',
+  'priceRevision.incomplete': 'Fill in the price, both weights and the index values that count.',
+  'priceRevision.note.contract':
+    'Only your contract says whether the price is revised, with which formula and on which dates. Another formula gives another result. The revised price is rounded once, to the cent; your contract may round differently.',
+  'priceRevision.note.public':
+    'Public works: the contract documents contain a revision clause based on hourly wages with social charges and on elements such as material prices. It is not mandatory for a contract estimated below €120,000 that also takes less than 120 working days or 180 calendar days (royal decree of 14 January 2013, art. 38/7).',
+  'priceRevision.note.private':
+    'Private contracts: article 57 of the Act of 30 March 1976 sets its own rules for price revision. Flie has not read that text and does not check them.',
+  'priceRevision.note.index':
+    'The FPS Economy publishes the indices S and I-2021 on its website. This type of formula comes from its guide on index I-2021, which is guidance, not law. The calculator does not cover the switch from the old index I during a contract.',
+  'priceRevision.note.status': 'Not validated by a specialist.',
   'invoices.none': 'No invoices yet.',
   'invoices.new': 'New invoice',
   'invoices.setupFirst':
