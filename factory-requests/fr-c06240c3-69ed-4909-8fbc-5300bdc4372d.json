@@ -1,0 +1,1195 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-c06240c3-69ed-4909-8fbc-5300bdc4372d",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1309,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-93e5e283ac4c523105902666",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+      "startedAt": "2026-12-24T02:17:31Z",
+      "completedAt": "2026-12-24T02:17:31Z",
+      "assigned": [
+        "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+        "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+        "lk-d044b157-f963-4566-9f66-8510587dee8e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+          "inputSha256": "2a4b32d5c6d14b7acd27f2a5a98ee47799eae1d9583e1117e3dad42192d48d9b",
+          "outputSha256": "3cd3198f1a18b98128dffd909d2af226d1388e8b4f0fcf71c160d148e11027c5",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "No sourced start date was recorded, so default search does not show the record.",
+              "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+              "resolutionEvidence": [
+                "p-68efc980ccdd8f47e947b07b"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68efc980ccdd8f47e947b07b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+          "inputSha256": "29d671870a4558e629dc26e6ddce2ff2760807e2a8ea338e0eaf221e6f19ae2b",
+          "outputSha256": "ae63868bcf54edb0737a18de89c0363224f081210ac5950a93152639c9acb8cc",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "No sourced start date was recorded, so default search does not show the record.",
+              "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+              "resolutionEvidence": [
+                "p-68efc980ccdd8f47e947b07b"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68efc980ccdd8f47e947b07b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-d044b157-f963-4566-9f66-8510587dee8e",
+          "inputSha256": "c57e66cd00334a0fdbad39ba2f13247f088a87fbb6610f0bb352545008d13077",
+          "outputSha256": "73f369253b28a56f0c70e40629b2448e5181c3c2096ef60dfdb2611b8321944d",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "No sourced start date was recorded, so default search does not show the record.",
+              "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+              "resolutionEvidence": [
+                "p-68efc980ccdd8f47e947b07b"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68efc980ccdd8f47e947b07b",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-8d1c572d-4a58-4ca4-a76b-9b54ce2f3a44 and validate.history fr-7bf77680-3f4c-41ed-8084-563dad2fad86",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Dates were derived by script from the entry-into-force notes and clauses of the archived texts and read through by the improver. Each date needs one independent review."
+    },
+    "propositions": {
+      "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+        "kind": "obligation",
+        "title": "Art. 30quinquies (future): register removal activities before start in RSZ's system, with principal, workplace and subcontractor data",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Alvorens de activiteiten, bedoeld in "
+          },
+          {
+            "id": "e2",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "door middel van een registratiesysteem dat beschikbaar is op de portaalsite van de sociale zekerheid, aan voormelde Rijksdienst alle juiste inlichtingen verstrekken"
+          },
+          {
+            "id": "e3",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De aannemer stelt voornoemde Rijksdienst in kennis van de datum van begin en einde van de werken."
+          },
+          {
+            "id": "e4",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wanneer het gaat om een in de Kruispuntbank van ondernemingen geregistreerde entiteit, zijn KBO-nummer;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het adres van de plaats van waaruit de verhuisactiviteiten worden uitgevoerd of diens GPS-co"
+          },
+          {
+            "id": "e6",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De registratie van gegevens bedoeld in deze paragraaf heeft tot doel de veiligheid van de natuurlijke personen te verbeteren, zwartwerk en sociale fraude te bestrijden en de correcte toepassing van de hoofdelijke aansprakelijkheid en de inhouding op facturen bedoeld in de paragrafen 2 tot 6 van dit artikel, evenals de aanwezigheidsregistratie."
+          },
+          {
+            "id": "e7",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "met een maximale bewaartermijn die "
+          },
+          {
+            "id": "e8",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "n jaar na de verjaring van alle vorderingen die tot de bevoegdheid van de verwerkingsverantwoordelijken behoren"
+          },
+          {
+            "id": "e9",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-4fb78a9c7236cf39b788a9b8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2 uitvoeringbesluiten"
+          },
+          {
+            "id": "e10",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-4fb78a9c7236cf39b788a9b8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7 januari 2025. - Koninklijk besluit tot bepaling van de datum van inwerkingtreding van de afdelingen 2, 3 en 4, van hoofdstuk 11 en artikel 178 van de wet van 15 mei 2024"
+          },
+          {
+            "id": "e11",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-cd4095fd792ea9057a7199fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "27 november 2024. - Koninklijk besluit tot bepaling van de samenstelling en de werking van het wetenschappelijk Comit"
+          },
+          {
+            "id": "e12",
+            "sourceId": "social-security-act-1969-fr",
+            "sourceSha256": "9e288f8505a6b8c31cc9399468791e4c9f52d1e45e30b1170d97e7f6a655883c",
+            "passageId": "p-ed06699d7ae481a01cdfcdba",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "<L 2024-05-15/19, art. 201, 092; En vigueur : 01-01-2027>"
+          },
+          {
+            "id": "e13",
+            "sourceId": "subcontracting-act-2024-05-15",
+            "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+            "passageId": "p-2d116f1cb6561a70e0193a9f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Hoofdstuk 12 treedt in werking op een datum bepaald door de koning door middel van een besluit overlegd in ministerraad en ten laatste op 1 januari 2027."
+          },
+          {
+            "id": "e14",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wanneer het gaat om een buitenlandse onderneming die is gevestigd in een lidstaat van de Europese Unie, het identificatienummer van het land van origine of, bij gebrek daaraan, de naam van de onderneming, zijn rechtsvorm en zijn adres;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wanneer het gaat om een particulier, natuurlijk persoon,"
+          },
+          {
+            "id": "e16",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "of, bij gebrek daaraan, naam, voornaam en adres"
+          },
+          {
+            "id": "e17",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het adres van de plaats waarnaar wordt verhuisd of de opslagplaats, bij gebrek daarvan diens GPS-co"
+          },
+          {
+            "id": "e18",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien tijdens de uitvoering van de werken andere onderaannemers tussenkomen, moet deze aannemer voorafgaandelijk de voormelde Rijksdienst hiervan verwittigen."
+          },
+          {
+            "id": "e19",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wordt geannuleerd, informeert de aannemer de Rijksdienst hiervan."
+          },
+          {
+            "id": "e20",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Daartoe moet iedere onderaannemer die op zijn beurt een beroep doet op een andere onderaannemer, voorafgaandelijk de aannemer daarvan schriftelijk in kennis stellen"
+          },
+          {
+            "id": "e21",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon"
+          },
+          {
+            "id": "e22",
+            "sourceId": "rsz-withholding-overview",
+            "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+            "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "worden tijdelijk opgeschort."
+          },
+          {
+            "id": "e23",
+            "sourceId": "rsz-withholding-overview",
+            "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+            "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Tijdelijke opschorting van bepaalde verplichtingen voor verhuisactiviteiten"
+          },
+          {
+            "id": "e24",
+            "sourceId": "rsz-ciao-employer-page",
+            "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283",
+            "passageId": "p-adde38ff67dfbc2ddda3fed0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "worden tijdelijk opgeschort."
+          },
+          {
+            "id": "e25",
+            "sourceId": "rsz-withholding-overview",
+            "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+            "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De ketenaangifte;"
+          },
+          {
+            "id": "e26",
+            "sourceId": "rsz-ciao-employer-page",
+            "sourceSha256": "d549d931c9183ef1454d1a33123ffeaf8079cdedf36851c1d678383dcdd69283",
+            "passageId": "p-adde38ff67dfbc2ddda3fed0",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De ketenaangifte;"
+          },
+          {
+            "id": "e27",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "<W 2024-05-15/19, art. 201, 092; Inwerkingtreding : 01-01-2027>"
+          }
+        ],
+        "actor": {
+          "text": "The contractor engaged by the principal for removal activities (and, for the written prior notice to the contractor, a subcontractor that itself engages another subcontractor).",
+          "evidenceIds": [
+            "e1",
+            "e20"
+          ]
+        },
+        "action": {
+          "text": "Before starting, provides RSZ through the registration system on the social security portal with the information needed to assess the works and identify the principal and subcontractors, and reports start and end dates. It also notifies RSZ beforehand when further subcontractors intervene during the works and informs RSZ when the intervention of a notified subcontractor is cancelled; a subcontractor that itself engages another subcontractor first informs the contractor in writing (art. 30quinquies, § 8, first and second paragraphs).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e18",
+            "e19",
+            "e20"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Data on the principal and on each subcontractor: for an entity registered in the Crossroads Bank for Enterprises, its KBO number; for a foreign undertaking established in a Member State of the European Union, the identification number of its country of origin or, failing that, its name, legal form and address; for a private natural person, one of the Crossroads Bank for Social Security identification numbers or, failing that, name, first name and address. Undertakings established outside the European Union are not addressed by this indent. Data on the workplace: the address of the place from which the removal activities are carried out or its GPS coordinates, and the address of the destination or storage place or, failing that, its GPS coordinates.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e14",
+              "e15",
+              "e16",
+              "e17"
+            ]
+          },
+          {
+            "text": "Context, not a condition on the contractor: the registration aims to improve safety, combat undeclared work and social fraud, and support joint liability, invoice withholding and attendance registration.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 30quinquies, § 10: the article does not apply to a principal who is a natural person having the works carried out exclusively for private purposes. Whether the contractor's § 8 registration is still due where the principal is such a person is not stated by the text (§ 8 itself lists data for a private natural person as principal); that it remains due is an inference only. See lk-66525bae-6be6-4af1-891c-6fd250d5a6a2 for § 10.",
+            "evidenceIds": [
+              "e21"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Before the activities start. Separate rule with another actor (RSZ as controller, not a duty of the contractor): RSZ keeps the personal data no longer than necessary, at most one year after all claims within the controllers' competence are time-barred (and any related amounts fully paid).",
+            "evidenceIds": [
+              "e1",
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "Entry into force: chapter 12 of the Act of 15 May 2024, which inserts art. 30quinquies (art. 201), enters into force on a date set by a royal decree deliberated in the Council of Ministers and at the latest on 1 January 2027 (art. 204). The Justel list of the Act's implementing decrees (a secondary listing, not law, archived in December 2026) names two decrees only, neither of which concerns chapter 12, and the French Justel consolidation of the Act of 27 June 1969 gives 'En vigueur : 01-01-2027' for art. 30quinquies. Unless a start decree is published before that day, art. 30quinquies applies from 1 January 2027. This is the default value under D-047877e9; RSZ guidance gives a different reading (next item).",
+            "evidenceIds": [
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "text": "Conflicting official guidance, not law and not the default: news items dated 23 October 2026 on two RSZ pages say that the execution of certain obligations for removal activities set by the Act of 15 May 2024 is temporarily suspended ('worden tijdelijk opgeschort'), naming the chain declaration (ketenaangifte), the attendance registration, the invoice withholding for social debts and the joint liability for social debts. The notice does not name art. 30quinquies, § 8; that its 'ketenaangifte' is the § 8 registration of this record is an inference. The notice cites no legal instrument, gives no end date and does not name art. 30quinquies; no act or royal decree postponing chapter 12 or amending art. 204 is archived. Under D-047877e9 the default stays the legal instrument's value (art. 30quinquies from 1 January 2027 at the latest); the RSZ reading is shown beside it, and the company decides with its own advisor which value it applies.",
+            "evidenceIds": [
+              "e22",
+              "e23",
+              "e24",
+              "e25",
+              "e26"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Justel consolidation of the Act of 27 June 1969 (text updated to 2 July 2026); the saved page replaces some characters (section sign, degree sign, accents) with placeholders. Verify the current consolidated version, later amendments and the authentic Belgian Official Gazette text before relying on it.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
+          "Art. 30quinquies is shown only as future law ('toekomstig recht'), inserted by art. 201 of the Act of 15 May 2024; Justel records entry into force on 1 January 2027, and art. 204 of that Act (now cited) puts chapter 12 into force on a date the King sets, at the latest 1 January 2027. No start decree is listed (see the follow-up of 10 December 2026); a listing cannot exclude a decree published after it was saved.",
+          "Separate from the official attendance registration for removal sites (arts. 180-199 of the Act of 15 May 2024), which was not read here.",
+          "Location data here are addresses or coordinates of sites, not worker tracking; Flie must not infer any tracking duty from it.",
+          "Overlap (initial review, Opus): lk-97ef1089-7ae4-4f10-90ef-001d107603b8 states the same § 8 duty, for the same actor, from the Act of 15 May 2024. This record was not merged into it: it carries details that record lacks (the EU-established limit of the foreign identifier, the private natural person identification, the GPS fallbacks, the § 10 exception and the purpose clause) and lk-97ef1089 lies outside this review package. The two should be reconciled in one later change; until then they are not independent confirmation of each other. Fable's atomicity finding (retention is a separate RSZ rule; the purpose clause conditions nothing) is bounded by labelling those items as such, not by moving them.",
+          "Follow-up 2026-12-10: the Justel list of implementing decrees of the Act of 15 May 2024 (social-penal-code-act-2024-05-15-implementing-decrees-list, secondary listing, not law) and the French Justel text of the Act of 27 June 1969 (social-security-act-1969-fr, legislation) were read. The list names only the royal decree of 7 January 2025 (chapter 11, sections 2 to 4, and art. 178) and the royal decree of 27 November 2024 (SIOD scientific committee); no decree sets the date of chapter 12, so the statutory latest date of 1 January 2027 applies, which the French consolidation's footnote ('En vigueur : 01-01-2027') matches. 'Start decree not read' is corrected to 'no start decree listed'; the timing claim now cites these texts. Still open: whether any royal decree implementing art. 30quinquies itself exists. Such decrees would be made under the Act of 27 June 1969, not under the Act of 15 May 2024, so this list does not show them; Justel counts 287 implementing decrees for the 1969 Act, and they are not archived. Other claims unchanged.",
+          "LR5 improvement 2026-12-12: authority conflict on legal force added (finding of the initial review). The RSZ notice of 23 October 2026 (rsz-withholding-overview, passage p-d1e19cd9b3e9dc0a6018bc3e; rsz-ciao-employer-page, passage p-adde38ff67dfbc2ddda3fed0; guidance, not law) announces a temporary suspension of the removal-activity chain declaration, attendance registration, invoice withholding for social debts and joint liability for social debts. The notice does not name art. 30quinquies, § 8; that its 'ketenaangifte' is the § 8 registration of this record is an inference. Following D-047877e9, guidance never changes the default: the statutory latest date of 1 January 2027 (art. 204) stays the default, and the suspension is shown as a second reading only, never as law or as a postponement. The conflict is recorded as row 69 of open question Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d. Re-check the Belgian Official Gazette for an instrument postponing chapter 12 before relying on either reading."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-08",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-social-security-act-1969-and-part-time-work"
+          },
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-fin-fable-37579203-d94c",
+            "propositionSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c",
+            "digestVersion": "2",
+            "sessionId": "run-fin-fable-37579203-d94c",
+            "reviewedAt": "2026-12-10T15:16:47Z",
+            "result": "docs/legal-knowledge/review/results/lp-375792035f2cfa0d87f24cd9-FINAL_REVIEW-run-fin-fable-37579203-d94c.json"
+          },
+          {
+            "reviewer": "Sonnet",
+            "reviewedOn": "2026-12-10",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/factory-pilot-2026-12-10.md#run-imp2-37579203-7df4",
+            "propositionSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c",
+            "digestVersion": "2",
+            "sessionId": "run-imp2-37579203-7df4",
+            "reviewedAt": "2026-12-10T16:25:00Z",
+            "result": "docs/legal-knowledge/review/results/lp-375792035f2cfa0d87f24cd9-IMPROVEMENT-run-imp2-37579203-7df4.json"
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2027-01-01",
+            "evidenceIds": [
+              "e27"
+            ],
+            "note": "Start of the wording quoted in this record: the latest start date that the cited texts show for the quoted parts of Art. 30quinquies. An earlier wording may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+        "kind": "obligation",
+        "title": "Art. 30quinquies (future): joint liability and debtor thresholds for removal (verhuis) activities",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-a941928d88c9945597e0278a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "activiteiten: de activiteiten bepaald in artikel 4/2, eerste, tweede en derde lid, van het koninklijk besluit van 22 januari 2010"
+          },
+          {
+            "id": "e2",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-a941928d88c9945597e0278a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "onderaannemer: eenieder, met inbegrip van de particulier"
+          },
+          {
+            "id": "e3",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-a941928d88c9945597e0278a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "vermelde activiteiten een beroep doet op een aannemer die sociale schulden heeft op het ogenblik van het afsluiten van de overeenkomst, is hoofdelijk aansprakelijk voor de betaling van de sociale schulden van zijn medecontractant."
+          },
+          {
+            "id": "e4",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-a941928d88c9945597e0278a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De hoofdelijke aansprakelijkheid wordt beperkt tot de totale prijs van de activiteiten toevertrouwd aan de aannemer of onderaannemer exclusief belasting over de toegevoegde waarde."
+          },
+          {
+            "id": "e5",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-a941928d88c9945597e0278a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "zullen de opdrachtgever, de aannemer bedoeld in "
+          },
+          {
+            "id": "e6",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Vervolgens wordt een getrapte aansprakelijkheid toegepast ten opzichte van de in een voorafgaand stadium tussenkomende aannemers"
+          },
+          {
+            "id": "e7",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "- niet meer dan 2.500 euro verschuldigd is als bijdragen, vermeerderingen, vaste vergoedingen, verwijlinteresten of gerechtskosten."
+          },
+          {
+            "id": "e8",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-a941928d88c9945597e0278a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in deze paragraaf vermelde hoofdelijke aansprakelijkheid is eveneens van toepassing op de sociale schulden van de aannemer of de onderaannemer die ontstaan in de loop van de uitvoering van de overeenkomst."
+          },
+          {
+            "id": "e9",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-a941928d88c9945597e0278a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in deze paragraaf vermelde hoofdelijke aansprakelijkheid geldt ook voor de sociale schulden van de vennoten van een tijdelijke maatschap, een stille maatschap of een maatschap die optreedt als aannemer of onderaannemer."
+          },
+          {
+            "id": "e10",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de in deze paragraaf bedoelde inhouding en storting correct zijn uitgevoerd bij elke betaling van een deel of het geheel van de prijs aan een aannemer of onderaannemer die op het ogenblik van de betaling sociale schulden heeft, wordt de in "
+          },
+          {
+            "id": "e11",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bedoelde hoofdelijke aansprakelijkheid niet toegepast."
+          },
+          {
+            "id": "e12",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de eventueel gestorte bedragen in mindering gebracht van het bedrag waarvoor de opdrachtgever of de aannemer aansprakelijk wordt gesteld."
+          },
+          {
+            "id": "e13",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in "
+          },
+          {
+            "id": "e14",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "vermelde werken uitsluitend voor priv"
+          },
+          {
+            "id": "e15",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "W 2024-05-15/19, art. 201, 092; Inwerkingtreding : 01-01-2027"
+          },
+          {
+            "id": "e16",
+            "sourceId": "subcontracting-act-2024-05-15",
+            "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+            "passageId": "p-2d116f1cb6561a70e0193a9f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Hoofdstuk 12 treedt in werking op een datum bepaald door de koning door middel van een besluit overlegd in ministerraad en ten laatste op 1 januari 2027."
+          },
+          {
+            "id": "e17",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-4fb78a9c7236cf39b788a9b8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2 uitvoeringbesluiten"
+          },
+          {
+            "id": "e18",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-4fb78a9c7236cf39b788a9b8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7 januari 2025. - Koninklijk besluit tot bepaling van de datum van inwerkingtreding van de afdelingen 2, 3 en 4, van hoofdstuk 11 en artikel 178 van de wet van 15 mei 2024"
+          },
+          {
+            "id": "e19",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-cd4095fd792ea9057a7199fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "27 november 2024. - Koninklijk besluit tot bepaling van de samenstelling en de werking van het wetenschappelijk Comit"
+          },
+          {
+            "id": "e20",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "<W 2024-05-15/19, art. 201, 092; Inwerkingtreding : 01-01-2027>"
+          }
+        ],
+        "actor": {
+          "text": "Principals and contractors engaging (sub)contractors for removal activities as defined by art. 4/2 of the royal decree of 22 January 2010 (including lifting and goods handling in that context).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Are jointly liable for the social debts of a co-contractor that had social debts when the contract was concluded, with cascade liability up the chain; under § 2 the liability also covers the co-contractor's social debts that arise during the performance of the contract and the social debts of the partners of a temporary partnership, silent partnership or partnership acting as contractor or subcontractor.",
+          "evidenceIds": [
+            "e3",
+            "e5",
+            "e6",
+            "e8",
+            "e9"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "A subcontractor may include a private individual.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "An employer that sent all declarations up to the penultimate quarter and owes no more than EUR 2,500 is not considered a debtor.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "§ 5, fourth paragraph: where the § 5 withholding and payment were made correctly at each payment of part or all of the price to a contractor or subcontractor that had social debts at the moment of payment, the § 2 joint liability is not applied. § 5, fifth paragraph: where they were not made correctly at each payment, amounts paid over are deducted from the amount for which the principal or contractor is held liable.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12"
+            ]
+          },
+          {
+            "text": "§ 10: the article does not apply to a principal who is a natural person having the works referred to in § 1 carried out exclusively for private purposes.",
+            "evidenceIds": [
+              "e13",
+              "e14"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Entry into force: art. 30quinquies is inserted by art. 201 of the Act of 15 May 2024, in chapter 12, which enters into force on a date set by a royal decree deliberated in the Council of Ministers and at the latest on 1 January 2027 (art. 204). Justel's Dutch consolidation annotates the article 'Inwerkingtreding : 01-01-2027' (an annotation, not law), and Justel's list of the Act's implementing decrees (a secondary listing, not law, archived in December 2026) names two decrees only, neither of which concerns chapter 12. Unless a start decree is published before that day, art. 30quinquies applies from 1 January 2027; a listing cannot exclude a later decree, so re-check the Official Gazette before relying on it.",
+            "evidenceIds": [
+              "e15",
+              "e16",
+              "e17",
+              "e18",
+              "e19"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Capped at the total price of the activities excluding VAT.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Justel consolidation of the Act of 27 June 1969 (text updated to 2 July 2026); the saved page replaces some characters (section sign, degree sign, accents) with placeholders. Verify the current consolidated version, later amendments and the authentic Belgian Official Gazette text before relying on it.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
+          "Art. 30quinquies is shown only as future law ('toekomstig recht'), inserted by art. 201 of the Act of 15 May 2024; Justel records entry into force on 1 January 2027, and project notes record that chapter 12 of that Act enters into force on a date the King sets, at the latest 1 January 2027. No start decree is listed in Justel's list of the Act's implementing decrees (see the timing claim; corrected by the LR5 improvement of 2026-12-11).",
+          "Relevant only to companies doing removal activities; most construction companies are covered by art. 30bis instead.",
+          "LR5 improvement 2026-12-11: added from the archived art. 30quinquies the § 5, fourth and fifth paragraph exclusion and deduction (correct withholding means no § 2 joint liability; otherwise amounts paid are deducted) and the § 10 exclusion of the private natural-person principal as exceptions, extended the action to the § 2 social debts arising during performance of the contract and the debts of partners of partnerships, and added a timing claim on entry into force (art. 204 of the Act of 15 May 2024, Justel annotation, list of implementing decrees); the stale note 'No such decree was verified' was corrected. Formal review cleared because the digest changed."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-08",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-social-security-act-1969-and-part-time-work"
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2027-01-01",
+            "evidenceIds": [
+              "e20"
+            ],
+            "note": "Start of the wording quoted in this record: the latest start date that the cited texts show for the quoted parts of Art. 30quinquies. An earlier wording may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-d044b157-f963-4566-9f66-8510587dee8e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d044b157-f963-4566-9f66-8510587dee8e",
+        "kind": "obligation",
+        "title": "Art. 30quinquies (future): 35% withholding, EUR 7,143 certificate and surcharge for removal activities",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "is verplicht bij die betaling 35 procent van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden en te storten aan voormelde Rijksdienst"
+          },
+          {
+            "id": "e2",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "met behulp van de bij artikel 184 van deze wet bedoelde gegevensbank"
+          },
+          {
+            "id": "e3",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "hoger is dan of gelijk aan 7.143 euro"
+          },
+          {
+            "id": "e4",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De opdrachtgever en de aannemer die de in "
+          },
+          {
+            "id": "e5",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aan de voormelde Rijksdienst bovendien een bijslag verschuldigd gelijk aan het te betalen bedrag."
+          },
+          {
+            "id": "e6",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Rijksdienst voor Sociale Zekerheid kan gehele vrijstelling van de bijslag verlenen ingeval van overmacht"
+          },
+          {
+            "id": "e7",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in deze paragraaf bedoelde inhoudingen en stortingen worden in voorkomend geval beperkt tot het bedrag van de schulden van de aannemer of onderaannemer op het ogenblik van de betaling."
+          },
+          {
+            "id": "e8",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien zijn medecontractant bevestigt dat de schulden hoger zijn dan de te verrichten inhoudingen of wanneer hij het bedoelde attest niet binnen de maand na de aanvraag overlegt, houdt de opdrachtgever of de aannemer 35 procent van het factuurbedrag in en stort het aan de voormelde Rijksdienst."
+          },
+          {
+            "id": "e9",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer de aannemer een niet in Belgi"
+          },
+          {
+            "id": "e10",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "heeft en waarvan alle werknemers in het bezit zijn van een geldig detacheringsbewijs, zijn de inhoudingen, bedoeld in deze paragraaf, niet van toepassing op de aan hem verschuldigde betaling."
+          },
+          {
+            "id": "e11",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in "
+          },
+          {
+            "id": "e12",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "vermelde werken uitsluitend voor priv"
+          },
+          {
+            "id": "e13",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De Rijksdienst voor Sociale Zekerheid kan in functie van de elementen van het dossier een vermindering tot 20 procent van het oorspronkelijke bedrag van de bijslag verlenen."
+          },
+          {
+            "id": "e14",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "mogen de gevorderde bedragen in het kader van deze hoofdelijke aansprakelijkheid en de bijslagen niet hoger zijn dan het bedrag van de schuld van de medecontractant"
+          },
+          {
+            "id": "e15",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-e04a28d4744696db1918b25f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kan zijn verweermiddelen indienen binnen dertig dagen na de kennisgeving van de beslissing."
+          },
+          {
+            "id": "e16",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-36d2ffb1818387d6e6aa7cac",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "dient, op straffe van verval, te worden ingesteld binnen drie maanden na de kennisgeving van de beslissing."
+          },
+          {
+            "id": "e17",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "W 2024-05-15/19, art. 201, 092; Inwerkingtreding : 01-01-2027"
+          },
+          {
+            "id": "e18",
+            "sourceId": "subcontracting-act-2024-05-15",
+            "sourceSha256": "3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e",
+            "passageId": "p-2d116f1cb6561a70e0193a9f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Hoofdstuk 12 treedt in werking op een datum bepaald door de koning door middel van een besluit overlegd in ministerraad en ten laatste op 1 januari 2027."
+          },
+          {
+            "id": "e19",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-4fb78a9c7236cf39b788a9b8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2 uitvoeringbesluiten"
+          },
+          {
+            "id": "e20",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-4fb78a9c7236cf39b788a9b8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "7 januari 2025. - Koninklijk besluit tot bepaling van de datum van inwerkingtreding van de afdelingen 2, 3 en 4, van hoofdstuk 11 en artikel 178 van de wet van 15 mei 2024"
+          },
+          {
+            "id": "e21",
+            "sourceId": "social-penal-code-act-2024-05-15-implementing-decrees-list",
+            "sourceSha256": "acf2d9b4ea175996ec9bdb6b42fc86285bce7285aff64e16666b3103f1e1dc6b",
+            "passageId": "p-cd4095fd792ea9057a7199fe",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "27 november 2024. - Koninklijk besluit tot bepaling van de samenstelling en de werking van het wetenschappelijk Comit"
+          },
+          {
+            "id": "e22",
+            "sourceId": "social-security-act-1969",
+            "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+            "passageId": "p-68efc980ccdd8f47e947b07b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "<W 2024-05-15/19, art. 201, 092; Inwerkingtreding : 01-01-2027>"
+          }
+        ],
+        "actor": {
+          "text": "A principal or contractor paying for removal activities a party with social debts at payment time.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Withholds 35% of the amount owed excluding VAT at each payment and pays it to RSZ, limited where applicable to the co-contractor's debts at the moment of payment (§ 5, third paragraph); checks via the database referred to (art. 184) and, where the invoice is EUR 7,143 or more, invites its co-contractor to provide a debt certificate; if the co-contractor confirms debts higher than the withholdings to be made, or does not provide the certificate within a month of the request, it withholds 35% of the invoice amount and pays it to RSZ.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e7",
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Failure to pay over the withholding incurs a surcharge equal to the amount; where joint liability is applied, the sums claimed and the surcharges may not exceed the co-contractor's debt (§ 6, second paragraph); RSZ may, on the elements of the file, grant 'een vermindering tot 20 procent van het oorspronkelijke bedrag van de bijslag', wording that can be read as a reduction down to 20% of the original surcharge or as a reduction of at most 20% of it; no saved text (law, decree or RSZ instruction) says which, and register Q-e694eb3e conflict 38 records both readings (documentation only; Flie computes no surcharge); RSZ may grant full exemption for force majeure or absence of debts.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6",
+              "e14",
+              "e13"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "§ 5, eighth paragraph: no withholding on the payment owed to a contractor that is an employer not established in Belgium, without social debts in Belgium, whose workers all hold a valid posting certificate.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "§ 10: the article does not apply to a principal who is a natural person having the works referred to in § 1 carried out exclusively for private purposes.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Defences against a surcharge decision within thirty days of notification; appeal against RSZ's decision within three months of notification, on pain of forfeiture.",
+            "evidenceIds": [
+              "e15",
+              "e16"
+            ]
+          },
+          {
+            "text": "Entry into force: art. 30quinquies is inserted by art. 201 of the Act of 15 May 2024, in chapter 12, which enters into force on a date set by a royal decree deliberated in the Council of Ministers and at the latest on 1 January 2027 (art. 204). Justel's Dutch consolidation annotates the article 'Inwerkingtreding : 01-01-2027' (an annotation, not law), and Justel's list of the Act's implementing decrees (a secondary listing, not law, archived in December 2026) names two decrees only, neither of which concerns chapter 12. Unless a start decree is published before that day, art. 30quinquies applies from 1 January 2027; a listing cannot exclude a later decree, so re-check the Official Gazette before relying on it.",
+            "evidenceIds": [
+              "e17",
+              "e18",
+              "e19",
+              "e20",
+              "e21"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "35%, limited to the co-contractor's debts at the moment of payment; EUR 7,143 invoice threshold; surcharge equal to the amount, with a possible reduction 'tot 20 procent' of the original amount (two readings, see the condition).",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e5",
+              "e7",
+              "e13"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Justel consolidation of the Act of 27 June 1969 (text updated to 2 July 2026); the saved page replaces some characters (section sign, degree sign, accents) with placeholders. Verify the current consolidated version, later amendments and the authentic Belgian Official Gazette text before relying on it.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
+          "Art. 30quinquies is shown only as future law ('toekomstig recht'), inserted by art. 201 of the Act of 15 May 2024; Justel records entry into force on 1 January 2027, and project notes record that chapter 12 of that Act enters into force on a date the King sets, at the latest 1 January 2027. No start decree is listed in Justel's list of the Act's implementing decrees (see the timing claim; corrected by the LR5 improvement of 2026-12-11).",
+          "The text refers to 'artikel 184 van deze wet' for the database, which may be a cross-reference to the Act of 15 May 2024 rather than to the Act of 1969; not resolved here.",
+          "Second-reader check 2026-12-08: the action said the payer 'may request' a debt certificate; art. 30quinquies, § 5, sixth paragraph says it invites ('nodigt ... uit') the co-contractor to provide one, so the wording was corrected.",
+          "LR5 improvement 2026-12-11: added from the archived art. 30quinquies the posting exception (§ 5, eighth paragraph) and the § 10 exclusion of the private natural-person principal as exceptions; the action now states the cap of the withholding at the co-contractor's debts (§ 5, third paragraph) and the 35% withholding on the invoice when the certificate shows higher debts or is not provided within a month; the surcharge condition now states the § 6 cap and the reduction 'tot 20 procent' with both readings (register Q-e694eb3e conflict 38, unsettled); timing claims added for the thirty-day defence, the three-month appeal and entry into force (art. 204 of the Act of 15 May 2024, Justel annotation, list of implementing decrees); the stale note 'No such decree was verified' was corrected. Formal review cleared because the digest changed."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-08",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-social-security-act-1969-and-part-time-work"
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2027-01-01",
+            "evidenceIds": [
+              "e22"
+            ],
+            "note": "Start of the wording quoted in this record: the latest start date that the cited texts show for the quoted parts of Art. 30quinquies. An earlier wording may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    }
+  },
+  "baseCommit": "c0d27480b0ca29839d7b0b47fb14a5bc5466f38c",
+  "createdAt": "2026-12-24T02:17:32Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
