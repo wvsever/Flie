@@ -1,0 +1,450 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2acd9f341644625922ac51eb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-43"
+  },
+  "baseCommit": "2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50",
+  "startedAt": "2026-12-24T04:48:57Z",
+  "completedAt": "2026-12-24T04:55:01Z",
+  "assigned": [
+    "lk-17197679-8367-4b7a-9547-7dd4b539ba72",
+    "lk-e5258927-66b3-4b7f-942d-c765c6683d7a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17197679-8367-4b7a-9547-7dd4b539ba72",
+      "inputSha256": "db3c49c178f095ba9217891db3897c0709ffabc08ea6397a89f8471690b6657b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "Art. 75, second paragraph, keeps the agreement in effect for the duration of agreements concluded in the term under Title II (training and employment of young people, alternating training) and under Chapter 5 of Title III (master-mentor). The note mentions mentor tracks only. The source limitation names both, so the duty is not misstated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write: 'it keeps effect for the duration of agreements concluded in that period under Title II and Chapter 5 of Title III (mentor tracks)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e13"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The summary of art. 22bis of the Employment Contracts Act leaves out § 4 (the clause is deemed not to exist below an indexed annual pay, for training required by law for the occupation, or for training under 80 hours or below a value threshold; § 8 disapplies some of these for shortage occupations) and § 6 (no effect on termination in the first six months, or later by the employer without serious cause or by the worker for serious cause). These are directly relevant to a short VCA course. The conclusion that enforceability is unknown stays correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add § 4 (with § 8) and § 6 of art. 22bis to the possible limits, with quotations from p-038e741e60ed092ad4665868 and p-a31121073cf382246b87969b.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e17", "e18"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "For 1 September 2021 to 29 January 2022 the record names only the signatory organisations and member employers as bound. The duty rests on the worker, and art. 19, point 4, of the Act of 5 December 1968 also binds all workers of a bound employer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'and all workers of a bound employer (art. 19, 4)', quoting p-384076158ee5caffb9ca3388.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e227b65353987df4125534cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3402db1ee9ff81d19e6cb4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487f8fecee715df57b1bdb26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a851ebcda6c7c46f0e521e57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-038e741e60ed092ad4665868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31121073cf382246b87969b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94cb15ee6fa1a523e8d43bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-445f55e2ce3e3b5f034c665d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46aa00c0ca055ed8df1ce0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2dd41a05b3df89c035d6bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c6444b488166fbcc6140a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920f95048c6992602c4a3b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f84901b25f47bcff4ec264d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3499167eab41b78da56f173",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5586e368a5e669841a6ef211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b81dc7cad52b4da4f61a9c44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79b24d63b2aa0329459d6b05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ce63d34d81bea3502263cf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0c47c85993cca91ca12cc36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6e2909bca0ed78178c0a625",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette notice (art. 25 of the Act of 5 December 1968) of the deposit of agreement 170940/CO/124: not archived",
+        "Live ejustice.just.fgov.be page of numac 2022205126: the request returned no usable text; the archived copy was used"
+      ],
+      "notes": "Art. 52 and art. 75 read in the deposited bilingual text and in the Gazette annex 1; same wording. Fixed term 1 September 2021 to 31 December 2022 applies to art. 52; no renewal clause. The amending agreement of 12 May 2022 replaces only art. 37 and has the same term. Exclusive end date 2023-01-01 is right. Successor art. 59 of the agreement of 26 June 2023 starts 1 January 2023. The decree was published 30 January 2023, so binding effect from 30 January 2022 is right. The record presents the rule as historical.",
+      "attestation": {
+        "propositionSha256": "db3c49c178f095ba9217891db3897c0709ffabc08ea6397a89f8471690b6657b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 covers employers under Joint Committee 124 and their blue-collar workers; historical application 1 September 2021 to 31 December 2022.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e5258927-66b3-4b7f-942d-c765c6683d7a",
+      "inputSha256": "b4267a04d483e2e5f6ce3fc986704765eac19487a7ce21c4cae06cd4d766000d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The record concludes that the exemption below 10 km does not remove the driver's allowance, and the title states it as a rule. The wording ('vanaf de eerste kilometer') and the driver amounts from 1 km in annexes 2 and 4 support this strongly. But § 3 exempts the employer from the contributions generally below 10 km, § 5 first paragraph makes the mobility allowance depend on that minimum, and the linked record lk-2a2135ab says the relation is not settled by the text. The two records contradict each other on certainty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State it as the reading supported by § 5 and the annexes, mention § 5 first paragraph and § 3 as the contrary argument, and align the title and lk-2a2135ab.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e8", "e30", "e31", "e32"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 30 § 6 splits the calculation of the employer's contribution in two parts: the normal journey between home and the registered office or pick-up point, and the journey on to the site. The record gives the calculation rules of §§ 3-4 but does not mention § 6, and no other record cites that passage.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition or a limitation that refers to § 6, with a quotation from p-978ae49e5d7864012357cd6b.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The agreement applies from 1 January 2009, but the annexed scales A and B are valid only from 1 February 2009. The record flags unknown later scales, but not that the amounts for January 2009 are missing from the archived text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the scales for January 2009 are not in the archived text.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e14", "e15", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a779b891fc0aace5e1de871",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebbbbf60f47739c35d6b29ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d5efe218a700c3a7f6f7d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84cc046cd1651c18646e7a28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-027d85355172236bd79669ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdc65da98e08760d0f47616",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8a3eb8ebfedafa01f601243",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d8709ab9f8c7cc0a4eb835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1faa9c33028c2e0ef7d9d32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5eb559f06afd76bed146dd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-786e805b009e4fdab2fc40f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-799243b4fad5c01f519fb8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230a09cf5286a360dd30e414",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281f185e4acb9a6f71a21801",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bee57af2769aa29afad7d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9b4f0f18d5ffd8ea7c57d2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7618c1e186327c29e78fd974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978ae49e5d7864012357cd6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Agreements of 21 June 2007 and 14 May 2009 on working conditions and any decrees making them binding: not archived under the sources checked",
+        "Official Gazette notice (art. 25 of the Act of 5 December 1968) of the deposit of agreement 106850/CO/124: not archived",
+        "Live ejustice.just.fgov.be page of numac 2012012039: the request returned no usable text; the archived copy was used"
+      ],
+      "notes": "Whole art. 30 (§§ 1-8), arts. 1, 2, 35-37, annex headings and bundled rows read. Fixed term 1 January 2009 to 31 December 2010 (arts. 1 § 2 and 35) applies to art. 30; the only deviating start, art. 36, concerns art. 17. No renewal clause. Exclusive end date 2011-01-01 is right, and the open-ended agreement of the same date starts on 1 January 2011. The binding-status reading under arts. 19, 32 and 33 follows the text. Title and limitations mark the rule as expired; the action is in the present tense but does not mislead in that context.",
+      "attestation": {
+        "propositionSha256": "b4267a04d483e2e5f6ce3fc986704765eac19487a7ce21c4cae06cd4d766000d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 covers employers under Joint Committee 124 and their blue-collar workers; historical application 1 January 2009 to 31 December 2010, for bound employers.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.0,
+      "detail": "run by the remote factory executor at 2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.8,
+      "detail": "run by the remote factory executor at 2fcc36f99cd098ad9c684b3db2c2a3f8ad95fa50"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-training-employment",
+      "sourceSha256": "6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0"
+    },
+    {
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-a",
+      "sourceSha256": "63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24"
+    },
+    {
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-b",
+      "sourceSha256": "28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407"
+    },
+    {
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "sourceSha256": "0d195f7886967e61d8bf1fd452b47132a55620f6b4351349479d3dd03138ce22"
+    },
+    {
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "sourceSha256": "eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969"
+    },
+    {
+      "sourceId": "work-transparency-directive-transposition-act-2022-10-07",
+      "sourceSha256": "70eeb4d322b9251f22b4cfbfc5ee4664edd33475ab1392cd57ad1418ada4c588"
+    }
+  ]
+}

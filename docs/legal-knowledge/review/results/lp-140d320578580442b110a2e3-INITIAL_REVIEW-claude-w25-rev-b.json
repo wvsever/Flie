@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-140d320578580442b110a2e3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T04:03:09Z",
+  "completedAt": "2026-12-24T04:06:53Z",
+  "assigned": [
+    "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+    "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
+    "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+    "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+    "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+    "lk-dd912544-4523-442d-9b18-113d7a7dc9ae",
+    "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d",
+    "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+    "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+    "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+      "inputSha256": "6643cdd152420e1001df66ca30f1d27156c29f769ca299ad8ee1ec0a4b40d25e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the applicant's filing duties (art. 4 § 1) with the college's 2-week delivery term and the extension by law (art. 4 § 4); this is tolerable as one application-and-validity procedure, and the title drops the 'Behoudens andersluidende bepaling' qualifier on the 31 December expiry that /timing/0 keeps.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6", "e7"],
+          "proposedCorrection": "Add 'unless otherwise provided' to the 31 December expiry in the title; optionally move the § 4 delivery term and extension by law into a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27b1d8010dfd1a6c0b09a68f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6097faa1dd6e359e517adcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b078f69a9b0a86064b2ad01e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-387b9ebd7903c0e80a923e3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaad461ff3d546b9a951de56",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 8 transitional rule, spent"
+        },
+        {
+          "passageId": "p-f8b481a49099b23e3bf852b0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9 entry into force 1 January 2019"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment, evaluation decision or repeal of the 2018 Ghent parking annual-authorisation regulation after the archived copy: none archived, so currency on 24 December 2026 is unknown (the record states this limitation)."
+      ],
+      "attestation": {
+        "propositionSha256": "6643cdd152420e1001df66ca30f1d27156c29f769ca299ad8ee1ec0a4b40d25e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company placing building containers or similar on Ghent parking places regularly is in the target group of art. 1 and art. 3 § 1 (bouwwerken), unless it does utility or infrastructure works excluded by art. 3 § 2 b.",
+        "blind": true
+      },
+      "notes": "Ghent parking annual-authorisation regulation (council 19 November 2018), full archived PDF read (arts. 1-9); in force 1 January 2019 (art. 9). Art. 4 §§ 1 and 4 read in full; dates, 50-job evidence rule, 31 December expiry, 2-week term and extension by law match. The 2019 periods and art. 8 are spent."
+    },
+    {
+      "propositionId": "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
+      "inputSha256": "e9a7781462447fa5776f657225a34658f6f0a9e8a7a6b3e110db2baf80cce516",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 7 § 4 (damage caused by use can always be recovered from the holder) is a consequence, not a condition of the art. 5 § 8 duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the art. 7 § 4 recovery as a consequence (for example in the action or a limitation) rather than as a condition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aeb6d04c65ad11b38b53632e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a61582ff0d70f3d32f8146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8ea65cd61397884b8ef613",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eace0a80a4f7287264615d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0735a29dc751647be276d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaad461ff3d546b9a951de56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment, evaluation decision or repeal of the 2018 Ghent parking annual-authorisation regulation after the archived copy: none archived, so currency on 24 December 2026 is unknown (the record states this limitation)."
+      ],
+      "attestation": {
+        "propositionSha256": "e9a7781462447fa5776f657225a34658f6f0a9e8a7a6b3e110db2baf80cce516",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company placing building containers or similar on Ghent parking places regularly is in the target group of art. 1 and art. 3 § 1 (bouwwerken), unless it does utility or infrastructure works excluded by art. 3 § 2 b.",
+        "blind": true
+      },
+      "notes": "Ghent parking annual-authorisation regulation (council 19 November 2018), full archived PDF read (arts. 1-9); in force 1 January 2019 (art. 9). Art. 5 § 8 and art. 7 § 4 match; art. 5 § 9 (City not liable) read as context."
+    },
+    {
+      "propositionId": "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+      "inputSha256": "26a9b650173292eb045f9b75ed5f3331e6bad7f8b442548663e752c2a0beeabc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37bdc293b80726901d7c6b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387b9ebd7903c0e80a923e3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b078f69a9b0a86064b2ad01e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eace0a80a4f7287264615d4e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7 § 3 withdrawal with the same next-year bar, separate rule"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment, evaluation decision or repeal of the 2018 Ghent parking annual-authorisation regulation after the archived copy: none archived, so currency on 24 December 2026 is unknown (the record states this limitation)."
+      ],
+      "attestation": {
+        "propositionSha256": "26a9b650173292eb045f9b75ed5f3331e6bad7f8b442548663e752c2a0beeabc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company placing building containers or similar on Ghent parking places regularly is in the target group of art. 1 and art. 3 § 1 (bouwwerken), unless it does utility or infrastructure works excluded by art. 3 § 2 b.",
+        "blind": true
+      },
+      "notes": "Ghent parking annual-authorisation regulation (council 19 November 2018), full archived PDF read (arts. 1-9); in force 1 January 2019 (art. 9). Art. 4 §§ 2-3 match; the college decides on the service advice (§ 2). Art. 7 § 3 withdrawal is a separate rule."
+    },
+    {
+      "propositionId": "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+      "inputSha256": "19aba6c249ddd7a5b029c9b0aaedbaa37017941ae951900ba0e36fe496b7e3ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 7 § 2 lets the City invalidate, move or remove signalling without prior notice, at the holder's cost, when the occupation was not or not timely announced under art. 5 § 3; the record does not mention this consequence of missing the 4-working-day notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation noting the art. 7 § 1 a-b and § 2 consequence of a late or missing notification.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc0fa972af22bb19bf47fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448c1c6dad2be2996dd6d4f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5e71f17c2bd4711e17ca7df",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7 § 2: measures without notice when an occupation is not (timely) announced under art. 5 § 3"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment, evaluation decision or repeal of the 2018 Ghent parking annual-authorisation regulation after the archived copy: none archived, so currency on 24 December 2026 is unknown (the record states this limitation)."
+      ],
+      "attestation": {
+        "propositionSha256": "19aba6c249ddd7a5b029c9b0aaedbaa37017941ae951900ba0e36fe496b7e3ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company placing building containers or similar on Ghent parking places regularly is in the target group of art. 1 and art. 3 § 1 (bouwwerken), unless it does utility or infrastructure works excluded by art. 3 § 2 b.",
+        "blind": true
+      },
+      "notes": "Ghent parking annual-authorisation regulation (council 19 November 2018), full archived PDF read (arts. 1-9); in force 1 January 2019 (art. 9). Art. 5 §§ 3-4 match; werkdagen undefined in this regulation (NINF art. 59 defines it only for NINF)."
+    },
+    {
+      "propositionId": "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+      "inputSha256": "4d9aa926b99c7ba63c0abaf886a7b4a75134cc9185a1bc2a9460bbbc55569ed4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9bc0fa972af22bb19bf47fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448c1c6dad2be2996dd6d4f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2be7ab781e3bf58f7df885b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeb6d04c65ad11b38b53632e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b155fdcd5af9d1fa3bc3859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment, evaluation decision or repeal of the 2018 Ghent parking annual-authorisation regulation after the archived copy: none archived, so currency on 24 December 2026 is unknown (the record states this limitation)."
+      ],
+      "attestation": {
+        "propositionSha256": "4d9aa926b99c7ba63c0abaf886a7b4a75134cc9185a1bc2a9460bbbc55569ed4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company placing building containers or similar on Ghent parking places regularly is in the target group of art. 1 and art. 3 § 1 (bouwwerken), unless it does utility or infrastructure works excluded by art. 3 § 2 b.",
+        "blind": true
+      },
+      "notes": "Ghent parking annual-authorisation regulation (council 19 November 2018), full archived PDF read (arts. 1-9); in force 1 January 2019 (art. 9). Art. 5 §§ 5-6 and art. 4 § 5 match. Similar NINF art. 34.1 record (lk-80e62468) is a different instrument and scope, not a duplicate."
+    },
+    {
+      "propositionId": "lk-dd912544-4523-442d-9b18-113d7a7dc9ae",
+      "inputSha256": "f1275d2826e9c7c5e3e6d49ba499e56bf7e4886381785366fea5b498e1f38d20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42a4f60870d79e807cc9ed67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bfbfff4557861f8d6d586f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8a02fb793e424093205045d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48d13cf751c2d0f982799bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88201575c1ae0024afe49f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e1f711b40e59eed1b028c39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b1d8010dfd1a6c0b09a68f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment, evaluation decision or repeal of the 2018 Ghent parking annual-authorisation regulation after the archived copy: none archived, so currency on 24 December 2026 is unknown (the record states this limitation)."
+      ],
+      "attestation": {
+        "propositionSha256": "f1275d2826e9c7c5e3e6d49ba499e56bf7e4886381785366fea5b498e1f38d20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company placing building containers or similar on Ghent parking places regularly is in the target group of art. 1 and art. 3 § 1 (bouwwerken), unless it does utility or infrastructure works excluded by art. 3 § 2 b.",
+        "blind": true
+      },
+      "notes": "Ghent parking annual-authorisation regulation (council 19 November 2018), full archived PDF read (arts. 1-9); in force 1 January 2019 (art. 9). Arts. 1-3 match, including definitions and art. 3 § 2 exclusions. The 20 m / 5-day limit also appears in lk-f36d7316 under art. 5 § 2, but each record states a different rule (eligibility vs use conditions); not a duplicate."
+    },
+    {
+      "propositionId": "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d",
+      "inputSha256": "9710340f79d8f21f3e619384f26c93360637e1882ab4c2ce07d0c2100c807604",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The photograph and cost-recovery rule (e7) is not a quantity, and the City's or police's power to place or remove signalling ex officio once the 1-hour or 24-hour term has passed is stated only in an unbound limitation although it is in the same art. 21 passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Keep only 1 h and 24 h under quantities; state the ex officio action after the term and the photo/cost recovery as consequences bound to the art. 21 text.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-111b3a0fdf9df016201d9485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ec7cd47883800fdc3d6590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28039aa2de438ee5a6885df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42ddf2911ac1140e0c8f1c06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 (Standaardbestek 250) and the VVSG Code Nutswerken 2016 are not archived; the college decision setting the commencement of NINF chapter III and any later NINF amendment are not archived, so currency on 24 December 2026 is unknown (the record states these limitations)."
+      ],
+      "attestation": {
+        "propositionSha256": "9710340f79d8f21f3e619384f26c93360637e1882ab4c2ce07d0c2100c807604",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out utility or infrastructure works on Ghent public domain for a utility company or other client is bound by the NINF regulation (chapter I and art. 1 of the Code as applied in Ghent).",
+        "blind": true
+      },
+      "notes": "Ghent NINF regulation (council 25 January 2021), archived PDF read: chapter I, arts. 1-4, 20-23, 28, 49 and definitions section, 68-69 and the annex list; in force 1 April 2021 except chapter III (art. 69). Art. 21 last paragraphs match. Parent lk-4decdd2d is split; sibling lk-a4eb74ff covers the plan approval and start rule, not this one; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-e670c0a5-5660-4cfe-81fb-58f1db698a68",
+      "inputSha256": "4a7286974c4919d35446ac173d386947bec0da0a5d897d13b79641e7835d9533",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 23 limits the 'work notified' leg of the not-yet-known exception to works under the annual signalling licence ('voor werken die onder de jaarvergunning voor signalisatie vallen'), which Ghent regulates in chapter III whose commencement the college sets; the record drops that qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say 'when the signalling permit was granted or, for works under the annual signalling licence, when the work was notified'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42ddf2911ac1140e0c8f1c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ae1eb4b1aa82a148163679",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21bb3846f13cf40bf6396722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 (Standaardbestek 250) and the VVSG Code Nutswerken 2016 are not archived; the college decision setting the commencement of NINF chapter III and any later NINF amendment are not archived, so currency on 24 December 2026 is unknown (the record states these limitations)."
+      ],
+      "attestation": {
+        "propositionSha256": "4a7286974c4919d35446ac173d386947bec0da0a5d897d13b79641e7835d9533",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out utility or infrastructure works on Ghent public domain for a utility company or other client is bound by the NINF regulation (chapter I and art. 1 of the Code as applied in Ghent).",
+        "blind": true
+      },
+      "notes": "Ghent NINF regulation (council 25 January 2021), archived PDF read: chapter I, arts. 1-4, 20-23, 28, 49 and definitions section, 68-69 and the annex list; in force 1 April 2021 except chapter III (art. 69). Art. 23 matches; no other record on art. 23 found."
+    },
+    {
+      "propositionId": "lk-f36d7316-5635-453d-9749-0356eb219ef4",
+      "inputSha256": "14c47302e0ae5e495e3e3873c8eacd64691b2a136822ede4ce994096fe25392b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ed354665db872aa68bd3505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a301c20102e6ea7068ee8858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later amendment, evaluation decision or repeal of the 2018 Ghent parking annual-authorisation regulation after the archived copy: none archived, so currency on 24 December 2026 is unknown (the record states this limitation)."
+      ],
+      "attestation": {
+        "propositionSha256": "14c47302e0ae5e495e3e3873c8eacd64691b2a136822ede4ce994096fe25392b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company placing building containers or similar on Ghent parking places regularly is in the target group of art. 1 and art. 3 § 1 (bouwwerken), unless it does utility or infrastructure works excluded by art. 3 § 2 b.",
+        "blind": true
+      },
+      "notes": "Ghent parking annual-authorisation regulation (council 19 November 2018), full archived PDF read (arts. 1-9); in force 1 January 2019 (art. 9). Art. 5 §§ 1-2 match, criteria cumulative (en)."
+    },
+    {
+      "propositionId": "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9",
+      "inputSha256": "6dcefb446ec2527883dc6acb63cf8a8c7045314b776a6592f1a4d213d0db760c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record groups several art. 28 execution duties of the contractor (keep infrastructure intact, street fittings, drainage, SB 250 and conditions of the answer); one actor and one article, so tolerable, but it leaves out the same paragraph's duties that frames and street pots allow normal operation and that the contractor contacts the utility company at once when it meets problems with other infrastructure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Either add the two omitted sentences of the same paragraph or split the infrastructure, drainage and compliance-with-conditions duties into separate records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 (Standaardbestek 250) and the VVSG Code Nutswerken 2016 are not archived; the college decision setting the commencement of NINF chapter III and any later NINF amendment are not archived, so currency on 24 December 2026 is unknown (the record states these limitations)."
+      ],
+      "attestation": {
+        "propositionSha256": "6dcefb446ec2527883dc6acb63cf8a8c7045314b776a6592f1a4d213d0db760c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor carrying out utility or infrastructure works on Ghent public domain for a utility company or other client is bound by the NINF regulation (chapter I and art. 1 of the Code as applied in Ghent).",
+        "blind": true
+      },
+      "notes": "Ghent NINF regulation (council 25 January 2021), archived PDF read: chapter I, arts. 1-4, 20-23, 28, 49 and definitions section, 68-69 and the annex list; in force 1 April 2021 except chapter III (art. 69). Art. 28 matches; the Dutch-speaker, works-diary and site-transport parts of art. 28 are in lk-1e42c036 and lk-65b93859, not duplicated here."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ]
+}
