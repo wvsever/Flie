@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-78fc8a2f-1e75-4a4d-801e-4c57e563e830",
   "kind": "deadline",
   "title": "VLAREM II annex 5.17.7, points 2.1 and 2.6 (overfill warning systems, version from 1 January 2025): the overfill warning gives an acoustic signal audible at the filling place (at least 70 dB) when the alarm level (at most 95%) is reached, any visual signal goes out only when the level drops below that degree, an alarm whistle alone is not sufficient, and battery systems need a low-battery alarm; tanks built before 1 January 2025 with only an alarm whistle may be used until 31 December 2027 and the whistle is replaced by 1 January 2028, while private fuel-oil tanks under 5,000 kg built before 2025 may keep a whistle until 31 December 2035",
@@ -98,6 +98,16 @@
       "versionStart": "2025-01-01",
       "versionEnd": "",
       "quote": "Behoudens andersluidende bepalingen voldoen systemen om overvulling te voorkomen die vóór 1 januari 2025 gebouwd zijn, aan de bepalingen van bijlage 5.17.7, zoals van toepassing vóór 1 januari 2025."
+    },
+    {
+      "id": "e10",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+      "versionId": "",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "ART. 6.5.7.2. (vanaf 2025-01-01)"
     }
   ],
   "actor": {
@@ -165,14 +175,18 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "1847ddd8e55cccbf0149b10cb42e127946dff5cf782c1d2a1cea7a67318a12c7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: points 2.1 and 2.6 of annex 5.17.7 (from 1 January 2025) were read; the signal rules and whistle deadlines match, and an exception now notes the annex covers systems built from 2025 while older ones follow the former annex. It applies to depot tanks and to installers of heating-oil tanks."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e10"],
+      "note": "Start of the version printed in the Codex Vlaanderen text: the latest start date shown for the quoted Art. 6.5.7.2. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
