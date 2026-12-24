@@ -1,0 +1,1288 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-0def344b-d0db-4af7-9dac-eda11b6c7b1e",
+  "sessionId": "claude-20261224-lr7-dates-86",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1865,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-75f50306e459f3071609a160",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-86"
+      },
+      "baseCommit": "220400b8f71d5c35511112c2c36055dfb1392805",
+      "startedAt": "2026-12-24T11:12:38Z",
+      "completedAt": "2026-12-24T11:19:39Z",
+      "assigned": [
+        "lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7",
+        "lk-015ae90d-efaf-4c9a-a7e2-05767200d01d",
+        "lk-0398cacc-5802-4960-892e-c7904b2fd767",
+        "lk-041e8aaa-7279-480a-a750-4e47c0a8e3f2",
+        "lk-afed83d9-3278-40ef-8ee9-103813d51abc",
+        "lk-bf0c2469-e3ed-47f8-8b0f-f49212ba6687",
+        "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+        "lk-c875d9ce-e42d-4eaf-8675-a7fc297d5937",
+        "lk-d1de7dd0-70e4-484d-b139-2f293d301d85",
+        "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+        "lk-d2ea9027-e2dd-4cac-a4e5-08f7773a5b2e",
+        "lk-df949b75-ce32-4c92-a549-4d69ebc50011",
+        "lk-e0c76551-7c7b-4dd1-9c14-01a05f4fc731",
+        "lk-e2e91c92-d952-4ca1-a236-00b305854907",
+        "lk-e71445b9-af84-4c09-9ae4-c15bd8e10b55",
+        "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b",
+        "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7",
+          "inputSha256": "60778896cfe885f3bc4ebe1325f9ee0dea051cad77bcc0b638f55211997ffb99",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date is later than needed. The decree that made the version of 1 January 2025 changed only paragraphs 1 and 2 of art. 5.6.1.2.5 and leak-detection and overfill wording in arts. 5.6.1.2.11 and 5.6.1.2.12, none of which this record states. The pit rules stand in the decree of 16 May 2014 with effect from 1 June 2015; the last wording change in the quoted text ('scheidingsafstanden' in art. 5.6.1.2.11 § 6) dates from 1 October 2019. The rule today is not hidden.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use 2019-10-01 for the complete quoted wording, or 2015-06-01 for the pit rules with the later wording changes described in the note, and cite the amending decrees.",
+              "rootCause": "STALE_VERSION",
+              "evidenceIds": [
+                "e17",
+                "e18",
+                "e19",
+                "e20",
+                "e22"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3f8e12cc0872ee0ce846c621",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-db3c3675f6f960b55a3167a5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-11da2751c659d1575dd4e89d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8687630e38d85738c443e568",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c4875976d2ba53a0357235c5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8841802ee237c48a06bbc856",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3b02e6b8ff43423a5e982793",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4574510b363dd9071d29964f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-04422146e65b6097f298c58c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6dcc8da2eb557b61ef05032b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c4111dd0b48a358102b8586",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f9fb10f1e3e08219f3e41c81",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3635f90ffdd36990cb507b64",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-deeabd71f8da32adc8be24fc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2caa81e28b60f75ad2e528ad",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-27cbe38b26c94a6b48b436d4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e58056b7286e2a3a785795fe",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-21b3ce47e643b0f82c0add35",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-42198dc15b86f54f16453870",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f8b411ef5992fafcf2d2afc2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f246dbecdaaa85efcb04bbb9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f9634dd5049db60a734833dd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2cf67269a1f3f87ae385c2d6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-05f5d7c050d8ee6026d81f8c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a611b130a66a7e094d9c46a2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ceb0f7949bf00cb15f622ca",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da0278e595518f6e219a7467",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-27f82285e1fd336095734bd5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd548b7f4e9e67fabc22086b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-54a5bd2554a78bdd0e7f0b1c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-afcaf3bf92bf3bfb83e0bbef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-36009889948c072c96281874",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules.",
+          "attestation": {
+            "propositionSha256": "60778896cfe885f3bc4ebe1325f9ee0dea051cad77bcc0b638f55211997ffb99",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-015ae90d-efaf-4c9a-a7e2-05767200d01d",
+          "inputSha256": "8e80adb12047d3c24bcf1e067df8efdc392086606f5931e63c4c2bd436277ab7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6d0405dc37baf452d0f5039f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed215324516fc36b4f4ceb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aacda7fe0e35fb1c8d864038",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-256c0827eccaf30608e03f3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34afae6c34865232b4f3d09c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c26f9bfb08b51290131f44b3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a209d0c092ca5b2359008444",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea87a60c85f77c79822a97e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f687385a66d5083f9ebc7eec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-893ab63fd4143c759914c6dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+          "attestation": {
+            "propositionSha256": "8e80adb12047d3c24bcf1e067df8efdc392086606f5931e63c4c2bd436277ab7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-0398cacc-5802-4960-892e-c7904b2fd767",
+          "inputSha256": "6e016049d2a31e85330f7ef0b70f079d061cc353078a732e96ccd6f69f809d3b",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-69c9171ee3be925de3a9e07f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46f5e9aff12824bf6d02c9a3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-97db46be26c67626b31370ac",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2a14804b3619a73ff3d62660",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8790c31227e274e9fea28466",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c525909571ee7bfdc470342a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-985fa7d4b55774326772a1a2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ddebabbc71ca22780cc9e971",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3abe304f654858d6ce29ce60",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c64b5ac118af55eea836fa9c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fcde34624d7485c895369928",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules.",
+          "attestation": {
+            "propositionSha256": "6e016049d2a31e85330f7ef0b70f079d061cc353078a732e96ccd6f69f809d3b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-041e8aaa-7279-480a-a750-4e47c0a8e3f2",
+          "inputSha256": "133440a6c9fb9b433ac2234b79ddc7d68aaab590ef8c8a8d19721fc146858cd5",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6d0405dc37baf452d0f5039f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bed215324516fc36b4f4ceb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aacda7fe0e35fb1c8d864038",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-256c0827eccaf30608e03f3f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-34afae6c34865232b4f3d09c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c05e27222905a508a4cacee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5ffa5b5d16b5b38545c5541f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-377c0826076a7dc89276e34f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff2e23733695354c79573c96",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f687385a66d5083f9ebc7eec",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-893ab63fd4143c759914c6dc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25fe7e84b865aa59f9ef7bbe",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+          "attestation": {
+            "propositionSha256": "133440a6c9fb9b433ac2234b79ddc7d68aaab590ef8c8a8d19721fc146858cd5",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish environmental rule that concerns a construction company only as operator of a classified store of the kind the record describes.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-afed83d9-3278-40ef-8ee9-103813d51abc",
+          "inputSha256": "af915416bb7b9adb51f596d528305003daa469d2f2d7d0abeaf0a74589ccba1f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-577e1d4283865f6b31f4876b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a102b19557759d714702e491",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4108ae0f699d92ff5f38e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2e303788f2ecbb89c7511e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6644f6b45226971b393eb41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-609e4169c01eeba81c9fb795",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0dc85c96ccc8a6c72a19d08c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-020248adadf2388664566010",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-624b68c3e54b32e74c07441f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+          "attestation": {
+            "propositionSha256": "af915416bb7b9adb51f596d528305003daa469d2f2d7d0abeaf0a74589ccba1f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish rule for shared heating or cooling costs in apartment and multifunctional buildings; it concerns a construction company only as owner, manager of a central source or end user of such a building.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-bf0c2469-e3ed-47f8-8b0f-f49212ba6687",
+          "inputSha256": "ac6407702a0ea0665579c907dd1c8d4200deae64cdcae2114d4adf516366aeba",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-577e1d4283865f6b31f4876b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a102b19557759d714702e491",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4108ae0f699d92ff5f38e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2e303788f2ecbb89c7511e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6644f6b45226971b393eb41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-609e4169c01eeba81c9fb795",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0dc85c96ccc8a6c72a19d08c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-020248adadf2388664566010",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-624b68c3e54b32e74c07441f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+          "attestation": {
+            "propositionSha256": "ac6407702a0ea0665579c907dd1c8d4200deae64cdcae2114d4adf516366aeba",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish rule for shared heating or cooling costs in apartment and multifunctional buildings; it concerns a construction company only as owner, manager of a central source or end user of such a building.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+          "inputSha256": "8a118fa2177129916dd21f8548b707fe4437645e74ac570e024e6e0eb1e7f4d4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d8e8a95dbbba338147d70b70",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03d61f300d5f95510b8f16e5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8bfaa42af3d6895e8bd790d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a1b6f514bf2fce0615750911",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b6afa4bd3bca577e25da6973",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read.",
+            "Decree of 13 November 2026 is not archived; its effect was read only in the live Codex Vlaanderen versions of arts. 3 and 33/10."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+          "attestation": {
+            "propositionSha256": "8a118fa2177129916dd21f8548b707fe4437645e74ac570e024e6e0eb1e7f4d4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish rule on asbestos inventories; it concerns a construction company as owner, operator or employer of a building from 2000 or earlier.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c875d9ce-e42d-4eaf-8675-a7fc297d5937",
+          "inputSha256": "239e8cf4ffd43349d4dd5f2996b2bf3d2b7357c92edde89793aab505e4740703",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-577e1d4283865f6b31f4876b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a102b19557759d714702e491",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a4108ae0f699d92ff5f38e00",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a2e303788f2ecbb89c7511e8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c6644f6b45226971b393eb41",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-609e4169c01eeba81c9fb795",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0dc85c96ccc8a6c72a19d08c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-020248adadf2388664566010",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-624b68c3e54b32e74c07441f",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+          "attestation": {
+            "propositionSha256": "239e8cf4ffd43349d4dd5f2996b2bf3d2b7357c92edde89793aab505e4740703",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish rule for shared heating or cooling costs in apartment and multifunctional buildings; it concerns a construction company only as owner, manager of a central source or end user of such a building.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d1de7dd0-70e4-484d-b139-2f293d301d85",
+          "inputSha256": "065ac777c4de161fdd8d1c56b4baeb274f7fd17d7eabfa10891c4fb4a463663c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-8dd661c83759ed039a3bf548",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f92605f6a45319d2a2a29260",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a2159a9688e74fe7b131d156",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-06cb8a8db25aa51358e0f49c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-97f81b3139c4262e6cef0788",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-44a5a9eaff3948a206206839",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1a79116e49d42d1353fa1460",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-34f6a752ec9a67d05d67054f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fbce84dc3d40635021318e01",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+          "attestation": {
+            "propositionSha256": "065ac777c4de161fdd8d1c56b4baeb274f7fd17d7eabfa10891c4fb4a463663c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish rule addressed to recognised inspection bodies; for a construction company it is context, relevant only when it is certified as a refrigeration company.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+          "inputSha256": "d414aa6ac602e29d4d8eebbdccf66f7298f9ed04f2718e106393330b9586dddf",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-bb84cc4a554a6b08d51e4faa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d887400c37a314050e1a07d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e262affa7c0a5adcb7319a23",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3cbfb509860fc3fa49aebb6b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-949e318595c906f4f5fefea2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3265583087cc27982e4b2f8c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-95941c6eabb820cc45d941a7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c9270579c13eed2df6674696",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-855eb990a7ed614d6472ab4f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-15112970e2b09bb85b733f6c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules.",
+          "attestation": {
+            "propositionSha256": "d414aa6ac602e29d4d8eebbdccf66f7298f9ed04f2718e106393330b9586dddf",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish heritage rule that concerns a construction company as applicant or initiator of permitted works that disturb the soil.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-d2ea9027-e2dd-4cac-a4e5-08f7773a5b2e",
+          "inputSha256": "a156af334f960c5259e4c11803dfe352f141cee8ce6b0ee2d4e77a4f6e0dba71",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-35145607195754f14c1e5fb1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-affa44fe3469e4c0331bfe43",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3434fff2be2b2e8ef3b20641",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-64a05b61f35f712f41fc4c7b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-aa34c82f470db31d95918690",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-599a55e7444aeb15099e0677",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-35c39c53e68ac92827b60d9c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8fd25ec3267118b87469e61f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a686fc647b28f16490b3203a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-90ee2c92-823b-4c11-9432-62dcd65c0d29": "1c95ff9790578f8eedb02d3a7809eb35531fc5bde5c7e9219f96ed82348a5147"
+          },
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. Not blind: Its limitations report what an earlier review of this record led to.",
+          "attestation": {
+            "propositionSha256": "a156af334f960c5259e4c11803dfe352f141cee8ce6b0ee2d4e77a4f6e0dba71",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish heritage rule addressed to anyone, including a construction company that finds or could damage archaeological heritage.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-df949b75-ce32-4c92-a549-4d69ebc50011",
+          "inputSha256": "db74aa01cac3c69ee599349675c89265d3092b17b298db9cbffaf6fdc44126a1",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-c346ea6f00868d0223edb87c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-807c5b5f940d34543805490c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-78768a8689465dd99a200a69",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bb84cc4a554a6b08d51e4faa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d887400c37a314050e1a07d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e262affa7c0a5adcb7319a23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ef9588df22ca4bfffe325d9b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules.",
+          "attestation": {
+            "propositionSha256": "db74aa01cac3c69ee599349675c89265d3092b17b298db9cbffaf6fdc44126a1",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish rule addressed to the permit authority; it concerns a construction company as permit applicant or holder through the permit condition.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e0c76551-7c7b-4dd1-9c14-01a05f4fc731",
+          "inputSha256": "1653f513ee473e70c9b5691edbd2843a2a4dd4f1310fcb6f5e23d937745d5e41",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-fa4777b5085532e6885425d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ec706e0c4d6ad30dbc56401",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-935a8ae7415825bc013c553e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-bb84cc4a554a6b08d51e4faa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d887400c37a314050e1a07d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e262affa7c0a5adcb7319a23",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ef9588df22ca4bfffe325d9b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-807c5b5f940d34543805490c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78768a8689465dd99a200a69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5851df158ca50db84d3e2603",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f334df279dbd3f3f7469f33",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c935197ffa0a20ffb6494412",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-96448493b6489d8db891761d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70b3f0e8061fcfaeee8fbce1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-405918af06522bc8afe20dc7",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6": "d414aa6ac602e29d4d8eebbdccf66f7298f9ed04f2718e106393330b9586dddf"
+          },
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. Not blind: Its limitations report what an earlier review of this record led to.",
+          "attestation": {
+            "propositionSha256": "1653f513ee473e70c9b5691edbd2843a2a4dd4f1310fcb6f5e23d937745d5e41",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish heritage rule that concerns a construction company as applicant or initiator of permitted works that disturb the soil.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-e2e91c92-d952-4ca1-a236-00b305854907",
+          "inputSha256": "23a3b9b9ace320efdbf7e37cd15bf48298682be7aa016ed8e49046e1b6f5bf36",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e58c01e2e1c031e2bb117e28",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5dd8a2366ca09cea18fa150a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-203c8bd2208d55c4e00a2641",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a330f3ce496a8f0b1f1cbf7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f3bd110eb5969adf722977c0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-019cd8e06bc0c52c2d6def8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e4fd009243bcdce0d73b5304",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-88847a971819fdff33d935a8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-616c26cb9ca9badcb08aaee4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1cb06ef3ec676e4edf2e9a00",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules.",
+          "attestation": {
+            "propositionSha256": "23a3b9b9ace320efdbf7e37cd15bf48298682be7aa016ed8e49046e1b6f5bf36",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish rule that concerns a construction company as employer applying for work authorisation for a foreign worker.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e71445b9-af84-4c09-9ae4-c15bd8e10b55",
+          "inputSha256": "985774b6396153b57ab86a4f7f2848f68cfac9c17c4a8e04072b25363bfbf84c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e9d4aeeb7ed97f6b3cb0abf3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f557f7927952477a820f99d1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-81c2018e44b3984f06aef2b6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c3040c02631e916e074d3926",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4e0dd9aecb5b28667edcfedc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ab40dc4ddc8542fac3ccfc71",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a8c25c42ecce0d3880804f7f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbe8113a54c3387f35d8d2f1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules.",
+          "attestation": {
+            "propositionSha256": "985774b6396153b57ab86a4f7f2848f68cfac9c17c4a8e04072b25363bfbf84c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish permit form that concerns a construction company as applicant for a building permit.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b",
+          "inputSha256": "3b24c786e12389d8320571ca0d43fe471ac318cd7de325ca03a1c28fdaa22318",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "The definition of an accessible construction quoted here (a roof carried by construction elements, a person can stand or walk in it) was replaced on 24 December 2026, the day of this review. The live Codex Vlaanderen now asks for a roof, roof frame and/or ceiling on at least one support and a height of 1.75 m. The end-date note says this and warns against using the scope from that date, so the record does not mislead; the access duty itself continues.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Archive the decree of 13 November 2026 and the new versions of arts. 3 and 33/10, then record the end date 2026-12-23 for this version and add a successor with the new definition.",
+              "rootCause": "STALE_VERSION",
+              "evidenceIds": [
+                "e4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-d8e8a95dbbba338147d70b70",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03d61f300d5f95510b8f16e5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d8bfaa42af3d6895e8bd790d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-32df2c1b2328b7b230b4999b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a06740228cef90a730b76c8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-20488a47ae988cacdc628ca9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6f5bf045fae89160643411c2",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read.",
+            "Decree of 13 November 2026 is not archived; its effect was read only in the live Codex Vlaanderen versions of arts. 3 and 33/10."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules. The limitations mention earlier reviews of the original compound record this one was split from; no conclusion on this digest was seen.",
+          "attestation": {
+            "propositionSha256": "3b24c786e12389d8320571ca0d43fe471ac318cd7de325ca03a1c28fdaa22318",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish rule on asbestos inventories; it concerns a construction company as owner, operator or employer of a building from 2000 or earlier.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665",
+          "inputSha256": "3c6b5ed5d1427ea9c2208c5e02077adc577fac649af27bdc3b7405e6c50bb506",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-bb84cc4a554a6b08d51e4faa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1d887400c37a314050e1a07d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e262affa7c0a5adcb7319a23",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6": "d414aa6ac602e29d4d8eebbdccf66f7298f9ed04f2718e106393330b9586dddf"
+          },
+          "unreadSources": [
+            "Belgian Official Gazette and Justel copies of the cited acts were not consulted; the archived Codex Vlaanderen texts were read."
+          ],
+          "notes": "Start date, end date and note checked against the archived article, its version marker and, where archived, the amending act and its transitional rules.",
+          "attestation": {
+            "propositionSha256": "3c6b5ed5d1427ea9c2208c5e02077adc577fac649af27bdc3b7405e6c50bb506",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Flemish heritage rule that concerns a construction company as applicant or initiator of permitted works that disturb the soil.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 12.9,
+          "detail": "run by the remote factory executor at 220400b8f71d5c35511112c2c36055dfb1392805"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 5.0,
+          "detail": "run by the remote factory executor at 220400b8f71d5c35511112c2c36055dfb1392805"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        },
+        {
+          "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+          "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+        },
+        {
+          "sourceId": "flemish-environment-amendment-decree-2016-03-18",
+          "sourceSha256": "e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896"
+        },
+        {
+          "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+          "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+        },
+        {
+          "sourceId": "flemish-environmental-permit-entry-into-force-amendment-decree-2017-02-10",
+          "sourceSha256": "1ff823fa7a48ecc117c8eafdad146499006c02a0c300e9413792e70cb0be5164"
+        },
+        {
+          "sourceId": "flemish-foreign-workers-amendment-2025-11-28",
+          "sourceSha256": "2d4c07ff1da629f954b60e49274fd056a16bd5502d7ad77770b7ecaeb37c9afe"
+        },
+        {
+          "sourceId": "flemish-foreign-workers-government-decree-2018",
+          "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+        },
+        {
+          "sourceId": "flemish-heritage-decree-2013",
+          "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+        },
+        {
+          "sourceId": "flemish-heritage-government-decree-2014",
+          "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+        },
+        {
+          "sourceId": "flemish-materials-decree-2011",
+          "sourceSha256": "5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398"
+        },
+        {
+          "sourceId": "flemish-permit-government-decree-2015",
+          "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+        },
+        {
+          "sourceId": "flemish-vlarel-2010",
+          "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+          "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+        },
+        {
+          "sourceId": "flemish-vlarema-2012",
+          "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+        }
+      ]
+    }
+  },
+  "baseCommit": "970620edba6466b6c5d8592320b4320e4b7d801b",
+  "createdAt": "2026-12-24T11:19:40Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
