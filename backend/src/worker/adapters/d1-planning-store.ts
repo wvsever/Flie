@@ -6,6 +6,7 @@ import type {
 } from '../../application/planning-ports';
 import type { AbsenceCategory } from '../../domain/absence-requests';
 import type { CalendarEntry, CalendarKind } from '../../domain/calendar';
+import type { SiteRegion } from '../../domain/sites';
 import type { PlannedShift } from '../../domain/planning';
 
 interface ShiftRow {
@@ -28,6 +29,7 @@ interface AbsenceRow {
   request_id: string | null;
   category: AbsenceCategory | null;
   catch_up_rest: number;
+  construction_catch_up: number | null;
   kind: 'other' | 'economic_unemployment';
 }
 interface RevisionRow {
@@ -59,18 +61,51 @@ const toAbsence = (r: AbsenceRow): Absence => ({
   requestId: r.request_id,
   category: r.category,
   catchUpRest: r.catch_up_rest === 1,
+  ...(r.construction_catch_up === 1 ? { constructionCatchUp: true as const } : {}),
   kind: r.kind === 'economic_unemployment' ? 'economic-unemployment' : 'other',
 });
-const toRevision = (r: RevisionRow): ScheduleRevision => ({
+const parseShifts = (json: string): PlannedShift[] =>
+  (JSON.parse(json) as (Omit<PlannedShift, 'dayOffReason'> & Partial<PlannedShift>)[]).map(
+    (shift) => ({ ...shift, dayOffReason: shift.dayOffReason ?? null }),
+  );
+const toRevision = (r: RevisionRow, parts: readonly PartRow[]): ScheduleRevision => ({
   number: r.number,
   mutationId: r.mutation_id,
   publishedBy: r.published_by,
   publishedAt: r.published_at,
   fromDate: r.from_date,
-  shifts: (
-    JSON.parse(r.shifts) as (Omit<PlannedShift, 'dayOffReason'> & Partial<PlannedShift>)[]
-  ).map((shift) => ({ ...shift, dayOffReason: shift.dayOffReason ?? null })),
+  shifts: [r.shifts, ...parts.map((part) => part.shifts)].flatMap(parseShifts),
 });
+
+interface PartRow {
+  revision_number: number;
+  shifts: string;
+}
+
+/** D1 refuses a row over 2,000,000 bytes; this leaves room for the revision's other columns. */
+const PART_BYTES = 1_500_000;
+
+/** The shifts as JSON arrays that each fit in one row, in order; one empty array for no shifts. */
+function shiftParts(shifts: readonly PlannedShift[]): [string, ...string[]] {
+  const encoder = new TextEncoder();
+  const full: string[] = [];
+  let part: string[] = [];
+  let size = 2;
+  for (const shift of shifts) {
+    const json = JSON.stringify(shift);
+    const bytes = encoder.encode(json).byteLength + 1;
+    if (part.length > 0 && size + bytes > PART_BYTES) {
+      full.push(`[${part.join(',')}]`);
+      part = [];
+      size = 2;
+    }
+    part.push(json);
+    size += bytes;
+  }
+  const last = `[${part.join(',')}]`;
+  const [first, ...rest] = full;
+  return first === undefined ? [last] : [first, ...rest, last];
+}
 
 interface CalendarRow {
   id: string;
@@ -79,6 +114,8 @@ interface CalendarRow {
   starts_on: string;
   ends_on: string;
   origin: string | null;
+  worksite_id: string | null;
+  region: SiteRegion | null;
 }
 const toEntry = (r: CalendarRow): CalendarEntry => ({
   id: r.id,
@@ -87,10 +124,12 @@ const toEntry = (r: CalendarRow): CalendarEntry => ({
   startsOn: r.starts_on,
   endsOn: r.ends_on,
   origin: r.origin,
+  ...(r.worksite_id === null ? {} : { worksiteId: r.worksite_id }),
+  ...(r.region === null ? {} : { region: r.region }),
 });
 
-/** Absences with the category of the request they come from, if any. */
-const ABSENCES = `SELECT a.*, r.category FROM absences a
+/** Absences with the category and rest mark of the request they come from, if any. */
+const ABSENCES = `SELECT a.*, r.category, r.construction_catch_up FROM absences a
   LEFT JOIN absence_requests r ON r.id = a.request_id`;
 
 const isDuplicate = (error: unknown): boolean =>
@@ -117,9 +156,10 @@ export class D1PlanningStore implements PlanningStore {
   }
 
   async shiftsBetween(from: string, to: string): Promise<PlannedShift[]> {
+    // No LIMIT: publishing stores what this returns, and a cut would drop the newest shifts unseen.
     const rows = await this.db
       .prepare(
-        'SELECT * FROM shifts WHERE shift_date BETWEEN ? AND ? ORDER BY shift_date, starts_at LIMIT 2000',
+        'SELECT * FROM shifts WHERE shift_date BETWEEN ? AND ? ORDER BY shift_date, starts_at',
       )
       .bind(from, to)
       .all<ShiftRow>();
@@ -195,7 +235,7 @@ export class D1PlanningStore implements PlanningStore {
   async absencesBetween(from: string, to: string): Promise<Absence[]> {
     const rows = await this.db
       .prepare(
-        `${ABSENCES} WHERE a.absence_date BETWEEN ? AND ? ORDER BY a.absence_date, a.starts_at LIMIT 1000`,
+        `${ABSENCES} WHERE a.absence_date BETWEEN ? AND ? ORDER BY a.absence_date, a.starts_at`,
       )
       .bind(from, to)
       .all<AbsenceRow>();
@@ -354,37 +394,61 @@ export class D1PlanningStore implements PlanningStore {
   }
 
   async latestRevisions(count: number): Promise<ScheduleRevision[]> {
-    const rows = await this.db
-      .prepare('SELECT * FROM schedule_revisions ORDER BY number DESC LIMIT ?')
-      .bind(count)
-      .all<RevisionRow>();
-    return rows.results.map(toRevision);
+    return this.revisions(
+      'SELECT number FROM schedule_revisions ORDER BY number DESC LIMIT ?',
+      count,
+    );
   }
 
   async revisionByMutation(mutationId: string): Promise<ScheduleRevision | null> {
-    const rows = await this.db
-      .prepare('SELECT * FROM schedule_revisions WHERE mutation_id = ?')
-      .bind(mutationId)
-      .all<RevisionRow>();
-    const row = rows.results[0];
-    return row === undefined ? null : toRevision(row);
+    const [revision] = await this.revisions(
+      'SELECT number FROM schedule_revisions WHERE mutation_id = ?',
+      mutationId,
+    );
+    return revision ?? null;
+  }
+
+  /** The revisions whose numbers the query selects, newest first, each with all its parts. */
+  private async revisions(numbers: string, value: string | number): Promise<ScheduleRevision[]> {
+    // One batch reads one state, so a revision never comes without its parts.
+    const [rows, parts] = await this.db.batch<RevisionRow | PartRow>([
+      this.db
+        .prepare(
+          `SELECT * FROM schedule_revisions WHERE number IN (${numbers}) ORDER BY number DESC`,
+        )
+        .bind(value),
+      this.db
+        .prepare(
+          `SELECT revision_number, shifts FROM schedule_revision_parts
+           WHERE revision_number IN (${numbers}) ORDER BY revision_number, position`,
+        )
+        .bind(value),
+    ]);
+    const further = (parts?.results ?? []) as PartRow[];
+    return ((rows?.results ?? []) as RevisionRow[]).map((row) =>
+      toRevision(
+        row,
+        further.filter((part) => part.revision_number === row.number),
+      ),
+    );
   }
 
   async publish(r: ScheduleRevision): Promise<'published' | 'taken'> {
+    const [first, ...further] = shiftParts(r.shifts);
     try {
       await this.db.batch([
         this.db
           .prepare(
             'INSERT INTO schedule_revisions (number, mutation_id, published_by, published_at, from_date, shifts) VALUES (?, ?, ?, ?, ?, ?)',
           )
-          .bind(
-            r.number,
-            r.mutationId,
-            r.publishedBy,
-            r.publishedAt,
-            r.fromDate,
-            JSON.stringify(r.shifts),
-          ),
+          .bind(r.number, r.mutationId, r.publishedBy, r.publishedAt, r.fromDate, first),
+        ...further.map((shifts, index) =>
+          this.db
+            .prepare(
+              'INSERT INTO schedule_revision_parts (revision_number, position, shifts) VALUES (?, ?, ?)',
+            )
+            .bind(r.number, index + 2, shifts),
+        ),
         this.audit(r.publishedBy, 'schedule.publish', 'schedule', String(r.number), r.publishedAt),
       ]);
       return 'published';
@@ -397,7 +461,19 @@ export class D1PlanningStore implements PlanningStore {
   async calendarBetween(from: string, to: string): Promise<CalendarEntry[]> {
     const rows = await this.db
       .prepare(
-        'SELECT * FROM calendar_entries WHERE starts_on <= ? AND ends_on >= ? ORDER BY starts_on, ends_on, id LIMIT 500',
+        'SELECT * FROM calendar_entries WHERE starts_on <= ? AND ends_on >= ? AND worksite_id IS NULL AND region IS NULL ORDER BY starts_on, ends_on, id LIMIT 500',
+      )
+      .bind(to, from)
+      .all<CalendarRow>();
+    return rows.results.map(toEntry);
+  }
+
+  async calendarWithSites(from: string, to: string): Promise<CalendarEntry[]> {
+    // The company's own days first, so many site entries never push one out of the limit.
+    const rows = await this.db
+      .prepare(
+        `SELECT * FROM calendar_entries WHERE starts_on <= ? AND ends_on >= ?
+         ORDER BY worksite_id IS NOT NULL OR region IS NOT NULL, starts_on, ends_on, id LIMIT 1000`,
       )
       .bind(to, from)
       .all<CalendarRow>();
@@ -424,9 +500,10 @@ export class D1PlanningStore implements PlanningStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO calendar_entries (id, kind, name, starts_on, ends_on, origin, created_at)
+            `INSERT INTO calendar_entries (id, kind, name, starts_on, ends_on, origin, worksite_id, region, created_at)
              SELECT json_extract(value, '$.id'), json_extract(value, '$.kind'), json_extract(value, '$.name'), json_extract(value, '$.startsOn'),
-                    json_extract(value, '$.endsOn'), json_extract(value, '$.origin'), ?2
+                    json_extract(value, '$.endsOn'), json_extract(value, '$.origin'),
+                    json_extract(value, '$.worksiteId'), json_extract(value, '$.region'), ?2
              FROM json_each(?1)`,
           )
           .bind(JSON.stringify(rows), at),

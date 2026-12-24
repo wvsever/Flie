@@ -1,0 +1,30 @@
+# ADR 0112 — A log of accidents and first aid, as a company choice
+
+Status: the owner decided on 23 December 2026 that the open question on this log becomes a setting the company's administrator decides (decision D-4a2d0403-edbe-44a6-8e69-02d820db58e1, recorded with another pull request). Everything else here, including off by default, the fields, who sees it and the ten years, was accepted by the agent the same day under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Register entry: [D-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91](../decisions-details.md#d-d3a0c0fe-5f0b-4b8b-9c55-0c1f6e2b7a91). Built locally with synthetic data; nothing is deployed.
+
+## Context
+
+[BC8](../belgian-construction-plan.md#ticket-bc8) and [BC37](../belgian-construction-plan.md#ticket-bc37) ask for an accident and first-aid log with the facts for the declaration to the insurer. That a named worker had an accident is health data (GDPR art. 9). The insurer's form ([legal sources](../legal-sources.md#accident-declaration-form-fedris)) also asks for the injury, the care, the incapacity, pay and the health fund, which the ticket keeps out of Flie.
+
+## Decision
+
+- **A company choice, off by default** (`accident_log`, migration 0145): **Settings → Company choices → Accidents and first aid** ([ADR 0045](0045-company-choices.md)). While it is off the server lists, adds and changes nothing. Switching it off deletes nothing; a line can still be removed.
+- **What a line holds:** the worker, the site or place, the day and time, the day the employer learned of it, at work or commuting, what the worker was doing, what went wrong, the protective equipment worn, yes, no or not known for a police report, a liable third party and witnesses, measures, and what the office decided: not yet, first aid only, or declare. With *declare*: the day the office learned that first aid was not enough, the day declared and the insurer's reference.
+- **What it never holds:** the injury, the care, the incapacity, pay, the health fund and the names of witnesses. The form says so beside the free text, which a person could still ignore.
+- **The last day to declare** is shown as eight days counted from the day after the accident, or after the day the office learned that a light accident must be declared after all (royal decree of 12 March 2003, art. 2). Flie does not decide whether an accident must be declared or how serious it is; the page says to ask the prevention service at once after a serious one. Nothing is blocked and nothing is sent.
+- **Facts for the insurer's form:** under each line, what the log answers with the form's field numbers, and what the person fills in on the form itself.
+- **Administrators only.** Each reading that returns a line is audited (`accident-log.viewed`). Audit events name neither the worker nor what was typed. No other page, inspection dossier, message or e-mail uses the log.
+- **Retention:** its own number of years, 1 to 30, 10 by default, counted from the end of the accident's year, also while the choice is off. A former worker's record stays until their lines have gone.
+- **Export and erasure:** a person's lines are in their data export, also while the log is off. Erasure deletes their lines and the audit events about them.
+
+## Consequences
+
+This is not the complete register of first aid that Codex art. I.5-6, § 3 asks for: that register also names the first-aider, the nature and time of the care and the witnesses. It is not an accident sheet either (art. I.6-12). The company keeps both elsewhere, and the setting says so.
+
+**For the owner or a specialist:**
+
+- Which ground of GDPR art. 9(2) the company relies on, and the list of people with access that the Belgian Act of 30 July 2018 (art. 9) asks for with health data.
+- How long a line should be kept. Ten years is the agent's choice, taken from the period for accident sheets; no period for the first-aid register was found in the text read.
+- Whether erasure at a former worker's request may delete a line that the company still needs for a claim.
+
+Not in this slice: entry by a foreman or supervisor, entry without a connection, pre-filled hours and joint committee, the link with an absence and its four-day line, the check on serious accidents, and the fitness status. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ee178905-8769-4ce3-8812-a3e4156cf2e5",
   "kind": "exception",
   "title": "Permit-free acts decree art. 7.1 (Justel text updated to 26 November 2026): no urban-development permit is needed for temporary acts needed to carry out permitted, acknowledged-notified, permit-free or non-permit-bound acts if they take place on public domain, on the property or within the works and site strip delineated in the permit or acknowledgement, and they must be undone within thirty days after the end of the works; nor for temporarily placing movable constructions during permitted, notified, exempt or non-permit-bound renovation or rebuilding of buildings to house functions that cannot continue in the building, for at most two years (permitted or notified works) or one year (exempt or non-permit-bound works), at most 3.5 m high, at least 2 m from side and rear boundaries on private land, and removed within thirty days after the renovated building is taken into use",
@@ -107,6 +107,7 @@
     "Art. 7.1 (p-ed5e1ae7866cf652e1b9ccb1) is outside this batch's assigned passages and is cited as context because it governs construction-site set-up next to art. 7.2. Use of public domain (road occupation, GIPOD, municipal permits for containers and scaffolding) is governed by other rules not researched here.",
     "The general limits of arts. 1.2 to 1.6 apply to every exemption in this decree (other legislation such as heritage and archaeology, conflicting permit conditions, plans and recent subdivision permits, acts needing an EIA, appropriate assessment or mobility study, watercourse strips); see the companion proposition on those articles.",
     "For Flie: a site may record the end-of-works date and a company-set reminder to clear temporary site facilities within thirty days; this is the company's own planning aid, not a compliance statement.",
+    "LR5 improvement 2026-12-23: split into lk-01c1d237-09a3-4152-9eee-3e3420ac79cd (art. 7.1, first paragraph) and lk-d1a78b41-8337-430f-99a5-f24cccc2fe61 (art. 7.1, second paragraph); the title of this record overstates the second paragraph for exempt or non-permit-bound works, which covers renovations only, as the successor now says; this record is kept unchanged as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -129,14 +130,13 @@
       "report": "docs/legal-knowledge/research-results/p1-111-115-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8ef035ea585d8bf87ad9790ad2e1330ae55fd2957308df3c51746879e5851fee",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 7.1 was read in both consolidations with art. 15 of the decree of 6 February 2026; the first paragraph also covers non-permit-bound acts from 1 March 2026 (art. 15, 1°), which the Justel text omits and the proposition now states, and the periods and limits are as quoted. It applies directly to a construction company setting up and clearing a site."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the two independent exemptions of art. 7.1 (first paragraph: temporary acts needed to carry out works; second paragraph: temporary movable constructions during renovation or rebuilding), with different triggers, conditions and deadlines, amended separately; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-f8c491698baa510100a427c0) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-01c1d237-09a3-4152-9eee-3e3420ac79cd",
+      "lk-d1a78b41-8337-430f-99a5-f24cccc2fe61"
+    ]
   }
 }

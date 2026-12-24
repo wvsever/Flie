@@ -3,6 +3,7 @@
  * rest days and the building holiday. Flie ships no dates; the company enters each year's days by
  * hand or from a file, which this module reads in the browser. The server checks every entry again.
  */
+import type { SiteRegion } from '../api/models';
 import { shiftDays } from './today';
 
 export const CALENDAR_KINDS = ['public-holiday', 'rest-day', 'building-holiday'] as const;
@@ -19,6 +20,38 @@ export interface DayOff {
 export interface CalendarEntry extends DayOff {
   /** Where the dates come from: the company's decision or a published source; null when not given. */
   readonly origin: string | null;
+  /** The one site the day off is for; absent for the whole company or a region. */
+  readonly worksiteId?: string;
+  /** The region whose sites the day off is for; absent for the whole company or one site. */
+  readonly region?: SiteRegion;
+}
+
+/** What `GET /calendar` answers: the whole company's days off, and those of one site or region. */
+export interface CalendarList {
+  readonly entries: CalendarEntry[];
+  readonly siteEntries?: CalendarEntry[];
+}
+
+/** Whether a day off of one site or region reaches this site (ADR 0033, 23 December 2026). */
+export function reachesSite(
+  entry: CalendarEntry,
+  site: { readonly id: string; readonly region: SiteRegion | null },
+): boolean {
+  return (
+    entry.worksiteId === site.id || (entry.region !== undefined && entry.region === site.region)
+  );
+}
+
+/** Where a day off applies, as the page's select holds it: '' for the whole company. */
+export type CalendarScope = '' | `region:${SiteRegion}` | `site:${string}`;
+
+/** The fields a scope adds to an entry; none for the whole company. */
+export function scopeFields(
+  scope: CalendarScope,
+): Pick<CalendarEntry, 'worksiteId'> | Pick<CalendarEntry, 'region'> {
+  if (scope.startsWith('site:')) return { worksiteId: scope.slice('site:'.length) };
+  if (scope.startsWith('region:')) return { region: scope.slice('region:'.length) as SiteRegion };
+  return {};
 }
 
 /** The server's limits, repeated so a file is checked before anything is sent. */
