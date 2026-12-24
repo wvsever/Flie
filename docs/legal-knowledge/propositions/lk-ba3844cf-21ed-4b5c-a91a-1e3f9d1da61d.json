@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d",
   "kind": "obligation",
-  "title": "Part-time contract in writing with regime and schedule by the start; weekly hours at least one tenth of full time (from 1 June 2026)",
+  "title": "Part-time contract in writing by the start, with regime and schedule (or, for a variable schedule, the regime and the fact that the schedule is variable); weekly hours at least one tenth of full time (from 1 June 2026)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -75,6 +75,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "moet echter gemiddeld worden gerespecteerd over een periode van maximum"
+    },
+    {
+      "id": "e8",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-f77167a08001748b66b18ced",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit moet blijken uit de in het eerste lid bedoelde overeenkomst, die daarnaast, in afwijking van het tweede lid, slechts de overeengekomen deeltijdse arbeidsregeling moet vermelden."
+    },
+    {
+      "id": "e9",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-f77167a08001748b66b18ced",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een collectieve arbeidsovereenkomst, gesloten overeenkomstig de wet van 5 december 1968 betreffende de collectieve arbeidsovereenkomsten en de paritaire comit"
+    },
+    {
+      "id": "e10",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-f77167a08001748b66b18ced",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(of, bij ontstentenis, het arbeidsreglement) kan de periode verlengen tot maximum"
+    },
+    {
+      "id": "e11",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-f77167a08001748b66b18ced",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ze kan verlengd worden door de Koning voor de werknemers en de werkgevers die niet onderworpen zijn aan de wet van 5 december 1968."
     }
   ],
   "actor": {
@@ -82,13 +122,13 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Must record it in writing per worker, stating the agreed part-time regime and schedule; a variable schedule is set under the work rules and the writing then states only the regime.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Must record it in writing per worker, stating the agreed part-time regime and schedule. The schedule may be variable: it is then set under the rules in the work rules, and the contract must show this and state the agreed part-time regime, but need not state the schedule itself.",
+    "evidenceIds": ["e1", "e2", "e3", "e8"]
   },
   "conditions": [
     {
-      "text": "With a variable schedule, the agreed weekly hours must be respected on average over at most a quarter (extendable to one year by agreement or work rules).",
-      "evidenceIds": ["e7"]
+      "text": "With a variable schedule, the agreed weekly hours must be respected on average over at most a quarter; a collective agreement under the Act of 5 December 1968 or, in its absence, the work rules may extend this period to at most one year. For workers and employers outside that Act the King may extend it.",
+      "evidenceIds": ["e7", "e9", "e10", "e11"]
     }
   ],
   "exceptions": [
@@ -115,14 +155,5 @@
     "The 'tiende' text in the archive is the 2026 amendment; the earlier fraction is not shown. The King or a collective agreement may allow derogations. For Flie: schedules of part-time workers matter for time recording and the separate 'deviation register' rules (not in this source).",
     "No executable rule; empty collections do not imply absence."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "e8b1f77b6039fd58e9201108fb66980f87baa1523ab4898b1714ead8ce95eede",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 11bis read in full with its footnotes; written part-time contract, variable schedule under the work rules, the worker's choice without a writing and the one-tenth minimum from 1 June 2026 are quoted; derogations by the King or collective agreement are noted."
-  }
+  "review": null
 }
