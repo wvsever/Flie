@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db18285ed90ac8c6daacd156",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv279p"
+  },
+  "baseCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "startedAt": "2026-12-24T08:26:00Z",
+  "completedAt": "2026-12-24T08:34:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "programme-act-2006-limosa",
+      "sourceSha256": "d5e7514a103e35fa39936c3d62dcd33fa405b870f61d7689eb690badc9961378"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27",
+      "sourceSha256": "bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "sourceSha256": "b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2"
+    },
+    {
+      "sourceId": "programme-act-2006-12-27-gazette-fr",
+      "sourceSha256": "ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb"
+    },
+    {
+      "sourceId": "limosa-trainees-act-2013-11-11",
+      "sourceSha256": "e86babb7a22e2430b5ab3124ff0acbcab70667c1572fb610369fc99547966807"
+    },
+    {
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "sourceSha256": "583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa"
+    }
+  ],
+  "assigned": ["lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a"],
+  "items": [
+    {
+      "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+      "inputSha256": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The record describes a duty that applied only in the past, but gives only its end (1 July 2013). It never says when the duty began. Art. 167 of the act, as published, says: 'Dit hoofdstuk treedt in werking op 1 april 2007.' The title ('historical, until 30 June 2013') and limitation 1 (Gazette text of 28 December 2006) leave the reader to infer that the duty applied from the publication in December 2006, which is wrong for the period before 1 April 2007.",
+          "proposedCorrection": "Add a timing entry 'Applied from 1 April 2007 (art. 167)' with evidence from programme-act-2006-12-27-gazette passage p-e4ead5edf3c99c17471ce635, and give the period 1 April 2007 to 30 June 2013 in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "missingSource": "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived",
+          "explanation": "The duty is stated for every posted trainee, with an empty exceptions list and no limitation about exclusions. Art. 138, second paragraph, of the act as published let the King exclude categories of posted trainees and their institutions from the whole chapter. The report to the King printed with the royal decree of 20 March 2007 says that arts. 1 to 3 do this and describes art. 3, 1° as covering trainees who follow a compulsory traineeship or vocational training in Belgium as part of their studies. That would take a large part of the group out of the duty. The report is explanatory, not binding; the operative art. 3 of 2007-2013 is not in the archive (the consolidation shows the later art. 3 on risk sectors), so the exact scope of the exclusion stays UNKNOWN.",
+          "proposedCorrection": "Record the power in art. 138, second paragraph (passage p-f22e114e9d0406cf288d5889) as a qualification of the duty, and state in the limitations that art. 3 of the royal decree of 20 March 2007 excluded trainee categories according to the report to the King, that its original wording is not archived and that its exact scope is UNKNOWN. Do not state the exclusion as binding text on the report alone.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e5"],
+          "explanation": "The action says the declaration must be electronic without the alternative that art. 139, third paragraph, gave expressly to the posted trainee and the institution: where electronic declaration was impossible, they could send it by fax or letter under RSZ arrangements. That sentence stands in the passage cited for e5.",
+          "proposedCorrection": "Add the fax or letter alternative as an exception, or a limitation pointing to lk-31a773b0-64fd-4c53-898e-6e8d6e8a9846, which states it for the trainee and the institution too.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "evidenceIds": ["e6"],
+          "explanation": "The repeal and its date rest only on a publisher annotation in the consolidation. The date is right, but the binding text is archived and not cited: art. 4, 1° of the Act of 11 November 2013 ('het tweede lid wordt opgeheven') and art. 13 ('Deze wet heeft uitwerking met ingang van 1 juli 2013'). The act was signed after that date, so the repeal has retroactive effect; the record does not say so.",
+          "proposedCorrection": "Cite limosa-trainees-act-2013-11-11 passages p-d5daa6f2190e0069043f05e0 and p-bbd8cffdf2a533225d752d53 for the repeal and its date, and say that the act of 11 November 2013 took effect retroactively from 1 July 2013.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "The actor names the posted trainee and the institution without their statutory meaning. Art. 137, 5° limits posted trainees to a traineeship on Belgian territory under a foreign study programme or foreign vocational training; art. 137, 6° defines the institution broadly and includes a business. The limitations mention 4° and 5° only, and say that only 4° and 5° were deleted, while art. 2 of the Act of 11 November 2013 repealed 4° to 6° (and 9° to 11°).",
+          "proposedCorrection": "Cite art. 137, 4° to 6° (programme-act-2006-12-27-gazette passage p-b2a0d728185997bdc4c7849b) for the meaning of both actors and correct the limitation to 4° to 6°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "explanation": "The duty is quoted in five line fragments from a two-column PDF extract that the registry marks SUPERSEDED and whose passages mix Dutch and French lines. The words are correct when compared with the full Gazette text, but that text is archived and VERIFIED and gives the paragraph as one sentence.",
+          "proposedCorrection": "Quote art. 139, second paragraph, from programme-act-2006-12-27-gazette passage p-eb69082d36445aea0e4ce2b4.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Art. 165 gave a transitional period of six months for activities under art. 139 that had already started before the entry into force. Whether 'werkzaamheden' there also covers traineeships is not settled by the texts read, so this is noted only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13348c4dcb72b2d88eddd8dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "PDF extract, art. 139 first paragraph"
+        },
+        {
+          "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Second paragraph, two-column extract"
+        },
+        {
+          "passageId": "p-156fcbfeca561e666804f27b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "End of second paragraph; fax or letter alternative"
+        },
+        {
+          "passageId": "p-695ddfc6d721a155eae0ea4c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "End of art. 139"
+        },
+        {
+          "passageId": "p-fbb20b225562a202705bfb59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 138 after the 2013 repeal"
+        },
+        {
+          "passageId": "p-aeeef0ced697c0a0d1007aa8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 139 after the 2013 repeal, with publisher note"
+        },
+        {
+          "passageId": "p-551e07b5f5dfff13ca796013",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 140"
+        },
+        {
+          "passageId": "p-eb69082d36445aea0e4ce2b4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Full Dutch Gazette text of art. 139; confirms the quoted words"
+        },
+        {
+          "passageId": "p-34b6cf0775de0c84a0b6e7ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "French Gazette text of art. 139; same duty"
+        },
+        {
+          "passageId": "p-b2a0d728185997bdc4c7849b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 137, 4° to 6°: trainee, posted trainee, institution"
+        },
+        {
+          "passageId": "p-f22e114e9d0406cf288d5889",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 138: scope and power to exclude trainee categories"
+        },
+        {
+          "passageId": "p-077993a5c057b8f6ea7d10a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 165: transitional period"
+        },
+        {
+          "passageId": "p-e4ead5edf3c99c17471ce635",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 167: chapter in force on 1 April 2007"
+        },
+        {
+          "passageId": "p-bb12a5a806aaf0255c766bb2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Act of 11 November 2013, art. 2: definitions repealed"
+        },
+        {
+          "passageId": "p-738736a51977e17e449658c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Act of 11 November 2013, art. 3"
+        },
+        {
+          "passageId": "p-d5daa6f2190e0069043f05e0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Act of 11 November 2013, art. 4: second paragraph repealed"
+        },
+        {
+          "passageId": "p-bbd8cffdf2a533225d752d53",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Act of 11 November 2013, art. 13: effect from 1 July 2013"
+        },
+        {
+          "passageId": "p-92e2747bcaa214842902fd28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree of 20 March 2007, current art. 3: risk sectors, not trainees"
+        },
+        {
+          "passageId": "p-01b786b1c69432d4d73ed5ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Report to the King: arts. 1 to 3 exclude categories, trainees included; explanatory only"
+        },
+        {
+          "passageId": "p-e8d59d5776f7ae5a0ed74da0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Report to the King on art. 3, 1°: compulsory traineeships; explanatory only"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 20 March 2007 (Limosa), art. 3 in its original wording (1 April 2007 to 30 June 2013, before the royal decree of 20 December 2013): operative text on excluded trainee categories, not archived"
+      ],
+      "dependencyDigests": {},
+      "notes": "Not a blind review: before reading the bundle this session had seen a project note saying that a correction of this record was planned. No earlier review or finding was opened. The assessment was written down before any other session's note on the record was read. The quoted words, both actors, the moment of declaration and the end date are supported by the Gazette text and the Act of 11 November 2013. The current rule for posted employees is the first paragraph of art. 139 and is a different duty. A corpus search and the duplicate check found no other record that states this trainee duty as its subject."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.6
+    }
+  ],
+  "notes": "Source recheck link deliberately not given: one source remains missing (original art. 3 of the royal decree of 20 March 2007)."
+}

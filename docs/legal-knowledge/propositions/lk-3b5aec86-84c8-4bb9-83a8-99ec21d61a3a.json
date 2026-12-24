@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
   "kind": "financial",
-  "title": "Second shift-work exemption from paying over payroll withholding tax (Income Tax Code art. 275/5, § 1/1 and § 3/1, Act of 12 May 2024): 22.8% of taxable pay of category-1 shift workers, reduced by a correction for unequal shifts, plus 2.2 points for full-continuous systems; at least one third of working time in shift work; only for pay up to 31 December 2026",
+  "title": "Second shift-work exemption from paying over payroll withholding tax (Income Tax Code art. 275/5, § 1/1 and § 3/1, Act of 12 May 2024): 22.8% of taxable pay of category-1 shift workers (plus 2.2 points for full-continuous systems), reduced by a correction for unequal shifts; at least one third of working time in shift work; only for pay up to 31 December 2026",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -245,6 +245,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze paragraaf is enkel van toepassing op bezoldigingen die tot 31 december 2026 worden betaald of toegekend."
+    },
+    {
+      "id": "e25",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-669bc7eac53eb13a42f1e380",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van het tweede lid wordt een onderbreking tussen de opeenvolgende ploegen die 15 minuten of minder bedraagt, niet in aanmerking genomen."
+    },
+    {
+      "id": "e26",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-ce7a91921537576f1d789f95",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in minstens vier ploegen van minstens 2 werknemers, die qua inhoud hetzelfde werk doen, die een continue bezetting tijdens de gehele week en het weekend garanderen, en die elkaar opvolgen zonder dat er een onderbreking is tussen de opeenvolgende ploegen en, zonder dat de overlapping meer bedraagt dan een vierde van hun dagtaak en waarbij alle werknemers die ploegenarbeid verrichten in een volcontinu arbeidssysteem een ploegenpremie ontvangen. De bedrijfstijd in dergelijke ondernemingen, zijnde de tijd dat het bedrijf functioneert, bedraagt minstens 160 uur op weekbasis."
+    },
+    {
+      "id": "e27",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-ce7a91921537576f1d789f95",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de ondernemingen waar het werk wordt verricht door de werknemers van categorie 1 bedoeld in artikel 330 van de programmawet (I) van 24 december 2002"
+    },
+    {
+      "id": "e28",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-ce7a91921537576f1d789f95",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van het tweede lid wordt een onderbreking tussen de opeenvolgende ploegen die 15 minuten of minder bedraagt, niet in aanmerking genomen."
     }
   ],
   "actor": {
@@ -257,8 +297,8 @@
   },
   "conditions": [
     {
-      "text": "Shift work: at least two teams of at least two workers doing the same work, following each other during the day without interruption and with overlap of at most a quarter of their daily task; all shift workers receive a shift premium; private-sector category-1 workers (or listed public companies).",
-      "evidenceIds": ["e2", "e3", "e15"]
+      "text": "Shift work: at least two teams of at least two workers doing the same work, following each other during the day without interruption (an interruption of 15 minutes or less between successive teams is disregarded) and with overlap of at most a quarter of their daily task; all shift workers receive a shift premium; private-sector category-1 workers (or listed public companies).",
+      "evidenceIds": ["e2", "e3", "e15", "e25"]
     },
     {
       "text": "Shift premium: for § 1/1 it is the premium of art. 275/5, § 1, seventh paragraph. For pay paid or granted from 1 June 2026 (paragraph replaced by the Programme Act of 30 May 2026, arts. 34 and 35): a premium granted for shift work that raises the pay for an hour worked in shift work by at least 2% and is laid down in a collective agreement, the work rules or an employment contract between employer and worker; the replaced paragraph scopes this definition and the sentence that a night premium under § 2, sixth paragraph, also counts as a shift premium to 'voor de toepassing van deze paragraaf en paragraaf 3' (§§ 1 and 3). § 1/1 itself only refers to 'de premie verstaan bedoeld in paragraaf 1, zevende lid'; that the night-premium assimilation also reaches § 1/1 through that reference is an inference, not stated in the archived text. Before 1 June 2026 (FisconetPlus version for income 2025): a premium granted for shift or night work that raises the pay for an hour of such work by at least 2%; a premium paid or granted from 1 April 2024 counts only if laid down in a collective agreement, the work rules or an employment contract.",
@@ -267,6 +307,10 @@
     {
       "text": "Only for workers with at least one third of their working time in shift work in the month; the employer proves shift work and premiums in its withholding tax return.",
       "evidenceIds": ["e6", "e8"]
+    },
+    {
+      "text": "Full-continuous system (§ 3/1, for the 2.2-point increase): category-1 workers in at least four teams of at least two workers doing the same work, who guarantee continuous staffing during the whole week and the weekend, follow each other without interruption (15 minutes or less is disregarded) and with overlap of at most a quarter of their daily task, and all receive a shift premium; the undertaking operates at least 160 hours a week.",
+      "evidenceIds": ["e26", "e27", "e28"]
     }
   ],
   "exceptions": [
@@ -287,20 +331,20 @@
   ],
   "quantities": [
     {
-      "text": "22.8% of the taxable pay including shift premiums, reduced in proportion to the monthly deviation in workload between successive teams; plus 2.2 percentage points for full-continuous systems. The taxable pay excludes double holiday pay, the year-end premium and arrears.",
-      "evidenceIds": ["e4", "e5", "e10", "e16"]
+      "text": "22.8% of the taxable pay including shift premiums, raised by 2.2 percentage points for full-continuous systems as defined in § 3/1 (at least four teams and at least 160 operating hours a week, see the conditions); the resulting amount is reduced in proportion to the monthly deviation in workload between successive teams. The taxable pay excludes double holiday pay, the year-end premium and arrears.",
+      "evidenceIds": ["e4", "e5", "e10", "e16", "e26"]
     }
   ],
   "limitations": [
     "Research package rq-645dcf00dcd4ad09db88966566de31fb.",
     "Source: Act of 12 May 2024 on various fiscal provisions (various-fiscal-provisions-act-2024-05-12), Justel consolidated Dutch text with updates to 27 February 2026. The passages have no version ID; force on the research date (8 December 2026) and later amendments of the Income Tax Code were not verified against the Belgian Official Gazette. The consolidated FisconetPlus versions of art. 275/5 for income 2025, 2026 and 2027 are archived (income-tax-code-art-275-5-income-2025/-2026/-2027) and were read for the shift-premium definition and the end date; they are compiled by the tax administration and their in-force dates are not recorded in the archive.",
     "The extracted Justel text replaces accented letters, the degree sign and the section sign with a replacement character; quotes are cut to avoid them, so some stop mid-phrase. Read the original before relying on wording or numbers.",
-    "Duplicates checked: lk-61d6d575-5b25-4439-83be-042bcd66f683 (correction factor under the royal decree of 20 December 2024) and lk-703937d2-a775-46f2-aa61-334dafdd7dab (non-cumulation with the construction team-work exemption) cover related points from other sources; this proposition records the statutory § 1/1 and § 3/1 text and their end date. The archived FisconetPlus versions of art. 275/5 for income 2026 and 2027 (income-tax-code-art-275-5-income-2026/-2027) still show 'tot 31 december 2026'; whether the regime was extended after that date was not verified.",
+    "Duplicates checked: lk-61d6d575-5b25-4439-83be-042bcd66f683 (correction factor under the royal decree of 20 December 2024) and lk-703937d2-a775-46f2-aa61-334dafdd7dab (non-cumulation with the construction team-work exemption) cover related points from other sources; this proposition records the statutory § 1/1 and § 3/1 text and their end date. The archived FisconetPlus versions of art. 275/5 for income 2026 and 2027 (income-tax-code-art-275-5-income-2026/-2027) still show 'tot 31 december 2026'; no act extending the regime is archived. Reported by secondary sources (payroll-service news items read on 24 December 2026), not verified in the archive: a bill of December 2026 would extend the regime to 31 December 2027 and was approved in committee in the Chamber; its adoption and publication were not found, so check the Official Gazette before applying or stopping the exemption for pay from 1 January 2027.",
     "The stated application from 1 January 2021 (art. 70 and the Justel commencement list) is retroactive and was not cross-checked against the parliamentary documents.",
     "For Flie: shift and team schedules and shift premiums in time records could support the employer's proof; no product rule.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "Research proposition read against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
     "LR5 improvement 2026-12-11: added the shift-premium definition that § 1/1 takes from § 1, seventh paragraph (e17), in its version before 1 June 2026 (income 2025 FisconetPlus text, e18-e19) and as replaced by the Programme Act of 30 May 2026, arts. 34-35, for pay from 1 June 2026 (e20-e23), with a DEPENDS_ON link to lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af, which records that replaced definition and the night premium; replaced the stale note that the Income Tax Code is not archived. Whether the 1 April 2024 condition of the income 2025 text binds § 1/1 through the reference was not checked against the amending act or guidance.",
-    "LR5 improvement 2026-12-11 (second re-review): the replaced § 1, seventh paragraph (Programme Act of 30 May 2026, art. 34, 1°, p-c413117258a104c27d2b409b) applies its definition and the night-premium assimilation 'voor de toepassing van deze paragraaf en paragraaf 3'; the condition now quotes that scope and marks the application of the night-premium assimilation to § 1/1, through the cross-reference in § 1/1 (e17), as an inference rather than text."
+    "LR5 improvement 2026-12-11: the replaced § 1, seventh paragraph (Programme Act of 30 May 2026, art. 34, 1°, p-c413117258a104c27d2b409b) applies its definition and the night-premium assimilation 'voor de toepassing van deze paragraaf en paragraaf 3'; the condition now quotes that scope and marks the application of the night-premium assimilation to § 1/1, through the cross-reference in § 1/1 (e17), as an inference rather than text."
   ],
   "secondOpinions": [
     {

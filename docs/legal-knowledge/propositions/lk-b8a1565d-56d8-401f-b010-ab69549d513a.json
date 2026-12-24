@@ -4,8 +4,8 @@
   "kind": "financial",
   "title": "PC 124 scale B from 1 February 2026: daily mobility allowance for passenger, driver alone and driver of personnel",
   "actor": {
-    "text": "PC 124 employer of manual workers travelling by other means (scale B), for a worker who is a passenger, a driver alone, or a driver transporting personnel.",
-    "evidenceIds": ["e1", "e2", "e14"]
+    "text": "PC 124 employer of manual workers travelling by other means (scale B), for a worker who is a passenger, a driver alone, or a driver transporting personnel, as those categories are defined in art. 5 of the travel CAO of 30 September 2019 (see conditions).",
+    "evidenceIds": ["e1", "e2", "e14", "e15", "e19", "e18"]
   },
   "action": {
     "text": "Scale B columns 3-5 give a daily mobility allowance (montant par jour / bedrag per dag) for passenger, driver alone and driver of personnel, by actual total daily distance.",
@@ -15,6 +15,22 @@
     {
       "text": "For 1 to 9 km the passenger and driver-alone amounts carry an asterisk; the extracted table contains no footnote explaining it.",
       "evidenceIds": ["e3", "e13", "e4"]
+    },
+    {
+      "text": "\"Driver alone\" applies only to a worker who, at the employer's request, travels alone to the site in a company vehicle and for whom no collective transport is possible (art. 5 § 4 of the travel CAO of 30 September 2019, with the table replaced from 1 September 2023 by the CAO of 26 June 2023: EUR 0.1000 per km up to 59 km).",
+      "evidenceIds": ["e15", "e16", "e17"]
+    },
+    {
+      "text": "A driver who carries no staff and does not meet those conditions receives the \"passenger\" amount (art. 5 § 6).",
+      "evidenceIds": ["e18"]
+    },
+    {
+      "text": "\"Driver of personnel\" applies to a worker who carries staff to and from the workplace outside working hours in a vehicle provided by the employer: EUR 0.1579 per kilometre actually travelled, from the first kilometre (art. 5 § 5).",
+      "evidenceIds": ["e19", "e20"]
+    },
+    {
+      "text": "The mobility allowance is due for all kilometres actually travelled only where the actual total daily distance is at least 10 km (art. 5 § 1).",
+      "evidenceIds": ["e21"]
     }
   ],
   "exceptions": [],
@@ -31,8 +47,8 @@
   ],
   "limitations": [
     "Research package rq-fc08fc50331fdc1912458ccf324efcfe; row 9 and row 10 (e4, e13) are from context passage p-79957891e2a623ed46d076e8. The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020, Gazette of 7 October 2020, archived as source pc124-travel-cao-2019-binding-2020-09-06); conditions for entitlement (who receives which allowance, driver categories, 10 km rules, mode of transport) are in that CAO, not in the table.",
-    "Table geometry checked against pdftotext -layout output (five columns, see the scale B refund proposition). The meaning of the asterisk on rows 1-9 (passenger and driver alone) is not explained in the archived file; the file has no footnote. Art. 5, § 1, of the travel CAO of 30 September 2019 (archived in the binding royal decree, source pc124-travel-cao-2019-binding-2020-09-06, passage p-64c733c503a868bb4f127292) makes the mobility allowance due for all kilometres only where the actual total daily distance is at least 10 km, so the asterisked amounts for 1-9 km are probably not owed; that the asterisk means this is an inference, not stated in the source.",
-    "Which allowance a worker receives (and whether \"driver alone\" requires the employer's request and absence of collective transport, as noted in the register for the 2019 CAO, art. 5, § 4) is governed by the travel CAO, not by this table. Amounts valid from 1 February 2026 in a secondary-source copy; later indexation not verified. Flie computes no pay. No executable rule; empty collections do not imply absence."
+    "Table geometry checked against pdftotext -layout output (five columns, see the scale B refund proposition). The meaning of the asterisk on rows 1-9 (passenger and driver alone) is not explained in the archived file; the file has no footnote. Art. 5, § 1, of the travel CAO of 30 September 2019 (archived in the binding royal decree, source pc124-travel-cao-2019-binding-2020-09-06, passage p-64c733c503a868bb4f127292) makes the mobility allowance due for all kilometres only where the actual total daily distance is at least 10 km, so the asterisked amounts for 1-9 km are probably not owed; that the asterisk means this is an inference, not stated in the source; the scale B annexed to the earlier travel CAO of 12 June 2014 (pc124-cao-2014-06-12-travel-costs, passage p-c36141a460258fe6960ebc1a) explains the same asterisk on the passenger amounts for 1-9 km as 'not applicable if the actual total distance per day is less than 10 km'. The driver-of-personnel amounts carry no asterisk, and art. 5, § 5, sets them from the first kilometre; how that relates to § 1 is not stated.",
+    "Which allowance a worker receives is governed by art. 5 of the travel CAO (see conditions), not by this table; in art. 5 the amending CAO of 26 June 2023 replaces only the § 4 table, and that of 5 February 2026 changes nothing. Amounts valid from 1 February 2026 in a secondary-source copy; later indexation not verified. Flie computes no pay. No executable rule; empty collections do not imply absence."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
@@ -176,18 +192,79 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Barema B - Arbeiders die zich met andere vervoermiddelen verplaatsen"
+    },
+    {
+      "id": "e15",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-e44829585be2fbef060941d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 4. In afwijking op § 3 zijn de basisbedragen van de mobiliteitsvergoeding voor de arbeiders die op vraag van de werkgever met een bedrijfsvoertuig zich alleen verplaatsen naar de werf en voor wie geen collectief vervoer mogelijk is, als volgt vastgesteld :"
+    },
+    {
+      "id": "e16",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "sourceSha256": "c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31",
+      "passageId": "p-6891b8ffff0f71a68f016629",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de tabel met de basisbedragen van de mobiliteitsvergoeding voor de arbeider die op vraag van de werkgever met een bedrijfsvoertuig zich alleen verplaatst naar de werf en voor wie geen collectief vervoer mogelijk is, vervangen door de volgende tabel :"
+    },
+    {
+      "id": "e17",
+      "sourceId": "pc124-travel-cao-binding-2024-09-01",
+      "sourceSha256": "c996313322e6bf0326d4d9fca85d63527723baa06d85c9acb842324ba348bd31",
+      "passageId": "p-6891b8ffff0f71a68f016629",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "0 tot/à 59 km 0,1000 EUR"
+    },
+    {
+      "id": "e18",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-c40548867028329640005dea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 6. De bestuurder die geen personeel vervoert en niet voldoet aan de voorwaarden bepaald in § 4, ontvangt de mobiliteitsvergoeding \"passagier\" zoals bepaald in § 3."
+    },
+    {
+      "id": "e19",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-4aea565dda6372420894a8dd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de arbeider die personeel naar en van de werkplaats vervoert, buiten de werkuren met een voertuig ter beschikking gesteld door de werkgever"
+    },
+    {
+      "id": "e20",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-4aea565dda6372420894a8dd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze is gelijk aan 0,1579 EUR per werkelijk afgelegde kilometer vanaf de eerste kilometer."
+    },
+    {
+      "id": "e21",
+      "sourceId": "pc124-travel-cao-2019-binding-2020-09-06",
+      "sourceSha256": "344cdc957b19f9814aeeab96bea9d505d968318695cbcd70b172cf65c39ab7ce",
+      "passageId": "p-64c733c503a868bb4f127292",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor zover de werkelijke totale afstand die per dag wordt afgelegd minstens 10 kilometers bedraagt, is de mobiliteitsvergoeding verschuldigd voor alle werkelijk afgelegde kilometers."
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "2b01e82e70ab4aa8455b2155591e13e85c52b099ead3f4b2685745c1b5937d95",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the amounts match the PC 124 travel-cost table valid from 1 February 2026; the table is a union copy, not the binding instrument, and later indexation is not covered."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
