@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-543c1b72-a891-4265-adc7-ba9864f00345",
+  "kind": "obligation",
+  "title": "Network user's or land owner's duty to keep a Walloon gas connection usable and accessible (ORES connections below 250 m³(n)/h): under the ORES gas connection regulation (2014), section IV.b (operator conditions approved by CWaPE, not law), for the connection works and any cables and pipes on its land and their route, the network user (URD) or the land owner must keep the installations concerned usable and must not do or allow any act likely to damage the connection works or make access to them technically or economically substantially more difficult; the binding R.T. Gaz (Government decree of 12 July 2007) art. 105 allows any change in or to the room holding the connection that affects its accessibility or visibility only in consultation with the distribution system operator (GRD), supervision of the connection always having to remain possible",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-388df628274d6eee5a393b92",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En ce qui concerne l’ouvrage de raccordement et des câbles et conduites éventuels sis sur son\nterrain et leur tracé, l’URD ou le propriétaire du fonds est tenu d’assurer le maintien utile des\ninstallations concernées et veille à ne pas poser ou ne pas autoriser d’acte susceptible\nd’endommager l’ouvrage de raccordement ou / d’en rendre l’accès techniquement ou\néconomiquement sensiblement plus difficile."
+    },
+    {
+      "id": "e2",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-aef29745394a5365abdde89c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toute modification dans ou au local dans lequel se trouve, même partiellement, le raccordement, qui a un effet sur l'accessibilité ou la visibilité du raccordement, ne peut être exécutée qu'en concertation avec le GRD. Une surveillance du raccordement doit toujours être possible."
+    }
+  ],
+  "actor": {
+    "text": "The URD or the owner of the land on which the connection works, cables or pipes lie.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Keeps the installations concerned usable and does not do or allow any act likely to damage the connection works or make access to them technically or economically substantially more difficult.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The duty covers the connection works and any cables and pipes on the URD's or owner's land and their route (ORES IV.b).",
+      "evidenceIds": [
+        "e1"
+      ]
+    },
+    {
+      "text": "Binding rule (R.T. Gaz art. 105): any change in or to the room in which the connection is located, even partly, that affects the accessibility or visibility of the connection may be carried out only in consultation with the GRD; supervision of the connection must always remain possible.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "Binding text: the Walloon Government decree of 12 July 2007 on the technical regulation for gas distribution networks (R.T. Gaz), archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text, French); whether it includes every later amendment was not verified. The ORES regulation is subordinate to it; where the two differ, the R.T. Gaz text leads and the ORES wording is stated only as an operator condition.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "R.T. Gaz art. 105 is stated for every Walloon gas distribution connection in lk-1e2de4d7-be16-4e36-955b-4cfac967c5d0, and the same rule as an ORES condition (IV.k) in lk-3878be20-9e02-496e-98b7-f290f1eb4c52; art. 105 does not name who must consult the GRD. ORES IV.k also requires the URD to ensure easy access at all times to its installations and the connection for the GRD (passage p-30601f05a5444b8100abacbe); that duty is not stated as a rule here.",
+    "For Flie: a renovation or excavation work order on private land with a gas connection could carry a note that access to the connection and meter must stay free and that changes to the meter room need prior consultation of the GRD; Flie must not mark the connection as safe.",
+    "Related records: the corresponding condition for connections of 250 m³(n)/h or more is in lk-2edc1442-057c-4a3e-9eeb-53c21fac4781; the prohibition on moving the GRD's equipment (ORES IV.f) is in lk-6b71361b-91e5-42f8-a71b-dc0876baffc5.",
+    "LR5 improvement 2026-12-24: split from lk-75d178c5-2899-409e-91f3-bbc8498bd678, which two blind Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-4460830e643c63252a6a0674) found joined the prohibition on moving the GRD's equipment with this separate positive duty of the URD or land owner (ORES IV.b); R.T. Gaz art. 105 added as binding context at the reviewers' request. Other successor: lk-6b71361b-91e5-42f8-a71b-dc0876baffc5. Quotations re-checked against the archived texts.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-75d178c5-2899-409e-91f3-bbc8498bd678",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: URD/land owner duty to keep the connection works usable and accessible (ORES IV.b)."
+    }
+  ]
+}

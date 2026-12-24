@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-bd148313-ba4d-4150-a45d-fb01640cade3",
+  "kind": "financial",
+  "title": "Cost of operator manoeuvres on a Walloon gas connection (ORES connections below 250 m³(n)/h): under the binding R.T. Gaz (Government decree of 12 July 2007) art. 55, § 2, subject to public-service-obligation rules, the costs of interventions and manoeuvres carried out at the network user's (URD) request may be charged to it; the ORES gas connection regulation (2014), section IV.d (operator conditions approved by CWaPE, not law), charges to the URD the manoeuvres by the distribution system operator (GRD) at its request or after an incident originating in its installations, while normal operating interventions at the GRD's initiative are not invoiced directly to the URD but form part of the network-use tariff",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-8b9cb10c362bbe7458cebd37",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sous réserve de dispositions légales ou réglementaires relatives aux obligations de service public, si les interventions et/ou les manoeuvres (notamment de mise en ou hors service) s'effectuent à la demande de l'URD, les frais de ces interventions et manoeuvres peuvent être portées à charge de l'URD."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Par contre les manœuvres réalisées par le GRD à la demande de l’URD ou à la suite d’un incident\ndont l’origine se trouve dans les installations de celui-ci sont à charge de ce dernier."
+    },
+    {
+      "id": "e3",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le coût des interventions d’exploitation normales réalisées sur le réseau à l'initiative du GRD n'est\npas facturé directement à l’URD mais fait partie du tarif d’utilisation du réseau."
+    }
+  ],
+  "actor": {
+    "text": "The URD, as cost bearer, and the GRD, which may charge the costs.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "The costs of interventions and manoeuvres (in particular putting into or out of service) carried out at the URD's request may be charged to the URD (R.T. Gaz art. 55, § 2).",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Subject to legal or regulatory provisions on public service obligations (R.T. Gaz art. 55, § 2).",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "ORES IV.d (operator condition): normal operating interventions on the network at the GRD's initiative are not invoiced directly to the URD but form part of the network-use tariff; manoeuvres by the GRD at the URD's request or after an incident originating in the URD's installations are charged to the URD.",
+      "evidenceIds": [
+        "e3",
+        "e2"
+      ]
+    }
+  ],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "Binding text: the Walloon Government decree of 12 July 2007 on the technical regulation for gas distribution networks (R.T. Gaz), archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text, French); whether it includes every later amendment was not verified. The ORES regulation is subordinate to it; where the two differ, the R.T. Gaz text leads and the ORES wording is stated only as an operator condition.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "The ORES text says manoeuvres at the URD's request 'sont à charge' of the URD, whereas R.T. Gaz art. 55, § 2 says such costs 'peuvent être portées à charge de l'URD' (may be charged) and covers only interventions at the URD's request; the charging after an incident originating in the URD's installations comes from the operator text alone. No amount or tariff is stated in the quoted texts.",
+    "Related records: R.T. Gaz art. 55, § 2 with the connection regulation for 250 m³(n)/h or more is in lk-4e8201fb-5dcd-42b9-b2cd-bb3a4f49e8d0; this record adds the ORES conditions for connections below 250 m³(n)/h. The GRD-only manoeuvres rule (R.T. Gaz art. 55, §§ 1 and 3; ORES IV.d) for these connections is in lk-8b9fc1ef-32df-4f8c-ab55-e9924c5bec97.",
+    "LR5 improvement 2026-12-24: split from lk-79756110-dc6d-4aab-846e-63a91da8e25e, which two blind Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-4460830e643c63252a6a0674) found joined this cost-allocation rule (R.T. Gaz art. 55, § 2; ORES IV.d cost sentences) with the GRD-only interventions and manoeuvres rule; this record states the cost rule only. Other successor: lk-8b9fc1ef-32df-4f8c-ab55-e9924c5bec97. Quotations re-checked against the archived texts.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-79756110-dc6d-4aab-846e-63a91da8e25e",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Atomic successor: cost of manoeuvres at the URD's request (R.T. Gaz art. 55, § 2; ORES IV.d)."
+    }
+  ]
+}

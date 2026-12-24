@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-6b71361b-91e5-42f8-a71b-dc0876baffc5",
+  "kind": "prohibition",
+  "title": "Network user's or owner's prohibition on moving the equipment of a Walloon gas connection (ORES connections below 250 m³(n)/h): under the ORES gas connection regulation (2014), section IV.f (operator conditions approved by CWaPE, not law), the network user (URD) or, where applicable, the building owner must not move or change the position of the distribution system operator's (GRD) equipment, whether the connection or the metering device, and section IV.b adds that the URD may in no way change the position of the metering device on its own initiative; the binding R.T. Gaz (Government decree of 12 July 2007) art. 4, § 1 reserves moving and removing the network, including the connection works, to the GRD, and art. 55, § 1 allows only the GRD to carry out interventions on the connection works",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-cdeeb8fae935f7906e796052",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En particulier, l’’URD ou le cas échéant le propriétaire de l’immeuble concerné s’interdit tout\ndéplacement/modification de position des équipements du GRD, qu’il s’agisse du raccordement ou du\ndispositif de comptage."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-13cc891a98fd29f5359b73ee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L’URD ne peut, en aucune façon, modifier la position du dispositif de comptage de sa propre initiative."
+    },
+    {
+      "id": "e3",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Il est le seul habilité, éventuellement par voie de sous-traitance mais sous son entière responsabilité, à installer, étendre, modifier, renforcer, mettre hors service, enlever, déplacer, réparer, entretenir et exploiter son réseau de distribution et notamment les ouvrages de raccordement qu'il comprend."
+    },
+    {
+      "id": "e4",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "sourceSha256": "2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb",
+      "passageId": "p-37703ac9ca0e77655c627255",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Seul le GRD est autorisé à effectuer des interventions et/ou manoeuvres sur l'ouvrage de raccordement."
+    }
+  ],
+  "actor": {
+    "text": "The URD or, where applicable, the building owner (ORES IV.f); the URD (ORES IV.b, metering device).",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "Must not move or change the position of the GRD's equipment, whether the connection or the metering device; the URD may in no way change the position of the metering device on its own initiative.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Binding rule (R.T. Gaz art. 4, § 1): the GRD alone, possibly through subcontracting under its full responsibility, may install, modify, remove, move, repair, maintain and operate its distribution network, including the connection works; under art. 55, § 1 only the GRD may carry out interventions and manoeuvres on the connection works.",
+      "evidenceIds": [
+        "e3",
+        "e4"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "Binding text: the Walloon Government decree of 12 July 2007 on the technical regulation for gas distribution networks (R.T. Gaz), archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text, French); whether it includes every later amendment was not verified. The ORES regulation is subordinate to it; where the two differ, the R.T. Gaz text leads and the ORES wording is stated only as an operator condition.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "For Flie: a renovation or excavation work order on private land with a gas connection could carry a note that the connection and meter may not be moved and that moving them is a GRD job to be requested; Flie must not mark the connection as safe.",
+    "Related records: the GRD-only works on and maintenance of its part of the connection (ORES IV.a-IV.b; R.T. Gaz art. 4, § 1) are in lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a; the URD's or land owner's duty to keep the connection usable and accessible (ORES IV.b) is in lk-543c1b72-a891-4265-adc7-ba9864f00345; the corresponding condition for connections of 250 m³(n)/h or more is in lk-0d80b8b8-f612-4be4-8ea0-418d8d6aa241. The duty to take precautions and to ask for removal before demolition (ORES IV.f) is in lk-4ffc43d8-9545-4bbb-899e-02e1027b2342.",
+    "LR5 improvement 2026-12-24: split from lk-75d178c5-2899-409e-91f3-bbc8498bd678, which two blind Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-4460830e643c63252a6a0674) found joined the URD's or owner's prohibition on moving the GRD's equipment (ORES IV.f, IV.b) with the separate positive duty of the URD or land owner to keep the connection works on its land usable and accessible (ORES IV.b); this record states the prohibition only, with R.T. Gaz arts. 4, § 1 and 55, § 1 as binding context. Other successor: lk-543c1b72-a891-4265-adc7-ba9864f00345. Quotations re-checked against the archived texts.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-75d178c5-2899-409e-91f3-bbc8498bd678",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Atomic successor: URD/owner prohibition on moving or repositioning GRD equipment, connection or meter (ORES IV.f, IV.b)."
+    }
+  ]
+}
