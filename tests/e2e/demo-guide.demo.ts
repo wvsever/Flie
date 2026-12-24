@@ -563,6 +563,9 @@ test('Kevin Vermeulen reads which planned workers belong to another company (BC2
 }) => {
   await signInAs(page, 'Kevin Vermeulen');
   await page.goto('/plan');
+  // The roofers come from Tuesday to Thursday and the demo plans from today, so from Friday on
+  // only next week's plan has them.
+  await page.getByRole('button', { name: 'Volgende week' }).click();
   const section = page.getByRole('region', {
     name: 'Werknemers van een andere onderneming in deze planning',
   });
