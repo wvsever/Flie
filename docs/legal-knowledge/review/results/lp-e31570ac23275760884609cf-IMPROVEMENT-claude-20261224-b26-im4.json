@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e31570ac23275760884609cf",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b26-im4"
+  },
+  "baseCommit": "e77274e2426cf29f49879b9ecd2681e7b545ecfb",
+  "startedAt": "2026-12-24T00:07:45Z",
+  "completedAt": "2026-12-24T00:14:04Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97"
+    }
+  ],
+  "assigned": [
+    "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a",
+    "lk-99f839a8-a882-40be-ae63-1b2d08ed4c06"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a",
+      "inputSha256": "a860ac1f60ddddf8d464a584e9ba14976575b86665d4d36136419fbf9d17cfeb",
+      "outputSha256": "d3254cd3052a63685e43574ee6fafaf3529601f02fce3395e6d8509016b0b46e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[claude-20261223-b29-rv8 f1] The action says without qualification that the manufacturer must itself assess performance on the basis of tests, calculation, tabulated values or descriptive documentation. The kept Articles 36 to 38 contain derogations that apply directly to system 4 and are neither stated nor listed as a limitation. (1) Article 38(1): for a product covered by a harmonised standard, made individually or to order in a non-series process for a specific order and installed in one identified work, the manufacturer may replace the performance assessment of the applicable Annex V system by specific technical documentation. (2) Article 37, first sentence: micro-enterprises may replace the determination of the product type based on type testing under systems 3 and 4 by other methods. The record quotes only the start of that sentence (e7) and then the system 3 route (e8), so the part on system 4 is lost. (3) Article 36(1): type testing or calculation may be replaced by appropriate technical documentation. The first derogation is typical for custom work by construction companies.",
+          "proposedCorrection": "Add exceptions for Article 38(1), Article 37 first sentence (quoted in full) and Article 36(1), each with its conditions, in particular the documentation that shows compliance and equivalence; or name them as derogations not worked out here, as was done in the record on Article 17(5).",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7", "e8"],
+          "resolutionNote": "Confirmed against Articles 36, 37 and 38. Article 38(1) (custom work), the first sentence of Article 37 for system 4 (now quoted in full) and Article 36(1)(a) to (c) are each stated as an exception with their conditions and the documentation required, and the action refers to them. Articles 36(2) and 38(2) were checked: notified-body verification of that documentation is prescribed only for systems 1+ and 1. Reading the neighbouring provisions also showed the derogation of Article 5 from the declaration of performance; it is quoted, and its effect on the system 4 tasks is kept as UNKNOWN because the text does not state it.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e7",
+            "e8",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e27"
+          ]
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[claude-20261223-b29-rv8 f2] The record ties the assessment-document route to a document 'that is still valid' and gives 9 January 2031 as its end. Article 95(8) refers to products covered by the documents of Article 95(4) without that qualifier, and the second sentence of Article 95(4) separately limits placing on the market on the basis of European technical assessments with the date 9 January 2036. The record does not mention that second date, so a reader may conclude that the legacy regime ends in 2031 for every product on the assessment route. No effect before 2031.",
+          "proposedCorrection": "Add that Article 95(4), second sentence, sets a separate limit (9 January 2036) for placing products on the market on the basis of European technical assessments, and that what applies to such products after 9 January 2031 is not settled in the archived text.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "resolutionNote": "Confirmed against Article 95(4) and (8). The words 'that is still valid' were removed from the condition, the second sentence of Article 95(4) is quoted, and the situation after 9 January 2031 is an explicit UNKNOWN. The archived Dutch sentence attaches the date of 9 January 2036 to the issue of the European technical assessments, not directly to the placing on the market; the record states it that way and keeps the other reading open. Article 95(5) and (10), which can end the legacy route earlier, were added.",
+          "resolutionEvidence": ["e11", "e9", "e28", "e29", "e30"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14f1576c7bf586a06a2c96fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-132c33e1951d9c7e51a577ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cded81e6f95a7d0fdb0b6fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec8a77e04073ce27ced9c91a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e1686134e6ec20da0b19ef3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecc13c86707b7afdf25a327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207cc40094fed988e22b6f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7af5ab6bd41d10bc9f74ef15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b43477c1003a671fe14de012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7a9bb1070cec1051171c8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2effd20b5787ca8a03789d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb28bd9c6c22d854474604c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a39c7382efb235c5d9cb52a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcb68ae8096fae7c27cef5cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87432543e1424e29c42dd832",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe63ab735fc3d03de8f81ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fae0e2843764e1bc65203aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d619f982065a3bb9535f9dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Main Article 17(5) list (OJ C 92, 9.3.2018, p. 139), entries 7 to 12 of Implementing Decision (EU) 2019/451 and the Article 22 list of European assessment documents: not archived.",
+        "Other language versions of Regulation (EU) 2024/3110, Article 95(4): not read; only the Dutch text was compared."
+      ]
+    },
+    {
+      "propositionId": "lk-99f839a8-a882-40be-ae63-1b2d08ed4c06",
+      "inputSha256": "b0c67ab71af3882855f4182eb0f63721ea840bbdc49dd37516eaba99273a4a87",
+      "outputSha256": "3a16412646594c1b89d3e7b1ea63d810cf6087f1662e1ea9f8985bef3210c301",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "evidenceIds": ["e5"],
+          "explanation": "[claude-20261223-b26-rv5 f1] The record states without qualification that Article 50 applies from 2 August 2026 and, in limitations/1, that the duty does not depend on the system being high-risk. Article 111(2) as amended says that, except for Article 5, \"deze verordening\" applies to operators of high-risk systems placed on the market or put into service before the Chapter III application date only if their design is significantly changed from that date. It is worded for the whole Regulation, not only for Chapter III, so on its wording it also reaches the Article 50(1) duty of a provider of an older high-risk system that interacts with people (for example a recruitment chatbot under Annex III, point 4(a)). How it relates to Article 50 is not settled by the archived text, but the record neither mentions nor bounds it, although the sibling records in this package do record Article 111(2).",
+          "proposedCorrection": "Add the Article 111(2) transition (p-7e5599173ccdfa0a72c39cdf) as timing with a quotation, including the 2 August 2030 rule for systems intended for public authorities, and state as UNKNOWN how far it affects Article 50(1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Confirmed against Article 111(2) and Article 113(c). The transition is now a timing claim with quotations, with the two Chapter III application dates and the rule of 2 August 2030 for systems intended for public authorities. The paragraph is worded for the whole Regulation, but the archived text does not settle its effect on Article 50(1); that is an explicit UNKNOWN. Article 111(1) was added, and the limitations note that Article 111(4) concerns only Article 50(2).",
+          "resolutionEvidence": ["e17", "e21", "e22", "e18", "e19", "e20", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b26-rv5 f2] \"The duty does not depend on the system being high-risk\" is wrong for one class. Under Article 2(2) as amended, only Article 6(1), Article 60a and Articles 102 to 112 apply to Article 6(1) high-risk systems related to products under Annex I, Section B, which now includes the Machinery Regulation (EU) 2023/1230 (point 21). Article 50 is not in that list, so for those systems the duty does not apply. The general remark that the exclusions of Article 2 are not modelled does not cure an affirmative statement to the contrary.",
+          "proposedCorrection": "Add an exception quoting Article 2(2) (p-a531c8f2edf4c8d07fe9dfdb) and reword the limitation: the duty is not limited to high-risk systems, but Article 2(2) takes Article 6(1)/Annex I, Section B systems out of it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed against Article 2(2) and Annex I, Section B, point 21. The exception is added with quotations and the limitation now says that the duty is not limited to high-risk systems but does not reach those Section B systems. The rest of Article 2 was read too: the exclusions of Article 2(3), (6) and (8), the territorial scope of Article 2(1) and the open-source rule of Article 2(12) are added with evidence, as is the definition of provider.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aec36169b0562a76aa9daf1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b900341a13885d6cf72fabab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83059fe26d5bf1956c357bfb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 itself and the authentic Official Journal text of Regulation (EU) 2024/1689: not in the archive; the informational consolidated text of 27 July 2026 was read instead."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-1d999afb-03c5-4263-adb2-538f93c1e073",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-1d999afb-03c5-4263-adb2-538f93c1e073",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-1850cb0a-bb51-45ac-a6d4-26c234e49215",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}
