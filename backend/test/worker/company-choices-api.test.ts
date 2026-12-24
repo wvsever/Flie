@@ -25,6 +25,7 @@ const DEFAULTS = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerEnergyPhoto: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
@@ -57,6 +58,8 @@ const DEFAULTS = {
   regionalFinds: false,
   regionalEnergyPapers: false,
   chainCheck: false,
+  maintenanceRegister: false,
+  energyEvidence: false,
 };
 
 let admin = '';
@@ -101,6 +104,8 @@ describe('company choices (ADR 0045)', () => {
         asbestosCheck: null,
         payRecords: null,
         privacyLog: null,
+        maintenanceRegister: null,
+        energyEvidence: null,
       },
       version: 0,
     });
@@ -211,6 +216,7 @@ describe('company choices (ADR 0045)', () => {
         workerFirstAid: 0,
         workerDeliveries: 0,
         workerVehiclePapers: 0,
+        workerEnergyPhoto: 0,
         economicNoticeCount: null,
         economicNoticeAdvice: null,
         diaryTemperature: 0,
@@ -243,6 +249,8 @@ describe('company choices (ADR 0045)', () => {
         regionalFinds: 0,
         regionalEnergyPapers: 0,
         chainCheck: 0,
+        maintenanceRegister: 0,
+        energyEvidence: 0,
       },
       {
         changed: ['agencyAttendance'],
@@ -262,6 +270,7 @@ describe('company choices (ADR 0045)', () => {
         workerFirstAid: 0,
         workerDeliveries: 0,
         workerVehiclePapers: 0,
+        workerEnergyPhoto: 0,
         economicNoticeCount: null,
         economicNoticeAdvice: null,
         diaryTemperature: 0,
@@ -294,6 +303,8 @@ describe('company choices (ADR 0045)', () => {
         regionalFinds: 0,
         regionalEnergyPapers: 0,
         chainCheck: 0,
+        maintenanceRegister: 0,
+        energyEvidence: 0,
       },
     ]);
   });

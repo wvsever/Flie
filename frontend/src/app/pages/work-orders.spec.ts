@@ -76,6 +76,18 @@ describe('MyWorkOrders', () => {
     expect(links).toEqual(['/work-orders/o2/ground-works']);
   });
 
+  it('asks to photograph insulation on its sites only, while the work can still be done (BC62)', async () => {
+    await render([
+      order(),
+      order({ id: 'o2', state: 'completed' }),
+      order({ id: 'o3', worksiteId: 'elsewhere' }),
+    ]);
+    expect(root.textContent).not.toContain('Photograph it');
+    fixture.componentRef.setInput('insulationSites', [order().worksiteId]);
+    await settle(fixture);
+    expect(root.textContent.match(/Photograph it and its label first/g)).toHaveLength(1);
+  });
+
   it('starts an assigned order with the version the worker saw', async () => {
     await render([order()]);
     expect(root.textContent).toContain('Replace gutter');

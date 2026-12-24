@@ -48,7 +48,17 @@ CREATE TABLE asbestos_finding_outcomes (
   CHECK ((restart_on IS NULL) = (restart_by IS NULL))
 ) STRICT;
 
-ALTER TABLE company_choices
-  ADD COLUMN asbestos_check INTEGER NOT NULL DEFAULT 0 CHECK (asbestos_check IN (0, 1));
-ALTER TABLE company_choices ADD COLUMN asbestos_check_changed_at TEXT;
-ALTER TABLE company_choices ADD COLUMN asbestos_check_changed_by TEXT REFERENCES users (id);
+-- Company choices added from here on (ADR 0045, amendment of 24 December 2026). company_choices has
+-- 81 columns and D1 allows 100 a table, so a new choice is a row here, not columns there. A choice
+-- without a row has its default. The API's field name and card name are the keys; the server checks
+-- the values before it writes them. Both follow the version of the row in company_choices.
+CREATE TABLE company_choice_values (
+  name TEXT PRIMARY KEY CHECK (length(name) BETWEEN 1 AND 60),
+  -- A yes or no as 1 or 0, or a number of years.
+  value INTEGER NOT NULL
+) STRICT;
+CREATE TABLE company_choice_cards (
+  card TEXT PRIMARY KEY CHECK (length(card) BETWEEN 1 AND 60),
+  changed_at TEXT NOT NULL,
+  changed_by TEXT REFERENCES users (id)
+) STRICT;

@@ -165,3 +165,11 @@ Decided by the project owner on 24 December 2026 as a setting of the company's a
 ## Amendment: pay records and the log of privacy requests (24 December 2026)
 
 Accepted by the project owner on 24 December 2026 ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)). Two more cards, off by default. One has a box each for hours of special work, hours in shifts or at night, and own tools per worker ([ADR 0118](0118-pay-records-per-worker.md), migration 0166); the other keeps a log of privacy requests and data incidents, with the years a finished line stays ([ADR 0119](0119-privacy-papers.md), migration 0169). Both say what is recorded and who sees it, and the server refuses a new record while they are off. A body without the fields keeps the stored values.
+
+## Amendment: maintenance and energy evidence (24 December 2026)
+
+After the project owner accepted BC57 and BC62 ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)), two more cards ask whether the company follows boilers and cooling in service ([ADR 0116](0116-maintenance-register.md), migration 0163) and whether it collects energy performance evidence per project ([ADR 0117](0117-energy-evidence.md), migration 0164). The worker-screen card gains one more line, to photograph insulation before it is covered. All three are off by default, and a body without the fields keeps the stored values.
+
+## Amendment: new choices are rows, not columns (24 December 2026)
+
+Accepted by the agent. `company_choices` has 81 columns, D1 allows at most 100 per table and 100 bound values per query ([limits](https://developers.cloudflare.com/d1/platform/limits/), read on 24 December 2026), and the tickets of this day alone would have passed that. A choice added from migration 0155 on is a row in `company_choice_values` (the API's field name and a whole number), and its card's last change a row in `company_choice_cards`. Existing columns stay, so an earlier Worker keeps running. The API does not change. Both tables are written only by a save that took the version of `company_choices`, in the same batch. The checks on a value are the server's, no longer also the table's; a choice without a row has its default.

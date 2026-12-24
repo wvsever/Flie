@@ -1,0 +1,29 @@
+# ADR 0116 — Boilers and cooling in service, as a company choice
+
+Status: accepted by the agent on 24 December 2026, for [BC57](../belgian-construction/bc57.md), which the project owner accepted that day, after-sales service included ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)). Off by default follows the owner's rule for new records about people. Register entry: [D-1bfbf80b-1dd2-4dd8-970f-b28f698dc017](../decisions-details.md#d-1bfbf80b-1dd2-4dd8-970f-b28f698dc017). Built locally with synthetic data; nothing is deployed. No legal validation.
+
+## Context
+
+A heating or cooling firm must know which customer's appliance is due, leave the right papers after a visit and report some visits in time. The saved texts give intervals for Flemish central boilers and for leak checks on refrigerants. The boiler rules of Brussels and Wallonia are not among them.
+
+## Decision
+
+- **A company choice, off by default** (`maintenance_register`, migration 0163), under **Settings → Company choices** ([ADR 0045](0045-company-choices.md)). While it is off the server lists, adds and changes nothing and no screen shows the register. Switching it off deletes nothing.
+- **An appliance** stands at an existing site, so the customer's address is not kept twice. It holds what the plate says. Only a name and a site are asked for; a fact nobody typed is null and shown as not known.
+- **A visit** is one act on one day: a boiler's first inspection, full or partial service; for a refrigerant its installation, leak check, leak repair, what was added or recovered, and taking out of service. It names the technician from the workers in Flie, their certificate number and where the certificate is kept. **Flie keeps a reference, never a copy**, as for other documents ([ADR 0031](0031-subcontractor-dossier.md)). This departs from the ticket, which said that the certificate is attached.
+- **Dates are worked out in the browser, as advice.** Flemish boilers (decision of 8 December 2006, art. 8, 4°): yearly for solid fuel and for liquid fuel from 20 kW, every two years for gas from 20 kW, at most three months more. A service within those three months does not move the next day. Without a full service Flie counts from the first inspection and says so. Below 20 kW the table names no interval for gas or liquid fuel.
+- **The Flemish report** (art. 15, § 7): thirty days after a first inspection or full service, for visits from 1 July 2024, until the office notes the day it reported. Flie sends nothing.
+- **Leak checks** (Regulation (EU) 2024/573, arts. 4 and 5): 12, 6 or 3 months by CO2 equivalent for HFCs or by weight for HFOs, doubled with leak detection, with the exceptions for sealed equipment, and a recheck within a month of a repair. For a blend Flie compares both measures and says *unknown* when they differ. A missing fact gives *unknown*, never "no check needed".
+- **Any other region, or none recorded:** "Flie does not hold a rule", and no boiler date.
+- **One tap makes a work order** at the site on the next day, or on a day the office picks.
+- **The owner's copy** (VLAREL, art. 53/7) prints what is recorded and marks what is not. It says that the relative leak loss is not worked out.
+- **Administrators only.** Nothing is blocked. The audit names the kind and days, never what was typed.
+- **Retention:** an appliance that ended goes with ended records, with its visits, once the cutoff has passed and no earlier than five years after its end and its last visit. For one still in service, visits older than both go once two newer ones of the same kind exist. The technician's visits are in their data export; on erasure the visit stays without the person and their number, because the refrigerant record must be kept.
+
+## Alternatives considered
+
+A customer address of its own, which would duplicate sites; an official certificate, which only a recognised technician can issue; a leak-loss percentage, whose formula needs a specialist.
+
+## Consequences
+
+A worker who did a visit is kept while the visit is, like a worker with other kept records. Not built: a view for the technician on the phone, reminders by e-mail or on the Overview, attached certificates, the relative leak loss, and the Brussels and Walloon boiler rules. For a specialist: who the operator of a private home's heat pump is, how VLAREL, which still cites Regulation (EU) 517/2014, reads beside 2024/573, and the keeping period. The Dutch and French texts need a native speaker's review.

@@ -215,6 +215,10 @@ import * as siteSafetyRecords from '../application/site-safety-records';
 import { D1SiteSafetyRecordStore } from './adapters/d1-site-safety-record-store';
 import * as equipmentInspections from '../application/equipment-inspections';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as maintainedAppliances from '../application/maintained-appliances';
+import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
+import * as energyEvidence from '../application/energy-evidence';
+import { D1EnergyEvidenceStore } from './adapters/d1-energy-evidence-store';
 import * as accidentLog from '../application/accident-log';
 import { D1AccidentStore } from './adapters/d1-accident-store';
 import * as inspectionDossier from '../application/inspection-dossier';
@@ -974,6 +978,7 @@ const SITE_HANDLERS = {
         c.actor,
         new D1CompanyChoicesStore(c.env.DB),
         new D1FirstAidCardStore(c.env.DB),
+        new D1EnergyEvidenceStore(c.env.DB),
       ),
     (day) => day,
   ),
@@ -2095,6 +2100,69 @@ const SITE_SAFETY_RECORD_HANDLERS = {
     }),
   'equipmentInspection.remove': siteRead(
     (c) => equipmentInspections.removeEquipmentInspection(equipmentDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** Boilers and cooling in service, while the company keeps the register (BC57, ADR 0116). */
+function applianceDeps(c: Context): maintainedAppliances.MaintainedApplianceDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    appliances: new D1MaintainedApplianceStore(c.env.DB),
+  };
+}
+
+const MAINTENANCE_HANDLERS = {
+  'maintainedAppliances.list': siteRead(
+    (c) => maintainedAppliances.listAppliances(applianceDeps(c), c.actor),
+    (value) => value,
+  ),
+  'maintainedAppliances.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await maintainedAppliances.addAppliance(applianceDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'maintainedAppliance.update': siteMutation((c, b) =>
+    maintainedAppliances.updateAppliance(applianceDeps(c), c.actor, id(c), b),
+  ),
+  'maintainedAppliance.remove': siteRead(
+    (c) => maintainedAppliances.removeAppliance(applianceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'maintainedAppliance.visits.add': (c) =>
+    withJson(c, async (body) => {
+      const result = await maintainedAppliances.addVisit(applianceDeps(c), c.actor, id(c), body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'applianceVisit.report': siteMutation((c, b) =>
+    maintainedAppliances.reportVisit(applianceDeps(c), c.actor, id(c), b),
+  ),
+  'applianceVisit.remove': siteRead(
+    (c) => maintainedAppliances.removeVisit(applianceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
+/** What a project used that counts for its energy performance declaration (BC62, ADR 0117). */
+function energyDeps(c: Context): energyEvidence.EnergyEvidenceDeps {
+  return {
+    ...c.sites,
+    choices: new D1CompanyChoicesStore(c.env.DB),
+    energy: new D1EnergyEvidenceStore(c.env.DB),
+  };
+}
+
+const ENERGY_EVIDENCE_HANDLERS = {
+  'project.energyEvidence.read': siteRead(
+    (c) => energyEvidence.readEnergyEvidence(energyDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.energyEvidence.save': siteMutation((c, b) =>
+    energyEvidence.saveEnergyEvidence(energyDeps(c), c.actor, id(c), b),
+  ),
+  'project.energyEvidence.remove': siteRead(
+    (c) => energyEvidence.removeEnergyEvidence(energyDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
@@ -3886,6 +3954,8 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
   ...SITE_COORDINATION_HANDLERS,
   ...SITE_SAFETY_RECORD_HANDLERS,
   ...ACCIDENT_HANDLERS,
+  ...MAINTENANCE_HANDLERS,
+  ...ENERGY_EVIDENCE_HANDLERS,
   ...WITHHOLDING_CHECK_HANDLERS,
   ...COUNTERPARTY_PAYMENT_HANDLERS,
   ...SUPPLIER_INVOICE_HANDLERS,

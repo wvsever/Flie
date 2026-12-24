@@ -1,14 +1,6 @@
 -- Migration 0166: what a payroll office needs beside hours, category and travel (BC35, ADR 0118),
 -- as company choices, each off by default. An administrator records facts; Flie stores no rate and
 -- no amount, and nothing reads them to refuse anything.
-ALTER TABLE company_choices ADD COLUMN pay_special_work INTEGER NOT NULL DEFAULT 0
-  CHECK (pay_special_work IN (0, 1));
-ALTER TABLE company_choices ADD COLUMN pay_shift_hours INTEGER NOT NULL DEFAULT 0
-  CHECK (pay_shift_hours IN (0, 1));
-ALTER TABLE company_choices ADD COLUMN pay_own_tools INTEGER NOT NULL DEFAULT 0
-  CHECK (pay_own_tools IN (0, 1));
-ALTER TABLE company_choices ADD COLUMN pay_records_changed_at TEXT;
-ALTER TABLE company_choices ADD COLUMN pay_records_changed_by TEXT REFERENCES users (id);
 
 -- The time a worker spent on work for which PC 124 agreement 123049/CO/124 sets a supplement.
 --   supplement: the kind of work, by its id in Flie's list of that agreement's supplements.

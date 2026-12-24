@@ -100,23 +100,42 @@ interface Row {
   weather_absences: number;
   weather_absences_changed_at: string | null;
   weather_absences_by: string | null;
-  asbestos_check: number;
-  asbestos_check_changed_at: string | null;
-  asbestos_check_by: string | null;
-  pay_special_work: number;
-  pay_shift_hours: number;
-  pay_own_tools: number;
-  pay_records_changed_at: string | null;
-  pay_records_by: string | null;
-  privacy_log: number;
-  privacy_log_years: number;
-  privacy_log_changed_at: string | null;
-  privacy_log_by: string | null;
   version: number;
 }
 
-/** The column prefix of each card's change stamp. */
-const STAMP: Readonly<Record<ChoiceCard, string>> = {
+/**
+ * The choices kept as rows of company_choice_values, since migration 0155: D1 allows 100 columns a
+ * table and company_choices is near that. A new choice goes here, by its API name: a yes or no in
+ * the first list, a number in the second; and its card in the third.
+ */
+const ROW_FLAGS = [
+  'asbestosCheck',
+  'paySpecialWork',
+  'payShiftHours',
+  'payOwnTools',
+  'privacyLog',
+  'maintenanceRegister',
+  'energyEvidence',
+  'workerEnergyPhoto',
+] as const satisfies readonly (keyof CompanyChoiceValues)[];
+const ROW_NUMBERS = ['privacyLogYears'] as const satisfies readonly (keyof CompanyChoiceValues)[];
+const ROW_CARDS = [
+  'asbestosCheck',
+  'payRecords',
+  'privacyLog',
+  'maintenanceRegister',
+  'energyEvidence',
+] as const satisfies readonly ChoiceCard[];
+type RowCard = (typeof ROW_CARDS)[number];
+const isRowCard = (card: ChoiceCard): card is RowCard =>
+  (ROW_CARDS as readonly ChoiceCard[]).includes(card);
+
+/** An object with one entry per name. */
+const record = <K extends string, V>(names: readonly K[], value: (name: K) => V): Record<K, V> =>
+  Object.fromEntries(names.map((name) => [name, value(name)])) as Record<K, V>;
+
+/** The column prefix of the change stamp of each card kept in company_choices. */
+const STAMP: Readonly<Record<Exclude<ChoiceCard, RowCard>, string>> = {
   subcontractorCounting: 'subcontractor_counting',
   agencyAttendance: 'agency_attendance',
   withholding: 'withholding',
@@ -135,9 +154,6 @@ const STAMP: Readonly<Record<ChoiceCard, string>> = {
   limosaSeen: 'limosa_seen',
   chainCheck: 'chain_check',
   weatherAbsences: 'weather_absences',
-  asbestosCheck: 'asbestos_check',
-  payRecords: 'pay_records',
-  privacyLog: 'privacy_log',
 };
 
 const known = <T extends string>(values: readonly T[], value: string | null): T | null =>
@@ -157,73 +173,78 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
     const row = await this.db
       .prepare(
         `SELECT c.subcontractor_counting, c.subcontractor_counting_changed_at,
-           u1.display_name AS subcontractor_counting_by,
-           c.agency_attendance, c.agency_attendance_changed_at, u2.display_name AS agency_attendance_by,
+           by_subcontractor_counting.display_name AS subcontractor_counting_by,
+           c.agency_attendance, c.agency_attendance_changed_at, by_agency_attendance.display_name AS agency_attendance_by,
            c.withholding_years, c.withholding_evidence, c.withholding_changed_at,
-           u3.display_name AS withholding_by,
-           c.invoice_archive, c.invoice_archive_changed_at, u4.display_name AS invoice_archive_by,
+           by_withholding.display_name AS withholding_by,
+           c.invoice_archive, c.invoice_archive_changed_at, by_invoice_archive.display_name AS invoice_archive_by,
            c.worker_invoice_fields, c.worker_invoice_fields_changed_at,
-           u5.display_name AS worker_invoice_fields_by,
+           by_worker_invoice_fields.display_name AS worker_invoice_fields_by,
            c.worker_expense_receipts, c.worker_time_off, c.worker_snags, c.worker_trips,
            c.worker_materials, c.worker_signature, c.worker_first_aid, c.worker_deliveries, c.worker_vehicle_papers, c.worker_screens_changed_at,
-           u6.display_name AS worker_screens_by,
+           by_worker_screens.display_name AS worker_screens_by,
            c.economic_notice_count, c.economic_notice_advice, c.economic_notice_changed_at,
-           u7.display_name AS economic_notice_by,
-           c.payment_years, c.payments_changed_at, u8.display_name AS payments_by,
+           by_economic_notice.display_name AS economic_notice_by,
+           c.payment_years, c.payments_changed_at, by_payments.display_name AS payments_by,
            c.diary_temperature, c.diary_temperature_changed_at,
-           u9.display_name AS diary_temperature_by,
-           c.mobility_count, c.mobility_count_changed_at, u10.display_name AS mobility_count_by,
+           by_diary_temperature.display_name AS diary_temperature_by,
+           c.mobility_count, c.mobility_count_changed_at, by_mobility_count.display_name AS mobility_count_by,
            c.regional_dust, c.regional_dewatering, c.regional_walloon_soil,
            c.regional_brussels_soil, c.regional_flemish_soil, c.regional_flemish_crusher,
            c.regional_gas_proof, c.federal_asbestos, c.federal_electrical_check, c.regional_brussels_waste, c.regional_flemish_waste, c.regional_walloon_waste, c.regional_finds,
            c.regional_energy_papers,
            c.regional_rules_changed_at,
-           u11.display_name AS regional_rules_by,
+           by_regional_rules.display_name AS regional_rules_by,
            c.ground_plans_note, c.ground_plans_note_changed_at,
-           u12.display_name AS ground_plans_note_by,
+           by_ground_plans_note.display_name AS ground_plans_note_by,
            c.equipment_register, c.equipment_register_changed_at,
-           u13.display_name AS equipment_register_by,
+           by_equipment_register.display_name AS equipment_register_by,
            c.accident_log, c.accident_years, c.accident_log_changed_at,
-           u14.display_name AS accident_log_by,
-           c.weather_list_activity, c.weather_list_changed_at, u15.display_name AS weather_list_by,
-           c.limosa_seen, c.limosa_seen_changed_at, u16.display_name AS limosa_seen_by,
-           c.chain_check, c.chain_check_changed_at, u17.display_name AS chain_check_by,
+           by_accident_log.display_name AS accident_log_by,
+           c.weather_list_activity, c.weather_list_changed_at, by_weather_list.display_name AS weather_list_by,
+           c.limosa_seen, c.limosa_seen_changed_at, by_limosa_seen.display_name AS limosa_seen_by,
+           c.chain_check, c.chain_check_changed_at, by_chain_check.display_name AS chain_check_by,
            c.weather_absences, c.weather_absences_changed_at,
-           u18.display_name AS weather_absences_by,
-           c.asbestos_check, c.asbestos_check_changed_at, u19.display_name AS asbestos_check_by,
-           c.pay_special_work, c.pay_shift_hours, c.pay_own_tools, c.pay_records_changed_at,
-           pay_user.display_name AS pay_records_by,
-           c.privacy_log, c.privacy_log_years, c.privacy_log_changed_at,
-           privacy_user.display_name AS privacy_log_by,
+           by_weather_absences.display_name AS weather_absences_by,
            c.version
          FROM company_choices c
-         LEFT JOIN users u1 ON u1.id = c.subcontractor_counting_changed_by
-         LEFT JOIN users u2 ON u2.id = c.agency_attendance_changed_by
-         LEFT JOIN users u3 ON u3.id = c.withholding_changed_by
-         LEFT JOIN users u4 ON u4.id = c.invoice_archive_changed_by
-         LEFT JOIN users u5 ON u5.id = c.worker_invoice_fields_changed_by
-         LEFT JOIN users u6 ON u6.id = c.worker_screens_changed_by
-         LEFT JOIN users u7 ON u7.id = c.economic_notice_changed_by
-         LEFT JOIN users u8 ON u8.id = c.payments_changed_by
-         LEFT JOIN users u9 ON u9.id = c.diary_temperature_changed_by
-         LEFT JOIN users u10 ON u10.id = c.mobility_count_changed_by
-         LEFT JOIN users u11 ON u11.id = c.regional_rules_changed_by
-         LEFT JOIN users u12 ON u12.id = c.ground_plans_note_changed_by
-         LEFT JOIN users u13 ON u13.id = c.equipment_register_changed_by
-         LEFT JOIN users u14 ON u14.id = c.accident_log_changed_by
-         LEFT JOIN users u15 ON u15.id = c.weather_list_changed_by
-         LEFT JOIN users u16 ON u16.id = c.limosa_seen_changed_by
-         LEFT JOIN users u17 ON u17.id = c.chain_check_changed_by
-         LEFT JOIN users u18 ON u18.id = c.weather_absences_changed_by
-         LEFT JOIN users u19 ON u19.id = c.asbestos_check_changed_by
-         LEFT JOIN users pay_user ON pay_user.id = c.pay_records_changed_by
-         LEFT JOIN users privacy_user ON privacy_user.id = c.privacy_log_changed_by
+         LEFT JOIN users by_subcontractor_counting ON by_subcontractor_counting.id = c.subcontractor_counting_changed_by
+         LEFT JOIN users by_agency_attendance ON by_agency_attendance.id = c.agency_attendance_changed_by
+         LEFT JOIN users by_withholding ON by_withholding.id = c.withholding_changed_by
+         LEFT JOIN users by_invoice_archive ON by_invoice_archive.id = c.invoice_archive_changed_by
+         LEFT JOIN users by_worker_invoice_fields ON by_worker_invoice_fields.id = c.worker_invoice_fields_changed_by
+         LEFT JOIN users by_worker_screens ON by_worker_screens.id = c.worker_screens_changed_by
+         LEFT JOIN users by_economic_notice ON by_economic_notice.id = c.economic_notice_changed_by
+         LEFT JOIN users by_payments ON by_payments.id = c.payments_changed_by
+         LEFT JOIN users by_diary_temperature ON by_diary_temperature.id = c.diary_temperature_changed_by
+         LEFT JOIN users by_mobility_count ON by_mobility_count.id = c.mobility_count_changed_by
+         LEFT JOIN users by_regional_rules ON by_regional_rules.id = c.regional_rules_changed_by
+         LEFT JOIN users by_ground_plans_note ON by_ground_plans_note.id = c.ground_plans_note_changed_by
+         LEFT JOIN users by_equipment_register ON by_equipment_register.id = c.equipment_register_changed_by
+         LEFT JOIN users by_accident_log ON by_accident_log.id = c.accident_log_changed_by
+         LEFT JOIN users by_weather_list ON by_weather_list.id = c.weather_list_changed_by
+         LEFT JOIN users by_limosa_seen ON by_limosa_seen.id = c.limosa_seen_changed_by
+         LEFT JOIN users by_chain_check ON by_chain_check.id = c.chain_check_changed_by
+         LEFT JOIN users by_weather_absences ON by_weather_absences.id = c.weather_absences_changed_by
          WHERE c.id = 1`,
       )
       .first<Row>();
     if (row === null) return null;
+    const { results: stored } = await this.db
+      .prepare('SELECT name, value FROM company_choice_values')
+      .all<{ name: string; value: number }>();
+    const value = new Map(stored.map((one) => [one.name, one.value]));
+    const { results: cards } = await this.db
+      .prepare(
+        `SELECT k.card, k.changed_at AS at, u.display_name AS byName
+         FROM company_choice_cards k LEFT JOIN users u ON u.id = k.changed_by`,
+      )
+      .all<{ card: string; at: string; byName: string | null }>();
+    const changes = new Map(cards.map((one) => [one.card, change(one.at, one.byName)]));
     // The table's checks allow only known values; anything else reads as the default.
     return {
+      ...record(ROW_FLAGS, (name) => (value.get(name) ?? Number(DEFAULT_CHOICES[name])) === 1),
+      ...record(ROW_NUMBERS, (name) => value.get(name) ?? DEFAULT_CHOICES[name]),
       subcontractorCounting:
         row.subcontractor_counting === 'direct-only'
           ? 'direct-only'
@@ -266,11 +287,6 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       ),
       limosaSeen: row.limosa_seen === 1,
       weatherAbsences: row.weather_absences === 1,
-      paySpecialWork: row.pay_special_work === 1,
-      payShiftHours: row.pay_shift_hours === 1,
-      payOwnTools: row.pay_own_tools === 1,
-      privacyLog: row.privacy_log === 1,
-      privacyLogYears: row.privacy_log_years,
       regionalWalloonSoil: row.regional_walloon_soil === 1,
       regionalBrusselsSoil: row.regional_brussels_soil === 1,
       regionalFlemishSoil: row.regional_flemish_soil === 1,
@@ -284,8 +300,8 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       regionalFinds: row.regional_finds === 1,
       regionalEnergyPapers: row.regional_energy_papers === 1,
       chainCheck: row.chain_check === 1,
-      asbestosCheck: row.asbestos_check === 1,
       changes: {
+        ...record(ROW_CARDS, (card) => changes.get(card) ?? null),
         subcontractorCounting: change(
           row.subcontractor_counting_changed_at,
           row.subcontractor_counting_by,
@@ -310,9 +326,6 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
         limosaSeen: change(row.limosa_seen_changed_at, row.limosa_seen_by),
         chainCheck: change(row.chain_check_changed_at, row.chain_check_by),
         weatherAbsences: change(row.weather_absences_changed_at, row.weather_absences_by),
-        asbestosCheck: change(row.asbestos_check_changed_at, row.asbestos_check_by),
-        payRecords: change(row.pay_records_changed_at, row.pay_records_by),
-        privacyLog: change(row.privacy_log_changed_at, row.privacy_log_by),
       },
       version: row.version,
     };
@@ -370,19 +383,14 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
       ['regional_energy_papers', values.regionalEnergyPapers ? 1 : 0],
       ['chain_check', values.chainCheck ? 1 : 0],
       ['weather_absences', values.weatherAbsences ? 1 : 0],
-      ['asbestos_check', values.asbestosCheck ? 1 : 0],
-      ['pay_special_work', values.paySpecialWork ? 1 : 0],
-      ['pay_shift_hours', values.payShiftHours ? 1 : 0],
-      ['pay_own_tools', values.payOwnTools ? 1 : 0],
-      ['privacy_log', values.privacyLog ? 1 : 0],
-      ['privacy_log_years', values.privacyLogYears],
     ];
     const binds = columns.map(([, value]) => value);
     // Column names come from the fixed table above, never from the request.
-    const stamps = changed.map(
+    const columnCards = changed.filter((card) => !isRowCard(card));
+    const stamps = columnCards.map(
       (card) => `${STAMP[card]}_changed_at = ?, ${STAMP[card]}_changed_by = ?`,
     );
-    const stampBinds = changed.flatMap(() => [now, actorId]);
+    const stampBinds = columnCards.flatMap(() => [now, actorId]);
     const write =
       expectedVersion === 0
         ? this.db
@@ -421,7 +429,35 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
            WHERE changes() = 1`,
         )
         .bind(this.newId(), actorId, now, metadata),
+      // Like the stamps below, only after this save took the version.
+      this.db
+        .prepare(
+          `INSERT INTO company_choice_values (name, value)
+           SELECT j.key, j.value FROM json_each(?) j
+           WHERE EXISTS (SELECT 1 FROM company_choices
+             WHERE id = 1 AND updated_at = ? AND version = ?)
+           ON CONFLICT (name) DO UPDATE SET value = excluded.value`,
+        )
+        .bind(
+          JSON.stringify(record([...ROW_FLAGS, ...ROW_NUMBERS], (name) => Number(values[name]))),
+          now,
+          expectedVersion + 1,
+        ),
     ];
+    const rowCards = changed.filter(isRowCard);
+    if (rowCards.length > 0)
+      statements.push(
+        this.db
+          .prepare(
+            `INSERT INTO company_choice_cards (card, changed_at, changed_by)
+             SELECT j.value, ?1, ?2 FROM json_each(?3) j
+             WHERE EXISTS (SELECT 1 FROM company_choices
+               WHERE id = 1 AND updated_at = ?1 AND version = ?4)
+             ON CONFLICT (card) DO UPDATE
+             SET changed_at = excluded.changed_at, changed_by = excluded.changed_by`,
+          )
+          .bind(now, actorId, JSON.stringify(rowCards), expectedVersion + 1),
+      );
     if (stamps.length > 0)
       statements.push(
         this.db

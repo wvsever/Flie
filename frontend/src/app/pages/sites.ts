@@ -36,6 +36,9 @@ import { SitePermitReminder } from './site-permit-reminder';
         @if (!admin()) {
           <p class="muted">{{ i18n.t('sites.supervisedOnly') }}</p>
         }
+        @if (choices().maintenanceRegister) {
+          <a routerLink="/maintenance">{{ i18n.t('maintenance.title') }}</a>
+        }
       </header>
 
       <!-- Supervisors: the permits ending soon on their own sites (administrators see it on the
@@ -195,6 +198,11 @@ import { SitePermitReminder } from './site-permit-reminder';
                       <a class="small" [routerLink]="['/projects', project.id, 'handover']">{{
                         i18n.t('handover.open')
                       }}</a>
+                      @if (choices().energyEvidence) {
+                        <a class="small" [routerLink]="['/projects', project.id, 'energy']">{{
+                          i18n.t('energy.open')
+                        }}</a>
+                      }
                       <flie-project-public-contract [project]="project" />
                     }
                   </div>
@@ -234,6 +242,11 @@ export class Sites implements OnInit {
   protected readonly activeProjects = computed(() =>
     this.projects().filter((project) => project.state === 'active'),
   );
+  /** The registers the company switched on; their links are left out while this is not known. */
+  protected readonly choices = signal<{
+    readonly maintenanceRegister?: boolean;
+    readonly energyEvidence?: boolean;
+  }>({});
   protected readonly loaded = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -244,6 +257,13 @@ export class Sites implements OnInit {
 
   ngOnInit(): void {
     void this.run(() => this.load());
+    if (this.admin())
+      this.api.get<ReturnType<typeof this.choices>>('/company-choices').then(
+        (choices) => {
+          this.choices.set(choices);
+        },
+        () => undefined,
+      );
   }
 
   private async load(): Promise<void> {

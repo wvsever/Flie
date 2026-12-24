@@ -826,6 +826,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     en: 'Hours in shifts, at night or with the tide',
   },
   'choice.payOwnTools': { nl: 'Eigen gereedschap', fr: 'Outils personnels', en: 'Own tools' },
+  'choice.maintenanceRegister': {
+    nl: 'Onderhoud van ketels en koeling, met wie het deed',
+    fr: 'Entretien des chaudières et du froid, avec qui l’a fait',
+    en: 'Maintenance of boilers and cooling, with who did it',
+  },
+  'choice.workerEnergyPhoto': {
+    nl: 'Foto van de isolatie op de telefoon',
+    fr: 'Photo de l’isolation sur le téléphone',
+    en: 'Photo of the insulation on the phone',
+  },
   'choice.privacyLog': {
     nl: 'Logboek van privacyvragen en incidenten',
     fr: 'Registre des demandes et incidents',

@@ -69,6 +69,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   workerFirstAid: view.workerFirstAid,
   workerDeliveries: view.workerDeliveries,
   workerVehiclePapers: view.workerVehiclePapers,
+  workerEnergyPhoto: view.workerEnergyPhoto,
   economicNoticeCount: view.economicNoticeCount,
   economicNoticeAdvice: view.economicNoticeAdvice,
   diaryTemperature: view.diaryTemperature,
@@ -101,6 +102,8 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   regionalEnergyPapers: view.regionalEnergyPapers,
   chainCheck: view.chainCheck,
   asbestosCheck: view.asbestosCheck,
+  maintenanceRegister: view.maintenanceRegister,
+  energyEvidence: view.energyEvidence,
 });
 
 export async function getCompanyChoices(

@@ -1089,6 +1089,66 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Project' }
         '409': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/energy-evidence:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readProjectEnergyEvidence
+      summary: What a project used that counts for its energy performance declaration (administrators, BC62, ADR 0117).
+      description: >-
+        The file, or null while none is kept, and the project's records that can be linked, without prices or names.
+        Flie calculates no energy performance and claims no requirement met. While the company choice energyEvidence
+        is off, enabled is false and nothing is listed; what was recorded stays stored.
+      responses:
+        '200':
+          description: The file and the records it can link to.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, file, records]
+                properties:
+                  enabled: { type: boolean }
+                  file:
+                    oneOf:
+                      - $ref: '#/components/schemas/EnergyFile'
+                      - type: 'null'
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/EvidenceRecord' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveProjectEnergyEvidence
+      summary: Save the whole file against the version read; version 0 starts one (administrators).
+      description: >-
+        409 stale-version when somebody changed it since, switched-off while the company choice is off. A new link must
+        name a record of this project (422 links); a stored one may stay when its record is gone.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EnergyFile' }
+      responses:
+        '200':
+          description: The stored file.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  file: { $ref: '#/components/schemas/EnergyFile' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeProjectEnergyEvidence
+      summary: Remove the file, also while the choice is off (administrators); linked records stay.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/certificates:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -7984,6 +8044,189 @@ paths:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /maintained-appliances:
+    get:
+      operationId: listMaintainedAppliances
+      summary: The boilers, heat pumps and cooling the company keeps in service (administrators, BC57, ADR 0116).
+      description: >-
+        By name, each with its visits, latest first. Flie serves what was recorded and works out no date or duty.
+        While the company choice maintenanceRegister is off, enabled is false and the list is empty; what was
+        recorded stays stored.
+      responses:
+        '200':
+          description: Whether the company keeps the register here, and its appliances.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, appliances]
+                properties:
+                  enabled: { type: boolean }
+                  appliances:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/MaintainedAppliance'
+                        - type: object
+                          required: [visits]
+                          properties:
+                            visits:
+                              type: array
+                              items:
+                                allOf:
+                                  - $ref: '#/components/schemas/ApplianceVisit'
+                                  - type: object
+                                    required: [workerName]
+                                    properties:
+                                      workerName: { type: [string, 'null'] }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addMaintainedAppliance
+      summary: Add an appliance at a site (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 switched-off while the company choice is off, too-many-records at 1 000 appliances. The
+        audit event names the kind and site, never what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ApplianceFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  appliance: { $ref: '#/components/schemas/MaintainedAppliance' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /maintained-appliances/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateMaintainedAppliance
+      summary: Change an appliance's facts against the version read (administrators).
+      description: >-
+        409 stale-version when somebody changed it since, switched-off while the company choice is off. A boiler with
+        visits cannot become cooling, nor the other way round (422 has-visits).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ApplianceFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored appliance.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  appliance: { $ref: '#/components/schemas/MaintainedAppliance' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeMaintainedAppliance
+      summary: Remove an appliance recorded by mistake, with its visits (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /maintained-appliances/{id}/visits:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: addApplianceVisit
+      summary: Record one act at an appliance (administrators).
+      description: >-
+        The browser chooses the id; repeats and refusals as for an appliance, at most 200 visits each. A certificate is
+        a reference, never a copy. Nothing is sent to an authority.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ApplianceVisitFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit: { $ref: '#/components/schemas/ApplianceVisit' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /appliance-visits/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeApplianceVisit
+      summary: Remove a visit recorded by mistake (administrators), also while the choice is off.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /appliance-visits/{id}/report:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: reportApplianceVisit
+      summary: Note the day the company itself reported a boiler visit to the region, or take the note back.
+      description: >-
+        For a first inspection or full service only. Flie reports nothing itself and claims no receipt.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reportedOn]
+              properties:
+                reportedOn: { type: [string, 'null'], format: date }
+      responses:
+        '200':
+          description: The stored visit.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  visit: { $ref: '#/components/schemas/ApplianceVisit' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /accidents:
     get:
       operationId: listAccidents
@@ -8830,7 +9073,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, energyEvidence, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8870,6 +9113,7 @@ paths:
                 workerFirstAid: { type: boolean }
                 workerDeliveries: { type: boolean }
                 workerVehiclePapers: { type: boolean }
+                workerEnergyPhoto: { type: boolean }
                 economicNoticeCount: { type: [string, 'null'], enum: [rva-e21, weekdays, null] }
                 economicNoticeAdvice:
                   {
@@ -8906,6 +9150,8 @@ paths:
                 regionalFinds: { type: boolean }
                 regionalEnergyPapers: { type: boolean }
                 chainCheck: { type: boolean }
+                maintenanceRegister: { type: boolean }
+                energyEvidence: { type: boolean }
                 version: { type: integer, minimum: 0 }
       responses:
         '200':
@@ -11559,8 +11805,23 @@ components:
     MyDay:
       type: object
       required:
-        [date, worker, assignments, workerScreens, receiptsToFollow, openSnags, firstAidCard]
+        [
+          date,
+          worker,
+          assignments,
+          workerScreens,
+          receiptsToFollow,
+          openSnags,
+          firstAidCard,
+          energyPhotoSites,
+        ]
       properties:
+        energyPhotoSites:
+          description: >-
+            Today's sites whose project's energy evidence names insulation (BC62, ADR 0117), where a work order asks
+            for a photo before it is covered. Empty unless energyEvidence and workerEnergyPhoto are both on.
+          type: array
+          items: { type: string, format: uuid }
         firstAidCard:
           description: >-
             The company's first-aid card (ADR 0065 amendment of 23 December 2026), for a member with a worker record.
@@ -12470,6 +12731,137 @@ components:
           required: [recordedAt]
           properties:
             recordedAt: { type: string, format: date-time }
+    ApplianceFields:
+      type: object
+      description: >-
+        What the plate says. An absent or null fact is not known. Fuel and power belong to a boiler, the other facts
+        from refrigerant on to the other kinds; a fact of the wrong kind is refused (422 not-allowed).
+      required: [worksiteId, kind, label]
+      properties:
+        worksiteId: { type: string, format: uuid }
+        kind: { type: string, enum: [boiler, heat-pump, air-conditioner, refrigeration] }
+        label: { type: string, minLength: 1, maxLength: 80 }
+        identifier: { type: [string, 'null'], maxLength: 40, description: A serial number. }
+        buildYear: { type: [integer, 'null'], minimum: 1900 }
+        fuel: { type: [string, 'null'], enum: [gas, liquid, solid, null] }
+        powerWatts: { type: [integer, 'null'], minimum: 1, maximum: 100000000 }
+        refrigerant: { type: [string, 'null'], maxLength: 30 }
+        gasGroup:
+          type: [string, 'null']
+          enum: [hfc, hfo, blend, none, null]
+          description: The refrigerant's list in Regulation (EU) 2024/573, annex I, annex II part 1, both or neither.
+        chargeGrams: { type: [integer, 'null'], minimum: 1, maximum: 100000000 }
+        co2eKg: { type: [integer, 'null'], minimum: 1, maximum: 1000000000 }
+        sealed: { type: [boolean, 'null'], description: Labelled as hermetically sealed. }
+        residential: { type: [boolean, 'null'] }
+        leakDetection: { type: [boolean, 'null'] }
+        endedOn: { type: [string, 'null'], format: date, description: Not after today. }
+    MaintainedAppliance:
+      allOf:
+        - $ref: '#/components/schemas/ApplianceFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    ApplianceVisitFields:
+      type: object
+      required: [doneOn, kind]
+      properties:
+        doneOn: { type: string, format: date, description: Not after today. }
+        kind:
+          type: string
+          description: The first three for a boiler, the others for a refrigerant.
+          enum:
+            [
+              first-inspection,
+              full-service,
+              partial-service,
+              installed,
+              leak-check,
+              leak-repair,
+              refrigerant-added,
+              refrigerant-recovered,
+              taken-out,
+            ]
+        workerId: { type: [string, 'null'], format: uuid }
+        workerNumber: { type: [string, 'null'], maxLength: 40 }
+        companyNumber: { type: [string, 'null'], maxLength: 40 }
+        reference:
+          { type: [string, 'null'], maxLength: 60, description: Where the certificate is kept. }
+        refrigerant: { type: [string, 'null'], maxLength: 30 }
+        quantityGrams: { type: [integer, 'null'], minimum: 1, maximum: 100000000 }
+        reason: { type: [string, 'null'], maxLength: 200 }
+        gasOrigin: { type: [string, 'null'], enum: [new, recycled, reclaimed, null] }
+        gasSource: { type: [string, 'null'], maxLength: 200 }
+        findings: { type: [string, 'null'], maxLength: 500 }
+    ApplianceVisit:
+      allOf:
+        - $ref: '#/components/schemas/ApplianceVisitFields'
+        - type: object
+          required: [id, applianceId, reportedOn, recordedAt]
+          properties:
+            id: { type: string, format: uuid }
+            applianceId: { type: string, format: uuid }
+            reportedOn: { type: [string, 'null'], format: date }
+            recordedAt: { type: string, format: date-time }
+    EvidenceLink:
+      type: object
+      required: [kind, recordId]
+      properties:
+        kind: { type: string, enum: [delivery, material, photo, quotation] }
+        recordId: { type: string, format: uuid }
+        line:
+          type: integer
+          minimum: 0
+          maximum: 30
+          description: The position of the delivered line; 0 for the other kinds.
+    EvidenceRecord:
+      allOf:
+        - $ref: '#/components/schemas/EvidenceLink'
+        - type: object
+          required: [line, label, quantityThousandths, unit, day, workOrderId, hasImage]
+          properties:
+            label: { type: string }
+            quantityThousandths: { type: [integer, 'null'] }
+            unit: { type: [string, 'null'] }
+            day: { type: string, format: date }
+            workOrderId: { type: [string, 'null'], format: uuid }
+            hasImage: { type: boolean }
+    EnergyFile:
+      type: object
+      required: [parts, version]
+      properties:
+        askedOn: { type: [string, 'null'], format: date }
+        givenOn: { type: [string, 'null'], format: date }
+        parts:
+          type: array
+          description: Each part at most once.
+          items:
+            type: object
+            required: [part]
+            properties:
+              part:
+                type: string
+                enum:
+                  [
+                    insulation,
+                    glazing,
+                    heating,
+                    hot-water,
+                    ventilation,
+                    sun-shading,
+                    solar-water-heater,
+                    solar-panels,
+                    lighting,
+                  ]
+              product: { type: [string, 'null'], maxLength: 120 }
+              thicknessMm: { type: [integer, 'null'], minimum: 1, maximum: 2000 }
+              links:
+                type: array
+                maxItems: 20
+                items: { $ref: '#/components/schemas/EvidenceLink' }
+        version: { type: integer, minimum: 0 }
     InspectionDossier:
       type: object
       required:
@@ -13002,6 +13394,7 @@ components:
           workerFirstAid,
           workerDeliveries,
           workerVehiclePapers,
+          workerEnergyPhoto,
           economicNoticeCount,
           economicNoticeAdvice,
           diaryTemperature,
@@ -13034,6 +13427,8 @@ components:
           regionalEnergyPapers,
           chainCheck,
           asbestosCheck,
+          maintenanceRegister,
+          energyEvidence,
           changes,
           version,
         ]
@@ -13084,6 +13479,11 @@ components:
           description: >-
             Drivers read on the mileage card until when the inspection certificate of the vehicle they hold is valid
             (BC45); GET /me/vehicles carries the date only while this is on.
+        workerEnergyPhoto:
+          type: boolean
+          description: >-
+            A work order asks for a photo of the insulation and its label before it is covered, on a project whose
+            energy evidence names insulation (BC62, ADR 0117); only while energyEvidence is on too.
         economicNoticeCount:
           type: [string, 'null']
           enum: [rva-e21, weekdays, null]
@@ -13222,6 +13622,16 @@ components:
             Whether work orders ask what is known about asbestos before the job and take a find during it (BC48, ADR
             0096). False by default: a new record is refused (409 choice-off) and stored ones are left out of every
             answer except the person's export. Switching it off deletes nothing.
+        maintenanceRegister:
+          type: boolean
+          description: >-
+            Whether the company keeps the boilers, heat pumps and cooling it has in service in Flie (BC57, ADR 0116).
+            False by default; switching it off hides the register and deletes nothing.
+        energyEvidence:
+          type: boolean
+          description: >-
+            Whether administrators collect, per project, what counts for the energy performance declaration (BC62,
+            ADR 0117). False by default; switching it off hides it and deletes nothing.
         changes:
           type: object
           required:
@@ -13247,6 +13657,8 @@ components:
               asbestosCheck,
               payRecords,
               privacyLog,
+              maintenanceRegister,
+              energyEvidence,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -13267,6 +13679,8 @@ components:
             asbestosCheck: { $ref: '#/components/schemas/CompanyChoiceChange' }
             payRecords: { $ref: '#/components/schemas/CompanyChoiceChange' }
             privacyLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            maintenanceRegister: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            energyEvidence: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     FirstAidCard:
       type: object

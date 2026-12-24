@@ -78,6 +78,11 @@ export interface CompanyChoiceValues {
   /** Drivers read until when their vehicle's inspection certificate is valid (ADR 0049). */
   readonly workerVehiclePapers: boolean;
   /**
+   * A work order asks for a photo of the insulation before it is covered, on a project whose energy
+   * evidence names insulation (BC62, ADR 0117).
+   */
+  readonly workerEnergyPhoto: boolean;
+  /**
    * The company's own count for the economic-unemployment notice, or null (unknown, the default).
    * Shown as the company's unvalidated value; it changes the page's advice only.
    */
@@ -169,6 +174,16 @@ export interface CompanyChoiceValues {
    * (BC48, ADR 0096; Code of well-being at work, art. VI.3-10). Advice only; off by default.
    */
   readonly asbestosCheck: boolean;
+  /**
+   * Whether the company keeps the boilers and cooling it has in service in Flie (BC57, ADR 0116).
+   * Off by default; while off the server lists and takes nothing, and what is there stays.
+   */
+  readonly maintenanceRegister: boolean;
+  /**
+   * Whether administrators collect, per project, what counts for the energy performance
+   * declaration (BC62, ADR 0117). Off by default, on the same terms.
+   */
+  readonly energyEvidence: boolean;
 }
 
 /** The worker-screen choices, in page order; one card on the page holds them. */
@@ -182,6 +197,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerFirstAid',
   'workerDeliveries',
   'workerVehiclePapers',
+  'workerEnergyPhoto',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
@@ -235,7 +251,9 @@ export type ChoiceCard =
   | 'weatherAbsences'
   | 'asbestosCheck'
   | 'payRecords'
-  | 'privacyLog';
+  | 'privacyLog'
+  | 'maintenanceRegister'
+  | 'energyEvidence';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -258,6 +276,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'asbestosCheck',
   'payRecords',
   'privacyLog',
+  'maintenanceRegister',
+  'energyEvidence',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -290,6 +310,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerFirstAid: false,
   workerDeliveries: false,
   workerVehiclePapers: false,
+  workerEnergyPhoto: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
@@ -323,6 +344,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   regionalEnergyPapers: false,
   chainCheck: false,
   asbestosCheck: false,
+  maintenanceRegister: false,
+  energyEvidence: false,
 };
 
 export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
@@ -349,6 +372,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     asbestosCheck: null,
     payRecords: null,
     privacyLog: null,
+    maintenanceRegister: null,
+    energyEvidence: null,
   },
   version: 0,
 };
@@ -359,7 +384,7 @@ type Field = keyof CompanyChoiceValues;
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, `asbestosCheck`, the pay records, the
- * privacy log or its years, the equipment register, the
+ * privacy log or its years, `maintenanceRegister`, `energyEvidence`, the equipment register, the
  * accident log or its years or the weather-list answer, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -489,6 +514,10 @@ export function readChoiceValues(
   if (typeof chainCheck !== 'boolean') return { ok: false, field: 'chainCheck' };
   const asbestosCheck = body['asbestosCheck'] ?? current.asbestosCheck;
   if (typeof asbestosCheck !== 'boolean') return { ok: false, field: 'asbestosCheck' };
+  const maintenanceRegister = body['maintenanceRegister'] ?? current.maintenanceRegister;
+  if (typeof maintenanceRegister !== 'boolean') return { ok: false, field: 'maintenanceRegister' };
+  const energyEvidence = body['energyEvidence'] ?? current.energyEvidence;
+  if (typeof energyEvidence !== 'boolean') return { ok: false, field: 'energyEvidence' };
   return {
     ok: true,
     values: {
@@ -533,6 +562,8 @@ export function readChoiceValues(
       regionalEnergyPapers: energyPapers,
       chainCheck,
       asbestosCheck,
+      maintenanceRegister,
+      energyEvidence,
     },
   };
 }
@@ -587,6 +618,8 @@ export function changedCards(
     changed.push('payRecords');
   if (before.privacyLog !== after.privacyLog || before.privacyLogYears !== after.privacyLogYears)
     changed.push('privacyLog');
+  if (before.maintenanceRegister !== after.maintenanceRegister) changed.push('maintenanceRegister');
+  if (before.energyEvidence !== after.energyEvidence) changed.push('energyEvidence');
   return changed;
 }
 

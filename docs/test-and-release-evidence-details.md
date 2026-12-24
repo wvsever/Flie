@@ -111,3 +111,5 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-13218045-afc8-42d4-9221-da121c64a174"></a>[The contractor's asbestos check on a work order (BC48)](evidence/ev-13218045-afc8-42d4-9221-da121c64a174.md)
 - <a id="ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9"></a>[Hours with a supplement and own tools per worker (BC35)](evidence/ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9.md)
 - <a id="ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03"></a>[Draft privacy papers and the log of requests and incidents (BC63)](evidence/ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03.md)
+- <a id="ev-395f39ff-34ea-4812-920c-99b64e63cbcd"></a>[Boilers and cooling in service (BC57)](evidence/ev-395f39ff-34ea-4812-920c-99b64e63cbcd.md)
+- <a id="ev-d2574dc6-e996-4ca6-837d-00fc3718e179"></a>[Energy performance evidence per project (BC62)](evidence/ev-d2574dc6-e996-4ca6-837d-00fc3718e179.md)

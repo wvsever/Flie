@@ -403,6 +403,8 @@ export interface MyDay {
   readonly openSnags?: readonly { readonly worksiteId: string; readonly count: number }[];
   /** The company's first-aid card (BC44), sent only while its choice is on and it says something. */
   readonly firstAidCard?: FirstAidCardContent | null;
+  /** Today's sites where an order asks to photograph insulation first (BC62), a company choice. */
+  readonly energyPhotoSites?: readonly string[];
 }
 
 /** What the first-aid card says; an empty text was not filled in. */

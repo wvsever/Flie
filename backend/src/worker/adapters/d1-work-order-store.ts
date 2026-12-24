@@ -46,7 +46,8 @@ const SELECT = `SELECT o.*, s.label AS worksite_label, w.display_name AS assigne
   -- ADR 0069: whether a plans-received day is recorded on a marked order, never the day itself.
   EXISTS (SELECT 1 FROM work_order_ground_works g WHERE g.work_order_id = o.id AND g.flagged = 1 AND g.plans_received_on IS NOT NULL) AS ground_plans_received,
   -- The asbestos check (BC48, ADR 0096), only while the company's choice is on.
-  EXISTS (SELECT 1 FROM company_choices c WHERE c.asbestos_check = 1) AS asbestos_check,
+  EXISTS (SELECT 1 FROM company_choice_values c
+    WHERE c.name = 'asbestosCheck' AND c.value = 1) AS asbestos_check,
   (SELECT a.answer FROM work_order_asbestos a WHERE a.work_order_id = o.id) AS asbestos_answer,
   (SELECT count(*) FROM ground_findings f WHERE f.work_order_id = o.id AND f.subject = 'asbestos' AND f.told_at IS NULL) AS asbestos_finds_open
   FROM work_orders o

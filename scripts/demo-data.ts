@@ -2872,6 +2872,10 @@ async function companyChoices(): Promise<{
     equipmentRegister: true,
     // Also on here only (ADR 0112).
     accidentLog: true,
+    // Boilers and cooling in service, and energy evidence per project: on here only (ADR 0116, 0117).
+    maintenanceRegister: true,
+    energyEvidence: true,
+    workerEnergyPhoto: true,
     weatherListActivity: 'yes',
     // The dossier offers one tap for the posted roofer, whose Limosa question stays open.
     limosaSeen: true,
@@ -3983,6 +3987,81 @@ async function equipmentRegister(): Promise<number> {
 }
 
 /**
+ * Appliances in service (BC57, ADR 0116): a gas boiler at Mechelen, in Flanders, serviced and not
+ * yet reported, and a heat pump whose CO2 equivalent nobody typed, so its leak checks stay
+ * unknown, with a top-up whose reason is missing. All invented.
+ */
+async function appliances(): Promise<number> {
+  const add = async (appliance: object, visit: object): Promise<void> => {
+    const id = randomUUID();
+    await api('admin', 'POST', '/maintained-appliances', {
+      id,
+      worksiteId: siteIds.mechelen,
+      ...appliance,
+    });
+    await api('admin', 'POST', `/maintained-appliances/${id}/visits`, {
+      id: randomUUID(),
+      companyNumber: 'SYNTH-COMPANY-1',
+      ...visit,
+    });
+  };
+  await add(
+    {
+      kind: 'boiler',
+      label: text.maintenance.boiler,
+      identifier: 'SYNTH-BOILER-1',
+      buildYear: 2021,
+      fuel: 'gas',
+      powerWatts: 24_000,
+    },
+    { kind: 'full-service', doneOn: addDays(today, -12), reference: 'SYNTH-CERT-0001' },
+  );
+  await add(
+    {
+      kind: 'heat-pump',
+      label: text.maintenance.heatPump,
+      refrigerant: 'R-32',
+      gasGroup: 'hfc',
+      chargeGrams: 1_600,
+    },
+    {
+      kind: 'refrigerant-added',
+      doneOn: addDays(today, -30),
+      refrigerant: 'R-32',
+      quantityGrams: 300,
+      gasOrigin: 'new',
+    },
+  );
+  return (await api<{ appliances: unknown[] }>('admin', 'GET', '/maintained-appliances')).appliances
+    .length;
+}
+
+/**
+ * Energy evidence of the flats project (BC62, ADR 0117): insulation with a product, a thickness
+ * and the first record Flie offers, and glazing with nothing, which the sheet names. True once kept.
+ */
+async function energyEvidence(): Promise<boolean> {
+  const path = `/projects/${projectIds.flats}/energy-evidence`;
+  const { records } = await api<{
+    records: { kind: string; recordId: string; line: number }[];
+  }>('admin', 'GET', path);
+  const links = records
+    .filter((record) => record.kind === 'delivery')
+    .slice(0, 1)
+    .map(({ kind, recordId, line }) => ({ kind, recordId, line }));
+  const { file } = await api<{ file: { parts: { links: unknown[] }[] } }>('admin', 'PUT', path, {
+    version: 0,
+    askedOn: addDays(today, -3),
+    givenOn: null,
+    parts: [
+      { part: 'insulation', product: text.maintenance.product, thicknessMm: 100, links },
+      { part: 'glazing' },
+    ],
+  });
+  return file.parts[0]?.links.length === 1;
+}
+
+/**
  * Whether the ready-to-start check reads Leuven's facts, so the browser shows its coordinator gap
  * (ADR 0046 amendment of 7 December 2026), on today or tomorrow, whichever plans the site; true
  * when neither does, as on a weekend.
@@ -5005,6 +5084,8 @@ async function main(): Promise<void> {
     const mechelenSafety = await safetyRecords();
     const inspected = await equipmentRegister();
     const accidents = await accidentLog();
+    const maintained = await appliances();
+    const energyKept = await energyEvidence();
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
     const messaged = await crewMessages();
@@ -5363,6 +5444,8 @@ async function main(): Promise<void> {
       ],
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
       ['two equipment inspections, one past the day its report names', inspected === 2],
+      ['two appliances in service, one with an unknown leak check', maintained === 2],
+      ['energy evidence of the flats, linked to a delivery', energyKept],
       ['an accident to declare and one with first aid only', accidents === 2],
       [
         'the own crew employed in Belgium, for the ready-to-start check',

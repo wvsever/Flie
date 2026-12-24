@@ -6,12 +6,6 @@
 --     notified, or why not.
 -- Personal data: a request is in the worker's data export; erasure clears who and note of theirs
 -- and keeps the dates (ADR 0013). A closed line goes after the company's own number of years.
-ALTER TABLE company_choices ADD COLUMN privacy_log INTEGER NOT NULL DEFAULT 0
-  CHECK (privacy_log IN (0, 1));
-ALTER TABLE company_choices ADD COLUMN privacy_log_years INTEGER NOT NULL DEFAULT 5
-  CHECK (privacy_log_years BETWEEN 1 AND 30);
-ALTER TABLE company_choices ADD COLUMN privacy_log_changed_at TEXT;
-ALTER TABLE company_choices ADD COLUMN privacy_log_changed_by TEXT REFERENCES users (id);
 
 CREATE TABLE privacy_log (
   -- Chosen by the browser, so a repeated request is recognised.

@@ -383,6 +383,12 @@ export class WorkOrderNote {
                   }}</a>
                 </p>
               }
+              @if (
+                insulationSites().includes(order.worksiteId) &&
+                (order.state === 'assigned' || order.state === 'in-progress')
+              ) {
+                <p class="small">{{ i18n.t('energy.workerPhoto') }}</p>
+              }
               @if (order.state !== 'draft') {
                 <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
               }
@@ -439,6 +445,8 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
   readonly materials = input(true);
   /** The customer's signature on the worker's phone: a company choice for workers. */
   readonly signature = input(true);
+  /** Sites where insulation is photographed before it is covered (BC62): off by default. */
+  readonly insulationSites = input<readonly string[]>([]);
 
   /** This member's work-order actions in the outbox, in the order they were made. */
   private readonly queued = computed(() =>
