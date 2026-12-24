@@ -6081,7 +6081,7 @@ export const pagesNl: PageMessages = {
   'equipment.nextOn': 'Volgende keuring uiterlijk op (optioneel)',
   'equipment.nextHint': 'De dag die het verslag noemt. Flie berekent er geen.',
   'equipment.liftingHint':
-    'Hefwerktuigen: een volledig onderzoek door een erkend organisme minstens om de 12 maanden. Kabels, kettingen, haken en dergelijke minstens om de drie maanden, tenzij dat organisme een langere periode aanvaardt voor weinig gebruikte toestellen voor goederen (ARAB, art. 280 en 281).',
+    'Toestellen die personen heffen, of lasten boven of dicht bij personen: een keuring door een erkend organisme vóór het eerste gebruik en na een wijziging die telt voor de veiligheid, en minstens om de 12 maanden een volledig onderzoek. Kabels, kettingen, haken en dergelijke minstens om de drie maanden. Dat organisme kan een langere periode aanvaarden, hoogstens 12 maanden, voor weinig gebruikte toestellen voor goederen (ARAB, art. 280 en 281).',
   'equipment.inspectedBy': 'Gekeurd door',
   'equipment.inspectedByHint': 'Het bedrijf of de dienst, niet de naam van een persoon.',
   'equipment.result': 'Wat het verslag zegt',
@@ -8356,7 +8356,7 @@ export const pagesNl: PageMessages = {
   'maintenance.service.no-rule':
     'Flie heeft geen regel voor ketels op deze werf: het telt alleen dagen als het gewest van de werf als Vlaanderen genoteerd is. Ontbreekt het gewest, noteer het dan bij de werf.',
   'maintenance.service.brussels':
-    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Gelezen in de versie van november 2024; Flie telt voor Brussel geen dagen, en latere wijzigingen zijn niet nagekeken.',
+    'Brussel vraagt minstens om de twee jaar een periodieke controle van gasketels en gaswaterverwarmers, en elk jaar bij stookolie of vaste brandstof, ongeacht het vermogen (besluit van 21 juni 2018, art. 2.2.1). Ook een controle als een gaswaterverwarmer geplaatst of vervangen wordt en na elk werk aan het verbrandingsdeel. Een gas- of stookolieketel die geplaatst of vervangen wordt, heeft ook een EPB-oplevering nodig binnen een maand na de ingebruikname (art. 2.1.1). Het attest gaat binnen 30 dagen naar Leefmilieu Brussel. Gelezen in de versie van november 2024; Flie telt voor Brussel geen dagen, en latere wijzigingen zijn niet nagekeken.',
   'maintenance.service.unknown':
     'De termijn hangt af van de brandstof en het vermogen, en een ervan is niet genoteerd.',
   'maintenance.service.no-interval':
@@ -8381,7 +8381,7 @@ export const pagesNl: PageMessages = {
   'maintenance.leak.flanders':
     'Vlaanderen vraagt meer (VLAREM II, art. 5.16.3.3 en 6.8.1.2) vanaf 5 ton CO₂-equivalent gefluoreerd gas, of 10 ton als het toestel het etiket hermetisch afgesloten draagt. Maatregelen om een lek te vinden en te dichten binnen 14 dagen; niet bijvullen vóór de herstelling en een lekcontrole; een nieuwe controle binnen een maand, maar niet op de dag van de herstelling. Lekverlies hoogstens 5% per kalenderjaar. Meer dan 10% twee jaar na elkaar: buiten bedrijf binnen 12 maanden, en binnen 14 dagen schriftelijk melden aan de afdeling milieuhandhaving. Het koeltechnisch bedrijf waarschuwt de eigenaar schriftelijk als het verlies te hoog is (VLAREL, art. 53/7). Airco boven 70 kW: om de vijf jaar een keuring. Deze Vlaamse teksten verwijzen nog naar de vroegere EU-verordening 517/2014.',
   'maintenance.leak.brussels':
-    'Brussel heeft eigen controles voor installaties die een milieuvergunning of aangifte nodig hebben, ook met propaan, ammoniak of CO₂ als koelmiddel. Ze kunnen strenger zijn: de gids van Leefmilieu Brussel (februari 2025) noemt elke maand een visuele controle, elk jaar onderhoud en lekcontroles vanaf 3 kg. Die gids legt de regels uit; hij is niet de wet zelf. Kijk in de vergunning en vraag het aan Leefmilieu Brussel.',
+    'Brussel vraagt meer (besluit van 29 november 2018) vanaf 5 ton CO₂-equivalent gefluoreerd gas, vanaf 3 kg koelmiddel van veiligheidsgroep A2L, A2, B2L, B2, A3 of B3, zoals R-32, propaan of ammoniak, of met meer dan 10 kW compressorvermogen op één circuit. Elke maand een visuele controle, en elk jaar een lekcontrole en onderhoud (art. 5). Herstel een lek zo snel mogelijk, bij HFK’s binnen 14 dagen; controleer meteen na de herstelling en bij HFK’s nog eens binnen een maand, maar niet op de dag van de herstelling (art. 6). HFK-verlies hoogstens 5% per kalenderjaar. Meer dan 10% twee jaar na elkaar: buiten dienst en ontmanteld binnen 12 maanden, tenzij Leefmilieu Brussel een afwijking geeft (art. 4). De vergunning kan meer opleggen. Een nieuwe warmtepomp in een verwarmingssysteem heeft ook een EPB-oplevering nodig binnen een maand na de ingebruikname (besluit van 21 juni 2018, art. 2.1.1). Airco boven 12 kW heeft minstens om de 15 jaar een EPB-diagnose nodig, boven 100 kW om de 5 jaar (art. 3.1.1). Dit zijn de drempels van 2018; latere wijzigingen zijn niet nagekeken.',
   'maintenance.leak.wallonia':
     'Wallonië kan meer vragen dan deze EU-verordening. Flie heeft de Waalse regels voor koeling niet: vraag het aan de Waalse administratie.',
   'maintenance.leak.source':
@@ -10032,7 +10032,7 @@ export const pagesNl: PageMessages = {
   'choices.sickPayList.what':
     'De eerste ziektedag, het soort briefje, wanneer het verstuurd en bevestigd is, en hoe het afliep. Geen ziekte, duur, arts of bedrag. Alleen beheerders zien het en elke lezing wordt vastgelegd.',
   'choices.sickPayList.law':
-    'Dat iemand ziek was, is een gezondheidsgegeven (AVG, art. 9). Leg eerst met je adviseur de rechtsgrond, de toegang en de bewaartermijn vast.',
+    'Dat iemand ziek was, is een gezondheidsgegeven (AVG, art. 9). Leg eerst met je adviseur de rechtsgrond, de toegang en de bewaartermijn vast. We vonden geen wet die voor je bedrijf een termijn bepaalt. Vorderingen tegen het sectorfonds verjaren na drie jaar (wet van 7 januari 1958, art. 21): vraag of dat ook voor deze terugbetaling geldt.',
   'choices.sickPayList.link': 'Open de ziektebriefjes',
   'choices.leaveBalance.title': 'Verlofdagen per werknemer',
   'choices.leaveBalance.question': 'Wil je in Flie zien wie nog verlofdagen over heeft?',

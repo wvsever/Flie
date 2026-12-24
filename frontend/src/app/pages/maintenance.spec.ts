@@ -176,6 +176,16 @@ describe('ApplianceDetail', () => {
     expect(root.textContent).not.toContain('energy agency by');
   });
 
+  it('names the Brussels decrees for a heat pump, not only a guide', async () => {
+    const { root } = await detail(
+      appliance({ worksiteId: 's2', kind: 'heat-pump', fuel: null, visits: [] }),
+    );
+    expect(root.textContent).toContain('decree of 29 November 2018');
+    expect(root.textContent).toContain('from 3 kg of a refrigerant in safety group A2L');
+    expect(root.textContent).toContain('acceptance check within a month');
+    expect(root.textContent).not.toContain('That guide explains the rules');
+  });
+
   it('makes a work order in one tap', async () => {
     const { http, fixture, root } = await detail(appliance());
     root
