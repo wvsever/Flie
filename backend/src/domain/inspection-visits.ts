@@ -184,7 +184,10 @@ export function monthsFrom(from: LocalDate, months: number): LocalDate {
 export interface LetterDays {
   /** Social Penal Code, art. 77: thirty days, not extended by a second letter. */
   readonly defenceBy: LocalDate | null;
-  /** Social Penal Code, art. 88: three months. */
+  /**
+   * Social Penal Code, art. 88: three months. None once an appeal went out in time: it suspends
+   * the decision (Act of 2 June 2010, art. 3).
+   */
   readonly payBy: LocalDate | null;
   /** Act of 2 June 2010, art. 3: three months. */
   readonly appealBy: LocalDate | null;
@@ -193,9 +196,10 @@ export interface LetterDays {
 export function letterDays(authority: Authority, letter: VisitLetter): LetterDays {
   const labour = authority === 'labour';
   const months = labour && letter.kind === 'decision' ? monthsFrom(letter.presentedOn, 3) : null;
+  const appealed = months !== null && letter.answeredOn !== null && letter.answeredOn <= months;
   return {
     defenceBy: labour && letter.kind === 'proposal' ? addDays(letter.presentedOn, 29) : null,
-    payBy: months,
+    payBy: appealed ? null : months,
     appealBy: months,
   };
 }

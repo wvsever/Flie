@@ -11,6 +11,7 @@ import {
 } from '../testing/ready-check';
 import { shiftDays } from '../shared/today';
 import { confirmStartBy } from './ground-works-notes';
+import { addYears } from './safety-rules';
 import {
   A1_POSTING_MONTHS,
   NEW_ENGAGEMENT_DAYS,
@@ -707,10 +708,19 @@ describe('readyCheck and prior notice and coordination', () => {
       [{ ...roof, riskActivities: null, contractors: null }],
       [{ ...roof, riskActivities: [], contractors: 1 }],
       [{ ...roof, worksiteId: 's2' }],
-      // A recorded start after the day: the site page shows the days still ahead.
-      [{ ...roof, startsOn: '2026-12-05' }],
+      // Too far ahead for either; the site page shows the days still ahead.
+      [{ ...roof, startsOn: shiftDays(DAY, 31) }],
     ])
       expect(readyCheck(inputs({ coordination })).items).toEqual([]);
+  });
+
+  // Royal decree of 25 January 2001, art. 46: the notice is due 15 calendar days before the start.
+  it('lists the missing prior notice before the start, and the coordinator only from it', () => {
+    const codes = (startsOn: string): string[] =>
+      readyCheck(inputs({ coordination: [{ ...roof, startsOn }] })).items.map(({ code }) => code);
+    expect(codes(shiftDays(DAY, 30))).toEqual(['prior-notice-missing']);
+    expect(codes(shiftDays(DAY, 1))).toEqual(['prior-notice-missing']);
+    expect(codes(DAY)).toEqual(['prior-notice-missing', 'coordinator-missing']);
   });
 
   it('says nothing for a site outside Belgium', () => {
@@ -1177,6 +1187,15 @@ describe('readyCheck for first aid', () => {
       'first-aid-open',
     ]);
     expect(codes({ safety: safety([record()]) })).toEqual([]);
+  });
+
+  // Codex, art. I.5-9: a refresher every year, or every two years after a risk assessment.
+  it('lets a record without an end date answer for one year only', () => {
+    const on = (obtainedOn: string, validUntil: string | null = null) =>
+      codes({ safety: safety([record({ obtainedOn, validUntil })]) });
+    expect(on(addYears(DAY, -1))).toEqual([]);
+    expect(on(shiftDays(addYears(DAY, -1), -1))).toEqual(['first-aid-open']);
+    expect(on(addYears(DAY, -2), DAY)).toEqual([]);
   });
 
   it('is answered by somebody else’s first-aider from that day on, not by “our company”', () => {

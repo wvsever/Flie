@@ -1900,11 +1900,13 @@ export const pagesNl: PageMessages = {
   'vehicleLetters.why.wallonia':
     'Noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen na ontvangst van de brief (Waals decreet van 4 april 2019, art. 38).',
   'vehicleLetters.why.flemish-zone':
-    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving; een bedrijf noemt de bestuurder (Vlaams decreet van 27 november 2015, art. 8/1 en 10).',
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving; een bedrijf noemt de bestuurder (Vlaams decreet van 27 november 2015, art. 8/1 en 10). Verstuur het verweer aangetekend of geef het af tegen ontvangstbewijs: een gewone brief volstaat niet (art. 10, § 3).',
   'vehicleLetters.why.brussels-zone':
-    'Dien een gemotiveerd schriftelijk bezwaar in binnen 30 dagen vanaf de zevende dag na de verzending (Brussels Wetboek van 2 mei 2013, art. 3.2.23). Flie telt de zevende dag zelf mee: dat is de veilige lezing.',
+    'Dien een gemotiveerd schriftelijk bezwaar in binnen 30 dagen vanaf de zevende dag na de verzending (Brussels Wetboek van 2 mei 2013, art. 3.2.23). Flie telt de zevende dag zelf mee: dat is de veilige lezing. Een bedrijf dat betwist, moet de bestuurder noemen, of de verantwoordelijke voor het voertuig als het die niet kent (art. 3.2.18, § 3). Een onbetaalde boete stijgt met 20 % plus interest, en de houder van de nummerplaat blijft dan mee aansprakelijk (art. 3.2.18 en 3.2.22).',
   'vehicleLetters.why.flemish-municipal':
-    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving (Wegverkeerswet, art. 29quater). Deze boete is voor een natuurlijke persoon: een bedrijf krijgt normaal eerst de vraag wie reed.',
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving (Wegverkeerswet, art. 29quater).',
+  'vehicleLetters.why.flemish-municipal-company':
+    'Een bedrijf krijgt de vraag wie reed: noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen vanaf de dag van verzending (Wegverkeerswet, art. 67ter). Antwoord voor de zekerheid een dag vroeger. De boete zelf gaat naar die persoon, die 30 dagen heeft na de kennisgeving (art. 29quater).',
   'vehicleLetters.why.municipal-parking':
     'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving. We lazen dit in een arrest en in de regels van één gemeente, niet in de wet van 24 juni 2013 zelf. Volg de brief als die iets anders zegt.',
   'vehicleLetters.why.parking-charge':
@@ -1919,7 +1921,9 @@ export const pagesNl: PageMessages = {
   'vehicleLetters.missing.notifiedOn':
     'Vul de dag van de kennisgeving in om de laatste dag te zien.',
   'vehicleLetters.lessor':
-    'De leasingmaatschappij krijgt de eerste brief. Neem voor een doorgestuurde brief de dag waarop het origineel verstuurd werd. Is er een gebruikelijke bestuurder geregistreerd voor het voertuig, dan antwoordt die persoon.',
+    'De leasingmaatschappij krijgt de eerste brief. Neem voor een doorgestuurde brief de dag waarop het origineel verstuurd werd.',
+  'vehicleLetters.usualDriver':
+    'Is er een gebruikelijke bestuurder geregistreerd voor het voertuig in de Kruispuntbank van de voertuigen, dan antwoordt die persoon (Wegverkeerswet, art. 67ter).',
   'vehicleLetters.zoneLink': 'Voertuiggegevens en dagpassen voor lage-emissiezones',
   'vehicleLetters.justonweb':
     'De bestuurder online noemen: ga naar justonweb.be/fines, meld u aan voor het bedrijf met eID of itsme, vul de referentie van de brief in en noem de bestuurder. Doe dat voor elke boete, ook een betaalde. De bestuurder krijgt dan een aparte brief.',
@@ -2686,7 +2690,7 @@ export const pagesNl: PageMessages = {
   'settings.recordUnsetHint':
     'Behalve onkostenbonnen en de koppeling van een werfcoördinator aan een persoon wordt er niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
   'settings.recordHint':
-    'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren.',
+    'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren. Sociale documenten bewaar je vijf jaar (koninklijk besluit van 8 augustus 1980, art. 25), afwijkingen van deeltijdse roosters vijf jaar en tot vier maanden (wet van 22 december 1989, art. 167): zes jaar dekt beide. Vraag je sociaal secretariaat welke gegevens meetellen.',
   'settings.planYears': 'Vroegere planning bewaren',
   'settings.planHint':
     'Diensten en afwezigheden van langer geleden, en oudere gepubliceerde planningen. De twee nieuwste planningen blijven altijd bewaard.',
@@ -2696,7 +2700,7 @@ export const pagesNl: PageMessages = {
   'settings.endedRecordYears':
     'Beëindigde toewijzingen, gearchiveerde werven en vroegere werkers bewaren',
   'settings.endedRecordHint':
-    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding of een klant. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen. Klantbezoeken verdwijnen met hun gearchiveerde werf.',
+    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding of een klant. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen. Klantbezoeken verdwijnen met hun gearchiveerde werf. Zijn er werkers opgeleid voor gevaarlijke goederen op de weg, bewaar die opleidingsgeschiedenis dan minstens vijf jaar (koninklijk besluit van 28 juni 2009, art. 16).',
   'settings.auditYears': 'Auditgeschiedenis bewaren',
   'settings.auditHint':
     'Oudere aanmeldingen en geschiedenis over gegevens die niet meer bestaan. Geschiedenis over gegevens die nog bewaard worden, blijft.',
@@ -4402,13 +4406,13 @@ export const pagesNl: PageMessages = {
     'Advies uit het koninklijk besluit van 25 januari 2001 betreffende de tijdelijke of mobiele bouwplaatsen, berekend uit de feiten die hier zijn ingevuld. Dagen zijn kalenderdagen. Flie dient niets in, beslist niets en blokkeert niets, en geen specialist heeft deze lezing nagekeken.',
   'coordination.notice.title': 'Voorafgaande kennisgeving aan de arbeidsinspectie',
   'coordination.notice.likelyRisk':
-    'Een voorafgaande kennisgeving lijkt nodig: een risicovolle werkzaamheid op een werf van meer dan vijf werkdagen (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+    'Een voorafgaande kennisgeving lijkt nodig: een risicovolle werkzaamheid op een werf van meer dan vijf werkdagen (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46). De bouwdirectie belast met de uitvoering, zoals de aannemer, verstuurt ze; zijn er meerdere, dan elke die als eerste begint (art. 45).',
   'coordination.notice.likelyRiskDays':
-    'Een voorafgaande kennisgeving lijkt nodig: de risicovolle werkzaamheden duren samen {days} werkdagen, meer dan vijf (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+    'Een voorafgaande kennisgeving lijkt nodig: de risicovolle werkzaamheden duren samen {days} werkdagen, meer dan vijf (art. 45, 1°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46). De bouwdirectie belast met de uitvoering, zoals de aannemer, verstuurt ze; zijn er meerdere, dan elke die als eerste begint (art. 45).',
   'coordination.notice.readings':
     'De genoteerde risicovolle werkzaamheden duren samen {days} werkdagen, niet meer dan vijf, maar de werf duurt langer. Art. 45, 1° kan over beide duren gaan. Vraag het na bij je preventieadviseur of de arbeidsinspectie.',
   'coordination.notice.likelySize':
-    'Een voorafgaande kennisgeving lijkt nodig: de vermoedelijke omvang van art. 26, § 2 (art. 45, 2°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46).',
+    'Een voorafgaande kennisgeving lijkt nodig: de vermoedelijke omvang van art. 26, § 2 (art. 45, 2°). Verstuur ze uiterlijk op {sendBy} en hang een kopie uit op de werf uiterlijk op {postBy} (art. 46). De bouwdirectie belast met de uitvoering, zoals de aannemer, verstuurt ze; zijn er meerdere, dan elke die als eerste begint (art. 45).',
   'coordination.notice.notIndicated':
     'Volgens de ingevulde feiten voldoet de werf aan geen van beide gronden van art. 45 voor een voorafgaande kennisgeving.',
   'coordination.notice.unknown':
@@ -4712,10 +4716,10 @@ export const pagesNl: PageMessages = {
     'Meld het meteen aan de klant. Leg het werk stil overal waar er nog meer kan zitten en in elke zone die besmet kan zijn.',
   'siteAsbestos.close': 'Duid die zones aan, baken ze af en houd onbevoegden buiten.',
   'siteAsbestos.resume':
-    'Herneem pas als het materiaal is geanalyseerd, de inventaris is bijgewerkt en uw werknemers beschermd zijn.',
+    'Herneem pas als het materiaal is geanalyseerd, de inventaris en het beheersprogramma zijn bijgewerkt, het werkplan waar nodig is aangepast en uw werknemers beschermd zijn.',
   'siteAsbestos.works': 'Als de werken zelf met asbest te maken hebben',
   'siteAsbestos.who':
-    'Alleen erkende ondernemingen mogen asbest slopen of verwijderen. Een onderneming op de lijst van de FOD Werkgelegenheid mag ook de “eenvoudige handelingen” van bijlage VI.3-2 uitvoeren.',
+    'Alleen erkende ondernemingen mogen asbest slopen of verwijderen. Een onderneming op de lijst van de FOD Werkgelegenheid mag ook de “eenvoudige handelingen” van bijlage VI.3-2 uitvoeren. Die lijst noemt de materialen of toepassingen waarvoor de onderneming is toegelaten: kijk na of de uwe erbij staat.',
   'siteAsbestos.notify':
     'Meld de werken voor de start aan de plaatselijke directie Toezicht op het Welzijn op het Werk (TWW) en aan uw arbeidsarts; bij sloop en verwijdering minstens 15 kalenderdagen vooraf. Bezorg de melding ook aan de werkgever bij wie u werkt. Voor dringende werken is een schriftelijk akkoord van de directie nodig.',
   'siteAsbestos.plan':
@@ -4786,15 +4790,15 @@ export const pagesNl: PageMessages = {
   'asbestos.notice.stopped':
     'Het werk moet stilliggen overal waar er nog meer kan zitten en in elke zone die besmet kan zijn. Die zones moeten aangeduid en afgebakend zijn, en onbevoegden moeten buiten blijven.',
   'asbestos.notice.ask':
-    'Laat ons weten wie het materiaal laat analyseren en wie de inventaris bijwerkt. Het werk daar kan pas herstarten als dat gebeurd is en de werknemers beschermd zijn.',
+    'Laat ons weten wie het materiaal laat analyseren en wie de inventaris en het beheersprogramma bijwerkt. Het werk daar kan pas herstarten als dat gebeurd is, het werkplan waar nodig is aangepast en de werknemers beschermd zijn.',
   'asbestos.notice.law': 'Codex over het welzijn op het werk, art. VI.3-10, § 2.',
   'asbestos.source':
     'Codex over het welzijn op het werk, art. VI.3-10, zoals van kracht sinds 22 december 2025. Of dit op dezelfde manier geldt voor een zelfstandige zonder personeel, is niet bekend. De gewesten hebben eigen regels, die hier niet in staan. Niet gevalideerd door een specialist. Flie verstuurt niets en legt geen werk stil.',
   'quoteAsbestos.title': 'Asbest op het dak of de gevel?',
   'quoteAsbestos.question':
-    'Vraag, voor u werk aan een dak of gevel in Vlaanderen aanbiedt, of de bekleding asbest bevat.',
+    'Vraag, voor u werk aan een dak of gevel in Vlaanderen aanbiedt, of de bekleding of een laag eronder asbest bevat.',
   'quoteAsbestos.fix':
-    'Iets bevestigen aan of over asbesthoudende bekleding is verboden, zoals zonnepanelen, een overzetdak of een reclamepaneel (Materialendecreet, art. 33/1).',
+    'Iets bevestigen aan of over asbesthoudende bekleding is verboden, zoals zonnepanelen, een overzetdak of een reclamepaneel. Dat geldt ook bij andere bekleding als daardoor asbest eronder beschadigd wordt, en voor het insluiten of bedekken van asbesthoudende dak- en gevelbekleding (Materialendecreet, art. 33/1).',
   'quoteAsbestos.clean':
     'Bekleding van asbestcement reinigen of ontmossen is verboden (art. 33/2).',
   'quoteAsbestos.source':
@@ -5192,7 +5196,7 @@ export const pagesNl: PageMessages = {
     'Zoals de vergunning ze vermeldt. Flie leidt uit de categorie geen geldigheid af: typ de einddatum die op de vergunning staat.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
-    'In Wallonië moeten de vergunning en de eventuele bijlagen aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is (Waals decreet van 4 april 2019, art. 8, § 2). Flie controleert dit niet. Niet nagekeken door een specialist.',
+    'De vergunning en de eventuele bijlagen moeten aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is. In Vlaanderen moet het de originele zijn (koninklijk besluit van 2 juni 2010, art. 36); in Wallonië geldt het decreet van 4 april 2019 (art. 8, § 2). Vraag het voor Brussel aan de overheid die de vergunning gaf. Flie controleert dit niet. Niet nagekeken door een specialist.',
   'vehiclePapers.regionalPages': 'Officiële pagina’s van de gewesten over dit document:',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',
@@ -5374,7 +5378,7 @@ export const pagesNl: PageMessages = {
     'Iemand heeft dit intussen gewijzigd. Open de controle opnieuw en probeer nog eens.',
   'welcome.notAgency': 'Deze tewerkstelling is niet bij een uitzendbureau.',
   'ready.code.prior-notice-missing':
-    'volgens de gegevens van deze werf lijkt een voorafgaande kennisgeving aan de arbeidsinspectie nodig (koninklijk besluit van 25 januari 2001, art. 45), en er is er geen ingevuld. Controleer de gegevens op de werfpagina, verstuur de kennisgeving als ze van toepassing is en vul de dag in. Waren 15 dagen niet mogelijk, dan vraagt art. 47 een mededeling met dezelfde gegevens, uiterlijk op de eerste dag.',
+    'volgens de gegevens van deze werf lijkt een voorafgaande kennisgeving aan de arbeidsinspectie nodig (koninklijk besluit van 25 januari 2001, art. 45), en er is er geen ingevuld. Controleer de gegevens op de werfpagina, verstuur de kennisgeving als ze van toepassing is minstens 15 kalenderdagen voor de start (art. 46) en vul de dag in. Waren 15 dagen niet mogelijk, dan vraagt art. 47 een mededeling met dezelfde gegevens, uiterlijk op de eerste dag.',
   'ready.code.coordinator-missing':
     'voor deze werf zijn twee of meer aannemers ingevuld, dus lijkt een veiligheidscoördinator-verwezenlijking nodig voor de werken beginnen (art. 4undecies en 16), en er is geen aanstelling ingevuld. Vul de aanstelling in op de werfpagina.',
   'ready.abroad':
@@ -6043,6 +6047,8 @@ export const pagesNl: PageMessages = {
   'equipment.inspectedOn': 'Gekeurd op',
   'equipment.nextOn': 'Volgende keuring uiterlijk op (optioneel)',
   'equipment.nextHint': 'De dag die het verslag noemt. Flie berekent er geen.',
+  'equipment.liftingHint':
+    'Hefwerktuigen: een volledig onderzoek door een erkend organisme minstens om de 12 maanden. Kabels, kettingen, haken en dergelijke minstens om de drie maanden, tenzij dat organisme een langere periode aanvaardt voor weinig gebruikte toestellen voor goederen (ARAB, art. 280 en 281).',
   'equipment.inspectedBy': 'Gekeurd door',
   'equipment.inspectedByHint': 'Het bedrijf of de dienst, niet de naam van een persoon.',
   'equipment.result': 'Wat het verslag zegt',
@@ -6101,7 +6107,7 @@ export const pagesNl: PageMessages = {
   'accidents.off':
     'Het bedrijf houdt dit logboek niet bij in Flie. Een beheerder kan het inschakelen.',
   'accidents.serious':
-    'Vraag na een ernstig ongeval meteen raad aan uw preventiedienst: sommige moeten onmiddellijk aan de arbeidsinspectie gemeld worden. Flie beoordeelt niet hoe ernstig een ongeval is.',
+    'Vraag na een ernstig ongeval meteen raad aan uw preventiedienst: sommige moeten onmiddellijk aan de arbeidsinspectie gemeld worden. Flie beoordeelt niet hoe ernstig een ongeval is. Een omstandig verslag over een ernstig ongeval moet binnen tien dagen na het ongeval bij de inspectie zijn (Welzijnswet, art. 94ter).',
   'accidents.add': 'Een ongeval of eerste hulp noteren',
   'accidents.change': 'Deze regel wijzigen',
   'accidents.worker': 'Werknemer',
@@ -6147,7 +6153,12 @@ export const pagesNl: PageMessages = {
   'accidents.handling.declare': 'Aangeven bij de verzekeraar',
   'accidents.handlingHint':
     'Een licht ongeval in het register van eerste hulp wordt niet aangegeven: geen loonverlies, geen arbeidsongeschiktheid, en alleen verzorging op de werkplaats zonder arts (koninklijk besluit van 12 maart 2003, art. 1 en 2).',
-  'accidents.worsened': 'Later vernomen dat aangifte nodig is, op (optioneel)',
+  'accidents.firstAidRegister':
+    'Noteer het ook in uw register van eerste hulp (Codex welzijn op het werk, art. I.5-6, § 3). Dit logboek is dat register niet.',
+  'accidents.worsened':
+    'Licht ongeval uit het register van eerste hulp dat erger werd: vernomen op (optioneel)',
+  'accidents.worsenedHint':
+    'Alleen voor een ongeval dat eerst als licht werd genoteerd. In alle andere gevallen lopen de acht dagen vanaf het ongeval, ook als u het later vernam (zelfde besluit, art. 2).',
   'accidents.declaredOn': 'Aangegeven op (optioneel)',
   'accidents.reference': 'Referentie van de verzekeraar (optioneel)',
   'accidents.save': 'Noteren',
@@ -7013,9 +7024,11 @@ export const pagesNl: PageMessages = {
     'Verwarming op arbeidsplaatsen in open lucht, van 1 november tot 31 maart (art. V.1-6)',
   'diary.measure.cold.heating-on': 'Verwarming aangezet (art. V.1-6)',
   'diary.measure.cold.clothing': 'Kledij die tegen de kou beschermt (art. V.1-4)',
-  'diary.measure.cold.warm-drinks': 'Warme dranken, gratis (art. V.1-4)',
+  'diary.measure.cold.warm-drinks':
+    'Warme dranken, gratis (art. V.1-4; cao van 10 maart 2016 van paritair comité 124, art. 32)',
   'diary.measure.cold.less-exposure': 'Kortere blootstelling of andere werkmethodes (art. V.1-4)',
-  'diary.measure.hot.cool-drinks': 'Verfrissende dranken, gratis (art. V.1-11)',
+  'diary.measure.hot.cool-drinks':
+    'Verfrissende dranken, gratis (art. V.1-11; cao van 10 maart 2016 van paritair comité 124, art. 32)',
   'diary.measure.hot.rest': 'Werk afgewisseld met rusttijden (art. V.1-11)',
   'diary.measure.hot.sun-shelter': 'Beschutting tegen de zon of aangepast werk (art. V.1-12)',
   'diary.measure.hot.sun-gear': 'Beschermingsmiddelen tegen rechtstreekse zon (art. V.1-12)',
@@ -7944,8 +7957,12 @@ export const pagesNl: PageMessages = {
   'safety.level.advanced': 'Gevorderde opleiding',
   'safety.fiveYears':
     'Deze opleiding wordt minstens om de vijf jaar herhaald, dus Flie vult de laatste dag van vijf jaar in. Pas die aan als het attest iets anders zegt. Welk niveau een taak vraagt, is voor uw preventieadviseur. Flie’s lezing van de regel, niet nagekeken door een specialist.',
+  'safety.firstAidYear':
+    'Hulpverleners volgen elk jaar een bijscholing, of om de twee jaar als uw risicoanalyse en uw preventiedienst dat toelaten (Codex welzijn op het werk, art. I.5-9). Vul de dag in waarop de volgende nodig is.',
+  'safety.basicSafetyWhere':
+    'Op werven waar een veiligheidscoördinator verplicht is, betekent basisveiligheid een VCA-diploma of een gelijkwaardige opleiding bij een door Constructiv erkend centrum. Elders kan minstens acht uur opleiding in het bedrijf volstaan (cao van 12 mei 2022 van paritair comité 124, art. 4 en 5; vrijstellingen in art. 6).',
   'ready.code.diisocyanate-training':
-    '{products} op {site} bevat diisocyanaten en er is geen geldige opleiding diisocyanaten geregistreerd. Alleen wie ermee werkt, heeft de opleiding nodig: kijk het na voor het werk of geef de taak aan iemand die opgeleid is. Flie’s lezing van de regel, niet nagekeken door een specialist.',
+    '{products} op {site} bevat diisocyanaten en er is geen geldige opleiding diisocyanaten geregistreerd. Wie ermee werkt of toezicht houdt op dat werk, heeft de opleiding nodig: kijk het na voor het werk of geef de taak aan iemand die opgeleid is. Flie’s lezing van de regel, niet nagekeken door een specialist.',
   'ready.code.diisocyanates-unknown':
     'niemand registreerde of {products} diisocyanaten bevat. Kijk op het etiket of het veiligheidsinformatieblad en registreer het antwoord.',
   'inspection.item.product-sheet': 'Veiligheidsinformatieblad',
@@ -7961,7 +7978,7 @@ export const pagesNl: PageMessages = {
   'products.diisocyanates.no': 'Nee',
   'products.diisocyanates.unknown': 'Nog niet bekend',
   'products.diisocyanatesHint':
-    'Vaak in PU-schuim, tweecomponentenlijm en coatings. Lees het op het etiket of in rubriek 3 van het blad; Flie leidt niets af uit de naam.',
+    'Vaak in PU-schuim, tweecomponentenlijm en coatings. Lees het op het etiket of in rubriek 3 van het blad; Flie leidt niets af uit de naam. De opleidingsregel geldt vanaf 0,1 gewichtsprocent (REACH, bijlage XVII, punt 74).',
   'products.url': 'Link naar het blad van de leverancier (optioneel)',
   'products.dated': 'Datum op het blad (optioneel)',
   'products.language': 'Taal van het blad',
@@ -7996,7 +8013,7 @@ export const pagesNl: PageMessages = {
   'products.note.unknown':
     'Kijk op het etiket of het diisocyanaten bevat en registreer het antwoord.',
   'products.note.training':
-    'Wie ermee werkt, heeft een opleiding diisocyanaten nodig, geregistreerd in het Dossier.',
+    'Wie ermee werkt of toezicht houdt op dat werk, heeft een opleiding diisocyanaten nodig, geregistreerd in het Dossier.',
   'products.unchecked':
     'Flie controleert geen blad en geeft geen veiligheidsadvies. Wat het over de opleiding zegt, is zijn eigen lezing van de regel, niet nagekeken door een specialist.',
   'products.refused.https':
@@ -8632,6 +8649,8 @@ export const pagesNl: PageMessages = {
     'Voor tijdregistraties is in Flie geen bewaartermijn ingesteld. Stel minstens zes jaar in om boven de wettelijke termijn te blijven.',
   'partTime.keepShort':
     'Flie verwijdert tijdregistraties na {years} jaar. Stel minstens zes jaar in om boven de wettelijke termijn te blijven.',
+  'partTime.keepPlans':
+    'Flie verwijdert oude planningen na {years} jaar en kan de afwijkingen ervan dan niet meer tonen. Stel ook voor planningen minstens zes jaar in, of druk het dossier op tijd af.',
   'partTime.keepLink': 'Open Instellingen',
   'partTime.printBlank': 'Druk een leeg controledocument af',
   'partTime.source':
@@ -10779,6 +10798,8 @@ export const pagesNl: PageMessages = {
   'visitsBy.day.appeal': 'Beroep ten laatste {day} (raming)',
   'visitsBy.day.typed': 'Laatste dag volgens de brief: {day}',
   'visitsBy.day.unknown': 'Flie kent geen laatste dag voor deze brief: lees hem in de brief.',
+  'visitsBy.day.suspended':
+    'Stelde je beroep in bij de arbeidsrechtbank, dan schorst dat de betaling (wet van 2 juni 2010, art. 3). Was het een ander antwoord, betaal dan binnen de drie maanden.',
   'visitsBy.day.answered': 'Verweer of beroep verstuurd op {day}',
   'visitsBy.day.paid': 'Betaald op {day}',
   'visitsBy.stopLine.oral': 'Werk stilgelegd door een mondeling bevel op {day}: {part}',
@@ -10787,6 +10808,8 @@ export const pagesNl: PageMessages = {
   'visitsBy.stopLine.confirm': 'Een bevestiging op papier wordt verwacht tegen {day} (raming).',
   'visitsBy.stopLine.missing':
     'Niets genoteerd tegen {day}: vraag je adviseur. Herneem het werk niet op eigen houtje.',
+  'visitsBy.stopLine.ratify':
+    'Een bevel van een toezichthouder moet meestal ook binnen 14 dagen bekrachtigd worden (decreet van 14 juli 2023, art. 67, § 2), en de 45 dagen voor beroep kunnen dan lopen vanaf de brief daarover (art. 102/2). Vraag je adviseur of die er is. Herneem het werk niet op eigen houtje.',
   'visitsBy.stopLine.noDate':
     'Flie kent hier geen dag voor een bevestiging: vraag het aan de inspectie.',
   'visitsBy.stopLine.paper': 'Papier ontvangen op {day}.',
@@ -11020,17 +11043,20 @@ export const pagesNl: PageMessages = {
   'facilities.othersMissing':
     'Mensen van andere bedrijven zijn nog niet geteld. Vul hun aantal hieronder in.',
   'facilities.small':
-    'Met 5 mensen of minder, of bij zeer korte werken, kan een andere regeling: vraag het eerst aan de arbeidsarts. Tot dan blijven de aantallen.',
+    'Heel uitzonderlijk kan een andere regeling bij zeer korte werken en kleine werven (5 arbeiders), als het werk kort duurt en de gewone regeling materieel onmogelijk is. Vraag het eerst aan de arbeidsarts (art. 30). Tot dan blijven de aantallen.',
   'facilities.urinals': 'Toiletten mogen urinoirs vervangen.',
   'facilities.washbasins': 'Eén wastafel per 4 toiletten of urinoirs (art. 27).',
-  'facilities.chemical': 'Chemische toiletten: één per 10 mensen (art. 31).',
+  'facilities.chemical':
+    'Chemische toiletten: alleen als aanvulling, bij wegenwerken en grote werven waar gewone toiletten niet dicht bij het werk kunnen, één per 10 mensen (art. 31).',
   'facilities.showersFor': 'Douches zijn geteld omdat je antwoordde dat het werk ze nodig maakt.',
   'facilities.showersUnknown':
     'Douches worden alleen gevraagd voor het werk dat art. 24 opsomt. Antwoord hieronder.',
   'facilities.moving':
-    'Op een verplaatsbare werf mag een kleine gecombineerde unit, maar toiletten en douches blijven verplicht (art. 30bis).',
+    'Uitzonderlijk mag op verplaatsbare of ver uitgespreide werven een kleine gecombineerde unit met kleedkamer en refter, na advies van de arbeidsarts. Toiletten en douches blijven verplicht, dichtbij of op een centrale plaats (art. 30bis).',
+  'facilities.changing':
+    'Ook kleedkamers zijn verplicht, apart voor mannen en vrouwen, met kasten (art. 2, 14 en 15). Flie houdt niet bij wie ervoor zorgt: schrijf het op de afspraak.',
   'facilities.law':
-    'Bronnen: cao van 10 maart 2016 van paritair comité 124 (art. 3, 17, 23, 24, 27, 30 en 31), gewijzigd op 9 november 2017, en het koninklijk besluit van 25 januari 2001. Geen specialist heeft deze lezing nagekeken.',
+    'Bronnen: cao van 10 maart 2016 van paritair comité 124 (art. 2, 3, 14, 15, 17, 23, 24, 27, 30 en 31), gewijzigd op 9 november 2017, en het koninklijk besluit van 25 januari 2001. Geen specialist heeft deze lezing nagekeken.',
   'facilities.who': 'Wie zorgt waarvoor',
   'facilities.copy': 'Overnemen van {site}',
   'facilities.others': 'Mensen van andere bedrijven die er tegelijk zijn',
@@ -11064,10 +11090,11 @@ export const pagesNl: PageMessages = {
   'facilities.doc.cleaning': '(schoongemaakt door: {name})',
   'facilities.doc.terms':
     'Beide partijen mogen de voorzieningen gebruiken, houden ze proper en in goede staat, en verwittigen elkaar als iets ontbreekt of stuk is. Zorgt de onderaannemer niet voor wat is afgesproken, dan doet de aannemer het op kosten van de onderaannemer.',
+  'facilities.doc.changing': 'Kleedkamers',
   'facilities.doc.signMain': 'Datum, naam en handtekening voor de aannemer:',
   'facilities.doc.signSub': 'Datum, naam en handtekening voor de onderaannemer:',
   'ready.code.first-aid-open':
-    '{site}: wie geeft hier eerste hulp? Niemand van de geplande mensen heeft een geldig attest eerste hulp. Doet een ander bedrijf het, noteer dat op de pagina over toiletten, refter en eerste hulp.',
+    '{site}: wie geeft hier eerste hulp? Niemand van de geplande mensen heeft een attest eerste hulp dat nog geldig is of, zonder einddatum, van het voorbije jaar is (bijscholing is in principe elk jaar nodig: Codex welzijn op het werk, art. I.5-9). Doet een ander bedrijf het, noteer dat op de pagina over toiletten, refter en eerste hulp.',
   'officeReminder.pumping':
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':

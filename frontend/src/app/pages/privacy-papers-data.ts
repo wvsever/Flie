@@ -79,6 +79,8 @@ export const KIND_IDS = [
   'attendance',
   'customers',
   'customer-payments',
+  'invoices',
+  'installed-devices',
   'counterparties',
   'bankruptcies',
   'renovation-loans',
@@ -333,6 +335,16 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
           en: 'and until the work order or snag is accepted',
         },
       },
+      {
+        setting: 'choice.neighbourPhotoYears',
+        unit: 'years',
+        from: {
+          nl: 'na het einde van het jaar van de laatste ronde, voor foto’s van de straat en de buren',
+          fr: 'après la fin de l’année de la dernière ronde, pour les photos de la rue et des voisins',
+          en: 'after the end of the year of the last round, for photos of the street and the neighbours',
+        },
+        when: 'choice.neighbourPhotos',
+      },
     ],
     extra: [
       {
@@ -455,7 +467,29 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
     },
     groups: WORKERS,
     when: ['holds.vehicles', 'choice.vehicleLetters'],
-    periods: [ENDED],
+    periods: [
+      ENDED,
+      {
+        setting: 'choice.vehicleLetterDays',
+        unit: 'days',
+        from: {
+          nl: 'na het antwoord op een brief over een boete, voor de naam erbij',
+          fr: 'après la réponse à une lettre sur une amende, pour le nom qui y figure',
+          en: 'after a letter about a fine was answered, for the name with it',
+        },
+        when: 'choice.vehicleLetters',
+      },
+      {
+        setting: 'choice.vehicleLetterYears',
+        unit: 'years',
+        from: {
+          nl: 'na de feiten, voor de brief zelf',
+          fr: 'après les faits, pour la lettre elle-même',
+          en: 'after the facts, for the letter itself',
+        },
+        when: 'choice.vehicleLetters',
+      },
+    ],
     extra: [
       {
         when: 'choice.vehicleLetters',
@@ -902,6 +936,57 @@ export const KINDS: Readonly<Record<KindId, KindInfo>> = {
       },
     ],
   },
+  invoices: {
+    name: { nl: 'Facturen', fr: 'Factures', en: 'Invoices' },
+    data: {
+      nl: 'Naam, adres, btw-nummer en referentie van de klant, wat gefactureerd is en de bedragen',
+      fr: 'Nom, adresse, numéro de TVA et référence du client, ce qui est facturé et les montants',
+      en: 'The customer’s name, address, VAT number and reference, what was invoiced and the amounts',
+    },
+    purpose: {
+      nl: 'Het werk aanrekenen en de boekhouding staven',
+      fr: 'Facturer le travail et justifier la comptabilité',
+      en: 'Charging for the work and supporting the accounts',
+    },
+    groups: ['customers'],
+    when: ['holds.invoices'],
+    periods: [],
+    fixed: {
+      nl: 'Flie verwijdert ze niet zelf; facturen moeten zeven jaar bewaard worden (Btw-Wetboek, art. 60)',
+      fr: 'Flie ne les supprime pas de lui-même ; les factures se conservent sept ans (Code de la TVA, art. 60)',
+      en: 'Flie does not delete them itself; invoices must be kept for seven years (VAT Code, art. 60)',
+    },
+  },
+  'installed-devices': {
+    name: {
+      nl: 'Geplaatste toestellen bij klanten',
+      fr: 'Appareils installés chez des clients',
+      en: 'Devices installed at customers',
+    },
+    data: {
+      nl: 'Naam, e-mailadres, telefoon- en btw-nummer van de klant, EAN-code van de aansluiting, het toestel en de keuring',
+      fr: 'Nom, adresse e-mail, numéros de téléphone et de TVA du client, code EAN du raccordement, l’appareil et son contrôle',
+      en: 'The customer’s name, e-mail address, phone and VAT number, the EAN code of the connection, the device and its inspection',
+    },
+    purpose: {
+      nl: 'De meldingen als installateur en de aangifte van de klant voorbereiden',
+      fr: 'Préparer les déclarations de l’installateur et celle du client',
+      en: 'Preparing the installer’s notices and the customer’s own declaration',
+    },
+    groups: ['customers'],
+    when: ['choice.installerNotices', 'holds.installedDevices'],
+    periods: [
+      {
+        setting: 'choice.installerNoticeYears',
+        unit: 'years',
+        from: {
+          nl: 'na het einde van het jaar van plaatsing',
+          fr: 'après la fin de l’année d’installation',
+          en: 'after the end of the year of installation',
+        },
+      },
+    ],
+  },
   'inspection-visits': {
     name: {
       nl: 'Bezoeken van een inspecteur',
@@ -1263,6 +1348,16 @@ export const SETTING_NAMES: Readonly<Record<string, Text>> = {
     nl: 'Bewaartermijn van brieven over boetes',
     fr: 'Conservation des lettres sur les amendes',
     en: 'How long letters about fines are kept',
+  },
+  'choice.installerNotices': {
+    nl: 'Meldingen als installateur',
+    fr: 'Déclarations de l’installateur',
+    en: 'Installer’s notices',
+  },
+  'choice.installerNoticeYears': {
+    nl: 'Bewaartermijn van geplaatste toestellen',
+    fr: 'Conservation des appareils installés',
+    en: 'How long installed devices are kept',
   },
   'choice.workerItems': {
     nl: 'Materiaal aan werknemers',

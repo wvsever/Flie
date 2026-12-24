@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { I18n } from '../i18n/i18n.service';
 import { shiftDays, localToday } from '../shared/today';
 import { settle } from '../testing/settle';
 import {
@@ -16,6 +17,7 @@ import {
   type VisitLetter,
   type VisitLine,
 } from './inspection-visit-rules';
+import { letterLines, stopLines } from './inspection-visit-text';
 import { InspectionVisitsPage } from './inspection-visits';
 import { SiteInspectionRepairs } from './site-inspection-repairs';
 
@@ -93,6 +95,40 @@ describe('inspection visit rules (BC92)', () => {
     const sent = { ...FINE, answeredOn: '2027-02-10' };
     expect(openLetterDay({ ...VISIT, letters: [sent] }, '2027-02-11')).toBeNull();
     expect(visitState({ ...VISIT, lines: [] }, '2027-01-12')).toBe('done');
+  });
+});
+
+describe('what the page says about a letter and a stop (BC92)', () => {
+  const text = (lines: readonly string[]): string => lines.join(' ');
+
+  beforeEach(async () => {
+    await TestBed.inject(I18n).loadPages();
+  });
+
+  it('no longer asks to pay a decision that was appealed in time', () => {
+    const i18n = TestBed.inject(I18n);
+    const decision: VisitLetter = {
+      ...FINE,
+      kind: 'decision',
+      defenceBy: null,
+      payBy: '2027-04-30',
+      appealBy: '2027-04-30',
+    };
+    expect(text(letterLines(decision, i18n))).toContain('Pay at the latest');
+    const appealed = text(
+      letterLines({ ...decision, answeredOn: '2027-04-01', payBy: null }, i18n),
+    );
+    expect(appealed).toContain('it suspends the payment');
+    expect(appealed).not.toMatch(/Pay at the latest|knows no last day/);
+  });
+
+  it('names the ratification of a Flemish order until it is lifted', () => {
+    const i18n = TestBed.inject(I18n);
+    const lines = (over: Partial<InspectionVisit>): string =>
+      text(stopLines({ ...VISIT, authority: 'flanders', stop: STOP, ...over }, TODAY, i18n));
+    expect(lines({})).toContain('ratification within 14 days');
+    expect(lines({ authority: 'wallonia' })).not.toContain('ratification');
+    expect(lines({ stop: { ...STOP, liftedOn: '2027-01-20' } })).not.toContain('ratification');
   });
 });
 

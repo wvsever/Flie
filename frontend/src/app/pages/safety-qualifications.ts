@@ -297,10 +297,14 @@ const BADGE: Readonly<Record<Validity, string>> = {
           <p class="small muted">{{ i18n.t('safety.attestationDate') }}</p>
         }
         @if (kind() === 'basic-safety' && profile()?.pc124BlueCollar === true) {
+          <p class="small muted">{{ i18n.t('safety.basicSafetyWhere') }}</p>
           <p class="small muted">{{ i18n.t('safety.refresher.newVca') }}</p>
         }
         @if (kind() === 'diisocyanate-training') {
           <p class="small muted">{{ i18n.t('safety.fiveYears') }}</p>
+        }
+        @if (kind() === 'first-aid') {
+          <p class="small muted">{{ i18n.t('safety.firstAidYear') }}</p>
         }
         @if (!fixedValidity()) {
           <p class="small muted">{{ i18n.t('safety.noFixedValidity') }}</p>

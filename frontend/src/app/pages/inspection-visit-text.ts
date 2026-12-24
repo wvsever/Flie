@@ -33,8 +33,10 @@ export function letterLines(letter: VisitLetter, i18n: I18n): string[] {
     lines.push(i18n.t('visitsBy.day.appeal', { day: day(appealBy) }));
   if (paidOn !== null) lines.push(i18n.t('visitsBy.day.paid', { day: day(paidOn) }));
   else if (payBy !== null) lines.push(i18n.t('visitsBy.day.pay', { day: day(payBy) }));
+  else if (appealBy !== null) lines.push(i18n.t('visitsBy.day.suspended'));
   if (dueOn !== null) lines.push(i18n.t('visitsBy.day.typed', { day: day(dueOn) }));
-  else if (defenceBy === null && payBy === null) lines.push(i18n.t('visitsBy.day.unknown'));
+  else if (defenceBy === null && payBy === null && appealBy === null)
+    lines.push(i18n.t('visitsBy.day.unknown'));
   return lines;
 }
 
@@ -65,5 +67,7 @@ export function stopLines(visit: InspectionVisit, today: string, i18n: I18n): st
     lines.push(i18n.t('visitsBy.stopLine.lifted', { day: day(stop.liftedOn) }));
   else if (visit.stopAppealBy !== null)
     lines.push(i18n.t('visitsBy.day.appeal', { day: day(visit.stopAppealBy) }));
+  if (visit.authority === 'flanders' && stop.liftedOn === null)
+    lines.push(i18n.t('visitsBy.stopLine.ratify'));
   return lines;
 }

@@ -1920,11 +1920,13 @@ export const pagesFr: PageMessages = {
   'vehicleLetters.why.wallonia':
     'Désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours de la réception de la lettre (décret wallon du 4 avril 2019, art. 38).',
   'vehicleLetters.why.flemish-zone':
-    'Payez ou envoyez une défense écrite dans les 30 jours de la notification ; une entreprise désigne le conducteur (décret flamand du 27 novembre 2015, art. 8/1 et 10).',
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification ; une entreprise désigne le conducteur (décret flamand du 27 novembre 2015, art. 8/1 et 10). Envoyez la défense par recommandé ou remettez-la contre récépissé : une lettre ordinaire ne suffit pas (art. 10, § 3).',
   'vehicleLetters.why.brussels-zone':
-    'Introduisez une réclamation écrite et motivée dans les 30 jours à compter du septième jour après l’envoi (Code bruxellois du 2 mai 2013, art. 3.2.23). Flie compte le septième jour lui-même : c’est la lecture prudente.',
+    'Introduisez une réclamation écrite et motivée dans les 30 jours à compter du septième jour après l’envoi (Code bruxellois du 2 mai 2013, art. 3.2.23). Flie compte le septième jour lui-même : c’est la lecture prudente. Une entreprise qui conteste doit désigner le conducteur, ou la personne responsable du véhicule si elle ne le connaît pas (art. 3.2.18, § 3). Une amende impayée augmente de 20 % plus intérêts, et le titulaire de la plaque reste alors aussi redevable (art. 3.2.18 et 3.2.22).',
   'vehicleLetters.why.flemish-municipal':
-    'Payez ou envoyez une défense écrite dans les 30 jours de la notification (loi sur la circulation routière, art. 29quater). Cette amende vise une personne physique : une entreprise reçoit normalement d’abord la demande de désigner le conducteur.',
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification (loi sur la circulation routière, art. 29quater).',
+  'vehicleLetters.why.flemish-municipal-company':
+    'Une entreprise reçoit la question de savoir qui conduisait : désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours à compter de l’envoi de la lettre (loi sur la circulation routière, art. 67ter). Répondez un jour plus tôt par sécurité. L’amende elle-même va à cette personne, qui a 30 jours à partir de la notification (art. 29quater).',
   'vehicleLetters.why.municipal-parking':
     'Payez ou envoyez une défense écrite dans les 30 jours de la notification. Nous l’avons lu dans un arrêt et dans le règlement d’une commune, pas dans la loi du 24 juin 2013 elle-même. Suivez la lettre si elle dit autre chose.',
   'vehicleLetters.why.parking-charge':
@@ -1939,7 +1941,9 @@ export const pagesFr: PageMessages = {
   'vehicleLetters.missing.notifiedOn':
     'Indiquez le jour de la notification pour voir le dernier jour.',
   'vehicleLetters.lessor':
-    'La société de leasing reçoit la première lettre. Pour une lettre transmise, prenez le jour d’envoi de l’original. Si un conducteur habituel est enregistré pour le véhicule, c’est lui qui répond.',
+    'La société de leasing reçoit la première lettre. Pour une lettre transmise, prenez le jour d’envoi de l’original.',
+  'vehicleLetters.usualDriver':
+    'Si un conducteur habituel est enregistré pour le véhicule dans la Banque-Carrefour des véhicules, c’est lui qui répond (loi sur la circulation routière, art. 67ter).',
   'vehicleLetters.zoneLink':
     'Données du véhicule et pass d’un jour pour les zones de basses émissions',
   'vehicleLetters.justonweb':
@@ -2713,7 +2717,7 @@ export const pagesFr: PageMessages = {
   'settings.recordUnsetHint':
     "Hormis les notes de frais et le lien du coordinateur d'un chantier vers une personne, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
   'settings.recordHint':
-    "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail.",
+    "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail. Les documents sociaux se conservent cinq ans (arrêté royal du 8 août 1980, art. 25), les écarts des horaires à temps partiel cinq ans et jusqu’à quatre mois (loi du 22 décembre 1989, art. 167) : six ans couvrent les deux. Demandez à votre secrétariat social quelles données comptent.",
   'settings.planYears': 'Conserver les plannings passés',
   'settings.planHint':
     'Services et absences plus anciens, et plannings publiés plus anciens. Les deux plannings les plus récents sont toujours conservés.',
@@ -2723,7 +2727,7 @@ export const pagesFr: PageMessages = {
   'settings.endedRecordYears':
     'Conserver les affectations terminées, chantiers archivés et anciens travailleurs',
   'settings.endedRecordHint':
-    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion ou d’un client. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence. Les passages chez le client partent avec leur chantier archivé.',
+    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion ou d’un client. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence. Les passages chez le client partent avec leur chantier archivé. Si des travailleurs ont été formés pour les marchandises dangereuses sur la route, conservez cet historique de formation au moins cinq ans (arrêté royal du 28 juin 2009, art. 16).',
   'settings.auditYears': "Conserver l'historique d'audit",
   'settings.auditHint':
     "Connexions plus anciennes et historique de données qui n'existent plus. L'historique des données encore conservées reste.",
@@ -4446,13 +4450,13 @@ export const pagesFr: PageMessages = {
     'Conseil tiré de l’arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles, calculé à partir des faits enregistrés ici. Les jours sont des jours calendrier. Flie ne dépose rien, ne décide rien et ne bloque rien, et aucun spécialiste n’a vérifié cette lecture.',
   'coordination.notice.title': 'Avis préalable à l’inspection du travail',
   'coordination.notice.likelyRisk':
-    'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+    'Un avis préalable semble nécessaire : une activité à risque sur un chantier de plus de cinq jours ouvrables (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46). Le maître d’œuvre chargé de l’exécution, comme l’entrepreneur, l’envoie ; s’il y en a plusieurs, chacun qui commence en premier (art. 45).',
   'coordination.notice.likelyRiskDays':
-    'Un avis préalable semble nécessaire : les activités à risque durent ensemble {days} jours ouvrables, soit plus de cinq (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+    'Un avis préalable semble nécessaire : les activités à risque durent ensemble {days} jours ouvrables, soit plus de cinq (art. 45, 1°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46). Le maître d’œuvre chargé de l’exécution, comme l’entrepreneur, l’envoie ; s’il y en a plusieurs, chacun qui commence en premier (art. 45).',
   'coordination.notice.readings':
     'Les activités à risque enregistrées durent ensemble {days} jours ouvrables, soit cinq au plus, mais le chantier dure plus longtemps. L’art. 45, 1° peut viser l’une ou l’autre durée : vérifiez auprès de votre conseiller en prévention ou de l’inspection du travail.',
   'coordination.notice.likelySize':
-    'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46).',
+    'Un avis préalable semble nécessaire : l’importance présumée de l’art. 26, § 2 (art. 45, 2°). Envoyez-le au plus tard le {sendBy} et affichez-en une copie sur le chantier au plus tard le {postBy} (art. 46). Le maître d’œuvre chargé de l’exécution, comme l’entrepreneur, l’envoie ; s’il y en a plusieurs, chacun qui commence en premier (art. 45).',
   'coordination.notice.notIndicated':
     'D’après les faits enregistrés, le chantier ne remplit aucun des deux motifs de l’art. 45 pour un avis préalable.',
   'coordination.notice.unknown':
@@ -4757,10 +4761,10 @@ export const pagesFr: PageMessages = {
   'siteAsbestos.close':
     'Signalez et délimitez ces zones et tenez à l’écart les personnes non autorisées.',
   'siteAsbestos.resume':
-    'Ne reprenez que lorsque le matériau est analysé, l’inventaire à jour et vos travailleurs protégés.',
+    'Ne reprenez que lorsque le matériau est analysé, l’inventaire et le programme de gestion à jour, le plan de travail adapté si nécessaire et vos travailleurs protégés.',
   'siteAsbestos.works': 'Si les travaux mêmes concernent l’amiante',
   'siteAsbestos.who':
-    'Seules des entreprises agréées peuvent démolir ou enlever de l’amiante. Une entreprise reprise sur la liste du SPF Emploi peut aussi effectuer les « traitements simples » de l’annexe VI.3-2.',
+    'Seules des entreprises agréées peuvent démolir ou enlever de l’amiante. Une entreprise reprise sur la liste du SPF Emploi peut aussi effectuer les « traitements simples » de l’annexe VI.3-2. Cette liste indique les matériaux ou applications autorisés pour l’entreprise : vérifiez que le vôtre y figure.',
   'siteAsbestos.notify':
     'Avant le début, notifiez les travaux à la direction locale du Contrôle du bien-être au travail (CBE) et à votre médecin du travail ; pour la démolition et l’enlèvement, au moins 15 jours civils à l’avance. Transmettez aussi la notification à l’employeur chez qui vous travaillez. Des travaux urgents demandent l’accord écrit de la direction.',
   'siteAsbestos.plan':
@@ -4832,15 +4836,15 @@ export const pagesFr: PageMessages = {
   'asbestos.notice.stopped':
     'Le travail doit s’arrêter partout où il peut y en avoir d’autre et dans chaque zone peut-être contaminée. Ces zones doivent être signalées et délimitées, et les personnes non autorisées tenues à l’écart.',
   'asbestos.notice.ask':
-    'Dites-nous qui fait analyser le matériau et qui met l’inventaire à jour. Le travail ne peut y reprendre qu’après cela et avec des travailleurs protégés.',
+    'Dites-nous qui fait analyser le matériau et qui met à jour l’inventaire et le programme de gestion. Le travail ne peut y reprendre qu’après cela, avec un plan de travail adapté si nécessaire et des travailleurs protégés.',
   'asbestos.notice.law': 'Code du bien-être au travail, art. VI.3-10, § 2.',
   'asbestos.source':
     'Code du bien-être au travail, art. VI.3-10, tel qu’en vigueur depuis le 22 décembre 2025. On ne sait pas s’il s’applique de la même façon à un indépendant sans personnel. Les régions ont leurs propres règles, qui ne figurent pas ici. Non validé par un spécialiste. Flie n’envoie rien et n’arrête aucun travail.',
   'quoteAsbestos.title': 'Amiante sur le toit ou la façade ?',
   'quoteAsbestos.question':
-    'Avant de proposer des travaux sur un toit ou une façade en Flandre, demandez si le revêtement contient de l’amiante.',
+    'Avant de proposer des travaux sur un toit ou une façade en Flandre, demandez si le revêtement, ou une couche en dessous, contient de l’amiante.',
   'quoteAsbestos.fix':
-    'Il est interdit de fixer quelque chose sur ou par-dessus un revêtement contenant de l’amiante, par exemple des panneaux solaires, une surtoiture ou un panneau publicitaire (décret matériaux, art. 33/1).',
+    'Il est interdit de fixer quelque chose sur ou par-dessus un revêtement contenant de l’amiante, par exemple des panneaux solaires, une surtoiture ou un panneau publicitaire. C’est aussi interdit sur un autre revêtement si cela abîme de l’amiante en dessous, tout comme enfermer ou couvrir un revêtement de toit ou de façade contenant de l’amiante (décret matériaux, art. 33/1).',
   'quoteAsbestos.clean':
     'Il est interdit de nettoyer ou de démousser un revêtement en amiante-ciment (art. 33/2).',
   'quoteAsbestos.source':
@@ -5238,7 +5242,7 @@ export const pagesFr: PageMessages = {
     'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
-    'En Wallonie, l’autorisation et ses annexes éventuelles sont conservées à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un (décret wallon du 4 avril 2019, art. 8, § 2). Flie ne le vérifie pas. Non vérifié par un spécialiste.',
+    'L’autorisation et ses annexes éventuelles doivent être à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un. En Flandre, ce doit être l’original (arrêté royal du 2 juin 2010, art. 36) ; en Wallonie, le décret du 4 avril 2019 s’applique (art. 8, § 2). Pour Bruxelles, demandez à l’autorité qui a délivré l’autorisation. Flie ne le vérifie pas. Non vérifié par un spécialiste.',
   'vehiclePapers.regionalPages': 'Pages officielles des Régions sur ce document :',
   'vehiclePapers.item': '{name}, jusqu’au {date}',
   'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
@@ -5418,7 +5422,7 @@ export const pagesFr: PageMessages = {
   'welcome.stale': 'Quelqu’un a modifié ceci entre-temps. Rouvrez le contrôle et réessayez.',
   'welcome.notAgency': 'Cet engagement n’est pas auprès d’une agence d’intérim.',
   'ready.code.prior-notice-missing':
-    'd’après les données de ce chantier, un avis préalable à l’inspection du travail semble nécessaire (arrêté royal du 25 janvier 2001, art. 45), et aucun n’est enregistré. Vérifiez les données sur la page du chantier, envoyez l’avis s’il s’applique et enregistrez-en le jour. Si 15 jours n’étaient pas possibles, l’art. 47 demande une communication avec les mêmes données au plus tard le premier jour.',
+    'd’après les données de ce chantier, un avis préalable à l’inspection du travail semble nécessaire (arrêté royal du 25 janvier 2001, art. 45), et aucun n’est enregistré. Vérifiez les données sur la page du chantier, envoyez l’avis s’il s’applique au moins 15 jours calendrier avant le début (art. 46) et enregistrez-en le jour. Si 15 jours n’étaient pas possibles, l’art. 47 demande une communication avec les mêmes données au plus tard le premier jour.',
   'ready.code.coordinator-missing':
     'deux entrepreneurs ou plus sont enregistrés pour ce chantier : un coordinateur-réalisation semble donc nécessaire avant le début des travaux (art. 4undecies et 16), et aucune désignation n’est enregistrée. Enregistrez la désignation sur la page du chantier.',
   'ready.abroad':
@@ -6093,6 +6097,8 @@ export const pagesFr: PageMessages = {
   'equipment.inspectedOn': 'Contrôlé le',
   'equipment.nextOn': 'Prochain contrôle au plus tard le (facultatif)',
   'equipment.nextHint': 'Le jour indiqué par le rapport. Flie n’en calcule aucun.',
+  'equipment.liftingHint':
+    'Engins de levage : un examen complet par un organisme agréé au moins tous les 12 mois. Câbles, chaînes, crochets et accessoires semblables au moins tous les trois mois, sauf si cet organisme accepte une période plus longue pour des engins pour marchandises peu utilisés (RGPT, art. 280 et 281).',
   'equipment.inspectedBy': 'Contrôlé par',
   'equipment.inspectedByHint': 'L’entreprise ou le service, pas le nom d’une personne.',
   'equipment.result': 'Ce que dit le rapport',
@@ -6151,7 +6157,7 @@ export const pagesFr: PageMessages = {
   'accidents.off':
     'L’entreprise ne tient pas ce journal dans Flie. Un administrateur peut l’activer.',
   'accidents.serious':
-    'Après un accident grave, consultez tout de suite votre service de prévention : certains doivent être signalés immédiatement à l’inspection du travail. Flie ne juge pas de la gravité d’un accident.',
+    'Après un accident grave, consultez tout de suite votre service de prévention : certains doivent être signalés immédiatement à l’inspection du travail. Flie ne juge pas de la gravité d’un accident. Un rapport circonstancié sur un accident grave doit parvenir à l’inspection dans les dix jours qui suivent l’accident (loi bien-être, art. 94ter).',
   'accidents.add': 'Noter un accident ou des premiers secours',
   'accidents.change': 'Modifier cette ligne',
   'accidents.worker': 'Travailleur',
@@ -6197,7 +6203,12 @@ export const pagesFr: PageMessages = {
   'accidents.handling.declare': 'À déclarer à l’assureur',
   'accidents.handlingHint':
     'Un accident léger inscrit au registre des premiers secours n’est pas déclaré : pas de perte de salaire, pas d’incapacité, et des soins seulement sur le lieu de travail sans médecin (arrêté royal du 12 mars 2003, art. 1 et 2).',
-  'accidents.worsened': 'Appris plus tard qu’il faut le déclarer, le (facultatif)',
+  'accidents.firstAidRegister':
+    'Notez-le aussi dans votre registre des premiers secours (Code du bien-être au travail, art. I.5-6, § 3). Ce journal n’est pas ce registre.',
+  'accidents.worsened':
+    'Accident léger du registre des premiers secours qui s’est aggravé : appris le (facultatif)',
+  'accidents.worsenedHint':
+    'Uniquement pour un accident noté d’abord comme léger. Dans tous les autres cas, les huit jours courent à partir de l’accident, même si vous l’avez appris plus tard (même arrêté, art. 2).',
   'accidents.declaredOn': 'Déclaré le (facultatif)',
   'accidents.reference': 'Référence de l’assureur (facultatif)',
   'accidents.save': 'Noter',
@@ -7081,10 +7092,12 @@ export const pagesFr: PageMessages = {
     'Chauffage aux lieux de travail en plein air, du 1er novembre au 31 mars (art. V.1-6)',
   'diary.measure.cold.heating-on': 'Chauffage allumé (art. V.1-6)',
   'diary.measure.cold.clothing': 'Vêtements protégeant du froid (art. V.1-4)',
-  'diary.measure.cold.warm-drinks': 'Boissons chaudes, gratuites (art. V.1-4)',
+  'diary.measure.cold.warm-drinks':
+    'Boissons chaudes, gratuites (art. V.1-4 ; CCT du 10 mars 2016 de la commission paritaire 124, art. 32)',
   'diary.measure.cold.less-exposure':
     'Exposition plus courte ou autres méthodes de travail (art. V.1-4)',
-  'diary.measure.hot.cool-drinks': 'Boissons rafraîchissantes, gratuites (art. V.1-11)',
+  'diary.measure.hot.cool-drinks':
+    'Boissons rafraîchissantes, gratuites (art. V.1-11 ; CCT du 10 mars 2016 de la commission paritaire 124, art. 32)',
   'diary.measure.hot.rest': 'Travail alterné avec des temps de repos (art. V.1-11)',
   'diary.measure.hot.sun-shelter': 'Abri contre le soleil ou travail adapté (art. V.1-12)',
   'diary.measure.hot.sun-gear': 'Équipements de protection contre le soleil direct (art. V.1-12)',
@@ -8017,8 +8030,12 @@ export const pagesFr: PageMessages = {
   'safety.level.advanced': 'Formation avancée',
   'safety.fiveYears':
     'Cette formation se renouvelle au moins tous les cinq ans : Flie remplit le dernier jour des cinq ans. Modifiez-le si l’attestation indique autre chose. Le niveau nécessaire pour une tâche relève de votre conseiller en prévention. Lecture de la règle par Flie, non vérifiée par un spécialiste.',
+  'safety.firstAidYear':
+    'Les secouristes suivent un recyclage chaque année, ou tous les deux ans si votre analyse des risques et votre service de prévention le permettent (Code du bien-être au travail, art. I.5-9). Indiquez le jour où le prochain est dû.',
+  'safety.basicSafetyWhere':
+    'Sur les chantiers où un coordinateur de sécurité est obligatoire, la sécurité de base signifie un diplôme VCA ou une formation équivalente dans un centre agréé par Constructiv. Ailleurs, au moins huit heures de formation dans l’entreprise peuvent suffire (CCT du 12 mai 2022 de la commission paritaire 124, art. 4 et 5 ; dispenses à l’art. 6).',
   'ready.code.diisocyanate-training':
-    '{products} sur {site} contient des diisocyanates et aucune formation aux diisocyanates valable n’est enregistrée. Seule la personne qui l’utilise a besoin de la formation : vérifiez avant le travail ou confiez la tâche à une personne formée. Lecture de la règle par Flie, non vérifiée par un spécialiste.',
+    '{products} sur {site} contient des diisocyanates et aucune formation aux diisocyanates valable n’est enregistrée. La personne qui l’utilise ou qui surveille ce travail a besoin de la formation : vérifiez avant le travail ou confiez la tâche à une personne formée. Lecture de la règle par Flie, non vérifiée par un spécialiste.',
   'ready.code.diisocyanates-unknown':
     'personne n’a enregistré si {products} contient des diisocyanates. Vérifiez l’étiquette ou la fiche de données de sécurité et enregistrez la réponse.',
   'inspection.item.product-sheet': 'Fiche de données de sécurité',
@@ -8034,7 +8051,7 @@ export const pagesFr: PageMessages = {
   'products.diisocyanates.no': 'Non',
   'products.diisocyanates.unknown': 'Pas encore connu',
   'products.diisocyanatesHint':
-    'Fréquent dans les mousses PU, les colles à deux composants et les revêtements. Lisez-le sur l’étiquette ou à la section 3 de la fiche ; Flie ne déduit rien du nom.',
+    'Fréquent dans les mousses PU, les colles à deux composants et les revêtements. Lisez-le sur l’étiquette ou à la section 3 de la fiche ; Flie ne déduit rien du nom. La règle de formation s’applique à partir de 0,1 % en poids (REACH, annexe XVII, entrée 74).',
   'products.url': 'Lien vers la fiche du fournisseur (facultatif)',
   'products.dated': 'Date de la fiche (facultatif)',
   'products.language': 'Langue de la fiche',
@@ -8069,7 +8086,7 @@ export const pagesFr: PageMessages = {
   'products.note.unknown':
     'Vérifiez sur l’étiquette la présence de diisocyanates et enregistrez la réponse.',
   'products.note.training':
-    'Qui l’utilise a besoin d’une formation aux diisocyanates, enregistrée dans le Dossier.',
+    'Qui l’utilise ou surveille ce travail a besoin d’une formation aux diisocyanates, enregistrée dans le Dossier.',
   'products.unchecked':
     'Flie ne vérifie aucune fiche et ne donne aucun conseil de sécurité. Ce qu’il dit de la formation est sa propre lecture de la règle, non vérifiée par un spécialiste.',
   'products.refused.https':
@@ -8716,6 +8733,8 @@ export const pagesFr: PageMessages = {
     'Aucune durée de conservation n’est fixée pour les heures dans Flie. Fixez au moins six ans pour dépasser la durée légale.',
   'partTime.keepShort':
     'Flie supprime les heures après {years} ans. Fixez au moins six ans pour dépasser la durée légale.',
+  'partTime.keepPlans':
+    'Flie supprime les anciens plannings après {years} ans et ne peut alors plus montrer les écarts. Fixez aussi au moins six ans pour les plannings, ou imprimez le dossier à temps.',
   'partTime.keepLink': 'Ouvrir Paramètres',
   'partTime.printBlank': 'Imprimer un document de contrôle vierge',
   'partTime.source':
@@ -10882,6 +10901,8 @@ export const pagesFr: PageMessages = {
   'visitsBy.day.appeal': 'Recours au plus tard le {day} (estimation)',
   'visitsBy.day.typed': 'Dernier jour selon la lettre : {day}',
   'visitsBy.day.unknown': 'Flie ne connaît pas de dernier jour pour cette lettre : lisez-la.',
+  'visitsBy.day.suspended':
+    'Si vous avez introduit un recours au tribunal du travail, il suspend le paiement (loi du 2 juin 2010, art. 3). Si c’était une autre réponse, payez dans les trois mois.',
   'visitsBy.day.answered': 'Défense ou recours envoyé le {day}',
   'visitsBy.day.paid': 'Payé le {day}',
   'visitsBy.stopLine.oral': 'Travail arrêté par ordre oral le {day} : {part}',
@@ -10890,6 +10911,8 @@ export const pagesFr: PageMessages = {
   'visitsBy.stopLine.confirm': 'Une confirmation écrite est attendue pour le {day} (estimation).',
   'visitsBy.stopLine.missing':
     'Rien d’enregistré au {day} : demandez à votre conseiller. Ne reprenez pas le travail de vous-même.',
+  'visitsBy.stopLine.ratify':
+    'Un ordre d’un contrôleur doit en général aussi être ratifié dans les 14 jours (décret du 14 juillet 2023, art. 67, § 2), et les 45 jours pour un recours peuvent alors courir à partir de la lettre à ce sujet (art. 102/2). Demandez à votre conseiller si elle est arrivée. Ne reprenez pas le travail de vous-même.',
   'visitsBy.stopLine.noDate':
     'Flie ne connaît pas ici de jour pour une confirmation : demandez à l’inspection.',
   'visitsBy.stopLine.paper': 'Papier reçu le {day}.',
@@ -11125,18 +11148,21 @@ export const pagesFr: PageMessages = {
   'facilities.othersMissing':
     'Les personnes d’autres entreprises ne sont pas encore comptées. Indiquez leur nombre ci-dessous.',
   'facilities.small':
-    'Avec 5 personnes ou moins, ou pour des travaux très courts, un autre arrangement est possible : demandez d’abord au médecin du travail. D’ici là, les nombres restent.',
+    'Très exceptionnellement, un autre arrangement est possible pour des travaux très courts et de petits chantiers (5 ouvriers), si l’activité est brève et l’arrangement normal matériellement impossible. Demandez d’abord au médecin du travail (art. 30). D’ici là, les nombres restent.',
   'facilities.urinals': 'Des toilettes peuvent remplacer les urinoirs.',
   'facilities.washbasins': 'Un lavabo par 4 toilettes ou urinoirs (art. 27).',
-  'facilities.chemical': 'Toilettes chimiques : une pour 10 personnes (art. 31).',
+  'facilities.chemical':
+    'Toilettes chimiques : seulement en complément, pour des travaux routiers et de grands chantiers où des toilettes normales sont impossibles près du travail, une pour 10 personnes (art. 31).',
   'facilities.showersFor':
     'Les douches sont comptées parce que vous avez répondu que le travail les exige.',
   'facilities.showersUnknown':
     'Les douches ne sont exigées que pour les travaux cités à l’art. 24. Répondez ci-dessous.',
   'facilities.moving':
-    'Sur un chantier mobile, une petite unité combinée peut suffire, mais toilettes et douches restent obligatoires (art. 30bis).',
+    'Exceptionnellement, sur des chantiers mobiles ou très étendus, une petite unité combinée avec vestiaire et réfectoire peut suffire, après avis du médecin du travail. Toilettes et douches restent obligatoires, à proximité ou à un endroit central (art. 30bis).',
+  'facilities.changing':
+    'Des vestiaires sont obligatoires aussi, séparés pour hommes et femmes, avec des armoires (art. 2, 14 et 15). Flie n’enregistre pas qui s’en charge : écrivez-le sur l’accord.',
   'facilities.law':
-    'Sources : CCT du 10 mars 2016 de la commission paritaire 124 (art. 3, 17, 23, 24, 27, 30 et 31), modifiée le 9 novembre 2017, et arrêté royal du 25 janvier 2001. Aucun spécialiste n’a vérifié cette lecture.',
+    'Sources : CCT du 10 mars 2016 de la commission paritaire 124 (art. 2, 3, 14, 15, 17, 23, 24, 27, 30 et 31), modifiée le 9 novembre 2017, et arrêté royal du 25 janvier 2001. Aucun spécialiste n’a vérifié cette lecture.',
   'facilities.who': 'Qui fournit quoi',
   'facilities.copy': 'Reprendre de {site}',
   'facilities.others': 'Personnes d’autres entreprises présentes en même temps',
@@ -11170,10 +11196,11 @@ export const pagesFr: PageMessages = {
   'facilities.doc.cleaning': '(nettoyé par : {name})',
   'facilities.doc.terms':
     'Les deux parties peuvent utiliser les installations, les gardent propres et en bon état, et se préviennent si quelque chose manque ou est cassé. Si le sous-traitant ne fournit pas ce qui est convenu, l’entrepreneur le fait aux frais du sous-traitant.',
+  'facilities.doc.changing': 'Vestiaires',
   'facilities.doc.signMain': 'Date, nom et signature pour l’entrepreneur :',
   'facilities.doc.signSub': 'Date, nom et signature pour le sous-traitant :',
   'ready.code.first-aid-open':
-    '{site} : qui donne les premiers secours ici ? Aucune personne planifiée n’a d’attestation valable. Si une autre entreprise s’en charge, notez-le sur la page des toilettes, du réfectoire et des premiers secours.',
+    '{site} : qui donne les premiers secours ici ? Aucune personne planifiée n’a d’attestation encore valable ou, sans date de fin, datant de l’année écoulée (un recyclage est en principe demandé chaque année : Code du bien-être au travail, art. I.5-9). Si une autre entreprise s’en charge, notez-le sur la page des toilettes, du réfectoire et des premiers secours.',
   'officeReminder.pumping':
     '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
   'officeReminder.pumping.one':

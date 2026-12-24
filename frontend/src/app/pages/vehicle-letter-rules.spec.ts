@@ -1,4 +1,10 @@
-import { letterDays, letterReminder, type DueLetter } from './vehicle-letter-rules';
+import {
+  letterDays,
+  letterReminder,
+  runsFromNotification,
+  usualDriverAnswers,
+  type DueLetter,
+} from './vehicle-letter-rules';
 
 // BC60, ADR 0128; synthetic letters. The ticket's example: sent 10 November, received 14 November.
 const letter = (over: Partial<DueLetter> = {}): DueLetter => ({
@@ -21,7 +27,7 @@ describe('letterDays', () => {
     // A Sunday: no rule read moves it.
     expect(answerBy({ sender: 'wallonia' })).toBe('2026-11-29');
     expect(answerBy({ sender: 'flemish-zone' })).toBe('2026-12-13');
-    expect(answerBy({ sender: 'flemish-municipal' })).toBe('2026-12-13');
+    expect(answerBy({ sender: 'flemish-municipal', holder: 'own-name' })).toBe('2026-12-13');
     expect(answerBy({ sender: 'municipal-parking' })).toBe('2026-12-13');
     expect(answerBy({ sender: 'brussels-zone' })).toBe('2026-12-16');
   });
@@ -40,6 +46,24 @@ describe('letterDays', () => {
     expect(letterDays(letter({ sender: 'flemish-zone', notifiedOn: null })).missing).toBe(
       'notifiedOn',
     );
+  });
+
+  // Road Traffic Act, arts. 29quater, § 2, 4° and 67ter: the fine is for a natural person.
+  it('gives a company fifteen days from sending for a Flemish municipality’s letter', () => {
+    for (const holder of ['company', 'lessor'] as const) {
+      const asked = letter({ sender: 'flemish-municipal', holder });
+      expect(letterDays(asked).answerBy).toBe('2026-11-25');
+      expect(letterDays({ ...asked, sentOn: null }).missing).toBe('sentOn');
+      expect(runsFromNotification(asked)).toBe(false);
+    }
+    expect(runsFromNotification({ sender: 'flemish-municipal', holder: 'own-name' })).toBe(true);
+  });
+
+  it('names a registered usual driver only where art. 67ter applies', () => {
+    expect(usualDriverAnswers(letter())).toBe(true);
+    expect(usualDriverAnswers(letter({ sender: 'flemish-municipal' }))).toBe(true);
+    expect(usualDriverAnswers(letter({ holder: 'own-name' }))).toBe(false);
+    expect(usualDriverAnswers(letter({ sender: 'wallonia' }))).toBe(false);
   });
 
   it('gives no day where no rule was read, or for a plate in a person’s own name', () => {

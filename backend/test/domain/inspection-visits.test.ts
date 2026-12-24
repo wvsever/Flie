@@ -64,6 +64,14 @@ describe('days after an inspection', () => {
       });
   });
 
+  // Act of 2 June 2010, art. 3: "Dit beroep schorst de uitvoering van de beslissing."
+  it('gives no day to pay once an appeal was sent in time', () => {
+    const appealed = (answeredOn: string) =>
+      letterDays('labour', { ...LETTER, kind: 'decision', answeredOn });
+    expect(appealed('2027-04-30')).toMatchObject({ payBy: null, appealBy: '2027-04-30' });
+    expect(appealed('2027-05-01').payBy).toBe('2027-04-30');
+  });
+
   it('ends a period at the end of a shorter month', () => {
     expect(monthsFrom('2026-11-30', 3)).toBe('2027-02-27');
     expect(monthsFrom('2027-11-30', 3)).toBe('2028-02-28');

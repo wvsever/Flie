@@ -51,14 +51,18 @@ describe('PartTimePage', () => {
     http.expectOne((r) => r.url.startsWith('/api/v1/part-time?from=')).flush(data);
     await settle(fixture);
   }
-  async function render(data: PartTimeOverview, years: number | null = null): Promise<void> {
+  async function render(
+    data: PartTimeOverview,
+    years: number | null = null,
+    planYears: number | null = null,
+  ): Promise<void> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(PartTimePage);
     fixture.detectChanges();
-    http.expectOne('/api/v1/retention-policy').flush({ timeRecordYears: years });
+    http.expectOne('/api/v1/retention-policy').flush({ timeRecordYears: years, planYears });
     await flushOverview(data);
     root = fixture.nativeElement as HTMLElement;
   }
@@ -123,8 +127,11 @@ describe('PartTimePage', () => {
         ],
       }),
       5,
+      2,
     );
     expect(text('[data-retention]')).toContain('after 5 years');
+    // The deviations are read from the plans, which have a period of their own.
+    expect(text('[data-plan-retention]')).toContain('after 2 years');
     set('part-time-show', LENA, 'change');
     await settle(fixture);
     // 08:00 to 15:30 in Belgium, whatever the season.
