@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-047bebba7c27a7f66edaba13",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr30"
+  },
+  "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "startedAt": "2026-12-24T11:56:16Z",
+  "completedAt": "2026-12-24T11:58:56Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    }
+  ],
+  "assigned": [
+    "lk-8c96089d-39f0-42b0-bf1e-ef258b1efe61",
+    "lk-c46d41c3-b369-4795-9d09-0be759b50d6d",
+    "lk-c954a5ac-3910-45f4-8a9d-6c624eec61d5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8c96089d-39f0-42b0-bf1e-ef258b1efe61",
+      "inputSha256": "6d5d3bcc00447ea7e0b7c0300ea5d670fbe9deecf78ae02b129dd380abe61e35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e12"],
+          "explanation": "Art. 7.4.1, § 7, second paragraph, 1°, b) (p-1fa2eb22347a7cbad616ec55): support for using residual heat at a waste-incineration installation can only be asked for together with energy-efficient district heating or cooling, and is granted only for the organic-biological part of the residual waste (art. 6.1.10, first paragraph). The limitation that lists cases in which only part of a project qualifies does not mention it. Not material here: the statements in the record stay correct, and the DEPENDS_ON target says that the residual-heat conditions of § 7 are not fully repeated.",
+          "proposedCorrection": "Add: for residual heat from a waste-incineration installation, support can only be asked for in combination with energy-efficient district heating or cooling and is granted only for the organic-biological part of the residual waste (art. 7.4.1, § 7, second paragraph, 1°, b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/14/quote",
+          "evidenceIds": ["e15"],
+          "explanation": "Quotation e15 stops in the middle of the sentence, at 'artikel 7.' of 'artikel 7.4.1, §1', so it lacks the verb 'in rekening moeten worden gebracht'. The archived sentence does support the condition.",
+          "proposedCorrection": "Quote the sentence to its end: '... in het kader van artikel 7.4.1, §1, vermeld in het tweede lid, 4°, het derde lid, 3° en het vierde lid 2°, in rekening moeten worden gebracht.'",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e7b55c3a718991135bcb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be174fea3a41d39f414581e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa2eb22347a7cbad616ec55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82e3301896981e59f3bd814a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c192b00f7a0722c7352a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94673973ed917c2d0e3f242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5105748b837ec0c35e0b4976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b84e4f5c4fbadaae6da50210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b3a15a4c0eb356821fd8325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2b0e34da3ebb44e6484acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19944b368dc21bf0493f05d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45ed40b516554c3a2e3e9314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f160816f90d0a736ae0cac30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      },
+      "unreadSources": [
+        "Regulation (EU) No 651/2014 (General Block Exemption Regulation), arts. 1 to 12, 38, 41 and 46: not archived. A condition of the support; the record says it was not read.",
+        "Belgian Official Gazette text of the amending decrees before 29 May 2026 (such as 2 July 2021 and 12 December 2025) and their transition rules: not archived; the rules for older applications stay unknown, as the record says.",
+        "Ministerial call decisions and rules for title VII, chapter IV: not archived. The archived ministerial decree of 28 December 2018 was searched and has no rule on this support.",
+        "Flemish Government decree of 19 April 2024 on ecology spending: not read; the record says so."
+      ],
+      "attestation": {
+        "propositionSha256": "6d5d3bcc00447ea7e0b7c0300ea5d670fbe9deecf78ae02b129dd380abe61e35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Codex text, version from 20 July 2026 without end date, gives this rule for applicants for heat support in the Flemish Region; a construction company is concerned only as applicant, as the record says.",
+        "blind": true
+      },
+      "notes": "Paragraph numbers of art. 7.4.3, § 3 counted (seventh and eighth). Definition 85° compared in the 2026 and 2027 versions: same words. The record's improvement notes name the earlier split and an earlier submission ID; they give no reviewer's conclusion on this digest, and no review was opened."
+    },
+    {
+      "propositionId": "lk-c46d41c3-b369-4795-9d09-0be759b50d6d",
+      "inputSha256": "3c13a29e2a93fade54d18ce66a846e71d84a5870e63c0664f7b31f90e88141c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "evidenceIds": ["e11", "e12"],
+          "explanation": "Art. 7.4.1, § 7, second paragraph, 1°, b) (p-1fa2eb22347a7cbad616ec55): support for using residual heat at a waste-incineration installation can only be asked for together with energy-efficient district heating or cooling, and is granted only for the organic-biological part of the residual waste (art. 6.1.10, first paragraph). The exception that lists the limits on support in § 7 does not mention it. Not material here: the statements in the record stay correct, and the DEPENDS_ON target says that the residual-heat conditions of § 7 are not fully repeated.",
+          "proposedCorrection": "Add: for residual heat from a waste-incineration installation, support can only be asked for in combination with energy-efficient district heating or cooling and is granted only for the organic-biological part of the residual waste (art. 7.4.1, § 7, second paragraph, 1°, b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e7b55c3a718991135bcb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5249359ffcef154e143c9480",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a546f225990619ec7dfc4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa2eb22347a7cbad616ec55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c192b00f7a0722c7352a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94673973ed917c2d0e3f242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5105748b837ec0c35e0b4976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b84e4f5c4fbadaae6da50210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b3a15a4c0eb356821fd8325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2b0e34da3ebb44e6484acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19944b368dc21bf0493f05d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45ed40b516554c3a2e3e9314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc647ca120e79e73816e4b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8081c2e26645f14627a0c849",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      },
+      "unreadSources": [
+        "Regulation (EU) No 651/2014 (General Block Exemption Regulation), arts. 1 to 12, 38, 41 and 46: not archived. A condition of the support; the record says it was not read.",
+        "Belgian Official Gazette text of the amending decrees before 29 May 2026 (such as 2 July 2021 and 12 December 2025) and their transition rules: not archived; the rules for older applications stay unknown, as the record says.",
+        "Ministerial call decisions and rules for title VII, chapter IV: not archived. The archived ministerial decree of 28 December 2018 was searched and has no rule on this support."
+      ],
+      "attestation": {
+        "propositionSha256": "3c13a29e2a93fade54d18ce66a846e71d84a5870e63c0664f7b31f90e88141c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Codex text, version from 20 July 2026 without end date, gives this rule for applicants for heat support in the Flemish Region; a construction company is concerned only as applicant, as the record says.",
+        "blind": true
+      },
+      "notes": "Amounts, deviation by the Flemish Government, the no-support consequence and paragraph numbers checked. The two readings of 'het maximumbedrag' in the eighth paragraph are both open on the text, also after reading art. 22 of the decree of 29 May 2026. The record's improvement notes name the earlier split and an earlier submission ID; they give no reviewer's conclusion on this digest, and no review was opened."
+    },
+    {
+      "propositionId": "lk-c954a5ac-3910-45f4-8a9d-6c624eec61d5",
+      "inputSha256": "6ecda3ea2bb52f62ee994cabd908568536d151508124ce8bcb9b99ee332edb35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e18", "e19"],
+          "explanation": "Art. 7.4.1, § 7, second paragraph, 1°, b) (p-1fa2eb22347a7cbad616ec55): support for using residual heat at a waste-incineration installation can only be asked for together with energy-efficient district heating or cooling, and is granted only for the organic-biological part of the residual waste (art. 6.1.10, first paragraph). The exception that lists the limits on support in § 7 does not mention it. Not material here: the statements in the record stay correct, and the DEPENDS_ON target says that the residual-heat conditions of § 7 are not fully repeated.",
+          "proposedCorrection": "Add: for residual heat from a waste-incineration installation, support can only be asked for in combination with energy-efficient district heating or cooling and is granted only for the organic-biological part of the residual waste (art. 7.4.1, § 7, second paragraph, 1°, b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e7b55c3a718991135bcb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be174fea3a41d39f414581e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be4d17b64f0a546b7b653dfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa2eb22347a7cbad616ec55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c192b00f7a0722c7352a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94673973ed917c2d0e3f242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5105748b837ec0c35e0b4976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b84e4f5c4fbadaae6da50210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b3a15a4c0eb356821fd8325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2b0e34da3ebb44e6484acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19944b368dc21bf0493f05d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45ed40b516554c3a2e3e9314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f160816f90d0a736ae0cac30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1227713a1370f5d9372cfe3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adcc1c07d759bae56b9c51c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1aa2e84f527437f3e7728db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82e3301896981e59f3bd814a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968",
+        "lk-8c96089d-39f0-42b0-bf1e-ef258b1efe61": "6d5d3bcc00447ea7e0b7c0300ea5d670fbe9deecf78ae02b129dd380abe61e35"
+      },
+      "unreadSources": [
+        "Regulation (EU) No 651/2014 (General Block Exemption Regulation), arts. 1 to 12, 38, 41 and 46: not archived. A condition of the support; the record says it was not read.",
+        "Belgian Official Gazette text of the amending decrees before 29 May 2026 (such as 2 July 2021 and 12 December 2025) and their transition rules: not archived; the rules for older applications stay unknown, as the record says.",
+        "Ministerial call decisions and rules for title VII, chapter IV: not archived. The archived ministerial decree of 28 December 2018 was searched and has no rule on this support.",
+        "Guidelines on State aid for climate, environmental protection and energy 2022 (2022/C 80/01), point 4.10.4, named in art. 7.1.1, § 4: not archived; the relation to art. 7.4.3 is stated as not worked out."
+      ],
+      "attestation": {
+        "propositionSha256": "6ecda3ea2bb52f62ee994cabd908568536d151508124ce8bcb9b99ee332edb35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Codex text, version from 20 July 2026 without end date, gives this rule for applicants for heat support in the Flemish Region; a construction company is concerned only as applicant, as the record says.",
+        "blind": true
+      },
+      "notes": "All eight percentages, both temperature boundaries (below 70 °C; 70 °C or more), the inclusion of other support and the no-eligibility consequence checked. Definition 97°/0 is the same in the 2027 version. The two readings on cooling below 70 °C are both open on the text. The title leaves out the 'other applicants' (65% and 50%), which the quantities state. The record's improvement notes name the earlier split and an earlier submission ID; they give no reviewer's conclusion on this digest, and no review was opened."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.3
+    }
+  ]
+}
