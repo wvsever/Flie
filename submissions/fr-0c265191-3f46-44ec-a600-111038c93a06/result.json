@@ -1,0 +1,780 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3dd2f25ae44d6dac3e4425f6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "7c7a8abfd5e544383a810a129eddbada3b422a9d",
+  "startedAt": "2026-12-24T08:26:11Z",
+  "completedAt": "2026-12-24T08:29:57Z",
+  "assigned": [
+    "lk-08ca0413-c76e-4895-a19a-2ace8dc20689",
+    "lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25",
+    "lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47",
+    "lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3",
+    "lk-855b1645-f8f7-405f-9fce-d3b1e94733e5",
+    "lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d",
+    "lk-d95602e9-88c4-40d0-b289-8cebcf422c42",
+    "lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd",
+    "lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f",
+    "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9",
+    "lk-fc5dd063-d789-4b5c-b158-268183d4bd48"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08ca0413-c76e-4895-a19a-2ace8dc20689",
+      "inputSha256": "b1e84ea590c8be20c6279add64078657caca6c89ddf1ab61a171cd54fdf87348",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says legislative exceptions were not researched. The corpus holds an active record (lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa, Flemish natural-gas distribution safety decree of 29 May 2026, art. 14) stating a statutory minimum burial depth of 60 cm and 80 cm for medium-pressure category C gas pipes; I read only that record's title, not the decree text. A cross-reference would help a user see that sector legislation can set a different depth.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a limitation pointing to lk-d7d7bf6f-6584-4397-8c51-99372e45a7fa as a possibly relevant sector rule on burial depth, without stating it as an exception unless its text is checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a490f95b10d816b2de4e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "b1e84ea590c8be20c6279add64078657caca6c89ddf1ab61a171cd54fdf87348",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carries out utility and infrastructure works on Ghent public domain as contractor (aannemer), to which this execution rule of the Ghent NINF regulation applies directly.",
+        "blind": true
+      },
+      "notes": "Art. 39.1 second paragraph read in the archived PDF (p. 38): 60 cm minimum cover, two exceptions (explicit legislative exception; City permission after the client's request) and the art. 61 footnote * reading are stated correctly; art. 69 force date checked. One rule; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25",
+      "inputSha256": "abe9f871f55f460a8b75f9676a83dc78ad861924f28b6f8378e01121f6b0e085",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'The City may require the utility company to file a new request' is a City power that follows the report, not a condition of the reporting duty; it is listed under conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Describe the City's power to require a new request as a consequence in the action or a limitation rather than as a condition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8372c142e7e0d48167e6889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95bfec469df38ba967146870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3641c70424770fe35bb2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Energy Decree art. 4.1.27, § 1 as amended by art. 9 of the decree of 16 March 2012 (pre-2022 consolidated version): not read; the record limits itself accordingly."
+      ],
+      "attestation": {
+        "propositionSha256": "abe9f871f55f460a8b75f9676a83dc78ad861924f28b6f8378e01121f6b0e085",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the client (opdrachtgever) of works on Ghent public domain or the contractor of a utility company, so this Ghent NINF works-request rule is relevant to it.",
+        "blind": true
+      },
+      "notes": "Art. 17.3 last paragraph (p. 17) read: utility company reports every change from the original request; the City may require a new request. Footnote * reading and Energy Decree art. 4.1.27, § 1, second paragraph (version 1445181 and the future version 1513588, identical § 1) checked. No active duplicate."
+    },
+    {
+      "propositionId": "lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47",
+      "inputSha256": "6e6d8cf2982164ecabf81cdc22457214b62fc188923c4685d6e8195a6d8f4235",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-658c9df2648bbe28862d33cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c80f4f87d67fad0f638b61c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64a74abaa1357db01a8d1188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3641c70424770fe35bb2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Energy Decree art. 4.1.27, § 1 as amended by art. 9 of the decree of 16 March 2012 (pre-2022 consolidated version): not read; the record limits itself accordingly."
+      ],
+      "attestation": {
+        "propositionSha256": "6e6d8cf2982164ecabf81cdc22457214b62fc188923c4685d6e8195a6d8f4235",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the client (opdrachtgever) of works on Ghent public domain or the contractor of a utility company, so this Ghent NINF works-request rule is relevant to it.",
+        "blind": true
+      },
+      "notes": "Art. 17 (Ghent supplementary provision and Code text) and 17.1 read (pp. 16-17): categories, the choice between the two systems, Ghent's bundled digital request, filing at the earliest after the ten-working-day GIPOD synergy answer period (art. 13.2) and bundled filing are stated correctly; footnote * reading and Energy Decree art. 4.1.27 § 1 (current and future version identical) checked. Art. 18 is disapplied in Ghent (chapter III), consistent with the scope stated. No active duplicate."
+    },
+    {
+      "propositionId": "lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3",
+      "inputSha256": "b571f45b7a5383222ecec5f96a50b9695543e38bbf307a952186c063f6abf541",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-171393f550d1f238da220974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1791cc18234c0bde984bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc7c2dcf124da8d3150385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "b571f45b7a5383222ecec5f96a50b9695543e38bbf307a952186c063f6abf541",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carries out utility and infrastructure works on Ghent public domain as contractor (aannemer), to which this execution rule of the Ghent NINF regulation applies directly.",
+        "blind": true
+      },
+      "notes": "Art. 32 first sentence (p. 31) read: longitudinal borings only with the City's permission. One rule, correctly stated; art. 69 force date checked. No active duplicate."
+    },
+    {
+      "propositionId": "lk-855b1645-f8f7-405f-9fce-d3b1e94733e5",
+      "inputSha256": "b6802aa9485cd3b1ff180e85e69aba3ff4df68095ab3e302a51a8600462f906a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a490f95b10d816b2de4e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "b6802aa9485cd3b1ff180e85e69aba3ff4df68095ab3e302a51a8600462f906a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carries out utility and infrastructure works on Ghent public domain as contractor (aannemer), to which this execution rule of the Ghent NINF regulation applies directly.",
+        "blind": true
+      },
+      "notes": "Art. 39.1 first paragraph (p. 38) read: the contractor takes appropriate damage-prevention measures, with an open list (trees, greenery, sewer house connections, traffic loops). Correct and atomic; the 'rules of the art' note is context. No active duplicate."
+    },
+    {
+      "propositionId": "lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d",
+      "inputSha256": "633841ad8981804c52ce9a0bc0faaa6d9a64a5d7b24db4b53f19f26c6c3b8bcc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The Ghent supplementary provision reserving the City's right to attach specific conditions to the domain permit, refuse it or set the execution period (e7, e8) is a separate rule about the content of the decision, not a condition of the 6-week answer term.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ],
+          "proposedCorrection": "Move the reservation clause to a limitation or its own record and keep this record on the answer term.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 17.3 provides that for an incomplete request the assessment term starts only when the request is complete; the record counts the 6 weeks from filing without mentioning this rule, which is in lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or relationship noting that under art. 17.3 the term starts only once the request is complete (lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-658c9df2648bbe28862d33cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c80f4f87d67fad0f638b61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64a74abaa1357db01a8d1188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3641c70424770fe35bb2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Energy Decree art. 4.1.27, § 1 as amended by art. 9 of the decree of 16 March 2012 (pre-2022 consolidated version): not read; the record limits itself accordingly.",
+        "TRDG art. III.3.3.23 and TRDE art. III.3.3.29 (technical regulations cited for legal terms): not read."
+      ],
+      "attestation": {
+        "propositionSha256": "633841ad8981804c52ce9a0bc0faaa6d9a64a5d7b24db4b53f19f26c6c3b8bcc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the client (opdrachtgever) of works on Ghent public domain or the contractor of a utility company, so this Ghent NINF works-request rule is relevant to it.",
+        "blind": true
+      },
+      "notes": "Art. 17.1 (p. 17) read: 6-week answer term from filing, extension for co-investment or council decision notified within the 6 weeks, answer to each synergy client, applicant contacts the City on expiry, shortest possible assessment for TRDG/TRDE legal-term or urgent requests; art. 17.2's 2-month term correctly excluded; art. 61 footnotes ** and *** correctly read. The deadline, its extension and the consequence of expiry form one deadline rule; no active duplicate."
+    },
+    {
+      "propositionId": "lk-d95602e9-88c4-40d0-b289-8cebcf422c42",
+      "inputSha256": "05cbc134b6b3b35ba69d2283c8db519ad776e2c517e4b75cb5503ccb92979a8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-171393f550d1f238da220974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1791cc18234c0bde984bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc7c2dcf124da8d3150385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "05cbc134b6b3b35ba69d2283c8db519ad776e2c517e4b75cb5503ccb92979a8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carries out utility and infrastructure works on Ghent public domain as contractor (aannemer), to which this execution rule of the Ghent NINF regulation applies directly.",
+        "blind": true
+      },
+      "notes": "Art. 32 second sentence (p. 31) read: pneumatic borings always prohibited in the public domain except in exceptional circumstances, after mutual consultation and with the client's (bouwheer) risk analysis; cumulative conditions correctly stated. No active duplicate."
+    },
+    {
+      "propositionId": "lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd",
+      "inputSha256": "01133b4c0dcb8ac4b2a073ad9062d3fba598f5e88ae15ec7f50b3d98cce8dbd9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c80f4f87d67fad0f638b61c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8372c142e7e0d48167e6889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3641c70424770fe35bb2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Energy Decree art. 4.1.27, § 1 as amended by art. 9 of the decree of 16 March 2012 (pre-2022 consolidated version): not read; the record limits itself accordingly."
+      ],
+      "attestation": {
+        "propositionSha256": "01133b4c0dcb8ac4b2a073ad9062d3fba598f5e88ae15ec7f50b3d98cce8dbd9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the client (opdrachtgever) of works on Ghent public domain or the contractor of a utility company, so this Ghent NINF works-request rule is relevant to it.",
+        "blind": true
+      },
+      "notes": "Art. 17.3 first paragraph (p. 17) read: incomplete request (art. 19) reported as soon as possible, target 2 weeks, assessment term starts on completion; applies to both request systems. Correct; target stated as target. No active duplicate."
+    },
+    {
+      "propositionId": "lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f",
+      "inputSha256": "133d59f8e39f189e4c8c977e428f50fd96c1ca96bc7332106c01c2868928574b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8372c142e7e0d48167e6889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95bfec469df38ba967146870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706c9ad9c6a09b1497361087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58db03dfcea82ce068862cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3641c70424770fe35bb2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-087d19dd62d67cb0224086aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Energy Decree art. 4.1.27, § 1 as amended by art. 9 of the decree of 16 March 2012 (pre-2022 consolidated version): not read; the record limits itself accordingly."
+      ],
+      "attestation": {
+        "propositionSha256": "133d59f8e39f189e4c8c977e428f50fd96c1ca96bc7332106c01c2868928574b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the client (opdrachtgever) of works on Ghent public domain or the contractor of a utility company, so this Ghent NINF works-request rule is relevant to it.",
+        "blind": true
+      },
+      "notes": "Art. 17.3 (p. 17) read: works start within one year after a positive answer; otherwise the utility company requests an extension or files a new request within the first year; footnotes * and *** readings checked. No active duplicate."
+    },
+    {
+      "propositionId": "lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9",
+      "inputSha256": "083d607e639cd44d37c8832b7d33fd4d588e91e6b98e26cbd1331973309ea90f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified.",
+        "Standaardbestek 250 (SB 250): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "083d607e639cd44d37c8832b7d33fd4d588e91e6b98e26cbd1331973309ea90f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carries out utility and infrastructure works on Ghent public domain as contractor (aannemer), to which this execution rule of the Ghent NINF regulation applies directly.",
+        "blind": true
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT with three successors, all present and active on main). Its text matches art. 28 (pp. 28-29) and the Ghent supplementary provision; compounding is resolved by the recorded split. SB 250 not archived and correctly stated as unread."
+    },
+    {
+      "propositionId": "lk-fc5dd063-d789-4b5c-b158-268183d4bd48",
+      "inputSha256": "a7669e5c8493e0eda656ddfd902d7c4cb736ef940caec5a23cf8f689975a2d7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a490f95b10d816b2de4e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments or decisions of the Ghent council after the archived 25 January 2021 text, and the college decision on the entry into force of chapter III: not archived; force on the review date not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "a7669e5c8493e0eda656ddfd902d7c4cb736ef940caec5a23cf8f689975a2d7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carries out utility and infrastructure works on Ghent public domain as contractor (aannemer), to which this execution rule of the Ghent NINF regulation applies directly.",
+        "blind": true
+      },
+      "notes": "Art. 39.1 third paragraph (p. 38) read: in unpaved or semi-paved verges a founded edge strip at least 30 cm wide, supported at the outer edge and level with the verge, around the cover. Correct and atomic. No active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Blind final review of changed revisions and split successors against the archived Ghent NINF regulation PDF (pdftotext of the full articles 1-4, 17, 28, 32, 39, 61, 69) and Energy Decree art. 4.1.27 (current version 1445181 and future version 1513588). Amending decree of 17 December 2021 on main checked: it does not touch art. 4.1.27."
+}
