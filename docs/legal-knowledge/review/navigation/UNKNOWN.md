@@ -2,9 +2,9 @@
 
 [Back to the proposition index](../../propositions/README.md)
 
-## UNKNOWN (203)
+## UNKNOWN (204)
 
-### No register link (203)
+### No register link (204)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
@@ -113,6 +113,7 @@
 | [lk-346b55f3-7e10-4449-9834-6ef55c25bb11](../../propositions/lk-346b55f3-7e10-4449-9834-6ef55c25bb11.json) | Obstructing supervisors and breaching enforcement confidentiality are punishable… | PROPOSED | SPLIT |
 | [lk-f8a1e099-a184-455e-a6ac-10dcbe2654f3](../../propositions/lk-f8a1e099-a184-455e-a6ac-10dcbe2654f3.json) | Offender without Belgian residence or seat must consign the administrative fine or have… | PROPOSED | ACTIVE |
 | [lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f](../../propositions/lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f.json) | Offenders jointly and severally liable to restore public damage in full, in kind or by… | PROPOSED | ACTIVE |
+| [lk-4f64fcb9-614f-4765-abc3-cad3037673c0](../../propositions/lk-4f64fcb9-614f-4765-abc3-cad3037673c0.json) | Onroerenderfgoedbesluit art. 12.6.3 and annex, chapter 1 (version from 6 February 2026)… | PROPOSED | ACTIVE |
 | [lk-1bf78be8-78d0-4610-a7ff-e7d58809e6e4](../../propositions/lk-1bf78be8-78d0-4610-a7ff-e7d58809e6e4.json) | Operational police staff are supervisors under the decree by operation of law | PROPOSED | ACTIVE |
 | [lk-b02e0a43-c235-4a1e-afeb-ab29086ba3eb](../../propositions/lk-b02e0a43-c235-4a1e-afeb-ab29086ba3eb.json) | Persons carrying out restoration or security measures must report it immediately; only… | PROPOSED | ACTIVE |
 | [lk-47e99d3d-f61d-4b59-adf3-4bcdb2745214](../../propositions/lk-47e99d3d-f61d-4b59-adf3-4bcdb2745214.json) | Pharmacist working in a public pharmacy presumed employed under a white-collar contract | PROPOSED | ACTIVE |

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-ffb708ce-fe48-483e-b9d1-c824323f996f",
+  "kind": "deadline",
+  "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 6.2/3.1, § 4 (version from 7 June 2021): if the application file for guarantees of origin is incomplete, the production registrar tells the applicant in writing within two months, with the reasons and the period for completing it; an applicant who does not complete it in that period loses the application",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-a06a986db7a9d962551d406e",
+      "versionId": "1424853",
+      "versionStart": "2021-06-07",
+      "versionEnd": "",
+      "quote": "§ 4. Als het aanvraagdossier niet volledig is, brengt de productieregistrator binnen twee maanden na de dag waarop hij de aanvraag heeft ontvangen, of na de dag waarop hij de bijkomende informatie heeft ontvangen, de aanvrager daarvan schriftelijk op de hoogte. In dat bericht worden de redenen vermeld waarom geoordeeld is dat de aanvraag niet volledig is en de termijn waarin de aanvrager, op straffe van verval van de aanvraag, het aanvraagdossier kan vervolledigen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-540e0d6393a737e5f0f406c3",
+      "versionId": "1424853",
+      "versionStart": "2021-06-07",
+      "versionEnd": "",
+      "quote": "§ 3. Het aanvraagdossier bestaat uit de volgende documenten:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-fd036a002dc25f85d10f86db",
+      "versionId": "1424853",
+      "versionStart": "2021-06-07",
+      "versionEnd": "",
+      "quote": "§ 1. Een aanvraag tot toekenning van garanties van oorsprong wordt ingediend door de eigenaar van de productie-installatie of door een partij die hij daarvoor heeft aangesteld, hierna de aanvrager genoemd, bij de productieregistrator."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-5b0ecf220fce6f2e52390380",
+      "versionId": "1381627",
+      "versionStart": "2019-08-17",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 6.2/3.1, § 1, hoeft er geen aparte aanvraag te worden ingediend als al een aanvraag tot toekenning van groenestroomcertificaten als vermeld in artikel 6.1.2, of een aanvraag tot toekenning van warmte-krachtcertificaten als vermeld in artikel 6.2.2, is ingediend. Die aanvraag wordt dan geacht deel uit te maken van de aanvraag tot toekenning van groenestroomcertificaten, vermeld in artikel 6.1.2, of de aanvraag tot toekenning van warmte-krachtcertificaten, vermeld in artikel 6.2.2."
+    }
+  ],
+  "actor": {
+    "text": "The applicant (owner of the installation or appointed party), after a notice from the production registrar.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Completes the application file within the period stated in the registrar's notice, on pain of lapse of the application.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The file is not complete.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "The registrar gives notice in writing, with the reasons why the file is incomplete and the period for completing it.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No separate application where an application for green electricity certificates (art. 6.1.2) or CHP certificates (art. 6.2.2) has already been filed (art. 6.2/3.9, first paragraph).",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The registrar's notice: within two months after the day it received the application or the additional information. The period for the applicant is the one set in the notice; the article gives no fixed length.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Two months (registrar).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. Version start dates are the publisher's dates for the article version, not verified commencement dates of each sentence. Earlier wordings are not archived.",
+    "Art. 6.2/3.1 is archived in one version (Codex 1424853, from 7 June 2021, no end date). The Government decree of 29 May 2026 does not amend it.",
+    "What follows when the registrar gives no notice within two months is not stated in this paragraph. For combined certificate applications art. 6.1.2, § 1 has its own completion rule.",
+    "Concerns the owner of a production installation (for a construction company: its own installation on a yard, depot or building), not a contractor as installer.",
+    "Research record only: no executable rule, eligibility decision or government submission."
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-430d450d-63c6-4e58-9715-1b398f8f9153",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Completeness is judged against the contents of the file in § 3."
+    }
+  ],
+  "review": null
+}
