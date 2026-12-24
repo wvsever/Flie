@@ -4,6 +4,8 @@ This extends the historical reviewed importer; no candidate becomes an accepted 
 
 Create an independently reviewed manifest with schemaVersion `1.0.0`, runId, artifactName `legal-source-candidates`, retrievedOn, and 1–20 sources. Each source requires id, rawSha256, rawBytes, authority, status (VERIFIED or SECONDARY_SOURCE), format (html, txt or pdf), title, exact acquisition URL, language, version and legalForce `UNVERIFIED`. Its review object requires reviewer, notes, decision `APPROVE_ARCHIVE`, reviewedSha256, and explicit PASS checks for identity, version, language, completeness, provenance, copyright, privacy and archiveSafety. PDF additionally requires scope `INDIVIDUAL_DOCUMENT`. Full Gazette editions and excerpts follow ADR 0055 instead.
 
+The importer refuses a PDF with pages without text. If such pages are really empty, for example the back of a chapter title page, the reviewer lists their physical page numbers in `reviewedBlankPages` on the source. The list must match the pages without text exactly, and each page must render entirely white. A scan, figure or stray mark still blocks the import. The index keeps the state `EXTRACTED_WITH_GAPS` for that source.
+
 Retrieve the actual original artifact from the recorded GitHub Actions run. The importer validates supplied review metadata and raw bytes; it cannot authenticate reviewer independence or prove that a locally supplied report came from the asserted run. Verify that provenance independently. Never generate review attestations from the downloader report.
 
 Preflight, without archive writes:

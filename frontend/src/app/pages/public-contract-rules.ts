@@ -1,0 +1,154 @@
+/**
+ * The periods of a public works contract, worked out in the browser (BC25, ADR 0082) from the royal
+ * decree of 14 January 2013: arts. 25, 92, 93 and 95, as in force since 1 January 2025. Calendar
+ * days (art. 4). Whether a period that ends on a weekend or public holiday runs on is not known
+ * here, so no day is moved. Advice only: the contract documents may set other terms.
+ */
+import { shiftDays } from '../shared/today';
+
+export interface PublicContract {
+  readonly projectId: string;
+  readonly authority: string;
+  readonly reference: string | null;
+  readonly guaranteeBasisPoints: number;
+  readonly warrantyMonths: number;
+  readonly processingDays: number;
+  readonly estimatedValueCents: number | null;
+  readonly orderedOn: string | null;
+  readonly completedOn: string | null;
+  readonly provisionalOn: string | null;
+  readonly finalOn: string | null;
+  /** The recognition category the contract documents name (BC31); null when not recorded. */
+  readonly category: string | null;
+  readonly version: number;
+}
+export interface PublicClaim {
+  readonly id: string;
+  readonly projectId: string;
+  readonly label: string;
+  readonly amountCents: number;
+  readonly receivedOn: string;
+  readonly recordOn: string | null;
+  readonly invoiceOn: string | null;
+  readonly suspendedDays: number;
+  readonly paidOn: string | null;
+  readonly version: number;
+}
+
+/** Art. 95, § 2, 2°: days to send the invoice after the authority's record asks for it. */
+export const INVOICE_DAYS = 5;
+/** Art. 92, §§ 2 and 3. */
+export const ACCEPTANCE_DAYS = 15;
+/** Art. 25, § 6: below this award amount the authority may not ask for a guarantee. */
+export const GUARANTEE_FROM_CENTS = 5_000_000;
+/** Public Procurement Act, art. 14/1, with the royal decree of 9 March 2022. */
+const E_INVOICE_ABOVE_CENTS = 300_000;
+const E_INVOICE_FROM = '2024-03-01';
+
+const daysBetween = (from: string, to: string): number =>
+  Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+
+/** The same day some months later, or that month's last day. */
+export function addMonths(date: string, months: number): string {
+  const [year = 0, month = 1, day = 1] = date.split('-').map(Number);
+  const last = new Date(Date.UTC(year, month + months, 0)).getUTCDate();
+  return new Date(Date.UTC(year, month - 1 + months, Math.min(day, last)))
+    .toISOString()
+    .slice(0, 10);
+}
+
+export interface ClaimPeriods {
+  /** Null until the authority's record arrived. */
+  readonly invoiceDue: string | null;
+  /** Days the invoice is, or was, past its period; they suspend the processing period. */
+  readonly invoiceLateDays: number;
+  /** The last day of the processing period with its suspensions so far. */
+  readonly payBy: string;
+  /** True while a missing invoice still moves `payBy` a day further each day. */
+  readonly suspended: boolean;
+  /** Days between `payBy` and the payment, or today while unpaid; 0 when not late. */
+  readonly lateDays: number;
+}
+
+export function claimPeriods(
+  claim: Pick<PublicClaim, 'receivedOn' | 'recordOn' | 'invoiceOn' | 'suspendedDays' | 'paidOn'>,
+  processingDays: number,
+  today: string,
+): ClaimPeriods {
+  const invoiceDue = claim.recordOn === null ? null : shiftDays(claim.recordOn, INVOICE_DAYS);
+  const until = claim.invoiceOn ?? claim.paidOn ?? today;
+  const invoiceLateDays = invoiceDue === null ? 0 : Math.max(0, daysBetween(invoiceDue, until));
+  const payBy = shiftDays(claim.receivedOn, processingDays + claim.suspendedDays + invoiceLateDays);
+  return {
+    invoiceDue,
+    invoiceLateDays,
+    payBy,
+    suspended: claim.invoiceOn === null && claim.paidOn === null && invoiceLateDays > 0,
+    lateDays: Math.max(0, daysBetween(payBy, claim.paidOn ?? today)),
+  };
+}
+
+/** Rounded to the next ten euro, as art. 25, § 5 asks for the guarantee and its partial returns. */
+const roundUpToTenEuro = (cents: number): number => Math.ceil(cents / 1_000) * 1_000;
+
+export interface Guarantee {
+  readonly totalCents: number;
+  /** Returned after the provisional acceptance; the whole sum with a single acceptance. */
+  readonly firstCents: number;
+  readonly secondCents: number;
+  /** The authority may not ask for one: the value is below €50,000 and yet a percentage is set. */
+  readonly belowThreshold: boolean;
+}
+
+/** Null without a contract value. Before what the contractor may owe the authority (art. 93). */
+export function guaranteeOf(
+  contract: Pick<PublicContract, 'guaranteeBasisPoints' | 'warrantyMonths'>,
+  valueCents: number | null,
+): Guarantee | null {
+  if (valueCents === null) return null;
+  const totalCents = roundUpToTenEuro((valueCents * contract.guaranteeBasisPoints) / 10_000);
+  const firstCents = contract.warrantyMonths === 0 ? totalCents : roundUpToTenEuro(totalCents / 2);
+  return {
+    totalCents,
+    firstCents,
+    secondCents: totalCents - firstCents,
+    belowThreshold: valueCents < GUARANTEE_FROM_CENTS && contract.guaranteeBasisPoints > 0,
+  };
+}
+
+export interface AcceptancePeriods {
+  /** The record of provisional acceptance, or of its refusal, is due by this day. */
+  readonly provisionalBy: string | null;
+  readonly warrantyEnds: string | null;
+  /** The record of final acceptance, or of its refusal, falls between this day and the end. */
+  readonly finalFrom: string | null;
+}
+
+export function acceptancePeriods(
+  contract: Pick<PublicContract, 'completedOn' | 'provisionalOn' | 'warrantyMonths'>,
+): AcceptancePeriods {
+  const { completedOn, provisionalOn, warrantyMonths } = contract;
+  const warrantyEnds =
+    provisionalOn === null || warrantyMonths === 0
+      ? null
+      : addMonths(provisionalOn, warrantyMonths);
+  return {
+    provisionalBy:
+      completedOn === null || provisionalOn !== null
+        ? null
+        : shiftDays(completedOn, ACCEPTANCE_DAYS),
+    warrantyEnds,
+    finalFrom: warrantyEnds === null ? null : shiftDays(warrantyEnds, -ACCEPTANCE_DAYS),
+  };
+}
+
+/** Whether an electronic invoice is expected; `unknown` while a fact is missing. */
+export function eInvoice(
+  contract: Pick<PublicContract, 'estimatedValueCents' | 'orderedOn'>,
+): 'expected' | 'check' | 'unknown' {
+  const { estimatedValueCents, orderedOn } = contract;
+  if (estimatedValueCents === null || orderedOn === null) return 'unknown';
+  return estimatedValueCents > E_INVOICE_ABOVE_CENTS && orderedOn >= E_INVOICE_FROM
+    ? 'expected'
+    : 'check';
+}

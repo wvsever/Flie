@@ -19,6 +19,7 @@ import type {
 } from '../api/models';
 import { installationWide } from './compliance-summary';
 import { adviserQuestions, currentEngagement, validity } from './dossier-rules';
+import { confirmStartBy } from './ground-works-notes';
 import { firstSiteDayOf, isAdvice, lacking, requiredKinds, type SafetyLack } from './safety-rules';
 import { permitGaps, type SitePermit, type SitePermitKind } from './site-permit-rules';
 import { shiftDays } from '../shared/today';
@@ -68,10 +69,21 @@ export type ReadyCode =
   // site with no day recorded for the plans received; on a site with no region, an unknown.
   | 'ground-plans-missing'
   | 'ground-region-unknown'
+  // BC27, ADR 0090: a marked order near a transport pipeline with a step not recorded.
+  | 'pipeline-steps'
+  // BC36, ADR 0031 amendment: a direct subcontractor in Flanders without a recorded statement or
+  // documents; only where the company switched the check on.
+  | 'chain-check'
   // The site's recorded facts say a prior notice or a coordinator appears to be needed and none
   // is recorded (BC23, ADR 0046 amendment of 7 December 2026).
   | 'prior-notice-missing'
   | 'coordinator-missing';
+
+/** A step near a transport pipeline with no day recorded (BC27, ADR 0090). */
+export type PipelineStep = 'answers' | 'confirmation' | 'findings';
+
+/** What has no day recorded for a direct subcontractor in Flanders (BC36, ADR 0031). */
+export type ChainCheckPart = 'statement' | 'documents';
 
 export interface ReadyItem {
   readonly kind: 'gap' | 'unknown';
@@ -95,6 +107,12 @@ export interface ReadyItem {
   readonly ownCompany?: boolean;
   /** For a1-abroad: the ISO code of the country of the site (BC28, ADR 0048). */
   readonly country?: string;
+  /** For pipeline-steps: what is not recorded, the planned day and the last day to phone. */
+  readonly steps?: readonly PipelineStep[];
+  readonly plannedOn?: string;
+  readonly confirmBy?: string;
+  /** For chain-check: what has no day recorded; the company's name is in `label`. */
+  readonly parts?: readonly ChainCheckPart[];
   /** For coordinator-missing: who appoints, as the site's advice reads it (BC23). */
   readonly appointer?: CoordinatorAdvice['appointer'];
 }
@@ -124,6 +142,21 @@ export interface AbroadMonths {
  */
 export const A1_POSTING_MONTHS: number | null = 24;
 
+/**
+ * An own worker planned at a site abroad for the first time after an own colleague's last planned
+ * day there (BC28, ADR 0048 amendment of 23 December 2026). A question, never a finding: the plan
+ * does not say whether one replaces the other.
+ */
+export interface PossibleReplacement {
+  readonly workerId: string;
+  readonly name: string;
+  readonly site: string;
+  readonly firstOn: string;
+  /** Those who left last before that day, by name. */
+  readonly earlier: readonly string[];
+  readonly lastOn: string;
+}
+
 export interface ReadyCheck {
   readonly date: string;
   readonly items: readonly ReadyItem[];
@@ -137,6 +170,7 @@ export interface ReadyCheck {
   readonly abroadSites?: readonly string[];
   /** For administrators only, where the answer carries the days (ADR 0048 amendment). */
   readonly abroadMonths?: readonly AbroadMonths[];
+  readonly replacements?: readonly PossibleReplacement[];
 }
 
 /** A planned worker as the check reads them: whether active, and the engagement on the day. */
@@ -146,6 +180,8 @@ export interface ReadyWorker {
   readonly engagements: readonly (Pick<Engagement, 'startsOn' | 'endsOn' | 'postingStatus'> & {
     /** The company's own employees raise no posting question (amendment of 4 December 2026). */
     readonly ownCompany?: boolean;
+    /** The day the company saw the Limosa receipt, only while its choice is on (ADR 0031). */
+    readonly limosaSeenOn?: string;
   })[];
 }
 
@@ -211,6 +247,29 @@ export interface ReadyGroundWorks {
   readonly plansReceived: boolean;
 }
 
+/** A marked order near a transport pipeline, planned from the checked day on (BC27, ADR 0090). */
+export interface PipelineWorks {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly country: string;
+  readonly plannedOn: string;
+  readonly answered: boolean;
+  readonly startConfirmed: boolean;
+  readonly findingsSigned: boolean;
+}
+
+/** A direct subcontractor on a planned Flemish site with something not recorded (BC36). */
+export interface ReadyChainCheck {
+  readonly partyId: string;
+  readonly name: string;
+  /** The planned Flemish sites of its project. */
+  readonly worksiteIds: readonly string[];
+  readonly statementReceived: boolean;
+  readonly documentsSettled: boolean;
+}
+
 /** What `GET /ready-check` returns for one day: the plan and what it names, in the caller's scope. */
 export interface ReadyCheckAnswer {
   readonly date: string;
@@ -228,6 +287,11 @@ export interface ReadyCheckAnswer {
   readonly welcome?: readonly ReadyWelcome[];
   /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
   readonly groundWorks?: readonly ReadyGroundWorks[];
+  /** The company's choice to see the note on plans; absent (on) in an older answer. */
+  readonly groundPlansNote?: boolean;
+  readonly pipelineWorks?: readonly PipelineWorks[];
+  /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
+  readonly chainChecks?: readonly ReadyChainCheck[];
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Administrators only (BC28, ADR 0048 amendment): days planned or worked abroad. */
@@ -242,9 +306,20 @@ export interface AbroadDay {
   readonly source: 'planned' | 'worked';
 }
 
+/** An own worker's first and last day, planned or worked, at a site abroad planned that day (BC28). */
+export interface AbroadStay {
+  readonly worksiteId: string;
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly firstOn: string;
+  readonly lastOn: string;
+}
+
 export interface AbroadAnswer {
   readonly from: string;
   readonly days: readonly AbroadDay[];
+  /** Absent in an answer kept from before the amendment of 23 December 2026. */
+  readonly stays?: readonly AbroadStay[];
 }
 
 /** A planned site's prior notice and coordination facts, as the check reads them (BC23). */
@@ -255,6 +330,7 @@ export type ReadyCoordination = Pick<
   | 'surface'
   | 'annexV'
   | 'riskActivities'
+  | 'riskActivityDays'
   | 'workingDays'
   | 'peakWorkers'
   | 'manDays'
@@ -289,6 +365,11 @@ export interface ReadyInputs {
   readonly welcome?: readonly ReadyWelcome[];
   /** The day's marked ground-works orders (BC27, ADR 0069); none read, none checked. */
   readonly groundWorks?: readonly ReadyGroundWorks[];
+  /** The company's choice to see the note on plans; absent (on) in an older answer. */
+  readonly groundPlansNote?: boolean;
+  readonly pipelineWorks?: readonly PipelineWorks[];
+  /** Direct subcontractors in Flanders; absent for a supervisor or while switched off (BC36). */
+  readonly chainChecks?: readonly ReadyChainCheck[];
   /** The planned sites' coordination facts (BC23); a site without any gives no item. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Days abroad (BC28, ADR 0048 amendment); absent for a supervisor. */
@@ -344,7 +425,12 @@ function workerItems(
   if (engagement.postingStatus === 'unknown' && engagement.ownCompany !== true)
     items.push({ ...base, kind: 'unknown', code: 'posting-unknown' });
   // Each missing document is its own question: an A1 certificate never clears the Limosa one.
-  for (const missing of adviserQuestions(engagement.postingStatus, own, date))
+  for (const missing of adviserQuestions(
+    engagement.postingStatus,
+    own,
+    date,
+    engagement.limosaSeenOn,
+  ))
     items.push(
       missing === 'limosa'
         ? {
@@ -441,6 +527,51 @@ function coordinationItems(worksiteId: string, name: string, inputs: ReadyInputs
   if (coordinator.state === 'needed')
     items.push({ ...base, code: 'coordinator-missing', appointer: coordinator.appointer });
   return items;
+}
+
+/**
+ * BC36 with BC4, ADR 0031 amendment of 23 December 2026: a company hired directly on a Flemish
+ * site's project, with no day recorded for its written statement (Act of 30 April 1999, Flemish
+ * art. 12/4, § 1, whatever the sector) or, where the declaration of works is worked out as
+ * required, for its documents (government decree of 7 December 2018, arts. 79/1 to 79/3, 1°).
+ * Where that is unknown or not applicable, the documents are not mentioned. An open question,
+ * never a gap or a block, and only where the company switched the check on.
+ */
+function chainItems(sites: ReadonlyMap<string, string>, inputs: ReadyInputs): ReadyItem[] {
+  return (inputs.chainChecks ?? []).flatMap((check): ReadyItem[] => {
+    const planned = check.worksiteIds.filter((id) => sites.has(id));
+    const declared = planned.find((id) => declarationRequired(id, inputs));
+    const parts: ChainCheckPart[] = [];
+    if (!check.statementReceived) parts.push('statement');
+    if (declared !== undefined && !check.documentsSettled) parts.push('documents');
+    // Named once, on the site that asks for the documents where there is one.
+    const id = declared ?? planned[0];
+    if (id === undefined || parts.length === 0) return [];
+    return [
+      {
+        subject: 'site',
+        id,
+        name: sites.get(id) ?? '',
+        kind: 'unknown',
+        code: 'chain-check',
+        label: check.name,
+        parts,
+      },
+    ];
+  });
+}
+
+function declarationRequired(worksiteId: string, inputs: ReadyInputs): boolean {
+  return (
+    inputs.compliance.sites
+      .find((site) => site.worksiteId === worksiteId)
+      ?.evaluations.some(
+        (evaluation) =>
+          evaluation.party === 'company' &&
+          evaluation.obligation === 'declaration-of-works' &&
+          evaluation.state === 'required',
+      ) ?? false
+  );
 }
 
 /** A site with no permit recorded gives nothing: Flie does not decide whether one is needed. */
@@ -567,9 +698,11 @@ function welcomeItems(workerId: string, name: string, inputs: ReadyInputs): Read
  * [...] de in paragraaf 1 bedoelde informatie ontvangen heeft" (KLIP decree of 14 March 2008,
  * art. 11, § 2, in force at least since 1 January 2016). On a site with no region recorded it is
  * an unknown; a Brussels or Walloon site gives nothing, as KLIP is Flemish. Advice only, no
- * penalty and no exemption decided (art. 8 exempts works by hand and force majeure).
+ * penalty and no exemption decided (art. 8 exempts works by hand and force majeure). A company may
+ * switch the note off (ADR 0045).
  */
 function groundWorksItems(inputs: ReadyInputs): ReadyItem[] {
+  if (inputs.groundPlansNote === false) return [];
   return (inputs.groundWorks ?? []).flatMap((order): ReadyItem[] => {
     if (order.plansReceived || (order.country ?? BELGIUM) !== BELGIUM) return [];
     if (order.region !== null && order.region !== 'flanders') return [];
@@ -581,6 +714,40 @@ function groundWorksItems(inputs: ReadyInputs): ReadyItem[] {
         site: order.worksiteLabel,
         kind: order.region === null ? 'unknown' : 'gap',
         code: order.region === null ? 'ground-region-unknown' : 'ground-plans-missing',
+      },
+    ];
+  });
+}
+
+/**
+ * BC27, ADR 0090: works in the protected zone of a transport pipeline (royal decree of
+ * 21 September 1988, arts. 4 and 5, federal). On the planned day: the operators' answers and the
+ * signed findings document, where no day is recorded. From the last day to confirm the start by
+ * phone, also before the planned day: that confirmation. Advice only; urgent repairs (art. 5/1)
+ * and works for a pipeline or network operator (arts. 6 to 6/4) follow other steps, which Flie
+ * does not tell apart.
+ */
+function pipelineItems(inputs: ReadyInputs): ReadyItem[] {
+  return (inputs.pipelineWorks ?? []).flatMap((order): ReadyItem[] => {
+    if (order.country !== BELGIUM || order.plannedOn < inputs.date) return [];
+    const starts = order.plannedOn === inputs.date;
+    const confirmBy = confirmStartBy(order.plannedOn);
+    const steps: PipelineStep[] = [];
+    if (starts && !order.answered) steps.push('answers');
+    if (!order.startConfirmed && confirmBy <= inputs.date) steps.push('confirmation');
+    if (starts && !order.findingsSigned) steps.push('findings');
+    if (steps.length === 0) return [];
+    return [
+      {
+        subject: 'order',
+        id: order.workOrderId,
+        name: order.title,
+        site: order.worksiteLabel,
+        kind: 'gap',
+        code: 'pipeline-steps',
+        steps,
+        plannedOn: order.plannedOn,
+        confirmBy,
       },
     ];
   });
@@ -609,17 +776,27 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     items.push(...found);
   }
   const ground = groundWorksItems(inputs);
-  const groundSites = new Set(
-    (inputs.groundWorks ?? [])
+  const pipelines = pipelineItems(inputs);
+  const chain = chainItems(sites, inputs);
+  // A site is not ready when an order planned there that day is not; a later one leaves it be.
+  const groundSites = new Set([
+    ...(inputs.groundWorks ?? [])
       .filter((order) => ground.some((item) => item.id === order.workOrderId))
       .map((order) => order.worksiteId),
-  );
+    ...(inputs.pipelineWorks ?? [])
+      .filter(
+        (order) =>
+          order.plannedOn === inputs.date &&
+          pipelines.some((item) => item.id === order.workOrderId),
+      )
+      .map((order) => order.worksiteId),
+  ]);
   for (const [id, name] of sites) {
-    const found = siteItems(id, name, inputs);
+    const found = [...siteItems(id, name, inputs), ...chain.filter((item) => item.id === id)];
     if (found.length === 0 && !groundSites.has(id)) readySites.push(name);
     items.push(...found);
   }
-  items.push(...ground);
+  items.push(...ground, ...pipelines);
   // Gaps before unknowns, each in planning order.
   items.sort((a, b) => Number(a.kind === 'unknown') - Number(b.kind === 'unknown'));
   const abroadSites = [...sites]
@@ -635,7 +812,9 @@ export function readyCheck(inputs: ReadyInputs): ReadyCheck {
     readyWorkers,
     readySites,
     abroadSites,
-    ...(abroadMonths === null ? {} : { abroadMonths }),
+    ...(abroadMonths === null
+      ? {}
+      : { abroadMonths, replacements: possibleReplacements(shifts, inputs) }),
   };
 }
 
@@ -686,6 +865,41 @@ function monthsAbroad(
     }
   }
   return result;
+}
+
+/**
+ * For each worker planned that day at a site abroad: the own colleagues whose last planned day
+ * there came before the worker's first, and of those only who left last. Colleagues whose days
+ * overlapped worked side by side, so they raise nothing.
+ */
+function possibleReplacements(
+  shifts: readonly PlannedShift[],
+  inputs: ReadyInputs,
+): PossibleReplacement[] {
+  const stays = inputs.abroad?.stays ?? [];
+  return stays
+    .filter((stay) =>
+      shifts.some(
+        (shift) => shift.workerId === stay.workerId && shift.worksiteId === stay.worksiteId,
+      ),
+    )
+    .flatMap((stay) => {
+      const left = stays.filter(
+        (other) => other.worksiteId === stay.worksiteId && other.lastOn < stay.firstOn,
+      );
+      if (left.length === 0) return [];
+      const lastOn = left.reduce((last, other) => (other.lastOn > last ? other.lastOn : last), '');
+      return [
+        {
+          workerId: stay.workerId,
+          name: stay.workerName,
+          site: shifts.find((shift) => shift.worksiteId === stay.worksiteId)?.worksiteLabel ?? '',
+          firstOn: stay.firstOn,
+          earlier: left.filter((other) => other.lastOn === lastOn).map((other) => other.workerName),
+          lastOn,
+        },
+      ];
+    });
 }
 
 /** How many gaps and open questions a check found. */

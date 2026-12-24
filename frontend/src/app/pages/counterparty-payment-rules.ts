@@ -4,6 +4,7 @@
  * and the CSV of one company's payments. Nothing here clears a payment or computes an amount.
  */
 import { plainEuro } from '../shared/expense-receipts';
+import type { WithheldAmounts } from '../shared/payment-draft';
 import { csvField } from '../shared/trip-csv';
 import { paymentAdvice, type AdviceKind } from './payment-advice-rules';
 import type { CheckOutcome } from './withholding-check-rules';
@@ -16,6 +17,8 @@ export interface PaymentEntry {
   readonly paidOn: string;
   readonly amountCents: number;
   readonly invoiceReference: string | null;
+  /** Null when nothing was recorded about withholding (BC34). */
+  readonly withheld: WithheldAmounts | null;
   readonly check: {
     readonly id: string;
     readonly checkedAt: string;
@@ -108,6 +111,9 @@ export const PAYMENT_CSV_COLUMNS = [
   'checkEvidence',
   'paymentId',
   'entryId',
+  'withheldRszEur',
+  'withheldTaxEur',
+  'withheldRsvzEur',
 ] as const;
 
 /**
@@ -134,6 +140,11 @@ export function paymentsCsv(entries: readonly PaymentEntry[], companyName: strin
           entry.check?.evidenceReference ?? '',
           entry.paymentId,
           entry.id,
+          ...(entry.withheld === null
+            ? ['', '', '']
+            : [entry.withheld.rszCents, entry.withheld.taxCents, entry.withheld.rsvzCents].map(
+                plainEuro,
+              )),
         ]
           .map(csvField)
           .join(','),

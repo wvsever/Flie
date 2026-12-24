@@ -10,6 +10,16 @@ import {
 const TODAY = '2026-12-07';
 const NOW = Date.parse('2026-12-07T10:00:00Z');
 
+/** Nothing recorded about a transport pipeline or a gas pipe (ADR 0090). */
+const PLAIN = {
+  nearPipeline: false,
+  operatorsNotifiedOn: null,
+  operatorsAnsweredOn: null,
+  startConfirmedOn: null,
+  findingsSignedOn: null,
+  nearGas: false,
+};
+
 describe('the office ground-works record (BC27, ADR 0066)', () => {
   it('reads the mark, a trimmed reference and past days', () => {
     expect(
@@ -29,6 +39,7 @@ describe('the office ground-works record (BC27, ADR 0066)', () => {
         klipReference: '2026-000123',
         requestedOn: '2026-11-20',
         plansReceivedOn: '2026-11-27',
+        ...PLAIN,
       },
     });
   });
@@ -40,7 +51,13 @@ describe('the office ground-works record (BC27, ADR 0066)', () => {
     );
     expect(read).toEqual({
       ok: true,
-      value: { flagged: false, klipReference: null, requestedOn: null, plansReceivedOn: null },
+      value: {
+        flagged: false,
+        klipReference: null,
+        requestedOn: null,
+        plansReceivedOn: null,
+        ...PLAIN,
+      },
     });
   });
 
@@ -56,6 +73,15 @@ describe('the office ground-works record (BC27, ADR 0066)', () => {
       'plansReceivedOn',
       'before-request',
     ],
+    [{ flagged: true, nearPipeline: 1 }, 'nearPipeline', 'boolean'],
+    [{ flagged: true, nearGas: 'yes' }, 'nearGas', 'boolean'],
+    [{ flagged: true, startConfirmedOn: '2026-12-08' }, 'startConfirmedOn', 'future'],
+    [{ flagged: true, findingsSignedOn: 'soon' }, 'findingsSignedOn', 'date'],
+    [
+      { flagged: true, operatorsNotifiedOn: '2026-12-02', operatorsAnsweredOn: '2026-12-01' },
+      'operatorsAnsweredOn',
+      'before-notice',
+    ],
   ])('refuses %o', (body, field, reason) => {
     expect(readGroundWorks(body, TODAY)).toEqual({ ok: false, refusal: { field, reason } });
   });
@@ -66,9 +92,31 @@ describe('the office ground-works record (BC27, ADR 0066)', () => {
       klipReference: null,
       requestedOn: '2026-11-20',
       plansReceivedOn: null,
+      ...PLAIN,
     };
     expect(sameGroundWorks(fields, { ...fields })).toBe(true);
     expect(sameGroundWorks(fields, { ...fields, plansReceivedOn: '2026-11-30' })).toBe(false);
+    expect(sameGroundWorks(fields, { ...fields, findingsSignedOn: '2026-11-30' })).toBe(false);
+    expect(sameGroundWorks(fields, { ...fields, nearGas: true })).toBe(false);
+  });
+
+  it('keeps the pipeline and gas fields a request leaves out, and clears those sent empty', () => {
+    const stored = {
+      flagged: true,
+      klipReference: null,
+      requestedOn: null,
+      plansReceivedOn: null,
+      ...PLAIN,
+      nearPipeline: true,
+      operatorsNotifiedOn: '2026-11-10',
+      operatorsAnsweredOn: '2026-11-24',
+      nearGas: true,
+    };
+    // A page opened before these fields existed sends only the first four.
+    expect(readGroundWorks({ flagged: true }, TODAY, stored)).toEqual({ ok: true, value: stored });
+    expect(
+      readGroundWorks({ flagged: true, nearGas: false, operatorsAnsweredOn: null }, TODAY, stored),
+    ).toEqual({ ok: true, value: { ...stored, nearGas: false, operatorsAnsweredOn: null } });
   });
 });
 

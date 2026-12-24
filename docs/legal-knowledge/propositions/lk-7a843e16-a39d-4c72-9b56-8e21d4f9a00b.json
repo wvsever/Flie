@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
   "kind": "obligation",
-  "title": "Driving break",
+  "title": "After 4.5 hours of driving a driver takes a break of at least 45 minutes, or 15 and then 30 minutes within that driving period (Regulation (EC) No 561/2006, Article 7)",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
   "evidence": [
@@ -24,43 +24,127 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Deze onderbreking kan worden vervangen door een onderbreking van ten minste 15 minuten gevolgd door een onderbreking van ten minste 30 minuten"
+      "quote": "Deze onderbreking kan worden vervangen door een onderbreking van ten minste 15 minuten gevolgd door een onderbreking van ten minste 30 minuten die elk zodanig tijdens de periode worden ingelast, dat aan de bepalingen van de eerste alinea wordt voldaan."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-6bbf35cc84010e87882d6657",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor een bestuurder in het ongeregeld personenvervoer kan de in de eerste alinea bedoelde onderbreking ook worden vervangen door twee onderbrekingen van ten minste 15 minuten elk, verdeeld over de in de eerste alinea bedoelde rijperiode, op een wijze die voldoet aan de bepalingen van de eerste alinea."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-6bbf35cc84010e87882d6657",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een bestuurder die deel uitmaakt van een meervoudige bemanning kan een onderbreking van 45 minuten nemen in een voertuig dat door een andere bestuurder wordt bestuurd, mits de bestuurder die de onderbreking neemt, de bestuurder die het voertuig bestuurt, niet behulpzaam is."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-d6d594c922620a5b29238f4c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "„rijperiode”: de bij elkaar opgetelde rijtijd vanaf het ogenblik dat een bestuurder begint te rijden na een rusttijd of een onderbreking, totdat hij een rusttijd neemt of een onderbreking neemt. Een rijperiode kan al dan niet onderbroken worden;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+      "passageId": "p-75afb259de943532efa038d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 5 tot 9 van Verordening 561/2006"
+    },
+    {
+      "id": "e7",
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+      "passageId": "p-75afb259de943532efa038d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn niet van toepassing op het vervoer dat wordt verricht met :"
+    },
+    {
+      "id": "e8",
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+      "passageId": "p-75afb259de943532efa038d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "f) voertuigen die worden gebruikt in verband met de rioleringsdienst, diensten ter bescherming tegen overstromingen, diensten met betrekking tot de water-, gas- of elektriciteitsvoorziening, het onderhoud van en het toezicht op wegen, de huis-aan-huisophaling en verwijdering van huishoudelijk afval, diensten van telegrafie en telefonie, radio- en televisie-uitzendingen, evenals voor de opsporing van zend- of ontvangstapparatuur voor radio en televisie;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425",
+      "passageId": "p-75afb259de943532efa038d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze vrijstelling geldt tot 31 augustus 2026."
     }
   ],
   "actor": {
-    "text": "Driver subject to the regulation",
+    "text": "Driver covered by the Regulation.",
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Take uninterrupted break or qualifying split break unless taking rest.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "After a driving period of four and a half hours the driver must take an uninterrupted break of at least 45 minutes, unless taking a rest period.",
+    "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "A driving period is the accumulated driving time from the moment the driver starts driving after a rest or a break until the next rest or break; it can be continuous or interrupted. It is not elapsed time (Article 4(q)).",
+      "evidenceIds": ["e5"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Rest or split break of at least 15 then 30 minutes; separate passenger and multi-manning provisions require review.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Split break: the 45 minutes may be replaced by a break of at least 15 minutes followed by one of at least 30 minutes, both placed within the driving period so that the first paragraph is complied with, that is, without exceeding four and a half hours of driving.",
+      "evidenceIds": ["e2", "e1"]
+    },
+    {
+      "text": "Occasional passenger transport: the break may also be replaced by two breaks of at least 15 minutes each, spread over the driving period in a way that complies with the first paragraph.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Multi-manning: a driver may take a 45-minute break in a vehicle driven by another driver, provided the driver taking the break does not assist the one driving.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "In Belgium, Articles 5 to 9 of the Regulation do not apply to the transport listed in Article 40 of the Royal Decree of 17 October 2016, points (a) to (o), each with its own limits; the exemption of point (o) (certain electric vans in a pilot project) ran only until 31 August 2026. Point (f), for example, covers vehicles used in connection with sewerage, flood protection, water, gas or electricity services and the maintenance and inspection of roads.",
+      "evidenceIds": ["e6", "e7", "e8", "e9"]
     }
   ],
   "timing": [
     {
-      "text": "After 4.5 hours of driving; at least 45 minutes.",
+      "text": "The 45-minute break follows at the latest after 4.5 hours of accumulated driving; the parts of a split break fall within that period.",
+      "evidenceIds": ["e1", "e2", "e5"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "4.5 hours of driving; 45 minutes; or at least 15 minutes and then at least 30 minutes.",
       "evidenceIds": ["e1", "e2"]
     }
   ],
-  "quantities": [],
   "limitations": [
-    "Check Articles 2–3, Belgian Article 13 derogations, AETR and later amendments; driving time is distinct from working time. https://eur-lex.europa.eu/eli/reg/2006/561/2024-12-31",
-    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+    "Not checked here: whether the vehicle and journey fall within Articles 2 and 3 of the Regulation, the AETR, and the full text of each point of Article 40 of the Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016). Driving time is distinct from working time.",
+    "Source: archived Dutch consolidation of Regulation (EC) No 561/2006 of 31 December 2024 and the archived Dutch Justel text of the Royal Decree; later amendments are not archived and stay unknown. Research proposition, not an executable compliance rule.",
+    "LR5 improvement 2026-12-23: split break tied to the driving period, driving period defined, the occasional-passenger and multi-manning rules and the Belgian Article 40 list added with quotations. Review reset because the digest changed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
-    "propositionSha256": "88069e51e0c4828517bd3661869ae6ba8b7854debcaca662d215cb6349ce9f82",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Articles 4 and 7 of Regulation (EC) No 561/2006 (consolidated to 31 December 2024); the 45-minute break after 4.5 hours of driving, or 15 then 30 minutes, is quoted as written. It applies to a company's drivers of in-scope vehicles."
-  }
+  "review": null
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-141dd9e1-aef5-4ddb-ae25-59cef321576c",
   "kind": "obligation",
   "title": "Flemish decree of 16 May 2008 on supplementary traffic regulations and the placing and cost of traffic signs, arts. 7, 8 and 10 (Codex Vlaanderen, article versions from 5 April 2009): works in progress on the public road are marked by whoever carries out the works; obstructions are marked by whoever caused them, and if that person fails the road authority does it at that person's cost; other traffic signs are placed by the authority managing the road, and the authority that placed them bears their cost",
@@ -108,6 +108,7 @@
     "Quoted from the Codex Vlaanderen copy of the Flemish decree of 16 May 2008 (source flemish-supplementary-traffic-regulations-decree-2008-05-16); the version dates are Codex's article-version dates, not dates read from the Gazette or the implementing decree.",
     "How works must be marked (signs, distances, lights, the road-works permit or signalling permit a road authority or municipality may require) is not in this decree and was not read: it is in the Highway Code, the ministerial decree on road signs and in municipal or regional rules. Whether the register entry REG-21d350fa-36ce-433c-9ee8-9e67afa27362 already covers these sources was not checked.",
     "Who 'carries out the works' when a main contractor uses a subcontractor is not stated in the quoted text; contracts usually settle it, and that was not examined.",
+    "LR5 improvement 2026-12-23: split into lk-82141ab7-c789-40fe-95bd-a9bcd96db281 (art. 8, third sentence, works in progress) and lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6 (art. 8, first two sentences, and art. 10, second sentence, obstructions) after the blind Opus reviews claude-w25-rev-a and claude-w25-rev-b of packages lp-e650922b9c3e07e9c7ce253c, lp-5bfde4cae4baa1a4d9535071 and lp-6a98f951f92a63f3366e6dcf (23 December 2026) found the record compound and arts. 7 and 10, first sentence, wrongly listed as conditions; the original text is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -118,14 +119,13 @@
       "report": "docs/legal-knowledge/research-results/p1-111-115-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8c1dde6b857f7844b73ee6775dfc5539c1683084af23b68287cdf8087dab169d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 2 to 10 of the decree of 16 May 2008 in the Codex copy (versions from 5 April 2009); who marks works and obstructions and who places signs are as stated. Corrected at the second opinion: the cost rule of art. 10 now has its quote. It applies to a company carrying out works on the public road in Flanders; how to mark them is in texts not read."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the works-marking duty (art. 8, third sentence), the obstruction-marking duty with the road-authority fallback and cost recovery (art. 8, first two sentences; art. 10, second sentence) and road-authority rules (art. 7; art. 10, first sentence) listed as conditions; blind Opus reviews claude-w25-rev-a and -b, 23 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-82141ab7-c789-40fe-95bd-a9bcd96db281",
+      "lk-b953ad9e-298a-4af9-aa90-5ae2df761bb6"
+    ]
   }
 }

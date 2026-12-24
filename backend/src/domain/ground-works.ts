@@ -40,7 +40,26 @@ export interface GroundWorksFields {
   readonly klipReference: string | null;
   readonly requestedOn: LocalDate | null;
   readonly plansReceivedOn: LocalDate | null;
+  /**
+   * Works in the protected zone of a transport pipeline, 15 m on each side (royal decree of
+   * 21 September 1988, art. 1, 6°; ADR 0090), and the days of the steps its arts. 4 and 5 name.
+   */
+  readonly nearPipeline: boolean;
+  readonly operatorsNotifiedOn: LocalDate | null;
+  readonly operatorsAnsweredOn: LocalDate | null;
+  readonly startConfirmedOn: LocalDate | null;
+  readonly findingsSignedOn: LocalDate | null;
+  /** Near a natural gas distribution pipe: the page then lists the Flemish decree's steps. */
+  readonly nearGas: boolean;
 }
+
+/** The days a record may hold for works near a transport pipeline (ADR 0090). */
+const PIPELINE_DAYS = [
+  'operatorsNotifiedOn',
+  'operatorsAnsweredOn',
+  'startConfirmedOn',
+  'findingsSignedOn',
+] as const;
 
 /** What a worker or supervisor records about one cable or pipe. */
 export interface FindingFields {
@@ -89,8 +108,15 @@ function optionalDate(value: unknown): LocalDate | null | undefined {
  * Reads the office's ground-works fields. Days are past or today in the company's time zone:
  * they record what happened, never a plan. The plans cannot arrive before they were requested.
  * The KLIP reference is kept as typed: its format is not validated (ADR 0066).
+ *
+ * The pipeline and gas fields (ADR 0090) keep their stored value when the request leaves them out,
+ * so a page still open from before they existed does not clear them.
  */
-export function readGroundWorks(body: Body, today: LocalDate): Read<GroundWorksFields> {
+export function readGroundWorks(
+  body: Body,
+  today: LocalDate,
+  current: GroundWorksFields | null = null,
+): Read<GroundWorksFields> {
   const flagged = body['flagged'];
   if (typeof flagged !== 'boolean') return refuse('flagged', 'boolean');
   const klipReference = optionalText(body['klipReference'], KLIP_REFERENCE_MAX);
@@ -105,7 +131,41 @@ export function readGroundWorks(body: Body, today: LocalDate): Read<GroundWorksF
     return refuse('plansReceivedOn', 'future');
   if (requestedOn !== null && plansReceivedOn !== null && plansReceivedOn < requestedOn)
     return refuse('plansReceivedOn', 'before-request');
-  return { ok: true, value: { flagged, klipReference, requestedOn, plansReceivedOn } };
+
+  const nearPipeline = body['nearPipeline'] ?? current?.nearPipeline ?? false;
+  if (typeof nearPipeline !== 'boolean') return refuse('nearPipeline', 'boolean');
+  const nearGas = body['nearGas'] ?? current?.nearGas ?? false;
+  if (typeof nearGas !== 'boolean') return refuse('nearGas', 'boolean');
+  const days: Record<(typeof PIPELINE_DAYS)[number], LocalDate | null> = {
+    operatorsNotifiedOn: null,
+    operatorsAnsweredOn: null,
+    startConfirmedOn: null,
+    findingsSignedOn: null,
+  };
+  for (const field of PIPELINE_DAYS) {
+    const day = body[field] === undefined ? (current?.[field] ?? null) : optionalDate(body[field]);
+    if (day === undefined) return refuse(field, 'date');
+    if (day !== null && day > today) return refuse(field, 'future');
+    days[field] = day;
+  }
+  if (
+    days.operatorsNotifiedOn !== null &&
+    days.operatorsAnsweredOn !== null &&
+    days.operatorsAnsweredOn < days.operatorsNotifiedOn
+  )
+    return refuse('operatorsAnsweredOn', 'before-notice');
+  return {
+    ok: true,
+    value: {
+      flagged,
+      klipReference,
+      requestedOn,
+      plansReceivedOn,
+      nearPipeline,
+      ...days,
+      nearGas,
+    },
+  };
 }
 
 export function isInstallation(value: unknown): value is Installation {
@@ -176,6 +236,9 @@ export function sameGroundWorks(stored: GroundWorksFields, fields: GroundWorksFi
     stored.flagged === fields.flagged &&
     stored.klipReference === fields.klipReference &&
     stored.requestedOn === fields.requestedOn &&
-    stored.plansReceivedOn === fields.plansReceivedOn
+    stored.plansReceivedOn === fields.plansReceivedOn &&
+    stored.nearPipeline === fields.nearPipeline &&
+    stored.nearGas === fields.nearGas &&
+    PIPELINE_DAYS.every((field) => stored[field] === fields[field])
   );
 }

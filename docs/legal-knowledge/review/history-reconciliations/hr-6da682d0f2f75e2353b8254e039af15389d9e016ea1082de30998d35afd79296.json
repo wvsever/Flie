@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-9c71a8687ea77a0f3c68a71952c09a64ef2fc675590fabdf5a8a4e2424bb89b6",
+        "assessmentSha256": "9c71a8687ea77a0f3c68a71952c09a64ef2fc675590fabdf5a8a4e2424bb89b6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json"
+      },
+      {
+        "assessmentId": "qa-9f262b14b6b1b9a15d5cb2b5841592145ab9d972e52dd6ba63af808dc63c1641",
+        "assessmentSha256": "9f262b14b6b1b9a15d5cb2b5841592145ab9d972e52dd6ba63af808dc63c1641",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json"
+      },
+      {
+        "assessmentId": "qa-bbeb59910ba23e2830dff4fdcb24d4bf93508cff2776294288b4d16dd7753b81",
+        "assessmentSha256": "bbeb59910ba23e2830dff4fdcb24d4bf93508cff2776294288b4d16dd7753b81",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "737d08556f8222b968b9790c20665d54c57597d38c00cb50e6f921003aebf785",
+    "propositionId": "lk-aa7b0e32-5622-4c61-a901-a426bfdec103",
+    "results": [
+      {
+        "completedAt": "2026-12-19T12:33:23Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "e2baa3eda44c8f26c107d1f4e8834d1a972b8f49a87283a879f9847846abc997",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json",
+        "resultSha256": "349b6b3c738d4ea58961fb253d5fe8cd8b33dbd997a04044e2454e6c382952de",
+        "reviewerSession": "gpt62-20261218-lr7c-reach-sds"
+      },
+      {
+        "completedAt": "2026-12-16T06:55:31Z",
+        "disposition": "CORRECT",
+        "itemSha256": "6a150d597faac9ede6a362b5f8283fe6f1eb8d30a636af42d97c810ee73af1cc",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json",
+        "resultSha256": "3154f4fa215974c52aec63f512d3aa8cd332e70d82506e6f5601bcb90a975238",
+        "reviewerSession": "chatgpt-lr7-p3-unknown-20261216-a"
+      },
+      {
+        "completedAt": "2026-12-17T16:43:31.390Z",
+        "disposition": "REJECT",
+        "itemSha256": "a2312f65e16ed7cf403307666a99b64d8fb1c60eea7cae168c84d32211f5908f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json",
+        "resultSha256": "beb461771427687dde525567412461a6096341970e80ce534130212931ebc987",
+        "reviewerSession": "chatgpt-20261217-reach-a2"
+      }
+    ],
+    "sourceDigests": {
+      "eu-reach-regulation-1907-2006": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  },
+  "packageId": "lp-8e970b306ebdc81802cc6025",
+  "fence": 1100,
+  "reviewerSession": "claude-20261223-lr7c-rec",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-23",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["SCOPE", "MATERIALITY", "REMEDIATION_STRATEGY"],
+  "scope": "REACH Annex XVII, Appendix 7, points 3 and 4, in the consolidation of 22 June 2026: labelling of unpackaged articles that contain asbestos. Entry 6 on whether such articles may be supplied at all, and Belgian asbestos rules, are not assessed.",
+  "conclusion": "All three reviews find the same omission, and point 4 confirms it: where a label, a tag or direct printing cannot reasonably be used, for example because of small size, unsuitable nature or technical difficulty, a notice with the particulars of point 3.1 may be used instead. The record names this alternative only in its limitations. Point 3.3 has a separate rule for articles taken out of plastic packaging. CORRECT would add the alternative, INCOMPLETE keeps the record open for it, and REJECT keeps the earlier rejection for the same reason. All three also say that labelling does not make the supply of asbestos lawful, which matches the caution in the actor field. The labels differ in remedy only. This explains the recorded disagreement only. All material findings, the REJECTED status and the retrieval restriction stay as they are; no finding is closed and nothing is approved, promoted or attested as to time.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-1082c374259cc4b4bb6be91a-INITIAL_REVIEW-gpt62-20261218-lr7c-reach-sds.json": "INCOMPLETE because the alternatives leave out the notice and its content. Point 4 refers to the particulars of point 3.1.",
+    "docs/legal-knowledge/review/results/lp-22e731e775f844319bd1525a-INITIAL_REVIEW-chatgpt-lr7-p3-unknown-20261216-a.json": "CORRECT for the missing notice, with the rule for packaged units kept apart. Points 3.3 and 4 confirm this.",
+    "docs/legal-knowledge/review/results/lp-d43904eb8240877bda4f4c03-INITIAL_REVIEW-chatgpt-20261217-reach-a2.json": "REJECT because only three marking routes are listed. Point 4 indeed gives the notice as a fourth, conditional route."
+  },
+  "evidence": [
+    {
+      "passageId": "p-6d2ed8c1b0b2e833933b0abf",
+      "passageSha256": "42788fbfe599dbdb893f4c27ad58dd356baf42a9d1fffde3c3bbd282074ca117",
+      "provision": "REACH Annex XVII, Appendix 7, points 3 to 5",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "versionId": ""
+    }
+  ],
+  "blockers": []
+}

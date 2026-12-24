@@ -19,6 +19,7 @@ import {
 } from '../domain/site-permits';
 import type { LocalDate } from '../domain/dates';
 import { hasPermission } from '../domain/roles';
+import type { SiteRegion } from '../domain/sites';
 import type { MailFailure } from './mail-ports';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
@@ -176,6 +177,9 @@ export async function listSitePermits(
   return ok({ permits, reminderDays: settings.reminderDays });
 }
 
+/** With the site's recorded region, from which the phone picks the line on signs (ADR 0036). */
+export type CrewPermitView = CrewSitePermit & { readonly region: SiteRegion | null };
+
 /**
  * The permits of the sites the signed-in member is assigned to today, as the crew reads them on
  * Today (ADR 0036 amendment of 5 December 2026): kind, reference, dates and conditions of each
@@ -187,7 +191,7 @@ export async function listMySitePermits(
   deps: SitePermitDeps,
   actor: Actor | null,
   worksiteId: string | null,
-): Promise<Result<{ readonly date: string; readonly permits: CrewSitePermit[] }>> {
+): Promise<Result<{ readonly date: string; readonly permits: CrewPermitView[] }>> {
   if (worksiteId !== null && !UUID.test(worksiteId))
     return fail({ kind: 'invalid', field: 'worksiteId', reason: 'uuid' });
   const day = await myDay(deps, actor);
@@ -195,8 +199,19 @@ export async function listMySitePermits(
   const sites = [...new Set(day.value.assignments.map((assignment) => assignment.worksite.id))];
   if (worksiteId !== null && !sites.includes(worksiteId)) return fail({ kind: 'not-found' });
   const scope = worksiteId === null ? sites : [worksiteId];
-  const permits = scope.length === 0 ? [] : await deps.permits.list(scope);
-  return ok({ date: day.value.date, permits: crewPermits(permits, day.value.date) });
+  if (scope.length === 0) return ok({ date: day.value.date, permits: [] });
+  const [permits, worksites] = await Promise.all([
+    deps.permits.list(scope),
+    deps.store.listWorksites(scope),
+  ]);
+  const regions = new Map(worksites.map((site) => [site.id, site.region ?? null]));
+  return ok({
+    date: day.value.date,
+    permits: crewPermits(permits, day.value.date).map((permit) => ({
+      ...permit,
+      region: regions.get(permit.worksiteId) ?? null,
+    })),
+  });
 }
 
 /** Records a permit; the id is chosen by the browser, so the same request again returns it. */
