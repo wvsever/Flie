@@ -1,0 +1,131 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T22:18:42Z",
+  "executorCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+  "requestCommit": "6d0a3ad85b36c01970345a69060f139e1dbd7230",
+  "resourceUsage": {
+   "processCpuNanoseconds": 6665330931,
+   "processPeakRssBytes": 860127232,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 6665331342,
+   "waitedChildCpuNanoseconds": 1218740000,
+   "waitedChildPeakRssBytes": 860127232
+  },
+  "runAttempt": "1",
+  "runId": "51676882471",
+  "startedAt": "2026-12-24T22:18:33Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-a5445a1a-7b78-4dee-9744-ae65ff139fc9",
+ "requestSha256": "443f9236a31bb94f65d71984d5c147ad4e663e759e54db773093eaec922797c4",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1d48504a20ef398b9bb3c4184d9c4225968518545c304dafe3eb6060ee3d28fe",
+   "digestVersion": "2",
+   "executorCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+   "mainCommit": "f8fae55dc4b5e1ab4a34c90a234d23782309fc53",
+   "propositionDigests": {
+    "lk-fa4c9d7f-7eb7-4b5d-b7dc-4ef9e22e5967": "8bf8183f3977c5f3849ff92c9524fa6109f6d8ce1997c7b336649cc571263741"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "af7bc6ded79324a6cbc7205a18b4b3f7e3c1176e364fb108694b9de930ac71a2",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 53460f639680; main is f8fae55dc4b5",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "016d71326b9cf9a4e080bd35b250fc6728d04256346deab47e903216f7f1f59b",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 016d71326b9c; this record has 8bf8183f3977",
+      "propositionId": "lk-fa4c9d7f-7eb7-4b5d-b7dc-4ef9e22e5967",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8bf8183f3977c5f3849ff92c9524fa6109f6d8ce1997c7b336649cc571263741",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-56b8fb716d110f804377e155",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c5c5255fe54fb54356153af5",
+      "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-56b8fb716d110f804377e155",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-70e9d5bce4b787b270be14a3",
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fa4c9d7f-7eb7-4b5d-b7dc-4ef9e22e5967",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
