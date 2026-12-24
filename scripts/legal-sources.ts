@@ -13134,6 +13134,17 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '1e454c8bdea420fca1dade185047c3d645cef6a18d1fca72bf663a846b326deb',
   },
+  {
+    id: 'flemish-energy-amending-decree-2021-12-17-codex',
+    title:
+      'Flemish decree of 17 December 2021 amending the Energiedecreet of 8 May 2009, Codex document 1036627: arts. 1 to 24 as shown on 24 December 2026; quantities missing in point 2.7.9 of art. 23; art. 24 in its version of 8 January 2023',
+    url: 'https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1036627',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',

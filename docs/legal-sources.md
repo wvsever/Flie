@@ -3108,3 +3108,11 @@ Original acquisition: [Actions run 51356803087](https://github.com/wvsever/Flie/
 | File id | Source | How | Authority | Status | Bytes | SHA-256 |
 |---|---|---|---|---|---|---|
 | `be-2022015445-justel-nl` | [Royal decree of 10 July 2022 inserting chapter 7.22 in Book 1 and amending Books 1 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2022015445, Dutch Justel copy: arts. 1 to 5 and annex, without figures 7.17 to 7.20](https://www.ejustice.just.fgov.be/eli/besluit/2022/07/10/2022015445/justel) | browser | LEGISLATION | VERIFIED | 58375 | `1e454c8bdea420fca1dade185047c3d645cef6a18d1fca72bf663a846b326deb` |
+
+## Reviewed acquisition batch 2026-12-24 (run 51533198977)
+
+Original acquisition: [Actions run 51533198977](https://github.com/wvsever/Flie/actions/runs/51533198977). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `flemish-energy-amending-decree-2021-12-17-codex` | [Flemish decree of 17 December 2021 amending the Energiedecreet of 8 May 2009, Codex document 1036627: arts. 1 to 24 as shown on 24 December 2026; quantities missing in point 2.7.9 of art. 23; art. 24 in its version of 8 January 2023](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1036627) | browser | LEGISLATION | VERIFIED | 77769 | `dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499` |
