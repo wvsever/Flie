@@ -65,6 +65,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Les articles 12 à 25, 29 à 42, 45 à 49, 2° et 50 à 51 entrent en vigueurle 1er avril 2018"
+    },
+    {
+      "id": "e7",
+      "sourceId": "walloon-road-works-decree-2009",
+      "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b",
+      "passageId": "p-43815c8fc0ebb159aa223641",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4° la durée et la période d'exécution (...) du chantier;"
+    },
+    {
+      "id": "e8",
+      "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+      "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+      "passageId": "p-0cdec41727889c356f7b3ec2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° Les motifs parmi ceux visés à l'article 17 justifiant que le recours au dossier simplifié"
+    },
+    {
+      "id": "e9",
+      "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+      "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070",
+      "passageId": "p-0cdec41727889c356f7b3ec2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "le ou les plan(s) à l'échelle 1/500 E ou à l'échelle convenue avec le gestionnaire"
     }
   ],
   "actor": {
@@ -73,12 +103,16 @@
   },
   "action": {
     "text": "Draw up the simplified application file with at least the listed information.",
-    "evidenceIds": ["e1", "e3", "e4", "e5"]
+    "evidenceIds": ["e1", "e3", "e4", "e5", "e7"]
   },
   "conditions": [
     {
       "text": "Applies when the coordination request brought no reply or only negative replies, or when the site is not subject to coordination.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Art. 9 of the technical regulation of 20 March 2015 asks for more on its form, among other things the ground of art. 17 for using the simplified file and plans at 1/500 or a scale agreed with the manager.",
+      "evidenceIds": ["e8", "e9"]
     }
   ],
   "exceptions": [],
@@ -90,10 +124,11 @@
   ],
   "quantities": [],
   "limitations": [
-    "The file must also follow the code of good practice agreed with the Commission; the Commission's regulation may require more than the minimum.",
+    "The file must also follow the code of good practice agreed with the Commission, which was not read. Art. 9 of the Commission's regulation requires more than the statutory minimum; only its main additions are recorded. Works exempt from authorisation need no such file (lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358).",
     "Read in the archived French text of Wallex, a consolidation whose current version Wallex shows in force from 1 January 2021. It is not the Official Gazette, contains typing slips and marks removed words with \"(...)\"; later amendments and the original wording were not checked.",
     "Works exempt from programming, coordination or authorisation are listed in the technical regulation of 20 March 2015, which has its own records; whether a given site is exempt was not assessed. Flie does not use the Walloon exchange platform; this is a reminder, not a filing.",
     "Art. 52 (as amended by the decrees of 21 December 2016 and 30 November 2017) sets the entry into force at 1 April 2018; inline Wallex notes at some articles still say 1 December 2017. The later text of art. 52 is followed.",
+    "LR5 improvement 2026-12-24: item 4° quoted; the additional content of art. 9 of the regulation was looked up and added.",
     "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
   ],
   "legalValidity": {
@@ -109,5 +144,18 @@
     },
     "verifiedOn": "2026-12-24"
   },
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-24",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "34742e3a3a9698c5f7d4d50d7faa2e891ada442cb8c779a8bc2544ebe6dbc5c1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Both triggers are alternatives, as in the text, and the five items are complete.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-walloon-road-20261224-b",
+    "reviewedAt": "2026-12-24T18:26:52Z",
+    "result": "docs/legal-knowledge/review/results/lp-b5dd68d66a6e43e3cd75eea4-FINAL_REVIEW-run-opus-walloon-road-20261224-b.json"
+  }
 }

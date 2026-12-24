@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d59e1b6eafbbb1309f891465",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-walloon-road-improver-20261224-3",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f016edc22009636497a5b850a5ae62c98ffde0dd",
+  "startedAt": "2026-12-24T18:32:47Z",
+  "completedAt": "2026-12-24T18:33:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "walloon-road-works-decree-2009",
+      "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b"
+    },
+    {
+      "sourceId": "walloon-site-coordination-rules-decree-2015-07-16-fr",
+      "sourceSha256": "4f0d16b4b36eb8018519b7b777897567c96fdffc76658435d3e1b1358b73b070"
+    }
+  ],
+  "assigned": ["lk-524b45f3-15a3-4da1-860f-6085edc46408"],
+  "items": [
+    {
+      "propositionId": "lk-524b45f3-15a3-4da1-860f-6085edc46408",
+      "inputSha256": "eadb4941df2dcf221f03204f5c412f655184f61c428a8b01762985735092db3f",
+      "outputSha256": "6497593829e24977daff4bd1329dbabf23e54810ae106ab0c4515c2659a2e347",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-opus-walloon-road-20261224-c f1] The record states the duty and its fifteen-day deadline without the condition that somebody else wants to coordinate. Under art. 17, first paragraph, an applicant who receives no reply or only negative replies, or whose site is not subject to coordination, draws up a simplified file; art. 20, second paragraph, has that file sent directly to the manager; art. 1, 8°, ties the pilot coordinator to several persons announcing a site at the same place. Read together, the meeting and the pilot coordinator presuppose at least one positive reply, although art. 15 does not say so itself. As written, the record would announce a meeting deadline in the frequent case where nobody replies positively.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: \"Where the request brought no reply or only negative replies, or the site is not subject to coordination, art. 17 provides for a simplified file instead; the meeting therefore concerns the case of at least one positive reply (reading of arts. 1, 8°, 15, 17 and 20 together; art. 15 does not say it expressly)\". Cite p-43815c8fc0ebb159aa223641 (art. 17), reflect it in the title and link lk-dd2de094-6e1f-4553-b95c-f8b30ba3d684.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The relation to art. 17 was added as a combined reading of both articles, the agenda of § 2 is now given as the text words it (\"il est notamment prévu de\"), and the invitees and the exchange of plans were added. The appointment under § 3 stays in this record because it takes place at the meeting and sets no separate deadline.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-opus-walloon-road-20261224-c f2] Three steps with different actors are combined: the applicant calls the meeting (§ 1), those present appoint the pilot coordinator by agreement with the applicant as fallback (§ 3), and the pilot coordinator draws up the agreement (§ 2 with art. 7 of the regulation). The actor field names only the applicant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e8"],
+          "proposedCorrection": "Split § 3 (appointment and fallback) into its own record, to which the art. 16 record can then point, or state in the limitations why the course of one meeting is kept together and who acts in each step.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted after reading the archived text. The relation to art. 17 was added as a combined reading of both articles, the agenda of § 2 is now given as the text words it (\"il est notamment prévu de\"), and the invitees and the exchange of plans were added. The appointment under § 3 stays in this record because it takes place at the meeting and sets no separate deadline.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus run-opus-walloon-road-20261224-c f3] \"The meeting settles the works, their order, plans and an agreement\" is stronger than § 2, under which the meeting notably provides for presenting the works and their order, exchanging preliminary plans and drawing up an agreement. The plans have no quoted evidence, and who must be invited (the art. 8 persons and the managers) is missing from action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Title: \"at the meeting the works and their order are presented, preliminary plans exchanged and an agreement drawn up\"; quote \"échanger les plans d'avant-projet\" and add the invitees to the action.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted after reading the archived text. The relation to art. 17 was added as a combined reading of both articles, the agenda of § 2 is now given as the text words it (\"il est notamment prévu de\"), and the invitees and the exchange of plans were added. The appointment under § 3 stays in this record because it takes place at the meeting and sets no separate deadline.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d557be8766d1c3a75a0ff3be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e0c850813dd9e7db861392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34731178fb78d8a50bd4d55c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-212eee2cde0f322f2fbae593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43815c8fc0ebb159aa223641",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session is also the session that authored the records; it reviewed nothing and attests nothing. The changed records need a fresh independent review. No claim was taken in the shared ledger."
+}
