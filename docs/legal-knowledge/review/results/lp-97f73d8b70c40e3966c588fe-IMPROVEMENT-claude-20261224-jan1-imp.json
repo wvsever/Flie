@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-97f73d8b70c40e3966c588fe",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+  "startedAt": "2026-12-24T15:30:17Z",
+  "completedAt": "2026-12-24T15:30:17Z",
+  "assigned": [
+    "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8",
+    "lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2",
+    "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+    "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+    "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+    "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05cd329e-7be4-4b26-9270-fd7fa188f5c8",
+      "inputSha256": "cfb0a2d92fff88c99e9653bdf6ac34f5855a5d240aeec8ed5f26d74f03c1f0ac",
+      "outputSha256": "0d9112e9253e316a8620f5b4901975fce5d668506bde314bd66fbde4c18927ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The definition of business waste was replaced: waste that is not household waste, or waste assimilated to business waste. The record used the ended definition and called the new one unverified.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "New definition and that of household waste (art. 3 § 1, 17°) quoted; the earlier one stands in the timing. Art. 24 is unchanged.",
+          "resolutionEvidence": [
+            "p-c17e9e526683a8244f54b223",
+            "p-cbee5d0b470d7ad0c6786e94",
+            "p-4fa87de79017ab7112f3c488",
+            "p-38fbca2c18b9de426f196c14",
+            "p-f19688f55ac9ae3be07f92a3",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record said that the amending decree or the version from 24 December 2026 was not archived or not verified; both are now archived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The remarks were replaced by the archived sources, and the start date is evidenced.",
+          "resolutionEvidence": [
+            "p-c17e9e526683a8244f54b223",
+            "p-cbee5d0b470d7ad0c6786e94",
+            "p-4fa87de79017ab7112f3c488",
+            "p-38fbca2c18b9de426f196c14",
+            "p-f19688f55ac9ae3be07f92a3",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c17e9e526683a8244f54b223",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbee5d0b470d7ad0c6786e94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fa87de79017ab7112f3c488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f19688f55ac9ae3be07f92a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0fb8a869-d529-4dba-bebd-14ad2d9e35d2",
+      "inputSha256": "a6b4287727b4c7983f513996210127e2e9a5a605905a557952a652f6e2e8edc2",
+      "outputSha256": "e5f45bd5abc4643d7d8aea71587e1aec97d0052c0e44ea3a8bdaece9b5288ae9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The new sentence drops the words on an electronic or non-electronic form and refers directly to Regulation (EU) 2024/1157. The record still told the reader that a paper form is allowed by the decree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "New wording stated; the limitations point to the digital form required by VLAREMA art. 6.1.1.2.",
+          "resolutionEvidence": [
+            "p-10a64b42c44712b137b4e93c",
+            "p-4fa87de79017ab7112f3c488",
+            "p-b0359583b6644b44de92a93e",
+            "p-a78e2701c43b894d5a50e105",
+            "p-1b1732a9c5966f94c7547bf9",
+            "p-ba330ee0083f0ea50f49018a",
+            "p-2b8dbfcdf144d20b70c6bd34",
+            "p-a1a71df55357a89925d1e520"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title said that references are read as the new regulation from 21 May 2026, while the quoted art. 85(2) keeps the old one applicable up to and including that day, with exceptions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed from the title; the timing keeps the quoted dates for earlier transports.",
+          "resolutionEvidence": [
+            "p-10a64b42c44712b137b4e93c",
+            "p-4fa87de79017ab7112f3c488",
+            "p-b0359583b6644b44de92a93e",
+            "p-a78e2701c43b894d5a50e105",
+            "p-1b1732a9c5966f94c7547bf9",
+            "p-ba330ee0083f0ea50f49018a",
+            "p-2b8dbfcdf144d20b70c6bd34",
+            "p-a1a71df55357a89925d1e520"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "No legal validity was recorded.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-10a64b42c44712b137b4e93c",
+            "p-4fa87de79017ab7112f3c488",
+            "p-b0359583b6644b44de92a93e",
+            "p-a78e2701c43b894d5a50e105",
+            "p-1b1732a9c5966f94c7547bf9",
+            "p-ba330ee0083f0ea50f49018a",
+            "p-2b8dbfcdf144d20b70c6bd34",
+            "p-a1a71df55357a89925d1e520"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10a64b42c44712b137b4e93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fa87de79017ab7112f3c488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0359583b6644b44de92a93e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78e2701c43b894d5a50e105",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1732a9c5966f94c7547bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba330ee0083f0ea50f49018a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1a71df55357a89925d1e520",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+      "inputSha256": "44aca3ab8e96f06e5a685646ffc5b29a3ba24e9ec17ee0a1bcb137065fc9e6bd",
+      "outputSha256": "dca2d82df72c74275ea0d4fa688be4fe23d1fc7be7ae950afe06bfcd54f5f12a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "From 24 December 2026 the owner must report all asbestos-containing materials it knows or should know of, not only enclosed or covered ones, also for an adapted inventory. The record stated the narrower duty.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Now states art. 33/10 § 3, second paragraph, as replaced by art. 18, 4°; the earlier wording stands in the timing.",
+          "resolutionEvidence": [
+            "p-dc9968e1f6c4cfd544b475b3",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The new duty to give the expert the information and documents the expert asks for was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with a quotation (art. 18, 4°, c)).",
+          "resolutionEvidence": [
+            "p-dc9968e1f6c4cfd544b475b3",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record said that the amending decree or the version from 24 December 2026 was not archived or not verified; both are now archived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The remarks were replaced by the archived sources, and the start date is evidenced.",
+          "resolutionEvidence": [
+            "p-dc9968e1f6c4cfd544b475b3",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc9968e1f6c4cfd544b475b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "inputSha256": "d9767ca1249f85da5ef9f6d63bc532bad760f66c8ec767df6a86241ceb953880",
+      "outputSha256": "226d1230d551d441e6011ae4ad79e208839463dfa84b945806b147a79f11c8f8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 13 § 1 as replaced no longer names processors subject to notification under art. 11, so the record put a duty on them that the decree itself no longer contains.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor and title corrected; the earlier wording stands in the timing.",
+          "resolutionEvidence": [
+            "p-a9ccdf76dc8609193a29c185",
+            "p-6e0b408765cfe8e106438e83",
+            "p-04f20c945ad897c1ab36b9f4",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The new power to add other actors that manage waste or materials was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added as a delegation.",
+          "resolutionEvidence": [
+            "p-a9ccdf76dc8609193a29c185",
+            "p-6e0b408765cfe8e106438e83",
+            "p-04f20c945ad897c1ab36b9f4",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "No legal validity was recorded and a limitation said that art. 13 was unchanged.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Validity added; the remark was replaced.",
+          "resolutionEvidence": [
+            "p-a9ccdf76dc8609193a29c185",
+            "p-6e0b408765cfe8e106438e83",
+            "p-04f20c945ad897c1ab36b9f4",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9ccdf76dc8609193a29c185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e0b408765cfe8e106438e83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04f20c945ad897c1ab36b9f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-ada25ef4-a08f-494c-80dc-be2e32dcc419",
+      "inputSha256": "9dedacabd512ec6697d995948b879ce1fdf24136ba0446536d5f84a678685a52",
+      "outputSha256": "d6dc60a4b9567a3f0edcaaf6fa73916f13ea8cebea0645fb76f252f70069ef86",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Suspected materials are defined from 24 December 2026 by an auditory and/or visual examination instead of an assessment with the naked eye.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "New definition quoted; the earlier one stands in the timing. The duty in art. 12 § 4 is unchanged.",
+          "resolutionEvidence": [
+            "p-d7afe44f5186c33167ec0904",
+            "p-cbee5d0b470d7ad0c6786e94",
+            "p-4fa87de79017ab7112f3c488",
+            "p-38fbca2c18b9de426f196c14",
+            "p-f19688f55ac9ae3be07f92a3",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title listed prior knowledge and visual assessment as separate grounds; the text requires both together, or sampling and analysis.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title corrected.",
+          "resolutionEvidence": [
+            "p-d7afe44f5186c33167ec0904",
+            "p-cbee5d0b470d7ad0c6786e94",
+            "p-4fa87de79017ab7112f3c488",
+            "p-38fbca2c18b9de426f196c14",
+            "p-f19688f55ac9ae3be07f92a3",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record said that the amending decree or the version from 24 December 2026 was not archived or not verified; both are now archived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The remarks were replaced by the archived sources, and the start date is evidenced.",
+          "resolutionEvidence": [
+            "p-d7afe44f5186c33167ec0904",
+            "p-cbee5d0b470d7ad0c6786e94",
+            "p-4fa87de79017ab7112f3c488",
+            "p-38fbca2c18b9de426f196c14",
+            "p-f19688f55ac9ae3be07f92a3",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7afe44f5186c33167ec0904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbee5d0b470d7ad0c6786e94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fa87de79017ab7112f3c488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f19688f55ac9ae3be07f92a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+      "inputSha256": "8a118fa2177129916dd21f8548b707fe4437645e74ac570e024e6e0eb1e7f4d4",
+      "outputSha256": "0c663984ec28fa413f1ffaf68a1c85568f503db48773491dd0dcb780c421ff9e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "From 24 December 2026 the expert and protocol rule also covers the adapted asbestos inventory.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Decree evidence moved to the version of 24 December 2026.",
+          "resolutionEvidence": [
+            "p-dc9968e1f6c4cfd544b475b3",
+            "p-d2d1d5fdab6c3f678c631456",
+            "p-b6afa4bd3bca577e25da6973",
+            "p-a0e3db796a68e2c8976f5bc4",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The decree now lets the Government open the internal-adviser route for the adapted inventory too, but archived VLAREMA art. 5.4.11 names only the asbestos inventory.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated in the exception and the limitations, without extending the route.",
+          "resolutionEvidence": [
+            "p-dc9968e1f6c4cfd544b475b3",
+            "p-d2d1d5fdab6c3f678c631456",
+            "p-b6afa4bd3bca577e25da6973",
+            "p-a0e3db796a68e2c8976f5bc4",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The certification requirement of art. 33/16 was noted as not read.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Read and added: independent, certified expert; OVAM certified by operation of law.",
+          "resolutionEvidence": [
+            "p-dc9968e1f6c4cfd544b475b3",
+            "p-d2d1d5fdab6c3f678c631456",
+            "p-b6afa4bd3bca577e25da6973",
+            "p-a0e3db796a68e2c8976f5bc4",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record said that the amending decree or the version from 24 December 2026 was not archived or not verified; both are now archived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The remarks were replaced by the archived sources, and the start date is evidenced.",
+          "resolutionEvidence": [
+            "p-dc9968e1f6c4cfd544b475b3",
+            "p-d2d1d5fdab6c3f678c631456",
+            "p-b6afa4bd3bca577e25da6973",
+            "p-a0e3db796a68e2c8976f5bc4",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc9968e1f6c4cfd544b475b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d1d5fdab6c3f678c631456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e3db796a68e2c8976f5bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b",
+      "inputSha256": "3b24c786e12389d8320571ca0d43fe471ac318cd7de325ca03a1c28fdaa22318",
+      "outputSha256": "8120c4ddcf894ceeb3fda0529612527bd35a7d49b0f1aa5ffb8e13e3113836a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The definition of an accessible construction was replaced: a roof, roof frame and/or ceiling on at least one support, and 1.75 m high, instead of a carried roof under which a person can normally stand or walk.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "New definition quoted from art. 3 § 2, 9°; the earlier one stands in the timing.",
+          "resolutionEvidence": [
+            "p-d2d1d5fdab6c3f678c631456",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-20488a47ae988cacdc628ca9",
+            "p-f19688f55ac9ae3be07f92a3",
+            "p-1eb2f0f50b5a16dd797118bd",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The access duty now also serves the adapted asbestos inventory.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with its definition.",
+          "resolutionEvidence": [
+            "p-d2d1d5fdab6c3f678c631456",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-20488a47ae988cacdc628ca9",
+            "p-f19688f55ac9ae3be07f92a3",
+            "p-1eb2f0f50b5a16dd797118bd",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record said that the amending decree or the version from 24 December 2026 was not archived or not verified; both are now archived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The remarks were replaced by the archived sources, and the start date is evidenced.",
+          "resolutionEvidence": [
+            "p-d2d1d5fdab6c3f678c631456",
+            "p-e8e9d8cd4901610bc8cb7e80",
+            "p-fa87a2e3a8a254c5de7f7920",
+            "p-03d61f300d5f95510b8f16e5",
+            "p-20488a47ae988cacdc628ca9",
+            "p-f19688f55ac9ae3be07f92a3",
+            "p-1eb2f0f50b5a16dd797118bd",
+            "p-0f83104748e77a4ed4e04758",
+            "p-2b8dbfcdf144d20b70c6bd34"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2d1d5fdab6c3f678c631456",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e9d8cd4901610bc8cb7e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa87a2e3a8a254c5de7f7920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f19688f55ac9ae3be07f92a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eb2f0f50b5a16dd797118bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f83104748e77a4ed4e04758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8dbfcdf144d20b70c6bd34",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-6d3cc36e-14e2-4a1c-a02e-a4194b0db3db and validate.history fr-7d5d3390-cf67-4cb4-aaf4-3582cfc9491f",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}

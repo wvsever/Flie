@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8",
+  "kind": "prohibition",
+  "title": "Ghent NINF regulation, art. 66, § 2, second paragraph, first sentence (chapter III): if the holder of the annual authorisation cannot meet the aforementioned terms for any reason, the planned occupation may go ahead only with the competent service's prior consent by e-mail",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-a40fdfe94250776da4819ed5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien de houder van de jaartoelating voormelde termijnen om welke reden dan ook niet kan\nnaleven, kan de geplande inname enkel doorgaan met voorafgaande toestemming per mail van de\nbevoegde dienst."
+    }
+  ],
+  "actor": {
+    "text": "The holder of an annual authorisation.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Does not let the planned occupation go ahead without the competent service's prior consent by e-mail.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The holder cannot meet the aforementioned terms, for whatever reason.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The consent must be given before the occupation (voorafgaande toestemming).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1…21d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+    "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+    "'The aforementioned terms' (voormelde termijnen) refers to the terms of the first paragraph of art. 66, § 2, recorded in lk-2f038ede-36d4-4e02-af32-f5804280a7f0 and lk-592c9ff4-aa09-48a7-acd0-d3d67ee51c08; which of them a given case concerns was not analysed further.",
+    "LR5 improvement 2026-12-24: split from lk-667bf021-c292-4914-8aaa-ac74f96982d0, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined four separately amendable rules of art. 66, § 2, first and second paragraphs (planned-use notification, urgent-works registration, prior e-mail consent when the terms cannot be met, report of a portal failure) with different triggers or actors; this record states one of them. The original keeps its text and history."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound record, from the same archived text."
+    }
+  ]
+}

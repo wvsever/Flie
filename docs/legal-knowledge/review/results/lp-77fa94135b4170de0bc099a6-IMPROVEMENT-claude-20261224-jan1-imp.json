@@ -1,0 +1,559 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-77fa94135b4170de0bc099a6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+  "startedAt": "2026-12-24T15:30:17Z",
+  "completedAt": "2026-12-24T15:30:17Z",
+  "assigned": [
+    "lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6",
+    "lk-70462f28-ab91-41af-a1cb-c044a60bae0c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6",
+      "inputSha256": "d00af95d6bd7d641a931e5a21019517eb37d50f83af4eac208c7cea2c736190e",
+      "outputSha256": "5bd46cd80a056d76d23d03789ce68bcbb0119fc157a92967fcf77b2fbe1b81b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The 2023 route by efficient district heating rests on a reference to art. 1.1.1, § 2, 32°/1, a) to c). From 7 January 2027 the article states the criteria itself and that definition gets another content (75% CHP heat accepted until the end of 2027), so the old reference would mislead.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both wordings quoted, criteria written out, warning against the new definition added in timing. Same content, so no split.",
+          "resolutionEvidence": [
+            "p-423535d35efda6188f7b01cc",
+            "p-3100e3aa44fd8ec53098f51f",
+            "p-84e4548cca83777be08e28b2",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893",
+            "p-38eca9b867f1017137a04d5a",
+            "p-b86ba39bec7667f1b17f483d",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-974534895b6a2ab570e698d5",
+            "p-16488804c1df152158ee3dab",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record did not say which system conditions of art. 9.1.12/2 are switched off per file date, and mentioned no chapter scope or calculation rules.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added from the text; for 2018 and 2019 files the minimum collector area and hot-water connection are not switched off.",
+          "resolutionEvidence": [
+            "p-423535d35efda6188f7b01cc",
+            "p-3100e3aa44fd8ec53098f51f",
+            "p-84e4548cca83777be08e28b2",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893",
+            "p-38eca9b867f1017137a04d5a",
+            "p-b86ba39bec7667f1b17f483d",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-974534895b6a2ab570e698d5",
+            "p-16488804c1df152158ee3dab",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Chapter exclusions (arts. 9.1.20 to 9.1.22) and individual exemptions were missing; participation was listed as a quantity without its derogating nature.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with evidence; participation moved to exceptions.",
+          "resolutionEvidence": [
+            "p-423535d35efda6188f7b01cc",
+            "p-3100e3aa44fd8ec53098f51f",
+            "p-84e4548cca83777be08e28b2",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893",
+            "p-38eca9b867f1017137a04d5a",
+            "p-b86ba39bec7667f1b17f483d",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-974534895b6a2ab570e698d5",
+            "p-16488804c1df152158ee3dab",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "One line mixed all file dates without the alternative route, and the E-level tightening on failure was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "One line per file date with its alternative; tightening of 10%, 15% or 30% added from art. 9.1.11, § 4.",
+          "resolutionEvidence": [
+            "p-423535d35efda6188f7b01cc",
+            "p-3100e3aa44fd8ec53098f51f",
+            "p-84e4548cca83777be08e28b2",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893",
+            "p-38eca9b867f1017137a04d5a",
+            "p-b86ba39bec7667f1b17f483d",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-974534895b6a2ab570e698d5",
+            "p-16488804c1df152158ee3dab",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "No timing was stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Trigger (notification or permit application), permit change and regularisation rules added.",
+          "resolutionEvidence": [
+            "p-423535d35efda6188f7b01cc",
+            "p-3100e3aa44fd8ec53098f51f",
+            "p-84e4548cca83777be08e28b2",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893",
+            "p-38eca9b867f1017137a04d5a",
+            "p-b86ba39bec7667f1b17f483d",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-974534895b6a2ab570e698d5",
+            "p-16488804c1df152158ee3dab",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor was not supported by the quotes cited.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Impersonal provision; declarant from Energy Decree art. 11.1.9, § 1.",
+          "resolutionEvidence": [
+            "p-423535d35efda6188f7b01cc",
+            "p-3100e3aa44fd8ec53098f51f",
+            "p-84e4548cca83777be08e28b2",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893",
+            "p-38eca9b867f1017137a04d5a",
+            "p-b86ba39bec7667f1b17f483d",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-974534895b6a2ab570e698d5",
+            "p-16488804c1df152158ee3dab",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-423535d35efda6188f7b01cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3100e3aa44fd8ec53098f51f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e4548cca83777be08e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7073c4ba0c27371cc668d277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa2eb22347a7cbad616ec55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38eca9b867f1017137a04d5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-70462f28-ab91-41af-a1cb-c044a60bae0c",
+      "inputSha256": "fab817f8a91e9a9e5f29f9aac10b2512e25f8795959968da0ab5b9fe253ebc4e",
+      "outputSha256": "9299ccb70199e08a8b9a95c9bb0ad49754b08bf0284a3bf4dbfe399d910e535f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record named efficient district heating under art. 1.1.1, § 2, 32°/1, a), b) or c). From 7 January 2027 § 5, 3° states the criteria itself and the definition changes (75% CHP heat accepted until the end of 2027), so the reference would lead to a wrong result for new files.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Criteria written out, both wordings and the new definition quoted, timing explains the difference. Same content and trigger date, so no split.",
+          "resolutionEvidence": [
+            "p-83c75f079f03716c34475963",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-16488804c1df152158ee3dab",
+            "p-13a618f326bae84e2b8c23e0",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-38eca9b867f1017137a04d5a",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-974534895b6a2ab570e698d5",
+            "p-395066559418d9b096c27d53",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-e307a9fe57b85ad99b629b19",
+            "p-f100176a37095188a2b6719d",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The conditions for renewable and residual heat in art. 7.4.1, § 7 were not stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with quotes.",
+          "resolutionEvidence": [
+            "p-83c75f079f03716c34475963",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-16488804c1df152158ee3dab",
+            "p-13a618f326bae84e2b8c23e0",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-38eca9b867f1017137a04d5a",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-974534895b6a2ab570e698d5",
+            "p-395066559418d9b096c27d53",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-e307a9fe57b85ad99b629b19",
+            "p-f100176a37095188a2b6719d",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Remarks that only the version of 20 July 2026 is archived and that the 2027 definitions are the same were outdated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Corrected.",
+          "resolutionEvidence": [
+            "p-83c75f079f03716c34475963",
+            "p-ee9fc4812325e08dc7241f7a",
+            "p-16488804c1df152158ee3dab",
+            "p-13a618f326bae84e2b8c23e0",
+            "p-a6ed129b25d42fd3032830cf",
+            "p-38eca9b867f1017137a04d5a",
+            "p-2a1fd55609c7df725d968b04",
+            "p-50f1d13f5c564a434a8186e8",
+            "p-219aadcb147b3ad7a79603f3",
+            "p-c3c4d3cf7f8877ba29ba2831",
+            "p-0a1ee4ad800e1e551cfa4c48",
+            "p-2c69bcfac4e2ce5aec1af5dc",
+            "p-ff24193cf788fabd82865975",
+            "p-5a74dbea2a485eff94d32ab1",
+            "p-cf2765246bd3fb9c534af65d",
+            "p-4d2b8480199f8060be72c62f",
+            "p-44bdbc86c199ac6dd5693ae1",
+            "p-974534895b6a2ab570e698d5",
+            "p-395066559418d9b096c27d53",
+            "p-fefdee3c1a89aaa44de7fa6c",
+            "p-e307a9fe57b85ad99b629b19",
+            "p-f100176a37095188a2b6719d",
+            "p-7073c4ba0c27371cc668d277",
+            "p-1fa2eb22347a7cbad616ec55",
+            "p-e352485538108b0c28858893"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83c75f079f03716c34475963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee9fc4812325e08dc7241f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16488804c1df152158ee3dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38eca9b867f1017137a04d5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1fd55609c7df725d968b04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50f1d13f5c564a434a8186e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c4d3cf7f8877ba29ba2831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff24193cf788fabd82865975",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a74dbea2a485eff94d32ab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2765246bd3fb9c534af65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d2b8480199f8060be72c62f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e307a9fe57b85ad99b629b19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f100176a37095188a2b6719d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7073c4ba0c27371cc668d277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa2eb22347a7cbad616ec55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-f3d2997f-57f5-49ef-8d0a-b5594bb8476d and validate.history fr-657350f1-5f96-4def-a695-13bf5f1f4d48",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}
