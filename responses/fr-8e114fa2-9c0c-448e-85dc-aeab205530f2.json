@@ -1,0 +1,580 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T20:19:55Z",
+  "executorCommit": "4cae66be428cbbafababf25eeb485408e78a602b",
+  "requestCommit": "4a0bd5106693e03dafca3c309face9119432cfb4",
+  "resourceUsage": {
+   "processCpuNanoseconds": 554817887,
+   "processPeakRssBytes": 979775488,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 554817816,
+   "waitedChildCpuNanoseconds": 5376000,
+   "waitedChildPeakRssBytes": 979775488
+  },
+  "runAttempt": "1",
+  "runId": "51659724270",
+  "startedAt": "2026-12-24T20:19:55Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-8e114fa2-9c0c-448e-85dc-aeab205530f2",
+ "requestSha256": "cf6c7e98d626ea0a83a06cc6b3a4475f4405b6da78ba7c1a0cee58594eb7551f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "96d54772098d935505d4723b20395a12d00547d2372301c7484a37d9385e9ff1",
+   "digestVersion": "2",
+   "executorCommit": "4cae66be428cbbafababf25eeb485408e78a602b",
+   "mainCommit": "4cae66be428cbbafababf25eeb485408e78a602b",
+   "propositionDigests": {
+    "lk-46f93450-2161-4571-ae98-b1e7d7436053": "6cbb34cca173b9fed7fc9042b0f8cdadbfd9e5cff903da7b1807a25b31147025",
+    "lk-5e23c5a5-d981-47fb-953f-310a8be6c499": "32d043bea835d92c8a4bea1236716e623e96c22bad874c6c4c4ffe3aad4e6b48",
+    "lk-5e70cf8a-9726-48f0-932a-58a519136e87": "7abb15eb32c2358bdb84c1ea8748fd4c7609543014ca66201aa47fefbbc00889",
+    "lk-8d699a05-4cbb-4b5b-b043-57811aca4c8e": "8642a1cebfaa5c5b63cc481018effb2b528d73f84f488cadfcfb9f4f6ff64d00",
+    "lk-945dc821-e21e-4d9e-a57f-d6aaa5e154d3": "b933bbe77c19a06a25a36345cfc7f889eca4ef425b28ab001a65057d3e2859ab"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "d449cd6df82c12c0b0c984ac3f466f31c182f9b7f522214feb5bb3d50868b43f",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "512434a228b2eb6e9194ddc743f740e3807fdd11d9c21996940b868d07f5f16c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 512434a228b2; this record has 6cbb34cca173",
+      "propositionId": "lk-46f93450-2161-4571-ae98-b1e7d7436053",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6cbb34cca173b9fed7fc9042b0f8cdadbfd9e5cff903da7b1807a25b31147025",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0301210d17a517658b3ae347",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0301210d17a517658b3ae347",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0301210d17a517658b3ae347",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0301210d17a517658b3ae347",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-932fa6f41f13f017f18a57fd",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-932fa6f41f13f017f18a57fd",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f83a5ffc4f008b41a1c90a60",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b5c0e98fdb7893931b1a52a4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7e1eff995420e17f4edc2de4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7e1eff995420e17f4edc2de4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a45b6c5197432dda2f1bfa26",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-1c36bd65f56b84144fed0294",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-4dab62561b6c58ca8b8de1f5",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-9f3d2d98d91bc5050790b0f1",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-46f93450-2161-4571-ae98-b1e7d7436053",
+    "valid": true
+   },
+   {
+    "currentDigest": "971ea1cfc4246ec3ea93ffb2f6a513b206067d32e965424c23a0d36b39cead8c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 971ea1cfc424; this record has 32d043bea835",
+      "propositionId": "lk-5e23c5a5-d981-47fb-953f-310a8be6c499",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "32d043bea835d92c8a4bea1236716e623e96c22bad874c6c4c4ffe3aad4e6b48",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-40c1ff13a12ce02ad833b7b4",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-40c1ff13a12ce02ad833b7b4",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a4e7d44ded83f8c6020da1c7",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aef13f29d4e06ee3940a841a",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aef13f29d4e06ee3940a841a",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-aef13f29d4e06ee3940a841a",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aef13f29d4e06ee3940a841a",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f36d9c0f56e935158f68afe9",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f36d9c0f56e935158f68afe9",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fdf16eb5138a13f1a6b9b87a",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-9f3d2d98d91bc5050790b0f1",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5e23c5a5-d981-47fb-953f-310a8be6c499",
+    "valid": true
+   },
+   {
+    "currentDigest": "d702fd765c78e2e044825f3f0f4b95725c7c723656b77b0db093b83517af7d35",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d702fd765c78; this record has 7abb15eb32c2",
+      "propositionId": "lk-5e70cf8a-9726-48f0-932a-58a519136e87",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7abb15eb32c2358bdb84c1ea8748fd4c7609543014ca66201aa47fefbbc00889",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cfe9eaf5af3ebbd5f0cdfb07",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cfe9eaf5af3ebbd5f0cdfb07",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e5b32ba2f098e43d29a5b0b5",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-e5b32ba2f098e43d29a5b0b5",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-e5b32ba2f098e43d29a5b0b5",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9f3d2d98d91bc5050790b0f1",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5e70cf8a-9726-48f0-932a-58a519136e87",
+    "valid": true
+   },
+   {
+    "currentDigest": "dcc67dd9b2f5e389cf31a2bd62398a10e0af189c12d57826f051bc5196df9144",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest dcc67dd9b2f5; this record has 8642a1cebfaa",
+      "propositionId": "lk-8d699a05-4cbb-4b5b-b043-57811aca4c8e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8642a1cebfaa5c5b63cc481018effb2b528d73f84f488cadfcfb9f4f6ff64d00",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-27051a7527239ce6572d4fc8",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-768208048036857c46665923",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-768208048036857c46665923",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-50e829ef0c59987cc964af58",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-50e829ef0c59987cc964af58",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-50e829ef0c59987cc964af58",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-50e829ef0c59987cc964af58",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-25d8b57b78fe783c12fca593",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-192d808ca745b0c4706b5b08",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-9f3d2d98d91bc5050790b0f1",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-552e2b0f3068709d0ce9e77e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-552e2b0f3068709d0ce9e77e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-552e2b0f3068709d0ce9e77e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-552e2b0f3068709d0ce9e77e",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8d699a05-4cbb-4b5b-b043-57811aca4c8e",
+    "valid": true
+   },
+   {
+    "currentDigest": "0dd871e7c725dc11af32c753ea382c34f5d1d7b748c16261debe7b8c0595cc21",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0dd871e7c725; this record has b933bbe77c19",
+      "propositionId": "lk-945dc821-e21e-4d9e-a57f-d6aaa5e154d3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b933bbe77c19a06a25a36345cfc7f889eca4ef425b28ab001a65057d3e2859ab",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8d0a79ef8df813a3b235427f",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8d0a79ef8df813a3b235427f",
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7e1eff995420e17f4edc2de4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7e1eff995420e17f4edc2de4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a45b6c5197432dda2f1bfa26",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-7e1eff995420e17f4edc2de4",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-9f3d2d98d91bc5050790b0f1",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-945dc821-e21e-4d9e-a57f-d6aaa5e154d3",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 5
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 5,
+   "valid": 5
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
