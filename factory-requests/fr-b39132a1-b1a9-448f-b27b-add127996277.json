@@ -1,0 +1,1168 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-b39132a1-b1a9-448f-b27b-add127996277",
+  "sessionId": "claude-20261224-fr17",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1636,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-9dc8efa6c705a871a9da9623",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-fr17"
+      },
+      "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+      "startedAt": "2026-12-24T07:41:22Z",
+      "completedAt": "2026-12-24T07:50:06Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+          "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2009",
+          "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ],
+      "assigned": [
+        "lk-1c27bd5c-f78d-4588-ac74-4ea523ac7fbe",
+        "lk-26776999-0c1f-40df-8ed4-ad4a64a15ad0",
+        "lk-34c724f6-66a1-4aa6-a451-049a440eae67",
+        "lk-3b3f8efe-b961-448a-ac88-c75a90a78a61",
+        "lk-730db064-3e17-4469-ba9f-21ea6cff0e97",
+        "lk-84bb2b43-8a0a-4cf7-818e-4a7710a25eff",
+        "lk-86118026-be00-4f5c-b5fe-2d62fa3e0124",
+        "lk-914731de-193e-43b1-b7b5-0dda2bf939b6",
+        "lk-a5cefa40-6d42-4e50-9090-f56a16ff6de3",
+        "lk-b8d47bbd-acbc-4389-a038-b12437b74afd",
+        "lk-c7ec9fa3-ae1d-4082-a4e1-203e6d18f664",
+        "lk-e74c82d6-0f59-4978-b6cf-7b469e8f273f",
+        "lk-ef44b931-5cfa-481d-8956-e46c73c4596e"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1c27bd5c-f78d-4588-ac74-4ea523ac7fbe",
+          "inputSha256": "583b9221d7da54574253dfefa828485dab4d4b1d7cb319e5abd14ea866796e07",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "evidenceIds": [
+                "e1",
+                "e7"
+              ],
+              "explanation": "The thirteenth paragraph limits only useful-green-heat and residual-heat installations (applications under art. 7.4.3, § 1, second or third paragraph). The actor and the third condition also name energy-efficient district heating or cooling, which the fourteenth paragraph governs.",
+              "proposedCorrection": "Limit actor and third condition to the installations of art. 7.4.1, § 1, first paragraph, 1° and 2°, and refer to lk-34c724f6-66a1-4aa6-a451-049a440eae67 for networks.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c55b435e55e9b3072164e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8e46d85a83b4ace4eeb5d48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73e7b55c3a718991135bcb3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a546f225990619ec7dfc4e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          },
+          "attestation": {
+            "propositionSha256": "583b9221d7da54574253dfefa828485dab4d4b1d7cb319e5abd14ea866796e07",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against thirteenth paragraph of art. 7.4.2, § 1, for applications in principle from 1 September 2024 in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-26776999-0c1f-40df-8ed4-ad4a64a15ad0",
+          "inputSha256": "3bdf6c677b7ad360805c5bd920b5792fa19a4876efaa59e0a1c45e6d38054efc",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e5",
+                "e7"
+              ],
+              "explanation": "The fifth paragraph opens support to two groups: spending after the decision in principle (1°), and existing installations that file a new application in principle (2°). The title says 'only if' the spending dates from after the decision and omits 2°; the exceptions do state it.",
+              "proposedCorrection": "Add to the title 'or, for existing installations, on a new application in principle after recovery'.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8e46d85a83b4ace4eeb5d48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73e7b55c3a718991135bcb3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a546f225990619ec7dfc4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e352485538108b0c28858893",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5249359ffcef154e143c9480",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be174fea3a41d39f414581e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a5c192b00f7a0722c7352a90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-750a400ee87af92494dc31b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f94673973ed917c2d0e3f242",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5105748b837ec0c35e0b4976",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9b3a15a4c0eb356821fd8325",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b84e4f5c4fbadaae6da50210",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          },
+          "attestation": {
+            "propositionSha256": "3bdf6c677b7ad360805c5bd920b5792fa19a4876efaa59e0a1c45e6d38054efc",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against fifth and sixth paragraphs of art. 7.4.2, § 1 in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-34c724f6-66a1-4aa6-a451-049a440eae67",
+          "inputSha256": "0c5ea890a4d4ca987b1e5f7daa8efb1075646ac6641f8019ab22924f1761dc02",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The paragraph covers parts that carry at least 50% heat from renewable sources and residual heat only to buildings. The title drops the 50% element, so it reads as covering every pipe that only serves buildings, also in a network that qualifies through 75% CHP heat (art. 1.1.1, § 2, 32°/1, d). The action states it correctly.",
+              "proposedCorrection": "Put 'parts that carry at least 50% heat from renewable sources and residual heat only to buildings' in the title.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c55b435e55e9b3072164e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ab2b0e34da3ebb44e6484acf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-44bdbc86c199ac6dd5693ae1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8e46d85a83b4ace4eeb5d48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73e7b55c3a718991135bcb3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a546f225990619ec7dfc4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7879e97f303e07a246d87543",
+              "outcome": "DUPLICATE"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          },
+          "attestation": {
+            "propositionSha256": "0c5ea890a4d4ca987b1e5f7daa8efb1075646ac6641f8019ab22924f1761dc02",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against fourteenth paragraph of art. 7.4.2, § 1, for applications in principle from 1 September 2024 in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-3b3f8efe-b961-448a-ac88-c75a90a78a61",
+          "inputSha256": "d3c30e2c773568b180dd3377d3029277516ea81dca59174d56ef2d175a5f68c8",
+          "digestVersion": "2",
+          "disposition": "SPLIT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/conditions/1",
+              "evidenceIds": [
+                "e5",
+                "e6",
+                "e7",
+                "e12",
+                "e17"
+              ],
+              "explanation": "The record states the euro maximum per project (art. 7.4.1, § 1, sixth and seventh paragraphs) and also, as conditions, a second and separate limit: the aid-intensity percentages of art. 7.4.3, § 3 (65/55/45/65% and 50/40/30/50%), with their own criteria (type of installation, 70 °C, enterprise size), their own effect (a project asking more is not eligible, with no power for the Government to deviate stated there) and the rule on what eligible costs are. These rules stand in another article, can be amended separately, are not in the title, and no other record found in the corpus states them for this chapter.",
+              "proposedCorrection": "Keep this record for the EUR 1 million and EUR 2 million maximum and the power to deviate. Make a separate record for the percentages of art. 7.4.3, § 3 with their own-effect sentence, and one for the eligible costs (extra investment costs against a reference installation; investment costs for networks). Link them, and replace the rate-of-return condition by a link to lk-914731de-193e-43b1-b7b5-0dda2bf939b6.",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MINOR",
+              "path": "/conditions/3",
+              "evidenceIds": [
+                "e20"
+              ],
+              "explanation": "Art. 7.4.3, § 3 also excludes investments that are eligible for ecology support under the Government decree of 19 April 2024 from support under art. 7.4.1, § 1. The record describes the eligible costs without that exclusion.",
+              "proposedCorrection": "State the exclusion in the separate record on eligible costs.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e8e46d85a83b4ace4eeb5d48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73e7b55c3a718991135bcb3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a546f225990619ec7dfc4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5249359ffcef154e143c9480",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be174fea3a41d39f414581e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a5c192b00f7a0722c7352a90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-82e3301896981e59f3bd814a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e352485538108b0c28858893",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be4d17b64f0a546b7b653dfc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1fa2eb22347a7cbad616ec55",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          }
+        },
+        {
+          "propositionId": "lk-730db064-3e17-4469-ba9f-21ea6cff0e97",
+          "inputSha256": "b37a1df93ea6654d0a6c5a69a5b2ff2a11497d9f6a4c680909dd0daf1e95a557",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/exceptions/2",
+              "evidenceIds": [
+                "e7"
+              ],
+              "explanation": "Art. 12.3.19, § 1 suspends the periods only for projects on support for useful green heat. The record's actor also covers residual heat and district heating, and the exception says 'Projects' without that limit. Residual heat is in § 2 of the same article, which refers to the periods of art. 7.5.3, § 4, not art. 7.4.3, § 4. The effect is historical only.",
+              "proposedCorrection": "State 'Projects on support for useful green heat whose periods ...' and mention that § 2 has the parallel rule for residual heat under art. 7.5.3.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The milestone applies only to projects with support under art. 7.4.1, but the record has no relationship to lk-617c5a95-e480-4251-a691-d0cf1f90ff75, while the other records of this chapter depend on it.",
+              "proposedCorrection": "Add DEPENDS_ON lk-617c5a95-e480-4251-a691-d0cf1f90ff75, with art. 7.4.1, § 1 as evidence.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a5c192b00f7a0722c7352a90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9b3a15a4c0eb356821fd8325",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b84e4f5c4fbadaae6da50210",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5249359ffcef154e143c9480",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be174fea3a41d39f414581e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8a180f9bb0d2590403c6fe85",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-722b347ab2bea0755faa7ce6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f66248d80e4ba9221b6ed8b2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b2c7b3ba44feb0ea47af2905",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5024d1978117cef6496a2636",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c34c1107deda2d4019298fd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0c8fa46e88e50ae4cc899614",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "b37a1df93ea6654d0a6c5a69a5b2ff2a11497d9f6a4c680909dd0daf1e95a557",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against art. 7.4.3, § 4, first paragraph, 1° in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-84bb2b43-8a0a-4cf7-818e-4a7710a25eff",
+          "inputSha256": "9d2cde63d4b0c70fc22b19825864c9595c8325f057618a4d7c6e1225d5257a7e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e352485538108b0c28858893",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c225be03d98bc1d8ca269c97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f9370646e214243d6391c9b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c712191755965761352ffb8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c55b435e55e9b3072164e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-750a400ee87af92494dc31b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f94673973ed917c2d0e3f242",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5105748b837ec0c35e0b4976",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          },
+          "attestation": {
+            "propositionSha256": "9d2cde63d4b0c70fc22b19825864c9595c8325f057618a4d7c6e1225d5257a7e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against art. 7.4.2, § 1, ninth paragraph, 4° in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-86118026-be00-4f5c-b5fe-2d62fa3e0124",
+          "inputSha256": "c0b281a09647c67ea4e82d800940798c9fa2eac10aad62696ca6bb5d8d4afbb6",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "LOGIC",
+              "severity": "MAJOR",
+              "path": "/conditions/3",
+              "evidenceIds": [
+                "e4",
+                "e6",
+                "e8"
+              ],
+              "explanation": "The record gives two different results for the same facts. The second condition says that an application filed from 1 September 2022 loses 1% of the support per month of lateness and everything only after more than three years. The fourth condition says without limit that, if the conditions are not met, all support granted is recovered. For a project commissioned three months late the reader finds both a 3% reduction and full recovery. The tension is in art. 7.4.3, § 4 itself (second paragraph against fifth paragraph), but the record neither notes nor bounds it, although it decides how much support is lost. The bank guarantee is a different matter: art. 7.4.4, § 6, second paragraph, 1° refers to the conditions of the first paragraph only, so on its wording lateness alone is enough, also where only the 1% reduction applies.",
+              "proposedCorrection": "Limit the recovery sentence to cases where the right to support is lost (applications before 1 September 2022, or more than three years late), or state as an unresolved point that the fifth paragraph literally orders recovery of all support while the second paragraph only reduces it for later applications. State separately that the bank guarantee is called on for any failure to meet the first paragraph, on the wording of art. 7.4.4, § 6.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/timing/2",
+              "evidenceIds": [
+                "e12",
+                "e13"
+              ],
+              "explanation": "The former duty to have the inspection report drawn up in time and sent to VEKA within sixty days is a separate duty with its own deadline. It stays applicable to all projects whose application was filed before the change, but it is only found under the timing of the commissioning rule.",
+              "proposedCorrection": "Move it to its own record and link it here.",
+              "rootCause": "COMPOUND",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/exceptions/3",
+              "evidenceIds": [
+                "e7"
+              ],
+              "explanation": "Art. 12.3.19, § 1 suspends the periods only for projects on support for useful green heat. The record's actor also covers residual heat and district heating, and the exception says 'Projects' without that limit. Residual heat is in § 2 of the same article, which refers to the periods of art. 7.5.3, § 4, not art. 7.4.3, § 4. The effect is historical only.",
+              "proposedCorrection": "State 'Projects on support for useful green heat whose periods ...' and mention that § 2 has the parallel rule for residual heat under art. 7.5.3.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f4",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The milestone applies only to projects with support under art. 7.4.1, but the record has no relationship to lk-617c5a95-e480-4251-a691-d0cf1f90ff75, while the other records of this chapter depend on it.",
+              "proposedCorrection": "Add DEPENDS_ON lk-617c5a95-e480-4251-a691-d0cf1f90ff75, with art. 7.4.1, § 1 as evidence.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a5c192b00f7a0722c7352a90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9b3a15a4c0eb356821fd8325",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b84e4f5c4fbadaae6da50210",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5249359ffcef154e143c9480",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be174fea3a41d39f414581e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8a180f9bb0d2590403c6fe85",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-722b347ab2bea0755faa7ce6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f66248d80e4ba9221b6ed8b2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b2c7b3ba44feb0ea47af2905",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5024d1978117cef6496a2636",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c34c1107deda2d4019298fd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad60fa24fe1ff63d95981000",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-840a013da7475d6742e9f7e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1ba85ef08a11d2f6708239f4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b4c1b17f3920475d6ff06b0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-219aadcb147b3ad7a79603f3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-45ed40b516554c3a2e3e9314",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce4b2e41040c208f05563fbb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9e3c1805fb2d0df881a3e843",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0c8fa46e88e50ae4cc899614",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ]
+        },
+        {
+          "propositionId": "lk-914731de-193e-43b1-b7b5-0dda2bf939b6",
+          "inputSha256": "8a64519da430553d1fd3f52980289b598e8caf3a0c69a45c6d089eabea83c3ec",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e352485538108b0c28858893",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-823a18fb0d679ca8dc5f31d5",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e2d402d274e5979eb0a85e5e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0453c8badb3350bb91544bd2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8e46d85a83b4ace4eeb5d48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73e7b55c3a718991135bcb3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a546f225990619ec7dfc4e",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          },
+          "attestation": {
+            "propositionSha256": "8a64519da430553d1fd3f52980289b598e8caf3a0c69a45c6d089eabea83c3ec",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against art. 7.4.2, § 1, second paragraph with art. 6.5.5, § 1, 7° in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-a5cefa40-6d42-4e50-9090-f56a16ff6de3",
+          "inputSha256": "2f32e9944dd854b900ab2fd703beff7605bc377ff8b117b9300891d0c60f8146",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e352485538108b0c28858893",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c225be03d98bc1d8ca269c97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f9370646e214243d6391c9b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c712191755965761352ffb8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c55b435e55e9b3072164e2d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          },
+          "attestation": {
+            "propositionSha256": "2f32e9944dd854b900ab2fd703beff7605bc377ff8b117b9300891d0c60f8146",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against art. 7.4.2, § 1, ninth paragraph, 2° in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b8d47bbd-acbc-4389-a038-b12437b74afd",
+          "inputSha256": "168c31272c3a6498e99166c0c650961e469d62cb2b496c2af79f616d1b8383ee",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/timing/1",
+              "evidenceIds": [
+                "e10"
+              ],
+              "explanation": "The sentence that the commissioning date is the inspection date stands in art. 7.4.4, § 1 only since art. 25, 2° of the decree of 29 May 2026, and art. 67 keeps the former sentence for projects whose application was filed before. This record applies it without that limit to the ten-year period; the sibling records lk-86118026-be00-4f5c-b5fe-2d62fa3e0124 and lk-e74c82d6-0f59-4978-b6cf-7b469e8f273f do state it.",
+              "proposedCorrection": "Add the same limitation as in those records.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/exceptions/1",
+              "evidenceIds": [
+                "e7"
+              ],
+              "explanation": "Art. 12.3.19, § 1 suspends the periods only for projects on support for useful green heat. The record's actor also covers residual heat and district heating, and the exception says 'Projects' without that limit. Residual heat is in § 2 of the same article, which refers to the periods of art. 7.5.3, § 4, not art. 7.4.3, § 4. The effect is historical only.",
+              "proposedCorrection": "State 'Projects on support for useful green heat whose periods ...' and mention that § 2 has the parallel rule for residual heat under art. 7.5.3.",
+              "rootCause": "OVERGENERALISED",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f3",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/relationships",
+              "evidenceIds": [
+                "e1"
+              ],
+              "explanation": "The milestone applies only to projects with support under art. 7.4.1, but the record has no relationship to lk-617c5a95-e480-4251-a691-d0cf1f90ff75, while the other records of this chapter depend on it.",
+              "proposedCorrection": "Add DEPENDS_ON lk-617c5a95-e480-4251-a691-d0cf1f90ff75, with art. 7.4.1, § 1 as evidence.",
+              "rootCause": "OTHER",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-a5c192b00f7a0722c7352a90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9b3a15a4c0eb356821fd8325",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b84e4f5c4fbadaae6da50210",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5249359ffcef154e143c9480",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-be174fea3a41d39f414581e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8a180f9bb0d2590403c6fe85",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-722b347ab2bea0755faa7ce6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f66248d80e4ba9221b6ed8b2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b2c7b3ba44feb0ea47af2905",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5024d1978117cef6496a2636",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2c34c1107deda2d4019298fd",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad60fa24fe1ff63d95981000",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-840a013da7475d6742e9f7e6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0c8fa46e88e50ae4cc899614",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "attestation": {
+            "propositionSha256": "168c31272c3a6498e99166c0c650961e469d62cb2b496c2af79f616d1b8383ee",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against art. 7.4.3, § 4, first paragraph, 2° in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c7ec9fa3-ae1d-4082-a4e1-203e6d18f664",
+          "inputSha256": "45b3682f6b67f21e4695157c3ff5745b98d95026879bb73fe87fcd838e941706",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e352485538108b0c28858893",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c225be03d98bc1d8ca269c97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f9370646e214243d6391c9b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c712191755965761352ffb8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c55b435e55e9b3072164e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-750a400ee87af92494dc31b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f94673973ed917c2d0e3f242",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5105748b837ec0c35e0b4976",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          },
+          "attestation": {
+            "propositionSha256": "45b3682f6b67f21e4695157c3ff5745b98d95026879bb73fe87fcd838e941706",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against art. 7.4.2, § 1, ninth paragraph, 1° in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e74c82d6-0f59-4978-b6cf-7b469e8f273f",
+          "inputSha256": "f1ad69c315c8919cdaf7ae05d44536697724109f3ed09faf207c093d8ed1c5ac",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e352485538108b0c28858893",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c225be03d98bc1d8ca269c97",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5f9370646e214243d6391c9b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c712191755965761352ffb8e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c55b435e55e9b3072164e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b84e4f5c4fbadaae6da50210",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ad60fa24fe1ff63d95981000",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-840a013da7475d6742e9f7e6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          },
+          "attestation": {
+            "propositionSha256": "f1ad69c315c8919cdaf7ae05d44536697724109f3ed09faf207c093d8ed1c5ac",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Read against art. 7.4.2, § 1, ninth paragraph, 3° in the archived version from 20 July 2026, Flemish Region; whether a call is open is unknown.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-ef44b931-5cfa-481d-8956-e46c73c4596e",
+          "inputSha256": "1c54fd311696ccc23ecc337c470a32b126d34c84487c411ffc0e6bba877afffd",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "explanation": "The condition describes art. 4.1.16/1 of the Energy Decree as the rule for every permit applied for from 1 January 2021 (gas connection only with collective heating by CHP or a renewable main heating system). It omits art. 4.1.16/2 of the same decree (version from 1 January 2025), which applies 'in derogation from' art. 4.1.16/1: for residential and non-residential buildings whose permit for urban-planning acts for new construction is applied for from 1 January 2025, the gas grid operators no longer provide any gas connection. So the stated gas rule is no longer right for those buildings, and it is open whether their sites are still 'subject to the obligation of art. 4.1.16/1' and so excluded from network support. That decides the scope of the exclusion for the newest projects, and the record does not mention it.",
+              "proposedCorrection": "Add art. 4.1.16/2 as evidence (flemish-energy-decree-2009, p-3a48d10a537099036346479e); limit the description of art. 4.1.16/1 to permits not caught by that article; state as unresolved whether sites with new-build permits applied for from 1 January 2025 still fall under the exclusion.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "evidenceIds": [
+                "e4"
+              ],
+              "explanation": "The size thresholds decide what counts as large. The record points only to the power in art. 4.1.16/1, third paragraph, but the thresholds are archived in art. 3.1.62, § 1 and § 2 of the Energy Order (such as at least twenty-five units or 1 hectare for subdivisions and group housing, and a unit threshold for apartment buildings that depends on the date of the permit application).",
+              "proposedCorrection": "Name art. 3.1.62 of the Energy Order as the place of the thresholds, or link a record that states them.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-86b66519a4d519202425f827",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ec77b9b75785b49446d8701",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1c55b435e55e9b3072164e2d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dff95e214e92422782bc4f16",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2fe9eb14015243bfad0b59f3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a48d10a537099036346479e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8e46d85a83b4ace4eeb5d48",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-73e7b55c3a718991135bcb3c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-92a546f225990619ec7dfc4e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-78467324d6058a71f30cc091",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5fbe9d7b1a32c3a4e823810d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "General Block Exemption Regulation (EU) No 651/2014: not read in this review; art. 7.4.1, § 1 makes it a condition of support. The record says so.",
+            "Ministerial decisions on calls, eligible technologies and costs, and the amending decrees before 29 May 2026 with their transition rules: not found in the archived sources read; the rules for older applications stay unknown."
+          ],
+          "dependencyDigests": {
+            "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "f1eed3db745006603a225699e64353d40cd3aca429735aa5e61331c9ede0dda1"
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 13.5,
+          "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 6.5,
+          "detail": "run by the remote factory executor at 7de7ec7f20181b67ac0567fa2059c383dc02f5fe"
+        }
+      ]
+    }
+  },
+  "baseCommit": "aaad9489cb23323323a0edfc5d46c90da4b4a775",
+  "createdAt": "2026-12-24T07:50:07Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
