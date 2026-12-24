@@ -72,6 +72,7 @@ export type ChoiceCard =
   | 'afterSales'
   | 'workerItems'
   | 'officeMail'
+  | 'letterMails'
   | PayrollChoiceCard
   | PeopleChoiceCard
   | LetterChoiceCard
@@ -234,6 +235,7 @@ export interface CompanyChoices
   readonly afterSalesYears?: number;
   readonly workerItems?: boolean;
   readonly officeMail?: boolean;
+  readonly letterMails?: boolean;
   readonly changes: Readonly<Partial<Record<ChoiceCard, ChoiceChange | null>>>;
   readonly version: number;
 }
@@ -322,6 +324,7 @@ const REGISTERS = [
   { field: 'afterSales', key: 'afterSales', link: '/after-sales' },
   { field: 'workerItems', key: 'workerItems', link: '/worker-items' },
   { field: 'officeMail', key: 'officeMail', link: '/company-papers' },
+  { field: 'letterMails', key: 'letterMails', link: '/quotations/follow-up' },
 ] as const;
 type RegisterField = (typeof REGISTERS)[number]['field'];
 const WASTE_REGISTER: readonly Option<boolean>[] = [
@@ -1677,6 +1680,7 @@ export class CompanyChoicesPage implements OnInit {
     afterSales: false,
     workerItems: false,
     officeMail: false,
+    letterMails: false,
   });
   protected readonly draftWasteRegister = signal(false);
   protected readonly receiptYears = signal<number | null>(null);
@@ -1879,6 +1883,7 @@ export class CompanyChoicesPage implements OnInit {
       afterSales: choices.afterSales ?? false,
       workerItems: choices.workerItems ?? false,
       officeMail: choices.officeMail ?? false,
+      letterMails: choices.letterMails ?? false,
     });
     this.draftAfterSalesYears.set(choices.afterSalesYears ?? 10);
     this.draftWasteRegister.set(choices.wasteRegister ?? false);

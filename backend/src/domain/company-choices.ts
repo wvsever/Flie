@@ -243,6 +243,8 @@ export interface CompanyChoiceValues {
   readonly workerItems: boolean;
   /** Whether a weekly e-mail says how much office work is due, as counts (BC67, ADR 0137). */
   readonly officeMail: boolean;
+  /** Whether administrators e-mail letters to customers and others from Flie (ADR 0190). */
+  readonly letterMails: boolean;
   /**
    * Whether the office records what customers paid and which reminders it sent (BC66, ADR 0133). Off
    * by default; private customers' payments are personal data, kept as many years as `paymentYears`.
@@ -351,10 +353,14 @@ export interface CompanyChoiceValues {
    * Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167).
    */
   readonly signalChecklist: boolean;
+  /** Whether photos of a signed fire permission are kept, encrypted (BC61, ADR 0189). */
+  readonly signedPaperPhotos: boolean;
   /** Whether supervisors record events on public works from the site (BC43, ADR 0097). */
   readonly publicSiteEvents: boolean;
   /** Whether workers see their own catch-up rest on Today (BC22, ADR 0044). */
   readonly workerCatchUp: boolean;
+  /** Whether workers read on Today, once, to fill in the control card after bad weather (BC6, ADR 0091). */
+  readonly weatherReturn: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -459,6 +465,7 @@ export type ChoiceCard =
   | 'renovationLoans'
   | 'workerItems'
   | 'officeMail'
+  | 'letterMails'
   | 'sickPay'
   | 'partTime'
   | 'teamWork'
@@ -478,8 +485,10 @@ export type ChoiceCard =
   | 'signRounds'
   | 'pumpingLog'
   | 'signalChecklist'
+  | 'signedPaperPhotos'
   | 'publicSiteEvents'
   | 'workerCatchUp'
+  | 'weatherReturn'
   | 'recoveryYear';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
@@ -513,6 +522,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'renovationLoans',
   'workerItems',
   'officeMail',
+  'letterMails',
   'sickPay',
   'partTime',
   'teamWork',
@@ -532,8 +542,10 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'signRounds',
   'pumpingLog',
   'signalChecklist',
+  'signedPaperPhotos',
   'publicSiteEvents',
   'workerCatchUp',
+  'weatherReturn',
   'recoveryYear',
 ];
 
@@ -619,6 +631,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   renovationLoans: false,
   workerItems: false,
   officeMail: false,
+  letterMails: false,
   sickPaySize: null,
   sickPaySizeOn: null,
   sickPayOffice: null,
@@ -649,8 +662,10 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   signRoundYears: 5,
   pumpingLog: false,
   signalChecklist: false,
+  signedPaperPhotos: false,
   publicSiteEvents: false,
   workerCatchUp: false,
+  weatherReturn: false,
   recoveryYearJuly: false,
 };
 
@@ -688,6 +703,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     renovationLoans: null,
     workerItems: null,
     officeMail: null,
+    letterMails: null,
     sickPay: null,
     partTime: null,
     teamWork: null,
@@ -707,8 +723,10 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     signRounds: null,
     pumpingLog: null,
     signalChecklist: null,
+    signedPaperPhotos: null,
     publicSiteEvents: null,
     workerCatchUp: null,
+    weatherReturn: null,
     recoveryYear: null,
   },
   version: 0,
@@ -770,8 +788,10 @@ type Added = Pick<
   | 'inspectionVisitYears'
   | SiteLogField
   | 'signalChecklist'
+  | 'signedPaperPhotos'
   | 'publicSiteEvents'
   | 'workerCatchUp'
+  | 'weatherReturn'
   | 'recoveryYearJuly'
 >;
 
@@ -859,10 +879,14 @@ function readAddedChoices(
   if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
   const signalChecklist = sent('signalChecklist');
   if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
+  const signedPaperPhotos = sent('signedPaperPhotos');
+  if (typeof signedPaperPhotos !== 'boolean') return { field: 'signedPaperPhotos' };
   const publicSiteEvents = sent('publicSiteEvents');
   if (typeof publicSiteEvents !== 'boolean') return { field: 'publicSiteEvents' };
   const workerCatchUp = sent('workerCatchUp');
   if (typeof workerCatchUp !== 'boolean') return { field: 'workerCatchUp' };
+  const weatherReturn = sent('weatherReturn');
+  if (typeof weatherReturn !== 'boolean') return { field: 'weatherReturn' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   return {
@@ -896,8 +920,10 @@ function readAddedChoices(
       signRoundYears,
       pumpingLog,
       signalChecklist,
+      signedPaperPhotos,
       publicSiteEvents,
       workerCatchUp,
+      weatherReturn,
       recoveryYearJuly,
     },
   };
@@ -908,7 +934,7 @@ function readAddedChoices(
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
  * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`,
  * `asbestosCheck`, `wasteRegister`, the pay records, the
- * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, the equipment register, the
+ * privacy log or its years, `maintenanceRegister`, `afterSales` or its years, `energyEvidence`, `workerItems`, `officeMail`, `letterMails`, the equipment register, the
  * accident log or its years, the installer's notices or their years, the weather-list answer or a choice of BC50, BC51, BC55, BC81, BC82, BC92 or ADRs 0141 to 0144, 0150 to 0152, 0167 and 0168, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -1094,6 +1120,8 @@ export function readChoiceValues(
   if (typeof workerItems !== 'boolean') return { ok: false, field: 'workerItems' };
   const officeMail = body['officeMail'] ?? current.officeMail;
   if (typeof officeMail !== 'boolean') return { ok: false, field: 'officeMail' };
+  const letterMails = body['letterMails'] ?? current.letterMails;
+  if (typeof letterMails !== 'boolean') return { ok: false, field: 'letterMails' };
   const added = readAddedChoices(body, current);
   if ('field' in added) return { ok: false, field: added.field };
   const installerNotices = body['installerNotices'] ?? current.installerNotices;
@@ -1166,6 +1194,7 @@ export function readChoiceValues(
       renovationLoans,
       workerItems,
       officeMail,
+      letterMails,
       ...added.values,
       installerNotices,
       installerNoticeYears,
@@ -1244,6 +1273,7 @@ export function changedCards(
   if (before.renovationLoans !== after.renovationLoans) changed.push('renovationLoans');
   if (before.workerItems !== after.workerItems) changed.push('workerItems');
   if (before.officeMail !== after.officeMail) changed.push('officeMail');
+  if (before.letterMails !== after.letterMails) changed.push('letterMails');
   const differs = (...fields: readonly Field[]): boolean =>
     fields.some((field) => before[field] !== after[field]);
   if (differs('sickPaySize', 'sickPaySizeOn', 'sickPayOffice', 'sickPayOfficeUrl', 'sickPaySender'))
@@ -1271,8 +1301,10 @@ export function changedCards(
   if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
   if (differs('pumpingLog')) changed.push('pumpingLog');
   if (differs('signalChecklist')) changed.push('signalChecklist');
+  if (differs('signedPaperPhotos')) changed.push('signedPaperPhotos');
   if (differs('publicSiteEvents')) changed.push('publicSiteEvents');
   if (differs('workerCatchUp')) changed.push('workerCatchUp');
+  if (differs('weatherReturn')) changed.push('weatherReturn');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   return changed;
 }

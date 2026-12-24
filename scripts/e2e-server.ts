@@ -22,7 +22,12 @@ const authenticatedDemo = process.argv[3] === 'authenticated-demo';
 const backend = join(repoRoot, 'backend');
 const wrangler = join(repoRoot, 'node_modules', '.bin', 'wrangler');
 const persistDir = e2eStateDir(Number(port));
-const env = { ...process.env, WRANGLER_SEND_METRICS: 'false', NO_COLOR: '1' };
+const env = {
+  ...process.env,
+  WRANGLER_SEND_METRICS: 'false',
+  CLOUDFLARE_CF_FETCH_ENABLED: 'false',
+  NO_COLOR: '1',
+};
 
 rmSync(persistDir, { recursive: true, force: true });
 freshLocalDatabase(persistDir, true);

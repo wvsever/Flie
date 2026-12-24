@@ -34,6 +34,8 @@ export interface OfficeCounts {
   readonly trainings: number;
   /** Dates of public tenders due within two weeks, or just missed (BC58). */
   readonly tenders: number;
+  /** Contracts with private customers with a last day to meet (BC24). */
+  readonly contracts: number;
   /** Letters about vehicle fines still to answer or to pay (BC60). */
   readonly letters: number;
   /** Visits by an inspectorate with a last day that is near or past (BC92). */
@@ -53,6 +55,7 @@ const KINDS = [
   'privacyLog',
   'privacyPapers',
   'terms',
+  'contracts',
   'products',
   'trainings',
   'tenders',
@@ -73,6 +76,7 @@ export const NOTHING_DUE: OfficeCounts = {
   privacyLog: 0,
   privacyPapers: 0,
   terms: 0,
+  contracts: 0,
   products: 0,
   trainings: 0,
   tenders: 0,
@@ -87,16 +91,18 @@ export const paperworkCounts = (open: {
   readonly privacyIncidents: readonly unknown[];
   readonly privacySettingsChanged: boolean;
   readonly termsPassed: number;
+  readonly contractDates: number;
   readonly productsToComplete: number;
   readonly trainingsEnding: number;
 }): Pick<
   OfficeCounts,
-  'receipts' | 'privacyLog' | 'privacyPapers' | 'terms' | 'products' | 'trainings'
+  'receipts' | 'privacyLog' | 'privacyPapers' | 'terms' | 'contracts' | 'products' | 'trainings'
 > => ({
   receipts: open.wasteReceipts.reduce((sum, { count }) => sum + count, 0),
   privacyLog: open.privacyRequests.length + open.privacyIncidents.length,
   privacyPapers: open.privacySettingsChanged ? 1 : 0,
   terms: open.termsPassed,
+  contracts: open.contractDates,
   products: open.productsToComplete,
   trainings: open.trainingsEnding,
 });
@@ -132,6 +138,7 @@ const WORDS: Readonly<
       privacyLog: 'Privacy requests and data incidents to answer',
       privacyPapers: 'Privacy papers to look at again, because settings changed',
       terms: 'Terms given to a subcontractor or supplier that have passed',
+      contracts: 'Contracts with private customers with a last day to meet',
       products: 'Hazardous products in use without a sheet or an answer about diisocyanates',
       trainings: 'Diisocyanate trainings that end or have ended',
       tenders: 'Dates of public tenders',
@@ -157,6 +164,7 @@ const WORDS: Readonly<
       privacyLog: 'Privacyvragen en datalekken om te beantwoorden',
       privacyPapers: 'Privacypapieren om opnieuw te bekijken, omdat instellingen wijzigden',
       terms: 'Verstreken termijnen voor een onderaannemer of leverancier',
+      contracts: 'Contracten met particuliere klanten met een uiterste dag',
       products:
         'Gevaarlijke producten in gebruik zonder blad of zonder antwoord over diisocyanaten',
       trainings: 'Opleidingen diisocyanaten die aflopen of afgelopen zijn',
@@ -183,6 +191,7 @@ const WORDS: Readonly<
       privacyLog: 'Demandes et incidents liés aux données à traiter',
       privacyPapers: 'Documents de confidentialité à revoir, car des paramètres ont changé',
       terms: 'Délais dépassés donnés à un sous-traitant ou fournisseur',
+      contracts: 'Contrats avec des clients particuliers avec un dernier jour à respecter',
       products: 'Produits dangereux utilisés sans fiche ou sans réponse sur les diisocyanates',
       trainings: 'Formations aux diisocyanates qui se terminent ou sont expirées',
       tenders: 'Échéances d’offres pour des marchés publics',

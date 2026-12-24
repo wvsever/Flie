@@ -1,6 +1,10 @@
 import { expect, test } from './fixtures';
-import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+import { collectProblems, expectNoAxeViolations, setCompanyChoices, signInAs } from './support';
 
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  'base64',
+);
 /** Harbour Lane 12 (demo), from database/seed/demo.sql: Sam supervises it. */
 const HARBOUR_SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 
@@ -8,7 +12,9 @@ const HARBOUR_SITE = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
 test('the office prepares the fire permission, and the supervisor records the signed copy', async ({
   page,
   browser,
+  baseURL,
 }) => {
+  await setCompanyChoices(baseURL, { signedPaperPhotos: true });
   const title = `Replace a flue ${String(Date.now())}`;
   const problems = collectProblems(page);
   await signInAs(page, /Alex Admin/);
@@ -75,6 +81,11 @@ test('the office prepares the fire permission, and the supervisor records the si
   await sam.getByLabel('Signed fire permission received on').fill(today);
   await sam.getByRole('button', { name: 'Save' }).click();
   await expect(sam.getByRole('status')).toContainText('Saved.');
+  const copy = sam.getByRole('region', { name: 'Photo of the signed paper' });
+  await copy
+    .getByLabel('Add photo')
+    .setInputFiles({ name: 'signed.png', mimeType: 'image/png', buffer: PNG });
+  await expect(copy.getByRole('img')).toBeVisible();
   await expectNoAxeViolations(sam);
   await context.close();
 

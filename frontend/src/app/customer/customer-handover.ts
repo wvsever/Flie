@@ -8,7 +8,7 @@ import {
   type OnInit,
 } from '@angular/core';
 import { CustomerApi } from '../api/customers';
-import type { CustomerHandoverPage } from '../api/models';
+import type { CustomerHandoverPage, DossierLine } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
 import { dossierChanges, dossierCsv } from '../pages/handover-rules';
@@ -79,8 +79,16 @@ import { localToday } from '../shared/today';
               @for (line of group.lines; track line.key) {
                 <li class="row">
                   <div class="row-main">
-                    <span class="row-title">{{ text.name(line) }}</span>
-                    <span class="row-meta">{{ text.status(line) }}</span>
+                    @if (opens(line)) {
+                      <a class="row-title" [href]="documentUrl(line)" download>{{
+                        text.name(line)
+                      }}</a>
+                    } @else {
+                      <span class="row-title">{{ text.name(line) }}</span>
+                    }
+                    <span class="row-meta">{{
+                      gone(line) ? i18n.t('documents.gone') : text.status(line)
+                    }}</span>
                   </div>
                 </li>
               } @empty {
@@ -145,6 +153,20 @@ export class CustomerHandover implements OnInit {
 
   ngOnInit(): void {
     void this.run.refresh();
+  }
+
+  /** Whether the line is about a document that can be opened. */
+  protected opens(line: DossierLine): boolean {
+    return (
+      line.section === 'documents' && (this.page().handover?.documents ?? []).includes(line.key)
+    );
+  }
+  /** A document the office removed after sharing this version. */
+  protected gone(line: DossierLine): boolean {
+    return line.section === 'documents' && line.state === 'present' && !this.opens(line);
+  }
+  protected documentUrl(line: DossierLine): string {
+    return `/api/v1/customer/projects/${this.projectId()}/documents/${line.key}`;
   }
 
   protected day(at: string): string {

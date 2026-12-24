@@ -14,6 +14,8 @@ import { PRIVACY_HOLDS, readHolds } from './d1-privacy-papers-store';
  * (`wasteNotes`), and a term has passed the day after its last day (`shortcomingState`). A product
  * is in use until the work order it was linked to is accepted (`forSites`), here on active sites
  * only. A training ends as the dossier says (`safetyValidity`), unless the worker has a later one.
+ * A contract's days are those of the browser's `contractNotes`: a guarantee without its proof, a
+ * release for fifteen days after it was asked, and a repayment for fourteen after a withdrawal.
  * ?1 is today.
  */
 const OPEN = `SELECT
@@ -30,6 +32,12 @@ const OPEN = `SELECT
    WHERE kind = 'incident' AND authority = 'open' AND closed_on IS NULL) AS privacyIncidents,
   (SELECT COUNT(*) FROM shortcomings
    WHERE closed_on IS NULL AND sent_on IS NOT NULL AND term_on < ?1) AS termsPassed,
+  (SELECT COUNT(*) FROM quotation_contract_checks WHERE
+     (breyne = 'yes' AND withdrawn_on IS NULL AND guarantee_proof_on IS NULL
+       AND COALESCE(condition_met_on, signed_on) IS NOT NULL)
+     OR (breyne = 'yes' AND guarantee = 'deposit'
+       AND (first_release_on >= date(?1, '-15 days') OR second_release_on >= date(?1, '-15 days')))
+     OR withdrawn_on >= date(?1, '-14 days')) AS contractDates,
   (SELECT COUNT(DISTINCT p.id) FROM hazardous_product_sites l
    JOIN hazardous_products p ON p.id = l.product_id
    JOIN worksites s ON s.id = l.worksite_id
@@ -64,6 +72,7 @@ export function readPaperwork(
     ).map(({ receivedOn, extended }) => ({ receivedOn, extended: extended === 1 })),
     privacyIncidents: parse('privacyIncidents') as string[],
     termsPassed: Number(row['termsPassed'] ?? 0),
+    contractDates: Number(row['contractDates'] ?? 0),
     productsToComplete: Number(row['productsToComplete'] ?? 0),
     trainingsEnding: Number(row['trainingsEnding'] ?? 0),
     draft: typeof row['draft'] === 'string' ? (JSON.parse(row['draft']) as PrivacySettings) : null,

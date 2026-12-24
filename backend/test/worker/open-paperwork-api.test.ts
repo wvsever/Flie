@@ -22,6 +22,7 @@ interface Reminders {
   privacyIncidents: string[];
   privacySettingsChanged: boolean;
   termsPassed: number;
+  contractDates: number;
 }
 
 let admin = '';
@@ -135,6 +136,41 @@ describe('open paperwork on the Overview', () => {
     expect((await reminders()).termsPassed).toBe(0);
     await file({ termOn: yesterday, sentOn });
     expect((await reminders()).termsPassed).toBe(1);
+  });
+
+  it('counts contracts with private customers while a last day runs (BC24)', async () => {
+    const project = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    const contract = async (facts: Record<string, string>): Promise<void> => {
+      const id = crypto.randomUUID();
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        'INSERT INTO quotations (id, project_id, created_by, created_at) VALUES (?, ?, ?, ?)',
+      )
+        .bind(id, project, DEMO.admin, now)
+        .run();
+      const columns = Object.keys(facts);
+      await env.DB.prepare(
+        `INSERT INTO quotation_contract_checks (quotation_id, updated_at, ${columns.join(', ')})
+         VALUES (?, ?, ${columns.map(() => '?').join(', ')})`,
+      )
+        .bind(id, now, ...Object.values(facts))
+        .run();
+    };
+    const long = addDays(today, -40);
+    await contract({ breyne: 'yes' });
+    await contract({ breyne: 'no', signed_on: long });
+    await contract({ breyne: 'yes', signed_on: long, guarantee_proof_on: today });
+    await contract({ breyne: 'yes', signed_on: long, withdrawn_on: addDays(today, -15) });
+    expect((await reminders()).contractDates).toBe(0);
+    await contract({ breyne: 'yes', signed_on: long });
+    await contract({ withdrawn_on: addDays(today, -14) });
+    await contract({
+      breyne: 'yes',
+      guarantee: 'deposit',
+      guarantee_proof_on: long,
+      first_release_on: addDays(today, -15),
+    });
+    expect((await reminders()).contractDates).toBe(3);
   });
 
   it('is for administrators only', async () => {

@@ -5,6 +5,8 @@ import type { Routes } from '@angular/router';
  * first download. The parent route in app.routes.ts checks the role for each of them.
  */
 export const ADMIN_ROUTES: Routes = [
+  // The estimate against what was recorded for a project (BC10, ADR 0191).
+  { path: 'projects/:id/costs', loadComponent: () => import('./project-costs') },
   {
     path: 'official-identifiers',
     loadComponent: () => import('./official-identifiers').then((m) => m.OfficialIdentifiers),

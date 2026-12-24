@@ -34,6 +34,7 @@ import {
   type PaymentEntry,
 } from './customer-payment-rules';
 import { LateClaimPanel } from './late-claim';
+import { LetterMail } from './letter-mail';
 import { OfficePaper } from './office-paper';
 
 const REFUSALS: ReadonlySet<string> = new Set([
@@ -58,7 +59,7 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
  */
 @Component({
   selector: 'flie-customer-payments',
-  imports: [LateClaimPanel, RouterLink, OfficePaper],
+  imports: [LateClaimPanel, LetterMail, RouterLink, OfficePaper],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     li.row {
@@ -335,6 +336,16 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                               [label]="i18n.t('customerPayments.letter')"
                               [paragraphs]="letter()"
                             />
+                            <flie-letter-mail
+                              kind="payment-reminder"
+                              [subjectId]="invoice.id"
+                              [title]="
+                                i18n.t('customerPayments.doc.subject', { number: invoice.number })
+                              "
+                              [paragraphs]="mailText()"
+                              [writtenOn]="today()"
+                              (sent)="refresh()"
+                            />
                           }
                         }
 
@@ -411,6 +422,11 @@ export class CustomerPaymentsPage implements OnInit {
   protected readonly letter = computed(() => {
     const invoice = this.listed()?.invoices.find(({ id }) => id === this.opened());
     return invoice === undefined ? [] : this.letterFor(invoice);
+  });
+  /** The same reminder for an e-mail: the term of a first one starts the day after it was sent. */
+  protected readonly mailText = computed(() => {
+    const invoice = this.listed()?.invoices.find(({ id }) => id === this.opened());
+    return invoice === undefined ? [] : this.letterFor(invoice, 'electronic');
   });
 
   ngOnInit(): void {
@@ -523,7 +539,7 @@ export class CustomerPaymentsPage implements OnInit {
   }
 
   /** The reminder's text: the facts of the invoice, what is open, the term, and no costs. */
-  private letterFor(invoice: CollectedInvoice): string[] {
+  private letterFor(invoice: CollectedInvoice, channel: Channel = 'post'): string[] {
     const { i18n } = this;
     const day = (value: string): string => i18n.formatLocalDate(value);
     const today = this.today();
@@ -533,7 +549,7 @@ export class CustomerPaymentsPage implements OnInit {
     const open = this.euro(askableCents(invoice));
     const held = heldOpenCents(invoice);
     const paid = invoice.grossCents - openCents(invoice);
-    const until = letterTerm(invoice, today);
+    const until = letterTerm(invoice, today, channel);
     const clause = this.clause().trim();
     return [
       lines(
@@ -648,6 +664,11 @@ export class CustomerPaymentsPage implements OnInit {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /** A reminder that was e-mailed is recorded by the server. */
+  protected refresh(): void {
+    void this.reload();
   }
 
   private async reload(): Promise<void> {

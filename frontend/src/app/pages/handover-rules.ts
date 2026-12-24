@@ -8,6 +8,7 @@ import type { Snag } from '../shared/snags';
 import { quantityText } from '../shared/quantity-text';
 import { csvField } from '../shared/trip-csv';
 import type { PartEvidence } from './energy-rules';
+import { EXPECTED_KINDS, type ProjectDocument } from './project-document-rules';
 import type { ProjectCertificate } from './project-certificates';
 
 export const SECTIONS = [
@@ -17,6 +18,7 @@ export const SECTIONS = [
   'photos',
   'materials',
   'energy',
+  'documents',
   'snags',
 ] as const satisfies readonly DossierLine['section'][];
 export type Section = DossierLine['section'];
@@ -42,6 +44,8 @@ export interface DossierSources {
   readonly materials: readonly BookedMaterial[];
   /** The trades' parts of the energy evidence (BC62), while the company keeps it. */
   readonly energy: readonly PartEvidence[];
+  /** Product, as-built and maintenance documents (ADR 0188). */
+  readonly documents: readonly ProjectDocument[];
   readonly snags: readonly Snag[];
 }
 
@@ -75,6 +79,24 @@ function energyLine(part: PartEvidence): DossierLine {
       .join(' · '),
   };
 }
+
+/** Each document, then the kinds a dossier expects of which there is none. */
+export const documentLines = (documents: readonly ProjectDocument[]): DossierLine[] => [
+  ...documents.map(({ id, kind, title, part }) => ({
+    section: 'documents' as const,
+    key: id,
+    name: title,
+    state: 'present',
+    detail: part === null ? kind : `${kind} · ${part}`,
+  })),
+  ...EXPECTED_KINDS.filter((kind) => !documents.some((one) => one.kind === kind)).map((kind) => ({
+    section: 'documents' as const,
+    key: kind,
+    name: kind,
+    state: 'not-recorded',
+    detail: '',
+  })),
+];
 
 /** Every line of the dossier, by section; what is not recorded is a line too, never left out. */
 export function dossierLines(sources: DossierSources): DossierLine[] {
@@ -138,6 +160,7 @@ export function dossierLines(sources: DossierSources): DossierLine[] {
       detail: quantityText(quantity),
     })),
     ...sources.energy.map(energyLine),
+    ...documentLines(sources.documents),
     ...sources.snags.map((snag) => ({
       section: 'snags' as const,
       key: snag.id,
