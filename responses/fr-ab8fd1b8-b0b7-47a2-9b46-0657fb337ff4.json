@@ -1,0 +1,450 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T11:06:54Z",
+  "executorCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+  "requestCommit": "cf8484ba0e9ff673633c29a61142affbd5ae6c6b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 155905291,
+   "processPeakRssBytes": 809635840,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 155905334,
+   "waitedChildCpuNanoseconds": 8374000,
+   "waitedChildPeakRssBytes": 809635840
+  },
+  "runAttempt": "1",
+  "runId": "51571732979",
+  "startedAt": "2026-12-24T11:06:54Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-ab8fd1b8-b0b7-47a2-9b46-0657fb337ff4",
+ "requestSha256": "e80b94f713f5079379b31803025d4c03d48ab98cc28e95727b31c04839e1ccd6",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "f731c4d01a55d3f715225284ae9062c338ed652e157b5876735816811b4a0759",
+   "digestVersion": "2",
+   "executorCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+   "mainCommit": "24b6e76e8961b4a77335539d2386f88c3a6c980c",
+   "propositionDigests": {
+    "lk-4ffc43d8-9545-4bbb-899e-02e1027b2342": "a0ca16445b79e0f2475eb2624729b9a422960283002b43b3548171292fe23138",
+    "lk-543c1b72-a891-4265-adc7-ba9864f00345": "5da4939c88c4cfed0c770c8a801285784690166ddc770824eb141e94a34e4e1a",
+    "lk-6b71361b-91e5-42f8-a71b-dc0876baffc5": "55a6021fd0c1286b8ca6a5692bd2dfbf64180032066d80a82684039ad6ae619c",
+    "lk-75d178c5-2899-409e-91f3-bbc8498bd678": "bc867370d0964c5c8b331aa7bf47551d1f198f05ea5001151421f2ec15d65ee5",
+    "lk-79756110-dc6d-4aab-846e-63a91da8e25e": "42eb2f0be1fe12142a916363540c7d52f82f1f59b4ce903107ac6e0e97446084",
+    "lk-8b9fc1ef-32df-4f8c-ab55-e9924c5bec97": "0955732a6585834c8e03b48dc5b5d86e642fc60640a9f8a6443f6f1f975aa0b1",
+    "lk-bd148313-ba4d-4150-a45d-fb01640cade3": "0aab33b40682a1749fece718709fc8da05c6ba9c87ab16c896da4cbbffe9d2bc",
+    "lk-ca24060f-521f-4f10-bdb7-4c192fedf94d": "3f0abdee0e80fc81bbddd7ffc350de1d696d7f556ca1bcf975f9ea99b13154b7",
+    "lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a": "e1f4611af1018a370199a3a42c5808dcd5d7a9f9646665c6cb78899c46b52bec"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "f804648ad60918bcaf83538d71a4e29427c261bf7c1e825140134780c1696ab2",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "7fc3a62c718ef93eda28067f124e6a2391061ec669bf8206f0b100be96b93899",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7fc3a62c718e; this record has a0ca16445b79",
+      "propositionId": "lk-4ffc43d8-9545-4bbb-899e-02e1027b2342",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a0ca16445b79e0f2475eb2624729b9a422960283002b43b3548171292fe23138",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cdeeb8fae935f7906e796052",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2659f5d527a56564ad27c875",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aba027f90bf1fa4111eebc13",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5f097187cb8879c0e15ce814",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4ffc43d8-9545-4bbb-899e-02e1027b2342",
+    "valid": true
+   },
+   {
+    "currentDigest": "bc867370d0964c5c8b331aa7bf47551d1f198f05ea5001151421f2ec15d65ee5",
+    "diagnostics": [],
+    "digest": "bc867370d0964c5c8b331aa7bf47551d1f198f05ea5001151421f2ec15d65ee5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cdeeb8fae935f7906e796052",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-388df628274d6eee5a393b92",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-13cc891a98fd29f5359b73ee",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-75d178c5-2899-409e-91f3-bbc8498bd678",
+    "valid": true
+   },
+   {
+    "currentDigest": "42eb2f0be1fe12142a916363540c7d52f82f1f59b4ce903107ac6e0e97446084",
+    "diagnostics": [],
+    "digest": "42eb2f0be1fe12142a916363540c7d52f82f1f59b4ce903107ac6e0e97446084",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a32d53d3926363ec8b9cebb5",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-37703ac9ca0e77655c627255",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8b9cb10c362bbe7458cebd37",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-79756110-dc6d-4aab-846e-63a91da8e25e",
+    "valid": true
+   },
+   {
+    "currentDigest": "797dfe4966d9ea341561c3a2d21fdb2017d2f4addcf2a9d42d753f95911cb83d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 797dfe4966d9; this record has 3f0abdee0e80",
+      "propositionId": "lk-ca24060f-521f-4f10-bdb7-4c192fedf94d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3f0abdee0e80fc81bbddd7ffc350de1d696d7f556ca1bcf975f9ea99b13154b7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a32d53d3926363ec8b9cebb5",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-cdeeb8fae935f7906e796052",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2659f5d527a56564ad27c875",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4862f4c9f106164e806e8253",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ca24060f-521f-4f10-bdb7-4c192fedf94d",
+    "valid": true
+   },
+   {
+    "currentDigest": "c77425d6b499a01f1a2ee80c293bb0e87342c0bd48c0dac7f89ad30c60caea6d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c77425d6b499; this record has e1f4611af101",
+      "propositionId": "lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e1f4611af1018a370199a3a42c5808dcd5d7a9f9646665c6cb78899c46b52bec",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c97651b46759f330a4fc97fa",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-388df628274d6eee5a393b92",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-595e416f9183a80a7919511e",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-388df628274d6eee5a393b92",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c85a77715609cc02910da397",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e846265266ea120f5f6d2e20",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fe9afb9e-e9f8-4ff8-bbe8-10d68b9bed4a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "5da4939c88c4cfed0c770c8a801285784690166ddc770824eb141e94a34e4e1a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-388df628274d6eee5a393b92",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aef29745394a5365abdde89c",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-543c1b72-a891-4265-adc7-ba9864f00345",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "55a6021fd0c1286b8ca6a5692bd2dfbf64180032066d80a82684039ad6ae619c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-cdeeb8fae935f7906e796052",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-13cc891a98fd29f5359b73ee",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c07cdba1fc5b7e034cf8d58d",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-37703ac9ca0e77655c627255",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6b71361b-91e5-42f8-a71b-dc0876baffc5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "0955732a6585834c8e03b48dc5b5d86e642fc60640a9f8a6443f6f1f975aa0b1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a32d53d3926363ec8b9cebb5",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-37703ac9ca0e77655c627255",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9974e3e7ecefdd9e15fe4f86",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8b9fc1ef-32df-4f8c-ab55-e9924c5bec97",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "0aab33b40682a1749fece718709fc8da05c6ba9c87ab16c896da4cbbffe9d2bc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8b9cb10c362bbe7458cebd37",
+      "sourceId": "walloon-gas-distribution-technical-regulation-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-949e43d6201a99e054e98adb",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bd148313-ba4d-4150-a45d-fb01640cade3",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 9,
+   "valid": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
