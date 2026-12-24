@@ -1,0 +1,892 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3bbf258e5badadda863a6ca1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "eeaacb431c8367a5c20e0528c542e84d1bfc8951",
+  "startedAt": "2026-12-24T05:54:45Z",
+  "completedAt": "2026-12-24T06:10:19Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e"
+    },
+    {
+      "sourceId": "ghent-public-road-occupation-police-regulation",
+      "sourceSha256": "ff8505b68e1d4700450494f0a87005e1bc03c875a0dd7db5b1e90f2eb94e0063"
+    },
+    {
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a"
+    },
+    {
+      "sourceId": "ghent-public-domain-works-tax-2027-2031",
+      "sourceSha256": "63ffbd2dcc65714390193d235ea6e8d83cce97f970eef7b2fdbd6a19350932a3"
+    },
+    {
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "sourceSha256": "50fa39d0370a35824aa72fd793b2df114b7faf01bc45455a73167fe39ec36006"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-2c2bbd6e-7016-4e68-b5f3-c042c8edf385",
+    "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6",
+    "lk-4befe027-2b1c-434e-aac1-d95bf3acf874",
+    "lk-75bfcb40-92bc-4b9c-959c-ed57b1714d15",
+    "lk-93cf6fce-dd0b-434a-b3f2-215023fbc526",
+    "lk-aee653a9-f834-468a-9715-51efc863e3ad",
+    "lk-c23f12fe-4d00-444f-8cb8-89a55ef45ed4",
+    "lk-f0402c2e-533e-4109-a2af-d1e3b6380764"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2c2bbd6e-7016-4e68-b5f3-c042c8edf385",
+      "inputSha256": "3571a2325e2c6952e28945255c15bbe7ca5175be7ea1284b2ba6d5c718bf9134",
+      "outputSha256": "165a49a3ff8903ce21ae1b6ed50ec0723ddd6212f14628d5a087901b351963a3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 7 as archived holds four independently amendable rules with different actors and triggers: a prohibition on anyone throwing away or leaving waste/material on the public road or letting it into drainage; a cascade for disposing of uncontaminated dewatering water (any person dewatering); the contractor's duty to spray demolition works and rubble against dust; and the contractor's duty to clean the public road without delay when soiled by the works or site transport. One record of kind 'prohibition' cannot carry the three positive obligations, and the sewer step is not an exception to the waste ban but the last step of the dewatering cascade.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into four records (waste/drainage prohibition; dewatering-water cascade with the sewer as last resort under BAT; contractor dust spraying; contractor road cleaning), each with its own actor and kind, retaining this record as SPLIT with successor edges. No other active record states these rules (searched all propositions citing this source).",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 7 (p-c38a2411c7e029c8201065fe) holds four rules with different actors and triggers: the impersonal ban 'Het is verboden afval of materiaal afkomstig van de werken weg te gooien ...', the dewatering order 'Niet-verontreinigd bemalingswater moet bij voorkeur opnieuw in de bodem gebracht worden ...', 'De aannemer is verplicht afbraakwerken en puin te besproeien' and 'moet de aannemer hem onverwijld schoonmaken'. Split into lk-7fe88dc0-f471-49a4-abbf-d74b12e8df1c (prohibition), lk-89504bf9-ff9e-4147-b05e-da7855acc4f0 (dewatering order; the public sewer is its last-step condition, not an exception to the waste ban), lk-d6923052-10af-440f-aeb4-a8f97e35681e (contractor's dust spraying) and lk-c4ad329b-4bec-4089-9823-e1a96056ce28 (contractor's road cleaning), each quoting only its own sentence; original marked SPLIT. No other record cites this passage.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-c38a2411c7e029c8201065fe"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f2] The VLAREM II comparison says the regional cascade puts limiting the extracted volume first while the municipal text 'starts with returning the water into the soil'. Art. 5.53.6.1.3, § 2 (version from 8 April 2025), which defines step 1, reads that the net extracted volume is 'maximaal beperkt of maximaal weer in de ondergrond gebracht', so returning water into the ground is part of step 1 of the regional cascade; only useful use (step 2) is absent from the municipal text.",
+          "proposedCorrection": "Restate the comparison: regional step 1 covers both limiting and returning the water into the ground (§ 2), step 2 useful use, step 3 surface water/rainwater drain/rainwater part of a separate sewer, step 4 public sewer; the municipal text omits useful use and names a rainwater pipe rather than the rainwater part of a separate sewer.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). In the archived Codex consolidation of 13 December 2026, VLAREM II art. 5.53.6.1.3 (listed '08/04/2025 - ...') § 1 names step 1 'het beperken van het onttrokken volume bemalingswater als vermeld in paragraaf 2', and § 2 reads 'Het netto onttrokken volume bemalingswater wordt maximaal beperkt of maximaal weer in de ondergrond gebracht'; step 2 is useful use (§ 3), step 3 surface water, an artificial rainwater drain or the rainwater part of a separate sewer (§ 4), step 4 the public sewer under the BAT condition (§ 5). The comparison in the dewatering successor lk-89504bf9-ff9e-4147-b05e-da7855acc4f0 now says returning water into the ground belongs to step 1 and only useful use and volume limitation are absent from art. 7; the SPLIT original keeps its text as history.",
+          "resolutionEvidence": [
+            "p-883da8326431dfea955dddd4",
+            "p-a89e4be656c84cdff0289b4f",
+            "p-2ef432f0721bdec21c046588",
+            "p-51e15e1bc7bad57c3a8bb6c2"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 7 holds four independently amendable rules with different triggers and actors: (1) an impersonal prohibition on throwing away or leaving waste or material from the works on the public road or letting it into drainage; (2) a preference cascade for uncontaminated dewatering water (soil, then surface water/rainwater drain/rainwater pipe, public sewer only where BAT allows no other way); (3) the contractor's duty to spray demolition works and rubble against dust; (4) the contractor's duty to clean the public road without delay when the works or site transport soil it. One record of kind 'prohibition' mixes a prohibition with three positive obligations, so a single status or finding cannot attach to one rule.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into four records (waste/drainage prohibition; dewatering-water order with the sewer exception; dust spraying by the contractor; road cleaning by the contractor), each quoting its own sentence of art. 7, keeping the shared source, port-area and research-only limitations, and keep the VLAREM comparison only on the dewatering record.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 7 (p-c38a2411c7e029c8201065fe) holds four rules with different actors and triggers: the impersonal ban 'Het is verboden afval of materiaal afkomstig van de werken weg te gooien ...', the dewatering order 'Niet-verontreinigd bemalingswater moet bij voorkeur opnieuw in de bodem gebracht worden ...', 'De aannemer is verplicht afbraakwerken en puin te besproeien' and 'moet de aannemer hem onverwijld schoonmaken'. Split into lk-7fe88dc0-f471-49a4-abbf-d74b12e8df1c (prohibition), lk-89504bf9-ff9e-4147-b05e-da7855acc4f0 (dewatering order; the public sewer is its last-step condition, not an exception to the waste ban), lk-d6923052-10af-440f-aeb4-a8f97e35681e (contractor's dust spraying) and lk-c4ad329b-4bec-4089-9823-e1a96056ce28 (contractor's road cleaning), each quoting only its own sentence; original marked SPLIT. No other record cites this passage.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-c38a2411c7e029c8201065fe"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says the VLAREM II art. 5.53.6.1.3 cascade puts limiting the extracted volume first while the municipal text starts with returning the water into the soil. In the archived VLAREM II text (art. 5.53.6.1.3, version from 8 April 2025, still marked current in the 13 December 2026 codex copy) step 1 refers to § 2, and § 2 says the net extracted volume is 'maximaal beperkt of maximaal weer in de ondergrond gebracht'; returning the water into the ground is thus part of the first regional step, not absent from it. Useful use (step 2) is indeed not named in art. 7.",
+          "proposedCorrection": "Reword: the VLAREM cascade's step 1 is limiting or reinfiltrating the net extracted volume (§ 2), step 2 useful use, step 3 surface water/rainwater drain/rainwater part of a separate sewer, step 4 public sewer; the municipal text matches steps 1, 3 and 4 in substance but does not name volume limitation or useful use.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). In the archived Codex consolidation of 13 December 2026, VLAREM II art. 5.53.6.1.3 (listed '08/04/2025 - ...') § 1 names step 1 'het beperken van het onttrokken volume bemalingswater als vermeld in paragraaf 2', and § 2 reads 'Het netto onttrokken volume bemalingswater wordt maximaal beperkt of maximaal weer in de ondergrond gebracht'; step 2 is useful use (§ 3), step 3 surface water, an artificial rainwater drain or the rainwater part of a separate sewer (§ 4), step 4 the public sewer under the BAT condition (§ 5). The comparison in the dewatering successor lk-89504bf9-ff9e-4147-b05e-da7855acc4f0 now says returning water into the ground belongs to step 1 and only useful use and volume limitation are absent from art. 7; the SPLIT original keeps its text as history.",
+          "resolutionEvidence": [
+            "p-883da8326431dfea955dddd4",
+            "p-a89e4be656c84cdff0289b4f",
+            "p-2ef432f0721bdec21c046588",
+            "p-51e15e1bc7bad57c3a8bb6c2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c38a2411c7e029c8201065fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83bbcc458605bcf5a8a50d8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883da8326431dfea955dddd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a89e4be656c84cdff0289b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ef432f0721bdec21c046588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51e15e1bc7bad57c3a8bb6c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent council decisions of 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023 amending the police regulation on the execution of works: not archived; amendments after 29 June 2023 not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 4 atomic successors (lk-7fe88dc0-f471-49a4-abbf-d74b12e8df1c, lk-89504bf9-ff9e-4147-b05e-da7855acc4f0, lk-d6923052-10af-440f-aeb4-a8f97e35681e, lk-c4ad329b-4bec-4089-9823-e1a96056ce28); original marked SPLIT with a dated limitation line, its content and history kept. Successors carry review null, no secondOpinions and a SPLIT_FROM edge.",
+      "successorIds": [
+        "lk-7fe88dc0-f471-49a4-abbf-d74b12e8df1c",
+        "lk-89504bf9-ff9e-4147-b05e-da7855acc4f0",
+        "lk-d6923052-10af-440f-aeb4-a8f97e35681e",
+        "lk-c4ad329b-4bec-4089-9823-e1a96056ce28"
+      ]
+    },
+    {
+      "propositionId": "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6",
+      "inputSha256": "156f8ad08d59156291406081bb1b3caf6d9a760f0107d2d8ae960e0720605fef",
+      "outputSha256": "d4009efed8f736a8305285220d124c124457beedc6f19d86cdae14b23cb6cded",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 10 combines distinct rules with different actors: the permit duty for works on or occupying the public road (executor/applicant); the global annual permit for small or permanent maintenance works by or for utility companies, limited by the separate-permit rule for works over 5 calendar days; the utilities' contractual indemnity of the city; and the mayor's power, after consulting the applicant, to impose execution outside normal working hours. The mayor's power is recorded as a 'condition' of the actor's obligation and the utility regime as an 'exception', which misstates their logic.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Split into: (a) prior mayor's permit for works on/occupying the public road, with conditions to limit hindrance; (b) utility global annual permit, with the separate permit above 5 calendar days and the indemnity; (c) the mayor's power to impose off-hours execution for works with major traffic hindrance (link to the general-conditions restatement lk-cc99acd1-62b8-4d52-b6b8-2384f55738ac as guidance, not law). Retain this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews). Art. 10 (p-7c625551aba8685cd5784181) has four rules with different actors: the prior permit 'zijn slechts toegelaten mits een voorafgaande vergunning, afgeleverd door de burgemeester' with its hindrance conditions; the utility 'globale jaarvergunning' with 'een afzonderlijke vergunning ... wanneer de werken meer dan 5 kalenderdagen duren'; 'De nutsbedrijven dienen hierbij het stadsbestuur contractueel te vrijwaren'; and the mayor's power to 'de uitvoering geheel of gedeeltelijk buiten de normale werkuren opleggen'. Split, following the finer four-way split of claude-w25-rev-b because the indemnity has its own action, into lk-aa19facf-60a6-4907-87de-0c497303fbd5 (prior permit), lk-20ada791-f2fa-44ac-bcbf-ebf989c979a1 (utility annual permit with the 5-day limit), lk-54ce8eaa-595a-4e40-a057-259fc8dbd51f (utilities' indemnity) and lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 (mayor's off-hours power, no longer filed as a condition); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-7c625551aba8685cd5784181"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 10 requires the permit 'zoals bepaald in het politiereglement op de privatieve inname van de openbare weg of het openbaar domein'. That linked regulation (archived, amended to 20 December 2021) says in art. 1bis, § 1 that no separate occupation permit is needed when the permission is already expressly included in another decision such as the omgevingsvergunning, and art. 1bis, § 2 lists exemptions; art. 1, § 3 preserves specific rules for utility and infrastructure works and building sites. The record states the permit duty without these cross-referenced exemptions.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add the art. 1bis exemptions of the private-occupation police regulation (at least § 1: permission already included in an omgevingsvergunning or other decision) with evidence from that source, and a DEPENDS_ON/EXCEPTION_TO edge to the record stating art. 1bis § 2 (lk-b4fbffc8-606a-41f7-8647-b0eff378670b) bound to its digest.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 10 refers to the permit 'zoals bepaald in het politiereglement op de privatieve inname'. In that archived regulation art. 1, § 1 reads 'tenzij de inname overeenkomstig artikel 1bis,§2 van dit reglement vrijgesteld is van vergunning' (p-335f73dac3e5810809d55969) and art. 1bis, § 1 'Een afzonderlijke vergunning ... is niet vereist wanneer de toelating ... reeds uitdrukkelijk opgenomen is in een ander besluit van de bevoegde overheid, zoals de omgevingsvergunning' (p-e49ee7b1d5cfaed702659469); art. 1, § 3 reserves specific rules for 'nut- en infrastructuurwerken, bouwwerven' (p-cb19bc4a7fae699348ae3d6c). These are quoted in lk-aa19facf-60a6-4907-87de-0c497303fbd5 (e3-e5) with DEPENDS_ON edges to lk-4a39188c-ed04-4655-b3e9-187007d8d19c (arts. 1 and 1bis, § 1) and lk-b4fbffc8-606a-41f7-8647-b0eff378670b (art. 1bis, § 2); an EXCEPTION_TO edge would have to be stored on those unassigned records. Whether the exemptions also lift the art. 10 duty for works without a private occupation is not stated and is recorded as unknown.",
+          "resolutionEvidence": [
+            "e1",
+            "p-335f73dac3e5810809d55969",
+            "p-e49ee7b1d5cfaed702659469",
+            "p-cb19bc4a7fae699348ae3d6c",
+            "p-62d0062aa4ea2d64879c3f65"
+          ]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The >5-calendar-day separate-permit sentence follows the utility annual-permit sentence and, read in place, limits that global permit; as a stand-alone quantity it reads as a general rule for all works. The 'ongeacht de opdrachtgever of uitvoerder' wording leaves some ambiguity that should be stated, not resolved silently.",
+          "evidenceIds": [
+            "e3"
+          ],
+          "proposedCorrection": "Attach the 5-day limit to the utility annual-permit successor and state the ambiguity in limitations.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The sentence 'Ongeacht de opdrachtgever of uitvoerder moet een afzonderlijke vergunning aangevraagd worden wanneer de werken meer dan 5 kalenderdagen duren' directly follows the annual-permit sentence; it is now a condition and quantity of the utility successor lk-20ada791-f2fa-44ac-bcbf-ebf989c979a1, whose limitations state that the words 'Ongeacht de opdrachtgever of uitvoerder' leave open a reading as a rule for all works.",
+          "resolutionEvidence": [
+            "e3",
+            "p-7c625551aba8685cd5784181"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 10 combines rules with different actors and triggers: the general prior-permit requirement from the mayor for works on or occupying the public road (with permit conditions); the global annual permit for small or permanent maintenance works by or for utility companies together with the separate-permit requirement when such works last more than 5 calendar days; the utility companies' duty to indemnify the city contractually; and the mayor's power, for works with major traffic hindrance and after consulting the applicant, to impose execution outside normal working hours. The record also mis-structures them: the indemnity duty of utilities is filed as an 'exception', the mayor's discretionary power as a 'condition', and the 5-day rule as a free-standing quantity although in the text it qualifies the annual-permit regime ('Ongeacht de opdrachtgever of uitvoerder moet een afzonderlijke vergunning ...' follows the annual-permit sentence).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ],
+          "proposedCorrection": "Split into (a) prior permit for works on/occupying the public road under the private-occupation police regulation, permit may set hindrance conditions; (b) utility annual permit for small/permanent maintenance works, with a separate permit when works last more than 5 calendar days, whoever the client or executor; (c) utility companies' contractual indemnity of the city; (d) mayor's power to impose execution wholly or partly outside normal working hours for works with major traffic hindrance after consulting the applicant. Keep the NINF chapter III limitation on (b).",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews). Art. 10 (p-7c625551aba8685cd5784181) has four rules with different actors: the prior permit 'zijn slechts toegelaten mits een voorafgaande vergunning, afgeleverd door de burgemeester' with its hindrance conditions; the utility 'globale jaarvergunning' with 'een afzonderlijke vergunning ... wanneer de werken meer dan 5 kalenderdagen duren'; 'De nutsbedrijven dienen hierbij het stadsbestuur contractueel te vrijwaren'; and the mayor's power to 'de uitvoering geheel of gedeeltelijk buiten de normale werkuren opleggen'. Split, following the finer four-way split of claude-w25-rev-b because the indemnity has its own action, into lk-aa19facf-60a6-4907-87de-0c497303fbd5 (prior permit), lk-20ada791-f2fa-44ac-bcbf-ebf989c979a1 (utility annual permit with the 5-day limit), lk-54ce8eaa-595a-4e40-a057-259fc8dbd51f (utilities' indemnity) and lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130 (mayor's off-hours power, no longer filed as a condition); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-7c625551aba8685cd5784181"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c625551aba8685cd5784181",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335f73dac3e5810809d55969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e49ee7b1d5cfaed702659469",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb19bc4a7fae699348ae3d6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d0062aa4ea2d64879c3f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f314f8f27704d7f778bca723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-591873dc0fa238568d681b82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83bbcc458605bcf5a8a50d8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent council decisions of 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023 amending the police regulation on the execution of works: not archived; amendments after 29 June 2023 not verified.",
+        "Ghent council decisions amending the police regulation on private occupation of the public road (up to 20 December 2021): not archived; amendments after 22 December 2021 not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 4 atomic successors (lk-aa19facf-60a6-4907-87de-0c497303fbd5, lk-20ada791-f2fa-44ac-bcbf-ebf989c979a1, lk-54ce8eaa-595a-4e40-a057-259fc8dbd51f, lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130); original marked SPLIT with a dated limitation line, its content and history kept. Successors carry review null, no secondOpinions and a SPLIT_FROM edge.",
+      "successorIds": [
+        "lk-aa19facf-60a6-4907-87de-0c497303fbd5",
+        "lk-20ada791-f2fa-44ac-bcbf-ebf989c979a1",
+        "lk-54ce8eaa-595a-4e40-a057-259fc8dbd51f",
+        "lk-fa7495b8-6a80-4b5b-b9fa-341fbedfa130"
+      ]
+    },
+    {
+      "propositionId": "lk-4befe027-2b1c-434e-aac1-d95bf3acf874",
+      "inputSha256": "e0d8cb48bdfac232ca0bae55fce45b09fc039e8d2515b53a8079ffa6cbe0ebfe",
+      "outputSha256": "bc72412c9f4db34881d489455c1f0a1c28830e1e57ff6518d4c1142959a14083",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two separate articles with different triggers and consequences: art. 4 (excavations are shored to prevent movement of the road or underground pipes and accidents; no exception) and art. 6 (works that may spread dust or waste start only after impermeable screens are placed, save the mayor's exception). The mayor's exception belongs only to art. 6, and either article can be amended independently.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into an art. 4 shoring record and an art. 6 screens record (with the mayor's exception), retaining this record as SPLIT with successor edges. No other active record states either rule.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 4 (p-3612cafe1d032664333c1a42, 'De uitgravingen moeten gestut worden ...') and art. 6 (p-dc6905821748d417dd27e29b, 'Behoudens uitzondering toegestaan door de burgemeester, mogen de werken ... slechts aangevat worden na het aanbrengen van ondoordringbare schermen') are separate articles; the mayor's exception belongs to art. 6 only. Split into lk-5e284861-b8e9-4dce-9ffe-2aa981b3b745 (art. 4, no exception) and lk-858cdf60-be4f-479a-ab5c-240473cd7a36 (art. 6, with the mayor's exception); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-3612cafe1d032664333c1a42",
+            "p-dc6905821748d417dd27e29b"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separate articles with different triggers and consequences: art. 4 (excavations must be shored to prevent movement of the road or underground pipes and accidents; no exception) and art. 6 (works that may spread dust or waste onto surrounding properties or the public road start only after impermeable screens are placed, save an exception granted by the mayor). The mayor's exception applies only to art. 6, and each article can be amended on its own.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into an art. 4 shoring record and an art. 6 screen record (with the mayor's exception), each with the shared source and port-area limitations.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 4 (p-3612cafe1d032664333c1a42, 'De uitgravingen moeten gestut worden ...') and art. 6 (p-dc6905821748d417dd27e29b, 'Behoudens uitzondering toegestaan door de burgemeester, mogen de werken ... slechts aangevat worden na het aanbrengen van ondoordringbare schermen') are separate articles; the mayor's exception belongs to art. 6 only. Split into lk-5e284861-b8e9-4dce-9ffe-2aa981b3b745 (art. 4, no exception) and lk-858cdf60-be4f-479a-ab5c-240473cd7a36 (art. 6, with the mayor's exception); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-3612cafe1d032664333c1a42",
+            "p-dc6905821748d417dd27e29b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3612cafe1d032664333c1a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6905821748d417dd27e29b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83bbcc458605bcf5a8a50d8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent council decisions of 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023 amending the police regulation on the execution of works: not archived; amendments after 29 June 2023 not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 2 atomic successors (lk-5e284861-b8e9-4dce-9ffe-2aa981b3b745, lk-858cdf60-be4f-479a-ab5c-240473cd7a36); original marked SPLIT with a dated limitation line, its content and history kept. Successors carry review null, no secondOpinions and a SPLIT_FROM edge.",
+      "successorIds": [
+        "lk-5e284861-b8e9-4dce-9ffe-2aa981b3b745",
+        "lk-858cdf60-be4f-479a-ab5c-240473cd7a36"
+      ]
+    },
+    {
+      "propositionId": "lk-75bfcb40-92bc-4b9c-959c-ed57b1714d15",
+      "inputSha256": "e04b94bed49e449ce79211f0544a4ec9186efbbd720b961e4e9ee5fa7ade5d93",
+      "outputSha256": "2efcc77504faeceea3779633f7307f9f8fa6c7e3f5d350ae63cf1b1359a8584a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 1 has two independently amendable rules: a general duty to take all possible precautions for passers-by, neighbours, traffic and the public road (all works), and a specific hoarding duty triggered only by new buildings and major renovation works (at least 2.40 m, outward 45° slope where possible, doors not opening outward, locks, closed daily). The hoarding duty is recorded as a 'condition' of the general precaution duty, which misstates the logic: it is a separate obligation with its own trigger, not a prerequisite of the first.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into a general precautions record and a hoarding record for new buildings and major renovations (with the 2.40 m / 45° quantities and the door requirements), retaining this record as SPLIT. No other active record states the hoarding rule.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 1 (p-4882cf8abb994123fc980afb) has a general duty ('Alle mogelijke voorzorgen dienen te worden genomen ...') and a separate duty triggered by 'Bij nieuwbouw en belangrijke verbouwingswerken moet een afsluiting van tenminste 2m40 hoog opgericht worden'. Split into lk-ac50eb13-9a64-4957-b81b-1437399903dd (general precautions) and lk-92142b5f-e688-4514-bacd-51d31fdf34b4 (hoarding, with new building or major renovation as its trigger, the 2.40 m and 45° quantities, the door rules and the undefined-term limitation); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-4882cf8abb994123fc980afb"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 1 contains two independently amendable rules: a general duty for all works to take all possible precautions for passers-by, neighbours, traffic and the public road, and a specific obligation for new buildings and major renovation works to erect a hoarding of at least 2.40 m (sloping outward at 45° where possible) whose doors do not open outward, have locks and are closed daily. The record files the hoarding obligation as a 'condition' of the general precaution duty, which misstates the logic: new building or major renovation is the trigger of a separate obligation, not a prerequisite of the general duty.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "proposedCorrection": "Split into (a) the general precaution duty for works and (b) the hoarding obligation for new building and major renovation works with its 2.40 m, 45° and door requirements, keeping the undefined 'belangrijke verbouwingswerken' limitation on (b).",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 1 (p-4882cf8abb994123fc980afb) has a general duty ('Alle mogelijke voorzorgen dienen te worden genomen ...') and a separate duty triggered by 'Bij nieuwbouw en belangrijke verbouwingswerken moet een afsluiting van tenminste 2m40 hoog opgericht worden'. Split into lk-ac50eb13-9a64-4957-b81b-1437399903dd (general precautions) and lk-92142b5f-e688-4514-bacd-51d31fdf34b4 (hoarding, with new building or major renovation as its trigger, the 2.40 m and 45° quantities, the door rules and the undefined-term limitation); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-4882cf8abb994123fc980afb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4882cf8abb994123fc980afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83bbcc458605bcf5a8a50d8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent council decisions of 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023 amending the police regulation on the execution of works: not archived; amendments after 29 June 2023 not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 2 atomic successors (lk-ac50eb13-9a64-4957-b81b-1437399903dd, lk-92142b5f-e688-4514-bacd-51d31fdf34b4); original marked SPLIT with a dated limitation line, its content and history kept. Successors carry review null, no secondOpinions and a SPLIT_FROM edge.",
+      "successorIds": [
+        "lk-ac50eb13-9a64-4957-b81b-1437399903dd",
+        "lk-92142b5f-e688-4514-bacd-51d31fdf34b4"
+      ]
+    },
+    {
+      "propositionId": "lk-93cf6fce-dd0b-434a-b3f2-215023fbc526",
+      "inputSha256": "81086b3817480aa27f675b73581992a02950249766e030c2c438508318d28cf6",
+      "outputSha256": "8f40f639a7ae326d3cbcb495e4d8904bbed9809e0950cbfe666c944ba26ab3f9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6 contains three independent exemption regimes with different beneficiaries, triggers and extents: (1) a partial exemption (base tax and parking-strip surcharge only) for the first calendar day, barred for sites started without a permit and renewable at a location only after 3 months; (2) a full exemption for occupations by members of Groep Gent, recognised worship institutions whose deficits the city covers, and social housing projects (pro rata by gross floor area for mixed projects), limited to the first three assessment years; (3) a full exemption for occupations defined in a cooperation agreement that expressly grants it. The 2027-2031 regulation amended these separately (one-day permits, 'door of voor', three years from the first occupation of the same project, a new cancellation exemption), confirming they are independently amendable.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into three exemption records for the 2026 regulation, each of kind exception with its own conditions; retain this record as SPLIT. The 2027-2031 art. 6 record (lk-ac067d93-17df-40b3-b00c-cb7f83a47ab8) is a different instrument, not a duplicate.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 6 (p-78d7b7494c6d3380331c8693) has three exemptions, each opening with 'Er is een vrijstelling': the one-day exemption of the base tax and parking-strip surcharge with its no-permit and 3-month conditions; the exemption for Groep Gent, recognised worship and social housing, pro rata for mixed projects and 'beperkt tot de eerste drie aanslagjaren waarin de werf loopt'; and the cooperation-agreement exemption. The second and third are not exceptions to the first. Split into lk-f48c9d03-4b3e-489c-b8b2-957176d15830, lk-db0f7221-43a8-4274-a64d-af8a5f5af37f and lk-893616b6-6385-4a72-b7c5-30ab4510e8de, each keeping the 1 February 2026 amendment marker and the 2026-only source limitation; the three-year limit is stated only on lk-db0f7221-43a8-4274-a64d-af8a5f5af37f; original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-78d7b7494c6d3380331c8693",
+            "p-187f29a3b8ad3a108e64514a"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] 'Sociaal woonproject' is defined in art. 2 by reference to art. 1.3, § 1, 70° of the Vlaamse Codex Wonen; the record does not carry that definition, and art. 6(c)'s cross-reference 'Artikel 2.§ 5' points to an unnumbered definitions list.",
+          "evidenceIds": [
+            "e2"
+          ],
+          "proposedCorrection": "Cite the art. 2 definition (and the Codex Wonen reference) in the social-housing successor.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 2 (p-4d5a9580fdd441b95fc96f25) defines 'Sociaal woonproject' as 'een sociaal woonproject of een ander woonproject dat wordt opgezet om te voorzien in de huisvesting van gezinnen of alleenstaanden of om hun woonsituatie te verbeteren, zoals bedoeld in artikel 1.3 §1. 70° van het Vlaamse Codex Wonen'. Quoted as e3 in lk-db0f7221-43a8-4274-a64d-af8a5f5af37f and stated as a condition; its limitations note that art. 6(c)'s 'Artikel 2.§ 5' points to an unnumbered definitions list and that the Codex Wonen is not archived.",
+          "resolutionEvidence": [
+            "e2",
+            "p-4d5a9580fdd441b95fc96f25"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6 sets three independent exemptions with different triggers, scope and consequences: (1) a one-day exemption from the base tax and the parking-strip surcharge (not the traffic-flow surcharge) from the permitted or duly notified start, excluded for a site started without a permit and renewable at the same location only after a 3-month gap; (2) a full exemption, limited to the first three assessment years, for occupations by members of Groep Gent, certain recognised worship institutions and social housing projects (pro rata by gross floor area for mixed projects); (3) a full exemption for occupations defined in a cooperation agreement that expressly grants it. The record files (2) and (3) together as an 'exception' to (1), although they are not exceptions to the one-day exemption but separate exemptions from the whole tax; the three-year limit applies only to (2).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ],
+          "proposedCorrection": "Split into three records: the one-day exemption with its no-permit and 3-month conditions; the Groep Gent / worship / social housing exemption with the three-assessment-year limit and the pro-rata rule (linking the art. 2 definition of 'sociaal woonproject'); the cooperation-agreement exemption. Keep the 1 February 2026 amendment marker and the 2026-only validity limitation on each.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 6 (p-78d7b7494c6d3380331c8693) has three exemptions, each opening with 'Er is een vrijstelling': the one-day exemption of the base tax and parking-strip surcharge with its no-permit and 3-month conditions; the exemption for Groep Gent, recognised worship and social housing, pro rata for mixed projects and 'beperkt tot de eerste drie aanslagjaren waarin de werf loopt'; and the cooperation-agreement exemption. The second and third are not exceptions to the first. Split into lk-f48c9d03-4b3e-489c-b8b2-957176d15830, lk-db0f7221-43a8-4274-a64d-af8a5f5af37f and lk-893616b6-6385-4a72-b7c5-30ab4510e8de, each keeping the 1 February 2026 amendment marker and the 2026-only source limitation; the three-year limit is stated only on lk-db0f7221-43a8-4274-a64d-af8a5f5af37f; original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "p-78d7b7494c6d3380331c8693",
+            "p-187f29a3b8ad3a108e64514a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78d7b7494c6d3380331c8693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-187f29a3b8ad3a108e64514a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5a9580fdd441b95fc96f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2ce98eeec874c041a78cad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent council decision of 27 October 2026 adopting the 2027-2031 tax regulation: not archived.",
+        "Vlaamse Codex Wonen (art. 1.3, § 1, 70°) and the decree on the material organisation and functioning of the recognised worship institutions: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 3 atomic successors (lk-f48c9d03-4b3e-489c-b8b2-957176d15830, lk-db0f7221-43a8-4274-a64d-af8a5f5af37f, lk-893616b6-6385-4a72-b7c5-30ab4510e8de); original marked SPLIT with a dated limitation line, its content and history kept. Successors carry review null, no secondOpinions and a SPLIT_FROM edge.",
+      "successorIds": [
+        "lk-f48c9d03-4b3e-489c-b8b2-957176d15830",
+        "lk-db0f7221-43a8-4274-a64d-af8a5f5af37f",
+        "lk-893616b6-6385-4a72-b7c5-30ab4510e8de"
+      ]
+    },
+    {
+      "propositionId": "lk-aee653a9-f834-468a-9715-51efc863e3ad",
+      "inputSha256": "d63a59b9b44abb32bcd5418b03cc5d29c4cdc8b7d64d02164444535205702980",
+      "outputSha256": "84d1015bf7faee95afe618561ccdb0c2e7d1fbc260f9cc3e0f898599966cfc25",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 3 is a calculation article with several independently amendable rules and two actors (the city assessing, the taxpayer acting): the tax basis and one-site rule for successive overlapping occupations; the rebuttable presumption that start, end and area match the permit, with the official report (PV) area for larger or unpermitted occupations; rounding of square and running metres; the later-start and earlier-end requests and their timing; and the written start/end notification to the Afdeling Innames Publieke Ruimte as the condition for using the permit's calendar days. Only the last two are actions for the taxpayer/contractor; kind 'obligation' with the city as actor does not fit the rest. The 2027-2031 regulation changed these rules separately (e.g. no rounding of running metres, parking per 5.4 m strip).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e8"
+          ],
+          "proposedCorrection": "Split into: (a) basis and one-site rule (kind reference/financial); (b) presumption from the permit and PV area, including the second sentence of the cited passage (unpermitted occupation: area in the PV); (c) rounding; (d) later-start and earlier-end requests with their before/after timing; (e) written start/end notification as condition for the permit's calendar days. Retain this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; the reviews disagree (claude-w25-rev-a SPLIT, claude-w25-rev-b PASS with a MINOR finding), and the binding text supports the split. Art. 3 (p-3e07410383b2dc4ba49bb2f4, p-8df0d2472e57c4da48909bc8) has separate paragraphs with different actors and triggers: the basis and one-site rule and the rounding (applied by the city), the rebuttable presumption 'Er wordt vermoed – tenzij het tegendeel bewezen wordt' with the official-report area, the later-start and earlier-end requests ('vóór de vergunde start', 'nà de volledige beëindiging') and the written start and end notification, the last two being acts of the taxpayer. The 2027-2031 regulation's art. 3 (p-03a4328289ef35358910927c) changed these rules separately (it rounds only square metres, counts 1 parking place per begun 5.4 m strip, and states no later-start or earlier-end request rule). Split into lk-56288edb-65e4-4c4a-948f-8244ef2620bf (basis, one-site rule, with the art. 2 definition of 'doorstromingshinder'), lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d (presumption and official-report area), lk-b1190254-123a-41c3-8971-97d0eed7b8d9 (rounding), lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d (requests, with the art. 2 definition of 'bevoegde administratie') and lk-314f8d31-a053-4599-8b8d-ff6dac47de10 (written notification); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e8",
+            "p-3e07410383b2dc4ba49bb2f4",
+            "p-8df0d2472e57c4da48909bc8",
+            "p-03a4328289ef35358910927c"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 3 ends with a further sentence the record omits: 'Als de inname zonder geldige stedelijke vergunning gebeurt wordt de oppervlakte in aanmerking genomen die in het betreffend proces-verbaal staat vermeld.' For an occupation without a valid permit the area is that of the official report; the record covers only the larger-than-permitted case.",
+          "proposedCorrection": "Add to the first condition: for an occupation without a valid city permit, the area in the official report is taken into account (art. 3, last paragraph), with a quote from p-8df0d2472e57c4da48909bc8.",
+          "rootCause": "EXTRACTION",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The last sentence of art. 3 reads 'Als de inname zonder geldige stedelijke vergunning gebeurt wordt de oppervlakte in aanmerking genomen die in het betreffend proces-verbaal staat vermeld.' (p-8df0d2472e57c4da48909bc8). Quoted as e3 in the presumption successor lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d and stated as its second exception.",
+          "resolutionEvidence": [
+            "p-8df0d2472e57c4da48909bc8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8df0d2472e57c4da48909bc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5a9580fdd441b95fc96f25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bffe24dce684bc21b33769d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dcb633118ec6f7a49249af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent council decision of 27 October 2026 adopting the 2027-2031 tax regulation: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 5 atomic successors (lk-56288edb-65e4-4c4a-948f-8244ef2620bf, lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d, lk-b1190254-123a-41c3-8971-97d0eed7b8d9, lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d, lk-314f8d31-a053-4599-8b8d-ff6dac47de10); original marked SPLIT with a dated limitation line, its content and history kept. Successors carry review null, no secondOpinions and a SPLIT_FROM edge.",
+      "successorIds": [
+        "lk-56288edb-65e4-4c4a-948f-8244ef2620bf",
+        "lk-8dac96a9-24fa-4d5d-b5cb-0af8e33c027d",
+        "lk-b1190254-123a-41c3-8971-97d0eed7b8d9",
+        "lk-1c1d822f-af86-4c6a-9c0c-8e56911aca2d",
+        "lk-314f8d31-a053-4599-8b8d-ff6dac47de10"
+      ]
+    },
+    {
+      "propositionId": "lk-c23f12fe-4d00-444f-8cb8-89a55ef45ed4",
+      "inputSha256": "f9506fc8cfe934f0b796c581909d8d6b538a4a4734b7b816702a97cda5fedde5",
+      "outputSha256": "e56ddbb40e7697015d2b77a696a9f48c505c48bc22f5b8b88e14133e143d90b0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 11, §§ 1-3 are three separately numbered, independently amendable rules with different triggers: § 1 the occupation may not serve as parking for passenger cars; § 2 occupation no earlier than one working day before the works (mayor's exception in duly justified circumstances) and ending immediately after the works and at the latest on the permit's expiry date; § 3 a 1.20 m obstacle-free, wheelchair-accessible emergency pavement where the pavement occupation leaves less than 1.20 m (mayor's deviations in exceptional cases). Each paragraph has its own exception.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into three records (§ 1, § 2, § 3), each carrying only its own mayor's exception, retaining this record as SPLIT. §§ 4-5 are already in lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c; no active record duplicates §§ 1-3.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 11, §§ 1-3 are separately numbered passages (p-b0d7ccd56f66e0517b189624, p-dec8d94ab1a7880a1ef0ed76, p-f51b6c262851184bc1201a51) with their own triggers; § 2 has 'In behoorlijk verantwoorde omstandigheden kan de burgemeester hierop een uitzondering toestaan' and § 3 'In uitzonderlijke gevallen kan de burgemeester afwijkingen toestaan'. Split into lk-67ebad50-4854-42a5-8ae5-63510d5b46c1 (§ 1), lk-d44ee91a-4d52-4852-b440-7f36c259b3b5 (§ 2, with its own exception and a pointer to § 5 in lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c) and lk-d39daded-7d91-4041-b088-44ff1ff423aa (§ 3, with its own deviation); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-b0d7ccd56f66e0517b189624",
+            "p-dec8d94ab1a7880a1ef0ed76",
+            "p-f51b6c262851184bc1201a51"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 11 §§ 1-3 are three separate paragraphs with distinct triggers and consequences: § 1 an occupation for works may never serve as parking for passenger cars; § 2 the road may be occupied no earlier than one working day before the works (mayor may allow an exception in duly justified circumstances) and the occupation ends immediately after the works and at the latest on the permit's expiry date; § 3 where the pavement occupation leaves less than 1.20 m free passage, an obstacle-free, wheelchair-accessible emergency pavement of 1.20 m is laid (mayor may allow deviations in exceptional cases). Each has its own mayor's derogation and can be amended alone; the record merges the two derogations into one exception entry.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into three records, one per paragraph, each with its own derogation; the § 2 record should point to § 5 (notify the city of the end of the occupation; extension on a reasoned request before expiry) covered by lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews agree). Art. 11, §§ 1-3 are separately numbered passages (p-b0d7ccd56f66e0517b189624, p-dec8d94ab1a7880a1ef0ed76, p-f51b6c262851184bc1201a51) with their own triggers; § 2 has 'In behoorlijk verantwoorde omstandigheden kan de burgemeester hierop een uitzondering toestaan' and § 3 'In uitzonderlijke gevallen kan de burgemeester afwijkingen toestaan'. Split into lk-67ebad50-4854-42a5-8ae5-63510d5b46c1 (§ 1), lk-d44ee91a-4d52-4852-b440-7f36c259b3b5 (§ 2, with its own exception and a pointer to § 5 in lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c) and lk-d39daded-7d91-4041-b088-44ff1ff423aa (§ 3, with its own deviation); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-b0d7ccd56f66e0517b189624",
+            "p-dec8d94ab1a7880a1ef0ed76",
+            "p-f51b6c262851184bc1201a51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0d7ccd56f66e0517b189624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f51b6c262851184bc1201a51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e31198373a91b33f792d8f1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83bbcc458605bcf5a8a50d8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ghent council decisions of 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023 amending the police regulation on the execution of works: not archived; amendments after 29 June 2023 not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 3 atomic successors (lk-67ebad50-4854-42a5-8ae5-63510d5b46c1, lk-d44ee91a-4d52-4852-b440-7f36c259b3b5, lk-d39daded-7d91-4041-b088-44ff1ff423aa); original marked SPLIT with a dated limitation line, its content and history kept. Successors carry review null, no secondOpinions and a SPLIT_FROM edge.",
+      "successorIds": [
+        "lk-67ebad50-4854-42a5-8ae5-63510d5b46c1",
+        "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+        "lk-d39daded-7d91-4041-b088-44ff1ff423aa"
+      ]
+    },
+    {
+      "propositionId": "lk-f0402c2e-533e-4109-a2af-d1e3b6380764",
+      "inputSha256": "64231d4f009e28b3ba1699915c5d6ec054d00cf715cc34dc50902989d1c2a80a",
+      "outputSha256": "122c74c8ca8680e09787181b1dc46bf435b6b0a5ad94dbc230a9049652a9dc61",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record merges at least four independently amendable conditions of 2.3 and 2.4: liability for and repair cost of damage due to the occupation, with reporting damage for repair; a ban on ground anchors and on soiling or damaging paving; a ban on moving bicycle racks, anchored street furniture and traffic signs oneself (city services remove them if approved in the permit); and, in 2.4, the mayor's power to impose signalling corrections with costs of ex officio intervention charged to the holder plus the duty to report special incidents or changes immediately. The cost rule is recorded as an 'exception', but it is a consequence of the holder's default, not a derogation.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into: damage liability and reporting (2.3 first indent); anchors/paving ban (2.3 second indent); street furniture and signs (2.3 third indent); signalling corrections and cost of ex officio intervention (2.4 first indent); immediate report of incidents or changes (2.4 second indent). Keep the INSTRUCTION authority note on each; retain this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews). Sections 2.3 and 2.4 (p-62075e0ea8740e95b256eb31, p-b34a6dc234f24bef79bc07a6) consist of separate indents marked '>': damage liability and reporting; 'grondverankeringen ... bevuiling van of schade aan de straatbevloering zijn niet toegelaten'; 'fietsstallingen, verankerd wegmeubilair en verkeersborden mogen niet op eigen initiatief worden verplaatst', removed by the city services 'indien goedgekeurd in bijhorende vergunning'; the signalling corrections with 'alle daaruit voortvloeiende kosten ten laste van deze laatste'; and 'bijzondere voorvallen of wijzigingen zullen onmiddellijk ter kennis worden gebracht'. The five-way split of claude-w25-rev-a was followed, because the anchor and paving ban and the street-furniture ban are separate indents with different objects and only the latter has a permit-based exception: lk-36d8ed7d-2579-45f9-9942-d6b8276ca883, lk-1ef1351b-c8d4-4f2b-8ad9-8504a439c97e, lk-f2179501-bd91-4434-9622-a287a3278508, lk-601ce02f-7a5f-4d15-965c-a604b69afb69 (the cost rule stated as a consequence of default, not an exception) and lk-ad9fe821-fc63-4fa9-85ec-1660c164819d, each keeping the INSTRUCTION, not-law limitation; original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-62075e0ea8740e95b256eb31",
+            "p-b34a6dc234f24bef79bc07a6"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Sections 2.3 and 2.4 of the general conditions contain several distinct requirements with different triggers: the applicant's liability for and payment of damage due to the occupation, with reporting of damage for repair; the ban on ground anchors and on soiling or damaging the paving; the ban on moving or removing bicycle racks, anchored street furniture and traffic signs on one's own initiative (city services remove them if the permit approves it); the mayor's power to impose signalling corrections when the holder defaults, with the costs of an ex officio intervention charged to the holder; and the duty to report special incidents or changes immediately to the Afdeling Innames Publieke Ruimte. The record files the default/cost consequence as an 'exception', which it is not.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Split into (a) damage liability and damage reporting (2.3, first indent); (b) no ground anchors, soiling or paving damage and no moving of street furniture/signs except by city services when the permit approves (2.3, second and third indents); (c) signalling corrections imposed on a defaulting holder and ex officio costs (2.4, first indent); (d) immediate reporting of special incidents or changes (2.4, second indent). Keep the INSTRUCTION/not-law limitation on each.",
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviews). Sections 2.3 and 2.4 (p-62075e0ea8740e95b256eb31, p-b34a6dc234f24bef79bc07a6) consist of separate indents marked '>': damage liability and reporting; 'grondverankeringen ... bevuiling van of schade aan de straatbevloering zijn niet toegelaten'; 'fietsstallingen, verankerd wegmeubilair en verkeersborden mogen niet op eigen initiatief worden verplaatst', removed by the city services 'indien goedgekeurd in bijhorende vergunning'; the signalling corrections with 'alle daaruit voortvloeiende kosten ten laste van deze laatste'; and 'bijzondere voorvallen of wijzigingen zullen onmiddellijk ter kennis worden gebracht'. The five-way split of claude-w25-rev-a was followed, because the anchor and paving ban and the street-furniture ban are separate indents with different objects and only the latter has a permit-based exception: lk-36d8ed7d-2579-45f9-9942-d6b8276ca883, lk-1ef1351b-c8d4-4f2b-8ad9-8504a439c97e, lk-f2179501-bd91-4434-9622-a287a3278508, lk-601ce02f-7a5f-4d15-965c-a604b69afb69 (the cost rule stated as a consequence of default, not an exception) and lk-ad9fe821-fc63-4fa9-85ec-1660c164819d, each keeping the INSTRUCTION, not-law limitation; original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-62075e0ea8740e95b256eb31",
+            "p-b34a6dc234f24bef79bc07a6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d58989e28b4694a3d61cfdd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The individual occupation permits to which the general conditions are attached: not available; a specific permit may deviate."
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into 5 atomic successors (lk-36d8ed7d-2579-45f9-9942-d6b8276ca883, lk-1ef1351b-c8d4-4f2b-8ad9-8504a439c97e, lk-f2179501-bd91-4434-9622-a287a3278508, lk-601ce02f-7a5f-4d15-965c-a604b69afb69, lk-ad9fe821-fc63-4fa9-85ec-1660c164819d); original marked SPLIT with a dated limitation line, its content and history kept. Successors carry review null, no secondOpinions and a SPLIT_FROM edge.",
+      "successorIds": [
+        "lk-36d8ed7d-2579-45f9-9942-d6b8276ca883",
+        "lk-1ef1351b-c8d4-4f2b-8ad9-8504a439c97e",
+        "lk-f2179501-bd91-4434-9622-a287a3278508",
+        "lk-601ce02f-7a5f-4d15-965c-a604b69afb69",
+        "lk-ad9fe821-fc63-4fa9-85ec-1660c164819d"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9288 propositions, worktree at main eeaacb431c83 with the 8 SPLIT originals and 28 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9288 records, 3375 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-460ea621-2177-4c68-8c48-fb3e2e671eca and fr-91caacff-62ce-4f07-84c5-5117e75e4070; validate.history fr-86c70cf1-54e7-4e38-a1a2-aa0fbb8f2b39 and fr-05d8d38f-12f8-470d-9958-71f797b8f9b8",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 20 + 16 records at main 0d72445ec930, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests; 28 new records need no chain"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-3bbf258e5badadda863a6ca1, fence 1507 (scope improvement:lp-2dd140a354661d36fff441e5), routed by improvement.plan fr-ac66139c-12fc-42f9-9bc8-22c12bc76100. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. All eight IMPROVE records split into 28 successors (review null, no secondOpinions). No typed edge in the corpus points to any of the eight split originals. Partial overlap, not edited (unassigned): lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75 (NINF) and lk-cc99acd1-62b8-4d52-b6b8-2384f55738ac (general conditions 2.2, not law) also state the mayor's art. 10 off-hours power, which is now the art. 10 successor's sole rule; neither duplicates it as a binding-text record. NO_EDIT records lk-41ca6362-be21-4ebb-8095-ec77bf59330f and lk-820a49f4-642a-4c98-a6ad-842f80a8a872 untouched."
+}
