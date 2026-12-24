@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-2daf60f0-6ffb-4234-abdc-767ac3d4e5f6",
+  "kind": "exception",
+  "title": "Energiebesluit art. 6.1.9, § 3: for renewable installations producing less than 10,000 kWh a year, VEKA may decide, by way of derogation from the certificate holder's measurement duty in § 2, that the electricity need not be measured and then estimates it (certificate calculation regime)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2daf60f06ffb32349bdc767a",
+      "versionId": "1414441",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "§ 3. In afwijking van paragraaf 2 kan het VEKA, voor installaties die per jaar minder dan 10 000 kWh elektriciteit opwekken uit een hernieuwbare energiebron, beslissen dat de geproduceerde elektriciteit niet hoeft te worden gemeten. In die gevallen wordt de opgewekte hoeveelheid elektriciteit geschat door het VEKA."
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "id": "e2",
+      "passageId": "p-62ba0e626f5e7bac1944ca34",
+      "versionId": "1414441",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "§ 2. Voor installaties die per jaar minder dan 10 000 kWh elektriciteit opwekken uit een hernieuwbare energiebron, meet de certificaatgerechtigde de in de productie-installatie opgewekte elektriciteit."
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "id": "e3",
+      "passageId": "p-ee5bfec3390607e8faf7d0ad",
+      "versionId": "1240910",
+      "versionStart": "2014-04-01",
+      "versionEnd": "",
+      "quote": "Het aantal toe te kennen certificaten wordt berekend op basis van de gegevens, vermeld in artikel 6.1.9 tot en met 6.1.13."
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "id": "e4",
+      "passageId": "p-7c76c767d4ec196f4e06f9fe",
+      "versionId": "1414466",
+      "versionStart": "2021-01-01",
+      "versionEnd": "",
+      "quote": "1° conform artikel 6.1.9 voor de installaties die elektriciteit opwekken uit hernieuwbare energiebronnen;"
+    }
+  ],
+  "actor": {
+    "text": "VEKA (Flemish Energy and Climate Agency).",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "May decide, by way of derogation from § 2 (measurement by the certificate holder, certificaatgerechtigde), that the electricity produced need not be measured; in those cases VEKA estimates the quantity generated.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "The installation generates less than 10,000 kWh of electricity a year from a renewable energy source. 'Less than' excludes exactly 10,000 kWh.",
+      "evidenceIds": [
+        "e1"
+      ]
+    },
+    {
+      "text": "Context: the derogation sits in the green-certificate calculation rules; the number of certificates to be granted is calculated on the data of arts. 6.1.9 to 6.1.13. It is not a general exemption from grid metering or from the network operator's injection measurement.",
+      "evidenceIds": [
+        "e3"
+      ]
+    },
+    {
+      "text": "Art. 6.2/3.11, 1° (version from 1 January 2021) provides that the reporting of the data of art. 6.2/3.2 for installations generating electricity from renewable sources takes place in accordance with art. 6.1.9.",
+      "evidenceIds": [
+        "e4"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived article 6.1.9., publisher version 1414441; start metadata 2021-01-01T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+    "No automatic exemption for every small producer.",
+    "LR5 improvement 2026-12-16: stated the § 2 duty it derogates from (certificate holder measures; linked by EXCEPTION_TO to lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4), the certificate-calculation context of art. 6.1.8 and the cross-reference in art. 6.2/3.11, 1°, which makes the reporting of the art. 6.2/3.2 data for renewable installations follow art. 6.1.9. Whether VEKA's § 3 decision also covers that reporting is not settled by the text and stays unknown. Art. 6.1.9 version 1414441, art. 6.1.8 version 1240910 and art. 6.2/3.11 version 1414466 are the only archived versions.",
+    "LR5 improvement 2026-12-17: the EXCEPTION_TO edge to lk-5c0d8e29-ba62-4d01-a8e3-7d5b9e2f30c4, now SPLIT, was retargeted to its successor lk-8b23f3c7-97d6-4ab8-920e-be9453c45ddc (the certificate holder's § 2 measurement duty), from which § 3 derogates by lifting the measurement. No edge was added to the other successor lk-6ff34a47-6346-4a85-a4d5-6843a94ec165 (the network operator's at-least-monthly report to VEKA of the meter readings it validated, standard dossiers): § 3 says only that the electricity need not be measured and that VEKA estimates it; what then remains of the operator's report is not settled by the text and stays unknown (that record says the same)."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-8b23f3c7-97d6-4ab8-920e-be9453c45ddc",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "§ 3 opens 'In afwijking van paragraaf 2' and lets VEKA decide that the electricity 'niet hoeft te worden gemeten'; the target is the successor of split lk-5c0d8e29 that holds the certificate holder's § 2 duty to measure the electricity of installations below 10,000 kWh a year (and pass on the measurement data)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2021-01-01",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e4"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 6.1.9, Art. 6.2/3.11, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

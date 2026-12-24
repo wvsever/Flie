@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-afed83d9-3278-40ef-8ee9-103813d51abc",
+  "kind": "obligation",
+  "title": "Energiebesluit art. 3/1.5.1, § 4, third paragraph: in apartment and multifunctional buildings with a central heating or cooling source (or heat/cold network supply), the fixed share of the heating or cooling energy costs is divided between end users by their share in the co-ownership under the Civil Code or, where applicable, the basic deed",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-a102b19557759d714702e491",
+      "versionId": "1407443",
+      "versionStart": "2020-11-07",
+      "versionEnd": "",
+      "quote": "Het gedeelte dat als vaste kost beschouwd wordt, wordt verdeeld over de eindgebruikers van thermische energie zoals bepaald in het Burgerlijk Wetboek wat betreft mede-eigendom, of indien van toepassing zoals bepaald in de basisakte van de mede-eigendom, namelijk het aandeel in de mede-eigendom."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c6644f6b45226971b393eb41",
+      "versionId": "1407443",
+      "versionStart": "2020-11-07",
+      "versionEnd": "",
+      "quote": "§ 1. De verdeling van de kosten van het thermische of warmwaterverbruik bij appartementengebouwen en multifunctionele gebouwen met een centrale bron voor verwarming, koeling of warmwatervoorziening die verschillende verbruikers binnen één gebouw bedient of met levering vanuit een warmte- of koudenet of een centrale bron die verschillende gebouwen bedient, gebeurt op basis van de in dit artikel bepaalde wijze."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-020248adadf2388664566010",
+      "versionId": "1512708",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van dit artikel wordt een beheerder van een centrale bron, die een natuurlijke of rechtspersoon kan zijn, en die warmte, koude of warm water binnen een appartementengebouw of multifunctioneel gebouw verder verdeelt bij verschillende eindgebruikers van thermische energie, beschouwd als een warmte- of koudeleverancier, vermeld in artikel 1.1.3, 133° /1 van het Energiedecreet van 8 mei 2009."
+    }
+  ],
+  "actor": {
+    "text": "Not named in the article: § 4 is impersonal. Whoever carries out the cost allocation (for example the manager of the central source or the building's syndic) is an inference. Art. 3/1.4.1 treats a manager of a central source who redistributes heat, cold or hot water to several end users within an apartment or multifunctional building as a heat or cold supplier for that article's billing duties.",
+    "evidenceIds": [
+      "e1",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "Divide the fixed share among the end users of thermal energy according to their share in the co-ownership, as set by the Civil Code on co-ownership or, where applicable, the basic deed of the co-ownership",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Scope of the whole article (art. 3/1.5.1, § 1): cost allocation of thermal or hot-water consumption in apartment buildings and multifunctional buildings with a central source for heating, cooling or hot water serving several consumers within one building, or supplied from a heating or cooling network or a central source serving several buildings. Other buildings are not covered.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived article 3/1.5.1., publisher version 1407443; start metadata 2020-11-07T00:00:00, end metadata unknown, no future version archived and not amended by the government decree of 29 May 2026. Dates are not a current applicability conclusion.",
+    "The Civil Code co-ownership rules and any basic deed were not read. The text does not say how the fixed share is divided in a building that is not in co-ownership.",
+    "LR5 improvement 2026-12-17: split from the compound record lk-a102b195-5775-4d71-a702-e491c3d4e5f6 after package lp-1b65025d4d4b5c09c97f4087, blind Opus initial reviews run-lr5-opus-w23-1b65-a and -b (MAJOR SCOPE: § 1 scope missing; MAJOR ATOMICITY: five rules of § 4 in one record); this record states only the fixed share by co-ownership share (§ 4, third paragraph). Quotations re-checked against the archived text.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-a102b195-5775-4d71-a702-e491c3d4e5f6",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: art. 3/1.5.1, § 4, fixed share by co-ownership share (§ 4, third paragraph)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": [
+        "e3"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 3/1.4.1, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

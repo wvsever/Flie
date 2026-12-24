@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-af13785c-c028-4896-b307-5bc96185b526",
+  "kind": "obligation",
+  "title": "Flemish Energiebesluit art. 3.1.61, § 3, third paragraph: parties with access under Energy Decree art. 4.1.22/5 to the meter data read by the network operator process those data only for the tasks of Energy Decree arts. 4.1.22/6 to 4.1.22/12 or another legal obligation, and do not combine them with other data they already process unless required for those tasks or another legal obligation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-96bb1ee39739d8713b1f0210",
+      "versionId": "1377049",
+      "versionStart": "2019-06-21",
+      "versionEnd": "",
+      "quote": "De partijen die overeenkomstig artikel 4.1.22/5 van het Energiedecreet van 8 mei 2009 toegang hebben tot de gegevens die door de netbeheerder overeenkomstig artikel 4.1.8/2 van hetzelfde decreet worden af- en uitgelezen, zorgen ervoor dat deze gegevens enkel verwerkt worden om de taken vermeld in artikel 4.1.22/6 tot en met 4.1.22/12 van het voormelde decreet uit te voeren of om te voldoen aan enige andere wettelijke verplichting. Deze gegevens worden niet gecombineerd met andere gegevens die de partij reeds verwerkt, tenzij dit vereist is om voormelde taken uit te voeren of te voldoen aan enige andere wettelijke verplichting."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-e96015cebe287db853db2588",
+      "versionId": "1507360",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "De netbeheerder of zijn werkmaatschappij verleent, met inachtneming van het tweede lid en hetgeen bepaald is in artikel 4.1.8/2, aan de volgende partijen toegang tot de gegevens verzameld uit de digitale, elektronische of analoge meter:"
+    }
+  ],
+  "actor": {
+    "text": "Each party that has access, under Energy Decree art. 4.1.22/5, to the data read by the network operator under Energy Decree art. 4.1.8/2",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "Ensure that these data are processed only to carry out the tasks set out in Energy Decree arts. 4.1.22/6 to 4.1.22/12 or to comply with any other legal obligation, and do not combine them with other data the party already processes.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Combining with other data the party already processes is allowed where it is required to carry out those tasks or to comply with any other legal obligation.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived article 3.1.61., publisher version 1377049; start metadata 2019-06-21T00:00:00, end metadata unknown, no future version in the archive and not amended by the government decree of 29 May 2026. Dates are not a current applicability conclusion.",
+    "Scope: art. 3.1.61 sits in title III, chapter I (management of the distribution networks and the local transport network of electricity in the Flemish Region), section X (data processing), subsection III (risk management system), as read in the archived table of contents.",
+    "Arts. 4.1.22/6 to 4.1.22/12 of the Energy Decree set the processing purposes of particular parties (for example the network operator, suppliers, energy service providers, flexibility service providers and aggregators, authorities, bodies with tasks of general interest and the Flemish Utility Regulator). Not every party in art. 4.1.22/5 (for example the network user, a party with the network user's consent, or a party receiving fully anonymised data) was matched to a task article; how the purpose limitation applies to those parties is left unknown.",
+    "The network operator's separate-database and access-restriction duty (first and second paragraphs of § 3) is in successor lk-8f427eb9-57b8-4aa5-ba15-71db5fa8c2fa. The publication of the list of situations in which databases may be combined, the security, pseudonymisation and encryption requirement, and the impact assessment duties of §§ 1 and 2 are not stated here.",
+    "Relevance to a construction company: it is not a listed market party; it could have access only as a network user or with the network user's consent (art. 4.1.22/5, first paragraph, 4° and 5°), which is not established here.",
+    "LR5 improvement 2026-12-17: split from the compound record lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7 after two blind Opus initial reviews (run-lr5-opus-w23-7804-a and -b, package lp-780484206e126f8302d89d40), which found that the third paragraph binds the parties with access, not the network operator named as actor. Quotations re-checked against version 1377049 of art. 3.1.61 and version 1507360 of Energy Decree art. 4.1.22/5.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: purpose limitation and ban on combining for parties with access, art. 3.1.61, § 3, third paragraph."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": [
+        "e2"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 4.1.22/5, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
