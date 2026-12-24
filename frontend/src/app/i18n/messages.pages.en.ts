@@ -11226,9 +11226,9 @@ export const pagesEn = {
   'handoverShare.version': 'Version {version}, shared on {day}. Lines: {count}',
   'handoverShare.notReceived': 'No customer confirmed having received it yet.',
   'handoverShare.received': '{name} received it on {day}',
-  'handoverShare.withdrawn': 'Withdrawn on {day}. Customers no longer see it.',
-  'handoverShare.withdraw': 'Withdraw',
-  'handoverShare.withdrawOne': 'Withdraw version {version}',
+  'handoverShare.withdrawn': 'Withdrawn on {day}. Its lines are deleted.',
+  'handoverShare.withdraw': 'Withdraw and delete',
+  'handoverShare.withdrawOne': 'Withdraw and delete version {version}',
   'handoverShare.error.size': 'This is too much for one file. Untick a part and try again.',
   'customerHandover.title': 'Handover file, version {version} of {day}',
   'customerHandover.intro':

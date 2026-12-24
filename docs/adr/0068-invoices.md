@@ -177,3 +177,7 @@ A credit note that gives VAT back did not carry the statement the law asks for. 
 - **Not built:** the register of correcting documents (art. 4, § 1, 2° and § 2) as such. The page of a credit note says that it is needed: who cannot produce it pays the refunded VAT back.
 
 An AI reading, not validated by a specialist; no migration.
+
+## Amendment: extra work on an invoice (24 December 2026)
+
+Lines of extra work are billed as any accepted quotation line ([ADR 0163](0163-extra-work-approved-by-the-customer.md)). The page names the day and version of the customer's approval, or that none is recorded, and never refuses the line for it. **Add all unbilled lines** bills what is left of a quotation, one line per request, and stops at the first refusal. No migration for the invoice tables.

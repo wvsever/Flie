@@ -11412,9 +11412,9 @@ export const pagesNl: PageMessages = {
   'handoverShare.version': 'Versie {version}, gedeeld op {day}. Regels: {count}',
   'handoverShare.notReceived': 'Nog geen klant bevestigde de ontvangst.',
   'handoverShare.received': '{name} ontving het op {day}',
-  'handoverShare.withdrawn': 'Ingetrokken op {day}. Klanten zien het niet meer.',
-  'handoverShare.withdraw': 'Intrekken',
-  'handoverShare.withdrawOne': 'Versie {version} intrekken',
+  'handoverShare.withdrawn': 'Ingetrokken op {day}. De regels zijn verwijderd.',
+  'handoverShare.withdraw': 'Intrekken en verwijderen',
+  'handoverShare.withdrawOne': 'Intrekken en verwijderen: versie {version}',
   'handoverShare.error.size':
     'Dit is te veel voor één bestand. Vink een deel uit en probeer opnieuw.',
   'customerHandover.title': 'Opleverdossier, versie {version} van {day}',

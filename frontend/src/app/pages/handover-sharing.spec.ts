@@ -84,7 +84,7 @@ describe('HandoverSharing (BC40, BC18, ADR 0164)', () => {
     http.expectOne(PATH).flush({ shares: [share()], receipts: [] });
     await settle(fixture);
     expect(root().textContent).toContain('No customer confirmed');
-    await click('Withdraw');
+    await click('Withdraw and delete');
     http.expectOne({ method: 'POST', url: '/api/v1/handover-shares/h1/withdraw' }).flush({});
     await settle(fixture);
     http

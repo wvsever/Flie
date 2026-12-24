@@ -180,7 +180,10 @@ export async function shareHandover(
     : ok({ share: summary(stored), replayed: false });
 }
 
-/** Customers stop seeing it at once. Withdrawing a withdrawn version returns it unchanged. */
+/**
+ * Customers stop seeing it at once and its lines are deleted, so a text shared by mistake is gone.
+ * Withdrawing a withdrawn version returns it unchanged.
+ */
 export async function withdrawHandover(
   deps: HandoverShareDeps,
   actor: Actor | null,

@@ -25,9 +25,18 @@ import { localToday } from '../shared/today';
   selector: 'flie-customer-handover',
   imports: [RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .sheet {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .sheet > * {
+      margin: 0;
+    }
+  `,
   template: `
     @if (page().handover; as handover) {
-      <section class="card stack" [attr.aria-labelledby]="'handover-' + handover.id">
+      <section class="card sheet" [attr.aria-labelledby]="'handover-' + handover.id">
         <h3 [id]="'handover-' + handover.id">
           {{
             i18n.t('customerHandover.title', {

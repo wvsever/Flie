@@ -86,6 +86,14 @@ describe('the handover file shared with the customer', () => {
     expect(await send('POST', `/handover-shares/${second.id}/withdraw`, {})).toEqual(withdrawn);
     expect(await read()).toMatchObject({ handover: { number: 1 }, previous: null });
     await receive(second.id, 404);
+    // Its lines are gone, so a name shared by mistake is too.
+    expect(
+      (
+        await env.DB.prepare('SELECT lines, line_count FROM handover_shares WHERE id = ?')
+          .bind(second.id)
+          .all()
+      ).results,
+    ).toEqual([{ lines: '[]', line_count: 1 }]);
     // A withdrawn number is never used again.
     expect(await share(file())).toMatchObject({ number: 3 });
   });

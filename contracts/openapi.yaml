@@ -388,7 +388,8 @@ paths:
       summary: Everything Flie holds about one customer, as JSON, for an access request (administrators).
       description: >-
         The record (the email address is left out once erased), project access with project labels, invitations
-        without token hashes, session times, the customer's "I can't be there" notes with the visit's date, minutes
+        without token hashes, session times, the customer's "I can't be there" notes with the visit's date, the extra
+        work they answered or are shown (ADR 0163), the handover files they received (ADR 0164), minutes
         their requests hit a rate limit, and audit events about them. Each download is recorded in the audit trail.
       parameters: [{ $ref: '#/components/parameters/Id' }]
       responses:
@@ -675,6 +676,125 @@ paths:
             image/png: { schema: { type: string, format: binary } }
         '401': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/extras:
+    get:
+      operationId: listCustomerExtras
+      summary: The extra work this customer may approve, or answered (BC10, BC18, ADR 0163).
+      description: >-
+        Only sent versions of quotations the office marked as extra work and shows to this customer, and versions they
+        answered; newest first, at most 50. Never the company's cost, a margin, a line's kind or a member's name. A
+        project the customer may not see today answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The extras.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [extras]
+                properties:
+                  extras:
+                    type: array
+                    items: { $ref: '#/components/schemas/CustomerExtra' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/extras/{id}/answer:
+    post:
+      operationId: answerCustomerExtra
+      summary: Approve or refuse one sent version (BC10, BC18, ADR 0163).
+      description: >-
+        Bound to the version and to the digest the page was shown with; 409 changed-since-shown or stale-version for
+        anything else. The version becomes accepted or rejected in the same batch. The same answer again returns what is
+        stored; another answer is 409 answered.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answer, version, digest]
+              properties:
+                answer: { type: string, enum: [approved, refused] }
+                version: { type: integer, minimum: 1 }
+                digest: { type: string, minLength: 64, maxLength: 64 }
+      responses:
+        '200':
+          description: The extra as stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [extra]
+                properties:
+                  extra: { $ref: '#/components/schemas/CustomerExtra' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /customer/projects/{id}/handover:
+    get:
+      operationId: getCustomerHandover
+      summary: The handover file shared with the project's customers (BC40, BC18, ADR 0164).
+      description: >-
+        The newest version that is not withdrawn, with the lines of the one before it; both null when nothing is shared.
+        A project the customer may not see today answers 404.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: The file.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [handover, previous]
+                properties:
+                  handover:
+                    oneOf:
+                      - allOf:
+                          - $ref: '#/components/schemas/HandoverContent'
+                          - type: object
+                            required: [id, number, sharedAt, receivedAt]
+                            properties:
+                              id: { type: string, format: uuid }
+                              number: { type: integer }
+                              sharedAt: { type: string, format: date-time }
+                              receivedAt: { type: [string, 'null'], format: date-time }
+                      - type: 'null'
+                  previous:
+                    oneOf:
+                      - type: object
+                        required: [number, lines]
+                        properties:
+                          number: { type: integer }
+                          lines:
+                            type: array
+                            items: { $ref: '#/components/schemas/HandoverLine' }
+                      - type: 'null'
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /customer/handovers/{id}/received:
+    post:
+      operationId: receiveCustomerHandover
+      summary: The customer confirms having received the version shown now (BC40, ADR 0164).
+      description: >-
+        Accepts no works. Once per customer and version; a repeat returns the first moment. 409 changed-since-shown when a
+        newer version was shared, 404 when it was withdrawn.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: When they confirmed it.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [receivedAt]
+                properties:
+                  receivedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /customer/visits/{id}/flags:
     post:
       operationId: flagCustomerVisit
@@ -2856,8 +2976,9 @@ paths:
         quotationLines holds the lines of each quotation's current accepted version (id, quotationId,
         quotationTitle, quotationRevision, key, description, quantityThousandths, unit, unitPriceCents, taxCodeId),
         with billedThousandths, what lines not credited bill of it in the same unit over all its accepted versions,
-        drafts included, and billedInOtherUnit when an earlier version was billed in another unit. The company's
-        own cost is never part of it.
+        drafts included, and billedInOtherUnit when an earlier version was billed in another unit. extra is null, or
+        for extra work (ADR 0163) approvedOn, the day the customer approved that version, null without an approval. The
+        company's own cost is never part of it.
       responses:
         '200':
           description: OK
@@ -15924,6 +16045,192 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /quotations/{id}/extra:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getQuotationExtra
+      summary: Whether a quotation is extra work, who may approve it and the answers per version (administrators, BC10, ADR 0163).
+      responses:
+        '200':
+          description: The mark, the customers who may see the project today, and the answers.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [extra, customers, answers]
+                properties:
+                  extra:
+                    oneOf:
+                      - $ref: '#/components/schemas/QuotationExtra'
+                      - type: 'null'
+                  customers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, displayName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+                  answers:
+                    type: array
+                    items: { $ref: '#/components/schemas/ExtraAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveQuotationExtra
+      summary: Mark a quotation as extra work, or change which customer sees it (administrators).
+      description: >-
+        Version 0 marks it for the first time; 409 stale-version when somebody saved since. customerId null shows it to
+        nobody; a customer without access to the project today is 422 no-access.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/QuotationExtra' }
+      responses:
+        '200':
+          description: The mark as stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [extra]
+                properties:
+                  extra: { $ref: '#/components/schemas/QuotationExtra' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeQuotationExtra
+      summary: Make it an ordinary quotation again; 409 answered once a version has an answer (administrators).
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /quotation-revisions/{id}/approval:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: approveExtraOnPaper
+      summary: Record the customer's approval on paper of a sent or accepted version of an extra (administrators, ADR 0163).
+      description: >-
+        Accepts a sent version in the same batch. A paper approval can be corrected; an answer the customer gave in their
+        own area cannot (409 answered). 409 not-an-extra for an ordinary quotation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version, answeredOn]
+              properties:
+                version: { type: integer, minimum: 1 }
+                answeredOn: { type: string, format: date, description: Not after today. }
+                reference:
+                  type: [string, 'null']
+                  maxLength: 120
+                  description: Where the signed paper is kept.
+      responses:
+        '200':
+          description: Every answer on the quotation.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [answers]
+                properties:
+                  answers:
+                    type: array
+                    items: { $ref: '#/components/schemas/ExtraAnswer' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/handover-shares:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listHandoverShares
+      summary: The versions of the handover file shared with the customers, and who received them (administrators, BC40, ADR 0164).
+      responses:
+        '200':
+          description: Newest first, without their lines.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [shares, receipts]
+                properties:
+                  shares:
+                    type: array
+                    items: { $ref: '#/components/schemas/HandoverShare' }
+                  receipts:
+                    type: array
+                    items:
+                      type: object
+                      required: [shareId, customerName, receivedAt]
+                      properties:
+                        shareId: { type: string, format: uuid }
+                        customerName: { type: string }
+                        receivedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: shareHandover
+      summary: Share a version of the handover file with the project's customers (administrators).
+      description: >-
+        The lines are kept as given, under the project's next number. The same id with the same content answers 200 with
+        what is stored; with other content 409 mutation-reused. At most 50 versions (409 too-many-records), 2,000 lines and
+        1,000,000 bytes; 409 project-archived for an archived project. No message is sent.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/HandoverContent'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Shared before, as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HandoverShare' }
+        '201':
+          description: Shared.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HandoverShare' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /handover-shares/{id}/withdraw:
+    post:
+      operationId: withdrawHandover
+      summary: Stop showing a version to customers at once and delete its lines (administrators). A repeat changes nothing.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HandoverShare' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /open-withdrawals:
     get:
       operationId: listOpenWithdrawals
@@ -21713,6 +22020,110 @@ components:
               type: [string, 'null']
               format: date-time
               description: When the photo was shared with the project's customers; null when it is not.
+    QuotationExtra:
+      type: object
+      description: The mark that makes a quotation extra work (BC10, BC18, ADR 0163).
+      required: [customerId, version]
+      properties:
+        customerId:
+          type: [string, 'null']
+          format: uuid
+          description: The one customer who sees the price and may answer.
+        version: { type: integer, minimum: 0 }
+    ExtraAnswer:
+      type: object
+      required: [revisionId, answer, way, customerName, answeredOn, reference]
+      properties:
+        revisionId: { type: string, format: uuid }
+        answer: { type: string, enum: [approved, refused] }
+        way: { type: string, enum: [account, paper] }
+        customerName:
+          type: [string, 'null']
+          description: The customer's name now; null for paper, and once the customer is deleted.
+        answeredOn: { type: string, format: date }
+        reference: { type: [string, 'null'] }
+    CustomerExtra:
+      type: object
+      description: One version of extra work as its customer reads it, and nothing else (ADR 0163).
+      required: [id, number, title, state, version, sentAt, lines, totals, answer, digest]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: integer, description: The version the customer is asked about. }
+        title: { type: string }
+        state: { type: string, enum: [in-review, accepted, rejected] }
+        version: { type: integer }
+        sentAt: { type: string, format: date-time }
+        lines:
+          type: array
+          items:
+            type: object
+            required:
+              [
+                description,
+                quantityThousandths,
+                unit,
+                unitPriceCents,
+                taxLabel,
+                taxRateBasisPoints,
+                netCents,
+              ]
+            properties:
+              description: { type: string }
+              quantityThousandths: { type: integer }
+              unit: { type: string }
+              unitPriceCents: { type: integer }
+              taxLabel: { type: string }
+              taxRateBasisPoints: { type: integer }
+              netCents: { type: integer }
+        totals:
+          type: object
+          required: [netCents, taxCents, grossCents, byRate]
+          properties:
+            netCents: { type: integer }
+            taxCents: { type: integer }
+            grossCents: { type: integer }
+            byRate: { type: array, items: { type: object } }
+        answer:
+          oneOf:
+            - type: object
+              required: [answer, answeredOn]
+              properties:
+                answer: { type: string, enum: [approved, refused] }
+                answeredOn: { type: string, format: date }
+            - type: 'null'
+        digest: { type: string, description: SHA-256 of what is shown; sent back with the answer. }
+    HandoverLine:
+      type: object
+      required: [section, key, name, state, detail]
+      properties:
+        section: { type: string, enum: [certificates, work, signatures, photos, materials, snags] }
+        key: { type: string, minLength: 1, maxLength: 260, description: Unique within its section. }
+        name: { type: string, minLength: 1, maxLength: 2300 }
+        state: { type: string, minLength: 1, maxLength: 40 }
+        detail: { type: string, maxLength: 600 }
+    HandoverContent:
+      type: object
+      description: The parts of the handover dossier that are shared, and their lines (BC40, ADR 0164).
+      required: [sections, lines]
+      properties:
+        sections:
+          type: array
+          minItems: 1
+          items: { type: string, enum: [certificates, work, signatures, photos, materials, snags] }
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 2000
+          items: { $ref: '#/components/schemas/HandoverLine' }
+    HandoverShare:
+      type: object
+      required: [id, number, sharedAt, withdrawnAt, lineCount]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: integer, minimum: 1, maximum: 50 }
+        sharedAt: { type: string, format: date-time }
+        withdrawnAt: { type: [string, 'null'], format: date-time }
+        lineCount: { type: integer }
     CustomerPhoto:
       type: object
       description: A shared progress photo as customers and the read-only link see it, and nothing else.

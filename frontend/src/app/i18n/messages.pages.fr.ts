@@ -11517,9 +11517,9 @@ export const pagesFr: PageMessages = {
   'handoverShare.version': 'Version {version}, partagée le {day}. Lignes: {count}',
   'handoverShare.notReceived': 'Aucun client n’a encore confirmé la réception.',
   'handoverShare.received': '{name} l’a reçu le {day}',
-  'handoverShare.withdrawn': 'Retirée le {day}. Les clients ne la voient plus.',
-  'handoverShare.withdraw': 'Retirer',
-  'handoverShare.withdrawOne': 'Retirer la version {version}',
+  'handoverShare.withdrawn': 'Retirée le {day}. Ses lignes sont supprimées.',
+  'handoverShare.withdraw': 'Retirer et supprimer',
+  'handoverShare.withdrawOne': 'Retirer et supprimer : version {version}',
   'handoverShare.error.size': 'C’est trop pour un seul fichier. Décochez une partie et réessayez.',
   'customerHandover.title': 'Dossier de réception, version {version} du {day}',
   'customerHandover.intro':

@@ -5170,6 +5170,95 @@ async function customerVisits(): Promise<number> {
 }
 
 /**
+ * Extra work and the handover file for the homeowner (BC10, BC18, BC40, ADRs 0163 and 0164): one
+ * extra approved on paper, one waiting for an answer in the customer area, and a first version of
+ * the handover file, as the office's page would assemble it. Nothing is sent to anyone.
+ */
+async function customerApprovals(taxCodeId: string): Promise<{ extras: string; shares: number }> {
+  const { customers } = await api<{ customers: { id: string; displayName: string }[] }>(
+    'admin',
+    'GET',
+    '/customers',
+  );
+  const customerId = customers.find((each) => each.displayName === text.customer)?.id ?? null;
+  const extra = async (title: string, unitPriceCents: number): Promise<string> => {
+    const id = randomUUID();
+    const revisionId = randomUUID();
+    await api('admin', 'POST', '/quotations', {
+      id,
+      revisionId,
+      projectId: projectIds.house,
+      title,
+    });
+    await api('admin', 'PUT', `/quotation-revisions/${revisionId}`, {
+      version: 1,
+      lines: [
+        {
+          id: randomUUID(),
+          kind: 'other',
+          description: title,
+          quantityThousandths: 1_000,
+          unit: 'lump-sum',
+          unitPriceCents,
+          unitCostCents: Math.round(unitPriceCents * 0.7),
+          taxCodeId,
+        },
+      ],
+    });
+    await api('admin', 'PUT', `/quotation-revisions/${revisionId}/state`, {
+      version: 2,
+      state: 'in-review',
+    });
+    await api('admin', 'PUT', `/quotations/${id}/extra`, { version: 0, customerId });
+    return revisionId;
+  };
+  const approved = await extra(text.quotation.extraApproved, 28_500);
+  const { answers } = await api<{ answers: { way: string }[] }>(
+    'admin',
+    'PUT',
+    `/quotation-revisions/${approved}/approval`,
+    { version: 3, answeredOn: addDays(today, -1), reference: text.quotation.extraPaper },
+  );
+  await extra(text.quotation.extraWaiting, 64_000);
+
+  await api('admin', 'POST', `/projects/${projectIds.house}/certificates`, {
+    id: randomUUID(),
+    kind: 'electrical-inspection',
+    state: 'present',
+    reference: 'SYNTH-ELEC-02',
+    issuer: 'Inspection body (demo)',
+  });
+  const line = (key: string, state: string, detail = ''): Record<string, unknown> => ({
+    section: 'certificates',
+    key,
+    name: key,
+    state,
+    detail,
+  });
+  const shared = await api<{ number: number }>(
+    'admin',
+    'POST',
+    `/projects/${projectIds.house}/handover-shares`,
+    {
+      id: randomUUID(),
+      sections: ['certificates'],
+      lines: [
+        line('electrical-inspection', 'present', 'SYNTH-ELEC-02 · Inspection body (demo)'),
+        ...[
+          'gas-installer',
+          'gas-inspection',
+          'energy-performance',
+          'airtightness',
+          'asbestos',
+          'demolition',
+        ].map((kind) => line(kind, 'not-recorded')),
+      ],
+    },
+  );
+  return { extras: answers.map((each) => each.way).join(), shares: shared.number };
+}
+
+/**
  * Crew messages (BC20, ADR 0034): the school site's supervisor sends today's crew a safety note
  * in the demo's language with a version in the other one, typed as a person would, and asks
  * them to confirm; one worker has confirmed in the other language. The administrator sends the
@@ -6226,6 +6315,7 @@ async function main(): Promise<void> {
     const letters = await vehicleLetters(papers.van1.vehicleId);
     const kept = await keptEvidence(declared);
     const visits = await customerVisits();
+    const approvals = await customerApprovals(quoted.codes.renovation);
     const messaged = await crewMessages();
     const snagged = await snags();
     const grounded = await groundWorks();
@@ -6588,6 +6678,10 @@ async function main(): Promise<void> {
       ],
       ['a risk assessment and a toolbox talk recorded at Mechelen', mechelenSafety === 2],
       ['a quotation for a public tender that is still open', tendered === 1],
+      [
+        'extra work approved on paper, and a handover file shared with the homeowner',
+        approvals.extras === 'paper' && approvals.shares === 1,
+      ],
       ['two equipment inspections, one past the day its report names', inspected === 2],
       ['two appliances in service, one with an unknown leak check', maintained === 2],
       [

@@ -1,7 +1,8 @@
 -- Migration 0218: the handover file shared with the customer (BC40, BC18, ADR 0164). Each time an
 -- administrator shares it, the lines as shown are kept as a numbered version, so a later one can say
--- what changed. Withdrawing hides a version from the customer at once. A customer can confirm having
--- received a version; that is not an acceptance of the works. Goes with the project.
+-- what changed. Withdrawing hides a version from the customer at once and empties its lines. A
+-- customer can confirm having received a version; that is not an acceptance of the works. Goes with
+-- the project.
 CREATE TABLE handover_shares (
   id TEXT PRIMARY KEY,
   project_id TEXT NOT NULL REFERENCES projects (id),

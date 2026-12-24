@@ -31,8 +31,8 @@ interface ProjectVisits {
 
 /**
  * What a customer sees (ADR 0029): their projects and, for each, the visits the office confirmed,
- * with what to prepare, the progress photos and handover file it shared, and extra work to approve. Only what the server sends a customer is shown: never workers, hours,
- * costs or addresses.
+ * with what to prepare, the progress photos and handover file it shared, and extra work to approve.
+ * Only what the server sends a customer is shown: never workers, hours, costs or addresses.
  */
 @Component({
   selector: 'flie-customer-home',

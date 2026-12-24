@@ -132,7 +132,8 @@ export class D1HandoverShareStore implements HandoverShareStore {
     const [result] = await this.db.batch([
       this.db
         .prepare(
-          'UPDATE handover_shares SET withdrawn_at = ? WHERE id = ? AND withdrawn_at IS NULL',
+          `UPDATE handover_shares SET withdrawn_at = ?, lines = '[]'
+           WHERE id = ? AND withdrawn_at IS NULL`,
         )
         .bind(at, id),
       this.audit('withdrawn', id, null, actorId, at),

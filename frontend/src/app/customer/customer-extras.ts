@@ -27,6 +27,14 @@ type Answer = 'approved' | 'refused';
   imports: [RunMessage],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    .sheet {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .sheet > * {
+      margin: 0;
+    }
     ul {
       margin: 0;
       padding: 0;
@@ -44,7 +52,7 @@ type Answer = 'approved' | 'refused';
     }
     @for (extra of extras(); track extra.id) {
       <article
-        class="card stack"
+        class="card sheet"
         [attr.aria-labelledby]="'extra-' + extra.id"
         [attr.data-extra]="extra.state"
       >
