@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d",
   "kind": "prohibition",
   "title": "VLAREMA art. 5.3.13.2 (version from 3 June 2023) and art. 5.3.13.1 §§ 1-3 (version from 23 July 2026): since 1 January 2023 a waste producer may not use non-transparent waste bags when offering business residual waste in containers; plastic waste bags must contain at least 90% recycled plastic from 1 January 2025 (half post-consumer), except among others bags for asbestos-containing materials and for building rubble",
@@ -110,6 +110,7 @@
     "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 5.3.13.2 is shown in its version 'vanaf 2023-06-03' and art. 5.3.13.1 in its version 'vanaf 2026-07-23'; § 2 and § 3 of art. 5.3.13.1 lie in the batch's last package. Later amendments were not verified.",
     "A non-transparent bag found by the collector counts as a non-conformity (see the proposition on arts. 5.5.3.5/1 and 5.5.4.3/1 in this batch).",
     "For Flie: at most an office reminder or a field on the site's waste record, kept as the company's own unvalidated record; never a block on workers, and Flie must not decide that the rule applies or is met.",
+    "LR5 improvement 2026-12-24: split into lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 (art. 5.3.13.2, transparency of bags for business residual waste) and lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d (art. 5.3.13.1, recycled content of plastic waste bags, with the full exceptions, the certification requirement and the 23 July 2026 change from 100% to 90%). This record keeps its text and history; the 90% figure in its timing is the wording from 23 July 2026.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -120,14 +121,13 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "91fd995bd60dbc496abf8cdff6047f89870ed0b11a8bf94cba700a8359f7f8f8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREMA art. 5.3.13.2 (from 3 June 2023) and art. 5.3.13.1 §§ 1 to 3 (from 23 July 2026) were read and the quotes match. It applies to a construction company that offers business residual waste in containers and uses waste bags."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two prohibitions of different articles: art. 5.3.13.2 (transparent bags for business residual waste offered in containers, on waste producers) and art. 5.3.13.1 (recycled content of all plastic waste bags), with different actors, dates and exceptions and separately amended; two blind Opus initial reviews (claude-w25-rev-a and -b, package lp-5bd9dad0b4a14ad01db49aaa) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+      "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d"
+    ]
   }
 }

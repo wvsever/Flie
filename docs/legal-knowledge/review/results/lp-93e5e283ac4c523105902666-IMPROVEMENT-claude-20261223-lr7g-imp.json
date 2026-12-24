@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-93e5e283ac4c523105902666",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "49798424a1aa204282dcdd1d9c8981b8bbe9c791",
+  "startedAt": "2026-12-24T02:17:31Z",
+  "completedAt": "2026-12-24T02:17:31Z",
+  "assigned": [
+    "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+    "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+    "lk-d044b157-f963-4566-9f66-8510587dee8e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+      "inputSha256": "2a4b32d5c6d14b7acd27f2a5a98ee47799eae1d9583e1117e3dad42192d48d9b",
+      "outputSha256": "3cd3198f1a18b98128dffd909d2af226d1388e8b4f0fcf71c160d148e11027c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "No sourced start date was recorded, so default search does not show the record.",
+          "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+          "resolutionEvidence": ["p-68efc980ccdd8f47e947b07b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+      "inputSha256": "29d671870a4558e629dc26e6ddce2ff2760807e2a8ea338e0eaf221e6f19ae2b",
+      "outputSha256": "ae63868bcf54edb0737a18de89c0363224f081210ac5950a93152639c9acb8cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "No sourced start date was recorded, so default search does not show the record.",
+          "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+          "resolutionEvidence": ["p-68efc980ccdd8f47e947b07b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d044b157-f963-4566-9f66-8510587dee8e",
+      "inputSha256": "c57e66cd00334a0fdbad39ba2f13247f088a87fbb6610f0bb352545008d13077",
+      "outputSha256": "73f369253b28a56f0c70e40629b2448e5181c3c2096ef60dfdb2611b8321944d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "No sourced start date was recorded, so default search does not show the record.",
+          "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+          "resolutionEvidence": ["p-68efc980ccdd8f47e947b07b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-8d1c572d-4a58-4ca4-a76b-9b54ce2f3a44 and validate.history fr-7bf77680-3f4c-41ed-8084-563dad2fad86",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Dates were derived by script from the entry-into-force notes and clauses of the archived texts and read through by the improver. Each date needs one independent review."
+}
