@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c4bc925b-7c05-44fb-bc5a-5a78f7ea177e",
   "kind": "obligation",
   "title": "Environmental Permit Decree art. 14/1 (version from 18 August 2023), with art. 153/1 of the Flemish Government decree of 27 November 2015 (version from 3 November 2020): applications, requests, ex officio initiatives and notifications concerning Flemish or provincial projects, projects not exempt from an architect's cooperation, the operation of a classified installation or activity, the subdivision of land and subdivision changes that alter plot boundaries are filed digitally, and art. 153/1 makes all notifications digital; dossiers that may be filed in French under the language legislation may be filed on paper or digitally; when the authority finds that parts of a paper application, request, notification or administrative appeal were drafted digitally, it may ask the applicant, requester, notifier or appellant to provide them digitally, and they comply without delay",
@@ -95,6 +95,7 @@
     "The digital system (the Omgevingsloket) and the Flemish Government's further rules were not researched; the Government may change the list. Which projects are exempt from an architect's cooperation is set by other rules (architect-exemption decree).",
     "For Flie: Flie does not file permit applications; a project may hold the company's reference to an Omgevingsloket dossier as office data.",
     "LR5 improvement 2026-12-23: after a GPT-6.2 initial review (gpt62-lr7c-20261220-1724-6f9c) and two blind Opus initial reviews (claude-w25-rev-a and -b), the actor now includes ex officio initiatives and the appellant named in the fourth paragraph, art. 153/1 of the Government decree (all notifications digital) is added with a cross-reference, the outage power is stated as enabling only, and the future placeholder version is named.",
+    "LR5 improvement 2026-12-23: split into lk-97f0e961-a06a-4460-ac0a-540746bf9270 (digital-filing list, French-language derogation and Government powers) and lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0 (fourth paragraph) after an Opus final review (claude-w25-rev-b); this record is kept as history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -111,5 +112,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the digital-filing duty of art. 14/1, second paragraph, with its derogations and powers, and the distinct fourth-paragraph obligation to provide digitally drafted documents on the authority's request; an Opus final review (claude-w25-rev-b, 23 December 2026) found these to be separate obligations with different triggers and actors. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-97f0e961-a06a-4460-ac0a-540746bf9270",
+      "lk-a1fbafc9-3953-440c-b206-0a6cd14e95d0"
+    ]
+  }
 }

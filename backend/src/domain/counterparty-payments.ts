@@ -1,7 +1,8 @@
 /**
  * Payments to counterparties, recorded by hand (BC3, ADR 0053 amendment): which company was paid,
  * on which day, how much and for which invoice. A record of what a person typed: Flie pays
- * nothing, blocks nothing and computes no amount to withhold. Pure functions, no I/O.
+ * nothing, blocks nothing and computes no amount to withhold; the amounts withheld are recorded as
+ * the office confirmed them (BC34). Pure functions, no I/O.
  */
 import { readCompanyNumber } from './chain';
 import { isLocalDate, type LocalDate } from './dates';
@@ -20,6 +21,13 @@ export interface PaymentCheck {
   readonly evidenceReference: string | null;
 }
 
+/** What the office withheld from a payment, per debt, in euro cents (BC34, ADR 0073 amendment). */
+export interface WithheldAmounts {
+  readonly rszCents: number;
+  readonly taxCents: number;
+  readonly rsvzCents: number;
+}
+
 /** One entry of a payment: as first recorded (revision 1) or a correction (the next ones). */
 export interface PaymentEntry {
   readonly id: string;
@@ -31,6 +39,8 @@ export interface PaymentEntry {
   /** Euro cents; 0 only in a correction, when the payment was not made. */
   readonly amountCents: number;
   readonly invoiceReference: string | null;
+  /** Null when nothing was recorded about withholding; all 0 when nothing was withheld. */
+  readonly withheld: WithheldAmounts | null;
   readonly check: PaymentCheck | null;
   readonly recordedBy: string;
   readonly recordedByName: string;
@@ -42,9 +52,16 @@ export interface PaymentFields {
   readonly paidOn: LocalDate;
   readonly amountCents: number;
   readonly invoiceReference: string | null;
+  readonly withheld: WithheldAmounts | null;
   /** The payment and the revision this corrects; null for a new payment. */
   readonly corrects: { readonly paymentId: string; readonly revision: number } | null;
 }
+
+const isWithheld = (value: unknown): value is number =>
+  typeof value === 'number' &&
+  Number.isSafeInteger(value) &&
+  value >= 0 &&
+  value <= PAYMENT_CENTS_MAX;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -93,6 +110,17 @@ export function readPayment(
   const reference = rawReference.trim().replace(/\s+/g, ' ');
   if (reference.length > INVOICE_REFERENCE_MAX) return bad('invoiceReference', 'length');
 
+  const rawWithheld = body['withheld'] ?? null;
+  let withheld: WithheldAmounts | null = null;
+  if (rawWithheld !== null) {
+    // A payment that was not made had nothing withheld from it.
+    if (amountCents === 0) return bad('withheld', 'not-allowed');
+    const { rszCents, taxCents, rsvzCents } = rawWithheld as Readonly<Record<string, unknown>>;
+    if (!isWithheld(rszCents) || !isWithheld(taxCents) || !isWithheld(rsvzCents))
+      return bad('withheld', 'range');
+    withheld = { rszCents, taxCents, rsvzCents };
+  }
+
   return {
     ok: true,
     fields: {
@@ -100,6 +128,7 @@ export function readPayment(
       paidOn,
       amountCents,
       invoiceReference: reference === '' ? null : reference,
+      withheld,
       corrects,
     },
   };
@@ -112,6 +141,9 @@ export function samePayment(stored: PaymentEntry, fields: PaymentFields): boolea
     stored.paidOn === fields.paidOn &&
     stored.amountCents === fields.amountCents &&
     stored.invoiceReference === fields.invoiceReference &&
+    stored.withheld?.rszCents === fields.withheld?.rszCents &&
+    stored.withheld?.taxCents === fields.withheld?.taxCents &&
+    stored.withheld?.rsvzCents === fields.withheld?.rsvzCents &&
     (fields.corrects === null
       ? stored.revision === 1
       : stored.paymentId === fields.corrects.paymentId &&

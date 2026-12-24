@@ -20,6 +20,7 @@ import {
 const USES: Record<AgreementUse, { path: string; title: MessageKey }> = {
   safety: { path: '/workers', title: 'safety.title' },
   calendar: { path: '/plan/calendar', title: 'calendar.title' },
+  allowances: { path: '/settings/agreements/allowances', title: 'allowances.title' },
   economic: { path: '/economic-unemployment', title: 'econDays.title' },
 };
 
@@ -54,6 +55,9 @@ const USES: Record<AgreementUse, { path: string; title: MessageKey }> = {
         </p>
         <h1>{{ i18n.t('agreements.title') }}</h1>
         <p class="muted">{{ i18n.t('agreements.intro') }}</p>
+        <p>
+          <a routerLink="/settings/agreements/allowances">{{ i18n.t('allowances.link') }}</a>
+        </p>
       </header>
       <p class="notice" role="note">{{ i18n.t('agreements.never') }}</p>
       @for (group of groups; track group.title) {

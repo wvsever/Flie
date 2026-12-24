@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
@@ -68,7 +69,7 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expect(page.getByRole('heading', { level: 1, name: 'Invoices' })).toBeVisible();
   await expect(page.getByText('Add your seller details and at least one tax code')).toBeVisible();
   await page.getByLabel('Company name').fill('Flie Demo Builders');
-  await page.getByLabel('Your VAT number').fill('BE0000000000 (demo)');
+  await page.getByLabel('Your VAT number').fill('BE 0999.999.922');
   await page.getByRole('button', { name: 'Save your details' }).click();
   await expect(page.getByLabel('Company name')).toHaveValue('Flie Demo Builders');
   await page.getByLabel('Label').fill('21% (demo)');
@@ -78,11 +79,12 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await expectNoAxeViolations(page);
 
   /** Starts a draft for Harbour Lane and opens it. */
-  const startDraft = async (): Promise<void> => {
+  const startDraft = async (vatNumber = ''): Promise<void> => {
     await page.goto('/invoices');
     await page.getByLabel('Project').selectOption({ label: 'Harbour Lane renovation (demo)' });
     await page.getByLabel('Customer', { exact: true }).fill('Example Client NV (demo)');
     await page.getByLabel('Address').first().fill('2 Client Road\n9999 Exampletown');
+    await page.getByLabel('Customer VAT number (if any)').fill(vatNumber);
     await page.getByLabel('Payment term in days').fill('30');
     await page.getByRole('button', { name: 'Start the draft' }).click();
     await expect(
@@ -124,11 +126,20 @@ test('an administrator bills two progress claims and corrects one with a credit 
   await particulars.getByText('Show the rest of the list').click();
   await expect(particulars).toContainText('if the customer has one (art. 5, § 1, 3°)');
   await expectNoAxeViolations(page);
+  const eInvoice = page.getByRole('region', { name: 'Structured e-invoice' });
+  await expect(eInvoice).toContainText('no VAT number on the invoice');
   const first = await issue();
   expect(first).toMatch(/^Invoice \d{4}-0001$/);
 
+  // The seller's address is added now; the first invoice keeps what it was issued with.
+  await page.goto('/invoices');
+  await page.locator('[name="sellerAddress"]').fill('1 Example Street\n9999 Exampletown');
+  const saved = page.waitForResponse((response) => response.url().endsWith('/invoice-settings'));
+  await page.getByRole('button', { name: 'Save your details' }).click();
+  expect((await saved).ok()).toBe(true);
+
   // Claim 2: 25%; only three hours are left to bill.
-  await startDraft();
+  await startDraft('BE 0888.888.895');
   await addProgress('25%');
   await expect(sheet).toContainText('Claimed on earlier invoices€36,000.00');
   await page.getByLabel('What to bill').selectOption('labour');
@@ -148,6 +159,19 @@ test('an administrator bills two progress claims and corrects one with a credit 
   // with the company's invoice archive off (the default) the page says Flie is not the archive.
   await expect(sheet).toContainText(/Earlier invoices for this contract: \d{4}-0001\./);
   await expect(page.getByText('Flie is not your invoice archive')).toBeVisible();
+  // Between Belgian businesses the page offers the structured file, once nothing is missing
+  // (BC38, ADR 0092). The browser makes it; nothing is sent.
+  await expect(eInvoice.getByRole('listitem')).toHaveText('The customer’s reference');
+  const makeFile = eInvoice.getByRole('button', { name: 'Download the e-invoice file' });
+  await expect(makeFile).toBeDisabled();
+  await eInvoice.getByLabel('Reference your customer asked for').fill('Order 7 (demo)');
+  const waiting = page.waitForEvent('download');
+  await makeFile.click();
+  const file = await readFile(await (await waiting).path(), 'utf8');
+  expect(file).toContain('<cbc:BuyerReference>Order 7 (demo)</cbc:BuyerReference>');
+  expect(file).toContain('<cbc:EndpointID schemeID="0208">0888888895</cbc:EndpointID>');
+  expect(file).toContain('<cbc:TaxExclusiveAmount currencyID="EUR">30135.00<');
+  await expectNoAxeViolations(page);
 
   // A correcting credit note for the three hours, which frees them again.
   await page.getByRole('button', { name: 'Correct with a credit note' }).click();

@@ -135,10 +135,10 @@ export async function saveGroundWorks(
   const version = body['version'];
   if (typeof version !== 'number' || !Number.isInteger(version) || version < 0)
     return fail({ kind: 'invalid', field: 'version', reason: 'integer' });
-  const fields = readGroundWorks(body, await today(deps));
+  const current = await deps.groundWorks.get(order.id);
+  const fields = readGroundWorks(body, await today(deps), current);
   if (!fields.ok) return fail({ kind: 'invalid', ...fields.refusal });
 
-  const current = await deps.groundWorks.get(order.id);
   // A resend of a save that already arrived: nothing to change.
   if (current !== null && current.version === version + 1 && sameGroundWorks(current, fields.value))
     return ok(current);

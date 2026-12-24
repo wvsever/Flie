@@ -42,16 +42,40 @@ export type RouteId =
   | 'project.chain.add'
   | 'project.catena.read'
   | 'chainParty.update'
+  // A project's certificate checklist (BC40, ADR 0079).
+  | 'project.certificates.list'
+  | 'project.certificates.add'
+  | 'projectCertificate.remove'
+  // A project's public works contract and its claims (BC25, ADR 0082).
+  | 'project.publicContract.get'
+  | 'project.publicContract.save'
+  | 'project.publicContract.remove'
+  | 'worksite.publicContract.get'
+  | 'publicClaim.save'
+  | 'publicClaim.remove'
+  | 'project.claimStatements.get'
+  | 'publicClaim.statement.save'
+  | 'project.recognitions.list'
+  | 'preventionDocuments.list'
+  | 'preventionDocuments.add'
+  | 'preventionDocument.remove'
+  | 'companyRecognitions.list'
+  | 'companyRecognitions.add'
+  | 'companyRecognition.remove'
   | 'dossier.get'
   | 'dossierDocuments.create'
   | 'dossierDocument.update'
   | 'worksite.dossier.get'
+  | 'worksite.regionalRules.get'
   | 'agencyInvoices.get'
   | 'agencyInvoiceLines.create'
   | 'agencyInvoiceLine.update'
   | 'agencyInvoiceLine.decide'
   | 'invoices.list'
   | 'invoices.create'
+  | 'invoice.premiumSheet.get'
+  | 'invoice.premiumSheet.save'
+  | 'invoice.premiumStatements.issue'
   | 'invoice.get'
   | 'invoice.update'
   | 'invoice.discard'
@@ -61,6 +85,7 @@ export type RouteId =
   | 'project.billable'
   | 'invoiceSettings.save'
   | 'engagement.posting.set'
+  | 'engagement.limosaSeen.set'
   | 'engagement.workerCategory.set'
   | 'workerCategories.list'
   | 'economicUnemployment.get'
@@ -79,6 +104,18 @@ export type RouteId =
   // Prior notice and safety coordination facts per site (BC23, ADR 0046).
   | 'worksite.coordination.get'
   | 'worksite.coordination.set'
+  // Risk assessments and toolbox talks per site (BC37, ADR 0089).
+  | 'worksite.safetyRecords.list'
+  | 'worksite.safetyRecords.add'
+  | 'siteSafetyRecord.remove'
+  | 'equipmentInspections.list'
+  | 'equipmentInspections.add'
+  | 'equipmentInspection.remove'
+  | 'accidents.list'
+  | 'accidents.add'
+  | 'accident.update'
+  | 'accident.remove'
+  | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
   | 'project.update'
@@ -138,6 +175,9 @@ export type RouteId =
   | 'workingTimeArrangements.list'
   | 'workingTimeArrangements.add'
   | 'workingTimeArrangement.remove'
+  | 'weekendNotices.list'
+  | 'weekendNotices.add'
+  | 'weekendNotice.remove'
   | 'workRulesHours.list'
   | 'workRulesHours.add'
   | 'workRulesHours.remove'
@@ -190,10 +230,21 @@ export type RouteId =
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
+  // Wage categories per worker, from a date (BC35, ADR 0077).
+  | 'wageCategories.list'
+  | 'wageCategories.add'
+  | 'wageCategory.remove'
+  // Daily travel per worker (BC35, ADR 0077 amendment).
+  | 'travelDays.list'
+  | 'travelDays.add'
+  | 'travelYear.read'
+  | 'travelDay.remove'
   | 'payrollPolicy.get'
   // Company choices (ADR 0045).
   | 'companyChoices.get'
   | 'companyChoices.update'
+  | 'firstAidCard.get'
+  | 'firstAidCard.update'
   | 'payrollPolicy.update'
   | 'officialIdentifiers.get'
   | 'worker.nationalNumber.set'
@@ -211,6 +262,11 @@ export type RouteId =
   | 'worksite.crewMessages.crew'
   | 'worksite.diary.get'
   | 'worksite.diary.write'
+  // Weather stops (BC6, ADR 0091).
+  | 'worksite.weatherStops.list'
+  | 'worksite.weatherStops.create'
+  | 'weatherStop.act'
+  | 'weatherStops.list'
   | 'me.crewMessages'
   | 'me.crewMessage.confirm'
   | 'worksite.snags.list'
@@ -270,6 +326,7 @@ export type RouteId =
   | 'sitePermitSettings.update'
   | 'sitePermitReminders.list'
   | 'me.sitePermits'
+  | 'engagement.welcome.get'
   | 'welcomeRecords.create'
   | 'welcomeRecord.remove'
   | 'workstationSheet.save'
@@ -282,6 +339,11 @@ export type RouteId =
   | 'quotations.create'
   | 'quotation.get'
   | 'quotation.revisions.create'
+  // Private-customer contract checks and the ten-year insurance (BC24, ADR 0087).
+  | 'quotation.contractChecks.get'
+  | 'quotation.contractChecks.save'
+  | 'liabilityInsurance.get'
+  | 'liabilityInsurance.save'
   | 'quotationRevision.save'
   | 'quotationRevision.move'
   | 'lendingNotes.list'
@@ -296,6 +358,8 @@ export type RouteId =
   // Counterparty withholding checks (BC3, ADR 0041).
   | 'withholdingChecks.list'
   | 'withholdingChecks.record'
+  // Asks RSZ's service for one company; stores nothing (BC34, ADR 0081).
+  | 'withholdingChecks.consult'
   | 'withholdingCheckRetention.preview'
   | 'withholdingCheckSettings.get'
   | 'withholdingCheckSettings.update'
@@ -304,6 +368,15 @@ export type RouteId =
   | 'counterpartyPayments.record'
   | 'counterpartyPayments.deleteCompany'
   | 'counterpartyPaymentRetention.preview'
+  // Invoices received from suppliers (BC38, ADR 0080).
+  | 'supplierInvoices.list'
+  | 'supplierInvoices.record'
+  | 'supplierInvoice.link'
+  | 'supplierInvoice.remove'
+  | 'supplierInvoice.order'
+  | 'supplierInvoice.match'
+  | 'supplierInvoice.unmatch'
+  | 'supplierInvoice.decide'
   // Expense receipts by photo (BC14, ADR 0037).
   | 'expenseReceipts.review'
   | 'expenseReceipts.submit'
@@ -313,6 +386,16 @@ export type RouteId =
   | 'expenseReceipt.resubmit'
   | 'expenseReceipt.image'
   | 'expenseReceipt.decide'
+  // Purchase requests, orders and deliveries (BC13, ADR 0086).
+  | 'purchases.list'
+  | 'purchaseRequests.create'
+  | 'purchaseRequest.decide'
+  | 'purchaseOrders.create'
+  | 'purchaseOrders.expected'
+  | 'purchaseOrder.change'
+  | 'purchaseOrder.deliver'
+  | 'purchaseDelivery.withdraw'
+  | 'purchaseDelivery.image'
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
   | 'readyCheck.get'
   // The company's agents (ADR 0071), managed by administrators.
@@ -436,6 +519,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/workers/:id/engagements', methods: { POST: 'worker.engagements.create' } },
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },
+  { path: '/engagements/:id/limosa-seen', methods: { PUT: 'engagement.limosaSeen.set' } },
   // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026).
   {
     path: '/engagements/:id/worker-category',
@@ -470,6 +554,10 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },
+  {
+    path: '/worksites/:id/regional-rules',
+    methods: { GET: 'worksite.regionalRules.get' },
+  },
   { path: '/worksites/:id/dossier', methods: { GET: 'worksite.dossier.get' } },
   { path: '/agency-invoices', methods: { GET: 'agencyInvoices.get' } },
   { path: '/agency-invoice-lines', methods: { POST: 'agencyInvoiceLines.create' } },
@@ -480,6 +568,15 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/invoices/:id', methods: { GET: 'invoice.get', PATCH: 'invoice.update' } },
   { path: '/invoices/:id/discard', methods: { POST: 'invoice.discard' } },
   { path: '/invoices/:id/issue', methods: { POST: 'invoice.issue' } },
+  // Renovation premium sheet and the statements issued from it (BC17, ADR 0088).
+  {
+    path: '/invoices/:id/premium-sheet',
+    methods: { GET: 'invoice.premiumSheet.get', PUT: 'invoice.premiumSheet.save' },
+  },
+  {
+    path: '/invoices/:id/premium-statements',
+    methods: { POST: 'invoice.premiumStatements.issue' },
+  },
   { path: '/invoices/:id/lines', methods: { POST: 'invoice.lines.add' } },
   { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
   { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
@@ -497,6 +594,24 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/coordination',
     methods: { GET: 'worksite.coordination.get', PUT: 'worksite.coordination.set' },
   },
+  {
+    path: '/worksites/:id/safety-records',
+    methods: { GET: 'worksite.safetyRecords.list', POST: 'worksite.safetyRecords.add' },
+  },
+  {
+    path: '/worksites/:id/inspection-dossiers',
+    methods: { POST: 'worksite.inspectionDossier.make' },
+  },
+  { path: '/site-safety-records/:id', methods: { DELETE: 'siteSafetyRecord.remove' } },
+  // The register of equipment inspections, a company choice (BC37, ADR 0111).
+  {
+    path: '/equipment-inspections',
+    methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
+  },
+  { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
+  { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
+  { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
   { path: '/workers/:id/safety-profile', methods: { PUT: 'worker.safetyProfile.set' } },
   { path: '/me/safety-qualifications', methods: { GET: 'me.safety' } },
   { path: '/projects', methods: { GET: 'projects.list', POST: 'projects.create' } },
@@ -507,6 +622,38 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/projects/:id/catena', methods: { POST: 'project.catena.read' } },
   { path: '/chain-parties/:id', methods: { PATCH: 'chainParty.update' } },
+  {
+    path: '/projects/:id/certificates',
+    methods: { GET: 'project.certificates.list', POST: 'project.certificates.add' },
+  },
+  { path: '/project-certificates/:id', methods: { DELETE: 'projectCertificate.remove' } },
+  {
+    path: '/projects/:id/public-contract',
+    methods: {
+      GET: 'project.publicContract.get',
+      PUT: 'project.publicContract.save',
+      DELETE: 'project.publicContract.remove',
+    },
+  },
+  { path: '/worksites/:id/public-contract', methods: { GET: 'worksite.publicContract.get' } },
+  // Contractor recognitions (BC31, ADR 0083).
+  { path: '/projects/:id/recognitions', methods: { GET: 'project.recognitions.list' } },
+  {
+    path: '/company-recognitions',
+    methods: { GET: 'companyRecognitions.list', POST: 'companyRecognitions.add' },
+  },
+  {
+    path: '/prevention-documents',
+    methods: { GET: 'preventionDocuments.list', POST: 'preventionDocuments.add' },
+  },
+  { path: '/prevention-documents/:id', methods: { DELETE: 'preventionDocument.remove' } },
+  { path: '/company-recognitions/:id', methods: { DELETE: 'companyRecognition.remove' } },
+  { path: '/projects/:id/claim-statements', methods: { GET: 'project.claimStatements.get' } },
+  { path: '/public-claims/:id/statement', methods: { PUT: 'publicClaim.statement.save' } },
+  {
+    path: '/public-claims/:id',
+    methods: { PUT: 'publicClaim.save', DELETE: 'publicClaim.remove' },
+  },
   {
     path: '/projects/:id/visits',
     methods: { GET: 'project.visits.list', POST: 'project.visits.create' },
@@ -531,6 +678,13 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/worksites/:id/diary',
     methods: { GET: 'worksite.diary.get', PUT: 'worksite.diary.write' },
   },
+  // Weather stops (BC6, ADR 0091): recorded on site, listed per month for the office.
+  {
+    path: '/worksites/:id/weather-stops',
+    methods: { GET: 'worksite.weatherStops.list', POST: 'worksite.weatherStops.create' },
+  },
+  { path: '/weather-stops', methods: { GET: 'weatherStops.list' } },
+  { path: '/weather-stops/:id/actions', methods: { POST: 'weatherStop.act' } },
   {
     path: '/worksites/:id/snags',
     methods: { GET: 'worksite.snags.list', POST: 'worksite.snags.create' },
@@ -600,6 +754,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/vehicle-assignments/:id/end', methods: { POST: 'vehicleAssignment.end' } },
   { path: '/me/vehicles', methods: { GET: 'me.vehicles' } },
   // A new worker's welcome and an agency worker's workstation sheet (BC44, ADR 0065).
+  { path: '/engagements/:id/welcome', methods: { GET: 'engagement.welcome.get' } },
   { path: '/welcome-records', methods: { POST: 'welcomeRecords.create' } },
   { path: '/welcome-records/:id', methods: { DELETE: 'welcomeRecord.remove' } },
   {
@@ -612,6 +767,14 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/quotations', methods: { GET: 'quotations.list', POST: 'quotations.create' } },
   { path: '/quotations/:id', methods: { GET: 'quotation.get' } },
   { path: '/quotations/:id/revisions', methods: { POST: 'quotation.revisions.create' } },
+  {
+    path: '/quotations/:id/contract-checks',
+    methods: { GET: 'quotation.contractChecks.get', PUT: 'quotation.contractChecks.save' },
+  },
+  {
+    path: '/liability-insurance',
+    methods: { GET: 'liabilityInsurance.get', PUT: 'liabilityInsurance.save' },
+  },
   { path: '/quotation-revisions/:id', methods: { PUT: 'quotationRevision.save' } },
   { path: '/quotation-revisions/:id/state', methods: { PUT: 'quotationRevision.move' } },
   // Lending notes (BC26, ADR 0047 amendment): administrators only.
@@ -717,6 +880,12 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/working-time/arrangements/:id',
     methods: { DELETE: 'workingTimeArrangement.remove' },
   },
+  // Letters to the social inspector on weekend and public-holiday work (BC22, ADR 0044).
+  {
+    path: '/working-time/weekend-notices',
+    methods: { GET: 'weekendNotices.list', POST: 'weekendNotices.add' },
+  },
+  { path: '/working-time/weekend-notices/:id', methods: { DELETE: 'weekendNotice.remove' } },
   // The hours the company's work rules state (BC41, ADR 0063).
   {
     path: '/working-time/work-rules',
@@ -742,8 +911,23 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
   {
+    path: '/payroll/wage-categories',
+    methods: { GET: 'wageCategories.list', POST: 'wageCategories.add' },
+  },
+  { path: '/payroll/wage-categories/:id', methods: { DELETE: 'wageCategory.remove' } },
+  {
+    path: '/payroll/travel-days',
+    methods: { GET: 'travelDays.list', POST: 'travelDays.add' },
+  },
+  { path: '/payroll/travel-year', methods: { GET: 'travelYear.read' } },
+  { path: '/payroll/travel-days/:id', methods: { DELETE: 'travelDay.remove' } },
+  {
     path: '/company-choices',
     methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },
+  },
+  {
+    path: '/first-aid-card',
+    methods: { GET: 'firstAidCard.get', PUT: 'firstAidCard.update' },
   },
   {
     path: '/payroll-policy',
@@ -781,6 +965,10 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/withholding-checks',
     methods: { GET: 'withholdingChecks.list', POST: 'withholdingChecks.record' },
   },
+  {
+    path: '/withholding-consultations',
+    methods: { POST: 'withholdingChecks.consult' },
+  },
   // What the nightly run would delete with each number of years kept (ADR 0045): advice only.
   { path: '/withholding-check-retention', methods: { GET: 'withholdingCheckRetention.preview' } },
   {
@@ -801,6 +989,22 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/counterparty-payment-retention',
     methods: { GET: 'counterpartyPaymentRetention.preview' },
   },
+  // Invoices received from suppliers (BC38, ADR 0080). Only the linked project ever changes.
+  {
+    path: '/supplier-invoices',
+    methods: { GET: 'supplierInvoices.list', POST: 'supplierInvoices.record' },
+  },
+  { path: '/supplier-invoices/:id', methods: { DELETE: 'supplierInvoice.remove' } },
+  { path: '/supplier-invoices/:id/project', methods: { PUT: 'supplierInvoice.link' } },
+  {
+    path: '/supplier-invoices/:id/order',
+    methods: {
+      GET: 'supplierInvoice.order',
+      PUT: 'supplierInvoice.match',
+      DELETE: 'supplierInvoice.unmatch',
+    },
+  },
+  { path: '/supplier-invoices/:id/approval', methods: { POST: 'supplierInvoice.decide' } },
   // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',
@@ -816,6 +1020,16 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/expense-receipts/:id/resubmission',
     methods: { POST: 'expenseReceipt.resubmit' },
   },
+  // Purchase requests, orders and deliveries (BC13, ADR 0086).
+  { path: '/purchases', methods: { GET: 'purchases.list' } },
+  { path: '/purchase-requests', methods: { POST: 'purchaseRequests.create' } },
+  { path: '/purchase-requests/:id/decision', methods: { POST: 'purchaseRequest.decide' } },
+  { path: '/purchase-orders', methods: { POST: 'purchaseOrders.create' } },
+  { path: '/purchase-orders/expected', methods: { GET: 'purchaseOrders.expected' } },
+  { path: '/purchase-orders/:id/state', methods: { POST: 'purchaseOrder.change' } },
+  { path: '/purchase-orders/:id/deliveries', methods: { POST: 'purchaseOrder.deliver' } },
+  { path: '/purchase-deliveries/:id/withdrawal', methods: { POST: 'purchaseDelivery.withdraw' } },
+  { path: '/purchase-deliveries/:id/image', methods: { GET: 'purchaseDelivery.image' } },
   // The ready-to-start check's reads for one day (BC11, ADR 0032 amendment).
   { path: '/ready-check', methods: { GET: 'readyCheck.get' } },
 ];
