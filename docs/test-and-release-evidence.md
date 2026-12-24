@@ -132,3 +132,4 @@
 | [EV-5c68808d-528b-4792-84c1-d9c23e2a49d8](evidence/ev-5c68808d-528b-4792-84c1-d9c23e2a49d8.md#ev-5c68808d-528b-4792-84c1-d9c23e2a49d8) | The permit file, the checklist for guiding traffic, and the overtime counters (BC16, BC22) |
 | [EV-3a1b94b5-1d45-4928-92a0-979011066f41](evidence/ev-3a1b94b5-1d45-4928-92a0-979011066f41.md#ev-3a1b94b5-1d45-4928-92a0-979011066f41) | Public contract terms and changing rooms (BC25, BC80) |
 | [EV-7a512602-003e-4839-afd8-6a0ccbeab238](evidence/ev-7a512602-003e-4839-afd8-6a0ccbeab238.md#ev-7a512602-003e-4839-afd8-6a0ccbeab238) | What a supervisor records on site on public works (BC43) |
+| [EV-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346](evidence/ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346.md#ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346) | Site diary, waste and safety sheets without a signal, and the technician's page (BC7, BC49, BC52, BC57, BC64) |

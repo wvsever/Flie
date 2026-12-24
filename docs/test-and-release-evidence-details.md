@@ -138,3 +138,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-5c68808d-528b-4792-84c1-d9c23e2a49d8"></a>[The permit file, the checklist for guiding traffic, and the overtime counters (BC16, BC22)](evidence/ev-5c68808d-528b-4792-84c1-d9c23e2a49d8.md)
 - <a id="ev-3a1b94b5-1d45-4928-92a0-979011066f41"></a>[Public contract terms and changing rooms (BC25, BC80)](evidence/ev-3a1b94b5-1d45-4928-92a0-979011066f41.md)
 - <a id="ev-7a512602-003e-4839-afd8-6a0ccbeab238"></a>[What a supervisor records on site on public works (BC43)](evidence/ev-7a512602-003e-4839-afd8-6a0ccbeab238.md)
+- <a id="ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346"></a>[Site diary, waste and safety sheets without a signal, and the technician's page (BC7, BC49, BC52, BC57, BC64)](evidence/ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346.md)

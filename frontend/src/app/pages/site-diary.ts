@@ -582,7 +582,10 @@ export class SiteDiary implements OnInit, OnDestroy {
           );
       if (this.day() !== day) return;
       this.offline.set(false);
-      if (again && this.changed()) return await this.keepTyping();
+      if (again && this.changed()) {
+        await this.keepTyping();
+        return;
+      }
       this.showDay(diary);
       await this.keep(diary);
       this.deliveries.set(

@@ -203,3 +203,7 @@ Accepted by the agent on 24 December 2026 with [ADR 0167](0167-permit-file-and-s
 ## Amendment: events on public works, recorded on site (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with the amendment of [ADR 0097](0097-public-works-events.md). One more card, off by default: whether supervisors record on site what may cost time or money on a public works contract (`publicSiteEvents`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: a technician's page (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0176](0176-technicians-job-page.md). One more line under what a worker's phone shows, off by default: whether workers open the appliance or complaint of their work order and record the visit or repair (`workerServiceJobs`, a row of `company_choice_values`). A body without the field keeps its stored value.
