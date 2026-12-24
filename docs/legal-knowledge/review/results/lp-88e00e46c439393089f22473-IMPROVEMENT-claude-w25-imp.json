@@ -1,0 +1,894 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-88e00e46c439393089f22473",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "startedAt": "2026-12-24T19:05:37Z",
+  "completedAt": "2026-12-24T19:24:46Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-e3229298-5344-4f2b-acdf-0ff466ed524d",
+    "lk-e4f5b18a-6b0f-467b-bdd8-a75b78f63d09",
+    "lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c",
+    "lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05",
+    "lk-e84218fd-1ad5-4e0c-b849-c68abbac078a",
+    "lk-ef7779ee-54ba-43bc-9d7b-71ab67dc9d42"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e3229298-5344-4f2b-acdf-0ff466ed524d",
+      "inputSha256": "629ca2405678b281232a51810ef3f7ff09bd8694d9a2958586fadad8c818b067",
+      "outputSha256": "cf64e2fee4edf8ebdbeef53da0a7d2b9bfe0790492e2016fda1437d931f32da8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-c8f172 f1] Article 4.1.9.2.2 §3 excludes a technical unit or group that contains an A-classified activity from the ordinary B qualification route. The structured second-level qualification condition only says 'Second level (B)' and fails to encode the A precedence in mixed units/groups.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Explicitly distinguish individual B activities and B-containing units/groups without A activities; link the §8 grandfathering exception rather than treating A precedence as absolute.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The § 3 successor lk-f3436093-692b-4ad6-bfbf-4178639e3b0e now states that it applies to a unit or group containing a 'B' installation only where it contains no installation or activity referred to in § 2, that such a unit or group falls under § 2 (lk-309ce473-54fe-4d31-bed2-7947dce8b964), and links the § 8 continuation, which lk-309ce473-54fe-4d31-bed2-7947dce8b964 states as an exception, so 'A' precedence is not treated as absolute.",
+          "resolutionEvidence": ["p-c6704cd39ea95572aaaae14e", "p-2d73abee04813caf6198ec99"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-c8f172 f2] Paragraphs 2 and 3 allow the appointment/continuation of an operator employee performing the duties before 4 July 1996, notwithstanding both diploma and additional-training conditions. Removing nonsemantic soft hyphens for reading exposes the complete sentence in both cited passages. Paragraph 8 separately permits an already-appointed B coordinator to continue for the whole regulated group after a change first introduces an A activity. Neither exception is in the structured exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e7", "e10", "e11"],
+          "proposedCorrection": "Add the exact 4 July 1996 grandfathering conditions and the §8 B-to-A continuation condition, or link separately reviewed exception records. Verify scope against the authentic amendment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors state the 4 July 1996 derogation from the first and second subparagraphs, quoted in full from § 2 and § 3; lk-309ce473-54fe-4d31-bed2-7947dce8b964 states the § 8 continuation. The decree of 1 October 2026 itself is not archived; force rests on the Codex consolidations, as each successor says.",
+          "resolutionEvidence": [
+            "p-2b30b7ebfafc5426b5e5d3ed",
+            "p-c6704cd39ea95572aaaae14e",
+            "p-2d73abee04813caf6198ec99"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins the first-level qualification rule of § 2 (installations marked A) and the second-level rule of § 3 (installations marked B, only where no A installation is included), which have distinct triggers, and it also restates as exceptions the transitional derogations (recognition on an application before 1 January 2027 or employee tasks before 3 November 2026; one-off three-year appointment of an enrolled employee; deemed diploma for persons enrolled before 3 November 2026 in the second-level course). Those derogations are already stated as atomic records lk-41ac5e29-1cff-4a45-bb6b-b6a77a1cc99f, lk-915bd6f3-6767-4ee9-abdd-7c20e9ed86f3 and lk-815113a0-4beb-4fb7-8eaa-52c776d21d99, each with an EXCEPTION_TO edge to this record, so the same rules are stated twice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into one record for art. 4.1.9.2.2 § 2 (first level: diploma/experience options, plus completed course, transition course or type A professional qualification, unless recognised on an application before 1 January 2000) and one for § 3 (second level, same structure with type B qualification). Remove the duplicated transitional derogations from the exceptions and keep them in the existing atomic records, with their EXCEPTION_TO edges pointing at the successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-309ce473-54fe-4d31-bed2-7947dce8b964 (§ 2, first level) and lk-f3436093-692b-4ad6-bfbf-4178639e3b0e (§ 3, second level). The transitional derogations are no longer restated; both successors name the atomic records lk-41ac5e29-1cff-4a45-bb6b-b6a77a1cc99f, lk-915bd6f3-6767-4ee9-abdd-7c20e9ed86f3 and lk-815113a0-4beb-4fb7-8eaa-52c776d21d99. Those unassigned records still carry their EXCEPTION_TO edge to the split original (graph warning DEPENDENCY_ON_INACTIVE); retargeting them to the successors is left for a session assigned to them.",
+          "resolutionEvidence": ["p-2b30b7ebfafc5426b5e5d3ed", "p-c6704cd39ea95572aaaae14e"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Both § 2 and § 3 contain a further derogation that the record says it could not read: 'In afwijking van het eerste en tweede lid kan een persoon die de taken van milieucoördinator als werknemer van de exploitant al uitoefende voor 4 juli 1996, als milieucoördinator worden aangesteld en aangesteld blijven voor de inrichting, activiteit of milieutechnische eenheid waarin die is tewerkgesteld, alsook voor soortgelijke ...'. It is readable in the archived text once the soft hyphens are removed (identical in the Codex copy of 13 December 2026). Because it derogates from the course/qualification condition as well, the record's statement that both levels 'also need' the recognised course or qualification unless recognised before 1 January 2000 is incomplete.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the 4 July 1996 derogation (from both the diploma and the course condition, limited to the installation, activity or technical unit where the person works and similar ones), as an exception or as its own EXCEPTION_TO record, and delete the limitation saying it was not read.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The 4 July 1996 derogation is stated as an exception in both successors with its exact limits (employee before 4 July 1996; installation, activity or technical unit where employed and similar ones; from both the first and second subparagraphs); the 'not read' limitation is gone.",
+          "resolutionEvidence": ["p-2b30b7ebfafc5426b5e5d3ed", "p-c6704cd39ea95572aaaae14e"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The Codex copies of 10 and 13 December 2026 list art. 4.1.9.2.2 only as '(03/11/2026 - ...)', with text identical to the archived copy; the limitation that currency was not verified is stale.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the Codex consolidations of 10 and 13 December 2026 show the version from 3 November 2026 as current with no later version.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 4.1.9.2.2 only as '03/11/2026 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-a7a8f80a0cee093e2582c5ae"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.1.9.2.2 § 8 (same article, same version, archived text line 46358) lets a coordinator appointed for an installation marked B stay appointed for the whole when a change of the installation or of the classification list brings in an installation marked A for the first time. That is a derogation from the first-level qualification requirement of § 2 which the record states as mandatory for A installations, and it is missing from the exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add § 8 as an exception (or an EXCEPTION_TO record): where a change of the installation or of the classification list makes it include an A installation for the first time, the coordinator then appointed for the B installation may stay appointed for all installations subject to the coordinator duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-309ce473-54fe-4d31-bed2-7947dce8b964 states § 8 as an exception to the first-level rule: after a change or a list amendment first brings in an 'A' installation, the coordinator then appointed for a 'B' installation may stay appointed for the whole.",
+          "resolutionEvidence": ["p-2d73abee04813caf6198ec99"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation says the subparagraph on persons who performed the tasks before 4 July 1996 is cut off by soft hyphens. In the archived text (lines 46314 and 46332) the soft hyphens only pad the word 'milieucoördinator'; the sentence is complete: an employee who already performed the coordinator tasks before 4 July 1996 may be appointed and stay appointed for the installation where employed and similar ones, by way of derogation from the first and second subparagraphs. It is largely covered by the 3 November 2026 grandfathering already stated, but it is readable and should be stated or referenced, not called unreadable.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the limitation with the pre-4 July 1996 derogation in §§ 2 and 3 as an exception.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The soft-hyphen limitation is replaced: the 4 July 1996 sentence is quoted and stated as an exception in both successors.",
+          "resolutionEvidence": ["p-2b30b7ebfafc5426b5e5d3ed", "p-c6704cd39ea95572aaaae14e"]
+        },
+        {
+          "id": "f8",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f3] The grandfathering, the one-off three-year appointment and the deemed diploma are also stated as their own active records (lk-41ac5e29, lk-915bd6f3, lk-815113a0). Restating them here is acceptable as exceptions but they should be linked (EXCEPTION_TO) to keep one source of truth.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Reference the atomic exception records with relationships instead of, or as well as, restating them.",
+          "resolutionNote": "The successors no longer restate the grandfathering, one-off appointment and deemed diploma, and name the atomic records instead; the EXCEPTION_TO edges are on those unassigned records and still target the original (reported for follow-up).",
+          "resolutionEvidence": ["p-2b30b7ebfafc5426b5e5d3ed", "p-c6704cd39ea95572aaaae14e"]
+        },
+        {
+          "id": "f9",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f4] Currency: the article text was compared with the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) and is identical there. The 'not verified' limitation can be narrowed.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the 13 December 2026 Codex copy shows the same version from 3 November 2026.",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 4.1.9.2.2 only as '03/11/2026 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-a7a8f80a0cee093e2582c5ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b30b7ebfafc5426b5e5d3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6704cd39ea95572aaaae14e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7a8f80a0cee093e2582c5ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d73abee04813caf6198ec99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II annex 4.1.9.2.2 (fields of study) and the cited Higher Education Codex articles: not read; not claimed",
+        "Decree of the Flemish Government of 1 October 2026 and the Belgian Official Gazette texts: not archived; force rests on the Codex consolidations"
+      ],
+      "notes": "Split into two atomic successors (§ 2 first level, § 3 second level) with the 4 July 1996 and § 8 derogations; transitional derogations left to their atomic records. Typed edges to the original remain on three unassigned records: lk-41ac5e29, lk-915bd6f3, lk-815113a0 (EXCEPTION_TO).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-309ce473-54fe-4d31-bed2-7947dce8b964",
+        "lk-f3436093-692b-4ad6-bfbf-4178639e3b0e"
+      ]
+    },
+    {
+      "propositionId": "lk-e4f5b18a-6b0f-467b-bdd8-a75b78f63d09",
+      "inputSha256": "5b6a8863a9fe8a7debc7ba10383968dfe0c638c2220010f781a4cdedc56130ac",
+      "outputSha256": "09c9abf3dfd1267e9a200a92bf6ec7a0b14626897e70390565cc46d583561efb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-c8f172 f1] Article 5.16.3.3 §3 first paragraph point 4 requires evaluation of efficiency and sizing compared with the building cooling needs and, where applicable, optimization under average operating conditions. The record's condition describes the four Annex 5.16.8 inspection components and report, but omits this substantive assessment obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e11", "e12"],
+          "proposedCorrection": "Include the efficiency/sizing comparison and conditional average-condition optimization assessment explicitly, in addition to the annex inspection components.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328 states the efficiency and sizing assessment against the building's cooling needs and, where relevant, the optimisation under average operating conditions, in addition to the annex 5.16.8 elements.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-c8f172 f2] The building automation exemption is restricted to systems as described in article 11.1/1.2 of the Flemish Energy Decree. The structured exception refers to building automation and control systems generically; presence of arbitrary controls does not establish that the referenced statutory requirements are satisfied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Retain the exact cross-reference and require evidence of the referenced statutory criteria before applying the exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exemption c) in lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328 keeps the exact cross-reference to art. 11.1/1.2 of the Energy Decree of 8 May 2009 and says that it needs systems as described there, not any controls. The archived Energy Decree copy holds only the table-of-contents entry of art. 11.1/1.2, not its text, so its criteria stay unknown and the limitation says they must not be inferred.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins rules with different triggers and actors from art. 5.16.3.3, § 3, 4°: the five-yearly inspection of systems above 70 kW, the first inspection of a new system within twelve months of commissioning, and the handling of the inspection report (the operator sends a duplicate to the building owner; operator and building owner each keep it available for at least five years). The report duty binds a second actor (the building owner) and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) the inspection duty (every five years by a recognised airco energy expert; first inspection within twelve months after commissioning of a new system that brings the building above 70 kW), with the a)-c) exemptions and the equivalent-result rule, and (b) the report duty (minimum content, duplicate to the building owner, five-year availability by operator and owner).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328 (inspection duty, first inspection, content, exemptions and equivalent-result rule) and lk-0bb54cf8-5d59-4af6-a59a-f14e3d153ba5 (report content, duplicate to the building owner, five-year availability by operator and owner), with a DEPENDS_ON edge from the report record to the inspection record.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58", "p-f660237f78ba9688a5e91eb8"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] § 3, 4° also states that the inspection includes an assessment of the efficiency and sizing of the system compared with the building's cooling needs (and, where relevant, its ability to optimise performance under average conditions), and that the Flemish energy minister may supplement or amend annex 5.16.8; the record states only the annex elements.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the efficiency and sizing assessment to the inspection content and note the minister's power to amend annex 5.16.8.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328 adds the efficiency and sizing assessment and the energy minister's power to supplement or amend annex 5.16.8.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The Codex copies of 10 and 13 December 2026 list art. 5.16.3.3 as '(01/01/2026 - ...)' and annex 5.16.8 as '(01/01/2026 - ...)', with identical text; the currency limitation is stale.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record the verification against the Codex copies of 10 and 13 December 2026.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 5.16.3.3 and annex 5.16.8 only as '01/01/2026 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-f289fe1ffb5ee0adb958e3b1", "p-f660237f78ba9688a5e91eb8"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] § 3, 4° also says the inspection includes an assessment of the efficiency and sizing of the system compared with the cooling needs of the building and, where relevant, its ability to optimise performance under average operating conditions; the record lists only the annex 5.16.8 elements.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the efficiency and sizing assessment to the inspection content.",
+          "resolutionNote": "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328 adds the efficiency and sizing assessment to the inspection content.",
+          "resolutionEvidence": ["p-96c670cf8f08b43a3ea7fe58"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Currency: the article text was compared with the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) and is identical there. Annex 5.16.8 is also unchanged there.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Narrow the currency limitation.",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 5.16.3.3 and annex 5.16.8 only as '01/01/2026 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-f289fe1ffb5ee0adb958e3b1", "p-f660237f78ba9688a5e91eb8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Energy Decree of 8 May 2009 art. 11.1/1.2: only its table-of-contents entry is archived; its text is unknown",
+        "VLAREL art. 6, 1°, f): not read",
+        "Belgian Official Gazette texts: not read"
+      ],
+      "notes": "Split into the inspection duty and the report rules. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-9324ce56-5e2a-4f83-8c8d-3c3d4d46f328",
+        "lk-0bb54cf8-5d59-4af6-a59a-f14e3d153ba5"
+      ]
+    },
+    {
+      "propositionId": "lk-e6206e3f-adda-464a-9e9d-2ab0fa1ded1c",
+      "inputSha256": "407b38b23f9a265e0538975e01d90a3499ee71fc53f81e90fcabca90c1203776",
+      "outputSha256": "933d5a2d59be76aa54510bd7ca9469c2fea5babc685ad63bc6f0a9a7897cf7fe",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] § 1 (permitted tank types for tanks buried directly in the ground, with the expert-accepted alternative) and § 3 (top of the tank at least 0.50 m below ground level; loads above avoided or carried by a cover) are independently amendable requirements with different scope. § 3 is not limited to directly buried tanks: section 6.5.3 covers installations with underground tanks, and § 2 separately allows tanks placed in a pit (groeve), so § 3 also governs pit tanks. Presenting the depth and load rule as part of the directly-buried rule narrows it, which the record itself leaves unresolved in its limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 6.5.3.1 § 1 (directly buried tanks: permitted types and expert certificate, without prejudice to the decree of 27 March 1985) and (b) art. 6.5.3.1 § 3 (all underground tanks of section 6.5.3, buried directly or placed in a pit: depth at least 0.50 m and load rule). § 2 (pit tanks: § 1 types plus single-walled metal tanks) can be stated separately.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-9b773e05-63b1-445a-b206-d600bbd99c2e (§ 1, directly buried tanks: permitted types, expert-accepted alternative, water-catchment reservation) and lk-18d31b37-19af-41b4-af8e-3a54a04fbd28 (§ 3, depth and load rule). lk-18d31b37-19af-41b4-af8e-3a54a04fbd28 states that § 3 names no tank type and sits in section 6.5.3 on underground tanks after both § 1 and § 2, so on its wording it also covers pit tanks. § 2 itself was read and is not claimed by any active record.",
+          "resolutionEvidence": [
+            "p-130414d4b37045b82d239545",
+            "p-964d7cdaa6087cbe5e19ac4c",
+            "p-236d1a6e0ea211886920556c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-a f2] The article is worded in the passive and names no addressee; naming the installer or groundworks contractor as actor is an inference.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the owner/user of the private storage installation as the party bound and state that the installer is not named by the text.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Both successors name the owner or user of the private storage installation and say that the passive text names no addressee and no installer.",
+          "resolutionEvidence": [
+            "p-130414d4b37045b82d239545",
+            "p-236d1a6e0ea211886920556c",
+            "p-0f774482b41e248fe316019b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f3] The Codex copies of 10 and 13 December 2026 list art. 6.5.3.1 as '(01/01/2025 - ...)' with identical text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the currency limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 6.5.3.1, 6.5.1.1 and 6.5.7.1 only as '01/01/2025 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-130414d4b37045b82d239545", "p-ad2057b3fb29f367f1e29850"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independent rules of art. 6.5.3.1: § 1 (the tank types allowed for direct burial) and § 3 (top of the tank at least 0.50 m below ground level, loads above it avoided or carried by a cover). § 3 is not worded as limited to directly buried tanks and on its text also governs tanks placed in a pit under § 2, yet the title and action confine it to directly buried tanks. The two rules have different subjects and triggers and should be separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) § 1: permitted types for tanks buried directly in the ground, with the water-catchment reservation and the expert acceptance route; (b) § 3: depth and load rule for underground tanks of chapter 6.5 (directly buried and, on the wording, in a pit), stating the scope question as a limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-9b773e05-63b1-445a-b206-d600bbd99c2e (§ 1, directly buried tanks: permitted types, expert-accepted alternative, water-catchment reservation) and lk-18d31b37-19af-41b4-af8e-3a54a04fbd28 (§ 3, depth and load rule). lk-18d31b37-19af-41b4-af8e-3a54a04fbd28 states that § 3 names no tank type and sits in section 6.5.3 on underground tanks after both § 1 and § 2, so on its wording it also covers pit tanks. § 2 itself was read and is not claimed by any active record.",
+          "resolutionEvidence": [
+            "p-130414d4b37045b82d239545",
+            "p-964d7cdaa6087cbe5e19ac4c",
+            "p-236d1a6e0ea211886920556c"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 6.5.7.1 (same chapter) exempts existing tanks, first filled before 1 August 1995, from the chapter's construction and installation rules, while a replacement tank must comply. It is mentioned only in the limitations; it belongs in the exceptions of each successor, linked to the active record lk-48513488.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 6.5.7.1 exemption as an exception with an EXCEPTION_TO link to lk-48513488.",
+          "resolutionNote": "Both successors state the art. 6.5.7.1 exemption for tanks first filled before 1 August 1995 (and the replacement rule) as an exception, quoted, with a cross-reference to lk-48513488-4ec0-419b-862a-f3289e0ec0b7. No EXCEPTION_TO edge was added: such an edge belongs on lk-48513488 (the exception), which is not assigned to this session.",
+          "resolutionEvidence": ["p-ad2057b3fb29f367f1e29850"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f3] Currency: the article text was compared with the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) and is identical there. Art. 6.5.1.1 (chapter scope) is also unchanged.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Narrow the currency limitation.",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 6.5.3.1, 6.5.1.1 and 6.5.7.1 only as '01/01/2025 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-130414d4b37045b82d239545", "p-ad2057b3fb29f367f1e29850"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-130414d4b37045b82d239545",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-236d1a6e0ea211886920556c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cc892f45fc83f89f3ac4353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964d7cdaa6087cbe5e19ac4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-193d6f52d441ab3732c3f8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of the Flemish Government of 27 March 1985 on water-catchment areas and protection zones: not archived; its restrictions stay unknown",
+        "Belgian Official Gazette texts: not read"
+      ],
+      "notes": "Split into § 1 and § 3. The GPT-6.2 review (chatgpt-20261221-lr7c-c8f172) was BLOCKED (superseded): its points are handled: § 3 scope resolved on the wording, art. 6.5.7.1 stated as an exception, and the decree of 27 March 1985 stays unknown because it is not archived. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-9b773e05-63b1-445a-b206-d600bbd99c2e",
+        "lk-18d31b37-19af-41b4-af8e-3a54a04fbd28"
+      ]
+    },
+    {
+      "propositionId": "lk-e6905fb2-d89c-4a1a-b4aa-d77281c0dc05",
+      "inputSha256": "d79cdcffeee152dbca73564b183ee9eb05028ab8a20ec07561a42a24cd378957",
+      "outputSha256": "61d780d994789c3cd51005cfb19bd8bdcb9d7301463ab2784703d794f1467960",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.2.2.4.1 (acceptance: solid waste may be processed in the installation only if the environmental permit expressly says so) is a separate article with its own trigger and consequence. The floor derogation of art. 5.2.2.4.2 § 3 contains no such condition, so listing the permit mention as a condition of the derogation joins two rules and misstates the logic of § 3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Limit the record to art. 5.2.2.4.2 § 3 (inert waste and non-tar asphalt are stored and treated on a hardened, non-liquid-tight ground, by way of derogation from the liquid-tight floor of §§ 1-2) and state art. 5.2.2.4.1 in its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916 (art. 5.2.2.4.1, processing where the permit expressly mentions it) and lk-8a43fc16-c66d-4ad0-bc22-21375e40fad0 (art. 5.2.2.4.2 § 3 floor derogation for inert waste and non-tar asphalt), which no longer carries the permit-mention condition; § 3 itself contains none.",
+          "resolutionEvidence": ["p-992db88cff6442d32d8578d1", "p-0f950b68798d1248e52b8b98"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The Codex copies of 10 and 13 December 2026 list art. 5.2.2.4.1 and 5.2.2.4.2 as '(01/10/2019 - ...)' with identical text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the currency limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 5.2.2.4.1 and 5.2.2.4.2 only as '01/10/2019 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-992db88cff6442d32d8578d1", "p-0f950b68798d1248e52b8b98"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins art. 5.2.2.4.1 (solid waste may be processed in the installation if the environmental permit expressly says so) with art. 5.2.2.4.2 § 3 (inert waste and non-tar asphalt are stored and treated on a hardened ground that need not be liquid-tight) and presents the first as a condition of the second. The text does not make the floor derogation depend on the permit mentioning processing: § 3 applies to all storage and treatment of inert waste and non-tar asphalt in the installation. The Boolean link is wrong and the two rules are independent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) art. 5.2.2.4.1: processing of solid waste only where the permit expressly mentions it; (b) art. 5.2.2.4.2 § 3: exception to §§ 1-2 for inert waste and non-tar asphalt, with no permit-mention condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916 (art. 5.2.2.4.1, processing where the permit expressly mentions it) and lk-8a43fc16-c66d-4ad0-bc22-21375e40fad0 (art. 5.2.2.4.2 § 3 floor derogation for inert waste and non-tar asphalt), which no longer carries the permit-mention condition; § 3 itself contains none.",
+          "resolutionEvidence": ["p-992db88cff6442d32d8578d1", "p-0f950b68798d1248e52b8b98"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Currency: the article text was compared with the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) and is identical there.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Narrow the currency limitation.",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 5.2.2.4.1 and 5.2.2.4.2 only as '01/10/2019 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-992db88cff6442d32d8578d1", "p-0f950b68798d1248e52b8b98"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-992db88cff6442d32d8578d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f950b68798d1248e52b8b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a0550df67653b66af3af60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2625dfa722af8f3bfa04aedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04dafe22e5658c84e9462a04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Definitions of inert waste and tar-containing asphalt (VLAREMA): not checked",
+        "Belgian Official Gazette texts: not read"
+      ],
+      "notes": "Split into art. 5.2.2.4.1 and art. 5.2.2.4.2 § 3. The GPT-6.2 review (chatgpt-20261221-lr7c-c8f172) was BLOCKED (superseded): art. 5.2.2.4.2 §§ 1-7 and subsection 5.2.2.4bis (arts. 5.2.2.4bis.1-10) were read; § 1 and § 2 are quoted as the rules § 3 derogates from, and 5.2.2.4bis is named as a separate regime whose relation to 5.2.2.4 is not established. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3e85a7a4-ba4d-47fc-a1fd-0d332d501916",
+        "lk-8a43fc16-c66d-4ad0-bc22-21375e40fad0"
+      ]
+    },
+    {
+      "propositionId": "lk-e84218fd-1ad5-4e0c-b849-c68abbac078a",
+      "inputSha256": "53d1173a7492de42e78623ef1a6f76259e6521ac000711c2ec3ed2749153c9a4",
+      "outputSha256": "f7332d88e6253e7731db72027335fd1b04cdf4018935025bd679bf4a2c82adbf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-c8f172 f1] Article 5.32.8.2.2.1 literally specifies 'zwembad', although its placement and neighboring articles concern hot whirlpools. Article 5.32.8.2.1.2 §2 separately specifies shallow-area slip resistance, while article 5.32.8.3.1 explicitly names immersion baths. The limitations preserve both interpretations, but the title/action still presents the hot-whirlpool obligation as a single usable rule.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Keep the immersion-bath rule distinct; quarantine the ambiguous whirlpool/pool interpretation for human review and authoritative text verification. Do not infer either a universal whole-pool requirement or an exemption.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The immersion-bath rule is now its own record (lk-95cded9e-65db-4a51-8f62-f79fcce67055). lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee states art. 5.32.8.2.2.1 alone, with a title that gives the literal text and says the hot-whirlpool or swimming-pool reading is unresolved; its limitation keeps both readings, says no authentic Gazette text, corrigendum or interpretation was read, and that Flie must not apply either reading or infer an exemption until a human decides. Whether 'zwembad' is a drafting slip cannot be settled from the archived text, so it remains a human decision.",
+          "resolutionEvidence": ["p-d6462a4e2b1c2cccaa5a5bd2", "p-917f0bf88871c6f74453c16e"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two articles in different subsections for different installation types: art. 5.32.8.2.2.1 (subsection 5.32.8.2.2, hot whirlpools, whose text says 'zwembad') and art. 5.32.8.3.1 (subsection 5.32.8.3, immersion and plunge baths; the article names only 'dompelbad'). Each is independently amendable and has its own trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into one record per article: (a) art. 5.32.8.2.2.1 with the hot-whirlpool/'zwembad' ambiguity kept as an open interpretation for human decision, and (b) art. 5.32.8.3.1 for immersion baths permitted or acknowledged after 1 October 2019.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee (art. 5.32.8.2.2.1, hot-whirlpool subsection, 'zwembad' ambiguity kept open for human decision) and lk-95cded9e-65db-4a51-8f62-f79fcce67055 (art. 5.32.8.3.1, immersion baths permitted or acknowledged after 1 October 2019).",
+          "resolutionEvidence": ["p-d6462a4e2b1c2cccaa5a5bd2", "p-917f0bf88871c6f74453c16e"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The slip-resistance rule for swimming pools, therapy baths and natural pools in art. 5.32.8.2.1.2 § 2 is a different rule (stated in lk-19189dfb-c7fd-4f1e-a975-84746416710a), not a condition of these articles.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move it to the limitations or a relationship note.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The swimming-pool rule of art. 5.32.8.2.1.2 § 2 is no longer a condition; it is mentioned in the limitation of the whirlpool successor with a reference to lk-19189dfb-c7fd-4f1e-a975-84746416710a.",
+          "resolutionEvidence": ["p-d6462a4e2b1c2cccaa5a5bd2"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-a f3] The Codex copies of 10 and 13 December 2026 list both articles as '(01/10/2019 - ...)' and art. 5.32.8.1.1 as '(09/03/2024 - ...)', with identical text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record the verification.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists arts. 5.32.8.2.2.1 and 5.32.8.3.1 as '01/10/2019 - ...' and art. 5.32.8.1.1 as '09/03/2024 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": [
+            "p-d6462a4e2b1c2cccaa5a5bd2",
+            "p-917f0bf88871c6f74453c16e",
+            "p-324cd789d45b6f698ef64d1a"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The third condition states the swimming-pool rule of art. 5.32.8.2.1.2 § 2, which is another rule stated in the active record lk-19189dfb; it is context, not a condition of this rule. The two articles (hot whirlpools, immersion baths) carry the same one-sentence rule, so keeping them together is tolerable.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move the swimming-pool rule to the limitations with a reference to lk-19189dfb.",
+          "resolutionNote": "The swimming-pool rule of art. 5.32.8.2.1.2 § 2 is no longer a condition; it is mentioned in the limitation of the whirlpool successor with a reference to lk-19189dfb-c7fd-4f1e-a975-84746416710a.",
+          "resolutionEvidence": ["p-d6462a4e2b1c2cccaa5a5bd2"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f2] Arts. 5.32.8.1.1, 5.32.8.2.2.1 and 5.32.8.3.1 are identical in the Codex copy of 13 December 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record the 13 December 2026 comparison.",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists arts. 5.32.8.2.2.1 and 5.32.8.3.1 as '01/10/2019 - ...' and art. 5.32.8.1.1 as '09/03/2024 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": [
+            "p-d6462a4e2b1c2cccaa5a5bd2",
+            "p-917f0bf88871c6f74453c16e",
+            "p-324cd789d45b6f698ef64d1a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324cd789d45b6f698ef64d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-917f0bf88871c6f74453c16e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text, any corrigendum and any interpretation of 'zwembad' in art. 5.32.8.2.2.1: not available"
+      ],
+      "notes": "Split by article; the 'zwembad' ambiguity is kept open for human decision. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+        "lk-95cded9e-65db-4a51-8f62-f79fcce67055"
+      ]
+    },
+    {
+      "propositionId": "lk-ef7779ee-54ba-43bc-9d7b-71ab67dc9d42",
+      "inputSha256": "0552d1bc0d8c837fc0ea14e45530184525eb7e4b55a9119d8cca8ca12e27cc7c",
+      "outputSha256": "6516f9d14c7341ad1ca86ef80ae14d5f4244b62c6d932afa385e4bf5f2ad65e1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins art. 5.6.1.3.2 (tanks built to annex 5.17.2), six independently amendable paragraphs of art. 5.6.1.3.6 with distinct thresholds and triggers (§ 1 expert supervision from 10,000 l and certificate for class 1 or 2; § 2 support and stability study from 50,000 l; § 3 bund resistance and tightness; § 4 earthen dams; § 5 pipe passages; § 6 escape ladders above 30 m), the content of annex 5.17.2 point 1 and the manhole rule (annex point 1 is already stated in lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50), and the rubric 6.4 and 17.3.2.1.1 classification (already stated in lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 and lk-220d70e6-d147-496a-839b-95f0be4b5c32).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split by article and paragraph of art. 5.6.1.3.2 and 5.6.1.3.6; replace the annex 5.17.2 and classification content by DEPENDS_ON edges to the existing records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into seven records: lk-7c116ee8-0535-4e52-ac77-f2994619d011 (art. 5.6.1.3.2) and one per paragraph of art. 5.6.1.3.6 (lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f, lk-fad4db37-a539-403d-b13a-65f742923bd3, lk-2a894660-847c-4cfe-8a49-cebc8a0efa99, lk-22ddbc40-4f2d-419d-809f-a4e0c8085988, lk-b2ee843e-4329-4339-8ce2-262e465bca76, lk-a9f72c59-4474-41b8-b682-dc5b8f922080). The annex 5.17.2 content is replaced by a DEPENDS_ON edge from lk-7c116ee8-0535-4e52-ac77-f2994619d011 to lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50, and the rubric 6.4 and 17.3.2.1.1 rows by a DEPENDS_ON edge to lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 and a reference to lk-220d70e6-d147-496a-839b-95f0be4b5c32.",
+          "resolutionEvidence": [
+            "p-406a8c8321bf296eb0375225",
+            "p-e883cf182650ba895a87cf23",
+            "p-d14bc45906dd7746318d0fe8",
+            "p-d26ecd875ff5f64e32748647",
+            "p-0fe4741f6beef2e9033e15ad",
+            "p-33ad535767c2693419686cef",
+            "p-b4b858bd3d792b75befebdbd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f2] Omitted from § 3 and § 4: the floor is laid so that spread of leaked liquids stays minimal and they are easily removed; for earthen dams the floor may be made of the same materials.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add these sentences to the successor records for §§ 3 and 4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99 (§ 3) states that the floor is laid so that the spread of leaked liquids stays minimal and they are easily removed; lk-22ddbc40-4f2d-419d-809f-a4e0c8085988 (§ 4) states that the floor may be made of the same materials as the earthen dams.",
+          "resolutionEvidence": ["p-d26ecd875ff5f64e32748647", "p-0fe4741f6beef2e9033e15ad"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f3] Transitional rules naming art. 5.6.1.3.6 are only partly reflected: besides art. 3.2.3.3 (§§ 3-6 from 1 June 2018 for existing storage), art. 5.6.1.3.17 § 6 (existing tanks not in a tank park by 1 January 2003) and art. 5.6.1.3.18 § 4 (tanks newly classified on 1 June 2015, not in a tank park, by 1 June 2020) also refer to it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention these transitional articles in the successors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor of art. 5.6.1.3.6 (lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f, lk-fad4db37-a539-403d-b13a-65f742923bd3, lk-2a894660-847c-4cfe-8a49-cebc8a0efa99, lk-22ddbc40-4f2d-419d-809f-a4e0c8085988, lk-b2ee843e-4329-4339-8ce2-262e465bca76, lk-a9f72c59-4474-41b8-b682-dc5b8f922080) states as exceptions art. 5.6.1.3.17 §§ 1, 2, 5 and 6 (existing tanks: construction rules for tanks, pipes and filling point excluded; tanks outside a tank park bound by art. 5.6.1.3.6 from 1 January 2003; replacement rule) and art. 5.6.1.3.18 §§ 1, 2 and 4 (tanks first classified on 1 June 2015: construction rules including the bund excluded; tanks outside a tank park bound by art. 5.6.1.3.6 by 1 June 2020 unless the permit says otherwise; replacement rule), quoted; lk-7c116ee8-0535-4e52-ac77-f2994619d011 (art. 5.6.1.3.2) states the parts that concern tank construction. The successors for §§ 3 to 6 also state art. 3.2.3.3 (§§ 3-6 from 1 June 2018 for existing storage). Art. 5.6.1.3.17 § 4 and art. 5.6.1.3.18 § 7 were read and are named as not claimed.",
+          "resolutionEvidence": [
+            "p-e1961126c2102ffaadb4764c",
+            "p-030301d4f9e9ab5b88e93c49",
+            "p-0ff62a3fd331e5eebcc43b26",
+            "p-506eade7d1273ebd5b0ea34a",
+            "p-893ab63fd4143c759914c6dc"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins art. 5.6.1.3.2 (tanks built to annex 5.17.2) and all six paragraphs of art. 5.6.1.3.6 (expert supervision and certificate for bund and foundation from 10,000 l; support and stability study from 50,000 l; liquid-tight bund; earthen dams; pipe penetrations; escape ladders), plus annex 5.17.2 content and the rubric 6.4/17.3 classification. These are independently applicable and amendable rules with different thresholds and transitional dates (art. 3.2.3.3 applies §§ 3-6 to existing storage only from 1 June 2018).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e8", "e9", "e10"],
+          "proposedCorrection": "Split at least into: art. 5.6.1.3.2; § 1 (expert supervision and certificate); § 2 (support and stability study); § 3 (bund tightness and strength); § 4 (earthen dams); §§ 5-6 (pipe penetrations, escape ladders, or separately). Keep classification as a scope limitation referring to lk-894d0923 and lk-220d70e6.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into seven records: lk-7c116ee8-0535-4e52-ac77-f2994619d011 (art. 5.6.1.3.2) and one per paragraph of art. 5.6.1.3.6 (lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f, lk-fad4db37-a539-403d-b13a-65f742923bd3, lk-2a894660-847c-4cfe-8a49-cebc8a0efa99, lk-22ddbc40-4f2d-419d-809f-a4e0c8085988, lk-b2ee843e-4329-4339-8ce2-262e465bca76, lk-a9f72c59-4474-41b8-b682-dc5b8f922080). The annex 5.17.2 content is replaced by a DEPENDS_ON edge from lk-7c116ee8-0535-4e52-ac77-f2994619d011 to lk-3838cabb-89b5-4db1-84d9-0f97d9e12e50, and the rubric 6.4 and 17.3.2.1.1 rows by a DEPENDS_ON edge to lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 and a reference to lk-220d70e6-d147-496a-839b-95f0be4b5c32.",
+          "resolutionEvidence": [
+            "p-406a8c8321bf296eb0375225",
+            "p-e883cf182650ba895a87cf23",
+            "p-d14bc45906dd7746318d0fe8",
+            "p-d26ecd875ff5f64e32748647",
+            "p-0fe4741f6beef2e9033e15ad",
+            "p-33ad535767c2693419686cef",
+            "p-b4b858bd3d792b75befebdbd"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] Section 5.6.1 itself excludes the construction and installation rules for existing tanks (art. 5.6.1.3.17 § 2: tanks permitted on 1 January 1993, in use on 1 September 1991 unclassified, or notified before 1 July 1993) and, for tanks first classified under rubric 6.4 on 1 June 2015, the construction and installation rules for tanks, pipes and bund (art. 5.6.1.3.18 § 1, with § 4 requiring art. 5.6.1.3.6 by 1 June 2020 for tanks outside a tank park, and § 7). Neither is stated; only art. 3.2.3.3 is mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add these exceptions and transitional rules to each successor that states a construction rule (or link EXCEPTION_TO records), with the replacement rule of art. 5.6.1.3.17 § 5 and 5.6.1.3.18 § 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor of art. 5.6.1.3.6 (lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f, lk-fad4db37-a539-403d-b13a-65f742923bd3, lk-2a894660-847c-4cfe-8a49-cebc8a0efa99, lk-22ddbc40-4f2d-419d-809f-a4e0c8085988, lk-b2ee843e-4329-4339-8ce2-262e465bca76, lk-a9f72c59-4474-41b8-b682-dc5b8f922080) states as exceptions art. 5.6.1.3.17 §§ 1, 2, 5 and 6 (existing tanks: construction rules for tanks, pipes and filling point excluded; tanks outside a tank park bound by art. 5.6.1.3.6 from 1 January 2003; replacement rule) and art. 5.6.1.3.18 §§ 1, 2 and 4 (tanks first classified on 1 June 2015: construction rules including the bund excluded; tanks outside a tank park bound by art. 5.6.1.3.6 by 1 June 2020 unless the permit says otherwise; replacement rule), quoted; lk-7c116ee8-0535-4e52-ac77-f2994619d011 (art. 5.6.1.3.2) states the parts that concern tank construction. The successors for §§ 3 to 6 also state art. 3.2.3.3 (§§ 3-6 from 1 June 2018 for existing storage). Art. 5.6.1.3.17 § 4 and art. 5.6.1.3.18 § 7 were read and are named as not claimed. The text of art. 5.6.1.3.17 § 2 does not name the bund or foundation; the successors say so rather than inferring that existing tanks in a tank park are exempt.",
+          "resolutionEvidence": [
+            "p-e1961126c2102ffaadb4764c",
+            "p-030301d4f9e9ab5b88e93c49",
+            "p-0ff62a3fd331e5eebcc43b26",
+            "p-506eade7d1273ebd5b0ea34a"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f3] Arts. 5.6.1.3.2 and 5.6.1.3.6 are identical in the Codex copy of 13 December 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record the 13 December 2026 comparison.",
+          "resolutionNote": "The archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists arts. 5.6.1.3.2 and 5.6.1.3.6 as '01/06/2015 - ...', art. 5.6.1.3.17 as '01/10/2019 - ...' and art. 5.6.1.3.18 as '23/02/2017 - ...' with no other version, and its text is the same as flemish-vlarem-ii-1995 (compared with soft hyphens disregarded); each successor's force limitation says so and that the Gazette texts were not read. The 10 December 2026 copy was not compared by this session.",
+          "resolutionEvidence": ["p-406a8c8321bf296eb0375225", "p-e883cf182650ba895a87cf23"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-lr7c-20261221-ctx-7a2c91 f1] Article 5.6.1.3.6 paragraph 3 also requires the floor to be designed to minimise spread of leaked liquid and facilitate removal. The proposition summarises the bund construction obligations but omits that performance requirement. The thresholds in paragraphs 1 and 2 refer specifically to individual water capacity, not generic storage capacity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Include the floor performance condition and explicitly identify individual water capacity in both expert-supervision and stability-study thresholds; preserve separately stated scope and exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99 states the floor performance requirement of § 3; lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f and lk-fad4db37-a539-403d-b13a-65f742923bd3 state the thresholds as an individual water capacity ('individueel waterinhoudsvermogen') of 10,000 l and 50,000 l. Scope and exceptions are kept in separate records or stated as exceptions.",
+          "resolutionEvidence": [
+            "p-e883cf182650ba895a87cf23",
+            "p-d14bc45906dd7746318d0fe8",
+            "p-d26ecd875ff5f64e32748647"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-406a8c8321bf296eb0375225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bc45906dd7746318d0fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d26ecd875ff5f64e32748647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fe4741f6beef2e9033e15ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33ad535767c2693419686cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b858bd3d792b75befebdbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 5.17.2 beyond the quotations of lk-3838cabb (example drawings not archived)",
+        "Belgian Official Gazette texts: not read"
+      ],
+      "notes": "Split into seven atomic successors; classification and annex content replaced by DEPENDS_ON edges; transitional rules added. No other record has a typed edge to the original.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-7c116ee8-0535-4e52-ac77-f2994619d011",
+        "lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f",
+        "lk-fad4db37-a539-403d-b13a-65f742923bd3",
+        "lk-2a894660-847c-4cfe-8a49-cebc8a0efa99",
+        "lk-22ddbc40-4f2d-419d-809f-a4e0c8085988",
+        "lk-b2ee843e-4329-4339-8ce2-262e465bca76",
+        "lk-a9f72c59-4474-41b8-b682-dc5b8f922080"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9772 propositions (worktree at main 4d9d48529667 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9772 records, 3996 edges: 0 error(s), 40 warning(s), 0 dependency cycle(s), 39 unresolved dependenc(ies); register {'errors': 0, 'warnings': 1}; new warnings only DEPENDENCY_ON_INACTIVE for the EXCEPTION_TO edges of unassigned lk-41ac5e29, lk-915bd6f3 and lk-815113a0 to the split original lk-e3229298"
+    },
+    {
+      "command": "validate.proposition fr-c82a735a-061f-47bf-8628-6a75e45d8914 and validate.history fr-6bd8e12f-614f-4e63-a9a4-b27513f15a34",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 23 records at main cd1e933ff922 (expectedDigests matched, 0 errors; INFO DIFFERS_FROM_MAIN and NEW_RECORD; WARNING IMPROVEMENT_CHAIN_REQUIRED for the 6 assigned records); 17 new successor records"
+    }
+  ]
+}

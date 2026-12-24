@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a5663e1e-d5b6-4cff-9dea-b06e870511a7",
   "kind": "obligation",
   "title": "Information on newly constructed buildings for VAT (royal decree no. 58 of 28 May 2019, art. 2): the owner communicates the information requested under art. 1 electronically, unless the owner or its agent lacks the IT means or the online application is not yet available; in that case the owner uses the administration's form, sent to the VAT service where the building is located",
@@ -75,6 +75,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "valeur ajoutée dans le ressort duquel le bâtiment se situe."
+    },
+    {
+      "id": "e8",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-2fe66730fd0af7b74db8cb88",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(Le texte de l’AR n° 58, article 2, est inséré à partir du 30.06.2019"
     }
   ],
   "actor": {
@@ -110,14 +120,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "712d47d4558930d2c27483ebb623363ac7aab3dd4b9c546339c3c1faf1d1a906",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read royal decree no. 58 art. 2 and its heading; electronic communication, the two exemptions and the paper form are quoted as written; the duty is the owner's, so it concerns a company that owns a new building or whose client asks it for the invoiced works. Not legal advice."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-06-30",
+      "evidenceIds": ["e8"],
+      "note": "Art. 2 of royal decree no. 58 applies from 30 June 2019. The date is the publisher's own note in the FisconetPlus collection (unofficial, updated to the royal decree of 14 February 2026). An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

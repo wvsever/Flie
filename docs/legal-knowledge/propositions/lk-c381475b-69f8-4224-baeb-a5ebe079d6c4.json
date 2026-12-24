@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c381475b-69f8-4224-baeb-a5ebe079d6c4",
   "kind": "threshold",
   "title": "The standard Belgian VAT rate is 21%; by way of exception the reduced rates are 6% for goods and services in table A, 12% for table B and 0% for table C of the annex; the 6% rate may not be applied to table A services that are an accessory part of a complex contract mainly covering other services (royal decree no. 20, art. 1)",
@@ -55,6 +55,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "0 pct. voor de goederen en diensten opgenomen in tabel C van de bijlage bij dit besluit."
+    },
+    {
+      "id": "e6",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "sourceSha256": "dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc",
+      "passageId": "p-d3948dc55d5b40e7c952b5cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "werd aangevuld met de bepaling onder c), met ingang van 01.04.2019 (Art. 2, KB 13.04.2019, B.S. 26.04.2019, pg. 40552)"
     }
   ],
   "actor": {
@@ -93,14 +103,18 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "aae456390c9fe23d5f48884f92bcea2e6fd17596a0adad2c00b9821b984fd27e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 1 of royal decree no. 20 in the saved coordination gives 21 per cent as the normal rate and 6, 12 and 0 per cent for tables A, B and C, with the limit for accessory services in a complex contract; it applies to every company that invoices with VAT."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-04-01",
+      "evidenceIds": ["e6"],
+      "note": "Latest start among the parts used: art. 1 c) of royal decree no. 20, the 0% rate, was added by the royal decree of 13 April 2019 with effect from 1 April 2019. The rates of 21%, 12% and 6% are older. The source is the unofficial FisconetPlus coordination."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
