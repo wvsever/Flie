@@ -1,0 +1,348 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T09:27:29Z",
+  "executorCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "requestCommit": "f4c380a1ea6387b47f7927c00f52d83abc21b5c0",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1557491631,
+   "processPeakRssBytes": 779620352,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1557491682,
+   "waitedChildCpuNanoseconds": 1866908000,
+   "waitedChildPeakRssBytes": 779620352
+  },
+  "runAttempt": "1",
+  "runId": "51555233474",
+  "startedAt": "2026-12-24T09:27:25Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-efce0952-fec5-4063-8c74-0debfe633b34",
+ "requestSha256": "5ab1b6e2f512586553433e3907d416f8579bf907f631bc83aac7bc31e5b70cc4",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "d196e6282d43c3f936ba6ad6f5bda39d7719060229268ce4948fb49236caecbe",
+   "digestVersion": "2",
+   "executorCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+   "mainCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+   "propositionDigests": {
+    "lk-85725166-d918-4cf5-b130-1879661daa97": "18f4bb0b0b5022b16e4303bd9b154eab9f6c25d8cba3862b230d3f5971133f90",
+    "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37": "17d583629e4e1e24ae32e3bfe7c73bc06105bdd1e9f2c3f500884e4bb43443fb",
+    "lk-c22859ae-a81d-499a-98d7-278a0f046960": "5e1b7ef7d4f06d5571cf1994a87f75419ed3ae17d08305b8470b617e7d0437ec"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "8026745e0b9dc6c2a1163e91d99cbd3b5ccda7a0ef04742359a7711d6245e723",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f501d48a6136bcb07b9016d2f4718e30d1bb99a8fb1262b70707d86595eef5ab",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f501d48a6136; this record has 17d583629e4e",
+      "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "17d583629e4e1e24ae32e3bfe7c73bc06105bdd1e9f2c3f500884e4bb43443fb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4acd3ff82dcc79a686f5f91f",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+    "valid": true
+   },
+   {
+    "currentDigest": "a6426fc8d735b0e6988e6d9bc763ede81d1f3564fb8076fa0e51306afb1eec62",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a6426fc8d735; this record has 18f4bb0b0b50",
+      "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "18f4bb0b0b5022b16e4303bd9b154eab9f6c25d8cba3862b230d3f5971133f90",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-dec522fca0e66c93a5707fad",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-6046419608ca4a7175ee8239",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-91d486a8f2424b81759715ab",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-fbed6e0233fbbd314169feed",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-96e6aad92c96d0198f0095d5",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-646a3be8246e447e1298a380",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-3a08cf6df33510f06aa11d66",
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+    "valid": true
+   },
+   {
+    "currentDigest": "dc5112d8ae8d71a8201a8e5799fd5de8382ce8bf05a9f20f240f9ddf02443fad",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest dc5112d8ae8d; this record has 5e1b7ef7d4f0",
+      "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5e1b7ef7d4f06d5571cf1994a87f75419ed3ae17d08305b8470b617e7d0437ec",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e6700de650fb39b7273ac7e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d13d23dfb8956ebdd57e2157",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-89d8ac88c232e05d48a5d32e",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-118839aca43a2b1cecc96324",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-118839aca43a2b1cecc96324",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-9ed12691025f1ef4842e925e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-10523f7b748b47e05a62ce8e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-091f2ff427eb51c8ffb3598b",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-e6700de650fb39b7273ac7e5",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3c0b92def43f006596ace872",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-0cec444a09157796a2c4b234",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-0cec444a09157796a2c4b234",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b601f9541df3cbfb722e0b31",
+      "sourceId": "unemployment-royal-decree-1991",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 3,
+   "valid": 3
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
