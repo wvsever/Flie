@@ -3132,6 +3132,10 @@ async function companyChoices(): Promise<{
     regionalFlemishWaste: true,
     regionalWalloonWaste: true,
     regionalFinds: true,
+    regionalFlemishAsbestos: true,
+    regionalFlemishDischarge: true,
+    regionalBrusselsHours: true,
+    regionalBrusselsDewatering: true,
     regionalEnergyPapers: true,
     // The size the advance on a public contract follows (BC81, ADR 0157); unknown at first.
     companySize: 'small',

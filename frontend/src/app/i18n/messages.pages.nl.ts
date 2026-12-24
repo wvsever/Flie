@@ -4995,6 +4995,78 @@ export const pagesNl: PageMessages = {
     'Voor die ingedeelde opslag: een leesbaar bord aan de ingang, een aangewezen verantwoordelijke, een werkplan, en een register of de verzamelde bonnen, bewaard tot minstens drie jaar na het einde van de werf.',
   'siteWaste.wallonia.source':
     'Waals decreet van 9 maart 2023 over afval en besluit van de Waalse regering van 27 mei 2004 over opslag op de werf (officieuze coördinatie), gelezen in de tekst die voor Flie is bewaard. Een selectie: vanaf welke hoeveelheid opslag ingedeeld is en de gedetailleerde sorteerregels zijn niet gelezen. Niet gevalideerd door een specialist.',
+  'siteRules.office': 'Wat het kantoor regelt',
+  'siteAsbestosFlanders.title': 'Asbest verwijderen (Vlaanderen)',
+  'siteAsbestosFlanders.release':
+    'Er mogen geen asbestvezels of asbeststof vrijkomen terwijl u het afval vervoert, laadt of lost. Verpak het of dek het af.',
+  'siteAsbestosFlanders.method':
+    'Maak het materiaal eerst nat of fixeer het. Neem de stukken één voor één weg, liefst met de hand en met handgereedschap, en alleen als het niet anders kan met traagdraaiend gereedschap. Gooi of breek ze niet, en bewaar ze in een gesloten verpakking. Draag een stofmasker P3 of een gelijkwaardig masker. Er mogen geen minderjarigen bij zijn.',
+  'siteAsbestosFlanders.tools':
+    'Gebruik op asbest nooit snel gereedschap zoals schuurschijven, slijpmachines of boormachines, en ook geen hogedrukreiniger of luchtcompressor.',
+  'siteAsbestosFlanders.apart': 'Bewaar asbest apart en meng het nooit met ander sloopafval.',
+  'siteAsbestosFlanders.who':
+    'Zonder gespecialiseerd bedrijf mag u alleen verwijderen wat met eenvoudige handelingen loskomt, zoals losschroeven: hechtgebonden asbest dat niet beschadigd is of geen losse vezels toont; beschadigd hechtgebonden asbest in een buitentoepassing, zonder derden in de buurt; en koorden, dichtingen, pakkingen en remvoeringen. De toestand van hechtgebonden asbest mag bij het verwijderen niet veranderen. Al de rest doet een gespecialiseerd bedrijf.',
+  'siteAsbestosFlanders.federal':
+    'De federale regels over de veiligheid van werknemers, zoals de inventaris, de melding en de opleiding, gelden ook. Ze kunnen strenger zijn.',
+  'siteAsbestosFlanders.source':
+    'VLAREM II, art. 6.4.0.1, zoals gelezen op 24 december 2026. De regels voor asbestafval en de asbestinventaris staan hier niet. Niet gevalideerd door een specialist. Flie meldt niets en legt geen werk stil.',
+  'siteDischarge.title': 'Opgepompt grondwater lozen (Vlaanderen)',
+  'siteDischarge.order':
+    'Loos alleen wat u niet minder kunt oppompen, niet weer in de grond kunt brengen en niet kunt gebruiken. Oppervlaktewater of een regenwaterafvoer gaat voor op de riolering.',
+  'siteDischarge.surface':
+    'In oppervlaktewater of een regenwaterafvoer: een pH van 6,5 tot 9, of de natuurlijke pH van het grondwater, hoogstens 60 mg/l zwevende stoffen en een BZV van hoogstens 25 mg/l. Een ingedeelde lozing bevat ook hoogstens 0,5 ml/l bezinkbare stoffen, 5 mg/l oliën en gelijkaardige stoffen en 3 mg/l detergenten. De vergunning kan andere waarden opleggen.',
+  'siteDischarge.sewer':
+    'Ingedeeld, in een openbare riolering met een zuiveringsinstallatie: een pH van 6 tot 9,5, hoogstens 1 g/l zwevende stoffen en 0,5 g/l vet en olie, en niets dat rioolpersoneel in gevaar brengt, leidingen verstopt of beschadigt, of pompen en zuivering stoort.',
+  'siteDischarge.flow':
+    'Meer dan 10 m³ per uur mag alleen in een openbare riolering met een zuiveringsinstallatie nadat de exploitant daarvan uitdrukkelijk akkoord ging.',
+  'siteDischarge.measure':
+    'Bij een ingedeelde lozing worden het volume en de kwaliteit van het water gemeten.',
+  'siteDischarge.class':
+    'Lozen heeft een eigen klasse naast het oppompen zelf (rubriek 3.8). Of er een melding of vergunning nodig is, hangt onder meer af van gevaarlijke stoffen, het volume per dag en de duur.',
+  'siteDischarge.hazardous':
+    'Gevaarlijke stoffen (bijlage 2C) mag u alleen lozen binnen de grenzen van de vergunning, of onder de waarde vanaf waar een lozing ingedeeld is. Laat het water analyseren in de buurt van een vervuild perceel.',
+  'siteDischarge.source':
+    'VLAREM II, art. 4.2.9.1 (sinds 8 april 2025), art. 6.2.2.1.2, § 5, en bijlage 1, rubriek 3.8 (sinds 3 november 2026), zoals gelezen op 24 december 2026. Een selectie. Niet gevalideerd door een specialist. Flie meet en meldt niets.',
+  'siteHours.title': 'Werkuren van een werf (Brussel)',
+  'siteHours.hours':
+    'Werk alleen van maandag tot vrijdag tussen 7 en 19 uur, en niet op feestdagen. Dat geldt ook voor leveringen en voor het opstarten van de werf.',
+  'siteHours.loud':
+    'Palen of damplanken heien, puin breken en drilboren: alleen tussen 7 en 16 uur.',
+  'siteHours.posted':
+    'Gelden er andere uren, dan hangt de beslissing of de aanvraag uit op de werf.',
+  'siteHours.trees':
+    'Te behouden bomen en hagen binnen het huizenblok: leg geen materiaal, manoeuvreer niet en plaats geen werfketen boven de wortels, en bescherm wortels, stam en kruin.',
+  'siteHours.scope':
+    'Deze uren gelden niet voor particulieren die met normale hinder aan hun eigen woning werken, voor spoor-, metro- en tramsporen, en ook niet voor werken die onder de regels voor werven op de openbare weg vallen.',
+  'siteHours.other':
+    'Andere uren zijn mogelijk voor een werf buiten de bewoonde zones, voor werk zonder geluidshinder, en voor werk dat om technische redenen, voor de veiligheid of voor het verkeer niet onderbroken kan worden. Heeft de werf een milieuvergunning, kijk dan daarin.',
+  'siteHours.request':
+    'De bouwheer vraagt andere uren met een aangetekende brief aan de burgemeester, minstens tien werkdagen vooraf. Komt er binnen zeven werkdagen geen beslissing, dan gelden de gevraagde uren alleen als het werk echt een van die gevallen is.',
+  'siteHours.permit':
+    'Sommige werven vragen vóór de start ook een milieuaangifte bij de gemeente (klasse 3): onder meer met meer dan 50 kW geïnstalleerd vermogen, of als meer dan 500 m² wordt verbouwd of gesloopt in een gebouw met een vergunning van vóór 1 oktober 1998. De lijst zelf is niet gelezen: vraag het na bij Leefmilieu Brussel.',
+  'siteHours.source':
+    'Gewestelijke Stedenbouwkundige Verordening van 21 november 2006, titel III, zoals gelezen op 24 december 2026. Het Gewest werkt aan een nieuwe verordening: ga na of die al geldt. De gemeente of de vergunning kan meer vragen. Niet gevalideerd door een specialist. Flie verstuurt niets.',
+  'siteWaterBrussels.title': 'Grondwater verlagen (Brussel)',
+  'siteWaterBrussels.before':
+    'Start geen motorpomp om het grondwater voor werken te verlagen voordat de aangifte of vergunning in orde is. Een kleinste volume werd niet gevonden.',
+  'siteWaterBrussels.follow':
+    'Volg de vergunning: het hoogste volume per dag, de meterstanden, waar het water naartoe gaat, de duur en wat er op het einde moet gebeuren. Let op putten, leidingen en gebouwen in de buurt.',
+  'siteWaterBrussels.meter':
+    'Pomp via een meter die aan de regels voldoet, en houd de standen bij.',
+  'siteWaterBrussels.which':
+    'Het dossier gaat altijd naar Leefmilieu Brussel, niet naar de gemeente: een aangifte (klasse 1C) of een vergunning (klasse 1D). Welke van de twee, hangt af van een lijst die niet gelezen is. Vraag het dus aan Leefmilieu Brussel.',
+  'siteWaterBrussels.outside':
+    'Buiten deze regels vallen: oppompen zonder motor, vervuild grondwater behandelen, en pompen die de kelder droog houden van een gebouw dat er op 1 april 2019 al stond.',
+  'siteWaterBrussels.file':
+    'Het dossier bevat onder meer een plan met de exacte punten, het aantal putten en hun diepte, het grondwaterpeil dat op de werf gemeten is, de verwachte verlaging, het hoogste volume per dag met de berekening, de analyse van de ondergrond door een geoloog, gekende vervuiling in de buurt, waar het water naartoe gaat, de maatregelen voor de omgeving en de planning.',
+  'siteWaterBrussels.consent':
+    'Staat de pomp op het perceel van iemand anders, voeg dan het schriftelijke akkoord van de eigenaar toe.',
+  'siteWaterBrussels.polluted':
+    'Staat het perceel in categorie 3 of 4 van de bodeminventaris, schakel dan eerst een bodemverontreinigingsdeskundige in.',
+  'siteWaterBrussels.driller':
+    'Een erkend boorbedrijf wordt pas verplicht vanaf een datum die de minister nog moet bepalen, volgens de uitleg die gelezen is.',
+  'siteWaterBrussels.source':
+    'Brussels besluit van 8 november 2018 over grondwaterwinning (van kracht sinds 1 april 2019) en uitleg van Leefmilieu Brussel, zoals gelezen op 24 december 2026. Latere wijzigingen zijn niet nagekeken. Niet gevalideerd door een specialist. Flie legt niets vast en dient niets in.',
   'siteFinds.jump': 'Archeologische vondsten',
   'siteFinds.stop':
     'Iets in de grond gevonden dat archeologisch kan zijn, zoals een oude muur, een graf, aardewerk of munten? Stop op die plek en verwittig meteen uw werfleider. Dit advies en deze voorbeelden zijn van Flie; de regels hieronder komen uit de tekst.',
@@ -6630,6 +6702,10 @@ export const pagesNl: PageMessages = {
   'choices.regional.flemishWaste': 'Vlaanderen: bouwafval',
   'choices.regional.walloonWaste': 'Wallonië: bouwafval',
   'choices.regional.finds': 'Elk gewest: een archeologische vondst tijdens de werken',
+  'choices.regional.flemishAsbestos': 'Vlaanderen: zelf asbest verwijderen',
+  'choices.regional.flemishDischarge': 'Vlaanderen: opgepompt grondwater lozen',
+  'choices.regional.brusselsHours': 'Brussel: werkuren van een werf',
+  'choices.regional.brusselsDewatering': 'Brussel: grondwater verlagen',
   'choices.regional.gasProof': 'Nieuwe gasinstallatie: wat de netbeheerder vraagt',
   'choices.regional.energyPapers': 'Energieprestatie: wat de aannemer bezorgt',
   'choices.regional.asbestos': 'België: asbest voor en tijdens de werken',

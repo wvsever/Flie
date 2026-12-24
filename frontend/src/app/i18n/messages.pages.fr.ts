@@ -5041,6 +5041,77 @@ export const pagesFr: PageMessages = {
     'Pour ce stockage classé : un panneau lisible à l’entrée, une personne responsable désignée, un plan de travail, et un registre ou la collection des bons, conservés jusqu’à trois ans au moins après la fin du chantier.',
   'siteWaste.wallonia.source':
     'Décret wallon du 9 mars 2023 relatif aux déchets et arrêté du Gouvernement wallon du 27 mai 2004 sur le stockage sur chantier (coordination officieuse), lus dans le texte conservé pour Flie. Une sélection : la quantité à partir de laquelle le stockage est classé et les règles de tri détaillées n’ont pas été lues. Non validé par un spécialiste.',
+  'siteRules.office': 'Ce que le bureau organise',
+  'siteAsbestosFlanders.title': 'Enlever de l’amiante (Flandre)',
+  'siteAsbestosFlanders.release':
+    'Aucune fibre ni poussière d’amiante ne peut se libérer pendant le transport, le chargement ou le déchargement des déchets. Emballez-les ou couvrez-les.',
+  'siteAsbestosFlanders.method':
+    'Mouillez ou fixez d’abord le matériau. Enlevez les éléments un par un, de préférence à la main avec des outils manuels, et seulement en dernier recours avec des outils à rotation lente. Ne les jetez pas, ne les cassez pas et stockez-les dans un emballage fermé. Portez un masque antipoussière P3 ou équivalent. Aucun mineur ne peut être présent.',
+  'siteAsbestosFlanders.tools':
+    'N’utilisez jamais sur l’amiante des outils rapides comme des disques à poncer, meuleuses ou foreuses, ni un nettoyeur à haute pression ou un compresseur d’air.',
+  'siteAsbestosFlanders.apart':
+    'Stockez l’amiante à part et ne le mélangez jamais avec d’autres déchets de démolition.',
+  'siteAsbestosFlanders.who':
+    'Sans entreprise spécialisée, vous ne pouvez enlever que ce qui se détache par des gestes simples, comme dévisser : l’amiante lié qui n’est pas abîmé ou qui ne montre pas de fibres libres ; l’amiante lié abîmé dans une application extérieure, sans tiers présents ; et les cordons, joints, garnitures et garnitures de frein. L’état de l’amiante lié ne peut pas changer pendant l’enlèvement. Une entreprise spécialisée fait tout le reste.',
+  'siteAsbestosFlanders.federal':
+    'Les règles fédérales sur la sécurité des travailleurs, comme l’inventaire, la notification et la formation, s’appliquent aussi. Elles peuvent être plus strictes.',
+  'siteAsbestosFlanders.source':
+    'VLAREM II, art. 6.4.0.1, lu le 24 décembre 2026. Les règles sur les déchets d’amiante et l’inventaire amiante ne figurent pas ici. Non validé par un spécialiste. Flie ne notifie rien et n’arrête aucun travail.',
+  'siteDischarge.title': 'Rejeter l’eau pompée (Flandre)',
+  'siteDischarge.order':
+    'Ne rejetez que ce que vous ne pouvez ni pomper en moins, ni rendre au sol, ni utiliser. L’eau de surface ou un égout pluvial passe avant l’égout.',
+  'siteDischarge.surface':
+    'Vers une eau de surface ou un égout pluvial : un pH de 6,5 à 9, ou le pH naturel de l’eau souterraine, au plus 60 mg/l de matières en suspension et une DBO d’au plus 25 mg/l. Un rejet classé contient aussi au plus 0,5 ml/l de matières décantables, 5 mg/l d’huiles et substances semblables et 3 mg/l de détergents. Le permis peut fixer d’autres valeurs.',
+  'siteDischarge.sewer':
+    'Classé, vers un égout public relié à une station d’épuration : un pH de 6 à 9,5, au plus 1 g/l de matières en suspension et 0,5 g/l de graisses et d’huiles, et rien qui mette en danger le personnel des égouts, bouche ou abîme les conduites, ou gêne les pompes et l’épuration.',
+  'siteDischarge.flow':
+    'Plus de 10 m³ par heure ne peuvent aller que dans un égout public relié à une station d’épuration, après l’accord exprès de son exploitant.',
+  'siteDischarge.measure': 'Pour un rejet classé, le volume et la qualité de l’eau sont mesurés.',
+  'siteDischarge.class':
+    'Le rejet a sa propre classe, en plus du pompage lui-même (rubrique 3.8). S’il faut une notification ou un permis dépend entre autres des substances dangereuses, du volume par jour et de la durée.',
+  'siteDischarge.hazardous':
+    'Les substances dangereuses (annexe 2C) ne peuvent être rejetées que dans les limites du permis, ou sous la valeur à partir de laquelle un rejet est classé. Faites analyser l’eau près d’une parcelle polluée.',
+  'siteDischarge.source':
+    'VLAREM II, art. 4.2.9.1 (depuis le 8 avril 2025), art. 6.2.2.1.2, § 5, et annexe 1, rubrique 3.8 (depuis le 3 novembre 2026), lus le 24 décembre 2026. Une sélection. Non validé par un spécialiste. Flie ne mesure et ne notifie rien.',
+  'siteHours.title': 'Horaires d’un chantier (Bruxelles)',
+  'siteHours.hours':
+    'Travaillez seulement du lundi au vendredi entre 7 h et 19 h, et pas les jours fériés. Cela vaut aussi pour les livraisons et la mise en marche du chantier.',
+  'siteHours.loud':
+    'Battre des pieux ou des palplanches, concasser des débris et utiliser des marteaux-piqueurs : seulement entre 7 h et 16 h.',
+  'siteHours.posted':
+    'Si d’autres horaires s’appliquent, la décision ou la demande est affichée sur le chantier.',
+  'siteHours.trees':
+    'Arbres et haies à conserver à l’intérieur de l’îlot : ne stockez pas de matériaux, ne manœuvrez pas et n’installez pas de baraques au-dessus des racines, et protégez les racines, le tronc et la couronne.',
+  'siteHours.scope':
+    'Ces horaires ne valent pas pour les particuliers qui travaillent à leur propre habitation avec des nuisances normales, pour les voies de chemin de fer, de métro et de tram, ni pour les travaux soumis aux règles des chantiers en voirie.',
+  'siteHours.other':
+    'D’autres horaires sont possibles pour un chantier hors des zones habitées, pour un travail sans nuisance sonore, et pour un travail qui ne peut pas être interrompu pour des raisons techniques, de sécurité ou de trafic. Si le chantier a un permis d’environnement, consultez ce permis.',
+  'siteHours.request':
+    'Le maître de l’ouvrage demande d’autres horaires au bourgmestre par lettre recommandée, au moins dix jours ouvrables avant. Sans décision dans les sept jours ouvrables, les horaires demandés ne s’appliquent que si le travail est réellement un de ces cas.',
+  'siteHours.permit':
+    'Certains chantiers demandent aussi une déclaration environnementale à la commune avant le début (classe 3) : entre autres avec plus de 50 kW de puissance installée, ou si plus de 500 m² sont transformés ou démolis dans un bâtiment autorisé avant le 1er octobre 1998. La liste elle-même n’a pas été lue : vérifiez auprès de Bruxelles Environnement.',
+  'siteHours.source':
+    'Règlement régional d’urbanisme du 21 novembre 2006, titre III, lu le 24 décembre 2026. La Région prépare un nouveau règlement : vérifiez s’il s’applique déjà. La commune ou le permis peut demander plus. Non validé par un spécialiste. Flie n’envoie rien.',
+  'siteWaterBrussels.title': 'Rabattre la nappe (Bruxelles)',
+  'siteWaterBrussels.before':
+    'Ne démarrez pas de pompe à moteur pour rabattre la nappe pour des travaux avant que la déclaration ou le permis soit en ordre. Aucun volume minimal n’a été trouvé.',
+  'siteWaterBrussels.follow':
+    'Suivez le permis : le volume maximal par jour, les relevés du compteur, la destination de l’eau, la durée et ce qu’il faut faire à la fin. Surveillez les puits, conduites et bâtiments proches.',
+  'siteWaterBrussels.meter': 'Pompez à travers un compteur conforme et conservez ses relevés.',
+  'siteWaterBrussels.which':
+    'Le dossier va toujours à Bruxelles Environnement, pas à la commune : une déclaration (classe 1C) ou un permis (classe 1D). Lequel des deux dépend d’une liste qui n’a pas été lue. Demandez-le donc à Bruxelles Environnement.',
+  'siteWaterBrussels.outside':
+    'Hors de ces règles : pomper sans moteur, traiter une eau souterraine polluée, et les pompes qui gardent au sec la cave d’un bâtiment qui existait déjà le 1er avril 2019.',
+  'siteWaterBrussels.file':
+    'Le dossier contient entre autres un plan avec les points exacts, le nombre et la profondeur des puits, le niveau de la nappe mesuré sur le chantier, l’abaissement attendu, le volume maximal par jour avec son calcul, l’analyse du sous-sol par un géologue, la pollution connue à proximité, la destination de l’eau, les mesures pour les environs et le planning.',
+  'siteWaterBrussels.consent':
+    'Si la pompe se trouve sur la parcelle d’autrui, joignez l’accord écrit du propriétaire.',
+  'siteWaterBrussels.polluted':
+    'Si la parcelle est en catégorie 3 ou 4 de l’inventaire de l’état du sol, consultez d’abord un expert en pollution du sol.',
+  'siteWaterBrussels.driller':
+    'Une entreprise de forage agréée ne devient obligatoire qu’à partir d’une date que le ministre doit encore fixer, selon les explications lues.',
+  'siteWaterBrussels.source':
+    'Arrêté bruxellois du 8 novembre 2018 sur les captages d’eau souterraine (en vigueur depuis le 1er avril 2019) et explications de Bruxelles Environnement, lus le 24 décembre 2026. Les modifications ultérieures n’ont pas été vérifiées. Non validé par un spécialiste. Flie n’enregistre et n’introduit rien.',
   'siteFinds.jump': 'Découvertes archéologiques',
   'siteFinds.stop':
     'Vous avez trouvé dans le sol quelque chose qui peut être archéologique, comme un vieux mur, une tombe, de la poterie ou des monnaies ? Arrêtez à cet endroit et prévenez tout de suite votre chef de chantier. Ce conseil et ces exemples viennent de Flie ; les lignes ci-dessous viennent du texte.',
@@ -6683,6 +6754,10 @@ export const pagesFr: PageMessages = {
   'choices.regional.flemishWaste': 'Flandre : déchets de construction',
   'choices.regional.walloonWaste': 'Wallonie : déchets de construction',
   'choices.regional.finds': 'Chaque région : une découverte archéologique pendant les travaux',
+  'choices.regional.flemishAsbestos': 'Flandre : enlever soi-même de l’amiante',
+  'choices.regional.flemishDischarge': 'Flandre : rejeter l’eau pompée',
+  'choices.regional.brusselsHours': 'Bruxelles : horaires d’un chantier',
+  'choices.regional.brusselsDewatering': 'Bruxelles : rabattre la nappe',
   'choices.regional.gasProof':
     'Nouvelle installation de gaz : ce que demande le gestionnaire de réseau',
   'choices.regional.energyPapers': 'Performance énergétique : ce que l’entrepreneur transmet',

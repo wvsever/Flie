@@ -4906,6 +4906,77 @@ export const pagesEn = {
     'For that classified storage: a readable sign at the entrance, a named person in charge, a work plan, and a register or the collected receipts, kept until at least three years after the site ends.',
   'siteWaste.wallonia.source':
     'Walloon decree of 9 March 2023 on waste and Walloon government decree of 27 May 2004 on storage on site (unofficial consolidated text), read in the text saved for Flie. A selection: from which amount storage is classified, and the detailed sorting rules, were not read. Not validated by a specialist.',
+  'siteRules.office': 'What the office arranges',
+  'siteAsbestosFlanders.title': 'Removing asbestos (Flanders)',
+  'siteAsbestosFlanders.release':
+    'No asbestos fibres or dust may escape while you carry, load or unload the waste. Pack or cover it.',
+  'siteAsbestosFlanders.method':
+    'Wet or fix the material first. Take the pieces away one by one, preferably by hand with hand tools, and only as a last resort with slow-turning tools. Do not throw or break them, and store them in closed packaging. Wear a P3 dust mask or an equivalent one. No minors may be present.',
+  'siteAsbestosFlanders.tools':
+    'Never use fast tools such as sanding discs, grinders or drills on asbestos, nor a high-pressure cleaner or an air compressor.',
+  'siteAsbestosFlanders.apart':
+    'Store asbestos apart, and never mix it with other demolition waste.',
+  'siteAsbestosFlanders.who':
+    'Without a specialised company you may remove only what comes away with simple actions, such as unscrewing: bonded asbestos that is undamaged or shows no loose fibres; damaged bonded asbestos in an outdoor application, with no third parties present; and cords, seals, gaskets and brake linings. Bonded asbestos may not change in state while it is removed. A specialised company does everything else.',
+  'siteAsbestosFlanders.federal':
+    'The federal rules on worker safety, such as the inventory, the notification and the training, apply as well. They can be stricter.',
+  'siteAsbestosFlanders.source':
+    'VLAREM II, art. 6.4.0.1, as read on 24 December 2026. The rules for asbestos waste and the asbestos inventory are not here. Not validated by a specialist. Flie reports nothing and stops no work.',
+  'siteDischarge.title': 'Discharging pumped groundwater (Flanders)',
+  'siteDischarge.order':
+    'Discharge only what cannot be pumped less, returned to the ground or used. Surface water or a rainwater drain comes before the sewer.',
+  'siteDischarge.surface':
+    'To surface water or a rainwater drain: a pH from 6.5 to 9, or the natural pH of the groundwater, at most 60 mg/l of suspended solids and a BOD of at most 25 mg/l. A classified discharge also has at most 0.5 ml/l of settleable solids, 5 mg/l of oils and similar substances and 3 mg/l of detergents. The permit can set other values.',
+  'siteDischarge.sewer':
+    'Classified, to a public sewer with a treatment plant: a pH from 6 to 9.5, at most 1 g/l of suspended solids and 0.5 g/l of grease and oil, and nothing that endangers sewer staff, blocks or damages pipes, or disturbs pumps and treatment.',
+  'siteDischarge.flow':
+    'More than 10 m³ an hour goes only into a public sewer with a treatment plant after the plant’s operator has expressly agreed.',
+  'siteDischarge.measure':
+    'For a classified discharge the volume and the quality of the water are measured.',
+  'siteDischarge.class':
+    'Discharging has its own class beside the pumping itself (rubric 3.8). Whether it needs a notification or a permit depends among others on hazardous substances, the volume a day and the duration.',
+  'siteDischarge.hazardous':
+    'Hazardous substances (annex 2C) may be discharged only within the limits of the permit, or below the value from which a discharge is classified. Have the water analysed near a polluted plot.',
+  'siteDischarge.source':
+    'VLAREM II, art. 4.2.9.1 (since 8 April 2025), art. 6.2.2.1.2, § 5, and annex 1, rubric 3.8 (since 3 November 2026), as read on 24 December 2026. A selection. Not validated by a specialist. Flie measures and notifies nothing.',
+  'siteHours.title': 'Working hours of a site (Brussels)',
+  'siteHours.hours':
+    'Work only from Monday to Friday between 7:00 and 19:00, and not on public holidays. This also holds for deliveries and for starting up the site.',
+  'siteHours.loud':
+    'Driving piles or sheet piles, crushing rubble and using jackhammers: only between 7:00 and 16:00.',
+  'siteHours.posted': 'If other hours apply, the decision or the request hangs on the site.',
+  'siteHours.trees':
+    'Trees and hedges to be kept inside the block: store no material, do not manoeuvre and place no huts above the roots, and protect roots, trunk and crown.',
+  'siteHours.scope':
+    'These hours do not hold for private persons working on their own home with normal nuisance, for railway, metro and tram tracks, nor for works that fall under the rules for sites on the public road.',
+  'siteHours.other':
+    'Other hours are possible for a site outside inhabited areas, for work without noise, and for work that cannot be interrupted for technical, safety or traffic reasons. For a site under an environmental permit, look in that permit.',
+  'siteHours.request':
+    'The client asks the mayor for other hours by registered letter, at least ten working days before. Without a decision within seven working days, the hours asked apply only if the work really is one of those cases.',
+  'siteHours.permit':
+    'Some sites also need an environmental declaration to the municipality before the start (class 3): among others with more than 50 kW of installed power, or when more than 500 m² is converted or demolished in a building permitted before 1 October 1998. The list itself was not read: check with Brussels Environment.',
+  'siteHours.source':
+    'Regional Urban Planning Regulation of 21 November 2006, title III, as read on 24 December 2026. The Region is preparing a new regulation: check whether it applies already. The municipality or the permit can ask more. Not validated by a specialist. Flie sends nothing.',
+  'siteWaterBrussels.title': 'Lowering groundwater (Brussels)',
+  'siteWaterBrussels.before':
+    'Do not start a motor pump to lower the groundwater for works before the declaration or permit is in order. No smallest volume was found.',
+  'siteWaterBrussels.follow':
+    'Follow the permit: the highest volume a day, the meter readings, where the water goes, the duration and what to do at the end. Watch nearby wells, pipes and buildings.',
+  'siteWaterBrussels.meter': 'Pump through a meter that meets the rules, and keep its readings.',
+  'siteWaterBrussels.which':
+    'The file always goes to Brussels Environment, not to the municipality: a declaration (class 1C) or a permit (class 1D). Which of the two depends on a list that was not read, so ask Brussels Environment.',
+  'siteWaterBrussels.outside':
+    'Outside these rules: pumping without a motor, treating polluted groundwater, and pumps that keep the cellar dry of a building that already stood on 1 April 2019.',
+  'siteWaterBrussels.file':
+    'The file holds among others a plan with the exact points, the number and depth of the wells, the groundwater level measured on site, the expected lowering, the highest volume a day with its calculation, a geologist’s analysis of the subsoil, known pollution nearby, where the water goes, the measures for the surroundings and the planning.',
+  'siteWaterBrussels.consent':
+    'If the pump stands on someone else’s plot, add the owner’s written consent.',
+  'siteWaterBrussels.polluted':
+    'If the plot is in category 3 or 4 of the soil inventory, ask a soil pollution expert first.',
+  'siteWaterBrussels.driller':
+    'A recognised drilling company becomes compulsory only from a date the minister still has to set, according to the guidance that was read.',
+  'siteWaterBrussels.source':
+    'Brussels decree of 8 November 2018 on groundwater abstraction (in force since 1 April 2019) and guidance of Brussels Environment, as read on 24 December 2026. Later changes were not checked. Not validated by a specialist. Flie records and files nothing.',
   'siteFinds.jump': 'Archaeological finds',
   'siteFinds.stop':
     'Found something in the ground that may be archaeological, such as an old wall, a grave, pottery or coins? Stop at that spot and tell your supervisor at once. This advice and these examples are Flie’s; the lines below come from the text.',
@@ -6502,6 +6573,10 @@ export const pagesEn = {
   'choices.regional.flemishWaste': 'Flanders: construction waste',
   'choices.regional.walloonWaste': 'Wallonia: construction waste',
   'choices.regional.finds': 'Each region: an archaeological find during the works',
+  'choices.regional.flemishAsbestos': 'Flanders: removing asbestos yourself',
+  'choices.regional.flemishDischarge': 'Flanders: discharging pumped groundwater',
+  'choices.regional.brusselsHours': 'Brussels: working hours of a site',
+  'choices.regional.brusselsDewatering': 'Brussels: lowering groundwater',
   'choices.regional.gasProof': 'New gas installation: what the network operator asks',
   'choices.regional.energyPapers': 'Energy performance: what the contractor hands over',
   'choices.regional.asbestos': 'Belgium: asbestos before and during works',
