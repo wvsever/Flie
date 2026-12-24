@@ -1,0 +1,88 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T03:36:21Z",
+  "executorCommit": "11ae89abd00f6eb8edabc5d7ac0fc650ae44a4e4",
+  "requestCommit": "fb57dfe4e85585bf2e9d754d6272fccc7c41fd24",
+  "resourceUsage": {
+   "processCpuNanoseconds": 9105997961,
+   "processPeakRssBytes": 748384256,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 9105998149,
+   "waitedChildCpuNanoseconds": 1313939000,
+   "waitedChildPeakRssBytes": 748384256
+  },
+  "runAttempt": "1",
+  "runId": "51501617089",
+  "startedAt": "2026-12-24T03:36:07Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 2262,
+   "path": "responses/fr-49213e4f-bd2d-429b-b439-d6e83d9f422a/plan.json",
+   "sha256": "e9a8b060b086a21fedab0d79a5404ad532f896909c32e464a5ee8333cbbdb8d0"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-49213e4f-bd2d-429b-b439-d6e83d9f422a",
+ "requestSha256": "ee90d7f140e8db64a99ee6a0ab939bb7ce3c1303651b73026cf1331fce5211ca",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 2,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "05b9e40ae9c36d245a222fc27ef43000f2f52a41c6ad73e82b2e346d7b2bb7c8",
+    "id": "lk-17197679-8367-4b7a-9547-7dd4b539ba72",
+    "pinnedDigest": "05b9e40ae9c36d245a222fc27ef43000f2f52a41c6ad73e82b2e346d7b2bb7c8",
+    "readinessReasons": [
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "81704cef2d7094f5e5d402f17849d26418da3167a0ad473a823d39e1dcda9154",
+    "id": "lk-e5258927-66b3-4b7f-942d-c765c6683d7a",
+    "pinnedDigest": "81704cef2d7094f5e5d402f17849d26418da3167a0ad473a823d39e1dcda9154",
+    "readinessReasons": [
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "05b9e40ae9c36d245a222fc27ef43000f2f52a41c6ad73e82b2e346d7b2bb7c8",
+      "id": "lk-17197679-8367-4b7a-9547-7dd4b539ba72"
+     },
+     {
+      "digest": "81704cef2d7094f5e5d402f17849d26418da3167a0ad473a823d39e1dcda9154",
+      "id": "lk-e5258927-66b3-4b7f-942d-c765c6683d7a"
+     }
+    ],
+    "packageId": "lp-155c665b7d4cf17873bfbd46",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-0acf33a5d514cdb9f24ea1bb"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g-imp2",
+ "status": "OK"
+}
