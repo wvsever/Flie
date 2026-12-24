@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8f427eb9-57b8-4aa5-ba15-71db5fa8c2fa",
+  "kind": "obligation",
+  "title": "Flemish Energiebesluit art. 3.1.61, § 3, first and second paragraphs: the network operator keeps the data collected from digital, electronic or analogue meters under Energy Decree art. 4.1.8/2 in a separate database that is not linked to its other databases, files or data unless necessary for its tasks or another legal obligation, and that is accessible only to the parties listed in Energy Decree art. 4.1.22/5",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-96bb1ee39739d8713b1f0210",
+      "versionId": "1377049",
+      "versionStart": "2019-06-21",
+      "versionEnd": "",
+      "quote": "§ 3. De netbeheerder zorgt ervoor dat de gegevens verzameld uit de digitale, elektronische of analoge meters overeenkomstig artikel 4.1.8/2 van het Energiedecreet van 8 mei 2009, worden bewaard in een afzonderlijke databank, in de zin van artikel I.13, 6° Wetboek Economisch Recht, die op geen enkele wijze gelinkt wordt met andere databanken, bestanden en/of gegevens van de netbeheerder, tenzij dit noodzakelijk zou zijn ingevolge de uitvoering van zijn taken voortvloeiend uit het Energiedecreet van 8 mei 2009, dit besluit of ter nakoming van enige andere wettelijke verplichting."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-96bb1ee39739d8713b1f0210",
+      "versionId": "1377049",
+      "versionStart": "2019-06-21",
+      "versionEnd": "",
+      "quote": "De gegevens in de databank, vermeld in het eerste lid, zijn alleen toegankelijk voor de partijen opgesomd in artikel 4.1.22/5 van het Energiedecreet van 8 mei 2009."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-e96015cebe287db853db2588",
+      "versionId": "1507360",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "De netbeheerder of zijn werkmaatschappij verleent, met inachtneming van het tweede lid en hetgeen bepaald is in artikel 4.1.8/2, aan de volgende partijen toegang tot de gegevens verzameld uit de digitale, elektronische of analoge meter:"
+    }
+  ],
+  "actor": {
+    "text": "Network operator (netbeheerder)",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "action": {
+    "text": "Ensure that the data collected from digital, electronic or analogue meters under Energy Decree art. 4.1.8/2 are kept in a separate database (within the meaning of Code of Economic Law art. I.13, 6°) that is not linked in any way to other databases, files or data of the network operator, and that the data in that database are accessible only to the parties listed in Energy Decree art. 4.1.22/5.",
+    "evidenceIds": [
+      "e1",
+      "e2",
+      "e3"
+    ]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The database may be linked where this is necessary to carry out the network operator's tasks under the Energy Decree of 8 May 2009 or the Energiebesluit, or to comply with any other legal obligation. The exception concerns linking only, not the access restriction.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived article 3.1.61., publisher version 1377049; start metadata 2019-06-21T00:00:00, end metadata unknown, no future version in the archive and not amended by the government decree of 29 May 2026. Dates are not a current applicability conclusion.",
+    "Scope: art. 3.1.61 sits in title III, chapter I (management of the distribution networks and the local transport network of electricity in the Flemish Region), section X (data processing), subsection III (risk management system), as read in the archived table of contents.",
+    "The parties listed in Energy Decree art. 4.1.22/5 (version 1507360, from 1 January 2025) include authorities, bodies with tasks of general interest, network operators, producers, suppliers and other market parties, the network user, another party with the network user's consent, and any party for fully anonymised data; the network operator grants each party access only to the data strictly necessary for its tasks (second paragraph). The list is context and is not restated as a claim.",
+    "Not covered here: the duty of the parties with access to limit processing and not to combine the data (third paragraph of § 3, successor lk-af13785c-c028-4896-b307-5bc96185b526); the network operator's duty to publish on its website a list of the situations in which combining databases is legally allowed (fourth paragraph); the security, pseudonymisation and encryption requirement (fifth paragraph); and the data protection impact assessment duties of §§ 1 and 2.",
+    "LR5 improvement 2026-12-17: split from the compound record lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7 after two blind Opus initial reviews (run-lr5-opus-w23-7804-a and -b, package lp-780484206e126f8302d89d40), which found duties of different actors joined; this record states the network operator's separate-database and access-restriction duty with its linking exception. Quotations re-checked against version 1377049.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-96bb1ee3-9739-4871-ab1f-0210d4e5f6a7",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Atomic successor: network operator's separate-database and access-restriction duty, art. 3.1.61, § 3, first and second paragraphs."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-06-21",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 3.1.61 of the Energiebesluit, which holds the rule and already refers to Art. 4.1.22/5 of the Energy Decree. The quotation of Art. 4.1.22/5 itself is from the version of 1 January 2025; its earlier versions are not archived, so the list of parties may have been different before that date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
