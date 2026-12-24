@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
   "kind": "reference",
   "title": "Deposit notice (2026) identifies PC 100 agreement 199077 on the minimum hourly wage for manual workers from 1 January 2026",
@@ -35,6 +35,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "- onderwerp : Wijziging van de cao van 20 oktober 2017 betreffende de koopkracht - jaarlijkse premie\n- wijziging van overeenkomst nummer 142983 van 20/10/2017\n- geldigheidsduur : m.i.v. 01/01/2026, voor onbepaalde duur\n- registratienummer : 199078/CO/1000000."
+    },
+    {
+      "id": "e4",
+      "sourceId": "cao-deposit-notice-2026-04-23",
+      "sourceSha256": "40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990",
+      "passageId": "p-35ca40bb0667cdf436a7123d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- geldigheidsduur : m.i.v. 01/01/2026, voor onbepaalde duur\n- registratienummer : 199077/CO/1000000."
+    },
+    {
+      "id": "e5",
+      "sourceId": "cao-deposit-notice-2026-04-23",
+      "sourceSha256": "40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990",
+      "passageId": "p-35ca40bb0667cdf436a7123d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- geldigheidsduur : m.i.v. 01/01/2026, voor onbepaalde duur\n- registratienummer : 199078/CO/1000000."
     }
   ],
   "actor": {
@@ -65,16 +85,7 @@
     "Only relevant for a field-service employer whose manual workers fall under PC 100 rather than PC 124 or another committee; committee classification is not verified. The wage amount is not in the notice.",
     "No executable rule; empty collections do not imply absence."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the entry in the Gazette deposit notice and its neighbours; the number, dates, subject and validity match. It identifies the PC 100 minimum-wage agreement for a field-service employer whose manual workers fall under no specific committee; the notice is not the agreement's text."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
@@ -82,5 +93,18 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e4", "e5"],
+      "note": "Start of validity of agreements 199077 and 199078 according to the official deposit notice. Both were concluded on 3 March 2026 and so start with retroactive effect. The agreement texts are not archived, and whether and from when they bind employers outside the signatory organisations was not checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "Concluded for an indefinite period according to the deposit notice; later amendments or notice of termination not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }
