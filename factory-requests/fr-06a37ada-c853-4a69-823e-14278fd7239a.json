@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-06a37ada-c853-4a69-823e-14278fd7239a",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2196,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-24a9491f20ba101ff88b1293",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+      "startedAt": "2026-12-24T20:01:26Z",
+      "completedAt": "2026-12-24T20:08:00Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+          "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89"
+        },
+        {
+          "sourceId": "walloon-worksite-signalling-decree-2020",
+          "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+        }
+      ],
+      "assigned": [
+        "lk-913f5771-e914-40bf-a320-e2c6f2560dc7"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-913f5771-e914-40bf-a320-e2c6f2560dc7",
+          "inputSha256": "d87191bf1c63c9d4e0b6cbce15b4e0c58f5c7d1ee514bcf951a2feb6335402de",
+          "outputSha256": "a46a0b8cbed8dc3d34a71159a4415fd4d64da796bd10e66da8657fc3e8d8d162",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities",
+              "evidenceIds": [
+                "e3"
+              ],
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 24, 2\u00b0, also requires that the 90 km/h C43 sign 'wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord' (announced 200 m earlier by an identical sign with a distance plate). Quote e3 is cut before this clause, and neither the title, the action nor the quantities record it, although the record lists the art. 24 distances as replacing those of art. 19 (whose own announcement is at 300 m); a reader would miss a mandatory sign or keep the art. 19 announcement distance.",
+              "proposedCorrection": "Extend e3 to the whole of 2\u00b0 and add to the title and quantities: the 90 km/h C43 is announced 200 m before it by an identical sign with a distance plate.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted (both reviewers agree). The archived Dutch text of art. 24, 2\u00b0, reads in full: 'Het verkeersbord C43 dat de snelheid beperkt tot 90 km/h, wordt geplaatst tussen 750 m en 550 m; het wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord;'. Quotation e3 now covers the whole of 2\u00b0 (validated against passage p-692520c4551940610f8f79b1); the title and a new quantities entry record the announcement at 200 m by an identical sign with a distance plate, and a dated limitation notes that this takes the place of the 300 m announcement of art. 19, \u00a7 4 ('het wordt op 300 m aangekondigd', p-87fc31bd42327643e7953d71) and that whether the 200 m is counted from the works or from the 90 km/h sign is not clear from the Dutch wording.",
+              "resolutionEvidence": [
+                "e3",
+                "p-692520c4551940610f8f79b1",
+                "p-87fc31bd42327643e7953d71"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "QUANTITY",
+              "severity": "MAJOR",
+              "path": "/quantities",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 24, 2\u00b0, continues after the semicolon: the 90 km/h C43 sign \"wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord\". This 200 m announcement replaces the 300 m announcement of art. 19, \u00a7 4. The record cuts quotation e3 at the semicolon and leaves the announcement sign out of the title, the action and the quantities. Read with the art. 19 record, the record therefore gives a wrong or missing distance for a required sign.",
+              "proposedCorrection": "Extend e3 to the whole of 2\u00b0. Add to the title and quantities that the 90 km/h C43 is announced 200 m before by an identical sign with a distance plate.",
+              "rootCause": "EXTRACTION",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e3"
+              ],
+              "resolutionNote": "Accepted (both reviewers agree). The archived Dutch text of art. 24, 2\u00b0, reads in full: 'Het verkeersbord C43 dat de snelheid beperkt tot 90 km/h, wordt geplaatst tussen 750 m en 550 m; het wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord;'. Quotation e3 now covers the whole of 2\u00b0 (validated against passage p-692520c4551940610f8f79b1); the title and a new quantities entry record the announcement at 200 m by an identical sign with a distance plate, and a dated limitation notes that this takes the place of the 300 m announcement of art. 19, \u00a7 4 ('het wordt op 300 m aangekondigd', p-87fc31bd42327643e7953d71) and that whether the 200 m is counted from the works or from the 90 km/h sign is not clear from the Dutch wording.",
+              "resolutionEvidence": [
+                "e3",
+                "p-692520c4551940610f8f79b1",
+                "p-87fc31bd42327643e7953d71"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f2] \"Evenwel\" replaces only the listed distances. The other elements of art. 19 still apply through the DEPENDS_ON target: signs on both sides, the A31/D1 frame and guidance, the lamp on the first F sign, C39 at 500 m and A51. Art. 24 does not say whether the repetition of the 70 km/h C43 at 150 m (art. 19, \u00a7 4) survives the new 550-350 m placement.",
+              "proposedCorrection": "Say that the other requirements of art. 19 remain. Record as unknown whether the 150 m repetition of the 70 km/h sign applies.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "evidenceIds": [
+                "e1"
+              ],
+              "resolutionNote": "Accepted. Art. 24 first declares 'De in artikel 19 bedoelde signalisatie is van toepassing' and then, after 'Evenwel :', changes only the F79 to F85, C43 and spacing placements; the other art. 19 requirements (p-87fc31bd42327643e7953d71: signs on both sides, A31/D1 frame and guidance, lamp on the first F sign, C39, A51) are not changed. The action text now says that the unchanged art. 19 requirements still apply through the DEPENDS_ON record, and a dated limitation records as unknown whether the 150 m repetition of the 70 km/h C43 (or the 50 km/h C43 at 150 m) of art. 19, \u00a7 4 still applies with the 550 to 350 m placement.",
+              "resolutionEvidence": [
+                "e1",
+                "p-692520c4551940610f8f79b1",
+                "p-87fc31bd42327643e7953d71"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-692520c4551940610f8f79b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c5c5255fe54fb54356153af5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-70e9d5bce4b787b270be14a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87fc31bd42327643e7953d71",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c539a44171a080966995fcc4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f70259084ced33af36e87607",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dd0a394e64a459594b089656",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-6a9298e1-6304-4f2a-b2ed-74073663fd07": "107355e6d790f5fc28605251dc42d32b5c6a5444f44265884d2cf66b03658d95"
+          },
+          "unreadSources": [
+            "French authentic text of the Walloon government decree of 16 December 2020 on signalling works: not archived; the Dutch Justel consolidation (updated to 18 November 2024) was read.",
+            "Amendments of the 2020 decree after the Justel update of 18 November 2024: not archived."
+          ],
+          "notes": "LR5 improvement 2026-12-24: art. 24, 2\u00b0, announcement of the 90 km/h C43 at 200 m added; unchanged art. 19 requirements stated; 150 m repetition of the 70 km/h sign recorded as unknown."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9787 propositions, worktree at main e035a736678c with the correction; no warning on the changed record"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9787 records, 4023 edges, 0 errors, 0 dependency cycles, 48 warnings (none on the changed record)"
+        },
+        {
+          "command": "Factory validate.proposition fr-95a3fa8f-ef02-43a8-861f-72118192c491 and validate.history fr-b5bc9a20-ebee-4695-ab5d-bdbcb3c5723b",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true at main e035a736678c, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain d87191bf1c63 -> a46a0b8cbed8"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-24a9491f20ba101ff88b1293, fence 2196 (scope improvement:lp-4be502b7d445a84fb0fb019d), routed by improvement.plan fr-2adee4b6-a694-49e4-afe0-9c84020718d6. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings on lk-913f5771 resolved, none dismissed. No split, merge or new record."
+    },
+    "propositions": {
+      "lk-913f5771-e914-40bf-a320-e2c6f2560dc7": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-913f5771-e914-40bf-a320-e2c6f2560dc7",
+        "kind": "obligation",
+        "title": "Walloon government decree of 16 December 2020 on signalling works, art. 24: before category 1 works that strongly hinder traffic on roads above 90 km/h other than motorways, the motorway signalling of art. 19 applies with shorter distances: F79 to F85 at 1,000 to 800 m and 250 m, 90 km/h C43 between 750 and 550 m, announced at 200 m by an identical sign with a distance plate, 70 km/h C43 between 550 and 350 m",
+        "jurisdiction": "BE-WAL",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "walloon-worksite-signalling-decree-2020",
+            "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+            "passageId": "p-692520c4551940610f8f79b1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De in artikel 19 bedoelde signalisatie is van toepassing v\u00f3\u00f3r de werken van 1e categorie op de andere openbare wegen die het verkeer sterk hinderen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "walloon-worksite-signalling-decree-2020",
+            "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+            "passageId": "p-692520c4551940610f8f79b1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 De verkeersborden van het model F79 tot F85 worden geplaatst op een afstand van 1.000 m tot 800 m en herhaald op 250 m."
+          },
+          {
+            "id": "e3",
+            "sourceId": "walloon-worksite-signalling-decree-2020",
+            "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+            "passageId": "p-692520c4551940610f8f79b1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0. Het verkeersbord C43 dat de snelheid beperkt tot 90 km/h, wordt geplaatst tussen 750 m en 550 m; het wordt op 200 m aangekondigd door een identiek verkeersbord, aangevuld door een afstandsonderbord;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "walloon-worksite-signalling-decree-2020",
+            "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+            "passageId": "p-692520c4551940610f8f79b1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 Het verkeersbord C43 dat de snelheid beperkt tot 70 km/h, wordt geplaatst tussen 550 m en 350 m."
+          },
+          {
+            "id": "e5",
+            "sourceId": "walloon-worksite-signalling-decree-2020",
+            "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+            "passageId": "p-692520c4551940610f8f79b1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 de afstand tussen de verkeersborden C43 die de snelheid beperken tot 90 km/h en tot 70 km/h, mag niet kleiner zijn dan 200 m.\nDe verkeersborden C43 zijn altijd ten minste 50 m verwijderd van de verkeersborden van het model F79 tot F85."
+          },
+          {
+            "id": "e6",
+            "sourceId": "walloon-road-supervision-signalling-decree-2007-12-19-fr",
+            "sourceSha256": "8a010e3e9a0fbe9ddc216588a4d2f432f8cab88144e76a92b3a794fd8254de89",
+            "passageId": "p-c5c5255fe54fb54356153af5",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "La signalisation des chantiers \u00e9tablis sur la voie publique incombe \u00e0 celui qui ex\u00e9cute les travaux."
+          },
+          {
+            "id": "e7",
+            "sourceId": "walloon-worksite-signalling-decree-2020",
+            "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71",
+            "passageId": "p-70e9d5bce4b787b270be14a3",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 1 maart 2021."
+          }
+        ],
+        "actor": {
+          "text": "Whoever carries out works on the public road in the Walloon Region.",
+          "evidenceIds": [
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Apply the signalling of art. 19 with the distances of art. 24. Art. 24 declares the art. 19 signalling applicable and then ('Evenwel') sets only the listed placements, so the other requirements of art. 19 (see the DEPENDS_ON record) still apply.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "In force since 1 March 2021.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "The 90 km/h C43 is announced at 200 m by an identical sign with a distance plate.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "At least 200 m between the 90 and the 70 km/h signs, and at least 50 m between any C43 and an F79 to F85 sign.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "limitations": [
+          "LR5 improvement 2026-12-24: quotation e3 now covers the whole of art. 24, 2\u00b0, and the title and quantities record the announcement of the 90 km/h C43 at 200 m by an identical sign with a distance plate (in place of the 300 m announcement of art. 19, \u00a7 4). Whether the announcing sign stands 200 m before the works or 200 m before the 90 km/h sign is not clear from the Dutch wording; as the 90 km/h sign stands between 750 and 550 m, an announcement 200 m from the works would follow it, which suggests the latter.",
+          "LR5 improvement 2026-12-24: the action now says that the art. 19 requirements that art. 24 does not change still apply. Art. 24 does not say whether the repetition of the 70 km/h C43 at 150 m of art. 19, \u00a7 4 (or, where the layout requires it, the 50 km/h C43 at 150 m) still applies with the 550 to 350 m placement; this is unknown.",
+          "Read on the archived Dutch Justel consolidation (text updated to 18 November 2024). The French version is not archived: on 24 December 2026 Justel answered the request for it with a CAPTCHA page, which was not bypassed; it is listed for download through the hosted acquisition. The Dutch text has visible drafting and translation slips elsewhere (arts. 9 and 68, \u00a7 2), so compare the French text before relying on the wording.",
+          "The decree refers to signs of the 1975 Road Code, which the Walloon decree of 17 July 2025 repeals from 1 June 2027 (regulatory register). How those references read from that date was not researched.",
+          "The authorisation of the 2007 decree, art. 10, \u00a7 2, may add signs or adapt the speed limit; it was not possible to read any individual authorisation or municipal rule.",
+          "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
+        ],
+        "legalValidity": {
+          "entryIntoForce": {
+            "status": "KNOWN",
+            "value": "2021-03-01",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; amendments after the archived version were not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        },
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-6a9298e1-6304-4f2a-b2ed-74073663fd07",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Art. 24 applies art. 19 with other distances."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "createdAt": "2026-12-24T20:08:12Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
