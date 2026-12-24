@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a7eebbd55667cb06c6834b27",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "0743492453f8c94287aad392ea9893963c451736",
+  "startedAt": "2026-12-24T03:16:26Z",
+  "completedAt": "2026-12-24T03:20:51Z",
+  "assigned": [
+    "lk-00b45890-6c1a-4710-b73a-7f270394b828",
+    "lk-13f546c3-b422-4444-90b9-8591a2cf451f",
+    "lk-2079112d-23e1-48c7-b360-78926c79860f",
+    "lk-6ec50650-bd77-4920-91e3-2974e3067536",
+    "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d",
+    "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+    "lk-ef8e8038-e9f7-4572-aff7-cbf1a3f86c8c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00b45890-6c1a-4710-b73a-7f270394b828",
+      "inputSha256": "7e21f3514caed37548dc39c37329d0f92a8b17da4b31e7e8e64296806a1cde09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-545e0c9c1813f1601d674a9f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e557cccc2d278e7480b07dc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0bb5331d332d52b52b57b9e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7e21f3514caed37548dc39c37329d0f92a8b17da4b31e7e8e64296806a1cde09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company is a waste producer whose site waste is collected, so the duty to give the identification number of the place of production on request concerns it.",
+        "blind": true
+      },
+      "notes": "Verified against art. 7.1.1 version 1512922 (from 1 July 2024, no end date, no future version in the consolidation): all six categories, the producer duty of the second paragraph and the fallback of the third paragraph are stated correctly; the 2026-06-05 amending decree does not touch art. 7.1.1. No other ACTIVE record states this rule."
+    },
+    {
+      "propositionId": "lk-13f546c3-b422-4444-90b9-8591a2cf451f",
+      "inputSha256": "fef90b058b6895224c494785be73d8784e5a6bc52fd035a1ef9638ac264373f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation points to lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a for the carrier definition, but that record is now SPLIT; the ACTIVE definition is in lk-98967093-2fbd-482e-8a41-02c99d9e0050 (already named).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop the reference to lk-2ce894b0 or mark it as the SPLIT original and keep only lk-98967093 as the current carrier-definition record.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-167111a71853647bb94719a5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8126b1fdbf263d247510ce96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27992fd4b02b5586b8fd12f8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d235f647e279acbd9d61269",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREMA subsection 7.2.1 (waste register content) not re-read; the record does not restate it."
+      ],
+      "attestation": {
+        "propositionSha256": "fef90b058b6895224c494785be73d8784e5a6bc52fd035a1ef9638ac264373f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that itself takes its site waste to a processor is a waste producer making its own arrangements and is directly bound by art. 6.1.1.3.",
+        "blind": true
+      },
+      "notes": "Verified against art. 6.1.1.3 version 1301968 (from 16 December 2016, single version, no future version) and the cross-referenced arts. 6.1.1.2 (1546449, from 23 July 2026; exceptions 1 to 10 and art. 25 Materials Decree proviso) and 6.1.2.1 (1499491) with art. 6.1.4.1. Points 1 to 4 and both cross-reference exception statements are accurate and kept apart; the reading of point 2 as following the scope of art. 6.1.1.2 is labelled as a reading. Not a duplicate of the art. 6.1.1.2 or 6.1.2.1 records."
+    },
+    {
+      "propositionId": "lk-2079112d-23e1-48c7-b360-78926c79860f",
+      "inputSha256": "bd063dc7f208397068aa4df776453ee09c9034c971e9ec6633b03a8f695bc5ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e6"],
+          "explanation": "Art. 2.3.2.1 § 2 says only that the unit regulation for recycled aggregates states (vermeldt) the test method and conformity check of the pak-spray test; it does not itself impose a duty on the producer to apply them. The action phrase \"applies the test method ... set in the unit regulation\" slightly overstates the modality; the duty to meet the unit regulation is in art. 2.3.2.2 (lk-d7722b9f-c50b-47f0-97e2-b80917eff0e7).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Rephrase as: the test method and conformity check of the pak-spray test are those stated in the unit regulation for recycled aggregates (not read here).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528e52c232ea0807b93a792e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-486e795730aa885584962b75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e": "4c842eb9237bf285ca692f1228b4ca89c67f9de283b25550314e908a6d24025b"
+      },
+      "unreadSources": [
+        "VLAREMA annex 2.3.2.A (PAH totals) and annex 2.2, section 2, not read; the record does not restate them.",
+        "OVAM unit regulation (eenheidsreglement) for recycled aggregates is not archived as binding text; not read."
+      ],
+      "attestation": {
+        "propositionSha256": "bd063dc7f208397068aa4df776453ee09c9034c971e9ec6633b03a8f695bc5ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A road-works contractor whose milled asphalt becomes asphalt granulate is concerned at least indirectly, and a contractor operating its own crusher may be the producer of the granulate.",
+        "blind": true
+      },
+      "notes": "Verified against art. 2.3.2.1 version 1499125 (from 29 June 2024, single version, no future version) and art. 1.2.1 § 2, 3° (1546414). The definition, the permission to test qualitatively with infrared without a prior pak-spray test, the clear-peaks rule and the unit-regulation reference are stated accurately. Duplicate check: lk-30ced50c (digest 4c842eb9..., read without review fields) states the § 2 derogation, the spray test, optional infrared confirmation for unclear colouring and the GC-MS counter-test, but not the infrared-without-prior-spray-test permission, the clear-peaks rule, the asphalt granulate definition or the unit-regulation reference, so the narrowed record is no longer a true duplicate; the DEPENDS_ON edge is correct. Merging the remaining statements into lk-30ced50c later remains an editorial option."
+    },
+    {
+      "propositionId": "lk-6ec50650-bd77-4920-91e3-2974e3067536",
+      "inputSha256": "26cc7cbd964ccc78bb766f3cf1c89c9cf627258f1e1bc10e0c4687af9e6af69d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-98967093-2fbd-482e-8a41-02c99d9e0050": "a63977a7d002213bf06fb0671ea115e45d22d2a5fa5659fba53982315ddaa768"
+      },
+      "attestation": {
+        "propositionSha256": "26cc7cbd964ccc78bb766f3cf1c89c9cf627258f1e1bc10e0c4687af9e6af69d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exclusion can concern a construction company acting as holder that returns waste such as packaging to its supplier of similar goods under a take-back scheme (art. 6.1.1.2 § 1, 6°), although it normally concerns take-back and reuse actors.",
+        "blind": true
+      },
+      "notes": "Verified against art. 6.1.2.1 § 2, second paragraph (1499491, from 8 April 2024, no future version; not amended by the 2026-06-05 decree) and art. 6.1.1.2 § 1, 5° to 7° (1546449); the three actor categories and their conditions are quoted and paraphrased correctly. EXCEPTION_TO lk-98967093 is correct: that record states the § 1 registration duty but not this exclusion (it states only the separate art. 6.1.3.1 exclusion from collector registration); lk-2ff0cce2 states the first paragraph of § 2 only. No duplicate. The Fable reading on own-transport is labelled as a reading."
+    },
+    {
+      "propositionId": "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d",
+      "inputSha256": "6fdaa5b5f5d8a7433696b72f426784e1daec85ad0f78758af37349620014318e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "evidenceIds": ["e10"],
+          "explanation": "The timing statement records that art. 13, 2°, of the decree of 5 June 2026 removed bags for non-risk medical waste from the § 2 exception from 23 July 2026, but not the transitional rule of art. 28 of the same decree: blue bags that met art. 5.2.3.5 as in force before art. 7 of that decree (which now requires a grey bag produced with recycled plastics conform art. 5.3.13.1) may still be used for six months from the decree's entry into force, i.e. until about 23 January 2027. The omission does not affect a construction company materially.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the timing or limitations: art. 28 of the decree of 5 June 2026 lets blue bags meeting the former art. 5.2.3.5 be used for six months from its entry into force (23 July 2026); the six-month end date is a computation, to be cited from the archived decree text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7799977af4d3478367b9d812",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-681496ae9ae30fe1205de632",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-890d9fb6575361f3ce9f161e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35dd1bd722d190f22f010f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ed25bacebbdfb1a81e6d26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bc426708a8f0cc5eedb45e65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8069db6b630a7dc29a48d6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e50d26759672f94c72af22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No ministerial decision granting additional exceptions under § 2, second paragraph, is archived; earlier article versions of 5.3.13.1 are not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "6fdaa5b5f5d8a7433696b72f426784e1daec85ad0f78758af37349620014318e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders use plastic waste bags on sites and depots; the building-rubble and asbestos bag exceptions are directly relevant to them.",
+        "blind": true
+      },
+      "notes": "Verified against art. 5.3.13.1 version 1546441 (from 23 July 2026, no end date, no future version) and art. 13 of the amending decree of 5 June 2026 (in force 23 July 2026): prohibition, 80%/90% steps with half post-consumer, drawstring exclusion, certification proof, four § 2 exceptions, ministerial power and § 3 stock transition are all accurate; the 100% to 90% history is correctly described. No other ACTIVE record states art. 5.3.13.1 (the compound original lk-16b4eac0 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+      "inputSha256": "ebf46159e161f7810d81cd9838d7d8294b84e5dd43ea6dba7383b216a14d3a43",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-41f333ba6ef8fde3150dd9d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c76c5fb466405c4563607efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a68b3057812380804efa82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ebf46159e161f7810d81cd9838d7d8294b84e5dd43ea6dba7383b216a14d3a43",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company offering business residual waste in containers from its sites or depots is a waste producer bound by the transparent-bag prohibition.",
+        "blind": true
+      },
+      "notes": "Verified against art. 5.3.13.2 version 1472037 (from 3 June 2023, single version, no future version; not amended by the 2026-06-05 decree): actor, prohibition, 60-litre step until 1 January 2023, and the ship and medical-waste exceptions are accurate. The non-conformity note is confirmed by arts. 5.5.3.5/1 and 5.5.4.3/1 (versions from 8 April 2024). No other ACTIVE record states this prohibition (the compound original lk-16b4eac0 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-ef8e8038-e9f7-4572-aff7-cbf1a3f86c8c",
+      "inputSha256": "6daeffeaf665a09eaaa0b4b32837982c000e2ceda8a76267d8c9bcca01544f6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4a7c69718220251226d76e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdf796a1b93a529abe4101f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-715f6ec62930308a40fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a36c8c864e229a3cbf978c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de873ac9a6863cdfaed9b2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5236ee39aa5ceed87a2df75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e6806025bfe1e9c1da96a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5248df489af2d1375c21406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05130386804cfc4eac28da1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4412a3e8a5f147a7c178e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975b3200927ca5b8a27bb143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-865393b7d344774e52d9f749",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1fe4bcb45eb84aa382d5bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-522f84e840016a5a2a340408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6daeffeaf665a09eaaa0b4b32837982c000e2ceda8a76267d8c9bcca01544f6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Large asphalt plants of road-construction companies can be combustion installations of rubric 43.4 coded M1, though classification of a given plant was not verified.",
+        "blind": false
+      },
+      "notes": "SPLIT original kept as history; its lifecycle names three ACTIVE successors (lk-7206f018, lk-d8be49c7, lk-ee16fcf7), each with a SPLIT_FROM edge back. Its historical text was checked against arts. 4.1.9.3.1, 4.1.9.3.4 and 4.1.9.3.5 of VLAREM II as inserted by art. 15 of the decree of 1 October 2026, art. 40, 3° (M1 definition), art. 41, 173°, and arts. 75-76 (in force 3 November 2026 except listed articles): accurate. Compound by design, correctly retired as SPLIT; no further action. Attested non-blind because the member is listed in knownReviewExposure and its lifecycle reason cites earlier review conclusions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Blind final review of corrected and split-successor revisions; binding text read locally in the archived Codex Vlaanderen VLAREMA consolidation, the VLAREMA amending decree of 5 June 2026 and the VLAREM II amending decree of 1 October 2026 (unchanged between the bundle base commit and current origin/main). Six records attested blind; lk-ef8e8038 non-blind (knownReviewExposure)."
+}
