@@ -8,6 +8,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import { CompanyProfile } from '../company/company.service';
 import { I18n } from '../i18n/i18n.service';
@@ -38,6 +39,8 @@ export interface SitePublicContract {
     | null;
   readonly claims: readonly ClaimDays[];
   readonly subcontractors: readonly SiteSubcontractor[];
+  /** Whether the company lets the site record what may cost time or money (BC43). */
+  readonly recordsEvents: boolean;
 }
 
 /**
@@ -48,12 +51,20 @@ export interface SitePublicContract {
  */
 @Component({
   selector: 'flie-site-public-contract',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (found()?.contract; as contract) {
       <section class="card" aria-labelledby="site-public-contract-heading">
         <h2 id="site-public-contract-heading">{{ i18n.t('publicContract.title') }}</h2>
         <p>{{ contract.authority }}</p>
+        @if (found()?.recordsEvents) {
+          <p>
+            <a class="btn btn-secondary" [routerLink]="['/sites', siteId(), 'public-events']">{{
+              i18n.t('publicEvents.site.title')
+            }}</a>
+          </p>
+        }
         @if (contract.decree === 'no') {
           <p data-no-decree>{{ i18n.t('publicContract.siteNoDecree') }}</p>
         }

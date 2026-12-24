@@ -1,6 +1,7 @@
 import type {
   AfterSalesPhoto,
   AfterSalesPhotoView,
+  AfterSalesRepairView,
   AfterSalesStore,
   AfterSalesSweep,
   AfterSalesView,
@@ -53,7 +54,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
   }
 
   async list(): Promise<AfterSalesView[]> {
-    const [files, photos] = await this.db.batch<Row>([
+    const [files, photos, repairs] = await this.db.batch<Row>([
       this.db.prepare(
         `SELECT f.*, s.label AS site_label, s.address AS site_address, s.state AS site_state,
            s.project_id, p.label AS project_label, e.display_name AS employer_name,
@@ -71,6 +72,12 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
         `SELECT id, file_id, content_type, size_bytes, created_at FROM after_sales_photos
          WHERE state = 'stored' ORDER BY created_at, id`,
       ),
+      // The author's name is read from users on each request, so erasure's label shows at once.
+      this.db.prepare(
+        `SELECT r.id, r.file_id, r.done_on, r.outcome, r.note, u.display_name AS name
+         FROM after_sales_repairs r JOIN users u ON u.id = r.recorded_by
+         ORDER BY r.done_on DESC, r.created_at DESC, r.id`,
+      ),
     ]);
     const byFile = new Map<string, AfterSalesPhotoView[]>();
     for (const row of (photos?.results ?? []) as unknown as PhotoRow[]) {
@@ -81,6 +88,18 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
         receivedAt: row.created_at,
       };
       byFile.set(row.file_id, [...(byFile.get(row.file_id) ?? []), photo]);
+    }
+    const repairsOf = new Map<string, AfterSalesRepairView[]>();
+    for (const row of repairs?.results ?? []) {
+      const repair = {
+        id: String(row['id']),
+        doneOn: String(row['done_on']),
+        outcome: row['outcome'] as AfterSalesRepairView['outcome'],
+        note: String(row['note']),
+        recordedByName: String(row['name']),
+      };
+      const fileId = String(row['file_id']);
+      repairsOf.set(fileId, [...(repairsOf.get(fileId) ?? []), repair]);
     }
     const text = (row: Row, column: string): string | null => row[column] as string | null;
     return (files?.results ?? []).map((row) => {
@@ -97,6 +116,7 @@ export class D1AfterSalesStore extends D1Records<AfterSalesFields> implements Af
         guaranteeEndsOn: text(row, 'guarantee_ends_on'),
         employerName: text(row, 'employer_name'),
         photos: byFile.get(file.id) ?? [],
+        repairs: repairsOf.get(file.id) ?? [],
       };
     });
   }

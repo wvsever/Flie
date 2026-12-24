@@ -198,6 +198,12 @@ describe('ApplianceDetail', () => {
     });
     sent.flush({});
     await settle(fixture);
+    // The order names the appliance, so its technician can open it (ADR 0176).
+    const { id } = sent.request.body as { id: string };
+    http
+      .expectOne({ method: 'PUT', url: `${URL}/${appliance().id}/work-orders/${id}` })
+      .flush({ linked: true });
+    await settle(fixture);
     http.expectOne(URL).flush({ enabled: true, appliances: [appliance()] });
     await settle(fixture);
     expect(root.querySelector('[role="status"] a')?.getAttribute('href')).toBe('/sites/s1');

@@ -10,8 +10,8 @@ import {
 import { RouterLink } from '@angular/router';
 import { Api } from '../api/api';
 import { I18n } from '../i18n/i18n.service';
-import type { PublicAdvanceFacts } from './public-advance-rules';
-import { advanceText, setOffLines } from './public-advance-text';
+import type { PaidClaim, PublicAdvanceFacts } from './public-advance-rules';
+import { advanceText, claimSetOffLines, setOffLines } from './public-advance-text';
 
 /**
  * The advance beside a public contract's claims (BC81, ADR 0157): whether one is due, and that a
@@ -31,6 +31,9 @@ import { advanceText, setOffLines } from './public-advance-text';
         @for (line of setOff(); track line) {
           <li>{{ line }}</li>
         }
+        @for (line of expected(); track line) {
+          <li data-expected>{{ line }}</li>
+        }
       </ul>
     }
     <p class="small">
@@ -45,7 +48,7 @@ export class PublicAdvanceNote {
   private readonly api = inject(Api);
   readonly projectId = input.required<string>();
   /** Read again when the claims change, as their sum decides when it is taken back. */
-  readonly claims = input.required<readonly unknown[]>();
+  readonly claims = input.required<readonly PaidClaim[]>();
   private readonly facts = signal<PublicAdvanceFacts | null>(null);
   private readonly recorded = computed(() => {
     const facts = this.facts();
@@ -54,6 +57,11 @@ export class PublicAdvanceNote {
   protected readonly text = computed(() => {
     const facts = this.recorded();
     return facts === null ? null : advanceText(facts, this.i18n);
+  });
+  /** What is left of each claim the advance is set off against. */
+  protected readonly expected = computed(() => {
+    const facts = this.recorded();
+    return facts === null ? [] : claimSetOffLines(facts, this.claims(), this.i18n);
   });
   /** Only once an advance was received: before that there is nothing to take back. */
   protected readonly setOff = computed(() => {

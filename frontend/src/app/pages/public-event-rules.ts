@@ -32,6 +32,8 @@ export interface PublicEvent {
   readonly answerBy: string | null;
   readonly sentOn: string | null;
   readonly figuresSentOn: string | null;
+  /** The site a supervisor recorded it from; null when the office did. */
+  readonly siteLabel: string | null;
   readonly version: number;
 }
 
@@ -47,6 +49,8 @@ export const FIGURES_DAYS = 90;
 export const PRICE_DAYS = 30;
 /** Art. 80, § 1: hours to confirm an oral order. */
 const CONFIRM_MS = 48 * 3_600_000;
+/** Art. 80, § 1: working days the authority has, from its receipt, to refute a confirmed order. */
+export const REFUTE_WORKING_DAYS = 3;
 
 export interface SendBy {
   readonly day: string;

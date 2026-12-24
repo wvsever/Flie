@@ -22,3 +22,7 @@ A field on the invoice, which would not cover bank guarantees or amounts held of
 ## Consequences
 
 Goes with its archived project under ended-record retention. Not built: a link to the invoice or payment, interest, and part releases of public works, which have their own page. For a specialist: whether the fifteen days need a registered letter. The Dutch and French texts need a native speaker's review.
+
+## Amendment: the invoice (24 December 2026)
+
+Money held back can name the invoice it was held from ([ADR 0172](0172-links-between-papers.md), migration 0232).

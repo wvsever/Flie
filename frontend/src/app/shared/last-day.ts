@@ -17,6 +17,13 @@ export const workingDay = (date: string, step: 1 | -1): string => {
   return day;
 };
 
+/** The working day `count` working days after `date`, which does not count itself. */
+export const workingDaysAfter = (date: string, count: number): string => {
+  let day = date;
+  for (let left = count; left > 0; left -= 1) day = workingDay(shiftDays(day, 1), 1);
+  return day;
+};
+
 /**
  * The last day of a period of `days` after `event` (Regulation 1182/71, art. 3): the day of the
  * event does not count, and an end on a Saturday, Sunday or public holiday moves to the next

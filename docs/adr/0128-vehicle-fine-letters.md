@@ -44,7 +44,7 @@ Whether managing the company's own disputes (Act of 30 July 2018, art. 10, § 1,
 
 ## Not in this slice
 
-Reminders by e-mail; the letter's file; sending the answer or using Justonweb; recovering a fine from a worker, which was not read. No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
+The letter's file; sending the answer or using Justonweb; recovering a fine from a worker, which was not read. The weekly office e-mail counts letters that wait since [ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections). No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 

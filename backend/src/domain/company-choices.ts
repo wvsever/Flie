@@ -98,6 +98,11 @@ export interface CompanyChoiceValues {
   /** Workers open the safety data sheets of their sites of today (BC49, ADR 0114). */
   readonly workerProductSheets: boolean;
   /**
+   * The technician opens the appliance or complaint their work order is for, and records the work
+   * (BC57, BC64, ADR 0176).
+   */
+  readonly workerServiceJobs: boolean;
+  /**
    * A work order asks for a photo of the insulation before it is covered, on a project whose energy
    * evidence names insulation (BC62, ADR 0117).
    */
@@ -346,6 +351,10 @@ export interface CompanyChoiceValues {
    * Whether crews read the signal person's checklist beside a street permit (BC16, ADR 0167).
    */
   readonly signalChecklist: boolean;
+  /** Whether supervisors record events on public works from the site (BC43, ADR 0097). */
+  readonly publicSiteEvents: boolean;
+  /** Whether workers see their own catch-up rest on Today (BC22, ADR 0044). */
+  readonly workerCatchUp: boolean;
   /**
    * Whether the overtime recovery year runs from 1 July, as PC 124 sets for installers of heating,
    * ventilation, air conditioning and sanitary fittings, instead of 1 April (BC22, ADR 0168).
@@ -372,6 +381,7 @@ export const WORKER_SCREEN_FIELDS = [
   'workerVehiclePapers',
   'workerEnergyPhoto',
   'workerProductSheets',
+  'workerServiceJobs',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 export type WorkerScreenField = (typeof WORKER_SCREEN_FIELDS)[number];
 
@@ -468,6 +478,8 @@ export type ChoiceCard =
   | 'signRounds'
   | 'pumpingLog'
   | 'signalChecklist'
+  | 'publicSiteEvents'
+  | 'workerCatchUp'
   | 'recoveryYear';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
@@ -520,6 +532,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'signRounds',
   'pumpingLog',
   'signalChecklist',
+  'publicSiteEvents',
+  'workerCatchUp',
   'recoveryYear',
 ];
 
@@ -555,6 +569,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   workerVehiclePapers: false,
   workerEnergyPhoto: false,
   workerProductSheets: false,
+  workerServiceJobs: false,
   economicNoticeCount: null,
   economicNoticeAdvice: null,
   diaryTemperature: false,
@@ -634,6 +649,8 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   signRoundYears: 5,
   pumpingLog: false,
   signalChecklist: false,
+  publicSiteEvents: false,
+  workerCatchUp: false,
   recoveryYearJuly: false,
 };
 
@@ -690,6 +707,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     signRounds: null,
     pumpingLog: null,
     signalChecklist: null,
+    publicSiteEvents: null,
+    workerCatchUp: null,
     recoveryYear: null,
   },
   version: 0,
@@ -751,6 +770,8 @@ type Added = Pick<
   | 'inspectionVisitYears'
   | SiteLogField
   | 'signalChecklist'
+  | 'publicSiteEvents'
+  | 'workerCatchUp'
   | 'recoveryYearJuly'
 >;
 
@@ -838,6 +859,10 @@ function readAddedChoices(
   if (typeof pumpingLog !== 'boolean') return { field: 'pumpingLog' };
   const signalChecklist = sent('signalChecklist');
   if (typeof signalChecklist !== 'boolean') return { field: 'signalChecklist' };
+  const publicSiteEvents = sent('publicSiteEvents');
+  if (typeof publicSiteEvents !== 'boolean') return { field: 'publicSiteEvents' };
+  const workerCatchUp = sent('workerCatchUp');
+  if (typeof workerCatchUp !== 'boolean') return { field: 'workerCatchUp' };
   const recoveryYearJuly = sent('recoveryYearJuly');
   if (typeof recoveryYearJuly !== 'boolean') return { field: 'recoveryYearJuly' };
   return {
@@ -871,6 +896,8 @@ function readAddedChoices(
       signRoundYears,
       pumpingLog,
       signalChecklist,
+      publicSiteEvents,
+      workerCatchUp,
       recoveryYearJuly,
     },
   };
@@ -1244,6 +1271,8 @@ export function changedCards(
   if (differs('signRounds', 'signRoundYears')) changed.push('signRounds');
   if (differs('pumpingLog')) changed.push('pumpingLog');
   if (differs('signalChecklist')) changed.push('signalChecklist');
+  if (differs('publicSiteEvents')) changed.push('publicSiteEvents');
+  if (differs('workerCatchUp')) changed.push('workerCatchUp');
   if (differs('recoveryYearJuly')) changed.push('recoveryYear');
   return changed;
 }

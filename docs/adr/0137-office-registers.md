@@ -25,7 +25,7 @@ BC67, BC72, BC73 and BC78 each ask for lists an administrator types, changes and
 
 The same e-mail now also counts three lists other tickets keep, by the days their pages use: dossier documents of active workers and subcontractors that ended or end within 30 days, 120 for a work permit (BC4); equipment whose latest report names a next inspection within 30 days or passed, only while the company keeps that register (BC37); and the company's own recognitions that ended, or provisional ones from a month before the last day to ask the extension (BC31). Still counts only, never a name. One more statement in the call that already reads the counts, so the nightly run makes no extra call.
 
-For a company that has the e-mail on, a week may now bring one where it brought none before. Site permits and vehicle papers keep their own e-mails ([ADR 0052](0052-permit-reminders-by-email.md)). Not counted yet: dates of private-customer contracts (BC24) and trainings.
+For a company that has the e-mail on, a week may now bring one where it brought none before. Site permits and vehicle papers keep their own e-mails ([ADR 0052](0052-permit-reminders-by-email.md)). The open paperwork of [ADR 0171](0171-open-paperwork-reminders.md) is counted too. Not counted yet: dates of private-customer contracts (BC24) and trainings other than the diisocyanate training.
 
 ## Retention
 

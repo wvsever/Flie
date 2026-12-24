@@ -1,6 +1,6 @@
 /**
  * What the office records when a private customer pays with a public renovation loan (BC83, ADR
- * 0148): the lender and up to three days. Never an income or an amount. Pure functions.
+ * 0148): the lender and up to four days. Never an income or an amount. Pure functions.
  */
 import type { LocalDate } from './dates';
 import { oneOf, pastDay, reading, refuse, required, type Body, type Read } from './record-fields';
@@ -17,7 +17,12 @@ export interface RenovationLoanFields {
   /** The lender approved the project. */
   readonly approvedOn: LocalDate | null;
   readonly signedOn: LocalDate | null;
+  /** A deposit came in without an invoice; an invoice is known from the invoices page. */
+  readonly depositOn: LocalDate | null;
 }
+
+/** Whose rules speak of money paid; for the others a deposit says nothing, so it is not kept. */
+const DEPOSIT_LENDERS: readonly LoanLender[] = ['swcs', 'other'];
 
 export const readRenovationLoan = (body: Body, today: LocalDate): Read<RenovationLoanFields> =>
   reading(() => {
@@ -26,7 +31,10 @@ export const readRenovationLoan = (body: Body, today: LocalDate): Read<Renovatio
       appliedOn: pastDay(body, 'appliedOn', today),
       approvedOn: pastDay(body, 'approvedOn', today),
       signedOn: pastDay(body, 'signedOn', today),
+      depositOn: pastDay(body, 'depositOn', today),
     };
+    if (fields.depositOn !== null && !DEPOSIT_LENDERS.includes(fields.lender))
+      refuse('depositOn', 'not-for-lender');
     let last = '';
     for (const field of ['appliedOn', 'approvedOn', 'signedOn'] as const) {
       const day = fields[field];

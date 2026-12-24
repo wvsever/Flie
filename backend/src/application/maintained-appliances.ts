@@ -168,7 +168,16 @@ export async function addVisit(
   raw: unknown,
 ): Promise<Result<{ readonly visit: ApplianceVisit; readonly replayed: boolean }>> {
   const allowed = await writer(deps, actor);
-  if (!allowed.ok) return allowed;
+  return allowed.ok ? recordVisit(deps, allowed.value, applianceId, raw) : allowed;
+}
+
+/** Records a visit for someone whose right to do so was checked: the office, or the technician. */
+export async function recordVisit(
+  deps: MaintainedApplianceDeps,
+  by: Actor,
+  applianceId: string,
+  raw: unknown,
+): Promise<Result<{ readonly visit: ApplianceVisit; readonly replayed: boolean }>> {
   const appliance = UUID.test(applianceId) ? await deps.appliances.get(applianceId) : null;
   if (appliance === null) return fail({ kind: 'not-found' });
   const body = asBody(raw);
@@ -197,7 +206,7 @@ export async function addVisit(
     reportedOn: null,
     recordedAt: nowIn(deps),
   };
-  return (await deps.appliances.addVisit(visit, allowed.value.userId)) === 'added'
+  return (await deps.appliances.addVisit(visit, by.userId)) === 'added'
     ? ok({ visit, replayed: false })
     : fail({ kind: 'conflict', reason: 'mutation-reused' });
 }

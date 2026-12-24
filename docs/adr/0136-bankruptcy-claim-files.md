@@ -36,3 +36,7 @@ Entering the claim in the court's register, looking up bankruptcies, the open re
 
 - **Working out the last day.** Rejected: only the judgment sets it.
 - **Marking the customer as bankrupt elsewhere in Flie.** Rejected: it would show the fact to people who do not need it.
+
+## Amendment: open complaints (24 December 2026)
+
+Open complaints of BC64 can be added for a subcontractor and are named for a customer ([ADR 0172](0172-links-between-papers.md)).

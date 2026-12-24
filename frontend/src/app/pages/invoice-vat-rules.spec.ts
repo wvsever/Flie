@@ -6,19 +6,23 @@ import {
   suggestVat,
   VAT_CUSTOMERS,
   VAT_JOBS,
+  VAT_SPECIALS,
   VAT_WORKS,
   vatCodes,
   type VatAnswers,
+  type VatSpecial,
   type VatWork,
 } from './invoice-vat-rules';
 
 // BC10, ADR 0165: royal decree no. 1, art. 20; royal decree no. 20, headings XXXI and XXXVII, and
-// art. 1quater/1.
+// art. 1quater/1. ADR 0174: table A, headings XXXII, XXXIII, XXXVI and XL; table B, X and XI.
 const HOME: VatAnswers = {
   customer: 'end-user',
   job: 'existing-home',
+  special: null,
   use: 'private',
   occupiedIn: 1990,
+  notOccupied: false,
 };
 const answer = (over: Partial<VatAnswers>, work: VatWork | null = 'works', year = 2026) => {
   const { treatment, reason } = suggestVat({ ...HOME, ...over }, work, year);
@@ -39,13 +43,11 @@ describe('suggestVat', () => {
     ]);
   });
 
-  it('keeps what the reduced rates leave out at the normal rate, except where rules were not read', () => {
-    for (const job of VAT_JOBS) {
-      expect(answer({ job }, 'cleaning')).toEqual(['normal', 'cleaning']);
+  it('keeps what the reduced rates leave out at the normal rate', () => {
+    for (const job of VAT_JOBS) expect(answer({ job }, 'cleaning')).toEqual(['normal', 'cleaning']);
+    for (const job of VAT_JOBS.filter((each) => each !== 'special')) {
       for (const work of ['fossil-heating', 'outside', 'business-rooms'] as const)
-        expect(answer({ job }, work)).toEqual(
-          job === 'special' ? [null, 'special'] : ['normal', work],
-        );
+        expect(answer({ job }, work)).toEqual(['normal', work]);
     }
   });
 
@@ -62,7 +64,7 @@ describe('suggestVat', () => {
 
   it('splits a home with a business, unless the line is for the private part', () => {
     expect(answer({ use: 'mixed' })).toEqual([null, 'split']);
-    expect(answer({ use: 'mixed' }, 'heat-pump')).toEqual([null, 'split']);
+    expect(answer({ use: 'mixed' }, 'heat-pump')).toEqual([null, 'split-heating']);
     expect(answer({ use: 'mixed' }, 'private-part')).toEqual(['renovation', 'renovation']);
     expect(answer({ use: null }, 'private-part')).toEqual(['renovation', 'renovation']);
   });
@@ -73,7 +75,7 @@ describe('suggestVat', () => {
     expect(answer({ job: 'new-home' }, 'heat-pump')).toEqual(['heat-pump', 'heat-pump-new-home']);
     expect(answer({ job: 'rebuild-undeclared' }, 'heat-pump')[0]).toBe('heat-pump');
     expect(answer({ job: 'new-home', use: null }, 'heat-pump')).toEqual([null, 'missing']);
-    expect(answer({ job: 'new-home', use: 'mixed' }, 'heat-pump')).toEqual([null, 'split']);
+    expect(answer({ job: 'new-home', use: 'mixed' }, 'heat-pump')).toEqual([null, 'split-heating']);
     expect(answer({ job: 'other' }, 'heat-pump')).toEqual(['normal', 'job-other']);
     expect(answer({ occupiedIn: 2022 }, 'heat-pump', 2031)).toEqual(['normal', 'young-home']);
     expect(answer({ job: 'new-home' }, 'heat-pump', 2025)).toEqual(['normal', 'new-home']);
@@ -87,14 +89,105 @@ describe('suggestVat', () => {
     expect(answer({ job: 'rebuild-undeclared' })).toEqual(['normal', 'new-home']);
   });
 
-  it('suggests nothing while an answer is missing or the rules are not read', () => {
+  it('suggests nothing while an answer is missing', () => {
     expect(answer({}, null)).toEqual([null, 'missing']);
     expect(answer({ customer: null })).toEqual([null, 'missing']);
     expect(answer({ job: null })).toEqual([null, 'missing']);
     expect(answer({ use: null })).toEqual([null, 'missing']);
     expect(answer({ occupiedIn: null })).toEqual([null, 'missing']);
     for (const customer of VAT_CUSTOMERS.filter((each) => each !== 'returns'))
-      expect(answer({ customer, job: 'special' })).toEqual([null, 'special']);
+      expect(answer({ customer, job: 'special' })).toEqual([null, 'missing']);
+  });
+});
+
+describe('suggestVat for buildings with a rate of their own (ADR 0174)', () => {
+  const special = (
+    kind: VatSpecial,
+    over: Partial<VatAnswers> = {},
+    work: VatWork = 'works',
+    year = 2026,
+  ) => answer({ job: 'special', special: kind, occupiedIn: null, ...over }, work, year);
+  const fresh = { notOccupied: true };
+
+  it('gives 6% to schools, social housing and housing for people with a disability at any age', () => {
+    for (const [kind, treatment] of [
+      ['school', 'education'],
+      ['social', 'social-housing'],
+      ['adapted', 'adapted-home'],
+      ['disability', 'disability-housing'],
+    ] as const) {
+      for (const customer of ['end-user', 'other'] as const)
+        expect(special(kind, { customer })).toEqual([treatment, treatment]);
+      expect(special(kind, {}, 'heat-pump')[0]).toBe(treatment);
+    }
+  });
+
+  it('gives 12% under social policy, or 6% once the building is ten years old', () => {
+    for (const [kind, treatment] of [
+      ['public', 'public-housing'],
+      ['care', 'public-housing'],
+      ['letting', 'social-letting'],
+      ['let-care', 'social-letting'],
+    ] as const) {
+      expect(special(kind)).toEqual([null, 'missing']);
+      expect(special(kind, fresh)).toEqual([treatment, treatment]);
+      expect(special(kind, { occupiedIn: 2017 })).toEqual([treatment, treatment]);
+      expect(special(kind, { occupiedIn: 2016 })).toEqual(['renovation', 'renovation']);
+      // A year typed before the box was ticked no longer counts.
+      expect(special(kind, { ...fresh, occupiedIn: 1990 })[0]).toBe(treatment);
+    }
+  });
+
+  it('gives a heat pump its own 6% where the building is at 12%', () => {
+    expect(special('care', { occupiedIn: 2020 }, 'heat-pump')).toEqual(['heat-pump', 'heat-pump']);
+    expect(special('public', fresh, 'heat-pump')).toEqual(['heat-pump', 'heat-pump-new-home']);
+    expect(special('letting', fresh, 'heat-pump', 2031)[0]).toBe('social-letting');
+  });
+
+  it('asks the age where the customer can be an end user', () => {
+    expect(special('public', { customer: 'other' })).toEqual([null, 'missing']);
+    expect(special('letting', { customer: 'other', occupiedIn: 1990 })[0]).toBe('social-letting');
+    expect(special('care', { customer: 'other', occupiedIn: 1990 })[0]).toBe('renovation');
+  });
+
+  it('keeps heating on fossil fuel at the building’s rate, where its heading does not exclude it', () => {
+    expect(special('school', {}, 'fossil-heating')).toEqual(['education', 'special-fossil']);
+    expect(special('care', { occupiedIn: 1990 }, 'fossil-heating')).toEqual([
+      'public-housing',
+      'special-fossil',
+    ]);
+    expect(special('letting', fresh, 'fossil-heating')[0]).toBe('social-letting');
+    expect(special('letting', { occupiedIn: 1990 }, 'fossil-heating')).toEqual([
+      null,
+      'special-unclear',
+    ]);
+  });
+
+  it('leaves out what lies outside, business rooms and demolition alone', () => {
+    for (const kind of VAT_SPECIALS) {
+      expect(special(kind, fresh, 'outside')).toEqual(
+        kind === 'school' ? ['education', 'school-outside'] : ['normal', 'outside'],
+      );
+      expect(special(kind, fresh, 'demolition')).toEqual([null, 'special-unclear']);
+      expect(special(kind, fresh, 'cleaning')).toEqual(['normal', 'cleaning']);
+    }
+    expect(special('social', {}, 'business-rooms')).toEqual(['normal', 'business-rooms']);
+    expect(special('school', {}, 'business-rooms')[0]).toBe('education');
+    expect(special('social', { use: 'mixed' })).toEqual([null, 'split']);
+    expect(special('social', { use: null })).toEqual([null, 'missing']);
+    for (const work of ['heat-pump', 'fossil-heating'] as const)
+      for (const kind of ['care', 'let-care', 'public'] as const)
+        expect(special(kind, { occupiedIn: 1990, use: 'mixed' }, work)).toEqual([
+          null,
+          'split-heating',
+        ]);
+    for (const kind of ['care', 'let-care', 'disability'] as const) {
+      expect(special(kind, fresh, 'business-rooms')).toEqual(['normal', 'business-rooms']);
+      expect(special(kind, { ...fresh, use: 'mixed' })).toEqual([null, 'split-care']);
+    }
+    expect(special('care', { ...fresh, use: 'mixed' }, 'private-part')[0]).toBe('public-housing');
+    expect(special('social', { use: 'mixed' }, 'private-part')[0]).toBe('social-housing');
+    expect(special('school', { use: null })[0]).toBe('education');
   });
 });
 
@@ -128,10 +221,22 @@ describe('knownAnswers', () => {
     });
     expect(knownAnswers([{ vat: null }, vat('renovation')])).toEqual({
       customer: 'end-user',
-      job: 'existing-home',
+      job: null,
+      special: null,
+    });
+    expect(knownAnswers([vat('adapted-home')])).toEqual({
+      customer: null,
+      job: 'special',
+      special: 'adapted',
+    });
+    // Two kinds of building share this one.
+    expect(knownAnswers([vat('public-housing')])).toEqual({
+      customer: null,
+      job: 'special',
+      special: null,
     });
     expect(knownAnswers([vat('normal'), vat('reverse-charge')]).customer).toBe('returns');
-    expect(knownAnswers([vat('normal')])).toEqual({ customer: null, job: null });
+    expect(knownAnswers([vat('normal')])).toEqual({ customer: null, job: null, special: null });
   });
 });
 
@@ -158,6 +263,16 @@ describe('vatCodes', () => {
     ]);
     expect(labels('rebuild', codes)[0]).toBe('6% afbraak');
     expect(labels('heat-pump', codes)[0]).toBe('6%');
+    const special = [
+      code('6% scholen', 600),
+      code('6% sociale huisvesting', 600),
+      code('12%', 1200),
+      code('12% rubriek XI', 1200),
+    ];
+    expect(labels('education', special)[0]).toBe('6% scholen');
+    expect(labels('social-housing', special)[0]).toBe('6% sociale huisvesting');
+    expect(labels('public-housing', special)[0]).toBe('12%');
+    expect(labels('social-letting', special)[0]).toBe('12% rubriek XI');
   });
 
   it('picks no code that names something else, nor a 0% code that does not say why', () => {

@@ -3,7 +3,7 @@
  * are stored with a version and an audit event; no rule on the server reads them, nothing is
  * refused because a deadline passed and nothing is sent to an authority.
  */
-import { localDateIn } from '../domain/dates';
+import { localDateIn, type LocalDate } from '../domain/dates';
 import {
   CLAIMS_PER_CONTRACT,
   decreeByItself,
@@ -19,10 +19,13 @@ import {
   type PublicClaim,
   type PublicContract,
   type PublicEvent,
+  type SiteEvent,
 } from '../domain/public-contracts';
 import { subcontractorLevels } from '../domain/recognitions';
 import { hasPermission } from '../domain/roles';
+import type { SiteRegion, Worksite } from '../domain/sites';
 import type { ChainStore } from './chain';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import type { RecognitionStore } from './recognitions';
@@ -61,6 +64,7 @@ export interface PublicContractDeps {
   readonly contracts: PublicContractStore;
   readonly chain: Pick<ChainStore, 'list'>;
   readonly recognitions: Pick<RecognitionStore, 'ofChain'>;
+  readonly choices: CompanyChoicesDeps['choices'];
   readonly store: Pick<SiteStore, 'getProject' | 'getWorksite' | 'worksiteIdsForUser'>;
   readonly clock: { now(): string };
   readonly companyTimeZone: () => Promise<string>;
@@ -137,14 +141,22 @@ export interface SitePublicContract {
     | null;
   readonly claims: readonly Omit<PublicClaim, 'id' | 'projectId' | 'amountCents' | 'version'>[];
   readonly subcontractors: readonly SiteSubcontractor[];
+  /** Whether the company lets the site record events (BC43). */
+  readonly recordsEvents: boolean;
 }
 
-/** For administrators and the site's supervisors today; another site is "not found". */
-export async function getSitePublicContract(
+interface SiteScope {
+  readonly site: Worksite;
+  readonly today: LocalDate;
+  readonly actorId: string;
+}
+
+/** Administrators and the site's supervisors today; another site is "not found". */
+async function siteFor(
   deps: PublicContractDeps,
   actor: Actor | null,
   worksiteId: string,
-): Promise<Result<SitePublicContract>> {
+): Promise<Result<SiteScope>> {
   if (actor === null) return fail({ kind: 'unauthenticated' });
   const admin = hasPermission(actor.role, 'sites:manage');
   if (!admin && !hasPermission(actor.role, 'sites:read-supervised'))
@@ -156,8 +168,32 @@ export async function getSitePublicContract(
     const supervised = await deps.store.worksiteIdsForUser(actor.userId, today, 'supervisor');
     if (!supervised.includes(worksiteId)) return fail({ kind: 'not-found' });
   }
+  return ok({ site, today, actorId: actor.userId });
+}
+
+const siteEvent = (event: PublicEvent): SiteEvent => ({
+  id: event.id,
+  kind: event.kind,
+  occurredOn: event.occurredOn,
+  occurredAt: event.occurredAt,
+  description: event.description,
+  effect: event.effect,
+  answerBy: event.answerBy,
+  sentOn: event.sentOn,
+});
+
+/** For administrators and the site's supervisors today; another site is "not found". */
+export async function getSitePublicContract(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SitePublicContract>> {
+  const scope = await siteFor(deps, actor, worksiteId);
+  if (!scope.ok) return scope;
+  const { site, today } = scope.value;
   const contract = site.projectId === null ? null : await deps.contracts.contract(site.projectId);
-  if (contract === null) return ok({ contract: null, claims: [], subcontractors: [] });
+  if (contract === null)
+    return ok({ contract: null, claims: [], subcontractors: [], recordsEvents: false });
   const {
     authority,
     category,
@@ -191,6 +227,7 @@ export async function getSitePublicContract(
       }),
     ),
     subcontractors: await siteSubcontractors(deps, contract.projectId, today),
+    recordsEvents: (await currentChoices(deps.choices)).publicSiteEvents,
   });
 }
 
@@ -364,8 +401,16 @@ export async function savePublicEvent(
   const today = localDateIn(new Date(deps.clock.now()), await deps.companyTimeZone());
   const read = readPublicEvent(body, today);
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
-  const event: PublicEvent = { id, projectId, ...read.fields, version: body['version'] + 1 };
   const stored = await deps.contracts.event(id);
+  const event: PublicEvent = {
+    id,
+    projectId,
+    ...read.fields,
+    // Where it was recorded stays as it was; the office cannot set it.
+    worksiteId: stored?.worksiteId ?? null,
+    siteLabel: stored?.siteLabel ?? null,
+    version: body['version'] + 1,
+  };
   if (stored !== null && stored.projectId !== projectId) return fail({ kind: 'not-found' });
   if (stored?.version === event.version && sameEvent(stored, event)) return ok({ event: stored });
   if ((stored?.version ?? 0) !== body['version'])
@@ -379,6 +424,98 @@ export async function savePublicEvent(
   return (await deps.contracts.saveEvent(event, actorId, nowOf(deps)))
     ? ok({ event })
     : fail({ kind: 'conflict', reason: 'stale-version' });
+}
+
+export interface SitePublicEvents {
+  /** The company choice; nothing is read while it is off. */
+  readonly enabled: boolean;
+  readonly siteLabel: string;
+  readonly address: string;
+  readonly region: SiteRegion | null;
+  readonly country: string;
+  readonly today: LocalDate;
+  /** Whether the royal decree applies by itself; null when the site has no public contract. */
+  readonly decree: 'yes' | 'no' | 'unknown' | null;
+  /** What was recorded from this site, latest first; never what the office added elsewhere. */
+  readonly events: readonly SiteEvent[];
+}
+
+/** The page of a site's supervisors and administrators; the phone keeps it for later. */
+export async function getSitePublicEvents(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  worksiteId: string,
+): Promise<Result<SitePublicEvents>> {
+  const scope = await siteFor(deps, actor, worksiteId);
+  if (!scope.ok) return scope;
+  const { site, today } = scope.value;
+  const enabled = (await currentChoices(deps.choices)).publicSiteEvents;
+  const contract =
+    enabled && site.projectId !== null ? await deps.contracts.contract(site.projectId) : null;
+  return ok({
+    enabled,
+    siteLabel: site.label,
+    address: site.address,
+    region: site.region,
+    country: site.country,
+    today,
+    decree: contract === null ? null : decreeByItself(contract.estimatedValueCents),
+    events:
+      contract === null
+        ? []
+        : (await deps.contracts.events(contract.projectId))
+            .filter((event) => event.worksiteId === worksiteId)
+            .map(siteEvent),
+  });
+}
+
+/**
+ * Records an event from the site, through the phone's outbox (BC43): a company choice, off by
+ * default. The supervisor adds only; the office changes it and records what it sent. The phone
+ * chooses the id, so a repeat answers with what is stored, also after the office changed it.
+ */
+export async function recordSiteEvent(
+  deps: PublicContractDeps,
+  actor: Actor | null,
+  worksiteId: string,
+  raw: unknown,
+): Promise<Result<{ readonly event: SiteEvent; readonly replayed: boolean }>> {
+  const scope = await siteFor(deps, actor, worksiteId);
+  if (!scope.ok) return scope;
+  const { site, today, actorId } = scope.value;
+  const body = asBody(raw);
+  const id = body['id'];
+  if (typeof id !== 'string' || !UUID.test(id))
+    return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
+  const replay = (stored: PublicEvent): Result<{ event: SiteEvent; replayed: boolean }> =>
+    stored.worksiteId === worksiteId
+      ? ok({ event: siteEvent(stored), replayed: true })
+      : fail({ kind: 'conflict', reason: 'mutation-reused' });
+  const stored = await deps.contracts.event(id);
+  if (stored !== null) return replay(stored);
+  if (!(await currentChoices(deps.choices)).publicSiteEvents)
+    return fail({ kind: 'conflict', reason: 'switched-off' });
+  if (site.state === 'archived') return fail({ kind: 'conflict', reason: 'site-archived' });
+  const { projectId } = site;
+  if (projectId === null || (await deps.contracts.contract(projectId)) === null)
+    return fail({ kind: 'conflict', reason: 'no-public-contract' });
+  // What the office sent is the office's to record.
+  const read = readPublicEvent({ ...body, sentOn: null, figuresSentOn: null }, today);
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  if ((await deps.contracts.events(projectId)).length >= EVENTS_PER_CONTRACT)
+    return fail({ kind: 'conflict', reason: 'too-many-events' });
+  const event: PublicEvent = {
+    id,
+    projectId,
+    ...read.fields,
+    worksiteId,
+    siteLabel: site.label,
+    version: 1,
+  };
+  if (await deps.contracts.saveEvent(event, actorId, nowOf(deps)))
+    return ok({ event: siteEvent(event), replayed: false });
+  const raced = await deps.contracts.event(id);
+  return raced === null ? fail({ kind: 'conflict', reason: 'stale-version' }) : replay(raced);
 }
 
 export async function removePublicEvent(

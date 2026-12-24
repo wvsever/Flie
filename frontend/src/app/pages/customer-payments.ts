@@ -15,11 +15,13 @@ import { formatEuro } from '../shared/expense-receipts';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import {
+  askableCents,
   consumerTerm,
   CUSTOMER_KINDS,
   ENTRY_KINDS,
   GROUPS,
   groupOf,
+  heldOpenCents,
   letterTerm,
   openCents,
   remindersOf,
@@ -124,6 +126,12 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                         }}</span>
                       </span>
                       <span class="row-meta">{{ meta(invoice) }}</span>
+                      @if (heldBack(invoice); as line) {
+                        <span class="small"
+                          >{{ line }}
+                          <a routerLink="/held-amounts">{{ i18n.t('held.title') }}</a></span
+                        >
+                      }
                       @if (termLine(invoice); as line) {
                         <span class="small">{{ line }}</span>
                       }
@@ -285,7 +293,7 @@ const TONES: Readonly<Partial<Record<Group, string>>> = {
                           </div>
                         </div>
 
-                        @if (group.cents > 0) {
+                        @if (askable(invoice) > 0) {
                           <h3>{{ i18n.t('customerPayments.letter') }}</h3>
                           @if (invoice.disputedSince !== null) {
                             <p class="notice small" role="note">
@@ -390,6 +398,14 @@ export class CustomerPaymentsPage implements OnInit {
   protected euro(cents: number): string {
     return formatEuro(cents, this.i18n.locale());
   }
+  protected askable(invoice: CollectedInvoice): number {
+    return askableCents(invoice);
+  }
+  /** What the customer holds back, so nobody asks for it as if it were late. */
+  protected heldBack(invoice: CollectedInvoice): string | null {
+    const held = heldOpenCents(invoice);
+    return held === 0 ? null : this.i18n.t('customerPayments.held', { amount: this.euro(held) });
+  }
   protected groupKey(group: Group): MessageKey {
     return `customerPayments.group.${group}`;
   }
@@ -418,12 +434,12 @@ export class CustomerPaymentsPage implements OnInit {
     this.fresh(invoice);
   }
 
-  /** The likeliest entry: all that is open, paid today; or paid back when too much was paid. */
+  /** The likeliest entry: all that is open and not held back, paid today; or paid back when too much was paid. */
   private fresh(invoice: CollectedInvoice): void {
     const open = openCents(invoice);
     this.change(this.kind, open < 0 ? 'refund' : 'payment');
     this.day.set(this.today());
-    this.amount.set(open === 0 ? '' : amountText(Math.abs(open)));
+    this.amount.set(open === 0 ? '' : amountText(Math.abs(askableCents(invoice) || open)));
   }
 
   protected status(invoice: CollectedInvoice, group: Group): string {
@@ -454,7 +470,7 @@ export class CustomerPaymentsPage implements OnInit {
   /** The reminders sent, and for a private customer until when the first one gives time. */
   protected termLine(invoice: CollectedInvoice): string | null {
     const [first, ...later] = remindersOf(invoice);
-    if (first === undefined || openCents(invoice) <= 0) return null;
+    if (first === undefined || askableCents(invoice) <= 0) return null;
     const last = later.at(-1) ?? first;
     const reminded = this.i18n.t('customerPayments.reminded', {
       count: later.length + 1,
@@ -491,7 +507,8 @@ export class CustomerPaymentsPage implements OnInit {
     const lines = (...parts: (string | null)[]): string =>
       parts.filter((part) => part !== null && part !== '').join('\n');
     const earlier = remindersOf(invoice);
-    const open = this.euro(openCents(invoice));
+    const open = this.euro(askableCents(invoice));
+    const held = heldOpenCents(invoice);
     const paid = invoice.grossCents - openCents(invoice);
     const until = letterTerm(invoice, today);
     const clause = this.clause().trim();
@@ -515,6 +532,7 @@ export class CustomerPaymentsPage implements OnInit {
           : i18n.t('customerPayments.doc.due', { day: day(invoice.dueOn) }),
         i18n.t('customerPayments.doc.gross', { amount: this.euro(invoice.grossCents) }),
         paid === 0 ? null : i18n.t('customerPayments.doc.paid', { amount: this.euro(paid) }),
+        held === 0 ? null : i18n.t('customerPayments.doc.held', { amount: this.euro(held) }),
         i18n.t('customerPayments.doc.left', { amount: open }),
         invoice.customerReference === null
           ? null

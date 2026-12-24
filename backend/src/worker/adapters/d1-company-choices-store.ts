@@ -128,6 +128,7 @@ const ROW_FLAGS = [
   'partTime',
   'teamWork',
   'workerProductSheets',
+  'workerServiceJobs',
   'wasteRegister',
   'installerNotices',
   'neighbourPhotos',
@@ -146,6 +147,8 @@ const ROW_FLAGS = [
   'signRounds',
   'pumpingLog',
   'signalChecklist',
+  'publicSiteEvents',
+  'workerCatchUp',
   'recoveryYearJuly',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
 const ROW_NUMBERS = [
@@ -206,6 +209,8 @@ const ROW_CARDS = [
   'signRounds',
   'pumpingLog',
   'signalChecklist',
+  'publicSiteEvents',
+  'workerCatchUp',
   'recoveryYear',
 ] as const satisfies readonly ChoiceCard[];
 type RowCard = (typeof ROW_CARDS)[number];

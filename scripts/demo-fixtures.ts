@@ -212,6 +212,7 @@ export interface DemoText {
     readonly pipeEffect: string;
     readonly order: string;
     readonly record: string;
+    readonly school: string;
   };
   /** Two trainings: one followed, with its refund asked, and one to come (BC74). */
   readonly trainings: {
@@ -422,6 +423,7 @@ export interface DemoText {
   readonly maintenance: {
     readonly boiler: string;
     readonly heatPump: string;
+    readonly job: string;
     readonly product: string;
   };
   /** A house handed over, a leak reported later and a contract that renews (BC64, 65, 68, 76). */
@@ -639,6 +641,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       order: 'Extra regenafvoer aan de achtergevel (demo)',
       record:
         'Volgens het proces-verbaal ontbrak een veiligheidsnet; het hing er sinds de ochtend (demo)',
+      school: 'De toezichter vroeg ter plaatse een extra deur naar de speelplaats (demo)',
     },
     trainings: {
       formwork: 'Veilig bekisten (demo)',
@@ -778,6 +781,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     maintenance: {
       boiler: 'Gasketel stookplaats (demo)',
       heatPump: 'Warmtepomp dak (demo)',
+      job: 'Warmtepomp op het dak nakijken (demo)',
       product: 'Isolatieplaat Voorbeeld 100 (demo)',
     },
     afterHandover: {
@@ -986,6 +990,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       order: 'Descente d’eau supplémentaire à l’arrière (démo)',
       record:
         'Selon le procès-verbal, un filet de sécurité manquait ; il était en place depuis le matin (démo)',
+      school: 'Le surveillant a demandé sur place une porte de plus vers la cour (démo)',
     },
     trainings: {
       formwork: 'Coffrage en sécurité (démo)',
@@ -1127,6 +1132,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     maintenance: {
       boiler: 'Chaudière gaz, chaufferie (démo)',
       heatPump: 'Pompe à chaleur, toit (démo)',
+      job: 'Contrôler la pompe à chaleur du toit (démo)',
       product: 'Panneau isolant Exemple 100 (démo)',
     },
     afterHandover: {

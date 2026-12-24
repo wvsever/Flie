@@ -256,6 +256,7 @@ describe('public contracts', () => {
       contract: null,
       claims: [],
       subcontractors: [],
+      recordsEvents: false,
     });
     await put(PATH, terms());
     await put(claimPath(crypto.randomUUID()), facts());
@@ -273,6 +274,7 @@ describe('public contracts', () => {
           decree: 'yes',
         },
         subcontractors: [],
+        recordsEvents: false,
         claims: [
           {
             label: '1',
