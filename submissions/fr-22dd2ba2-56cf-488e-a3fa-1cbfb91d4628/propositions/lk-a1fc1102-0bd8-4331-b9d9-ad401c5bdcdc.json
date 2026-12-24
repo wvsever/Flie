@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-a1fc1102-0bd8-4331-b9d9-ad401c5bdcdc",
+  "kind": "deadline",
+  "title": "Ghent parking annual authorisation (2018), art. 4, § 4: the applicant receives the new or renewed authorisation within 2 weeks after the favourable decision of the college of mayor and aldermen, or is notified of the refusal within the same term; if the college has not decided on a timely renewal application before 31 December, the running authorisation is extended by law until the date of notice of the decision on the renewal",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766",
+      "passageId": "p-c77c4476f52f0d834ba95b4f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 4. De aanvrager ontvangt de nieuwe of verlengde jaartoelating binnen een termijn van 2 weken\nna de gunstige beslissing van het college van burgemeester en schepenen, of wordt binnen\ndezelfde termijn in kennis gesteld van de weigeringsbeslissing."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-parking-annual-permit-regulation-2018",
+      "sourceSha256": "a7c88563c72cdc4f00bcfe51721d86a07d94928e33404202c260fcee0f470766",
+      "passageId": "p-c77c4476f52f0d834ba95b4f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien het college van burgemeester en schepenen vóór 31 december niet beslist over een\ntijdig ingediende verlengingsaanvraag, dan wordt de lopende jaartoelating van rechtswege\nverlengd tot de datum van de kennisgeving van de beslissing over de verlengingsaanvraag."
+    }
+  ],
+  "actor": {
+    "text": "The City of Ghent, whose college of mayor and aldermen decides on an application for a new or renewed annual authorisation; the applicant receives the authorisation or the refusal notice.",
+    "evidenceIds": [
+      "e1",
+      "e2"
+    ]
+  },
+  "action": {
+    "text": "The applicant receives the new or renewed authorisation after a favourable decision of the college, or is notified of the refusal decision.",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Extension by law applies only to a renewal application submitted in time on which the college has not decided before 31 December.",
+      "evidenceIds": [
+        "e2"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Within 2 weeks after the college's favourable decision, or within the same term for notice of the refusal. A timely renewal not decided before 31 December: the running authorisation is extended by law until the date of notice of the decision on the renewal.",
+      "evidenceIds": [
+        "e1",
+        "e2"
+      ]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "2 weeks.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "limitations": [
+    "Source: City of Ghent, 'Reglement over de jaartoelating voor tijdelijke inname van parkeerplaatsen' (council 19 November 2018, published 21 November 2018, in force 1 January 2019 under art. 9), PDF archived with SHA-256 a7c88563…470766, no version IDs. No amendment is listed in the copy; whether it was amended or repealed since was not verified.",
+    "It is an annual authorisation to reserve parking places with temporary E1 no-parking signs for construction or removal jobs (for example containers or removal lifts), not a parking permit for vans; occupations outside it follow the regular permit procedure of the police regulation on private occupation of the public road.",
+    "The application procedure and deadlines (art. 4, § 1) are in lk-f94e7944-3321-47e6-a512-33a32ec248c6. 'Tijdig ingediend' is not defined in § 4; the renewal deadline is in art. 4, § 1, b (before 1 November of the year of the running authorisation). Art. 4, § 4 states no consequence if the City misses the 2-week term.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6, which two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-140d320578580442b110a2e3) found joined the applicant's duties (art. 4, § 1) with the delivery term and the extension by law of art. 4, § 4, which have another actor and trigger; this record states art. 4, § 4 only. Quotations re-checked against the archived PDF.",
+    "Research only, not legal advice. Flie decides no eligibility and never blocks a plan; dates the office types stay the company's own records."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: delivery of the decision and extension by law (art. 4, § 4)."
+    }
+  ]
+}
