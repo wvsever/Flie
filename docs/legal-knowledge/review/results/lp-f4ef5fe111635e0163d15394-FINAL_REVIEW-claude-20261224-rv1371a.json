@@ -1,0 +1,548 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f4ef5fe111635e0163d15394",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1371a"
+  },
+  "baseCommit": "ee22c7d9d2736c244249d4459c530e94af246613",
+  "startedAt": "2026-12-24T01:10:00Z",
+  "completedAt": "2026-12-24T01:22:54Z",
+  "assigned": [
+    "lk-034ea728-5bcc-4e8b-836b-9f943effe097",
+    "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+    "lk-084cef52-cd06-4d45-a845-96b61f7d4a94",
+    "lk-09806f46-470f-4bb7-a006-ce4ceb6e07c5",
+    "lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37",
+    "lk-19c45514-4f95-44f9-9623-12566348beed",
+    "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+    "lk-40f2c2a3-e1df-4b4b-9828-8d8350c9f022",
+    "lk-6142f52c-9acf-487e-9a35-3f3a34b086ee",
+    "lk-7aa80136-dffc-48cd-929e-284ce2efa039",
+    "lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-034ea728-5bcc-4e8b-836b-9f943effe097",
+      "inputSha256": "e63ec18c3714672ff2e907f75c2190edbac8233ec654d656edcc372e51b08230",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2468476d92d8240d8cc36be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e63ec18c3714672ff2e907f75c2190edbac8233ec654d656edcc372e51b08230",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+      "inputSha256": "6d40d671fd01043fa4413cafe67cdd60d96f9b1c75e0243389b899d428affaff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6d40d671fd01043fa4413cafe67cdd60d96f9b1c75e0243389b899d428affaff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-084cef52-cd06-4d45-a845-96b61f7d4a94",
+      "inputSha256": "068cd98d331ab4dd7b59b0216bdd0b1efe0d287e8ea2d71759a563ce3ad3b2cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "§ 5, 1° says that workers employed by the same employer, also as agency workers, at some time from 1 June 2025 to 31 May 2026 do not count as entering service from 1 June 2026. The record does not mention this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 5, 1° rule or link the record with the definition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2468476d92d8240d8cc36be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-93f9a781-c4fd-4afe-a204-10c0b8a4ce01": "6059bc474f9873b4968d77d691b9d17301a98959cb64b59e34255d2f266659f5"
+      },
+      "attestation": {
+        "propositionSha256": "068cd98d331ab4dd7b59b0216bdd0b1efe0d287e8ea2d71759a563ce3ad3b2cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-09806f46-470f-4bb7-a006-ce4ceb6e07c5",
+      "inputSha256": "5f78bdd8b6959b5925d4a575e277aabaef131443ef81e346b76d169f3556fff2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 4 lets the King extend the rules to excluded groups or exempt covered groups; the record mentions such a power only for home workers and flying staff.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5f78bdd8b6959b5925d4a575e277aabaef131443ef81e346b76d169f3556fff2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37",
+      "inputSha256": "c7e26b00e866603c2e0f4550a0cdcd06d6b1ff398f2a192e5ff359dbe2aa39f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record quotes the version of art. 85 before 8 September 2026. The version from that date (p-f744e31c03d8860b622c3226) has the same §§ 4 and 5, so the rule is unchanged, but the record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the version in force from 8 September 2026.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a52a327e2e055e740903b4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4afd6041582b60248bdea64e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f744e31c03d8860b622c3226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c7e26b00e866603c2e0f4550a0cdcd06d6b1ff398f2a192e5ff359dbe2aa39f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-19c45514-4f95-44f9-9623-12566348beed",
+      "inputSha256": "59ab69ee94bd3ee3bd752b95465e993f1db9e7d41e2d3aa480827e76c4101c97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e570d89e0b52a657cfb5da18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdbf79913782c39f7e1094a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f1f87e79c4e28b5046e569c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "59ab69ee94bd3ee3bd752b95465e993f1db9e7d41e2d3aa480827e76c4101c97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2c646927-3d97-4588-bb72-4c4d832e8508",
+      "inputSha256": "bff70a22e43fc496e65775ab2f0f2f58c495cfd2c5ffb85ab2488986d282b1d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e05b88dc9164b3bf1f964522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6c5e12176069f9491049034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0612d99b277d19ae818b93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "bff70a22e43fc496e65775ab2f0f2f58c495cfd2c5ffb85ab2488986d282b1d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-40f2c2a3-e1df-4b4b-9828-8d8350c9f022",
+      "inputSha256": "f8afdb5d8a922b773657557d584540f67a3add65236a3e998fb482efc60135a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ff9f68555b0c56ba9b7fc67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f8afdb5d8a922b773657557d584540f67a3add65236a3e998fb482efc60135a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6142f52c-9acf-487e-9a35-3f3a34b086ee",
+      "inputSha256": "ee6e48ead3936b10292f96f28f969cbe894a95631dd97125eb358a198d849be8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dec71f1242d7485d1a35855b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-125400aaff108ac588310d42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec001bd0351034ff2d3ed40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa7723ef1ea9db8565432c76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ee6e48ead3936b10292f96f28f969cbe894a95631dd97125eb358a198d849be8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7aa80136-dffc-48cd-929e-284ce2efa039",
+      "inputSha256": "f6235942b1a86fac2f138ecf88741e58d61775263ddcf0c4f986cd693e3817e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f6235942b1a86fac2f138ecf88741e58d61775263ddcf0c4f986cd693e3817e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0",
+      "inputSha256": "51b9d70828786d11a2ba25b8d0ed49cd2fd41a9a5533d8a983980ef66f5fe813",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d3f4089f3b7895d549a4867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16c32852eed0d0c7bb4d2af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2b8a9d6214ac207c3e5925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "51b9d70828786d11a2ba25b8d0ed49cd2fd41a9a5533d8a983980ef66f5fe813",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5a72f4bb713551d65060a460020d11c81f8ea6be",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5a72f4bb713551d65060a460020d11c81f8ea6be",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023",
+      "sourceSha256": "75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e"
+    },
+    {
+      "sourceId": "joint-committees-royal-decree-1978-07-05",
+      "sourceSha256": "5b27be55f2d34422023e2d82530df27ae19848c3276e13a3df193d235f13641a"
+    },
+    {
+      "sourceId": "joint-subcommittees-royal-decree-1985-03-13",
+      "sourceSha256": "49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    }
+  ]
+}
