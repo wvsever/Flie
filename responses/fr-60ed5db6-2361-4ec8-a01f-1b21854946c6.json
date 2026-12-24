@@ -1,0 +1,141 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T08:22:27Z",
+  "executorCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "requestCommit": "459a819de8cc314a269adc6ea3094e27f7ef2306",
+  "resourceUsage": {
+   "processCpuNanoseconds": 21992063539,
+   "processPeakRssBytes": 1332568064,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 21992063349,
+   "waitedChildCpuNanoseconds": 1878912000,
+   "waitedChildPeakRssBytes": 1332568064
+  },
+  "runAttempt": "1",
+  "runId": "51544326948",
+  "startedAt": "2026-12-24T08:22:03Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 20,
+   "path": "responses/fr-60ed5db6-2361-4ec8-a01f-1b21854946c6/queue.json",
+   "sha256": "f5847860768d43b19b22f78f4025bc373b1cf10b4e08f14672f6f0a6288b58d9"
+  }
+ ],
+ "operation": "packages.find",
+ "requestId": "fr-60ed5db6-2361-4ec8-a01f-1b21854946c6",
+ "requestSha256": "6a18586397edd544f8854f889708fc8118f74acb2052bdb6af9b2c9264d1b38f",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define; claim a listed package with this response as queueRequestId",
+  "matchedPropositions": 1,
+  "notQueued": [
+   {
+    "factoryReady": false,
+    "formalStatus": "REJECTED",
+    "id": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f2",
+      "result": "lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f3",
+      "result": "lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f4",
+      "result": "lp-3900b2fd042208fa747ad5ad-INITIAL_REVIEW-claude-20261224-fr1371b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f1",
+      "result": "lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f2",
+      "result": "lp-3e321ba3e5041976be2ed333-INITIAL_REVIEW-chatgpt-lr7c-05-20261214.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-8cde4ad2bc753bb37c053951-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f2",
+      "result": "lp-8cde4ad2bc753bb37c053951-INITIAL_REVIEW-chatgpt-20261220-1731-b8d7.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "TIME",
+      "finding": "f2",
+      "result": "lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f3",
+      "result": "lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+      "severity": "MAJOR"
+     },
+     {
+      "code": "EXCEPTIONS",
+      "finding": "f4",
+      "result": "lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+      "severity": "MINOR"
+     },
+     {
+      "code": "CURRENCY",
+      "finding": "f5",
+      "result": "lp-b5bb1e67811360da32434e2b-INITIAL_REVIEW-opus-20261223-rv279b.json",
+      "severity": "INFO"
+     },
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-eb329c146c75d945d59f9e40-INITIAL_REVIEW-gpt62-lr7c-20261220-1724-6f9c.json",
+      "severity": "MAJOR"
+     }
+    ],
+    "reasons": [
+     "Opus claude-20261224-fr1371b: CORRECT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-lr7c-05-20261214: CORRECT with 1 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent20-social: blocked (Deferred to separate source-specific assessment package; primary evidence and context not yet sufficiently examined.)",
+     "GPT-6.2 chatgpt-20261220-1731-b8d7: CORRECT with 2 open material finding(s)",
+     "GPT-6.2 chatgpt-20261217-agent20-social: blocked (Deferred to separate evidence-review package; full primary passages have not yet been assessed.)"
+    ]
+   }
+  ],
+  "notQueuedTotal": 1,
+  "packages": [],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-rv279p",
+ "status": "OK"
+}
