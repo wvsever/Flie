@@ -7,6 +7,11 @@
  * accepted when the phone sends it later.
  */
 import { workerScreens, type WorkerScreens } from '../domain/company-choices';
+import {
+  phoneFirstAidCard,
+  type FirstAidCardContent,
+  type FirstAidCardStore,
+} from './first-aid-card';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { ExpenseReceiptStore } from './expense-receipts';
 import type { Actor } from './identity-ports';
@@ -24,6 +29,11 @@ export interface MyDayWithScreens extends MyDay {
   readonly receiptsToFollow: number;
   /** Open snags of today's sites, only while the snags choice is on; otherwise empty. */
   readonly openSnags: readonly { readonly worksiteId: string; readonly count: number }[];
+  /**
+   * The company's first-aid card (BC44), for anyone with a worker record; null while the choice
+   * is off or the card says nothing.
+   */
+  readonly firstAidCard: FirstAidCardContent | null;
 }
 
 export interface WorkerScreenDeps extends SiteDeps {
@@ -36,15 +46,18 @@ export async function myDayWithScreens(
   deps: WorkerScreenDeps,
   actor: Actor | null,
   choices: CompanyChoicesStore,
+  firstAid: Pick<FirstAidCardStore, 'get'>,
 ): Promise<Result<MyDayWithScreens>> {
   const day = await myDay(deps, actor);
   if (!day.ok) return day;
-  const screens = workerScreens(await currentChoices(choices));
+  const values = await currentChoices(choices);
+  const screens = workerScreens(values);
   const userId = actor?.userId ?? '';
   const siteIds = [...new Set(day.value.assignments.map((a) => a.worksite.id))];
-  const [receiptsToFollow, openSnags] = await Promise.all([
+  const [receiptsToFollow, openSnags, firstAidCard] = await Promise.all([
     day.value.worker === null ? 0 : deps.expenseReceipts.countToFollow(userId),
     screens.snags && siteIds.length > 0 ? deps.snags.countOpenForSites(siteIds) : [],
+    values.workerFirstAid && day.value.worker !== null ? phoneFirstAidCard(firstAid) : null,
   ]);
-  return ok({ ...day.value, workerScreens: screens, receiptsToFollow, openSnags });
+  return ok({ ...day.value, workerScreens: screens, receiptsToFollow, openSnags, firstAidCard });
 }

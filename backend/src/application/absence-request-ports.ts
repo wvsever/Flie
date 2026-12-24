@@ -81,7 +81,7 @@ export interface AbsenceRequestStore {
   approvedHolidaysBetween(from: string, to: string): Promise<AbsenceRequest[]>;
   /** The worker's pending and approved requests that touch the dates. */
   openForWorkerBetween(workerId: string, from: string, to: string): Promise<AbsenceRequest[]>;
-  /** Draft shifts of these workers between the dates, at most 2000. */
+  /** Draft shifts of these workers between the dates; never cut off. */
   shiftsOf(workerIds: readonly string[], from: string, to: string): Promise<PlannedShift[]>;
   getChange(id: string): Promise<AbsenceRequestChange | null>;
   /** Inserts the request, its days and its 'request' change; 'duplicate-id' when either id exists. */

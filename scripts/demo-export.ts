@@ -214,6 +214,7 @@ const output = [
   ...ordered.flatMap((table) => kept.filter((row) => row.table === table).map((row) => row.sql)),
   // Receipt images are not part of the work-order photo bundle. Keep the receipt, not a broken link.
   'UPDATE expense_receipts SET object_key = NULL, content_type = NULL, size_bytes = NULL, sha256 = NULL;',
+  'UPDATE purchase_deliveries SET object_key = NULL, content_type = NULL, size_bytes = NULL;',
   '',
 ].join('\n');
 // Rehearse the exact file against the migrated schema, first on an empty database

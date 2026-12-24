@@ -1,0 +1,896 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a537b261eb8ca02ef7184274",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:35:10Z",
+  "completedAt": "2026-12-23T19:41:32Z",
+  "assigned": [
+    "lk-09652428-f5c6-47e2-b57a-d4736ac6834a",
+    "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+    "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+    "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af",
+    "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+    "lk-8f85051e-b249-49f1-9076-95981c65d304",
+    "lk-93946c7d-d159-46d1-a9a9-631850f6efca",
+    "lk-9feb0418-2635-4896-965a-944630c62943",
+    "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+    "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+    "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+    "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09652428-f5c6-47e2-b57a-d4736ac6834a",
+      "inputSha256": "d040f2ab6fe9e9fd1a3af42084ef08f5f8f5425917eba203fa24753dac1d503c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81827862c9182e212fe3c5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd6af8dc25f36d5b355607b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac1acae218525d6006261cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8b283e45af50db78b687298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6f1d0c5c643b217b9c92173",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9a20aa582339b61ef56d3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.4.0.1, scope of section 5.2.4 (rubrics 2.3.6 and 2.4.4)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified.",
+        "Annex/point B criteria (arts. 5.2.4.1.6-5.2.4.1.11) not needed for this rule and not read in full."
+      ],
+      "attestation": {
+        "propositionSha256": "d040f2ab6fe9e9fd1a3af42084ef08f5f8f5425917eba203fa24753dac1d503c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds the landfill operator (rubric 2.3.6/2.4.4 installation); a construction company delivering waste is not bound unless it itself operates such a landfill, and the record presents it as context only.",
+        "blind": true
+      },
+      "notes": "Verified against art. 5.2.4.1.3 (version from 4 October 2014, only version in the archived Codex copies) and art. 5.2.4.1.1 § 2: 'De exploitant bewaart de vereiste informatie gedurende een periode van 10 jaar.' is quoted exactly; the hedge on 'exploitant' and the unstated start of the period are accurate. Control-test retention (art. 5.2.4.1.4 § 4) correctly left out. No other ACTIVE record states this rule (the compound original is SPLIT)."
+    },
+    {
+      "propositionId": "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+      "inputSha256": "b2fb7c04a9ba35583da4eb1237292b701839810fac5c09654cd0cc37bb133a0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4ff4bb309230fb60244dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec755265b95d8210434dc9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffe9be45f2f62c8b7147f165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified.",
+        "Annex 1 classification list rubric 17 thresholds (flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03) not re-read; the record does not state thresholds."
+      ],
+      "attestation": {
+        "propositionSha256": "b2fb7c04a9ba35583da4eb1237292b701839810fac5c09654cd0cc37bb133a0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a depot store of dangerous liquids (for example diesel or other CLP-labelled liquids in above-ground tanks or containers) classified under rubric 17 is the operator this duty binds; classification of the specific store was not verified.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.10 § 2, first and second sentences, quoted exactly; 'onverwijld' rendered as without delay. Not a duplicate of the rubric 6.4 parallel lk-c9ef36fc. Scope (art. 5.17.4.1.1), the CLP/GHS02 rule (art. 5.17.4.1.2 § 1) and the transport exclusion with its port/quay bring-back (art. 5.17.4.1.2 § 2) are stated correctly. Article version from 1 June 2015 is the only version in the archived Codex copies; the 2024-09-06 fuels-storage amending decree in the archive does not touch arts. 5.17.4.1.1-5.17.4.1.2 or 5.17.4.3.10-5.17.4.3.11."
+    },
+    {
+      "propositionId": "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+      "inputSha256": "c7c6ddce8ab65b2995c3722d3a0b774c34a6180c54726819c85567431537a73a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The scope article cited (art. 5.6.1.1.1 § 1) has a § 2 excluding short-term storage linked to transport (with a bring-back for regular short-term storage in ports, along quays or rail yards), read in context passage p-deeabd71f8da32adc8be24fc; the record does not mention it, unlike its rubric 17 sibling records. Of little practical weight for tanks buried in the ground.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the transport exclusion of art. 5.6.1.1.1 § 2 and its second subparagraph as an exception, or note it as not material for buried tanks.",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-201430e6108c892b7088d560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified.",
+        "Annex 5.17.5 (soil-corrosivity methods) not read; the record does not claim its content.",
+        "Decree of 27 March 1985 on water-catchment and protection zones and their delimitations: not read; the record leaves location to be determined."
+      ],
+      "attestation": {
+        "propositionSha256": "c7c6ddce8ab65b2995c3722d3a0b774c34a6180c54726819c85567431537a73a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that places a directly buried metal fuel tank of 10,000 l or more for a rubric 6.4 store at its depot in a water-catchment or protection zone type I/II or near stray currents must have this study made and follow the cathodic-protection rules.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.6.1.2.4 §§ 3 and 4 (version from 1 January 2025, only version in the archived Codex copies; the archived 2024-09-06 amending decree, art. 8, replaced § 1 only per its explanatory note). Thresholds (10,000 l, -500/-850/-950 mV), the drought/frost bar, the five-year and cathodic-protection waivers with expert supervision, and the three result categories are stated correctly; §§ 3-4 form one study-and-consequence rule. The rubric 17 counterpart (art. 5.17.4.2.4, 5,000 l) is a separate record (lk-09a08bb2), not a duplicate."
+    },
+    {
+      "propositionId": "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af",
+      "inputSha256": "120f4d885df8a288f4d4467cbde82f5b4f9328f74387c7948f6b540663534000",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffe9be45f2f62c8b7147f165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a334472ec31e9aea66d0eefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b85f20988d718c1914a86c9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified.",
+        "Annex 1 classification list rubric 17 thresholds (flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03) not re-read; the record does not state thresholds."
+      ],
+      "attestation": {
+        "propositionSha256": "120f4d885df8a288f4d4467cbde82f5b4f9328f74387c7948f6b540663534000",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a depot store of dangerous liquids (for example diesel or other CLP-labelled liquids in above-ground tanks or containers) classified under rubric 17 is the operator this duty binds; classification of the specific store was not verified.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.11 (both subparagraphs) quoted exactly; the operator's check for product before removal and the pollution-prevention duty are stated correctly. Not a duplicate of lk-c9ef36fc (rubric 6.4). Scope (art. 5.17.4.1.1), the CLP/GHS02 rule (art. 5.17.4.1.2 § 1) and the transport exclusion with its port/quay bring-back (art. 5.17.4.1.2 § 2) are stated correctly. Article version from 1 June 2015 is the only version in the archived Codex copies; the 2024-09-06 fuels-storage amending decree in the archive does not touch arts. 5.17.4.1.1-5.17.4.1.2 or 5.17.4.3.10-5.17.4.3.11."
+    },
+    {
+      "propositionId": "lk-8f0062bc-f9d5-4747-8dfb-28d790cfbee6",
+      "inputSha256": "e67d2aeddff22221341d452c6066b4aeb09d6e64ce189b3a952f37600493d552",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins five separately amendable duties of art. 5.17.4.3.10 §§ 1-3 and art. 5.17.4.3.11 (construction of collection arrangements, immediate handling of leaks and spills, intervention means, emptying of collection pits, rainwater removal after a product check) with different triggers and timing in one proposition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep this record as SPLIT history; the atomic rules are carried by the successor records lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9, lk-0ba49559-a224-4ad7-bfef-a296e1abab4a, lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259, lk-9feb0418-2635-4896-965a-944630c62943, lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "successorIds": [
+        "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+        "lk-0ba49559-a224-4ad7-bfef-a296e1abab4a",
+        "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+        "lk-9feb0418-2635-4896-965a-944630c62943",
+        "lk-30789505-2d6e-4d0c-9ed6-b9e54abeb9af"
+      ],
+      "passages": [
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4ff4bb309230fb60244dbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec755265b95d8210434dc9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffe9be45f2f62c8b7147f165",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a334472ec31e9aea66d0eefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b85f20988d718c1914a86c9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified."
+      ],
+      "notes": "Compound original, lifecycle already SPLIT; its lifecycle reason (which records earlier reviewers' split request) was read, so this item is not a blind assessment. Content checked against the archived text; no attestation is given because the item is not a PASS."
+    },
+    {
+      "propositionId": "lk-8f85051e-b249-49f1-9076-95981c65d304",
+      "inputSha256": "a3325b20b95a61fb59054234407e7d779e3f8c88c2ee04d5a291369eeee501bd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins in one proposition duties of different actors in art. 5.2.4.1.3: the characterisation requirement with its content and test rules (actor unnamed), the responsibility of the producer or waste manager for correct information (1°, fourth subparagraph) and the operator's 10-year retention (1°, fifth subparagraph).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep this record as SPLIT history; the atomic rules are carried by the successor records lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4, lk-cfd6b099-4e96-4303-bf79-23744fa820df, lk-09652428-f5c6-47e2-b57a-d4736ac6834a.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "successorIds": [
+        "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4",
+        "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+        "lk-09652428-f5c6-47e2-b57a-d4736ac6834a"
+      ],
+      "passages": [
+        {
+          "passageId": "p-81827862c9182e212fe3c5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd6af8dc25f36d5b355607b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac1acae218525d6006261cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-368492b1da41bc471281ff82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd7df57296b779da289922d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified."
+      ],
+      "notes": "Compound original, lifecycle already SPLIT; its lifecycle reason (which records earlier reviewers' split request) was read, so this item is not a blind assessment. Content checked against the archived text; no attestation is given because the item is not a PASS."
+    },
+    {
+      "propositionId": "lk-93946c7d-d159-46d1-a9a9-631850f6efca",
+      "inputSha256": "a0aec80ff4d112959bd260b1a6e9af2f02f67b3bca07a9424b69ba5281552df3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins art. 5.6.1.2.4 §§ 3-4 (rubric 6.4, metal tanks from 10,000 l) and art. 5.17.4.2.4 § 3 (rubric 17, from 5,000 l or 10,000 l for group 2) of different sections with different scopes and thresholds, and cites only the § 4 cathodic-protection text of art. 5.6.1.2.4 for both.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep this record as SPLIT history; the atomic rules are carried by the successor records lk-17f651a4-b99a-4f3e-96dd-804b4736964d, lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "successorIds": [
+        "lk-17f651a4-b99a-4f3e-96dd-804b4736964d",
+        "lk-09a08bb2-cde2-4c9a-91d3-90748c1431fc"
+      ],
+      "passages": [
+        {
+          "passageId": "p-201430e6108c892b7088d560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6eb4f121fc17f4de327100e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49485fc9ef475d381f7fc595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71137739682a5404e5cde1e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8eb7cb63a5b359c049016fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8502942c46fd4781339d9502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ec21e11a4ba8fa5d05b60e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725efafd3b85f63f3e659451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734d9dc076b33c99e85c211a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da3757e6f797170f40884a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-423e269bbe29bc276653c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b54b1d97a35ba5f336799e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified."
+      ],
+      "notes": "Compound original, lifecycle already SPLIT; its lifecycle reason (which records earlier reviewers' split request) was read, so this item is not a blind assessment. Content checked against the archived text; no attestation is given because the item is not a PASS."
+    },
+    {
+      "propositionId": "lk-9feb0418-2635-4896-965a-944630c62943",
+      "inputSha256": "e9dc274bdfc632a3a58778b8d960b1d9508a102e08ffe2c5a889ede9e80acebf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4ff4bb309230fb60244dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec755265b95d8210434dc9a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffe9be45f2f62c8b7147f165",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a334472ec31e9aea66d0eefe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified.",
+        "Annex 1 classification list rubric 17 thresholds (flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03) not re-read; the record does not state thresholds."
+      ],
+      "attestation": {
+        "propositionSha256": "e9dc274bdfc632a3a58778b8d960b1d9508a102e08ffe2c5a889ede9e80acebf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a depot store of dangerous liquids (for example diesel or other CLP-labelled liquids in above-ground tanks or containers) classified under rubric 17 is the operator this duty binds; classification of the specific store was not verified.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.10 § 3 quoted exactly; 'regelmatig, en ten minste na elke calamiteit' and the absence of a fixed interval are stated correctly. Not a duplicate of lk-c9ef36fc (rubric 6.4). Scope (art. 5.17.4.1.1), the CLP/GHS02 rule (art. 5.17.4.1.2 § 1) and the transport exclusion with its port/quay bring-back (art. 5.17.4.1.2 § 2) are stated correctly. Article version from 1 June 2015 is the only version in the archived Codex copies; the 2024-09-06 fuels-storage amending decree in the archive does not touch arts. 5.17.4.1.1-5.17.4.1.2 or 5.17.4.3.10-5.17.4.3.11."
+    },
+    {
+      "propositionId": "lk-b8a611e8-91cb-4e70-ae26-b83a72c8a259",
+      "inputSha256": "d25a50f643e39205d718bd743e0ec3036d883606b4d162706b8df670313b0071",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4ff4bb309230fb60244dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec755265b95d8210434dc9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffe9be45f2f62c8b7147f165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified.",
+        "Annex 1 classification list rubric 17 thresholds (flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03) not re-read; the record does not state thresholds."
+      ],
+      "attestation": {
+        "propositionSha256": "d25a50f643e39205d718bd743e0ec3036d883606b4d162706b8df670313b0071",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a depot store of dangerous liquids (for example diesel or other CLP-labelled liquids in above-ground tanks or containers) classified under rubric 17 is the operator this duty binds; classification of the specific store was not verified.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.10 § 2, third sentence, quoted exactly; the examples and the absence of a quantity are stated correctly. Not a duplicate of lk-c9ef36fc (rubric 6.4). Scope (art. 5.17.4.1.1), the CLP/GHS02 rule (art. 5.17.4.1.2 § 1) and the transport exclusion with its port/quay bring-back (art. 5.17.4.1.2 § 2) are stated correctly. Article version from 1 June 2015 is the only version in the archived Codex copies; the 2024-09-06 fuels-storage amending decree in the archive does not touch arts. 5.17.4.1.1-5.17.4.1.2 or 5.17.4.3.10-5.17.4.3.11."
+    },
+    {
+      "propositionId": "lk-cfd6b099-4e96-4303-bf79-23744fa820df",
+      "inputSha256": "79ade9e3b917279df4de174ff3182803f2b3015ce95738a76f2b162bea5191ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81827862c9182e212fe3c5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd6af8dc25f36d5b355607b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac1acae218525d6006261cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.4.0.1, scope of section 5.2.4 (rubrics 2.3.6 and 2.4.4)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "79ade9e3b917279df4de174ff3182803f2b3015ce95738a76f2b162bea5191ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that produces or manages construction and demolition waste sent to a Flemish landfill is the 'producent ... of de persoon die verantwoordelijk is voor het beheer' this sentence makes responsible for correct characterisation information.",
+        "blind": true
+      },
+      "notes": "Verified against art. 5.2.4.1.3, 1°, fourth subparagraph: quotation exact; the record correctly says the text assigns responsibility for correctness, not performance of the characterisation, and keeps point 3°, a), 2) out. No other ACTIVE record states this rule."
+    },
+    {
+      "propositionId": "lk-d5dd9c55-20af-4175-8c8e-c850b9b2d0e9",
+      "inputSha256": "66c233232e5a4df634579a752aa3b841f536bfc8f9b1b6aed2b473f1cea3d4e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Subsection 5.17.4.3, under which this article sits, is headed 'Opslag van gevaarlijke vloeistoffen in bovengrondse houders' (storage of dangerous liquids in above-ground tanks/containers, fixed tanks and portable containers; underground tanks are governed by subsection 5.17.4.2). The record names subsection 5.17.4.3 but its title and actor describe the scope only as 'stores of dangerous liquids, section 5.17.4, rubric 17', which a reader could take to include underground stores. Not blocking because the subsection is named and the stated duty is otherwise correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the actor or a condition that subsection 5.17.4.3 covers storage of dangerous liquids in above-ground tanks and portable containers (heading of subsection 5.17.4.3).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4ff4bb309230fb60244dbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec755265b95d8210434dc9a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34afae6c34865232b4f3d09c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified.",
+        "Annex 1 classification list rubric 17 thresholds (flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03) not re-read; the record does not state thresholds."
+      ],
+      "attestation": {
+        "propositionSha256": "66c233232e5a4df634579a752aa3b841f536bfc8f9b1b6aed2b473f1cea3d4e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a depot store of dangerous liquids (for example diesel or other CLP-labelled liquids in above-ground tanks or containers) classified under rubric 17 is the operator this duty binds; classification of the specific store was not verified.",
+        "blind": true
+      },
+      "notes": "Verified art. 5.17.4.3.10 § 1 (three sentences) quoted exactly; the reading that 'de vermelde opvanginrichting' refers back to the category 1-2 collection system, with the open question for other products, is accurate. The rubric 6.4 parallel lk-c9ef36fc (arts. 5.6.1.3.9-5.6.1.3.10) has a different scope and is not a duplicate. Scope (art. 5.17.4.1.1), the CLP/GHS02 rule (art. 5.17.4.1.2 § 1) and the transport exclusion with its port/quay bring-back (art. 5.17.4.1.2 § 2) are stated correctly. Article version from 1 June 2015 is the only version in the archived Codex copies; the 2024-09-06 fuels-storage amending decree in the archive does not touch arts. 5.17.4.1.1-5.17.4.1.2 or 5.17.4.3.10-5.17.4.3.11."
+    },
+    {
+      "propositionId": "lk-fb8be1db-520b-4a5b-8211-a62d4c7467e4",
+      "inputSha256": "99d134b1270d48c33122d6794d06be75ef32123f5e094a721d3e2ab9bc0fe89e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Section 5.2.4 (landfills) has its own scope article, art. 5.2.4.0.1: 'De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst.' The record describes the scope only as acceptance of waste at landfills and does not cite this article. Not blocking: the stated rule is correct and the landfill context is explicit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 5.2.4.0.1 (section applies to installations of rubrics 2.3.6 and 2.4.4 of the classification list, p-e8b83401d97fa00c81dfe5af) as the scope condition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81827862c9182e212fe3c5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd6af8dc25f36d5b355607b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac1acae218525d6006261cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-368492b1da41bc471281ff82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd7df57296b779da289922d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8b283e45af50db78b687298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6f1d0c5c643b217b9c92173",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9a20aa582339b61ef56d3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.2.4.0.1, scope of section 5.2.4 (rubrics 2.3.6 and 2.4.4)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) texts of the amending decrees behind the Codex versions: not archived/read; currency rests on the archived Codex copies flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (identical text for the cited articles), and force on 23 December 2026 beyond the 13 December 2026 Codex copy was not verified.",
+        "Point B list of waste needing no tests (arts. 5.2.4.1.6 ff.) not read in full; record does not claim its content."
+      ],
+      "attestation": {
+        "propositionSha256": "99d134b1270d48c33122d6794d06be75ef32123f5e094a721d3e2ab9bc0fe89e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and demolition waste (for example bonded asbestos waste) that a contractor sends to a Flemish landfill needs a basic characterisation before acceptance; the contractor as producer supplies its information.",
+        "blind": true
+      },
+      "notes": "Verified against the whole of art. 5.2.4.1.3 (1°-4°) and art. 5.2.4.1.1 § 2: requirement per waste type, essential requirements of 2° a)-k), testing as a rule (3°), per-batch characterisation of non-regular waste (3° b)) and the three no-test cases of 4° are stated correctly; the deemed-acceptability sentence and 3° a) contents are explicitly not claimed. One coherent rule (the characterisation duty with its content and test exemptions), not compound. No other ACTIVE record states it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "notes": "Blind for the nine successor records; non-blind for the three SPLIT originals. Read the archived VLAREM II texts flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13 (cited articles identical), including the section/subsection headings and scope articles, and searched the archived VLAREM II amending decrees for later amendments of the cited articles."
+}

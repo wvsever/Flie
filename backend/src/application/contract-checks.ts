@@ -1,0 +1,163 @@
+/**
+ * Private-customer contract checks on a quotation (BC24, ADR 0087). Administrators type the facts
+ * of the contract a quotation leads to, and the company's ten-year liability insurance once.
+ * Supervisors and workers get 403, reads included. The advice is worked out in the browser; the
+ * server keeps the facts, their version and their audit, and decides nothing from them. A
+ * quotation can be sent, accepted and invoiced whatever is recorded here.
+ */
+import {
+  EMPTY_CONTRACT_CHECKS,
+  readContractFacts,
+  readLiabilityInsurance,
+  sameContractFacts,
+  type ContractChecks,
+  type ContractFacts,
+  type LiabilityInsurance,
+} from '../domain/contract-checks';
+import type { Quotation } from '../domain/quotations';
+import { hasPermission } from '../domain/roles';
+import type { Actor, Clock } from './identity-ports';
+import { fail, ok, type Result } from './result';
+
+/** The company as its invoices name it, to fill in the withdrawal text. */
+export interface Seller {
+  readonly name: string;
+  readonly address: string;
+}
+
+export interface ContractCheckStore {
+  get(quotationId: string): Promise<ContractChecks | null>;
+  /** Creates (expected version 0) or updates; false when the stored version no longer matches. */
+  save(
+    actorId: string,
+    quotationId: string,
+    facts: ContractFacts,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean>;
+  insurance(): Promise<LiabilityInsurance | null>;
+  saveInsurance(
+    actorId: string,
+    insurance: LiabilityInsurance,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean>;
+  seller(): Promise<Seller | null>;
+}
+
+export interface ContractCheckDeps {
+  readonly checks: ContractCheckStore;
+  readonly quotations: { getQuotation(id: string): Promise<Quotation | null> };
+  readonly clock: Clock;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+type Body = Readonly<Record<string, unknown>>;
+const asBody = (raw: unknown): Body =>
+  typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Body) : {};
+const versionOf = (body: Body): number | null => {
+  const version = body['version'];
+  return typeof version === 'number' && Number.isSafeInteger(version) && version >= 0
+    ? version
+    : null;
+};
+
+function office(actor: Actor | null): Result<Actor> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  if (!hasPermission(actor.role, 'quotations:manage')) return fail({ kind: 'forbidden' });
+  return ok(actor);
+}
+
+/** What is recorded for a quotation, with the insurance and the seller's details to print. */
+export async function getContractChecks(
+  deps: ContractCheckDeps,
+  actor: Actor | null,
+  quotationId: string,
+): Promise<
+  Result<{
+    readonly checks: ContractChecks;
+    readonly insurance: LiabilityInsurance | null;
+    readonly seller: Seller | null;
+  }>
+> {
+  const allowed = office(actor);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(quotationId) || (await deps.quotations.getQuotation(quotationId)) === null)
+    return fail({ kind: 'not-found' });
+  const [checks, insurance, seller] = await Promise.all([
+    deps.checks.get(quotationId),
+    deps.checks.insurance(),
+    deps.checks.seller(),
+  ]);
+  return ok({ checks: checks ?? EMPTY_CONTRACT_CHECKS, insurance, seller });
+}
+
+/** Saves the whole form against the version read; the same request again returns the record. */
+export async function saveContractChecks(
+  deps: ContractCheckDeps,
+  actor: Actor | null,
+  quotationId: string,
+  raw: unknown,
+): Promise<Result<ContractChecks>> {
+  const allowed = office(actor);
+  if (!allowed.ok) return allowed;
+  if (!UUID.test(quotationId) || (await deps.quotations.getQuotation(quotationId)) === null)
+    return fail({ kind: 'not-found' });
+  const body = asBody(raw);
+  const version = versionOf(body);
+  if (version === null) return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  const facts = readContractFacts(body);
+  if ('field' in facts) return fail({ kind: 'invalid', ...facts });
+  const current = (await deps.checks.get(quotationId)) ?? EMPTY_CONTRACT_CHECKS;
+  const same = sameContractFacts(current, facts);
+  if (same && (current.version === version || current.version === version + 1)) return ok(current);
+  if (current.version !== version) return fail({ kind: 'conflict', reason: 'stale-version' });
+  return (await deps.checks.save(
+    allowed.value.userId,
+    quotationId,
+    facts,
+    version,
+    deps.clock.now(),
+  ))
+    ? ok({ ...facts, version: version + 1 })
+    : fail({ kind: 'conflict', reason: 'stale-version' });
+}
+
+export async function getLiabilityInsurance(
+  deps: ContractCheckDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly insurance: LiabilityInsurance | null }>> {
+  const allowed = office(actor);
+  if (!allowed.ok) return allowed;
+  return ok({ insurance: await deps.checks.insurance() });
+}
+
+/** Records the insurance (version 0 the first time); the same request again returns it. */
+export async function saveLiabilityInsurance(
+  deps: ContractCheckDeps,
+  actor: Actor | null,
+  raw: unknown,
+): Promise<Result<LiabilityInsurance>> {
+  const allowed = office(actor);
+  if (!allowed.ok) return allowed;
+  const body = asBody(raw);
+  const version = versionOf(body);
+  if (version === null) return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  const read = readLiabilityInsurance(body);
+  if ('field' in read) return fail({ kind: 'invalid', ...read });
+  const current = await deps.checks.insurance();
+  const stored = current?.version ?? 0;
+  if (
+    current !== null &&
+    current.insurerName === read.insurerName &&
+    current.insurerNumber === read.insurerNumber &&
+    current.policyNumber === read.policyNumber &&
+    (stored === version || stored === version + 1)
+  )
+    return ok(current);
+  if (stored !== version) return fail({ kind: 'conflict', reason: 'stale-version' });
+  const next: LiabilityInsurance = { ...read, version: version + 1 };
+  return (await deps.checks.saveInsurance(allowed.value.userId, next, version, deps.clock.now()))
+    ? ok(next)
+    : fail({ kind: 'conflict', reason: 'stale-version' });
+}
