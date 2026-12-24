@@ -4066,6 +4066,23 @@ export const pagesNl: PageMessages = {
   'ready.next': 'Volgende stap: {action}.',
   'ready.readyWorkers': 'Klaar: {names}.',
   'ready.readySites': 'Werven klaar: {names}.',
+  'startNotices.title': 'Meldingen voor een werf start',
+  'startNotices.hint':
+    'Voor werven waarvan de eerste geplande dag binnen 60 dagen valt. De laatste dag is geteld in kalenderdagen terug vanaf die eerste dag in de planning, en schuift dus mee met de planning. Flie verstuurt niets en beslist niet of de melding voor uw werken geldt. Niet gevalideerd door een specialist.',
+  'startNotices.due': 'Uiterlijk op {date}',
+  'startNotices.late': 'Moest uiterlijk op {date}',
+  'startNotices.doneOn': 'Gedaan op {date}',
+  'startNotices.done': 'Vandaag gedaan',
+  'startNotices.rule.gipod-entered':
+    'voer de werken in GIPOD in, voor “{permit}”. Start gepland op {start}. Vier weken vooraf, voor werken van meer dan een dag die een rijstrook innemen of een straat afsluiten, of die meer dan 3 m² of 10 meter weg openleggen (besluit van 9 december 2016, art. 3/1 en 3/4). Kleinere of dringende grondwerken hebben kortere termijnen, de grootste langere.',
+  'startNotices.rule.brussels-notice':
+    'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen voor de opening van de werf (besluit van 8 september 2011, art. 4).',
+  'startNotices.rule.brussels-letter':
+    'verstuur de startbrief aangetekend, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Minstens acht dagen vooraf (BWRO, art. 194/2).',
+  'startNotices.rule.wallonia-letter':
+    'de vergunninghouder meldt de start aan de gemeente en de gemachtigde ambtenaar, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Vijftien dagen vooraf (CoDT, art. D.IV.71).',
+  'startNotices.rule.wallonia-notice':
+    'hang het bericht uit op de werf, als “{permit}” een stedenbouwkundige vergunning is. Start gepland op {start}. Voor de opening van de werf (CoDT, art. D.IV.70).',
   'ready.noClaim':
     'Flie controleert alleen wat hier is ingevuld. Het controleert niets bij een overheidsdienst en zegt nooit dat een aangifte, Limosa-melding of Dimona bestaat. Of een aangifte van werken nodig is, staat op de pagina Verplichtingen; deze controle toont het nog niet.',
   'ready.openSite': 'De werf openen',

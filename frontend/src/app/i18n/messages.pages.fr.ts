@@ -4103,6 +4103,23 @@ export const pagesFr: PageMessages = {
   'ready.next': 'Étape suivante : {action}.',
   'ready.readyWorkers': 'Prêts : {names}.',
   'ready.readySites': 'Chantiers prêts : {names}.',
+  'startNotices.title': 'Avis avant le début d’un chantier',
+  'startNotices.hint':
+    'Pour les chantiers dont le premier jour planifié tombe dans les 60 jours. Le dernier jour est compté en jours calendrier à rebours de ce premier jour du planning, et bouge donc avec lui. Flie n’envoie rien et ne décide pas si l’avis s’applique à vos travaux. Non validé par un spécialiste.',
+  'startNotices.due': 'Au plus tard le {date}',
+  'startNotices.late': 'Devait être fait le {date} au plus tard',
+  'startNotices.doneOn': 'Fait le {date}',
+  'startNotices.done': 'Fait aujourd’hui',
+  'startNotices.rule.gipod-entered':
+    'encodez les travaux dans GIPOD, pour « {permit} ». Début prévu le {start}. Quatre semaines avant, pour des travaux de plus d’un jour qui occupent une bande de circulation ou ferment une rue, ou qui ouvrent plus de 3 m² ou 10 mètres de voirie (arrêté du 9 décembre 2016, art. 3/1 et 3/4). Les terrassements plus petits ou urgents ont des délais plus courts, les plus grands des délais plus longs.',
+  'startNotices.rule.brussels-notice':
+    'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant l’ouverture du chantier (arrêté du 8 septembre 2011, art. 4).',
+  'startNotices.rule.brussels-letter':
+    'envoyez la lettre de début par recommandé, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Au moins huit jours avant (CoBAT, art. 194/2).',
+  'startNotices.rule.wallonia-letter':
+    'le titulaire du permis avertit le collège communal et le fonctionnaire délégué du début, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Quinze jours avant (CoDT, art. D.IV.71).',
+  'startNotices.rule.wallonia-notice':
+    'affichez l’avis sur le chantier, si « {permit} » est un permis d’urbanisme. Début prévu le {start}. Avant l’ouverture du chantier (CoDT, art. D.IV.70).',
   'ready.noClaim':
     'Flie vérifie uniquement ce qui est renseigné ici. Il ne vérifie rien auprès d’un service public et ne dit jamais qu’une déclaration, une déclaration Limosa ou une Dimona existe. La nécessité d’une déclaration de travaux figure sur la page Obligations ; ce contrôle ne la liste pas encore.',
   'ready.openSite': 'Ouvrir le chantier',

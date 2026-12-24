@@ -28,6 +28,8 @@ import {
   type ReadyWelcome,
 } from './ready-check-rules';
 import { ReadyWelcomeEntry } from './ready-welcome';
+import { StartNotices } from './start-notices';
+import type { ComingStart } from './start-notices-rules';
 
 /**
  * The social security portal's page where an employer requests an A1 (BC28), read on 23 December
@@ -54,7 +56,7 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
  */
 @Component({
   selector: 'flie-ready-check',
-  imports: [RouterLink, ReadyWelcomeEntry],
+  imports: [RouterLink, ReadyWelcomeEntry, StartNotices],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     summary h2 {
@@ -161,6 +163,7 @@ const WELCOME_CODES: ReadonlySet<string> = new Set([
               </li>
             }
           </ul>
+          <flie-start-notices [starts]="starts()" (changed)="load()" />
           @if (newcomers().length > 0) {
             <section class="welcome" aria-labelledby="welcome-heading">
               <h3 id="welcome-heading">{{ i18n.t('welcome.title') }}</h3>
@@ -249,6 +252,7 @@ export class ReadyCheckSection {
   protected readonly tomorrow = signal(this.fragment !== 'ready-today');
   protected readonly check = signal<ReadyCheck | null>(null);
   protected readonly unpublished = signal(false);
+  protected readonly starts = signal<readonly ComingStart[]>([]);
   /** A supervisor's check reads the published plan; workers' gaps are then the office's to fill. */
   protected readonly published = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -316,6 +320,7 @@ export class ReadyCheckSection {
       this.welcome.set(loaded.welcome);
       this.planned.set(loaded.planned);
       this.unpublished.set(loaded.unpublished);
+      this.starts.set(loaded.starts);
       this.published.set(loaded.plan === 'published');
       this.error.set(null);
     } catch (error: unknown) {

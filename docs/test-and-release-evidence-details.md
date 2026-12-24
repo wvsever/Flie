@@ -100,3 +100,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3"></a>[The Flemish chain check on the ready-to-start check, as a company choice (BC36 with BC4)](evidence/ev-5d0b7c1e-3a64-4f0e-9c58-7b1f2e6a94d3.md)
 - <a id="ev-7b0e3ea6-e481-4c9f-94b3-a621d3912d14"></a>[What to do with an archaeological find, per region (BC39)](evidence/ev-7b0e3ea6-e481-4c9f-94b3-a621d3912d14.md)
 - <a id="ev-212749c0-9037-439a-8f24-69bb96d7a2d7"></a>[Construction waste in Flanders and Wallonia as advice on a site (BC39)](evidence/ev-212749c0-9037-439a-8f24-69bb96d7a2d7.md)
+- <a id="ev-0b75acdb-f732-4719-80d3-9a061e074c47"></a>[One countdown of the notices before a site starts (BC11)](evidence/ev-0b75acdb-f732-4719-80d3-9a061e074c47.md)

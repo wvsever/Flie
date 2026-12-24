@@ -6,11 +6,14 @@ import {
   type ReadyCheckAnswer,
   type ReadyWelcome,
 } from './ready-check-rules';
+import type { ComingStart } from './start-notices-rules';
 
 export interface LoadedReadyCheck {
   readonly check: ReadyCheck;
   readonly plan: ReadyCheckAnswer['plan'];
   readonly unpublished: boolean;
+  /** The coming starts with their permits; none for a supervisor or from an older server. */
+  readonly starts: readonly ComingStart[];
   /** The planned workers' engagements with their welcome (BC44, ADR 0065). */
   readonly welcome: readonly ReadyWelcome[];
   /** Everyone planned that day, by id and name, in planning order. */
@@ -47,6 +50,7 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
     }),
     plan: answer.plan,
     unpublished: answer.unpublished,
+    starts: answer.starts ?? [],
     welcome: answer.welcome ?? [],
     planned: [
       ...new Map(answer.shifts.map((shift) => [shift.workerId, shift.workerName])).entries(),

@@ -4000,6 +4000,23 @@ export const pagesEn = {
   'ready.next': 'Next: {action}.',
   'ready.readyWorkers': 'Ready: {names}.',
   'ready.readySites': 'Sites ready: {names}.',
+  'startNotices.title': 'Notices before a site starts',
+  'startNotices.hint':
+    'For sites whose first planned day is within 60 days. The last day is counted in calendar days back from that first day in the plan, so it moves when the plan moves. Flie sends nothing and does not decide whether the notice applies to your works. Not validated by a specialist.',
+  'startNotices.due': 'Due by {date}',
+  'startNotices.late': 'Was due by {date}',
+  'startNotices.doneOn': 'Done on {date}',
+  'startNotices.done': 'Done today',
+  'startNotices.rule.gipod-entered':
+    'enter the works in GIPOD, for “{permit}”. Start planned on {start}. Four weeks before, for works of more than a day that take up a lane or close a street, or that open up more than 3 m² or 10 metres of road (government decree of 9 December 2016, arts. 3/1 and 3/4). Smaller or urgent ground works have shorter terms, the largest ones longer.',
+  'startNotices.rule.brussels-notice':
+    'post the notice on site, if “{permit}” is an urban planning permit. Start planned on {start}. At least eight days before the site opens (government decree of 8 September 2011, art. 4).',
+  'startNotices.rule.brussels-letter':
+    'send the start letter by registered post, if “{permit}” is an urban planning permit. Start planned on {start}. At least eight days before (COBAT, art. 194/2).',
+  'startNotices.rule.wallonia-letter':
+    'the permit holder notifies the municipality and the delegated official of the start, if “{permit}” is a planning permit. Start planned on {start}. Fifteen days before (CoDT, art. D.IV.71).',
+  'startNotices.rule.wallonia-notice':
+    'post the notice on site, if “{permit}” is a planning permit. Start planned on {start}. Before the site opens (CoDT, art. D.IV.70).',
   'ready.noClaim':
     'Flie checks only what is recorded here. It does not check with any government service and never says that a declaration, Limosa notification or Dimona exists. Whether a declaration of works is required is shown on the Obligations page; this check does not list it yet.',
   'ready.openSite': 'Open the site',

@@ -1831,6 +1831,49 @@ async function workstationSheet(engagementId: string): Promise<string> {
   return sheet.healthSurveillance;
 }
 
+/**
+ * A Walloon site that starts in about three and a half weeks (BC11, ADR 0032 amendment of
+ * 24 December 2026), with an invented planning permit: the ready-to-start check counts back to
+ * the start letter and the notice on site, neither recorded yet.
+ */
+async function comingSite(): Promise<void> {
+  const site = await api<{ id: string; version: number }>('admin', 'POST', '/worksites', {
+    label: text.comingSite.label,
+    address: text.comingSite.address,
+    timezone: 'Europe/Brussels',
+  });
+  await api('admin', 'PATCH', `/worksites/${site.id}`, {
+    region: 'wallonia',
+    version: site.version,
+  });
+  let firstOn = addDays(today, 24);
+  while (!isWorkday(firstOn)) firstOn = addDays(firstOn, 1);
+  await api('admin', 'POST', `/worksites/${site.id}/assignments`, {
+    workerId: workerOf('e1'),
+    siteRole: 'crew',
+    startsOn: firstOn,
+  });
+  await api('admin', 'POST', '/plan/shifts', {
+    id: randomUUID(),
+    workerId: workerOf('e1'),
+    worksiteId: site.id,
+    date: firstOn,
+    startsAt: '07:30',
+    endsAt: '16:00',
+  });
+  await api('admin', 'POST', '/site-permits', {
+    id: randomUUID(),
+    worksiteId: site.id,
+    kind: 'other',
+    label: text.sitePermits.planningLabel,
+    authority: null,
+    reference: 'SYNTH-PERMIT-0006',
+    validFrom: addDays(today, -10),
+    validUntil: addDays(firstOn, 52 * 7),
+    conditions: null,
+  });
+}
+
 async function plan(): Promise<number> {
   const days: string[] = [];
   for (let date = today; date < addDays(thisMonday, 14); date = addDays(date, 1)) {
@@ -1894,6 +1937,8 @@ async function plan(): Promise<number> {
     endsAt: '15:00',
     note: '',
   });
+  shifts += 1;
+  await comingSite();
   shifts += 1;
   await api('admin', 'POST', '/plan/publish', { mutationId: randomUUID(), basedOn: null });
   // A change after publishing: next Thursday one worker starts later, for a delivery.
