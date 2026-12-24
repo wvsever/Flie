@@ -121988,8 +121988,16 @@
    "attempt": 1,
    "baseCommit": "331afddc76900a1e271b8c3893cb1b28d443cc11",
    "claimedAt": "2026-12-23T23:56:46Z",
-   "completion": null,
-   "expiresAt": "2026-12-24T03:56:46Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-808a60a3-1118-45db-b903-5757fb793623",
+     "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+     "lk-b8f4f1dd-1473-4992-8a03-fc57f4b2ae97",
+     "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db"
+    ]
+   },
+   "expiresAt": null,
    "fence": 1175,
    "heartbeatAt": "2026-12-23T23:56:46Z",
    "history": [
@@ -122002,6 +122010,36 @@
      "requestDigest": "63122639975c2becb657302feaa10b89bb777bd459c69494e176fdd53c044c7d",
      "requestId": "fr-6bdc9d02-7ab8-4dea-9d29-4afce8fe2167",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-24T00:02:14Z",
+     "baseCommit": "331afddc76900a1e271b8c3893cb1b28d443cc11",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "ead56add6b957314b55f48d990301001da43a340e0418ae1f48208f7906f3e27",
+     "requestId": "fr-30499674-8d26-4153-b491-d9f6e1cbf76e",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-24T00:02:14Z",
+     "baseCommit": "331afddc76900a1e271b8c3893cb1b28d443cc11",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "ead56add6b957314b55f48d990301001da43a340e0418ae1f48208f7906f3e27",
+     "requestId": "fr-30499674-8d26-4153-b491-d9f6e1cbf76e",
+     "to": "READY"
+    },
+    {
+     "actor": "opus-rc279-20261223-a",
+     "at": "2026-12-24T00:02:14Z",
+     "baseCommit": "331afddc76900a1e271b8c3893cb1b28d443cc11",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "ead56add6b957314b55f48d990301001da43a340e0418ae1f48208f7906f3e27",
+     "requestId": "fr-30499674-8d26-4153-b491-d9f6e1cbf76e",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -122031,7 +122069,7 @@
    },
    "role": "REVIEWER",
    "session": "opus-rc279-20261223-a",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -124076,5 +124114,5 @@
  },
  "fence": 1201,
  "ledgerVersion": "1.0.0",
- "revision": 2033
+ "revision": 2034
 }
