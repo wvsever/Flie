@@ -114,10 +114,55 @@ export type RouteId =
   | 'equipmentInspections.list'
   | 'equipmentInspections.add'
   | 'equipmentInspection.remove'
+  | 'maintainedAppliances.list'
+  | 'maintainedAppliances.add'
+  | 'maintainedAppliance.update'
+  | 'maintainedAppliance.remove'
+  | 'maintainedAppliance.visits.add'
+  | 'applianceVisit.report'
+  | 'applianceVisit.remove'
+  | 'project.energyEvidence.read'
+  | 'project.energyEvidence.save'
+  | 'project.energyEvidence.remove'
+  | 'hazardousProducts.list'
+  | 'hazardousProducts.add'
+  | 'hazardousProduct.update'
+  | 'hazardousProduct.remove'
+  | 'hazardousProduct.sheet.get'
+  | 'hazardousProduct.sheet.put'
+  | 'worksite.products.list'
+  | 'worksite.product.link'
+  | 'worksite.product.unlink'
+  | 'me.productSheets.list'
+  | 'worksite.wasteRemovals.list'
+  | 'worksite.wasteRemovals.add'
+  | 'worksite.wasteInvoice.link'
+  | 'worksite.wasteInvoice.unlink'
+  | 'wasteRemoval.update'
+  | 'wasteRemoval.remove'
+  | 'wasteRemoval.photo.get'
+  | 'wasteRemoval.photo.put'
   | 'accidents.list'
   | 'accidents.add'
   | 'accident.update'
   | 'accident.remove'
+  | 'vehicleLetters.list'
+  | 'vehicleLetters.due'
+  | 'vehicleLetters.add'
+  | 'vehicleLetter.update'
+  | 'vehicleLetter.remove'
+  | 'worksite.condition.get'
+  | 'worksite.condition.addRound'
+  | 'conditionRound.update'
+  | 'conditionRound.remove'
+  | 'conditionRound.addPlace'
+  | 'conditionPlace.remove'
+  | 'conditionPhoto.get'
+  | 'conditionPhoto.put'
+  | 'conditionPhoto.remove'
+  | 'worksite.accessNotices.add'
+  | 'accessNotice.update'
+  | 'accessNotice.remove'
   | 'worksite.inspectionDossier.make'
   | 'worker.safetyProfile.set'
   | 'me.safety'
@@ -242,6 +287,24 @@ export type RouteId =
   | 'travelDays.add'
   | 'travelYear.read'
   | 'travelDay.remove'
+  | 'supplementHours.list'
+  | 'supplementHours.add'
+  | 'supplementHours.remove'
+  | 'ownTools.list'
+  | 'ownTools.add'
+  | 'ownTools.remove'
+  | 'privacyPapers.get'
+  | 'privacyPapers.save'
+  | 'privacyLog.list'
+  | 'privacyLog.add'
+  | 'privacyLog.update'
+  | 'privacyLog.remove'
+  | 'teamWork.read'
+  | 'teamWork.add'
+  | 'teamWork.remove'
+  | 'partTime.read'
+  | 'partTime.records'
+  | 'engagement.partTime.set'
   | 'payrollPolicy.get'
   // Company choices (ADR 0045).
   | 'companyChoices.get'
@@ -279,12 +342,25 @@ export type RouteId =
   | 'snag.photo.get'
   | 'snag.photo.put'
   // Ground works and utility plans (BC27, ADR 0066): records only, no rule.
+  | 'workOrder.devices.list'
+  | 'workOrder.devices.add'
+  | 'device.update'
+  | 'device.remove'
+  | 'installerNotices.list'
+  | 'installerNotices.markSent'
+  | 'workOrder.firePermission.get'
+  | 'workOrder.firePermission.put'
   | 'workOrder.groundWorks.get'
   | 'workOrder.groundWorks.put'
   | 'workOrder.groundFindings.create'
   | 'groundFinding.report'
   | 'groundFinding.photo.get'
   | 'groundFinding.photo.put'
+  // The asbestos check before a job and a find during it (BC48, ADR 0096): records only.
+  | 'workOrder.asbestos.get'
+  | 'workOrder.asbestos.put'
+  | 'workOrder.asbestosFinds.create'
+  | 'groundFinding.asbestosOutcome'
   | 'worksite.snagLinks.list'
   | 'worksite.snagLinks.create'
   | 'snagLink.revoke'
@@ -343,6 +419,10 @@ export type RouteId =
   | 'quotation.get'
   | 'quotation.revisions.create'
   // Private-customer contract checks and the ten-year insurance (BC24, ADR 0087).
+  | 'tenders.list'
+  | 'quotation.tender.get'
+  | 'quotation.tender.save'
+  | 'quotation.tender.remove'
   | 'quotation.contractChecks.get'
   | 'quotation.contractChecks.save'
   | 'liabilityInsurance.get'
@@ -523,6 +603,7 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/engagements/:id/end', methods: { POST: 'engagement.end' } },
   { path: '/engagements/:id/posting', methods: { PUT: 'engagement.posting.set' } },
   { path: '/engagements/:id/limosa-seen', methods: { PUT: 'engagement.limosaSeen.set' } },
+  { path: '/engagements/:id/part-time', methods: { PUT: 'engagement.partTime.set' } },
   // Manual or not, per engagement (BC29, ADR 0050 amendment of 16 December 2026).
   {
     path: '/engagements/:id/worker-category',
@@ -612,6 +693,94 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'equipmentInspections.list', POST: 'equipmentInspections.add' },
   },
   { path: '/equipment-inspections/:id', methods: { DELETE: 'equipmentInspection.remove' } },
+  {
+    path: '/maintained-appliances',
+    methods: { GET: 'maintainedAppliances.list', POST: 'maintainedAppliances.add' },
+  },
+  {
+    path: '/maintained-appliances/:id',
+    methods: { PUT: 'maintainedAppliance.update', DELETE: 'maintainedAppliance.remove' },
+  },
+  {
+    path: '/maintained-appliances/:id/visits',
+    methods: { POST: 'maintainedAppliance.visits.add' },
+  },
+  { path: '/appliance-visits/:id', methods: { DELETE: 'applianceVisit.remove' } },
+  { path: '/appliance-visits/:id/report', methods: { PUT: 'applianceVisit.report' } },
+  {
+    path: '/projects/:id/energy-evidence',
+    methods: {
+      GET: 'project.energyEvidence.read',
+      PUT: 'project.energyEvidence.save',
+      DELETE: 'project.energyEvidence.remove',
+    },
+  },
+  {
+    path: '/hazardous-products',
+    methods: { GET: 'hazardousProducts.list', POST: 'hazardousProducts.add' },
+  },
+  {
+    path: '/hazardous-products/:id',
+    methods: { PUT: 'hazardousProduct.update', DELETE: 'hazardousProduct.remove' },
+  },
+  {
+    path: '/hazardous-products/:id/sheet',
+    methods: { GET: 'hazardousProduct.sheet.get', PUT: 'hazardousProduct.sheet.put' },
+  },
+  { path: '/worksites/:id/products', methods: { GET: 'worksite.products.list' } },
+  {
+    path: '/worksites/:id/products/:productId',
+    methods: { PUT: 'worksite.product.link', DELETE: 'worksite.product.unlink' },
+  },
+  { path: '/me/product-sheets', methods: { GET: 'me.productSheets.list' } },
+  {
+    path: '/worksites/:id/waste-removals',
+    methods: { GET: 'worksite.wasteRemovals.list', POST: 'worksite.wasteRemovals.add' },
+  },
+  {
+    path: '/worksites/:id/waste-invoices/:invoiceId',
+    methods: { PUT: 'worksite.wasteInvoice.link', DELETE: 'worksite.wasteInvoice.unlink' },
+  },
+  {
+    path: '/waste-removals/:id',
+    methods: { PUT: 'wasteRemoval.update', DELETE: 'wasteRemoval.remove' },
+  },
+  {
+    path: '/waste-removals/:id/photo',
+    methods: { GET: 'wasteRemoval.photo.get', PUT: 'wasteRemoval.photo.put' },
+  },
+  // The street and the neighbours before and after the work, a company choice (BC54, ADR 0127).
+  { path: '/worksites/:id/condition', methods: { GET: 'worksite.condition.get' } },
+  {
+    path: '/worksites/:id/condition-rounds',
+    methods: { POST: 'worksite.condition.addRound' },
+  },
+  {
+    path: '/condition-rounds/:id',
+    methods: { PUT: 'conditionRound.update', DELETE: 'conditionRound.remove' },
+  },
+  { path: '/condition-rounds/:id/places', methods: { POST: 'conditionRound.addPlace' } },
+  { path: '/condition-places/:id', methods: { DELETE: 'conditionPlace.remove' } },
+  {
+    path: '/condition-places/:id/photos/:photoId',
+    methods: {
+      GET: 'conditionPhoto.get',
+      PUT: 'conditionPhoto.put',
+      DELETE: 'conditionPhoto.remove',
+    },
+  },
+  { path: '/worksites/:id/access-notices', methods: { POST: 'worksite.accessNotices.add' } },
+  {
+    path: '/access-notices/:id',
+    methods: { PUT: 'accessNotice.update', DELETE: 'accessNotice.remove' },
+  },
+  // Letters about a vehicle's traffic fines, a company choice (BC60, ADR 0128): alleged offences.
+  { path: '/vehicle-letters', methods: { GET: 'vehicleLetters.list', POST: 'vehicleLetters.add' } },
+  { path: '/vehicle-letters/due', methods: { GET: 'vehicleLetters.due' } },
+  {
+    path: '/vehicle-letters/:id',
+    methods: { PUT: 'vehicleLetter.update', DELETE: 'vehicleLetter.remove' },
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112): health data.
   { path: '/accidents', methods: { GET: 'accidents.list', POST: 'accidents.add' } },
   { path: '/accidents/:id', methods: { PUT: 'accident.update', DELETE: 'accident.remove' } },
@@ -704,6 +873,19 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/snags/:id/photos/:photoId',
     methods: { GET: 'snag.photo.get', PUT: 'snag.photo.put' },
   },
+  // Installed devices and the installer's notices, a company choice (BC56, ADR 0122).
+  {
+    path: '/work-orders/:id/installed-devices',
+    methods: { GET: 'workOrder.devices.list', POST: 'workOrder.devices.add' },
+  },
+  { path: '/installed-devices/:id', methods: { PUT: 'device.update', DELETE: 'device.remove' } },
+  { path: '/installer-notices', methods: { GET: 'installerNotices.list' } },
+  { path: '/installer-notices/sent', methods: { POST: 'installerNotices.markSent' } },
+  // Fire permission in a customer's business (BC61, ADR 0121).
+  {
+    path: '/work-orders/:id/fire-permission',
+    methods: { GET: 'workOrder.firePermission.get', PUT: 'workOrder.firePermission.put' },
+  },
   // Ground works and utility plans (BC27, ADR 0066).
   {
     path: '/work-orders/:id/ground-works',
@@ -714,6 +896,19 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { POST: 'workOrder.groundFindings.create' },
   },
   { path: '/ground-findings/:id/report', methods: { POST: 'groundFinding.report' } },
+  // The asbestos check (BC48, ADR 0096); telling the customer and photos use the finding's routes.
+  {
+    path: '/work-orders/:id/asbestos',
+    methods: { GET: 'workOrder.asbestos.get', PUT: 'workOrder.asbestos.put' },
+  },
+  {
+    path: '/work-orders/:id/asbestos-finds',
+    methods: { POST: 'workOrder.asbestosFinds.create' },
+  },
+  {
+    path: '/ground-findings/:id/asbestos-outcome',
+    methods: { PUT: 'groundFinding.asbestosOutcome' },
+  },
   {
     path: '/ground-findings/:id/photos/:photoId',
     methods: { GET: 'groundFinding.photo.get', PUT: 'groundFinding.photo.put' },
@@ -776,6 +971,16 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/quotations', methods: { GET: 'quotations.list', POST: 'quotations.create' } },
   { path: '/quotations/:id', methods: { GET: 'quotation.get' } },
   { path: '/quotations/:id/revisions', methods: { POST: 'quotation.revisions.create' } },
+  // The dates of a public tender (BC58, ADR 0126): administrators only.
+  { path: '/tenders', methods: { GET: 'tenders.list' } },
+  {
+    path: '/quotations/:id/tender',
+    methods: {
+      GET: 'quotation.tender.get',
+      PUT: 'quotation.tender.save',
+      DELETE: 'quotation.tender.remove',
+    },
+  },
   {
     path: '/quotations/:id/contract-checks',
     methods: { GET: 'quotation.contractChecks.get', PUT: 'quotation.contractChecks.save' },
@@ -930,6 +1135,25 @@ const ROUTES: readonly RouteDefinition[] = [
   },
   { path: '/payroll/travel-year', methods: { GET: 'travelYear.read' } },
   { path: '/payroll/travel-days/:id', methods: { DELETE: 'travelDay.remove' } },
+  // Hours with a sector supplement and own tools, company choices (BC35, ADR 0118).
+  {
+    path: '/payroll/supplement-hours',
+    methods: { GET: 'supplementHours.list', POST: 'supplementHours.add' },
+  },
+  { path: '/payroll/supplement-hours/:id', methods: { DELETE: 'supplementHours.remove' } },
+  { path: '/payroll/own-tools', methods: { GET: 'ownTools.list', POST: 'ownTools.add' } },
+  { path: '/payroll/own-tools/:id', methods: { DELETE: 'ownTools.remove' } },
+  // The company's privacy papers and its log of requests and incidents (BC63, ADR 0119).
+  { path: '/privacy-papers', methods: { GET: 'privacyPapers.get', PUT: 'privacyPapers.save' } },
+  { path: '/privacy-log', methods: { GET: 'privacyLog.list', POST: 'privacyLog.add' } },
+  {
+    path: '/privacy-log/:id',
+    methods: { PUT: 'privacyLog.update', DELETE: 'privacyLog.remove' },
+  },
+  { path: '/payroll/team-work', methods: { GET: 'teamWork.read', POST: 'teamWork.add' } },
+  { path: '/payroll/team-work/:id', methods: { DELETE: 'teamWork.remove' } },
+  { path: '/part-time', methods: { GET: 'partTime.read' } },
+  { path: '/part-time/records', methods: { GET: 'partTime.records' } },
   {
     path: '/company-choices',
     methods: { GET: 'companyChoices.get', PUT: 'companyChoices.update' },

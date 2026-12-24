@@ -10,9 +10,11 @@ import {
   budgetRevision,
   canMove,
   LINES_PER_REVISION,
+  NO_SAFETY_PLAN,
   QUOTATIONS_PER_PROJECT,
   quotationTotals,
   readLines,
+  readSafetyPlan,
   readTitle,
   REVISIONS_PER_QUOTATION,
   toLine,
@@ -97,8 +99,13 @@ export interface RevisionView extends StoredRevision {
   readonly computed: QuotationTotals;
 }
 
+/** A version in the list: whether an approach to the safety plan is written, never its texts. */
+export interface RevisionSummary extends Omit<StoredRevision, 'safetyPlan'> {
+  readonly safetyPlanWritten: boolean;
+}
+
 export interface QuotationSummary extends Quotation {
-  readonly revisions: readonly StoredRevision[];
+  readonly revisions: readonly RevisionSummary[];
   /** The accepted version with the highest number, or null. */
   readonly budgetRevisionId: string | null;
 }
@@ -129,7 +136,14 @@ function summarise(
 ): QuotationSummary[] {
   return quotations.map((quotation) => {
     const own = revisions.filter((each) => each.quotationId === quotation.id);
-    return { ...quotation, revisions: own, budgetRevisionId: budgetRevision(own)?.id ?? null };
+    return {
+      ...quotation,
+      revisions: own.map(({ safetyPlan, ...each }) => ({
+        ...each,
+        safetyPlanWritten: safetyPlan.approach !== null,
+      })),
+      budgetRevisionId: budgetRevision(own)?.id ?? null,
+    };
   });
 }
 
@@ -225,6 +239,7 @@ export async function addQuotation(
     sentAt: null,
     decidedAt: null,
     decidedBy: null,
+    safetyPlan: NO_SAFETY_PLAN,
   };
   if (
     (await deps.quotations.createQuotation(allowed.value.userId, quotation, revision, now)) ===
@@ -288,6 +303,7 @@ export async function amendQuotation(
     sentAt: null,
     decidedAt: null,
     decidedBy: null,
+    safetyPlan: base.safetyPlan,
   };
   const lines = (await deps.quotations.listLines(basedOnId)).map((line) => ({
     ...line,
@@ -323,6 +339,8 @@ export async function saveDraft(
   if (current.state !== 'draft') return fail({ kind: 'conflict', reason: 'not-a-draft' });
   const title = body['title'] === undefined ? current.title : readTitle(body['title']);
   if (isProblem(title)) return fail({ kind: 'invalid', ...title });
+  const safetyPlan = readSafetyPlan(body['safetyPlan'], current.safetyPlan);
+  if (isProblem(safetyPlan)) return fail({ kind: 'invalid', ...safetyPlan });
   const inputs = readLines(body['lines']);
   if (isProblem(inputs)) return fail({ kind: 'invalid', ...inputs });
 
@@ -339,11 +357,16 @@ export async function saveDraft(
     // A line already on the draft may keep a code switched off since; a new or changed one may not.
     if (code === undefined || (!code.active && kept?.taxCodeId !== code.id))
       return fail({ kind: 'invalid', field: `lines[${index}].taxCodeId`, reason: 'unknown' });
-    lines.push(toLine(input, id, index + 1, kept?.sourceLineId ?? null, code));
+    lines.push(toLine(input, id, index + 1, kept, code));
   }
   if (lines.length > LINES_PER_REVISION)
     return fail({ kind: 'invalid', field: 'lines', reason: 'too-many-lines' });
-  const revision: QuotationRevision = { ...current, title, version: current.version + 1 };
+  const revision: QuotationRevision = {
+    ...current,
+    title,
+    safetyPlan,
+    version: current.version + 1,
+  };
   if (
     !(await deps.quotations.saveDraft(
       allowed.value.userId,

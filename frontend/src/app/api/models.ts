@@ -230,7 +230,16 @@ export type SiteDossierDocument = Pick<
 
 /** Safety qualifications (BC8, ADR 0039). */
 export type SafetyKind =
-  'basic-safety' | 'work-at-height' | 'scaffolding' | 'forklift' | 'crane' | 'first-aid' | 'other';
+  | 'basic-safety'
+  | 'work-at-height'
+  | 'scaffolding'
+  | 'forklift'
+  | 'crane'
+  | 'first-aid'
+  | 'diisocyanate-training'
+  | 'other';
+/** The level a diisocyanate training's certificate names (BC49, ADR 0114). */
+export type TrainingLevel = 'general' | 'intermediate' | 'advanced';
 
 /** What anyone who may see a record's validity sees: its kind and days. */
 export interface SafetyValidity {
@@ -264,6 +273,8 @@ export interface SafetyQualification extends SafetyValidity {
   readonly reference: string | null;
   readonly exemptionReason: string | null;
   readonly exemptionGround: ExemptionGround | null;
+  /** Absent from an older server. */
+  readonly trainingLevel?: TrainingLevel | null;
   readonly withdrawnOn: string | null;
   readonly version: number;
 }
@@ -403,6 +414,8 @@ export interface MyDay {
   readonly openSnags?: readonly { readonly worksiteId: string; readonly count: number }[];
   /** The company's first-aid card (BC44), sent only while its choice is on and it says something. */
   readonly firstAidCard?: FirstAidCardContent | null;
+  /** Today's sites where an order asks to photograph insulation first (BC62), a company choice. */
+  readonly energyPhotoSites?: readonly string[];
 }
 
 /** What the first-aid card says; an empty text was not filled in. */
@@ -515,6 +528,8 @@ export interface WorkOrder {
   readonly groundWorks?: boolean;
   /** Findings of unexpected cables or pipes nobody is recorded as told about yet. */
   readonly groundFindingsOpen?: number;
+  /** The asbestos check (BC48, ADR 0096); absent while the company's choice is off. */
+  readonly asbestos?: { readonly answer: string | null; readonly findsOpen: number };
 }
 
 export interface WorkOrderOutcome {

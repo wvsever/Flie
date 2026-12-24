@@ -39,7 +39,25 @@ export interface QuotationLine {
   readonly taxLabel: string;
   readonly taxRateBasisPoints: number;
   readonly netCents: number;
+  /** A prevention measure of the customer's safety and health plan (BC59, ADR 0120). */
+  readonly prevention: boolean;
 }
+
+/** The customer's safety and health plan, as the office typed it (BC59, ADR 0120). */
+export interface SafetyPlan {
+  readonly requested: boolean;
+  readonly reference: string | null;
+  readonly parts: string | null;
+  readonly approach: string | null;
+}
+
+export const NO_SAFETY_PLAN: SafetyPlan = {
+  requested: false,
+  reference: null,
+  parts: null,
+  approach: null,
+};
+export const PLAN_APPROACH_MAX = 4000;
 
 export interface StoredTotals {
   readonly netCents: number;
@@ -82,14 +100,20 @@ export interface QuotationTotals {
 
 export interface RevisionView extends QuotationRevision {
   readonly lines: readonly QuotationLine[];
+  readonly safetyPlan: SafetyPlan;
   readonly computed: QuotationTotals;
+}
+
+/** A version in the list, which says whether an approach is written but not what it says. */
+export interface RevisionSummary extends QuotationRevision {
+  readonly safetyPlanWritten: boolean;
 }
 
 export interface QuotationSummary {
   readonly id: string;
   readonly projectId: string;
   readonly createdAt: string;
-  readonly revisions: readonly QuotationRevision[];
+  readonly revisions: readonly RevisionSummary[];
   readonly budgetRevisionId: string | null;
 }
 
@@ -162,6 +186,17 @@ export function quotationTotals(lines: readonly TotalsLine[]): QuotationTotals {
     marginCents: cost === null ? null : net - cost,
     byRate,
   };
+}
+
+/** The separate price of the prevention measures: the marked lines' rounded amounts added up. */
+export function preventionNetCents(
+  lines: readonly Pick<QuotationLine, 'prevention' | 'quantityThousandths' | 'unitPriceCents'>[],
+): number {
+  return lines.reduce(
+    (sum, line) =>
+      line.prevention ? sum + lineNetCents(line.quantityThousandths, line.unitPriceCents) : sum,
+    0,
+  );
 }
 
 /** The accepted version with the highest number, or null. */

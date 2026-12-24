@@ -24,6 +24,7 @@ import {
   type PublicClaim,
   type PublicContract,
 } from './public-contract-rules';
+import { tenderFor, type ListedTender } from './tender-rules';
 import { acceptanceLines, claimLines } from './public-contract-text';
 import { CATEGORY_CODES } from './recognition-rules';
 
@@ -233,6 +234,8 @@ export class ProjectPublicContract {
   protected readonly editing = signal<Editing | null>(null);
   protected readonly values = signal<Readonly<Record<string, string>>>({});
   private readonly today = signal('');
+  /** The project's own tender, to begin an unmarked contract with (BC58). */
+  private readonly tender = signal<ListedTender | null>(null);
   private asked = false;
 
   protected readonly fields = computed((): readonly Field[] => {
@@ -340,6 +343,8 @@ export class ProjectPublicContract {
 
   protected start(kind: Editing['kind'], claim: PublicClaim | null): void {
     const contract = this.contract();
+    const tender = contract === null ? this.tender() : null;
+    const estimate = contract === null ? tender?.estimateCents : contract.estimatedValueCents;
     this.values.set(
       kind === 'claim'
         ? {
@@ -352,15 +357,12 @@ export class ProjectPublicContract {
             paidOn: claim?.paidOn ?? '',
           }
         : {
-            authority: contract?.authority ?? '',
-            reference: contract?.reference ?? '',
+            authority: (contract ?? tender)?.authority ?? '',
+            reference: (contract ?? tender)?.reference ?? '',
             guarantee: String((contract?.guaranteeBasisPoints ?? 500) / 100),
             warrantyMonths: String(contract?.warrantyMonths ?? 12),
             processingDays: String(contract?.processingDays ?? 30),
-            estimatedValue:
-              contract === null || contract.estimatedValueCents === null
-                ? ''
-                : amountText(contract.estimatedValueCents),
+            estimatedValue: estimate == null ? '' : amountText(estimate),
             orderedOn: contract?.orderedOn ?? '',
             completedOn: contract?.completedOn ?? '',
             provisionalOn: contract?.provisionalOn ?? '',
@@ -368,7 +370,11 @@ export class ProjectPublicContract {
             category: contract?.category ?? '',
           },
     );
-    this.notice.set(null);
+    this.notice.set(
+      kind === 'contract' && tender !== null
+        ? { text: this.i18n.t('tender.takenOver'), error: false }
+        : null,
+    );
     this.editing.set({ kind, claim });
     // The form opens below, so the keyboard goes there too.
     afterPaint(() => this.find('form input')?.focus());
@@ -494,10 +500,21 @@ export class ProjectPublicContract {
       this.today.set(localToday(this.company.timeZone()));
       this.contract.set(contract);
       this.claims.set(claims);
+      this.tender.set(contract === null ? await this.ownTender() : null);
       this.loaded.set(true);
     } catch (error: unknown) {
       this.asked = false;
       this.fail(error);
+    }
+  }
+
+  /** The tender that led to this contract, if one was recorded; a failure leaves the form empty. */
+  private async ownTender(): Promise<ListedTender | null> {
+    try {
+      const { tenders } = await this.api.get<{ tenders: ListedTender[] }>('/tenders');
+      return tenderFor(tenders, this.project().id);
+    } catch {
+      return null;
     }
   }
 

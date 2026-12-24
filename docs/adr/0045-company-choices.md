@@ -161,3 +161,23 @@ Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d
 ## Amendment: whole days not worked because of the weather (24 December 2026)
 
 Decided by the project owner on 24 December 2026 as a setting of the company's administrator ([D-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18](../decisions-details.md#d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18)). One more card, off by default, asks whether supervisors and administrators record who was told not to come because of the weather, or arrived and could not start ([ADR 0091 amendment](0091-weather-stops.md#amendment-24-december-2026-whole-days-not-worked-as-a-company-choice)). Like the Limosa card it decides whether personal data is recorded, so it says what is recorded and who sees it, and the server refuses a new record while it is off. Migration 0151 adds `weather_absences` and its change stamp; a body without the field keeps the stored value.
+
+## Amendment: pay records and the log of privacy requests (24 December 2026)
+
+Accepted by the project owner on 24 December 2026 ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)). Two more cards, off by default. One has a box each for hours of special work, hours in shifts or at night, and own tools per worker ([ADR 0118](0118-pay-records-per-worker.md), migration 0166); the other keeps a log of privacy requests and data incidents, with the years a finished line stays ([ADR 0119](0119-privacy-papers.md), migration 0169). Both say what is recorded and who sees it, and the server refuses a new record while they are off. A body without the fields keeps the stored values.
+
+## Amendment: maintenance and energy evidence (24 December 2026)
+
+After the project owner accepted BC57 and BC62 ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)), two more cards ask whether the company follows boilers and cooling in service ([ADR 0116](0116-maintenance-register.md), migration 0163) and whether it collects energy performance evidence per project ([ADR 0117](0117-energy-evidence.md), migration 0164). The worker-screen card gains one more line, to photograph insulation before it is covered. All three are off by default, and a body without the fields keeps the stored values.
+
+## Amendment: new choices are rows, not columns (24 December 2026)
+
+Accepted by the agent. `company_choices` has 81 columns, D1 allows at most 100 per table and 100 bound values per query ([limits](https://developers.cloudflare.com/d1/platform/limits/), read on 24 December 2026), and the tickets of this day alone would have passed that. A choice added from migration 0155 on is a row in `company_choice_values` (the API's field name and its value), and its card's last change a row in `company_choice_cards`. Existing columns stay, so an earlier Worker keeps running. The API does not change. Both tables are written only by a save that took the version of `company_choices`, in the same batch. The checks on a value are the server's, no longer also the table's; a choice without a row has its default.
+
+## Amendment: sick-pay refund, part-time work and team work (24 December 2026)
+
+Three more cards. The first holds facts about the company for the sick-pay refund page, all empty at first (migration 0174, [ADR 0123](0123-sick-pay-refund-dates.md)). The second decides whether administrators follow part-time schedules, with the days of notice the work rules state (migration 0175, [ADR 0124](0124-part-time-schedules.md)). The third decides whether they confirm team work on site (migration 0176, [ADR 0125](0125-team-work-list.md)). The last two are off by default and decide whether personal data is recorded, so the server refuses a new record while they are off. A body without the fields keeps the stored values.
+
+## Amendment: safety data sheets on the phone, and waste removals (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0114](0114-hazardous-products.md) and [ADR 0115](0115-waste-removals.md). The card on what a worker's phone shows gains one line, off by default: the safety data sheets of the sites a worker is assigned to today (`worker_product_sheets`, migration 0160). One more card, off by default, decides whether the company keeps its waste removals per site in Flie (`waste_register`, migration 0161); the server lists and accepts nothing while it is off.

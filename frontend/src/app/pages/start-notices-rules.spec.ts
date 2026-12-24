@@ -1,4 +1,4 @@
-import { startNotices, type ComingStart } from './start-notices-rules';
+import { conditionQuestions, startNotices, type ComingStart } from './start-notices-rules';
 import type { SitePermit } from './site-permit-rules';
 
 const permit = (over: Partial<SitePermit> = {}): SitePermit => ({
@@ -73,5 +73,19 @@ describe('startNotices', () => {
 
   it('moves with the plan', () => {
     expect(lines([start('wallonia', [permit()], '2027-02-08')])[0]?.[1]).toBe('2027-01-24');
+  });
+});
+
+describe('conditionQuestions', () => {
+  const site = start('flanders', []);
+  it('asks nothing while the company does not record the state of the street', () => {
+    expect(conditionQuestions([site])).toEqual([]);
+  });
+
+  it('asks for photos from before the work and for notices not sent', () => {
+    const asks = (beforeOn: string | null, accessToSend: number) =>
+      conditionQuestions([{ ...site, condition: { beforeOn, accessToSend } }]).map((q) => q.ask);
+    expect(asks(null, 1)).toEqual(['photos', 'access']);
+    expect(asks('2027-01-20', 0)).toEqual([]);
   });
 });

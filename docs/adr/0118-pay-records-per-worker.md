@@ -1,0 +1,30 @@
+# ADR 0118 — Hours with a supplement and own tools per worker, as company choices
+
+Status: accepted by the project owner on 24 December 2026 as part of "I want everything" ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)); the agent reads that answer as a yes to all three records. Built locally with synthetic data; nothing is deployed. No legal validation.
+
+## Context
+
+The payroll office needs more facts than hours, wage category and travel ([ADR 0077](0077-wage-categories.md)). PC 124 agreement 123049/CO/124 gives a supplement for dangerous (art. 2), unhealthy (art. 3, A) and heavy work (art. 3, B), and for shifts, night work and work with the tide (arts. 5 to 7). Agreement 123026/CO/124, art. 3, A, gives an allowance for wear to a worker who owns every tool on the list for their trade. Flie listed these ([ADR 0074 amendment](0074-collective-agreement-sources.md#amendment-23-december-2026-supplements-and-allowances)) and recorded none per worker, because it is new personal data.
+
+## Decision
+
+- **Three company choices, off by default** (migration 0166), on one card under **Company choices**: special work, shift and night hours, and own tools. While one is off the server refuses a new record (409 `choice-off`) and lists none of its kind. Switching off deletes nothing.
+- **Hours** (`supplement_hours`): worker, day, kind of work, which case of the agreement's text, and minutes. One total per worker, day and case; a mistake is removed and recorded again. A future day is refused, because only time really worked counts.
+- **Own tools** (`own_tools`, migration 0167): the trade whose whole list the worker owns, from a date, or that they no longer do.
+- **The words stay in the browser**, in the list the office already searches. The server holds the ids, their group and the number of cases; a test compares the two.
+- **Advice only.** The page notes, for one worker's day, that supplements of the same article do not add up and that arts. 2 and 3 together stop at 50% (art. 4). Both rules hold for the same time, which Flie does not know, so it never refuses.
+- **A file per month** with day, worker, work, agreement, article, percentage and hours. It is separate from the payroll file, whose lines are hours by kind. No wage and no amount.
+- **Administrators only.** The worker sees the records in their data export, not on a screen.
+- **Privacy.** The audit names the worker and the date, never the kind of work, the time or the trade. Hours are deleted with the approved time records of their week, own tools with a former worker, and both on erasure. Export, erasure and retention work the same while a choice is off.
+
+## Consequences
+
+The office decides whether work fits a description; the articles depend on facts Flie does not hold. The sector's tool lists date from 1963 and are not saved, so the page says that Flie does not hold them.
+
+Not built: comparing these hours with approved time, meal vouchers, work clothes, and board and lodging per worker, these lines in the payroll file, and a foreman recording them on site. The Dutch and French texts need a native speaker's review.
+
+## Alternatives considered
+
+- **One switch for all three.** A company that pays no tool allowance would still collect who owns which tools.
+- **Working out the supplement.** It needs the wage, which Flie does not hold.
+- **Deriving special work from work orders.** The order says what was planned, not how long each worker did it.

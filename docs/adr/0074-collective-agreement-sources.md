@@ -54,3 +54,7 @@ Status: accepted by the agent on 24 December 2026 on the same terms; both parts 
 - **The list is version 3:** the three travel agreements now read *Used by Flie*, as they have been since daily travel was built.
 
 Not built: a list of exported payroll periods that a later decree covers, which needs dated rates in the export; a link beside wage categories, because the decree that makes agreement 123570/CO/124 binding is saved only as a PDF, which the check does not read; and a link beside each worker's safety refresher, whose text already names its agreement.
+
+## Amendment, 24 December 2026: records per worker
+
+The supplements and the tool allowance of the page above can now be recorded per worker, as a company choice ([ADR 0118](0118-pay-records-per-worker.md)). The other allowances stay a list.
