@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-60fd9e6e899e1c020d194b39",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1371a"
+  },
+  "baseCommit": "af18bc10ad464d2a6b46c279ad322f5ca0b0b2a6",
+  "startedAt": "2026-12-24T04:39:30Z",
+  "completedAt": "2026-12-24T04:46:36Z",
+  "assigned": [
+    "lk-78ea0afe-fcec-4587-8031-63462a9dc683",
+    "lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-78ea0afe-fcec-4587-8031-63462a9dc683",
+      "inputSha256": "e520506dd7ab42111e865c43f0bedd844acbde91bf027e4c149d24933161d4b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/relationships",
+          "explanation": "The dependency on the payment-plan record cites e1, but the text on payment plans is in e12 to e14.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite e12 to e14.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9631fe56-5fad-4ded-a28e-4db3142ba139": "4920ae56fdfa7c35129e9e7a0ec16545de88663be0bfcd0f50b402014f205bd6"
+      },
+      "attestation": {
+        "propositionSha256": "e520506dd7ab42111e865c43f0bedd844acbde91bf027e4c149d24933161d4b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb",
+      "inputSha256": "15fb8255ca4b79dfb1e87c015325a05541181c48443cd2b624bc3c2239581b59",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-403ab7e8ec6d66c1fd6a6116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34e974b62911e2f818487f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a9334d45901d53efca8c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc5e6b25743bc292b0ecbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41f65fa6c2ad6161b01f84e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436a6ee16f19fa20da5f3962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-336b8199708dbdc48349beef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7754e5361b5532951a674f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69f436bbe25aeecbf21c0c09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-254316d5fdce564a1df26aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-278a7df193c0d6addcdf4006",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eef5322448fea8fdd656ffb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee4a4f90e19b2c537df2bdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8fea41f2233beba1874d978",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65527ee480f5a3420b856fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b677c4ed960a3a0b4e91557e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b394aea195c429377933a3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad1aa5a00544f4043f15c72d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1545778ab61106865117c066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0463d41abfed834c083a36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2d23fe78-1ae2-4d27-b4f4-3738baead418": "23e70b0c93d31bd0f382f17d111dc39e6bdb03fa7827461c1c2d83056fa10ba0"
+      },
+      "attestation": {
+        "propositionSha256": "15fb8255ca4b79dfb1e87c015325a05541181c48443cd2b624bc3c2239581b59",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at af18bc10ad464d2a6b46c279ad322f5ca0b0b2a6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at af18bc10ad464d2a6b46c279ad322f5ca0b0b2a6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "pc124-training-cao-2021-binding-royal-decree-2022-10-07",
+      "sourceSha256": "0d195f7886967e61d8bf1fd452b47132a55620f6b4351349479d3dd03138ce22"
+    },
+    {
+      "sourceId": "pc124-training-employment-cao-2021-12-16",
+      "sourceSha256": "eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    }
+  ]
+}
