@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3fc6be6a6fd398d493b9bf64",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "9028dab9c6a9d134008f7d5fef06f45f68cc3c63",
+  "startedAt": "2026-12-24T14:13:53Z",
+  "completedAt": "2026-12-24T14:13:53Z",
+  "assigned": [
+    "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+    "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+    "lk-1a51d9e2-a924-4674-b52f-c5aa91d724a1",
+    "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+    "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
+    "lk-470a2ac8-80f7-47d5-8d50-a412f135d245",
+    "lk-84e79a18-becc-44f6-898b-3fd67e750169",
+    "lk-88147880-ccd9-447b-82e2-8ff8381faf51",
+    "lk-9a2100d0-48b7-4ce9-87de-5aac3dab29b4",
+    "lk-c313ade2-5dc9-4b5a-af78-7edec1481e1f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+      "inputSha256": "5b4bb242ce24984b724c2e0497e5663b7d1cd80abfea08339d960b516f2e3bc4",
+      "outputSha256": "3f0396544466283b5d69736581ad39e994a676d1af44a2e26ad6e9c5c4ae9e1c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note called an agreement signed by the parties the only exception to the reasoning duty; art. 9 § 4, third paragraph, also excludes contracts for financing, design and performance of works together.",
+          "resolutionNote": "Note now limits the statement to the sanction and names the separate exclusion.",
+          "resolutionEvidence": ["p-35bfbb6cc2a21ad20599fa07"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The condition stated the justification test and the reasoning duty without the exclusion of contracts for financing, design and performance of works together.",
+          "resolutionNote": "Exclusion, the exception to the sanction and the list of derogations in the specifications added with quotes.",
+          "resolutionEvidence": ["p-35bfbb6cc2a21ad20599fa07"]
+        },
+        {
+          "id": "f3",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation named earlier reviews.",
+          "resolutionNote": "Reviewer remark removed; the substance is kept.",
+          "resolutionEvidence": ["p-5de9f996cbb94918fbf3c5b1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-19a211c0-07b7-41f8-8364-9f1c29a6fb9a",
+      "inputSha256": "1f9c601b750b9bf97e63acb754789a509f2f8d1e9229e8d32dd6bce10386759b",
+      "outputSha256": "6228212701f06b4ce1adb3b44e3c199b74afdffbfc987b1d131ab8c1ddfeadcb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "No sourced start date was recorded, so default search does not show the record.",
+          "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+          "resolutionEvidence": ["p-aa31101884c11e8409b33408"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1a51d9e2-a924-4674-b52f-c5aa91d724a1",
+      "inputSha256": "a889840c9be614bf35478fdbf485b76e4b19004cd4901081394bfec897079da8",
+      "outputSha256": "a391459ac8bc62d40060622ce8082241916aee1277fcb345d2633182bc7b1e82",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The exception mentioned only stricter provisions under the Welfare Act, so item 15 e could be read as the full smoking rule.",
+          "resolutionNote": "Limitation added that the Act of 22 December 2009 was not read, may be stricter and must be checked.",
+          "resolutionEvidence": ["p-4bf56afcac5089d123a6d1d7"]
+        },
+        {
+          "id": "f2",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation named earlier reviews.",
+          "resolutionNote": "Reviewer remark removed; the substance is kept.",
+          "resolutionEvidence": ["p-fa36f16447307b86d6f1f33a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4bf56afcac5089d123a6d1d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+      "inputSha256": "536b9570137c9ac52712058ce4f24e8b4f349beffc6259150a0239808780244c",
+      "outputSha256": "abeb0a9b5c91c0223f777a3be67471e1ce2ae48fa6f6dcd6b70119d9f4feb545",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that RSVZ's own guidance was not checked for the channel, but the archived page describes it.",
+          "resolutionNote": "Sentence replaced by what the archived RSVZ page says.",
+          "resolutionEvidence": ["p-ce1e3209ab973ec87bfae7b9", "p-5f368046fac871b02eed15f9"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say when a party must apply the withholding or that a private client is outside it.",
+          "resolutionNote": "Trigger added as a condition with quotes from art. 15/1, §§ 1 and 6.",
+          "resolutionEvidence": ["p-b318df032fa7a5a808cf9e5c", "p-2568cc1f49a6be9966f4b97e"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that a client who is a natural person with works for private purposes only is outside the withholding.",
+          "resolutionNote": "Exception added with a quote of art. 15/1, § 7.",
+          "resolutionEvidence": ["p-d12402609870d65fa559f543"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce1e3209ab973ec87bfae7b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f368046fac871b02eed15f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
+      "inputSha256": "0a3ef79d4ed3f7175b281db6c324f5f39e991a73f03a6ca2945806d5c2257ac9",
+      "outputSha256": "c039012b799fc0eff3ae555e161d91fa44095d148f2ee263ad63f9f5f27a31d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note gave 1 July 2024 without saying that RSVZ has the withholding applied only from 30 October 2026.",
+          "resolutionNote": "Guidance date added to the note with a quote.",
+          "resolutionEvidence": ["p-1240245f018e3618a0ddb72c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1240245f018e3618a0ddb72c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-470a2ac8-80f7-47d5-8d50-a412f135d245",
+      "inputSha256": "478a186a0d285bdf783cf7f5f9c5f25b77107184a2564e2d41b8f4659978044e",
+      "outputSha256": "6596c2083624bd0720f9f6cfb556cc0fa66b2ff572d269212390d07a204a7e7d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "No sourced start date was recorded, so default search does not show the record.",
+          "resolutionNote": "Start date added with quotations from the cited legal texts. Nothing else in the record was changed.",
+          "resolutionEvidence": ["p-bde5aea1c8e6ae8b253fd14c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-84e79a18-becc-44f6-898b-3fd67e750169",
+      "inputSha256": "0cc57763fc9534d6945936f508e5cce5e9d656c07ac8cdcb5d4621ce2b052b25",
+      "outputSha256": "683de3a546a698b0e7fcd86eb36f37952af338f391fd4c1356daf99410e5376d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note said that the royal decree for 2027 is not archived; the royal decree of 4 October 2026 is archived.",
+          "resolutionNote": "Sentence replaced by a reference to that decree and its record, with quotes of arts. 2 and 3.",
+          "resolutionEvidence": ["p-145d096e0144318fa6bec905", "p-d8c2dd6136c5b4474ae5be2d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-145d096e0144318fa6bec905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c2dd6136c5b4474ae5be2d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-88147880-ccd9-447b-82e2-8ff8381faf51",
+      "inputSha256": "a9d6aeafab12deb63dd4a47f73d42e8a56ef8ec81f4b1eb8d79ab2559f1b1add",
+      "outputSha256": "1963d98dbbc3efa31cb9c8d241580222d4d908073cf9ef3faa09fa6b549ef3ab",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 5.5.1.1 excludes several kinds of waste from the whole section 5.5, so also from art. 5.5.2.5; the record named only the exception for bags.",
+          "resolutionNote": "Two exceptions added with quotes from art. 5.5.1.1.",
+          "resolutionEvidence": ["p-882e66e082e820c47e4f227a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9a2100d0-48b7-4ce9-87de-5aac3dab29b4",
+      "inputSha256": "76a7b30cf80f2e4dceb01ab7541d02623782127467c41f8e4902e4e5e36c9221",
+      "outputSha256": "7543830102c8b2dc3c4600fec46bbbf2c95f9a7e0abc64a583bd707ce46afaff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record stated the permission to clean without art. 5.2.8.5: taking devices out of use at once and cleaning or removing them, and for transformers of 0.05 to 0.005 % cleaning or removal by 31 December 2025.",
+          "resolutionNote": "Limitation added that states art. 5.2.8.5, §§ 1 and 2, and the date.",
+          "resolutionEvidence": ["p-3c9c0ada545d8e0344a64f72", "p-3ceb006e840b8c29a7e7fe96"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c9c0ada545d8e0344a64f72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c313ade2-5dc9-4b5a-af78-7edec1481e1f",
+      "inputSha256": "f2d7b036fa3ce45c5f5c852a1836f6df8ecfcbfec6afc4d0e8e9268ccfb26bf2",
+      "outputSha256": "93835fd65045c5379b57bfcfb0d174a48dba98700b354664010d013b516d44f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action left out that the victim data of rubric III are not intended for the insurer(s) or the institution that pays the fee, and did not say that it is a selection.",
+          "resolutionNote": "Restriction added with a quote.",
+          "resolutionEvidence": ["p-590d811bb7f959bea4015f85"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that its action is a selection of the annex.",
+          "resolutionNote": "Limitation added that says which rubrics are left out.",
+          "resolutionEvidence": [
+            "p-d4c4dcb1394b6e86249d2113",
+            "p-5de9fe4d88a0d065c5d71d32",
+            "p-0792e1ebd0bf8b133f3d053e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The permitted recipients of the report were not named, so the restriction towards the insurers was not visible.",
+          "resolutionNote": "Condition added that names the three groups of recipients of art. 94quater, 3°, with quotes.",
+          "resolutionEvidence": ["p-65f701d9b9cb30a504674285", "p-590d811bb7f959bea4015f85"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that arts. 94ter to 94quinquies of the Welfare Act were not read, and the recipients were not named; the Act is archived.",
+          "resolutionNote": "Articles read; limitation updated.",
+          "resolutionEvidence": [
+            "p-65f701d9b9cb30a504674285",
+            "p-b6c49241c4edcebdf3bb9d82",
+            "p-2b3a9bfcbfb79ab5210747ac"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-590d811bb7f959bea4015f85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4c4dcb1394b6e86249d2113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de9fe4d88a0d065c5d71d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0792e1ebd0bf8b133f3d053e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65f701d9b9cb30a504674285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6c49241c4edcebdf3bb9d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b3a9bfcbfb79ab5210747ac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-9f1b169b-ff84-41a8-a0a5-a1f50f764ca7 and validate.history fr-113ecd21-109a-4c37-b565-3772e15d8852",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects the mistakes that independent reviewers reported on these records. Agents working for this improver session checked each finding against the archived legal text; findings without archived support were left alone and are not in this package. Changed text needs independent review."
+}
