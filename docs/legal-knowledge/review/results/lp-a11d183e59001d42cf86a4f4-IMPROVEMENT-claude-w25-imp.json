@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a11d183e59001d42cf86a4f4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:40:32Z",
+  "completedAt": "2026-12-24T15:51:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "sourceSha256": "9bbefcc4da5ccf9124cebf798961284afb66ccd6f70c77fcabfe276461126c43"
+    }
+  ],
+  "assigned": ["lk-db736c56-3905-4760-ae71-413eda225edd"],
+  "items": [
+    {
+      "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+      "inputSha256": "6a10c552bb79e950906fca2ad6ed7ebc6512070620f75dd5bde5de01820be0b4",
+      "outputSha256": "c2f3d72e2b34f78565b20400762e7e6bd54deb23a0f9b359eabca8661fd7f78e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 10 stands in chapter 3 of the decree, 'Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen' (arts. 5 to 12); sanitation contracts for emergency discharges are governed by chapter 4 (arts. 13 to 21), and art. 14 lets such a contract be concluded up to ninety days after the emergency discharge has ended, so the nullity of art. 10, third paragraph, for a discharge started without a valid timetable cannot apply to them. The record's title and actor ('the operator of a discharge under a sanitation contract with nv Aquafin, including dewatering') state the nullity for every sanitation contract and so extend it to emergency-discharge contracts; the sibling timetable record lk-bcdef1f4 is limited to chapter 3 contracts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the title and actor to sanitation contracts under chapter 3 (permanent discharge, temporary discharge, dewatering) and add a limitation that chapter 4 emergency-discharge contracts (arts. 14 and 18, p-9ae8d9c6bae4f9e1e1ec266f and p-6e12565affd7b1d05a268dc0) are not covered.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted (both reviewers agree). Verified in the archived Codex consolidation flemish-sewage-plant-discharge-decree-2014: its table of contents places art. 10 (version 1237948, from 19 April 2014, no end date) in 'HOOFDSTUK 3 Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen' (arts. 5 to 12) and arts. 13 to 21 in 'HOOFDSTUK 4 Saneringscontracten voor noodlozingen'; art. 14 reads 'kan uiterlijk tot negentigdagen na de beëindiging van de noodlozing gesloten worden' and art. 18 'Er is een typecontract beschikbaar voor noodlozingen'. Title and actor now name chapter 3 contracts (permanent discharge, temporary discharge, dewatering) and say emergency-discharge contracts are not covered; a new limitation records the chapter 3/chapter 4 structure as the sibling lk-bcdef1f4 does.",
+          "resolutionEvidence": [
+            "e1",
+            "p-eafafcd57f1d64287f5463ef",
+            "p-9ae8d9c6bae4f9e1e1ec266f",
+            "p-6e12565affd7b1d05a268dc0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The action also states the art. 7, 5°, contract-content rule (contracts with specific investment measures describe the termination fee); that is a separate rule and serves here only to explain the fee. The record kind 'obligation' also fits a nullity consequence loosely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Keep the action to the art. 10, third paragraph, consequence and move the art. 7, 5°, explanation to a limitation (it already appears there).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 10, third paragraph, reads 'Het saneringscontract is van rechtswege nietig als de lozing aangevat wordt zonder een geldig tijdschema. In elk geval blijft de verbrekingsvergoeding verschuldigd.'; art. 7, 5°, is a separate contract-content rule. The action now holds only the art. 10, third paragraph, consequence (evidence e1); the art. 7, 5°, explanation stays in the limitations as context identifying the fee (e3, e4). The kind stays 'obligation': the record is the legal consequence attached to the art. 10 timetable duty and no better-fitting kind was chosen.",
+          "resolutionEvidence": ["e1", "e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 10 stands in chapter 3 of the decree, 'Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen' (arts. 5-12, Codex table of contents); emergency-discharge contracts are governed by chapter 4 (arts. 13-21), have their own type contract (art. 18, p-6e12565affd7b1d05a268dc0) and may be concluded up to ninety days after the emergency discharge ended (art. 14, p-9ae8d9c6bae4f9e1e1ec266f), so they have no prior timetable. The actor ('a discharge under a sanitation contract with nv Aquafin, including dewatering') and title do not limit the nullity to chapter 3 contracts; read literally, every emergency-discharge contract would be void because the discharge started without a timetable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the title and actor to sanitation contracts under chapter 3 (permanent discharge, temporary discharge, dewatering) and record that emergency-discharge contracts of chapter 4 (arts. 14 and 18) are not covered, as the sibling record lk-bcdef1f4 does.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted (both reviewers agree). Verified in the archived Codex consolidation flemish-sewage-plant-discharge-decree-2014: its table of contents places art. 10 (version 1237948, from 19 April 2014, no end date) in 'HOOFDSTUK 3 Saneringscontracten voor permanente lozingen, tijdelijke lozingen en bronbemalingen' (arts. 5 to 12) and arts. 13 to 21 in 'HOOFDSTUK 4 Saneringscontracten voor noodlozingen'; art. 14 reads 'kan uiterlijk tot negentigdagen na de beëindiging van de noodlozing gesloten worden' and art. 18 'Er is een typecontract beschikbaar voor noodlozingen'. Title and actor now name chapter 3 contracts (permanent discharge, temporary discharge, dewatering) and say emergency-discharge contracts are not covered; a new limitation records the chapter 3/chapter 4 structure as the sibling lk-bcdef1f4 does.",
+          "resolutionEvidence": [
+            "e1",
+            "p-eafafcd57f1d64287f5463ef",
+            "p-9ae8d9c6bae4f9e1e1ec266f",
+            "p-6e12565affd7b1d05a268dc0"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The action adds the separate art. 7, 5°, content rule (contracts with specific investment measures describe the termination fee); it is context identifying the fee, not part of the nullity rule, and is already explained in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Keep the action to art. 10, third paragraph, and leave art. 7, 5°, in the limitations as context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. Art. 10, third paragraph, reads 'Het saneringscontract is van rechtswege nietig als de lozing aangevat wordt zonder een geldig tijdschema. In elk geval blijft de verbrekingsvergoeding verschuldigd.'; art. 7, 5°, is a separate contract-content rule. The action now holds only the art. 10, third paragraph, consequence (evidence e1); the art. 7, 5°, explanation stays in the limitations as context identifying the fee (e3, e4). The kind stays 'obligation': the record is the legal consequence attached to the art. 10 timetable duty and no better-fitting kind was chosen.",
+          "resolutionEvidence": ["e1", "e3", "e4"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "[Opus claude-20261224-lr7-dates-66 f1] Art. 35, second paragraph, of the same decree keeps contracts concluded under the repealed decree of 21 October 2005 valid as far as they do not conflict with the legislation. The note does not mention this transitional rule. The date, 19 April 2014, is right.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Mention art. 35, second paragraph, in the note.",
+          "resolutionNote": "Accepted. Art. 35, second paragraph (version 1237973 from 19 April 2014, no end date), reads 'Behalve in geval van tegenstrijdige wettelijke bepalingen blijven de saneringscontracten die gesloten zijn ter uitvoering van het besluit, vermeld in het eerste lid, geldig.' It is quoted as e5; the applicationFrom note and a limitation now mention it, and whether art. 10, third paragraph, applies to such earlier contracts stays unknown. The 19 April 2014 date is unchanged.",
+          "resolutionEvidence": ["e5", "p-200fc8e16e24fda813b5f2de"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c09f0add4ebabaaf3d0438d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-200fc8e16e24fda813b5f2de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ae8d9c6bae4f9e1e1ec266f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e12565affd7b1d05a268dc0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) texts of the decree of 21 February 2014 and its amending acts, and the repealed decree of 21 October 2005: not archived, not read; the archived Codex Vlaanderen consolidation flemish-sewage-plant-discharge-decree-2014 was used."
+      ],
+      "notes": "LR5 improvement 2026-12-24: limited to chapter 3 contracts, art. 7, 5°, moved out of the action, art. 35, second paragraph, transitional rule added (e5)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9645 propositions, worktree at main ece1a45cfb05 with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9645 records, 3807 edges, 0 errors, 0 dependency cycles, 36 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-c7289b01-2e01-49ab-bb10-1219ef8806dc and validate.history fr-418234d3-5ba8-4e2f-863d-29c8c38bb0c9",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 1 record at main ece1a45cfb05, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 6a10c552bb79 -> c2f3d72e2b34"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-a11d183e59001d42cf86a4f4, fence 2039 (scope improvement:lp-28058b6729f12ff281f7a5ca), routed by improvement.plan fr-534f2e7b-f9fa-44a8-807f-a7fa7a6bedcf. Findings handled: the Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-28058b6729f12ff281f7a5ca and claude-20261224-lr7-dates-66 of lp-9aed477df02bdee323fd6edb; all MAJOR, MINOR and INFO findings resolved, none dismissed. No split, merge or new record; no twin with the same defect found among the art. 10 siblings (lk-bcdef1f4 already limited to chapter 3; lk-5eeea191 is dewatering-only)."
+}
