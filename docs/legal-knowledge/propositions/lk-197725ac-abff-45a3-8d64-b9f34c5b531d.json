@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-197725ac-abff-45a3-8d64-b9f34c5b531d",
+  "kind": "obligation",
+  "title": "VLAREMA art. 5.5.5.1 (version from 27 August 2021): a permitted processor that accepts business residual waste directly from the first waste producer without a registered collector, dealer or broker follows subsection 5.5.4; by derogation from art. 5.5.4.5 it refuses waste not during collection at the customer but by not accepting it on its site, so that the waste producer must return with the load",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-2bb47cb7147d59dea3836b96",
+      "versionId": "1431699",
+      "versionStart": "2021-08-27",
+      "versionEnd": "",
+      "quote": "De vergunde verwerker die rechtstreeks bedrijfsrestafval aanvaardt van een eerste afvalstoffenproducent zonder tussenkomst van een geregistreerde inzamelaar, afvalstoffenhandelaar of -makelaar, leeft de bepalingen van onderafdeling 5.5.4 na."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-2bb47cb7147d59dea3836b96",
+      "versionId": "1431699",
+      "versionStart": "2021-08-27",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 5.5.4.5 kan de vergunde verwerker, vermeld in het eerste lid, die afval weigert, dat niet doen tijdens de ophaling bij de klant, maar wel door het niet aanvaarden van het afval op de site. Hierdoor is de afvalstoffenproducent verplicht terug te keren met de vracht."
+    }
+  ],
+  "actor": {
+    "text": "The permitted processor that accepts business residual waste directly from the first waste producer without a registered collector, dealer or broker; the waste producer must take the refused load back.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Follows subsection 5.5.4 and, when it refuses waste, does so by not accepting it on its site.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Waste refused by the processor is not accepted on the site, and the waste producer is then obliged to return with the load.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); the articles are shown in the versions named in the title, without an end date in the archive. Later amendments were not verified.",
+    "Section 5.5 does not apply in the cases of art. 5.5.1.1 (among others business residual waste comparable to household waste that is collected through the municipal channels and charged under art. 10 of the Materials Decree); not restated here.",
+    "The rules of subsection 5.5.4 that the processor follows (check after tipping, register) are in lk-f7911266-c211-4ef2-b246-36f2bcba1472 and the notice in lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0.",
+    "For Flie: a site lead could record a refused container or a received non-conformity notice as an event on the site, for the office's follow-up; Flie does not record non-conformities for collectors.",
+    "LR5 improvement 2026-12-24: split from lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3, which two blind Opus reviews (claude-w25-rev-a and -b) found joined the rules of subsections 5.5.3, 5.5.4 and 5.5.5 with different actors and triggers, presented the check at the producer as the general rule and gave refusal as optional also for hazardous waste; this record states the processor's refusal at its site under art. 5.5.5.1.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor (art. 5.5.5.1, processor accepting directly) of the compound original, from the same archived text."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+      "evidenceIds": ["e1"],
+      "note": "Art. 5.5.5.1, first paragraph, makes the processor follow subsection 5.5.4."
+    }
+  ]
+}

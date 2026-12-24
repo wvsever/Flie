@@ -1,0 +1,689 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a51e6cfea8c7f0e2ed088a34",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "451198054bfc6a2d44c4738fe9e9a695e64d15a3",
+  "startedAt": "2026-12-24T01:52:54Z",
+  "completedAt": "2026-12-24T02:12:43Z",
+  "assigned": [
+    "lk-00b45890-6c1a-4710-b73a-7f270394b828",
+    "lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e",
+    "lk-13f546c3-b422-4444-90b9-8591a2cf451f",
+    "lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d",
+    "lk-2079112d-23e1-48c7-b360-78926c79860f",
+    "lk-273488b2-e463-4484-85b6-daf04dc5887d",
+    "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+    "lk-ef8e8038-e9f7-4572-aff7-cbf1a3f86c8c"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9149 propositions (worktree at main 451198054bfc with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9149 records, 3194 edges, 0 errors, 0 dependency cycles, 31 warnings (none on a changed or new record)"
+    },
+    {
+      "command": "validate.proposition fr-2415d865-0e9e-401e-8247-379eb9498a0c, fr-3bf6cfe2-1bcc-4d39-aa2d-c2ac3d5ee4e5 and validate.history fr-abffc084-a4eb-4bfe-a944-c57b71d514ce, fr-fc7e291e-7a3e-4b3f-b4e7-c47bb96d6d33",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all 17 records at main 49798424a1aa (expectedDigests matched; only DIFFERS_FROM_MAIN info); history requires an IMPROVEMENT chain from the starting digests; 9 new successor records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00b45890-6c1a-4710-b73a-7f270394b828",
+      "inputSha256": "6887ed061f6e305ac32478cc2548994c18233390c38776ba28b8b94da09b1adb",
+      "outputSha256": "7e21f3514caed37548dc39c37329d0f92a8b17da4b31e7e8e64296806a1cde09",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The condition lists the identification numbers as if complete, but art. 7.1.1, first paragraph, also has 4° (foreign establishment units: the enterprise identification number combined with the establishment address) and 5° (sea ships: IMO or MMSI number with berth address); 4° can matter for a foreign contractor's Flemish establishment.",
+          "proposedCorrection": "Add 4° and 5° or say 'among others' in the title and condition.",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "Verified against art. 7.1.1, first paragraph (Codex version 1512922): the list has six points. Added e6 quoting 4° (foreign establishment units: enterprise identification number with the establishment address) and 5° (sea ships: IMO or MMSI number with the berth address); the title and condition now give all six categories and say the list is complete; the request trigger and the fallback are unchanged.",
+          "resolutionEvidence": ["p-e557cccc2d278e7480b07dc3"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 7.1.1, first paragraph (version 1512922 from 1 July 2024, no later or future version in the archive and not touched by the decree of 5 June 2026), also lists 4° foreign establishment units (enterprise identification number with the establishment address) and 5° sea ships (IMO or MMSI number with the berth address); the title and condition omit them without saying so.",
+          "proposedCorrection": "Add 4° and 5° to the condition, or state that they are omitted as not relevant to construction.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolutionNote": "Verified against art. 7.1.1, first paragraph (Codex version 1512922): the list has six points. Added e6 quoting 4° (foreign establishment units: enterprise identification number with the establishment address) and 5° (sea ships: IMO or MMSI number with the berth address); the title and condition now give all six categories and say the list is complete; the request trigger and the fallback are unchanged.",
+          "resolutionEvidence": ["p-e557cccc2d278e7480b07dc3"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-1016-f9c2 f1] The condition presents a list of chapter-7 identification categories without indicating that it is partial. Article 7.1.1 also specifies foreign establishment units (enterprise identification plus establishment address) and seagoing vessels (IMO or MMSI plus berth address). The former matters for cross-border construction businesses.",
+          "proposedCorrection": "Include the omitted categories, or explicitly delimit the summarized categories; preserve the exact fallback and request trigger.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolutionNote": "Verified against art. 7.1.1, first paragraph (Codex version 1512922): the list has six points. Added e6 quoting 4° (foreign establishment units: enterprise identification number with the establishment address) and 5° (sea ships: IMO or MMSI number with the berth address); the title and condition now give all six categories and say the list is complete; the request trigger and the fallback are unchanged.",
+          "resolutionEvidence": ["p-e557cccc2d278e7480b07dc3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e557cccc2d278e7480b07dc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "How the place of production of site waste without a KBO establishment unit is identified is not settled by the archived text (kept as a limitation)"
+      ],
+      "notes": "Condition completed with 4° and 5° of art. 7.1.1; currency narrowed. GPT-6.2 INCOMPLETE: amendment coverage checked against the Codex future-version list and the amending decree of 5 June 2026; the temporary-site question stays a limitation."
+    },
+    {
+      "propositionId": "lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e",
+      "inputSha256": "ee879986494f1403de19a022d0ba3b5deb46e7e105db8d3023d94ae04373e024",
+      "outputSha256": "6d1bb1dae02005d5bb55b97e3de841a4ab14c67ff89c6c518bc1d3e9c8cce2ff",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The archived consolidation shows art. 3.4.4.1 only in version 1249471 (from 22 September 2014) with no end date and no future version (ToekomstigeArtikelVersies lists none for this article), so the open 'not verified' statement can be narrowed to amendments after the archive date.",
+          "proposedCorrection": "State that the archived Codex consolidation lists no later or future version of art. 3.4.4.1.",
+          "resolutionNote": "The archived consolidation shows art. 3.4.4.1 only in Codex version 1249471 (from 22 September 2014) with no end date and no entry in ToekomstigeArtikelVersies; the amending decree of 5 June 2026 amends art. 3.4.4.11, not 3.4.4.1. Limitation 0 now says so and keeps only amendments after the archive date as unverified.",
+          "resolutionEvidence": ["p-269e5311950169d74869f1b2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 3.4.4.1 § 1 also brings gas-discharge lamps (7°, category 5) under the take-back obligation from 1 July 2005 and garden tools (8°) from 1 July 1999; for installers of lighting these are as relevant as 6° and are not mentioned, though the title says 'among others'.",
+          "proposedCorrection": "Add 7° gas-discharge lamps from 1 July 2005 to the timing list.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Added e9 quoting § 1, 7° (gas-discharge lamps, category 5, from 1 July 2005) and 8° (electrical and electronic garden tools, except large non-movable industrial installations, from 1 July 1999); both are in the title and the start dates.",
+          "resolutionEvidence": ["p-269e5311950169d74869f1b2"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-1016-f9c2 f1] The shorthand description of the section 2 point 2 exclusion omits its conjunctive requirement that the equipment can fulfil its function only as part of the excluded/out-of-scope equipment. Installation as a component alone does not establish exclusion. The scope title also summarizes means of transport without its two-wheel electric vehicle exception, although the detailed exception does include it.",
+          "proposedCorrection": "State the full conjunctive exclusion and preserve the non-type-approved two-wheel electric vehicle carve-back consistently in the title and structured exceptions.",
+          "evidenceIds": ["e1", "e5"],
+          "resolutionNote": "Confirmed against § 2, 2°: the exclusion requires both that the equipment is specifically designed and installed to form part of excluded or out-of-scope equipment and that it can fulfil its function only as part of it. Added e10 quoting § 2, 2° in full; the exception now states both conditions and that being installed as a component is not enough; the title now carries the § 3, 4° carve-back for non-type-approved two-wheel electric vehicles, which the exception already had.",
+          "resolutionEvidence": ["p-6e6e53a96c51f31501956aeb", "p-193e116f8440408c8b4db640"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-269e5311950169d74869f1b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e6e53a96c51f31501956aeb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-193e116f8440408c8b4db640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9d9f71132d2f65ab94518fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Definitions of producer, final seller and professional WEEE in VLAREMA art. 1.2.1 not re-read (kept as a limitation)"
+      ],
+      "notes": "§ 2, 2° conjunctive exclusion, two-wheel carve-back in the title, § 1, 7° and 8° added; currency narrowed."
+    },
+    {
+      "propositionId": "lk-13f546c3-b422-4444-90b9-8591a2cf451f",
+      "inputSha256": "a11d7521b4da2b6adddf24eaedda4b7c2b1d730e792d675282b74ecd34f581fb",
+      "outputSha256": "fef90b058b6895224c494785be73d8784e5a6bc52fd035a1ef9638ac264373f0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.1.1.3 appears only in version 1301968 (from 16 December 2016) with no end date and no future version in the archived consolidation, and the decree of 5 June 2026 amending VLAREMA does not touch it; the open 'not verified' statement can be narrowed.",
+          "proposedCorrection": "Record that the archived consolidation and the 5 June 2026 amending decree show no later version of art. 6.1.1.3.",
+          "resolutionNote": "Art. 6.1.1.3 has a single Codex version 1301968 (from 16 December 2016) with no end date and no future version, and the amending decree of 5 June 2026 does not amend it (it amends arts. 6.1.1.2 § 3, 6.1.1.4 and 6.1.3.1 in this chapter). Limitation 0 now says so.",
+          "resolutionEvidence": ["p-8126b1fdbf263d247510ce96"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-1016-f9c2 f1] The action states a general obligation to ensure a correct form and use a registered carrier without expressing the cross-referenced exemptions as operative conditions. Art. 6.1.1.2 section 1 exempts, inter alia, qualifying producers with fewer than ten employees taking their own waste to collection points and maintenance-service waste transports; art. 6.1.2.1 excludes actors in points 5-7 and transit transport and recognizes deemed registration. A form exemption does not remove the statutory delivery-receipt obligation.",
+          "proposedCorrection": "Qualify the two duties separately with the statutory conditions and cross-reference the precise exemptions, including the remaining receipt requirement. Do not equate every form exemption with a registration exemption.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Verified: art. 6.1.1.3 itself has no exceptions, but points 2° and 4° refer to arts. 6.1.1.2 and 6.1.2.1. Two exceptions now state, separately, (a) that the form duty follows art. 6.1.1.2, whose § 1 lists transports without a form (examples 3° small undertakings under ten employees bringing own waste to collection points and 4° maintenance-service waste, e4-e5), with the delivery-receipt obligation of art. 25 of the Materials Decree kept (e6), marked as a reading of the cross-reference; and (b) that the carrier duty follows art. 6.1.2.1 (transit, the 6.1.1.2 § 1, 5° to 7° actors, deemed registration under art. 6.1.4.1 with proof on request; e7-e9), with an explicit statement that a form exception is not a registration exception or the reverse.",
+          "resolutionEvidence": [
+            "p-bde5aea1c8e6ae8b253fd14c",
+            "p-7ba4fac81b153dd72a1dfaca",
+            "p-be01e6a2ede72a0d4baa74ad"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8126b1fdbf263d247510ce96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREMA subsection 7.2.1 (waste register content) not read; the record only refers to it"
+      ],
+      "notes": "Cross-referenced form and carrier-registration exceptions stated separately; currency narrowed. The four general conditions stay one record (one sentence, same actors)."
+    },
+    {
+      "propositionId": "lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d",
+      "inputSha256": "91fd995bd60dbc496abf8cdff6047f89870ed0b11a8bf94cba700a8359f7f8f8",
+      "outputSha256": "5fd9b69e1b1275383a3bd833202c0cb44f8f56baf508d036e9f648dc08eed1df",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+        "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independent prohibitions from two articles: art. 5.3.13.2 (transparent bags for business residual waste offered in containers, on waste producers, from 2022/2023, with its own ship and medical-waste exceptions) and art. 5.3.13.1 (minimum recycled content of all plastic waste bags, on any user, from 2021/2025, with its own exceptions and stock transition). They have different actors, triggers, dates and exceptions and are amended separately (art. 5.3.13.1 was amended by the decree of 5 June 2026, art. 5.3.13.2 was not).",
+          "proposedCorrection": "Split into one record for art. 5.3.13.2 and one for art. 5.3.13.1 §§ 1-3.",
+          "evidenceIds": ["e1", "e3"],
+          "resolutionNote": "Split as both blind reviews proposed: lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 states art. 5.3.13.2 (waste producers, business residual waste in containers, 2022/2023 dates, ship and medical-waste exceptions) and lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d states art. 5.3.13.1 §§ 1-3 (any user of plastic waste bags, recycled content, its own exceptions and stock transition). This record is SPLIT with both successors; each successor has SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-c76c5fb466405c4563607efc",
+            "p-681496ae9ae30fe1205de632",
+            "p-890d9fb6575361f3ce9f161e",
+            "p-35dd1bd722d190f22f010f56"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f2] The 90% share applies in the version from 23 July 2026: art. 13, 1°, of the decree of 5 June 2026 replaced '100%' by '90%' in § 1, second paragraph, 2°, so between 1 January 2025 and 22 July 2026 the text required 100%. The timing statement reads as if 90% applied from 1 January 2025.",
+          "proposedCorrection": "State that the 90% figure is the wording from 23 July 2026 and that the earlier wording set 100% from 1 January 2025.",
+          "evidenceIds": ["e4"],
+          "resolutionNote": "Confirmed against art. 13, 1°, of the decree of 5 June 2026 (from 23 July 2026), which replaced '100%' by '90%' in § 1, second paragraph, 2°. lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d states that the 90% is the wording from 23 July 2026 and that the point read 100% before; the earlier article version itself is not archived. It also records art. 13, 2° (non-risk medical waste removed from the § 2, 2° exception).",
+          "resolutionEvidence": ["p-8069db6b630a7dc29a48d6a6", "p-681496ae9ae30fe1205de632"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f3] Art. 5.3.13.1 also exempts drawstrings and biodegradable bags for green or vegetable-fruit-garden waste and bags for risk medical waste, lets the minister add exceptions, and requires the recycled content to be proved by a certified management system (QA-CER or equivalent); 'among others' covers the omission but the proof requirement is a condition.",
+          "proposedCorrection": "Mention the certification-proof condition and the ministerial power in the art. 5.3.13.1 successor.",
+          "evidenceIds": ["e3", "e5"],
+          "resolutionNote": "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d now states the drawstring exclusion (§ 1, third paragraph), all four § 2 exceptions (biodegradable green or gft bags, risk medical waste, asbestos, building rubble), the ministerial power to add exceptions (no ministerial decision is archived), the certification requirement as a condition and the 80% step from 2021.",
+          "resolutionEvidence": ["p-681496ae9ae30fe1205de632", "p-890d9fb6575361f3ce9f161e"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separate prohibitions with different actors, scope, exceptions and dates: art. 5.3.13.2 (version from 3 June 2023) forbids waste producers to use non-transparent bags when offering business residual waste in containers (exceptions: ships, medical waste), while art. 5.3.13.1 (version from 23 July 2026) forbids anyone to use plastic waste bags without the minimum recycled content (exceptions in § 2, stock transition in § 3). Exceptions of one are listed beside the other in a single exceptions array, so the Boolean scope of each rule cannot be read from the record.",
+          "proposedCorrection": "Split into (a) art. 5.3.13.2 transparency prohibition for producers offering business residual waste in containers, with its ship and medical-waste exceptions and the 2022/2023 dates, and (b) art. 5.3.13.1 recycled-content prohibition for plastic waste bags (80% from 2021, 90% from 2025, half post-consumer, drawstring exclusion, § 2 exceptions 1° to 4°, ministerial exceptions, § 3 six-month stock rule, certification of declared content).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "resolutionNote": "Split as both blind reviews proposed: lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 states art. 5.3.13.2 (waste producers, business residual waste in containers, 2022/2023 dates, ship and medical-waste exceptions) and lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d states art. 5.3.13.1 §§ 1-3 (any user of plastic waste bags, recycled content, its own exceptions and stock transition). This record is SPLIT with both successors; each successor has SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-c76c5fb466405c4563607efc",
+            "p-681496ae9ae30fe1205de632",
+            "p-890d9fb6575361f3ce9f161e",
+            "p-35dd1bd722d190f22f010f56"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 5.3.13.1 also excludes the drawstrings of the bag (§ 1, third paragraph), lists biodegradable bags for green or vegetable/garden waste and bags for risk medical waste (§ 2, 1° and 2°), lets the minister add exceptions, and requires certification (QA-CER or equivalent) of declared recycled content; these are not stated.",
+          "proposedCorrection": "Include these in the art. 5.3.13.1 successor.",
+          "evidenceIds": ["e3", "e5"],
+          "resolutionNote": "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d now states the drawstring exclusion (§ 1, third paragraph), all four § 2 exceptions (biodegradable green or gft bags, risk medical waste, asbestos, building rubble), the ministerial power to add exceptions (no ministerial decision is archived), the certification requirement as a condition and the 80% step from 2021.",
+          "resolutionEvidence": ["p-681496ae9ae30fe1205de632", "p-890d9fb6575361f3ce9f161e"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-1016-f9c2 f1] Art. 5.3.13.1 section 1 expressly excludes closing drawstrings from the prohibition. Section 2 also excludes biodegradable green/GFT bags and bags for risk-bearing medical waste and empowers the minister to provide further exceptions. The title's 'among others' does not supply these conditions to the structured rule. The paragraph also requires proof of declared recycled content via an accredited certified management system.",
+          "proposedCorrection": "Separate transparency from recycled content; include the drawstring and all explicit bag exceptions, retain the ministerial exception power, and specify proof by accredited certification. Clarify that at least half of the recycled fraction, rather than half of total bag mass, is postconsumer plastic.",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d now states the drawstring exclusion (§ 1, third paragraph), all four § 2 exceptions (biodegradable green or gft bags, risk medical waste, asbestos, building rubble), the ministerial power to add exceptions (no ministerial decision is archived), the certification requirement as a condition and the 80% step from 2021. Transparency and recycled content are separate records, and the successor says that 'at least half' refers to the recycled content ('waarvan minstens de helft'), not the total bag mass.",
+          "resolutionEvidence": ["p-681496ae9ae30fe1205de632", "p-890d9fb6575361f3ce9f161e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c76c5fb466405c4563607efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-681496ae9ae30fe1205de632",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-890d9fb6575361f3ce9f161e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35dd1bd722d190f22f010f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8069db6b630a7dc29a48d6a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial exceptions under art. 5.3.13.1 § 2, second paragraph: none archived",
+        "Earlier versions of art. 5.3.13.1 (before 23 July 2026) are not archived"
+      ],
+      "notes": "Split into two successors; the original keeps its text and history."
+    },
+    {
+      "propositionId": "lk-2079112d-23e1-48c7-b360-78926c79860f",
+      "inputSha256": "f83fb141b2924f6adbb491615c1840c601e9e103467e14f38f7fcf7bfc1ec67e",
+      "outputSha256": "bd063dc7f208397068aa4df776453ee09c9034c971e9ec6633b03a8f695bc5ef",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the ACTIVE record lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e already states the same rule of art. 2.3.2.1 § 2 (version 1499125, same passage p-b3e93b9f9c477fbc54db8730): asphalt granulate, recycled bituminous granulates and asphalt screening sand need not meet the mineral-oil total, are held to the PAH totals of annex 2.3.2.A, assessed with the pak-spray test (yellow means non-compliance), an infrared confirmation and a GC-MS counter-test. Keeping both creates two independently amendable statements of one rule.",
+          "proposedCorrection": "Merge into lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e (keep it); carry over to the kept record only the definition of asphalt granulate (art. 1.2.1 § 2, 3°, p-1779a164b4b47395d7c3a512) and the sentences that infrared may be used without a prior spray test and that the unit regulation sets the test method, then retire this record as MERGED.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "resolutionNote": "Verified: lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e (ACTIVE) states the § 2 derogation from the same version and passage. It is not assigned to this improvement and cannot receive a MERGED_FROM back-edge here, so a MERGED lifecycle would leave the graph without a survivor edge. This record is narrowed instead to what lk-30ced50c does not hold: the asphalt granulate definition (art. 1.2.1 § 2, 3°, e4), qualitative infrared testing without a prior pak-spray test (e5) and the reference to the unit regulation for the test method and conformity check (e6), with a DEPENDS_ON edge to lk-30ced50c; the § 2 rule is no longer stated as a rule here. Carrying these statements into lk-30ced50c and retiring this record as MERGED remains open for an improvement of lk-30ced50c.",
+          "resolutionEvidence": ["p-b3e93b9f9c477fbc54db8730", "p-1779a164b4b47395d7c3a512"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 2.3.2.1 § 2 sets criteria for the material and its producer; the 'indirectly a road-works contractor' reading is not supported by the text.",
+          "proposedCorrection": "Limit the actor to the producer of the raw material and move the contractor's relevance to the limitations.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Confirmed: § 2 sets criteria for the material. The actor is now the producer of asphalt granulate, recycled bituminous granulate or asphalt screening sand; the contractor's indirect relevance is in the Flie limitation.",
+          "resolutionEvidence": ["p-b3e93b9f9c477fbc54db8730"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the ACTIVE record lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e already states the same rule from the same article version (art. 2.3.2.1 § 2, version 1499125 from 29 June 2024, same passage p-b3e93b9f9c477fbc54db8730): asphalt granulate, recycled bituminous granulates and asphalt screening sand need not meet the mineral-oil total, are held to the PAH totals of annex 2.3.2.A, assessed with the pak-spray test (yellow means not met), optional infrared confirmation and GC-MS counter-test in case of doubt. The § 2 derogation belongs with the § 1 criteria it derogates from. The only addition here is the definition of asphalt granulate (art. 1.2.1 § 2, 3°), which is correct.",
+          "proposedCorrection": "Merge into lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e (keep that record); if wanted, carry over the art. 1.2.1 § 2, 3° definition of asphalt granulate (version from 23 July 2026), the statement that infrared may be used without a prior spray test, and the last sentence of § 2 (the unit regulation for recycled aggregates sets the test method and conformity check of the pak-spray test).",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "resolutionNote": "Verified: lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e (ACTIVE) states the § 2 derogation from the same version and passage. It is not assigned to this improvement and cannot receive a MERGED_FROM back-edge here, so a MERGED lifecycle would leave the graph without a survivor edge. This record is narrowed instead to what lk-30ced50c does not hold: the asphalt granulate definition (art. 1.2.1 § 2, 3°, e4), qualitative infrared testing without a prior pak-spray test (e5) and the reference to the unit regulation for the test method and conformity check (e6), with a DEPENDS_ON edge to lk-30ced50c; the § 2 rule is no longer stated as a rule here. Carrying these statements into lk-30ced50c and retiring this record as MERGED remains open for an improvement of lk-30ced50c.",
+          "resolutionEvidence": ["p-b3e93b9f9c477fbc54db8730", "p-1779a164b4b47395d7c3a512"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e": "4c842eb9237bf285ca692f1228b4ca89c67f9de283b25550314e908a6d24025b"
+      },
+      "unreadSources": [
+        "VLAREMA annex 2.3.2.A (PAH totals), annex 2.2 section 2 and the unit regulation for recycled aggregates (test method and conformity check) not read here"
+      ],
+      "notes": "Narrowed to what the duplicate lk-30ced50c does not hold, with DEPENDS_ON; MERGE not possible because the survivor is not assigned. GPT-6.2 BLOCKED (annex 2.3.2.A, unit regulation, annex 2.2): these remain unread and no limit value or test method is stated."
+    },
+    {
+      "propositionId": "lk-273488b2-e463-4484-85b6-daf04dc5887d",
+      "inputSha256": "728aaceb11ba11c3aaf650296321b4131944aeee43c62dc9c6024c4bd7856a12",
+      "outputSha256": "a1809905d2ce33023dbc58abec09110fb475cee963fe7a89703fc8922942a55e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] The third paragraph of § 1 (the organisation may also issue a processing permit for other selectively collected demolition material) is a separate permissive rule, not a condition of the rubble-fraction rule; the title also calls the plan 'approved' where the second paragraph says 'conform verklaard' (declared conforming) and only the third paragraph says 'goedgekeurd'.",
+          "proposedCorrection": "Move the optional permit for other demolition material to limitations or a note, and use 'declared conforming' for the rubble-fraction plan.",
+          "evidenceIds": ["e2", "e3"],
+          "resolutionNote": "Confirmed against § 1: the second paragraph says 'conform verklaard' and the third 'goedgekeurd'. The optional permit for other demolition material is moved from the conditions to a limitation, and the title and conditions say 'declared conforming' for the rubble-fraction plan.",
+          "resolutionEvidence": ["p-34cd0b34f2846e73073c99e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "explanation": "[GPT-6.2 chatgpt-20261221-lr7c-1016-f9c2 f1] The optional permit condition for other selectively collected demolition material omits that collection must be in execution of an approved demolition follow-up plan, expressly required by art. 4.3.5 section 1. The mandatory rubble permit is additionally limited by the work scope of art. 4.3.3 section 1, including permit and volume thresholds. The five-working-day provision is a required element of the ministerial standard procedure, not an unconditional standalone guarantee.",
+          "proposedCorrection": "Add the approved-plan condition to the optional permit branch and retain the mandatory rubble branch's scope, destination and conformity-declaration exception. Link art. 4.3.3 section 1 and label five working days as a standard-procedure requirement.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Confirmed: the optional permit (§ 1, third paragraph) requires collection in execution of an approved plan; that limitation now says so. The mandatory rubble branch is tied to the works of art. 4.3.3 § 1 with their permit and volume thresholds (e5, DEPENDS_ON lk-1b318abc-476d-4c28-a902-0282c603ec68) and keeps its destination and the conformity-declaration exception. The five working days are labelled as a required content of the ministerial standard procedure (§ 3, 4°), which is not archived.",
+          "resolutionEvidence": [
+            "p-34cd0b34f2846e73073c99e2",
+            "p-a835f8c9af82e0e3fa81124b",
+            "p-5d36d7d7d0e10300824aebc2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34cd0b34f2846e73073c99e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d36d7d7d0e10300824aebc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a835f8c9af82e0e3fa81124b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d20245a7032a40666e3a4b65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1b318abc-476d-4c28-a902-0282c603ec68": "b561c8c6bca45c726dc551691c6fe1a6ad2064c7922d5005020c8ff2421e4af8"
+      },
+      "unreadSources": [
+        "Ministerial standard procedure for the traceability system (art. 4.3.5 § 3) not archived"
+      ],
+      "notes": "Optional permit moved to a limitation, 'declared conforming', art. 4.3.3 § 1 scope linked, five working days labelled as procedure content."
+    },
+    {
+      "propositionId": "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+      "inputSha256": "448feaeacc79fc9bffc49f38c70e7036737a0b22b9c0519c27c6dac8109cd4ed",
+      "outputSha256": "26556a93409dbad2b873782a4ebfeb70fb8885042b93f9f8b332628020b53fcd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-6ec50650-bd77-4920-91e3-2974e3067536",
+        "lk-2ff0cce2-bae9-43e9-b559-10917188fdb8",
+        "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00",
+        "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins several independently amendable rules from three articles with different actors and triggers: the registration duty and the transit exception (art. 6.1.2.1 § 1, version 1499491), registration by law of municipalities and the exclusion of the take-back and reuse actors (§ 2), the content of the application (art. 6.1.2.2, version 1333899), the electronic procedure, the 'not submitted until confirmed' rule and the ten-year validity (art. 6.1.2.3, version 1333900), plus a reading of the carrier definition (art. 1.2.1 § 2, 85°). The definition and the § 1 duty are also already stated in ACTIVE lk-98967093-2fbd-482e-8a41-02c99d9e0050, so the record partly overlaps another record.",
+          "proposedCorrection": "Split into (a) art. 6.1.2.1 §§ 1-2 registration duty with its exceptions, referring to lk-98967093 for the definition instead of restating it, (b) art. 6.1.2.2 application content and (c) art. 6.1.2.3 procedure and validity; keep the own-waste reading only as a bounded limitation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "resolutionNote": "Split into lk-6ec50650-bd77-4920-91e3-2974e3067536 (art. 6.1.2.1 § 2, second paragraph: exclusion of the 6.1.1.2 § 1, 5° to 7° actors, EXCEPTION_TO lk-98967093-2fbd-482e-8a41-02c99d9e0050), lk-2ff0cce2-bae9-43e9-b559-10917188fdb8 (§ 2, first paragraph: municipalities registered by law), lk-f9548b46-8728-4e57-b10b-7018ad8dfc00 (art. 6.1.2.2: application content) and lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef (art. 6.1.2.3: electronic registration, deemed non-submission, ten-year validity). The registration duty, the transit exception, the carrier definition and the proof duty of a deemed-registered carrier are already in lk-98967093 and are not restated, so the duty is stated once; the successors refer to it (DEPENDS_ON for the procedure records).",
+          "resolutionEvidence": [
+            "p-7ba4fac81b153dd72a1dfaca",
+            "p-be01e6a2ede72a0d4baa74ad",
+            "p-cc71289d54a6887fa5d70a19",
+            "p-867f74acdd7bc689d2ffdc24"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f2] The statement that a producer moving its own waste is not a carrier is an interpretation of the definition, presented as a condition; it is supported by arts. 1.2.1 § 2, 85°, 6.1.1.1, 2° and 7°, and 6.1.1.3, 4°, but belongs in the limitations as a reading.",
+          "proposedCorrection": "Move the own-waste reading to the limitations and keep the conditions to the text.",
+          "evidenceIds": ["e5", "e9"],
+          "resolutionNote": "The own-transport reading is not a condition in any successor; it is kept in lk-6ec50650-bd77-4920-91e3-2974e3067536 as a bounded limitation ('kept as a reading and not as a rule') with its open question on main contractor, subcontractor and client.",
+          "resolutionEvidence": ["p-1e5fa9937a4ce347a11bc178", "p-ad1f9981b8ee2565b67030a9"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins several separate rules from three articles: the registration duty of carriers and its transit exception (art. 6.1.2.1 § 1, first paragraph), the duty of a deemed-registered carrier to prove this on request (§ 1, second paragraph), registration by operation of law of municipalities (§ 2, first paragraph), the exclusion of the art. 6.1.1.2 § 1, 5° to 7° actors (§ 2, second paragraph), the content of the application (art. 6.1.2.2), and the electronic procedure, deemed non-submission and ten-year validity (art. 6.1.2.3). These have different actors (carrier, municipality, OVAM) and triggers, and several are put in 'conditions' though they are not conditions of the duty. The core duty with the art. 1.2.1 § 2, 85° definition is moreover already stated in the ACTIVE record lk-98967093-2fbd-482e-8a41-02c99d9e0050.",
+          "proposedCorrection": "Split into (a) the registration duty with the transit exception and the art. 6.1.1.2 § 1, 5° to 7° exclusions (reconciled with lk-98967093 so the duty is stated once), (b) the application content and electronic registration procedure with OVAM confirmation and ten-year validity (arts. 6.1.2.2-6.1.2.3), and leave the municipalities' registration by law and the deemed-registered proof duty to their own records or to limitations. Keep the own-transport reading of art. 1.2.1 § 2, 85° as a limitation.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7", "e8"],
+          "resolutionNote": "Split into lk-6ec50650-bd77-4920-91e3-2974e3067536 (art. 6.1.2.1 § 2, second paragraph: exclusion of the 6.1.1.2 § 1, 5° to 7° actors, EXCEPTION_TO lk-98967093-2fbd-482e-8a41-02c99d9e0050), lk-2ff0cce2-bae9-43e9-b559-10917188fdb8 (§ 2, first paragraph: municipalities registered by law), lk-f9548b46-8728-4e57-b10b-7018ad8dfc00 (art. 6.1.2.2: application content) and lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef (art. 6.1.2.3: electronic registration, deemed non-submission, ten-year validity). The registration duty, the transit exception, the carrier definition and the proof duty of a deemed-registered carrier are already in lk-98967093 and are not restated, so the duty is stated once; the successors refer to it (DEPENDS_ON for the procedure records). Rev-b's grouping of arts. 6.1.2.2 and 6.1.2.3 in one record was not followed: the application content and the procedure and validity are separately amendable articles (rev-a's grouping).",
+          "resolutionEvidence": [
+            "p-7ba4fac81b153dd72a1dfaca",
+            "p-be01e6a2ede72a0d4baa74ad",
+            "p-cc71289d54a6887fa5d70a19",
+            "p-867f74acdd7bc689d2ffdc24"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc71289d54a6887fa5d70a19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-867f74acdd7bc689d2ffdc24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "OVAM guidance on who is the producer when a main contractor, subcontractor or client is involved: none archived"
+      ],
+      "notes": "Split into four successors; the duty, transit exception and definition stay in lk-98967093; the original keeps its text and history."
+    },
+    {
+      "propositionId": "lk-ef8e8038-e9f7-4572-aff7-cbf1a3f86c8c",
+      "inputSha256": "f726dd2c3e98f7d6e65a0210acb38cdbde20d6b07ea54c248abd3031005d58bc",
+      "outputSha256": "6daeffeaf665a09eaaa0b4b32837982c000e2ceda8a76267d8c9bcca01544f6e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-7206f018-40e2-4205-8356-77b6f15687d0",
+        "lk-d8be49c7-34bd-424a-a4eb-6202b0eef979",
+        "lk-ee16fcf7-398c-405d-a717-383ee5324431"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins separately operative obligations with different timings: the M1 system deadline (art. 4.1.9.3.1, first paragraph, 1 July 2027), the external audit at least every three years with the auditor qualifications (art. 4.1.9.3.4), the annual reporting in the annual environmental report (art. 4.1.9.3.5) and the classification change adding M1 to rubric 43.4 (art. 41, 173°). A change to the audit cycle or reporting duty would not change the deadline, and the companion record lk-bbe07675 shows the classification-plus-deadline pattern without the other duties.",
+          "proposedCorrection": "Split into (a) rubric 43.4 gets code M1 and therefore an environmental management system by 1 July 2027, (b) the external audit rule of art. 4.1.9.3.4 for M1 installations and (c) the annual reporting rule of art. 4.1.9.3.5.",
+          "evidenceIds": ["e1", "e2", "e6", "e7"],
+          "resolutionNote": "Split into lk-7206f018-40e2-4205-8356-77b6f15687d0 (rubric 43.4 coded M1 by art. 41, 173°, and the system deadline of 1 July 2027 of art. 4.1.9.3.1, first paragraph, as the companion M2 records do), lk-d8be49c7-34bd-424a-a4eb-6202b0eef979 (art. 4.1.9.3.4: external audit at least every three years, first by 1 July 2027, scope of the audit and auditor qualifications) and lk-ee16fcf7-398c-405d-a717-383ee5324431 (art. 4.1.9.3.5: annual reporting in the annual environmental report).",
+          "resolutionEvidence": [
+            "p-7665d4d56fcf12d0e982ece4",
+            "p-05130386804cfc4eac28da1d",
+            "p-32a36c8c864e229a3cbf978c",
+            "p-de873ac9a6863cdfaed9b2b3",
+            "p-5236ee39aa5ceed87a2df75f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three separate duties for M1 installations from three articles with different content and timing: have an environmental management system by 1 July 2027 (art. 4.1.9.3.1, first paragraph), have it externally audited by an accredited body or EMAS verifier at least every three years, first by 1 July 2027 (art. 4.1.9.3.4), and report progress yearly in the annual environmental report (art. 4.1.9.3.5), plus the classification amendment adding M1 to rubric 43.4 (art. 41, 173°). Each can be met or missed separately.",
+          "proposedCorrection": "Split into (a) art. 4.1.9.3.1 M1 system deadline, (b) art. 4.1.9.3.4 external-audit duty with auditor qualifications, (c) art. 4.1.9.3.5 annual reporting duty; keep the rubric 43.4 M1 code (art. 41, 173°) as an amendment record or as the applicability condition of (a).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "resolutionNote": "Split into lk-7206f018-40e2-4205-8356-77b6f15687d0 (rubric 43.4 coded M1 by art. 41, 173°, and the system deadline of 1 July 2027 of art. 4.1.9.3.1, first paragraph, as the companion M2 records do), lk-d8be49c7-34bd-424a-a4eb-6202b0eef979 (art. 4.1.9.3.4: external audit at least every three years, first by 1 July 2027, scope of the audit and auditor qualifications) and lk-ee16fcf7-398c-405d-a717-383ee5324431 (art. 4.1.9.3.5: annual reporting in the annual environmental report).",
+          "resolutionEvidence": [
+            "p-7665d4d56fcf12d0e982ece4",
+            "p-05130386804cfc4eac28da1d",
+            "p-32a36c8c864e229a3cbf978c",
+            "p-de873ac9a6863cdfaed9b2b3",
+            "p-5236ee39aa5ceed87a2df75f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05130386804cfc4eac28da1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32a36c8c864e229a3cbf978c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de873ac9a6863cdfaed9b2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5236ee39aa5ceed87a2df75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdf796a1b93a529abe4101f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "DABM art. 3.3.2 (basis of the M1 code), VLAREM III title III art. 2.4.1 and VLAREM II section 4.1.8 not read",
+        "Aggregation of the 20 MW threshold and the rubric overlaps noted in the rubric 43.4 row not verified"
+      ],
+      "notes": "Split into three successors; the original keeps its text and history. GPT-6.2 BLOCKED (DABM art. 3.3.2, VLAREM III art. 2.4.1, auditor eligibility, rubric scope): the auditor qualifications are quoted in full from art. 4.1.9.3.4 § 2; the other points are recorded as unread limitations in the successors."
+    }
+  ]
+}
