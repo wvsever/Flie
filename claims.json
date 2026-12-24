@@ -213007,8 +213007,14 @@
    "attempt": 2,
    "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
    "claimedAt": "2026-12-24T10:49:54Z",
-   "completion": null,
-   "expiresAt": "2026-12-24T14:49:54Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+     "lk-644eca9e-32fe-49be-be9d-c3509adfcbab"
+    ]
+   },
+   "expiresAt": null,
    "fence": 1835,
    "heartbeatAt": "2026-12-24T10:49:54Z",
    "history": [
@@ -213021,6 +213027,36 @@
      "requestDigest": "b12c0a5f9d54ddd5dbbd24534699782d104b4136d88adc833d97cbe5dd841401",
      "requestId": "fr-8d207665-418d-4e75-9dc0-6220166b7085",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-w25-rev-b",
+     "at": "2026-12-24T11:25:29Z",
+     "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestDigest": "3203ca45a99c8cd5ddcba5c08364aeca57a518845542526a9caee02df106575d",
+     "requestId": "fr-63ed362d-dc92-4ddf-9b89-e0cb1678c586",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "claude-w25-rev-b",
+     "at": "2026-12-24T11:25:29Z",
+     "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestDigest": "3203ca45a99c8cd5ddcba5c08364aeca57a518845542526a9caee02df106575d",
+     "requestId": "fr-63ed362d-dc92-4ddf-9b89-e0cb1678c586",
+     "to": "READY"
+    },
+    {
+     "actor": "claude-w25-rev-b",
+     "at": "2026-12-24T11:25:29Z",
+     "baseCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+     "from": "READY",
+     "reason": "completed",
+     "requestDigest": "3203ca45a99c8cd5ddcba5c08364aeca57a518845542526a9caee02df106575d",
+     "requestId": "fr-63ed362d-dc92-4ddf-9b89-e0cb1678c586",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -213036,7 +213072,7 @@
    "packageId": "lp-beef399f9a6cd5cb28ee6eed",
    "role": "REVIEWER",
    "session": "claude-w25-rev-b",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -217393,5 +217429,5 @@
  },
  "fence": 1871,
  "ledgerVersion": "1.0.0",
- "revision": 3392
+ "revision": 3393
 }
