@@ -512,10 +512,14 @@ describe('OfficeReminder', () => {
         claimDays: [],
         inspectionDay: null,
         pumpingReturns: 1,
+        publicLetters: 2,
       },
     ]);
-    expect(page.root.querySelector('a')?.getAttribute('href')).toBe('/pumping-years');
+    expect(page.root.querySelector('a[href="/pumping-years"]')).not.toBeNull();
+    expect(page.root.querySelector('a[href="/sites"]')).not.toBeNull();
     expect(page.text()).toContain('before 15 March');
+    // Letters on public works (BC43).
+    expect(page.text()).toContain('2 letters on public works contracts must go out soon');
   });
 
   it('shows nothing when there is nothing to do', async () => {

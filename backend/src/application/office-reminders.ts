@@ -36,6 +36,8 @@ export interface OfficeReminders {
    * ADR 0152); 0 from that day on, and while that is off.
    */
   readonly pumpingReturns: number;
+  /** Letters still to send on public works, near or past their last day (BC43, ADR 0097). */
+  readonly publicLetters: number;
 }
 
 export interface OfficeReminderStore {

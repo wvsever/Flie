@@ -133,3 +133,4 @@
 | [EV-3a1b94b5-1d45-4928-92a0-979011066f41](evidence/ev-3a1b94b5-1d45-4928-92a0-979011066f41.md#ev-3a1b94b5-1d45-4928-92a0-979011066f41) | Public contract terms and changing rooms (BC25, BC80) |
 | [EV-7a512602-003e-4839-afd8-6a0ccbeab238](evidence/ev-7a512602-003e-4839-afd8-6a0ccbeab238.md#ev-7a512602-003e-4839-afd8-6a0ccbeab238) | What a supervisor records on site on public works (BC43) |
 | [EV-e6674cba-979f-483a-b7f0-9a570063af09](evidence/ev-e6674cba-979f-483a-b7f0-9a570063af09.md#ev-e6674cba-979f-483a-b7f0-9a570063af09) | A worker's own catch-up rest on Today (BC22) |
+| [EV-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6](evidence/ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6.md#ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6) | Letters still to send and a claim's expected payment (BC43, BC81) |

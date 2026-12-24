@@ -2086,6 +2086,8 @@ export const pagesFr: PageMessages = {
     'Ce jour n’est pas un jour ouvrable. Selon les règles de calcul, le délai court jusqu’au {day}, mais n’attendez pas ce jour.',
   'publicEvents.sent': 'Envoyée le {day}.',
   'publicEvents.sentLate': 'Envoyée le {day}, après ce délai.',
+  'publicEvents.refute':
+    'L’autorité peut réfuter l’ordre dans les trois jours ouvrables après la réception de votre lettre : jusqu’au {day} si c’était le {sent}, plus tard si elle est arrivée plus tard. Sans réfutation, votre lettre vaut ordre écrit (art. 80, § 1).',
   'publicEvents.passed': 'Délai dépassé',
   'publicEvents.figures.acceptance':
     'Envoyez les chiffres pour une indemnisation au plus tard le {day} : 90 jours après la notification de la réception provisoire. Flie compte depuis le jour de réception que vous avez noté.',
@@ -11092,6 +11094,10 @@ export const pagesFr: PageMessages = {
   'publicAdvance.setOff.reached':
     'Vos créances dépassent {at} ({percent} du marché) : {half} est récupérée, un paiement peut donc être plus bas.',
   'publicAdvance.setOff.half': 'la moitié de l’avance',
+  'publicAdvance.claimSetOff':
+    'Pour la déclaration de créance {label}, attendez environ {left} au lieu de {amount}, TVA comprise : {taken} de l’avance est récupéré.',
+  'publicAdvance.claimSetOff.noVat':
+    'Pour la déclaration de créance {label}, attendez environ {left} au lieu de {amount}, hors TVA : {taken} de l’avance est récupéré.',
   'publicAdvance.setOff.own':
     'Les documents du marché fixent leur propre rythme. Consultez-les avant de réclamer un paiement plus bas.',
   'publicAdvance.setOff.noValue':
@@ -11612,6 +11618,10 @@ export const pagesFr: PageMessages = {
     '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
   'officeReminder.pumping.one':
     '1 pompage de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'officeReminder.publicLetters':
+    '{count} lettres pour des marchés publics doivent partir bientôt, ou sont en retard',
+  'officeReminder.publicLetters.one':
+    '1 lettre pour un marché public doit partir bientôt, ou est en retard',
   'safety.kind.road-signs': 'Pose de signalisation',
   'choices.pollutionLog.title': 'Pollution sur le chantier',
   'choices.pollutionLog.question': 'Notez-vous une fuite ou un sol pollué dans Flie ?',

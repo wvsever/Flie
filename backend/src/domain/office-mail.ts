@@ -1,7 +1,7 @@
 /**
  * The weekly e-mail about the office's own dates (BC67, ADR 0137), in the company's language: how
- * many papers, yearly tasks, tools, damage files, dossier documents, equipment inspections and
- * recognitions ask for a look, and where to find them. Counts
+ * many papers, yearly tasks, tools, damage files, dossier documents, equipment inspections,
+ * recognitions and letters on public works ask for a look, and where to find them. Counts
  * only: never the name of a paper, a site or a person. Pure functions, no I/O.
  */
 import type { MailLanguage } from './signature-mail';
@@ -17,6 +17,8 @@ export interface OfficeCounts {
   readonly inspections: number;
   /** The company's own recognitions that ended, or whose extension must be asked soon. */
   readonly recognitions: number;
+  /** Letters still to send about something that happened on a public works contract. */
+  readonly publicLetters: number;
 }
 
 const KINDS = [
@@ -27,6 +29,7 @@ const KINDS = [
   'dossier',
   'inspections',
   'recognitions',
+  'publicLetters',
 ] as const satisfies readonly (keyof OfficeCounts)[];
 
 export const NOTHING_DUE: OfficeCounts = {
@@ -37,6 +40,7 @@ export const NOTHING_DUE: OfficeCounts = {
   dossier: 0,
   inspections: 0,
   recognitions: 0,
+  publicLetters: 0,
 };
 
 export const officeTotal = (counts: OfficeCounts): number =>
@@ -65,6 +69,7 @@ const WORDS: Readonly<
       dossier: 'Papers of workers and subcontractors that end or have ended',
       inspections: 'Equipment inspections',
       recognitions: 'Recognitions as a contractor',
+      publicLetters: 'Letters still to send on public works',
     },
     next: 'Open Flie as an administrator: the Overview links to the lists. Equipment inspections have their own page. Flie repeats the days the office typed and decides nothing.',
     why: 'You receive this at most once a week because an administrator turned it on under Settings → Company choices.',
@@ -80,6 +85,7 @@ const WORDS: Readonly<
       dossier: 'Papieren van werknemers en onderaannemers die aflopen of afgelopen zijn',
       inspections: 'Keuringen van arbeidsmiddelen',
       recognitions: 'Erkenningen als aannemer',
+      publicLetters: 'Brieven die nog weg moeten bij overheidsopdrachten',
     },
     next: 'Open Flie als beheerder: het Overzicht verwijst naar de lijsten. Keuringen van arbeidsmiddelen hebben een eigen pagina. Flie herhaalt de dagen die het kantoor intypte en beslist niets.',
     why: 'U krijgt dit hoogstens één keer per week omdat een beheerder het aanzette onder Instellingen → Keuzes van het bedrijf.',
@@ -95,6 +101,7 @@ const WORDS: Readonly<
       dossier: 'Documents de travailleurs et de sous-traitants qui se terminent ou sont expirés',
       inspections: 'Contrôles d’équipements',
       recognitions: 'Agréations comme entrepreneur',
+      publicLetters: 'Lettres encore à envoyer pour des marchés publics',
     },
     next: 'Ouvrez Flie comme administrateur : l’aperçu renvoie aux listes. Les contrôles d’équipements ont leur propre page. Flie reprend les jours que le bureau a saisis et ne décide rien.',
     why: 'Vous recevez ce message au plus une fois par semaine parce qu’un administrateur l’a activé sous Paramètres → Choix de l’entreprise.',

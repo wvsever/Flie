@@ -13631,6 +13631,7 @@ paths:
                     claimDays,
                     inspectionDay,
                     pumpingReturns,
+                    publicLetters,
                   ]
                 properties:
                   lateInvoices: { type: integer, minimum: 0 }
@@ -13645,6 +13646,10 @@ paths:
                     type: integer
                     minimum: 0
                     description: Pumping jobs of last year to check a return for, from 1 January to 14 March (ADR 0152).
+                  publicLetters:
+                    type: integer
+                    minimum: 0
+                    description: Letters still to send on public works, near or past their last day (ADR 0097).
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
   /vehicle-letters:

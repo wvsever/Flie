@@ -21,6 +21,8 @@ interface OfficeReminders {
   readonly inspectionDay: string | null;
   /** Absent in an answer from before BC88. */
   readonly pumpingReturns?: number;
+  /** Absent in an answer from before its count was added (BC43). */
+  readonly publicLetters?: number;
 }
 
 interface Line {
@@ -30,8 +32,8 @@ interface Line {
 
 /**
  * The Overview's lines about money in and out (BC66, BC69, BC70 and BC77; ADRs 0133 to 0136) and
- * the yearly return for pumped groundwater (BC88, ADR 0152), for
- * administrators: counts and the first day to enter a claim, never a customer, a supplier or an
+ * the yearly return for pumped groundwater (BC88, ADR 0152), and letters on public works (BC43,
+ * ADR 0097), for administrators: counts and the first day to enter a claim, never a customer, a supplier or an
  * amount. Shown only when there is something to do; a failure leaves them out.
  */
 @Component({
@@ -96,6 +98,7 @@ export class OfficeReminder implements OnInit {
               ),
             },
           ]),
+      ...counted('officeReminder.publicLetters', found.publicLetters ?? 0, '/sites'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
       ...counted(
         'officeReminder.supplier',

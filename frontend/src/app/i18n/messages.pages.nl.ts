@@ -2065,6 +2065,8 @@ export const pagesNl: PageMessages = {
     'Die dag is geen werkdag. Volgens de telregels loopt de termijn door tot {day}, maar wacht daar niet op.',
   'publicEvents.sent': 'Verstuurd op {day}.',
   'publicEvents.sentLate': 'Verstuurd op {day}, na die termijn.',
+  'publicEvents.refute':
+    'Het bestuur kan het bevel weerleggen binnen drie werkdagen na ontvangst van je brief: tot en met {day} als dat op {sent} was, later als hij later aankwam. Zonder weerlegging geldt je melding als een geschreven bevel (art. 80, § 1).',
   'publicEvents.passed': 'Termijn voorbij',
   'publicEvents.figures.acceptance':
     'Verstuur de cijfers voor een vergoeding uiterlijk op {day}: 90 dagen na de kennisgeving van de voorlopige oplevering. Flie telt vanaf de opleveringsdag die je noteerde.',
@@ -10992,6 +10994,10 @@ export const pagesNl: PageMessages = {
   'publicAdvance.setOff.reached':
     'Je vorderingen zijn voorbij {at} ({percent} van de opdracht): {half} wordt verrekend, dus een betaling kan lager zijn.',
   'publicAdvance.setOff.half': 'de helft van het voorschot',
+  'publicAdvance.claimSetOff':
+    'Verwacht voor schuldvordering {label} ongeveer {left} in plaats van {amount}, btw inbegrepen: {taken} van het voorschot wordt verrekend.',
+  'publicAdvance.claimSetOff.noVat':
+    'Verwacht voor schuldvordering {label} ongeveer {left} in plaats van {amount}, zonder btw: {taken} van het voorschot wordt verrekend.',
   'publicAdvance.setOff.own':
     'De opdrachtdocumenten bepalen een eigen ritme. Kijk daar voor je een lagere betaling opvolgt.',
   'publicAdvance.setOff.noValue':
@@ -11508,6 +11514,10 @@ export const pagesNl: PageMessages = {
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':
     '1 bemaling van vorig jaar: ga na wie voor 15 maart de aangifte indient',
+  'officeReminder.publicLetters':
+    '{count} brieven bij overheidsopdrachten moeten snel weg, of zijn te laat',
+  'officeReminder.publicLetters.one':
+    '1 brief bij een overheidsopdracht moet snel weg, of is te laat',
   'safety.kind.road-signs': 'Signalisatie plaatsen',
   'choices.pollutionLog.title': 'Verontreiniging op de werf',
   'choices.pollutionLog.question': 'Noteer je een lek of slechte grond in Flie?',

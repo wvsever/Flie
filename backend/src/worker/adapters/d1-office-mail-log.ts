@@ -7,6 +7,7 @@ import type {
 import type { LocalDate } from '../../domain/dates';
 import { NOTHING_DUE, type OfficeCounts } from '../../domain/office-mail';
 import { OFFICE_DUE } from './d1-office-register-store';
+import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 
 interface Row {
   id: string;
@@ -42,7 +43,8 @@ const PAPERS_DUE = `SELECT
   (SELECT COUNT(*) FROM company_recognitions
    WHERE valid_until < ?1
      OR (provisional = 1 AND date(valid_until, '-3 months', '-30 days') <= ?1)
-  ) AS recognitions`;
+  ) AS recognitions,
+  ${PUBLIC_LETTERS_DUE} AS publicLetters`;
 
 /** One row per week the office e-mail was sent or tried (BC67, ADR 0137). */
 export class D1OfficeMailLog implements OfficeMailLog {

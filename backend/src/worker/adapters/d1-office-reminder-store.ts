@@ -2,6 +2,7 @@ import type { OfficeReminders, OfficeReminderStore } from '../../application/off
 import { OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
 import { UNANSWERED } from './d1-follow-up-store';
 import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
+import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 
 /** The Overview's counts about money (BC66, BC69, BC70, BC77), read together. */
 export class D1OfficeReminderStore implements OfficeReminderStore {
@@ -31,7 +32,8 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
             WHERE (s.region IS NULL OR s.region = 'flanders') AND j.route IN ('sewer-plant', 'sewer')
               AND j.litres_per_hour > 10000 AND j.started_on < substr(?1, 1, 4) || '-01-01'
               AND (j.stopped_on IS NULL OR substr(j.stopped_on, 1, 4) >= substr(?1, 1, 4) - 1)
-              AND COALESCE(j.return_checked_year, 0) < substr(?1, 1, 4) - 1) AS pumpingReturns`,
+              AND COALESCE(j.return_checked_year, 0) < substr(?1, 1, 4) - 1) AS pumpingReturns,
+           ${PUBLIC_LETTERS_DUE} AS publicLetters`,
       )
       .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil)
       .first<Omit<OfficeReminders, 'claimDays' | 'inspectionDay'> & { claimDays: string }>();
@@ -41,6 +43,7 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
       supplierInvoicesDue: row?.supplierInvoicesDue ?? 0,
       claimDays: JSON.parse(row?.claimDays ?? '[]') as string[],
       pumpingReturns: row?.pumpingReturns ?? 0,
+      publicLetters: row?.publicLetters ?? 0,
     };
   }
 }

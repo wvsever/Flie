@@ -2025,6 +2025,8 @@ export const pagesEn = {
     'That day is not a working day. Under the counting rules the period runs on to {day}, but do not wait for it.',
   'publicEvents.sent': 'Sent on {day}.',
   'publicEvents.sentLate': 'Sent on {day}, after that period.',
+  'publicEvents.refute':
+    'The authority can refute the order within three working days after it receives your letter: until {day} if that was on {sent}, later if it arrived later. Without a refutation your letter counts as a written order (art. 80, § 1).',
   'publicEvents.passed': 'Period over',
   'publicEvents.figures.acceptance':
     'Send the figures for compensation by {day}: 90 days after you were notified of the provisional acceptance. Flie counts from the acceptance day you recorded.',
@@ -10811,6 +10813,10 @@ export const pagesEn = {
   'publicAdvance.setOff.reached':
     'Your claims passed {at} ({percent} of the contract): {half} is taken back, so a payment can be lower.',
   'publicAdvance.setOff.half': 'half of the advance',
+  'publicAdvance.claimSetOff':
+    'For claim {label}, expect about {left} instead of {amount}, VAT included: {taken} of the advance is taken back.',
+  'publicAdvance.claimSetOff.noVat':
+    'For claim {label}, expect about {left} instead of {amount}, without VAT: {taken} of the advance is taken back.',
   'publicAdvance.setOff.own':
     'The contract documents set their own rhythm. Look there before you chase a lower payment.',
   'publicAdvance.setOff.noValue':
@@ -11317,6 +11323,10 @@ export const pagesEn = {
     '{count} pumping jobs of last year: check who files the return before 15 March',
   'officeReminder.pumping.one':
     '1 pumping job of last year: check who files the return before 15 March',
+  'officeReminder.publicLetters':
+    '{count} letters on public works contracts must go out soon, or are late',
+  'officeReminder.publicLetters.one':
+    '1 letter on a public works contract must go out soon, or is late',
   'safety.kind.road-signs': 'Placing road signs',
   'choices.pollutionLog.title': 'Pollution on site',
   'choices.pollutionLog.question': 'Do you record a spill or bad soil in Flie?',
