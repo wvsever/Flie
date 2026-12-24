@@ -188,3 +188,7 @@ After the project owner accepted BC64 ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](
 ## Amendment: things handed to workers, and the weekly office e-mail (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with [ADR 0138](0138-tools-and-items.md) and [ADR 0137](0137-office-registers.md). Two more cards, off by default: whether administrators record what each worker received and returned (`workerItems`), which the server refuses while it is off, and whether Flie e-mails the company once a week how many office dates need a look (`officeMail`). A body without the fields keeps the stored values.
+
+## Amendment: pollution, signs and pumping (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0150](0150-pollution-log.md), [ADR 0151](0151-signs-around-the-work.md) and [ADR 0152](0152-pumping-log.md), for tickets the project owner accepted that day. Three more cards, off by default: whether supervisors and the office record pollution on a site (`pollutionLog`), rounds along the road signs and calls about them, with the years they are kept (`signRounds`, `signRoundYears`, 1 to 10 and 5 by default), and pumping groundwater (`pumpingLog`). The server refuses a new record while its choice is off. Reading, removing, export, erasure and retention go on. A body without the fields keeps the stored values.

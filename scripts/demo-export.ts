@@ -46,6 +46,9 @@ const SKIPPED_TABLES: ReadonlySet<string> = new Set([
   'invitations',
   'snag_photos',
   'condition_photos',
+  'site_log_photos',
+  // Sealed with this installation's key, which the public demo does not have (ADR 0151).
+  'sign_records',
   'after_sales_photos',
   'damage_photos',
   ...(options.photos === undefined ? ['work_order_photos', 'shared_photos'] : []),

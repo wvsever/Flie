@@ -109,7 +109,7 @@ const CALL = {
                   </button>
                 </p>
               </form>
-              <ul class="small" role="note" data-laws>
+              <ul class="small" data-laws>
                 @for (law of laws(); track law) {
                   <li>{{ i18n.t(lawKey(law)) }}</li>
                 }

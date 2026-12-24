@@ -121,6 +121,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Trainings and refunds decision | [docs/adr/0143-trainings.md](adr/0143-trainings.md) |
 | Apprentices and young workers decision | [docs/adr/0144-apprentices.md](adr/0144-apprentices.md) |
 | Encrypted personal records decision | [docs/adr/0153-encrypted-personal-records.md](adr/0153-encrypted-personal-records.md) |
+| Toilets, canteen and first aid on a site decision | [docs/adr/0149-site-facilities.md](adr/0149-site-facilities.md) |
+| Pollution on a site decision | [docs/adr/0150-pollution-log.md](adr/0150-pollution-log.md) |
+| Signs around the work decision | [docs/adr/0151-signs-around-the-work.md](adr/0151-signs-around-the-work.md) |
+| Pumping groundwater decision | [docs/adr/0152-pumping-log.md](adr/0152-pumping-log.md) |
 | Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
 | Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
 | Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |

@@ -69,7 +69,7 @@ type NoticeDraft = Readonly<typeof NOTICE>;
               [value]="draft().cause"
               (valueChange)="set('cause', $event)"
             />
-            <ul class="notice small" role="note" data-tell>
+            <ul class="notice small" data-tell>
               @for (line of tell(draft().cause); track line) {
                 <li>{{ line }}</li>
               }
