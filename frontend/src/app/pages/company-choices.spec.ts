@@ -29,6 +29,11 @@ const DEFAULTS: CompanyChoices = {
   chainCheck: false,
   weatherAbsences: false,
   asbestosCheck: false,
+  paySpecialWork: false,
+  payShiftHours: false,
+  payOwnTools: false,
+  privacyLog: false,
+  privacyLogYears: 5,
   changes: {
     subcontractorCounting: null,
     agencyAttendance: null,
@@ -46,6 +51,8 @@ const DEFAULTS: CompanyChoices = {
     chainCheck: null,
     weatherAbsences: null,
     asbestosCheck: null,
+    payRecords: null,
+    privacyLog: null,
   },
   version: 0,
 };
@@ -125,6 +132,8 @@ describe('CompanyChoicesPage', () => {
       'Flemish subcontractors: statement and documents',
       'Weather: told not to come or could not start',
       'Asbestos: ask before each job',
+      'Payroll office: extra records per worker',
+      'Log of privacy requests and incidents',
       'How long decided expense receipts are kept',
       'Agency workers in the payroll file',
     ]);
@@ -173,6 +182,10 @@ describe('CompanyChoicesPage', () => {
       'regionalEnergyPapers',
       'federalAsbestos',
       'federalElectricalCheck',
+      'paySpecialWork',
+      'payShiftHours',
+      'payOwnTools',
+      'privacyLog',
     ]);
     // The dust rules were shown before their choice existed (ADR 0093), so only they start on.
     expect(boxes.filter((box) => box.checked).map((box) => box.name)).toEqual(['regionalDust']);
@@ -202,6 +215,10 @@ describe('CompanyChoicesPage', () => {
       'Energy performance: what the contractor hands over',
       'Belgium: asbestos before and during works',
       'Belgium: check of an electrical installation before use',
+      'Hours of special, unhealthy or heavy work',
+      'Hours in shifts, at night or with the tide',
+      'Whether the worker uses their own tools',
+      'Yes, keep the log',
     ]);
     // The invoices for a period, on or off (ADR 0045 amendment).
     expect(root.querySelector('[data-invoice-export]')?.getAttribute('href')).toBe(
@@ -277,6 +294,11 @@ describe('CompanyChoicesPage', () => {
       limosaSeen: false,
       weatherAbsences: false,
       asbestosCheck: false,
+      paySpecialWork: false,
+      payShiftHours: false,
+      payOwnTools: false,
+      privacyLog: false,
+      privacyLogYears: 5,
       regionalWalloonSoil: true,
       regionalBrusselsSoil: true,
       regionalFlemishSoil: true,

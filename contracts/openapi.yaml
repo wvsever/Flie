@@ -4347,7 +4347,11 @@ paths:
                       worksiteLabel: { type: string }
                       plannedOn: { type: string, format: date }
                       state: { type: string }
-                      address: { type: string, description: To administrators and the site's supervisor only. }
+                      address:
+                        {
+                          type: string,
+                          description: To administrators and the site's supervisor only.,
+                        }
                       region:
                         type: [string, 'null']
                         enum: [flanders, brussels, wallonia, null]
@@ -8527,6 +8531,223 @@ paths:
         '200': { description: Removed. }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /payroll/supplement-hours:
+    get:
+      operationId: listSupplementHours
+      summary: The hours with a supplement recorded for one month (administrators, BC35, ADR 0118).
+      description: >-
+        Only the kinds the company switched on (company choices paySpecialWork and payShiftHours); empty while both
+        are off. No wage or amount.
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema: { type: string, pattern: '^\d{4}-(0[1-9]|1[0-2])$' }
+      responses:
+        '200':
+          description: The month's hours, and which kinds can be recorded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [month, specialWork, shiftHours, hours]
+                properties:
+                  month: { type: string }
+                  specialWork: { type: boolean }
+                  shiftHours: { type: boolean }
+                  hours:
+                    type: array
+                    items: { $ref: '#/components/schemas/SupplementHours' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addSupplementHours
+      summary: Record a worker's time on work with a supplement (administrators, BC35, ADR 0118).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200, and an id reused for other content is 409
+        mutation-reused. A second time for the same worker, day, work and case is 409 kind-taken. A future day is
+        refused, and a kind the company did not switch on is 409 choice-off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SupplementHours' }
+      responses:
+        '200': { description: A replay of the same value. }
+        '201': { description: Added. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll/supplement-hours/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeSupplementHours
+      summary: Remove a recorded time (administrators, BC35, ADR 0118).
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /payroll/own-tools:
+    get:
+      operationId: listOwnTools
+      summary: Which workers own every tool on the sector's list for a trade (administrators, BC35, ADR 0118).
+      responses:
+        '200':
+          description: Every recorded value; none while the company choice payOwnTools is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, tools]
+                properties:
+                  enabled: { type: boolean }
+                  tools:
+                    type: array
+                    items: { $ref: '#/components/schemas/OwnTools' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addOwnTools
+      summary: Record a worker's own tools from a date (administrators, BC35, ADR 0118).
+      description: >-
+        Replays like supplement hours. A second value from the same date is 409 date-taken; 409 choice-off while the
+        company does not record it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OwnTools' }
+      responses:
+        '200': { description: A replay of the same value. }
+        '201': { description: Added. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /payroll/own-tools/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeOwnTools
+      summary: Remove a recorded value (administrators, BC35, ADR 0118).
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /privacy-papers:
+    get:
+      operationId: getPrivacyPapers
+      summary: What the drafts of the company's privacy papers are made from (administrators, BC63, ADR 0119).
+      description: >-
+        The browser writes the drafts; Flie stores no paper, judges nothing and sends nothing.
+      responses:
+        '200':
+          description: The settings now, the company's answers and the settings of its last kept draft.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PrivacyPapers' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: savePrivacyPapers
+      summary: Save the company's answers, and optionally keep today's settings as those of its draft.
+      description: >-
+        version is the one read (0 before the first save); otherwise 409 stale-version. With draftOf, the settings
+        the draft was written from, 409 settings-changed when they are no longer the current ones.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answers, version]
+              properties:
+                answers: { $ref: '#/components/schemas/PrivacyAnswers' }
+                draftOf: { $ref: '#/components/schemas/PrivacySettings' }
+                version: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PrivacyPapers' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /privacy-log:
+    get:
+      operationId: listPrivacyLog
+      summary: The log of privacy requests and data incidents (administrators, BC63, ADR 0119).
+      responses:
+        '200':
+          description: Open lines first, then the newest; none while the company choice privacyLog is off.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, years, entries]
+                properties:
+                  enabled: { type: boolean }
+                  years: { type: integer }
+                  entries:
+                    type: array
+                    items: { $ref: '#/components/schemas/PrivacyLogEntry' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addPrivacyLogEntry
+      summary: Add a request or an incident (administrators, BC63, ADR 0119).
+      description: >-
+        The browser chooses the id; the same id and fields replay with 200. 409 choice-off while the company keeps no
+        log. Flie notifies nobody.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PrivacyLogFields' }
+      responses:
+        '200': { description: A replay of the same line. }
+        '201': { description: Added. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /privacy-log/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updatePrivacyLogEntry
+      summary: Replace a line's fields against the version read (administrators, BC63, ADR 0119).
+      description: A request never becomes an incident. An older version is 409 stale-version.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PrivacyLogFields' }
+      responses:
+        '200': { description: Saved. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removePrivacyLogEntry
+      summary: Remove a line recorded by mistake (administrators, BC63, ADR 0119).
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /payroll/week:
     get:
       operationId: payrollWeek
@@ -8609,7 +8830,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -8667,6 +8888,11 @@ paths:
                 limosaSeen: { type: boolean }
                 weatherAbsences: { type: boolean }
                 asbestosCheck: { type: boolean }
+                paySpecialWork: { type: boolean }
+                payShiftHours: { type: boolean }
+                payOwnTools: { type: boolean }
+                privacyLog: { type: boolean }
+                privacyLogYears: { type: integer, minimum: 1, maximum: 30 }
                 regionalWalloonSoil: { type: boolean }
                 regionalBrusselsSoil: { type: boolean }
                 regionalFlemishSoil: { type: boolean }
@@ -12789,6 +13015,11 @@ components:
           weatherListActivity,
           limosaSeen,
           weatherAbsences,
+          paySpecialWork,
+          payShiftHours,
+          payOwnTools,
+          privacyLog,
+          privacyLogYears,
           regionalWalloonSoil,
           regionalBrusselsSoil,
           regionalFlemishSoil,
@@ -12918,6 +13149,31 @@ components:
             and could not start (ADR 0091 amendment of 24 December 2026). False by default: a new record is refused (409
             choice-off) and stored ones are left out of every answer except the person's export. Switching it off
             deletes nothing.
+        paySpecialWork:
+          type: boolean
+          description: >-
+            Whether administrators record, per worker and day, the time spent on dangerous, unhealthy or heavy work
+            with a supplement under agreement 123049/CO/124 (BC35, ADR 0118). This and the two after it are off by
+            default: a new record is refused (409 choice-off) and stored ones are listed only in the person's export.
+            Switching one off deletes nothing.
+        payShiftHours:
+          type: boolean
+          description: The same for hours in shifts, at night or with the tide (ADR 0118).
+        payOwnTools:
+          type: boolean
+          description: Whether administrators record which workers own every tool on the sector's list (ADR 0118).
+        privacyLog:
+          type: boolean
+          description: >-
+            Whether the company keeps its log of privacy requests and data incidents in Flie (BC63, ADR 0119); off by
+            default.
+        privacyLogYears:
+          {
+            type: integer,
+            minimum: 1,
+            maximum: 30,
+            description: Years a closed line of that log is kept; 5 by default.,
+          }
         regionalWalloonSoil:
           type: boolean
           description: Whether sites in Wallonia show the rules for excavated soil (BC39); off by default.
@@ -12989,6 +13245,8 @@ components:
               chainCheck,
               weatherAbsences,
               asbestosCheck,
+              payRecords,
+              privacyLog,
             ]
           properties:
             subcontractorCounting: { $ref: '#/components/schemas/CompanyChoiceChange' }
@@ -13007,6 +13265,8 @@ components:
             chainCheck: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherAbsences: { $ref: '#/components/schemas/CompanyChoiceChange' }
             asbestosCheck: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            payRecords: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            privacyLog: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
     FirstAidCard:
       type: object
@@ -13515,6 +13775,107 @@ components:
           maximum: 2000
           multipleOf: 0.1
           description: The day's total for the role, there and back.
+    SupplementHours:
+      type: object
+      required: [id, workerId, date, supplement, caseNo, minutes]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        date: { type: string, format: date }
+        supplement:
+          type: string
+          description: The kind of work or hours in agreement 123049/CO/124, as in SUPPLEMENT_CASES (ADR 0118).
+        caseNo:
+          type: integer
+          minimum: 0
+          description: Which of the cases the agreement's text names, from 0.
+        minutes: { type: integer, minimum: 1, maximum: 1440 }
+    OwnTools:
+      type: object
+      required: [id, workerId, trade, startsOn]
+      properties:
+        id: { type: string, format: uuid }
+        workerId: { type: string, format: uuid }
+        trade:
+          type: [string, 'null']
+          enum:
+            [
+              marble-stone,
+              joinery,
+              plumbing,
+              plastering,
+              structural-carpentry,
+              bricklaying,
+              white-stone,
+              floor-tiling,
+              null,
+            ]
+          description: The tool list of agreement 123026/CO/124, art. 3, A; null when the worker no longer owns it all.
+        startsOn: { type: string, format: date }
+    PrivacySettings:
+      type: object
+      description: >-
+        What the drafts are made from: choice.* (company choices), period.* (years, or days for photos; null while
+        unset), holds.* (whether such records exist) and service.* (what the installation is connected to).
+      additionalProperties: { type: [boolean, number, string, 'null'] }
+    PrivacyAnswers:
+      type: object
+      description: The blanks only the company can fill; an empty text stays marked in the drafts.
+      properties:
+        contact: { type: string, maxLength: 1000 }
+        officer: { type: string, maxLength: 1000 }
+        transfers: { type: string, maxLength: 1000 }
+        duty: { type: string, maxLength: 1000 }
+        measures: { type: string, maxLength: 1000 }
+        bases:
+          type: object
+          description: The legal basis per kind of record, as the company states it.
+          additionalProperties: { type: string, maxLength: 300 }
+    PrivacyPapers:
+      type: object
+      required: [settings, answers, draft, version]
+      properties:
+        settings: { $ref: '#/components/schemas/PrivacySettings' }
+        answers: { $ref: '#/components/schemas/PrivacyAnswers' }
+        draft:
+          type: [object, 'null']
+          required: [settings, at, byName]
+          properties:
+            settings: { $ref: '#/components/schemas/PrivacySettings' }
+            at: { type: string, format: date-time }
+            byName: { type: [string, 'null'] }
+        version: { type: integer, minimum: 0 }
+    PrivacyLogFields:
+      type: object
+      required: [kind]
+      description: >-
+        A request takes receivedOn, requestType, workerId or who, and extended; an incident takes noticedAt, authority,
+        authorityAt and peopleToldOn. A note is required when the authority was not informed. POST also takes the id,
+        PUT the version read.
+      properties:
+        id: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        kind: { type: string, enum: [request, incident] }
+        receivedOn: { type: string, format: date }
+        requestType:
+          type: string
+          enum: [access, rectification, erasure, restriction, portability, objection, other]
+        workerId: { type: [string, 'null'], format: uuid }
+        who: { type: [string, 'null'], maxLength: 160 }
+        extended: { type: boolean }
+        noticedAt: { type: string, format: date-time }
+        authority: { type: string, enum: [open, notified, not-needed] }
+        authorityAt: { type: [string, 'null'], format: date-time }
+        peopleToldOn: { type: [string, 'null'], format: date }
+        note: { type: [string, 'null'], maxLength: 2000 }
+        closedOn: { type: [string, 'null'], format: date }
+    PrivacyLogEntry:
+      allOf:
+        - $ref: '#/components/schemas/PrivacyLogFields'
+        - type: object
+          required: [id, version, recordedAt]
+          properties:
+            recordedAt: { type: string, format: date-time }
     WorkerWageCategory:
       type: object
       required: [id, workerId, category, crewLeader, startsOn]

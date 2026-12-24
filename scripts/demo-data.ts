@@ -1618,6 +1618,55 @@ async function travelDays(): Promise<void> {
 }
 
 /**
+ * Last week's hours with a sector supplement of the same two, and the first worker's own joinery
+ * tools (BC35, ADR 0118). On Tuesday two kinds of special work share a day, so the page notes that
+ * only one supplement counts for the same time.
+ */
+async function payRecords(): Promise<void> {
+  const [first, second] = [workerOf('e1'), workerOf(SATURDAY_WORK.key)];
+  for (const [workerId, day, supplement, minutes] of [
+    [first, 0, 'scaffold-15', 240],
+    [second, 1, 'breakers', 90],
+    [second, 1, 'sandblasting', 60],
+    [second, 3, 'night', 120],
+  ] as const)
+    await api('admin', 'POST', '/payroll/supplement-hours', {
+      id: randomUUID(),
+      workerId,
+      date: addDays(lastWeek, day),
+      supplement,
+      caseNo: 0,
+      minutes,
+    });
+  await api('admin', 'POST', '/payroll/own-tools', {
+    id: randomUUID(),
+    workerId: first,
+    trade: 'joinery',
+    startsOn: `${today.slice(0, 4)}-01-01`,
+  });
+}
+
+/**
+ * The privacy papers with a contact and no legal basis yet, kept as a draft, and a worker's open
+ * request to see their data (BC63, ADR 0119).
+ */
+async function privacyPapers(): Promise<void> {
+  const { settings } = await api<{ settings: unknown }>('admin', 'GET', '/privacy-papers');
+  await api('admin', 'PUT', '/privacy-papers', {
+    answers: { contact: 'privacy@example.invalid' },
+    draftOf: settings,
+    version: 0,
+  });
+  await api('admin', 'POST', '/privacy-log', {
+    id: randomUUID(),
+    kind: 'request',
+    receivedOn: addDays(today, -5),
+    requestType: 'access',
+    workerId: workerOf(SATURDAY_WORK.key),
+  });
+}
+
+/**
  * The social secretariat uses the construction committee for manual workers from 1 January of
  * this year (BC29, ADR 0050). Nothing is recorded for other staff, so the page says they are
  * normally under 200 and the social secretariat confirms it.
@@ -2830,6 +2879,12 @@ async function companyChoices(): Promise<{
     weatherAbsences: true,
     // Work orders ask what is known about asbestos (BC48, ADR 0096).
     asbestosCheck: true,
+    // Facts per worker for the payroll office (BC35, ADR 0118) and the log of privacy requests
+    // and incidents (BC63, ADR 0119); on here only.
+    paySpecialWork: true,
+    payShiftHours: true,
+    payOwnTools: true,
+    privacyLog: true,
     regionalWalloonSoil: true,
     regionalBrusselsSoil: true,
     regionalFlemishSoil: true,
@@ -4926,6 +4981,8 @@ async function main(): Promise<void> {
     const paid = await counterpartyPayments();
     const received = await supplierInvoices();
     const choices = await companyChoices();
+    await payRecords();
+    await privacyPapers();
     const firstAiders = await firstAidCard();
     // What the next nightly cleanup would delete with each number of years kept (ADR 0045).
     const checkRetention = await api<{ deletable: number[] }>(

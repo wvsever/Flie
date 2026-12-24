@@ -127,6 +127,22 @@ export interface CompanyChoiceValues {
    * shown.
    */
   readonly weatherAbsences: boolean;
+  /**
+   * What administrators record per manual worker for the payroll office beside the wage category
+   * and travel (BC35, ADR 0118), each its own choice: the hours of special, unhealthy or heavy
+   * work, the hours in shifts, at night or with the tide, and whose tools the worker uses. All off
+   * by default; while one is off, the server lists and adds none of it, and what is there stays.
+   */
+  readonly paySpecialWork: boolean;
+  readonly payShiftHours: boolean;
+  readonly payOwnTools: boolean;
+  /**
+   * Whether administrators keep a log of privacy requests and data incidents (BC63, ADR 0119).
+   * Off by default; while off the server lists and adds nothing.
+   */
+  readonly privacyLog: boolean;
+  /** Years a closed line of that log is kept, also while it is off; the company's own choice. */
+  readonly privacyLogYears: number;
   readonly regionalWalloonSoil: boolean;
   readonly regionalBrusselsSoil: boolean;
   readonly regionalFlemishSoil: boolean;
@@ -217,7 +233,9 @@ export type ChoiceCard =
   | 'limosaSeen'
   | 'chainCheck'
   | 'weatherAbsences'
-  | 'asbestosCheck';
+  | 'asbestosCheck'
+  | 'payRecords'
+  | 'privacyLog';
 export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'subcontractorCounting',
   'agencyAttendance',
@@ -238,6 +256,8 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'chainCheck',
   'weatherAbsences',
   'asbestosCheck',
+  'payRecords',
+  'privacyLog',
 ];
 
 /** When a card last changed and the member who changed it, as named now; null until changed. */
@@ -284,6 +304,11 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   weatherListActivity: null,
   limosaSeen: false,
   weatherAbsences: false,
+  paySpecialWork: false,
+  payShiftHours: false,
+  payOwnTools: false,
+  privacyLog: false,
+  privacyLogYears: 5,
   regionalWalloonSoil: false,
   regionalBrusselsSoil: false,
   regionalFlemishSoil: false,
@@ -322,6 +347,8 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     chainCheck: null,
     weatherAbsences: null,
     asbestosCheck: null,
+    payRecords: null,
+    privacyLog: null,
   },
   version: 0,
 };
@@ -331,7 +358,8 @@ type Field = keyof CompanyChoiceValues;
 /**
  * The values a body names, or the first field that is missing or out of range. A body without
  * `paymentYears`, `workerInvoiceFields`, a worker-screen choice, the notice count, `diaryTemperature`,
- * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, `asbestosCheck`, the equipment register, the
+ * `mobilityCount`, a regional rule, `groundPlansNote`, `limosaSeen`, `chainCheck`, `weatherAbsences`, `asbestosCheck`, the pay records, the
+ * privacy log or its years, the equipment register, the
  * accident log or its years or the weather-list answer, from a page saved before that choice existed,
  * keeps the current value; null clears the count to unknown.
  */
@@ -417,6 +445,22 @@ export function readChoiceValues(
   if (typeof limosaSeen !== 'boolean') return { ok: false, field: 'limosaSeen' };
   const weatherAbsences = body['weatherAbsences'] ?? current.weatherAbsences;
   if (typeof weatherAbsences !== 'boolean') return { ok: false, field: 'weatherAbsences' };
+  const paySpecialWork = body['paySpecialWork'] ?? current.paySpecialWork;
+  if (typeof paySpecialWork !== 'boolean') return { ok: false, field: 'paySpecialWork' };
+  const payShiftHours = body['payShiftHours'] ?? current.payShiftHours;
+  if (typeof payShiftHours !== 'boolean') return { ok: false, field: 'payShiftHours' };
+  const payOwnTools = body['payOwnTools'] ?? current.payOwnTools;
+  if (typeof payOwnTools !== 'boolean') return { ok: false, field: 'payOwnTools' };
+  const privacyLog = body['privacyLog'] ?? current.privacyLog;
+  if (typeof privacyLog !== 'boolean') return { ok: false, field: 'privacyLog' };
+  const privacyLogYears = body['privacyLogYears'] ?? current.privacyLogYears;
+  if (
+    typeof privacyLogYears !== 'number' ||
+    !Number.isInteger(privacyLogYears) ||
+    privacyLogYears < WITHHOLDING_YEARS_MIN ||
+    privacyLogYears > WITHHOLDING_YEARS_MAX
+  )
+    return { ok: false, field: 'privacyLogYears' };
   const walloonSoil = body['regionalWalloonSoil'] ?? current.regionalWalloonSoil;
   if (typeof walloonSoil !== 'boolean') return { ok: false, field: 'regionalWalloonSoil' };
   const brusselsSoil = body['regionalBrusselsSoil'] ?? current.regionalBrusselsSoil;
@@ -470,6 +514,11 @@ export function readChoiceValues(
       weatherListActivity: weatherList as WeatherListActivity | null,
       limosaSeen,
       weatherAbsences,
+      paySpecialWork,
+      payShiftHours,
+      payOwnTools,
+      privacyLog,
+      privacyLogYears,
       regionalWalloonSoil: walloonSoil,
       regionalBrusselsSoil: brusselsSoil,
       regionalFlemishSoil: flemishSoil,
@@ -530,6 +579,14 @@ export function changedCards(
   if (before.chainCheck !== after.chainCheck) changed.push('chainCheck');
   if (before.weatherAbsences !== after.weatherAbsences) changed.push('weatherAbsences');
   if (before.asbestosCheck !== after.asbestosCheck) changed.push('asbestosCheck');
+  if (
+    before.paySpecialWork !== after.paySpecialWork ||
+    before.payShiftHours !== after.payShiftHours ||
+    before.payOwnTools !== after.payOwnTools
+  )
+    changed.push('payRecords');
+  if (before.privacyLog !== after.privacyLog || before.privacyLogYears !== after.privacyLogYears)
+    changed.push('privacyLog');
   return changed;
 }
 

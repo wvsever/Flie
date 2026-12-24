@@ -1,0 +1,1118 @@
+/**
+ * What the draft privacy papers say about each kind of record (BC63, ADR 0119), in the paper's
+ * language and not the screen's, so the three texts sit together here instead of among the
+ * screen's messages. Each line follows `docs/privacy-inventory.md`; change both together.
+ *
+ * It says what Flie keeps and never a legal basis: only the company can give that.
+ */
+export type PaperLanguage = 'nl' | 'fr' | 'en';
+export const PAPER_LANGUAGES: readonly PaperLanguage[] = ['nl', 'fr', 'en'];
+export type Text = Readonly<Record<PaperLanguage, string>>;
+
+export type PrivacySettings = Readonly<Record<string, boolean | number | string | null>>;
+
+/** The groups of people the papers name. */
+export type Group = 'own' | 'agency' | 'others' | 'customers' | 'traders' | 'office';
+
+/** A period the company set: the setting that holds the number, and from when it counts. */
+export interface Period {
+  readonly setting: string;
+  readonly unit: 'years' | 'days';
+  readonly from: Text;
+}
+
+export interface KindInfo {
+  readonly name: Text;
+  readonly data: Text;
+  readonly purpose: Text;
+  readonly groups: readonly Group[];
+  /** Listed when one of these settings is on; always listed when empty. */
+  readonly when: readonly string[];
+  readonly periods: readonly Period[];
+  /** What is kept for a time no setting changes. */
+  readonly fixed?: Text;
+  /** Added to the data while the setting is on. */
+  readonly extra?: readonly { readonly when: string; readonly data: Text }[];
+}
+
+const years = (setting: string, nl: string, fr: string, en: string): Period => ({
+  setting: `period.${setting}`,
+  unit: 'years',
+  from: { nl, fr, en },
+});
+const ENDED = years(
+  'ended',
+  'na het einde van de samenwerking',
+  'après la fin de la collaboration',
+  'after the working relationship ended',
+);
+const PLANS = years('plans', 'na de dag zelf', 'après le jour concerné', 'after the day itself');
+const WORK_ORDERS = years(
+  'workOrders',
+  'na de laatste wijziging van een aanvaarde werkbon',
+  'après la dernière modification d’un bon de travail accepté',
+  'after the last change of an accepted work order',
+);
+const WORKERS: readonly Group[] = ['own', 'agency', 'others'];
+
+export const KIND_IDS = [
+  'members',
+  'workers',
+  'identifiers',
+  'time',
+  'planning',
+  'work-orders',
+  'photos',
+  'signatures',
+  'receipts',
+  'purchases',
+  'mileage',
+  'vehicles',
+  'pay-records',
+  'safety',
+  'accidents',
+  'dossier',
+  'attendance',
+  'customers',
+  'counterparties',
+  'messages',
+  'agents',
+  'privacy-log',
+  'audit',
+] as const;
+/** The same ids as `PRIVACY_KINDS` on the server (`browser-lists.test.ts` compares them). */
+export type KindId = (typeof KIND_IDS)[number];
+
+export const KINDS: Readonly<Record<KindId, KindInfo>> = {
+  members: {
+    name: { nl: 'Aanmelden', fr: 'Connexion', en: 'Signing in' },
+    data: {
+      nl: 'Naam, rol, status, kenmerk van de aanmelddienst, tijdstip van aanmelden en afmelden',
+      fr: 'Nom, rôle, statut, identifiant du service de connexion, moments de connexion et de déconnexion',
+      en: 'Name, role, status, identifier from the sign-in service, times of signing in and out',
+    },
+    purpose: {
+      nl: 'Toegang geven volgens ieders rol en die beveiligen',
+      fr: 'Donner accès selon le rôle de chacun et sécuriser cet accès',
+      en: 'Giving access by role, and securing it',
+    },
+    groups: ['own', 'agency', 'others', 'office'],
+    when: [],
+    periods: [],
+    fixed: {
+      nl: 'Een aanmelding tot 14 dagen; het account zolang het bestaat, ook na uitschakelen',
+      fr: 'Une connexion jusqu’à 14 jours ; le compte tant qu’il existe, même désactivé',
+      en: 'A sign-in for up to 14 days; the account while it exists, also once deactivated',
+    },
+  },
+  workers: {
+    name: {
+      nl: 'Werknemers en hun werkgever',
+      fr: 'Travailleurs et leur employeur',
+      en: 'Workers and their employer',
+    },
+    data: {
+      nl: 'Naam, werkgever, manier van tewerkstelling, arbeider of niet, werven met begin- en einddatum',
+      fr: 'Nom, employeur, mode d’occupation, ouvrier ou non, chantiers avec dates de début et de fin',
+      en: 'Name, employer, how they are engaged, manual worker or not, sites with first and last day',
+    },
+    purpose: {
+      nl: 'Weten wie waar en voor wie werkt',
+      fr: 'Savoir qui travaille où et pour qui',
+      en: 'Knowing who works where and for whom',
+    },
+    groups: WORKERS,
+    when: [],
+    periods: [ENDED],
+    extra: [
+      {
+        when: 'choice.limosaSeen',
+        data: {
+          nl: 'de dag waarop het bedrijf het Limosa-bewijs zag',
+          fr: 'le jour où l’entreprise a vu l’accusé Limosa',
+          en: 'the day the company saw the Limosa receipt',
+        },
+      },
+    ],
+  },
+  identifiers: {
+    name: {
+      nl: 'Rijksregisternummer of bisnummer',
+      fr: 'Numéro de registre national ou numéro bis',
+      en: 'National register number or BIS number',
+    },
+    data: {
+      nl: 'Het nummer, versleuteld; op het scherm alleen de laatste vier cijfers',
+      fr: 'Le numéro, chiffré ; à l’écran, seulement les quatre derniers chiffres',
+      en: 'The number, encrypted; only its last four digits are shown',
+    },
+    purpose: {
+      nl: 'De werknemer aanduiden in een verplichte aanwezigheidsregistratie, en niets anders',
+      fr: 'Désigner le travailleur dans un enregistrement obligatoire des présences, et rien d’autre',
+      en: 'Naming the worker in a required attendance registration, and nothing else',
+    },
+    groups: WORKERS,
+    when: ['holds.identifiers'],
+    periods: [ENDED],
+  },
+  time: {
+    name: { nl: 'Arbeidstijd', fr: 'Temps de travail', en: 'Working time' },
+    data: {
+      nl: 'Begin, einde, pauzes, gekozen werf, correcties met reden, goedgekeurde weekstaten; geen locatie',
+      fr: 'Début, fin, pauses, chantier choisi, corrections motivées, semaines approuvées ; aucune localisation',
+      en: 'Start, end, breaks, chosen site, corrections with their reason, approved weeks; no location',
+    },
+    purpose: {
+      nl: 'De arbeidstijd bijhouden, nakijken en aan het loonkantoor bezorgen',
+      fr: 'Tenir, vérifier et transmettre le temps de travail au secrétariat social',
+      en: 'Keeping and checking working time, and passing it to the payroll office',
+    },
+    groups: WORKERS,
+    when: [],
+    periods: [
+      years(
+        'time',
+        'na de goedgekeurde week',
+        'après la semaine approuvée',
+        'after the approved week',
+      ),
+    ],
+  },
+  planning: {
+    name: { nl: 'Planning en afwezigheid', fr: 'Planning et absences', en: 'Planning and absence' },
+    data: {
+      nl: 'Geplande dagen en uren, afwezigheden en verlofaanvragen met een reden uit een vaste lijst; geen medische gegevens gevraagd',
+      fr: 'Jours et heures planifiés, absences et demandes de congé avec un motif d’une liste fixe ; aucune donnée médicale demandée',
+      en: 'Planned days and hours, absences and time-off requests with a reason from a fixed list; no medical details are asked',
+    },
+    purpose: {
+      nl: 'Het werk plannen en verlof regelen',
+      fr: 'Planifier le travail et gérer les congés',
+      en: 'Planning work and arranging time off',
+    },
+    groups: WORKERS,
+    when: [],
+    periods: [PLANS],
+    extra: [
+      {
+        when: 'choice.weatherAbsences',
+        data: {
+          nl: 'dat iemand door slecht weer niet moest komen of niet kon beginnen',
+          fr: 'qu’une personne a été décommandée ou n’a pas pu commencer à cause des intempéries',
+          en: 'that someone was told not to come, or could not start, because of bad weather',
+        },
+      },
+    ],
+  },
+  'work-orders': {
+    name: {
+      nl: 'Werkbonnen en opleverpunten',
+      fr: 'Bons de travail et réserves',
+      en: 'Work orders and snags',
+    },
+    data: {
+      nl: 'Toegewezen werknemer, opmerkingen bij het werk, gebruikt materiaal, wie wat wijzigde',
+      fr: 'Travailleur désigné, remarques sur le travail, matériel utilisé, qui a modifié quoi',
+      en: 'Assigned worker, remarks on the work, material used, who changed what',
+    },
+    purpose: {
+      nl: 'Opdrachten geven en tonen wat is uitgevoerd',
+      fr: 'Donner des instructions et montrer ce qui a été exécuté',
+      en: 'Giving instructions and showing what was done',
+    },
+    groups: WORKERS,
+    when: [],
+    periods: [WORK_ORDERS],
+  },
+  photos: {
+    name: { nl: 'Foto’s van het werk', fr: 'Photos du travail', en: 'Photos of the work' },
+    data: {
+      nl: 'Foto’s van het werk, waarop mensen kunnen staan, wie ze nam en wanneer',
+      fr: 'Photos du travail, où des personnes peuvent apparaître, leur auteur et leur date',
+      en: 'Photos of the work, which may show people, who took them and when',
+    },
+    purpose: {
+      nl: 'Bewijzen wat is uitgevoerd of vastgesteld',
+      fr: 'Prouver ce qui a été exécuté ou constaté',
+      en: 'Evidence of what was done or found',
+    },
+    groups: WORKERS,
+    when: ['service.photos', 'holds.photos'],
+    periods: [
+      {
+        setting: 'period.photoDays',
+        unit: 'days',
+        from: {
+          nl: 'en tot de werkbon of het opleverpunt is aanvaard',
+          fr: 'et jusqu’à l’acceptation du bon de travail ou de la réserve',
+          en: 'and until the work order or snag is accepted',
+        },
+      },
+    ],
+  },
+  signatures: {
+    name: {
+      nl: 'Handtekening van de klant',
+      fr: 'Signature du client',
+      en: 'Customer’s signature',
+    },
+    data: {
+      nl: 'Naam, handtekening op het scherm, e-mailadres als de klant een kopie wil',
+      fr: 'Nom, signature à l’écran, adresse e-mail si le client souhaite une copie',
+      en: 'Name, signature on the screen, e-mail address if the customer wants a copy',
+    },
+    purpose: {
+      nl: 'Bevestigen dat het werk is uitgevoerd zoals beschreven',
+      fr: 'Confirmer que le travail a été exécuté comme décrit',
+      en: 'Confirming that the work was done as described',
+    },
+    groups: ['customers'],
+    when: ['choice.workerSignature', 'holds.signatures'],
+    periods: [WORK_ORDERS],
+  },
+  receipts: {
+    name: { nl: 'Onkostenbonnetjes', fr: 'Notes de frais', en: 'Expense receipts' },
+    data: {
+      nl: 'Foto van het bonnetje, bedrag, dag, soort, werf, opmerking en de beslissing',
+      fr: 'Photo du ticket, montant, jour, catégorie, chantier, remarque et décision',
+      en: 'Photo of the receipt, amount, day, category, site, remark and the decision',
+    },
+    purpose: {
+      nl: 'Kosten terugbetalen en aan een project toewijzen',
+      fr: 'Rembourser les frais et les imputer à un projet',
+      en: 'Paying back costs and booking them to a project',
+    },
+    groups: WORKERS,
+    when: ['choice.workerExpenseReceipts', 'holds.receipts'],
+    periods: [
+      years(
+        'receipts',
+        'na het jaar van de beslissing',
+        'après l’année de la décision',
+        'after the year of the decision',
+      ),
+    ],
+    extra: [
+      {
+        when: 'choice.invoiceArchive',
+        data: {
+          nl: 'bonnetjes die een factuur zijn, worden zeven jaar bewaard als boekhoudstuk',
+          fr: 'les tickets qui sont une facture sont conservés sept ans comme pièce comptable',
+          en: 'receipts that are an invoice are kept seven years as an accounting record',
+        },
+      },
+    ],
+  },
+  purchases: {
+    name: {
+      nl: 'Aankopen en leveringen',
+      fr: 'Achats et livraisons',
+      en: 'Purchases and deliveries',
+    },
+    data: {
+      nl: 'Wie iets vroeg, bestelde of ontving, opmerkingen, foto van de leveringsbon',
+      fr: 'Qui a demandé, commandé ou reçu, remarques, photo du bon de livraison',
+      en: 'Who asked for, ordered or received something, remarks, photo of the delivery note',
+    },
+    purpose: {
+      nl: 'Materiaal bestellen en leveringen nakijken',
+      fr: 'Commander du matériel et vérifier les livraisons',
+      en: 'Ordering material and checking deliveries',
+    },
+    groups: WORKERS,
+    when: ['choice.workerDeliveries', 'holds.purchases'],
+    periods: [
+      years(
+        'receipts',
+        'na het jaar waarin de bestelling is afgesloten',
+        'après l’année de clôture de la commande',
+        'after the year in which the order was closed',
+      ),
+    ],
+  },
+  mileage: {
+    name: { nl: 'Ritten en kilometers', fr: 'Trajets et kilomètres', en: 'Trips and kilometres' },
+    data: {
+      nl: 'Bestuurder, voertuig, dag, kilometerstand, doel van de rit; geen locatie',
+      fr: 'Conducteur, véhicule, jour, kilométrage, but du trajet ; aucune localisation',
+      en: 'Driver, vehicle, day, odometer readings, purpose of the trip; no location',
+    },
+    purpose: {
+      nl: 'Kilometers per voertuig en per persoon bijhouden voor onderhoud en terugbetaling',
+      fr: 'Suivre les kilomètres par véhicule et par personne pour l’entretien et le remboursement',
+      en: 'Kilometres per vehicle and per person, for maintenance and paying back',
+    },
+    groups: WORKERS,
+    when: ['choice.workerTrips', 'holds.mileage'],
+    periods: [years('mileage', 'na de rit', 'après le trajet', 'after the trip')],
+  },
+  vehicles: {
+    name: { nl: 'Bedrijfsvoertuigen', fr: 'Véhicules de l’entreprise', en: 'Company vehicles' },
+    data: {
+      nl: 'Welke werknemer welk voertuig heeft, en van wanneer tot wanneer',
+      fr: 'Quel travailleur a quel véhicule, et de quand à quand',
+      en: 'Which worker has which vehicle, and from when until when',
+    },
+    purpose: {
+      nl: 'Weten wie met welk voertuig rijdt',
+      fr: 'Savoir qui conduit quel véhicule',
+      en: 'Knowing who drives which vehicle',
+    },
+    groups: WORKERS,
+    when: ['holds.vehicles'],
+    periods: [ENDED],
+  },
+  'pay-records': {
+    name: {
+      nl: 'Gegevens voor het loonkantoor',
+      fr: 'Données pour le secrétariat social',
+      en: 'Facts for the payroll office',
+    },
+    data: {
+      nl: 'Looncategorie, ploegbaas of niet, dagelijkse verplaatsing als rol en kilometers; geen loon en geen adres',
+      fr: 'Catégorie salariale, chef d’équipe ou non, déplacement quotidien en rôle et kilomètres ; ni salaire ni adresse',
+      en: 'Wage category, crew leader or not, daily travel as role and kilometres; no wage and no address',
+    },
+    purpose: {
+      nl: 'Het loonkantoor de feiten geven voor loon, toeslagen en vergoedingen',
+      fr: 'Donner au secrétariat social les faits pour le salaire, les suppléments et les indemnités',
+      en: 'Giving the payroll office the facts for pay, supplements and allowances',
+    },
+    groups: ['own'],
+    when: [
+      'choice.paySpecialWork',
+      'choice.payShiftHours',
+      'choice.payOwnTools',
+      'choice.mobilityCount',
+      'holds.payRecords',
+    ],
+    periods: [
+      years(
+        'time',
+        'na de goedgekeurde week, voor wat per dag is vastgelegd',
+        'après la semaine approuvée, pour ce qui est noté par jour',
+        'after the approved week, for what is recorded per day',
+      ),
+      ENDED,
+    ],
+    extra: [
+      {
+        when: 'choice.paySpecialWork',
+        data: {
+          nl: 'uren gevaarlijk, ongezond of zwaar werk',
+          fr: 'heures de travail dangereux, insalubre ou pénible',
+          en: 'hours of dangerous, unhealthy or heavy work',
+        },
+      },
+      {
+        when: 'choice.payShiftHours',
+        data: {
+          nl: 'uren in ploegen, ’s nachts of volgens het getij',
+          fr: 'heures en équipes, de nuit ou selon la marée',
+          en: 'hours in shifts, at night or with the tide',
+        },
+      },
+      {
+        when: 'choice.payOwnTools',
+        data: {
+          nl: 'of iemand eigen gereedschap gebruikt, en voor welk vak',
+          fr: 'si la personne utilise ses propres outils, et pour quel métier',
+          en: 'whether someone uses their own tools, and for which trade',
+        },
+      },
+      {
+        when: 'choice.mobilityCount',
+        data: {
+          nl: 'het jaartotaal van de kilometers als bestuurder',
+          fr: 'le total annuel des kilomètres comme conducteur',
+          en: 'the year’s total of kilometres as a driver',
+        },
+      },
+    ],
+  },
+  safety: {
+    name: {
+      nl: 'Veiligheidsopleiding en onthaal',
+      fr: 'Formation à la sécurité et accueil',
+      en: 'Safety training and welcome',
+    },
+    data: {
+      nl: 'Soort attest, nummer, uitgever, geldigheid, dag van onthaal en begeleider, nummer van de werkpostfiche; geen medische uitslag',
+      fr: 'Type d’attestation, numéro, émetteur, validité, jour d’accueil et accompagnateur, numéro de la fiche de poste ; aucun résultat médical',
+      en: 'Kind of certificate, number, issuer, validity, day of the welcome and companion, number of the workstation sheet; no medical result',
+    },
+    purpose: {
+      nl: 'Nagaan of iemand opgeleid en onthaald is voor het werk',
+      fr: 'Vérifier que la personne est formée et accueillie pour le travail',
+      en: 'Checking that someone is trained and welcomed for the work',
+    },
+    groups: WORKERS,
+    when: ['holds.safety'],
+    periods: [ENDED],
+  },
+  accidents: {
+    name: {
+      nl: 'Ongevallen en eerste hulp (gezondheidsgegevens)',
+      fr: 'Accidents et premiers secours (données de santé)',
+      en: 'Accidents and first aid (health data)',
+    },
+    data: {
+      nl: 'Dat een werknemer een ongeval of eerste hulp had: plaats, tijdstip, omstandigheden, maatregelen, kenmerk van de verzekeraar; geen letsel of verzorging gevraagd',
+      fr: 'Qu’un travailleur a eu un accident ou reçu des premiers secours : lieu, moment, circonstances, mesures, référence de l’assureur ; ni blessure ni soin demandés',
+      en: 'That a worker had an accident or first aid: place, time, circumstances, measures, insurer’s reference; no injury or care is asked',
+    },
+    purpose: {
+      nl: 'De aangifte bij de verzekeraar voorbereiden en herhaling voorkomen',
+      fr: 'Préparer la déclaration à l’assureur et éviter une répétition',
+      en: 'Preparing the declaration to the insurer and preventing it from happening again',
+    },
+    groups: WORKERS,
+    when: ['choice.accidentLog', 'holds.accidents'],
+    periods: [
+      {
+        setting: 'choice.accidentYears',
+        unit: 'years',
+        from: {
+          nl: 'na het jaar van het ongeval',
+          fr: 'après l’année de l’accident',
+          en: 'after the year of the accident',
+        },
+      },
+    ],
+  },
+  dossier: {
+    name: {
+      nl: 'Papieren van werknemers',
+      fr: 'Documents des travailleurs',
+      en: 'Workers’ papers',
+    },
+    data: {
+      nl: 'Soort document (Limosa, A1, arbeidsvergunning, kwalificatie), kenmerk, geldigheid, dag van nazicht, terbeschikkingstelling; nooit een kopie',
+      fr: 'Type de document (Limosa, A1, permis de travail, qualification), référence, validité, jour de vérification, mise à disposition ; jamais de copie',
+      en: 'Kind of document (Limosa, A1, work permit, qualification), reference, validity, day it was checked, lending; never a copy',
+    },
+    purpose: {
+      nl: 'Tonen dat de papieren van wie op de werf werkt zijn nagekeken',
+      fr: 'Montrer que les documents des personnes sur chantier ont été vérifiés',
+      en: 'Showing that the papers of people working on site were checked',
+    },
+    groups: WORKERS,
+    when: ['holds.dossier'],
+    periods: [ENDED],
+  },
+  attendance: {
+    name: {
+      nl: 'Officiële aanwezigheidsregistratie',
+      fr: 'Enregistrement officiel des présences',
+      en: 'Official attendance registration',
+    },
+    data: {
+      nl: 'Werknemer, werf, tijdstip en het antwoord van de overheidsdienst',
+      fr: 'Travailleur, chantier, moment et réponse du service public',
+      en: 'Worker, site, time and the public service’s answer',
+    },
+    purpose: {
+      nl: 'Tonen wat aan de overheid is gemeld',
+      fr: 'Montrer ce qui a été déclaré aux autorités',
+      en: 'Showing what was reported to the authorities',
+    },
+    groups: WORKERS,
+    when: ['service.attendance', 'holds.attendance'],
+    periods: [
+      years('attendance', 'na de melding', 'après la déclaration', 'after the registration'),
+    ],
+  },
+  customers: {
+    name: { nl: 'Klanten', fr: 'Clients', en: 'Customers' },
+    data: {
+      nl: 'Naam, e-mailadres, projecten die de klant kan volgen, bericht over een bezoek dat niet past',
+      fr: 'Nom, adresse e-mail, projets que le client peut suivre, message sur une visite qui ne convient pas',
+      en: 'Name, e-mail address, projects the customer can follow, message about a visit that does not suit',
+    },
+    purpose: {
+      nl: 'De klant het eigen project laten volgen',
+      fr: 'Permettre au client de suivre son projet',
+      en: 'Letting the customer follow their own project',
+    },
+    groups: ['customers'],
+    when: ['holds.customers'],
+    periods: [
+      years(
+        'ended',
+        'na het afsluiten van de toegang',
+        'après la fin de l’accès',
+        'after access was closed',
+      ),
+    ],
+  },
+  counterparties: {
+    name: {
+      nl: 'Aannemers en leveranciers',
+      fr: 'Entrepreneurs et fournisseurs',
+      en: 'Contractors and suppliers',
+    },
+    data: {
+      nl: 'Naam en ondernemingsnummer, controles op de inhoudingsplicht, betalingen en facturen',
+      fr: 'Nom et numéro d’entreprise, contrôles de l’obligation de retenue, paiements et factures',
+      en: 'Name and company number, checks of the duty to withhold, payments and invoices',
+    },
+    purpose: {
+      nl: 'De inhoudingsplicht nakijken voor een betaling en facturen opvolgen',
+      fr: 'Vérifier l’obligation de retenue avant un paiement et suivre les factures',
+      en: 'Checking the duty to withhold before a payment, and following invoices',
+    },
+    groups: ['traders'],
+    when: ['holds.counterparties'],
+    periods: [
+      {
+        setting: 'choice.withholdingYears',
+        unit: 'years',
+        from: {
+          nl: 'na het jaar van de controle',
+          fr: 'après l’année du contrôle',
+          en: 'after the year of the check',
+        },
+      },
+      {
+        setting: 'choice.paymentYears',
+        unit: 'years',
+        from: {
+          nl: 'na het jaar van de betaling of factuur',
+          fr: 'après l’année du paiement ou de la facture',
+          en: 'after the year of the payment or invoice',
+        },
+      },
+    ],
+  },
+  messages: {
+    name: { nl: 'Berichten aan de ploeg', fr: 'Messages à l’équipe', en: 'Messages to the crew' },
+    data: {
+      nl: 'Het bericht, wie het kreeg, wie het bevestigde en in welke taal',
+      fr: 'Le message, ses destinataires, qui l’a confirmé et dans quelle langue',
+      en: 'The message, who received it, who confirmed it and in which language',
+    },
+    purpose: {
+      nl: 'Instructies en veiligheidsberichten doorgeven',
+      fr: 'Transmettre des instructions et des messages de sécurité',
+      en: 'Passing on instructions and safety messages',
+    },
+    groups: WORKERS,
+    when: ['holds.messages'],
+    periods: [PLANS],
+  },
+  agents: {
+    name: {
+      nl: 'Toegang voor een AI-assistent',
+      fr: 'Accès pour un assistant IA',
+      en: 'Access for an AI assistant',
+    },
+    data: {
+      nl: 'Wat de assistent van het bedrijf mag lezen, zoals namen, werkgever en papieren van werknemers als dat is toegestaan',
+      fr: 'Ce que l’assistant de l’entreprise peut lire, comme les noms, l’employeur et les documents des travailleurs si cela est autorisé',
+      en: 'What the company’s assistant may read, such as workers’ names, employer and papers where that is allowed',
+    },
+    purpose: {
+      nl: 'Administratief werk laten voorbereiden; een beheerder beslist',
+      fr: 'Faire préparer du travail administratif ; un administrateur décide',
+      en: 'Having office work prepared; an administrator decides',
+    },
+    groups: WORKERS,
+    when: ['holds.agents'],
+    periods: [],
+    fixed: {
+      nl: 'Voorstellen hoogstens 30 dagen in Flie; bij de aanbieder van de assistent volgens diens voorwaarden',
+      fr: 'Propositions au plus 30 jours dans Flie ; chez le fournisseur de l’assistant selon ses conditions',
+      en: 'Proposals at most 30 days in Flie; with the assistant’s provider under its own terms',
+    },
+  },
+  'privacy-log': {
+    name: {
+      nl: 'Privacyvragen en incidenten',
+      fr: 'Demandes et incidents liés aux données',
+      en: 'Privacy requests and incidents',
+    },
+    data: {
+      nl: 'Wie iets vroeg, wanneer, wat is beslist; bij een incident wat er gebeurde en wie is ingelicht',
+      fr: 'Qui a demandé quoi, quand et la décision ; pour un incident, les faits et qui a été informé',
+      en: 'Who asked what, when and what was decided; for an incident, what happened and who was told',
+    },
+    purpose: {
+      nl: 'Op tijd antwoorden en elk incident documenteren',
+      fr: 'Répondre à temps et documenter chaque incident',
+      en: 'Answering in time and documenting every incident',
+    },
+    groups: ['own', 'agency', 'others', 'customers', 'traders'],
+    when: ['choice.privacyLog', 'holds.privacyLog'],
+    periods: [
+      {
+        setting: 'choice.privacyLogYears',
+        unit: 'years',
+        from: {
+          nl: 'na het afsluiten',
+          fr: 'après la clôture',
+          en: 'after it was closed',
+        },
+      },
+    ],
+  },
+  audit: {
+    name: { nl: 'Wijzigingslogboek', fr: 'Journal des modifications', en: 'Audit trail' },
+    data: {
+      nl: 'Wie wat wanneer deed, en in welk onderdeel',
+      fr: 'Qui a fait quoi, quand et sur quel élément',
+      en: 'Who did what, when, and on which record',
+    },
+    purpose: {
+      nl: 'Beveiliging en kunnen aantonen wat is gebeurd',
+      fr: 'Sécurité et preuve de ce qui s’est passé',
+      en: 'Security, and being able to show what happened',
+    },
+    groups: ['own', 'agency', 'others', 'office'],
+    when: [],
+    periods: [
+      years(
+        'audit',
+        'voor aanmeldingen en voor gegevens die niet meer bestaan',
+        'pour les connexions et pour les données qui n’existent plus',
+        'for sign-ins and for records that no longer exist',
+      ),
+    ],
+  },
+};
+
+export const GROUP_NAMES: Readonly<Record<Group, Text>> = {
+  own: {
+    nl: 'eigen werknemers',
+    fr: 'travailleurs de l’entreprise',
+    en: 'the company’s own workers',
+  },
+  agency: { nl: 'uitzendkrachten', fr: 'intérimaires', en: 'agency workers' },
+  others: {
+    nl: 'werknemers van onderaannemers en andere bedrijven',
+    fr: 'travailleurs de sous-traitants et d’autres entreprises',
+    en: 'workers of subcontractors and other companies',
+  },
+  customers: { nl: 'klanten', fr: 'clients', en: 'customers' },
+  traders: {
+    nl: 'zelfstandige aannemers en leveranciers',
+    fr: 'entrepreneurs et fournisseurs indépendants',
+    en: 'self-employed contractors and suppliers',
+  },
+  office: { nl: 'kantoormedewerkers', fr: 'personnel de bureau', en: 'office staff' },
+};
+
+/** Who receives data outside the company, by the setting that says the service is in use. */
+export const RECIPIENTS: readonly { readonly when: string | null; readonly name: Text }[] = [
+  {
+    when: null,
+    name: {
+      nl: 'de hostingdienst waarop deze installatie draait',
+      fr: 'le service d’hébergement de cette installation',
+      en: 'the hosting service this installation runs on',
+    },
+  },
+  {
+    when: 'service.signIn',
+    name: { nl: 'de aanmelddienst', fr: 'le service de connexion', en: 'the sign-in service' },
+  },
+  {
+    when: 'service.mail',
+    name: { nl: 'de e-maildienst', fr: 'le service d’e-mail', en: 'the e-mail service' },
+  },
+  {
+    when: 'service.attendance',
+    name: {
+      nl: 'de RSZ, voor de aanwezigheidsregistratie',
+      fr: 'l’ONSS, pour l’enregistrement des présences',
+      en: 'the National Social Security Office (RSZ/ONSS), for attendance registration',
+    },
+  },
+  {
+    when: 'service.billRetainment',
+    name: {
+      nl: 'de RSZ, voor de controle van de inhoudingsplicht',
+      fr: 'l’ONSS, pour le contrôle de l’obligation de retenue',
+      en: 'the National Social Security Office (RSZ/ONSS), for checking the duty to withhold',
+    },
+  },
+  {
+    when: 'service.catena',
+    name: {
+      nl: 'de RSZ, voor werfmeldingen en de keten',
+      fr: 'l’ONSS, pour les déclarations de chantier et la chaîne',
+      en: 'the National Social Security Office (RSZ/ONSS), for site declarations and the chain',
+    },
+  },
+  {
+    when: 'holds.agents',
+    name: {
+      nl: 'de aanbieder van de AI-assistent die het bedrijf koos',
+      fr: 'le fournisseur de l’assistant IA choisi par l’entreprise',
+      en: 'the provider of the AI assistant the company chose',
+    },
+  },
+];
+
+/** What changed since the last draft, in words; a kind of record names itself. */
+export const SETTING_NAMES: Readonly<Record<string, Text>> = {
+  'choice.withholdingYears': {
+    nl: 'Bewaartermijn van controles op de inhoudingsplicht',
+    fr: 'Conservation des contrôles de l’obligation de retenue',
+    en: 'How long withholding checks are kept',
+  },
+  'choice.paymentYears': {
+    nl: 'Bewaartermijn van betalingen',
+    fr: 'Conservation des paiements',
+    en: 'How long payments are kept',
+  },
+  'choice.invoiceArchive': {
+    nl: 'Bonnetjes die een factuur zijn langer bewaren',
+    fr: 'Conservation plus longue des tickets qui sont une facture',
+    en: 'Keeping receipts that are an invoice longer',
+  },
+  'choice.workerExpenseReceipts': {
+    nl: 'Bonnetjes op de telefoon',
+    fr: 'Notes de frais sur le téléphone',
+    en: 'Receipts on the phone',
+  },
+  'choice.workerTrips': {
+    nl: 'Ritten op de telefoon',
+    fr: 'Trajets sur le téléphone',
+    en: 'Trips on the phone',
+  },
+  'choice.workerSignature': {
+    nl: 'Handtekening van de klant op de telefoon',
+    fr: 'Signature du client sur le téléphone',
+    en: 'Customer’s signature on the phone',
+  },
+  'choice.workerDeliveries': {
+    nl: 'Leveringen op de telefoon',
+    fr: 'Livraisons sur le téléphone',
+    en: 'Deliveries on the phone',
+  },
+  'choice.mobilityCount': {
+    nl: 'Jaartotaal van de kilometers als bestuurder',
+    fr: 'Total annuel des kilomètres comme conducteur',
+    en: 'Year’s total of kilometres as a driver',
+  },
+  'choice.accidentLog': {
+    nl: 'Logboek van ongevallen',
+    fr: 'Registre des accidents',
+    en: 'Accident log',
+  },
+  'choice.accidentYears': {
+    nl: 'Bewaartermijn van ongevallen',
+    fr: 'Conservation des accidents',
+    en: 'How long accidents are kept',
+  },
+  'choice.limosaSeen': {
+    nl: 'Dag waarop het Limosa-bewijs is gezien',
+    fr: 'Jour où l’accusé Limosa a été vu',
+    en: 'Day the Limosa receipt was seen',
+  },
+  'choice.weatherAbsences': {
+    nl: 'Werknemers die door het weer niet konden werken',
+    fr: 'Travailleurs empêchés par les intempéries',
+    en: 'Workers who could not work because of the weather',
+  },
+  'choice.paySpecialWork': {
+    nl: 'Uren gevaarlijk, ongezond of zwaar werk',
+    fr: 'Heures de travail dangereux, insalubre ou pénible',
+    en: 'Hours of dangerous, unhealthy or heavy work',
+  },
+  'choice.payShiftHours': {
+    nl: 'Uren in ploegen, ’s nachts of volgens het getij',
+    fr: 'Heures en équipes, de nuit ou selon la marée',
+    en: 'Hours in shifts, at night or with the tide',
+  },
+  'choice.payOwnTools': { nl: 'Eigen gereedschap', fr: 'Outils personnels', en: 'Own tools' },
+  'choice.privacyLog': {
+    nl: 'Logboek van privacyvragen en incidenten',
+    fr: 'Registre des demandes et incidents',
+    en: 'Log of privacy requests and incidents',
+  },
+  'choice.privacyLogYears': {
+    nl: 'Bewaartermijn van privacyvragen en incidenten',
+    fr: 'Conservation des demandes et incidents',
+    en: 'How long privacy requests and incidents are kept',
+  },
+  'period.time': {
+    nl: 'Bewaartermijn van arbeidstijd',
+    fr: 'Conservation du temps de travail',
+    en: 'How long working time is kept',
+  },
+  'period.plans': {
+    nl: 'Bewaartermijn van de planning',
+    fr: 'Conservation du planning',
+    en: 'How long plans are kept',
+  },
+  'period.workOrders': {
+    nl: 'Bewaartermijn van werkbonnen',
+    fr: 'Conservation des bons de travail',
+    en: 'How long work orders are kept',
+  },
+  'period.audit': {
+    nl: 'Bewaartermijn van het wijzigingslogboek',
+    fr: 'Conservation du journal des modifications',
+    en: 'How long the audit trail is kept',
+  },
+  'period.ended': {
+    nl: 'Bewaartermijn na het einde van de samenwerking',
+    fr: 'Conservation après la fin de la collaboration',
+    en: 'How long ended records are kept',
+  },
+  'period.attendance': {
+    nl: 'Bewaartermijn van officiële registraties',
+    fr: 'Conservation des enregistrements officiels',
+    en: 'How long official registrations are kept',
+  },
+  'period.mileage': {
+    nl: 'Bewaartermijn van ritten',
+    fr: 'Conservation des trajets',
+    en: 'How long trips are kept',
+  },
+  'period.receipts': {
+    nl: 'Bewaartermijn van bonnetjes',
+    fr: 'Conservation des notes de frais',
+    en: 'How long receipts are kept',
+  },
+  'period.photoDays': {
+    nl: 'Bewaartermijn van foto’s',
+    fr: 'Conservation des photos',
+    en: 'How long photos are kept',
+  },
+  'holds.otherWorkers': {
+    nl: 'Werknemers van andere bedrijven',
+    fr: 'Travailleurs d’autres entreprises',
+    en: 'Workers of other companies',
+  },
+  'holds.agencyWorkers': { nl: 'Uitzendkrachten', fr: 'Intérimaires', en: 'Agency workers' },
+  'service.photos': { nl: 'Opslag van foto’s', fr: 'Stockage de photos', en: 'Photo storage' },
+  'service.mail': { nl: 'E-maildienst', fr: 'Service d’e-mail', en: 'E-mail service' },
+  'service.signIn': { nl: 'Aanmelddienst', fr: 'Service de connexion', en: 'Sign-in service' },
+  'service.attendance': {
+    nl: 'Officiële aanwezigheidsregistratie',
+    fr: 'Enregistrement officiel des présences',
+    en: 'Official attendance registration',
+  },
+  'service.catena': {
+    nl: 'Werfmeldingen bij de RSZ',
+    fr: 'Déclarations de chantier à l’ONSS',
+    en: 'Site declarations to the RSZ/ONSS',
+  },
+  'service.billRetainment': {
+    nl: 'Controle van de inhoudingsplicht bij de RSZ',
+    fr: 'Contrôle de l’obligation de retenue à l’ONSS',
+    en: 'Withholding check with the RSZ/ONSS',
+  },
+};
+
+export interface PaperText {
+  readonly titles: Readonly<Record<PaperId, string>>;
+  readonly draft: string;
+  readonly intro: Readonly<Record<PaperId, string>>;
+  readonly controller: string;
+  readonly contact: string;
+  readonly officer: string;
+  readonly people: string;
+  readonly kinds: string;
+  readonly data: string;
+  readonly purpose: string;
+  readonly basis: string;
+  readonly kept: string;
+  readonly recipients: string;
+  readonly recipientsNote: string;
+  readonly transfers: string;
+  readonly duty: string;
+  readonly measures: string;
+  /** What the software itself does; the company adds its own. */
+  readonly measuresFlie: string;
+  readonly source: string;
+  readonly sourceText: string;
+  readonly rights: string;
+  readonly rightsText: readonly string[];
+  readonly automated: string;
+  readonly years: (n: number) => string;
+  readonly days: (n: number) => string;
+  readonly unset: string;
+  readonly todo: Readonly<
+    Record<
+      'contact' | 'officer' | 'transfers' | 'duty' | 'measures' | 'basis' | 'recipients',
+      string
+    >
+  >;
+  readonly nobody: string;
+  readonly foot: string;
+}
+
+/** The three papers: GDPR art. 30(1), art. 13 and art. 14. */
+export const PAPER_IDS = ['record', 'workers', 'others'] as const;
+export type PaperId = (typeof PAPER_IDS)[number];
+
+export const PAPER_TEXT: Readonly<Record<PaperLanguage, PaperText>> = {
+  nl: {
+    titles: {
+      record: 'Register van de verwerkingen',
+      workers: 'Privacyverklaring voor werknemers',
+      others: 'Privacyverklaring voor mensen van wie wij gegevens via anderen kregen',
+    },
+    draft: 'Ontwerp',
+    intro: {
+      record: 'Persoonsgegevens die het bedrijf in Flie bewaart (AVG, art. 30, lid 1).',
+      workers: 'Welke gegevens wij in Flie over u bewaren, waarom en hoe lang (AVG, art. 13).',
+      others:
+        'Welke gegevens wij in Flie over u bewaren, van wie wij ze kregen, waarom en hoe lang (AVG, art. 14).',
+    },
+    controller: 'Verwerkingsverantwoordelijke',
+    contact: 'Contactpersoon',
+    officer: 'Functionaris voor gegevensbescherming',
+    people: 'Over wie',
+    kinds: 'Welke gegevens, waarom en hoe lang',
+    data: 'Gegevens',
+    purpose: 'Doel',
+    basis: 'Rechtsgrond',
+    kept: 'Bewaard',
+    recipients: 'Wie de gegevens ontvangt',
+    recipientsNote: 'Het loonkantoor en andere ontvangers buiten Flie:',
+    transfers: 'Doorgifte buiten de Europese Economische Ruimte',
+    duty: 'Moet u deze gegevens geven, en wat als u dat niet doet',
+    measures: 'Beveiliging',
+    measuresFlie:
+      'In Flie: aanmelden via een aanmelddienst, toegang per rol en per werf, een logboek van wijzigingen, versleutelde rijksregisternummers.',
+    source: 'Van wie wij de gegevens kregen',
+    sourceText:
+      'Van uw werkgever, het uitzendkantoor of het bedrijf waarvoor u werkt, of uit openbare registers van ondernemingen.',
+    rights: 'Uw rechten',
+    rightsText: [
+      'U kunt ons vragen uw gegevens in te zien, te verbeteren, te wissen, de verwerking te beperken of de gegevens over te dragen. U kunt bezwaar maken. Of een recht geldt, hangt af van de rechtsgrond.',
+      'Steunt een verwerking op uw toestemming, dan kunt u die altijd intrekken.',
+      'U kunt een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel.',
+    ],
+    automated: 'Flie neemt geen geautomatiseerde beslissingen over u en volgt uw locatie niet.',
+    years: (n) => (n === 1 ? '1 jaar' : `${String(n)} jaar`),
+    days: (n) => (n === 1 ? '1 dag' : `${String(n)} dagen`),
+    unset: 'nog geen termijn ingesteld; wordt bewaard tot er een is',
+    todo: {
+      contact: 'contactgegevens: in te vullen',
+      officer: 'functionaris voor gegevensbescherming, of geen: in te vullen',
+      transfers: 'doorgifte: in te vullen',
+      duty: 'verplichting: in te vullen',
+      measures: 'eigen maatregelen: in te vullen',
+      basis: 'rechtsgrond: in te vullen',
+      recipients: 'andere ontvangers: in te vullen',
+    },
+    nobody: 'Flie bewaart nu geen gegevens over zulke mensen.',
+    foot: 'Ontwerp uit de instellingen van Flie. Alleen wat Flie bewaart staat erin. Het bedrijf vult aan, kijkt na en keurt goed.',
+  },
+  fr: {
+    titles: {
+      record: 'Registre des activités de traitement',
+      workers: 'Déclaration de confidentialité pour les travailleurs',
+      others:
+        'Déclaration de confidentialité pour les personnes dont les données nous viennent d’autres',
+    },
+    draft: 'Projet',
+    intro: {
+      record: 'Données personnelles que l’entreprise conserve dans Flie (RGPD, art. 30, § 1).',
+      workers:
+        'Quelles données nous conservons sur vous dans Flie, pourquoi et combien de temps (RGPD, art. 13).',
+      others:
+        'Quelles données nous conservons sur vous dans Flie, de qui nous les tenons, pourquoi et combien de temps (RGPD, art. 14).',
+    },
+    controller: 'Responsable du traitement',
+    contact: 'Personne de contact',
+    officer: 'Délégué à la protection des données',
+    people: 'Personnes concernées',
+    kinds: 'Quelles données, pourquoi et combien de temps',
+    data: 'Données',
+    purpose: 'Finalité',
+    basis: 'Base juridique',
+    kept: 'Conservation',
+    recipients: 'Destinataires des données',
+    recipientsNote: 'Le secrétariat social et les autres destinataires hors de Flie :',
+    transfers: 'Transferts hors de l’Espace économique européen',
+    duty: 'Devez-vous donner ces données, et que se passe-t-il sinon',
+    measures: 'Sécurité',
+    measuresFlie:
+      'Dans Flie : connexion par un service de connexion, accès par rôle et par chantier, journal des modifications, numéros de registre national chiffrés.',
+    source: 'De qui nous tenons les données',
+    sourceText:
+      'De votre employeur, de l’agence d’intérim ou de l’entreprise pour laquelle vous travaillez, ou de registres publics d’entreprises.',
+    rights: 'Vos droits',
+    rightsText: [
+      'Vous pouvez nous demander d’accéder à vos données, de les rectifier, de les effacer, d’en limiter le traitement ou de les transférer. Vous pouvez vous opposer au traitement. L’existence d’un droit dépend de la base juridique.',
+      'Si un traitement repose sur votre consentement, vous pouvez toujours le retirer.',
+      'Vous pouvez introduire une réclamation auprès de l’Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles.',
+    ],
+    automated:
+      'Flie ne prend aucune décision automatisée à votre sujet et ne suit pas votre localisation.',
+    years: (n) => (n === 1 ? '1 an' : `${String(n)} ans`),
+    days: (n) => (n === 1 ? '1 jour' : `${String(n)} jours`),
+    unset: 'aucune durée fixée ; conservé jusqu’à ce qu’il y en ait une',
+    todo: {
+      contact: 'coordonnées : à compléter',
+      officer: 'délégué à la protection des données, ou aucun : à compléter',
+      transfers: 'transferts : à compléter',
+      duty: 'obligation : à compléter',
+      measures: 'mesures propres : à compléter',
+      basis: 'base juridique : à compléter',
+      recipients: 'autres destinataires : à compléter',
+    },
+    nobody: 'Flie ne conserve actuellement aucune donnée sur ces personnes.',
+    foot: 'Projet établi à partir des paramètres de Flie. Il ne reprend que ce que Flie conserve. L’entreprise complète, vérifie et approuve.',
+  },
+  en: {
+    titles: {
+      record: 'Record of processing activities',
+      workers: 'Privacy notice for workers',
+      others: 'Privacy notice for people whose data came to us from others',
+    },
+    draft: 'Draft',
+    intro: {
+      record: 'Personal data the company keeps in Flie (GDPR, art. 30(1)).',
+      workers: 'What we keep about you in Flie, why and for how long (GDPR, art. 13).',
+      others:
+        'What we keep about you in Flie, who gave it to us, why and for how long (GDPR, art. 14).',
+    },
+    controller: 'Controller',
+    contact: 'Contact person',
+    officer: 'Data protection officer',
+    people: 'About whom',
+    kinds: 'Which data, why and for how long',
+    data: 'Data',
+    purpose: 'Purpose',
+    basis: 'Legal basis',
+    kept: 'Kept',
+    recipients: 'Who receives the data',
+    recipientsNote: 'The payroll office and other recipients outside Flie:',
+    transfers: 'Transfers outside the European Economic Area',
+    duty: 'Whether you must give this data, and what happens if you do not',
+    measures: 'Security',
+    measuresFlie:
+      'In Flie: signing in through a sign-in service, access by role and by site, an audit trail of changes, encrypted national register numbers.',
+    source: 'Who gave us the data',
+    sourceText:
+      'Your employer, the temporary work agency or the company you work for, or public registers of companies.',
+    rights: 'Your rights',
+    rightsText: [
+      'You can ask us to see, correct, erase, restrict or transfer your data. You can object. Whether a right applies depends on the legal basis.',
+      'Where processing rests on your consent, you can withdraw it at any time.',
+      'You can complain to the Belgian Data Protection Authority, Drukpersstraat 35 / rue de la Presse 35, 1000 Brussels.',
+    ],
+    automated: 'Flie makes no automated decisions about you and does not track your location.',
+    years: (n) => (n === 1 ? '1 year' : `${String(n)} years`),
+    days: (n) => (n === 1 ? '1 day' : `${String(n)} days`),
+    unset: 'no period set yet; kept until there is one',
+    todo: {
+      contact: 'contact details: to complete',
+      officer: 'data protection officer, or none: to complete',
+      transfers: 'transfers: to complete',
+      duty: 'obligation: to complete',
+      measures: 'own measures: to complete',
+      basis: 'legal basis: to complete',
+      recipients: 'other recipients: to complete',
+    },
+    nobody: 'Flie keeps no data about such people now.',
+    foot: 'Draft made from Flie’s settings. It lists only what Flie keeps. The company completes, checks and approves it.',
+  },
+};

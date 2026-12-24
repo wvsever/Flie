@@ -41,7 +41,9 @@ export type ChoiceCard =
   | 'limosaSeen'
   | 'chainCheck'
   | 'weatherAbsences'
-  | 'asbestosCheck';
+  | 'asbestosCheck'
+  | 'payRecords'
+  | 'privacyLog';
 /**
  * Which count of "vier werkdagen" the company applies to the notice of a full economic-unemployment
  * suspension (ADR 0064 amendment): unknown (null) by default, as no legal instrument defines it.
@@ -138,6 +140,11 @@ export interface CompanyChoices {
   /** Whether whole days not worked because of the weather are recorded (BC6); off by default. */
   readonly weatherAbsences?: boolean;
   readonly asbestosCheck?: boolean;
+  readonly paySpecialWork?: boolean;
+  readonly payShiftHours?: boolean;
+  readonly payOwnTools?: boolean;
+  readonly privacyLog?: boolean;
+  readonly privacyLogYears?: number;
   readonly regionalWalloonSoil?: boolean;
   readonly regionalBrusselsSoil?: boolean;
   readonly regionalFlemishSoil?: boolean;
@@ -1048,6 +1055,93 @@ const WORKER_FIELDS: readonly Option<boolean>[] = [
             <p class="muted small" data-changed>{{ changed('asbestosCheck') }}</p>
           </section>
 
+          <section class="card" aria-labelledby="choice-pay-records">
+            <h2 id="choice-pay-records">{{ i18n.t('choices.payRecords.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.payRecords.question') }}</legend>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="paySpecialWork"
+                  [checked]="draftSpecialWork()"
+                  (change)="draftSpecialWork.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.payRecords.special') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="payShiftHours"
+                  [checked]="draftShiftHours()"
+                  (change)="draftShiftHours.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.payRecords.shifts') }}</span>
+              </label>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="payOwnTools"
+                  [checked]="draftOwnTools()"
+                  (change)="draftOwnTools.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.payRecords.tools') }}</span>
+              </label>
+            </fieldset>
+            <dl>
+              <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+              <dd>{{ i18n.t('choices.payRecords.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.payRecords.law') }}</dd>
+            </dl>
+            <p class="muted small" data-changed>{{ changed('payRecords') }}</p>
+          </section>
+
+          <section class="card" aria-labelledby="choice-privacy-log">
+            <h2 id="choice-privacy-log">{{ i18n.t('choices.privacyLog.title') }}</h2>
+            <fieldset>
+              <legend class="field-label">{{ i18n.t('choices.privacyLog.question') }}</legend>
+              <label class="choice">
+                <input
+                  type="checkbox"
+                  name="privacyLog"
+                  [checked]="draftPrivacyLog()"
+                  (change)="draftPrivacyLog.set($any($event.target).checked)"
+                />
+                <span>{{ i18n.t('choices.privacyLog.on') }}</span>
+              </label>
+            </fieldset>
+            <div class="field">
+              <label class="field-label" for="privacy-log-years">{{
+                i18n.t('choices.privacyLog.years')
+              }}</label>
+              <input
+                id="privacy-log-years"
+                type="number"
+                min="1"
+                max="30"
+                required
+                aria-describedby="privacy-log-years-hint"
+                [value]="draftPrivacyLogYears()"
+                (input)="draftPrivacyLogYears.set(+$any($event.target).value)"
+              />
+              <span id="privacy-log-years-hint" class="muted small">{{
+                i18n.t('choices.privacyLog.yearsHint')
+              }}</span>
+            </div>
+            <dl>
+              <dt>{{ i18n.t('choices.limosaSeen.recorded') }}</dt>
+              <dd>{{ i18n.t('choices.privacyLog.what') }}</dd>
+              <dt>{{ i18n.t('choices.law') }}</dt>
+              <dd>{{ i18n.t('choices.privacyLog.law') }}</dd>
+            </dl>
+            @if (stored.privacyLog) {
+              <p>
+                <a routerLink="/settings/privacy-log">{{ i18n.t('privacyLog.title') }}</a>
+              </p>
+            }
+            <p class="muted small" data-changed>{{ changed('privacyLog') }}</p>
+          </section>
+
           <section class="card" aria-labelledby="choice-receipts">
             <h2 id="choice-receipts">{{ i18n.t('choices.receipts.title') }}</h2>
             <p>{{ i18n.t('choices.receipts.question') }}</p>
@@ -1159,6 +1253,11 @@ export class CompanyChoicesPage implements OnInit {
   protected readonly draftChainCheck = signal(false);
   protected readonly draftWeatherAbsences = signal(false);
   protected readonly draftAsbestosCheck = signal(false);
+  protected readonly draftSpecialWork = signal(false);
+  protected readonly draftShiftHours = signal(false);
+  protected readonly draftOwnTools = signal(false);
+  protected readonly draftPrivacyLog = signal(false);
+  protected readonly draftPrivacyLogYears = signal(5);
   protected readonly receiptYears = signal<number | null>(null);
   protected readonly payrollChoice = signal<AgencyPayrollChoice | null>(null);
   /** What the next nightly run would delete with each number of years (administrators only). */
@@ -1195,7 +1294,8 @@ export class CompanyChoicesPage implements OnInit {
     () =>
       this.validYears(this.draftYears()) &&
       this.validYears(this.draftPaymentYears()) &&
-      this.validYears(this.draftAccidentYears()),
+      this.validYears(this.draftAccidentYears()) &&
+      this.validYears(this.draftPrivacyLogYears()),
   );
 
   ngOnInit(): void {
@@ -1307,6 +1407,11 @@ export class CompanyChoicesPage implements OnInit {
     this.draftChainCheck.set(choices.chainCheck ?? false);
     this.draftWeatherAbsences.set(choices.weatherAbsences ?? false);
     this.draftAsbestosCheck.set(choices.asbestosCheck ?? false);
+    this.draftSpecialWork.set(choices.paySpecialWork ?? false);
+    this.draftShiftHours.set(choices.payShiftHours ?? false);
+    this.draftOwnTools.set(choices.payOwnTools ?? false);
+    this.draftPrivacyLog.set(choices.privacyLog ?? false);
+    this.draftPrivacyLogYears.set(choices.privacyLogYears ?? 5);
   }
 
   private text(error: unknown): string {
@@ -1351,6 +1456,11 @@ export class CompanyChoicesPage implements OnInit {
           limosaSeen: this.draftLimosaSeen(),
           weatherAbsences: this.draftWeatherAbsences(),
           asbestosCheck: this.draftAsbestosCheck(),
+          paySpecialWork: this.draftSpecialWork(),
+          payShiftHours: this.draftShiftHours(),
+          payOwnTools: this.draftOwnTools(),
+          privacyLog: this.draftPrivacyLog(),
+          privacyLogYears: this.draftPrivacyLogYears(),
           regionalWalloonSoil: this.draftWalloonSoil(),
           regionalBrusselsSoil: this.draftBrusselsSoil(),
           regionalFlemishSoil: this.draftFlemishSoil(),

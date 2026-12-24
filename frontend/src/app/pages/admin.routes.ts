@@ -79,6 +79,15 @@ export const ADMIN_ROUTES: Routes = [
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
   },
+  // The company's privacy papers, and its log of requests and incidents (BC63, ADR 0119).
+  {
+    path: 'settings/privacy-papers',
+    loadComponent: () => import('./privacy-papers').then((m) => m.PrivacyPapersPage),
+  },
+  {
+    path: 'settings/privacy-log',
+    loadComponent: () => import('./privacy-log').then((m) => m.PrivacyLogPage),
+  },
   // A public claim's detailed statement (BC25, ADR 0094), linked from the claim.
   {
     path: 'projects/:id/claims/:claimId/statement',

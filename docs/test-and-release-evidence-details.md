@@ -109,3 +109,5 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-460daf7a-89f3-457a-831c-5d265df4135c"></a>[Bad-weather days since 1 October, and a check suggested in the chain (BC6, BC3)](evidence/ev-460daf7a-89f3-457a-831c-5d265df4135c.md)
 - <a id="ev-52968a2a-a254-474a-afaf-addbc8507390"></a>[Dates and loose ends when a worker leaves (BC53)](evidence/ev-52968a2a-a254-474a-afaf-addbc8507390.md)
 - <a id="ev-13218045-afc8-42d4-9221-da121c64a174"></a>[The contractor's asbestos check on a work order (BC48)](evidence/ev-13218045-afc8-42d4-9221-da121c64a174.md)
+- <a id="ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9"></a>[Hours with a supplement and own tools per worker (BC35)](evidence/ev-7a1d4c0e-52b8-4f6a-9d37-1c8e0b64f2a9.md)
+- <a id="ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03"></a>[Draft privacy papers and the log of requests and incidents (BC63)](evidence/ev-c35e9f18-0d74-4b2c-8a61-f7d92e4b5c03.md)

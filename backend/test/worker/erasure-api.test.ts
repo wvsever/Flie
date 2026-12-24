@@ -143,6 +143,17 @@ describe('erasing a person', () => {
     )
       .bind(crypto.randomUUID(), person.workerId)
       .run();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO supplement_hours (id, worker_id, work_date, supplement, case_no, minutes, created_at) VALUES (?, ?, '2026-03-02', 'trenches', 0, 90, '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), person.workerId),
+      env.DB.prepare(
+        "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'bricklaying', '2026-03-02', '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), person.workerId),
+      env.DB.prepare(
+        "INSERT INTO privacy_log (id, kind, received_on, request_type, worker_id, note, created_at, updated_at) VALUES (?, 'request', '2026-03-02', 'erasure', ?, 'Asked by letter', '2026-03-03T07:00:00.000Z', '2026-03-03T07:00:00.000Z')",
+      ).bind(crypto.randomUUID(), person.workerId),
+    ]);
     await env.DB.prepare(
       "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, '2026-03-02', 'train', 420, '2026-03-03T07:00:00.000Z')",
     )
@@ -215,6 +226,12 @@ describe('erasing a person', () => {
     expect(await count('working_time_arrangements WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('wage_categories WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('travel_days WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('supplement_hours WHERE worker_id = ?', person.workerId)).toBe(0);
+    expect(await count('own_tools WHERE worker_id = ?', person.workerId)).toBe(0);
+    // Their privacy request keeps its dates, without what the office noted.
+    expect(await count('privacy_log WHERE worker_id = ? AND note IS NULL', person.workerId)).toBe(
+      1,
+    );
     expect(await count('safety_qualifications WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('weather_stop_workers WHERE worker_id = ?', person.workerId)).toBe(0);
     expect(await count('weather_stops WHERE id = ?', stopId)).toBe(1);

@@ -139,6 +139,12 @@ export interface DeletedAccidents {
   readonly auditEvents: number;
 }
 
+/** Closed lines of the privacy log past the company's years (BC63, ADR 0119), with their events. */
+export interface DeletedPrivacyLog {
+  readonly entries: number;
+  readonly auditEvents: number;
+}
+
 /** Lending notes past their period (BC26, ADR 0012 amendment), with their audit events. */
 export interface DeletedLendingNotes {
   readonly notes: number;
@@ -165,10 +171,13 @@ export interface RecordsSweepRecord {
   readonly lendingNotes: DeletedLendingNotes;
   /** Accident log lines past the years chosen on Company choices; always looked at. */
   readonly accidentLog: DeletedAccidents;
+  /** Closed privacy requests and incidents past the years on Company choices; always looked at. */
+  readonly privacyLog: DeletedPrivacyLog;
   readonly years: RecordYears & {
     readonly withholdingCheckYears: number;
     readonly counterpartyPaymentYears: number;
     readonly accidentYears: number;
+    readonly privacyLogYears: number;
   };
 }
 
@@ -191,6 +200,8 @@ export interface DeletedTime {
   readonly agencyInvoiceLines: number;
   /** Daily travel of the weeks that went (BC35, ADR 0077). */
   readonly travelDays: number;
+  /** Hours with a supplement of the weeks that went (BC35, ADR 0118). */
+  readonly supplementHours: number;
   readonly auditEvents: number;
 }
 
@@ -313,6 +324,10 @@ export interface RetentionStore {
   accidentYears(): Promise<number>;
   /** Deletes accidents before `beforeDay`, oldest first, also while the log is switched off. */
   deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents>;
+  /** How many years a closed line of the privacy log is kept (Company choices); 5 by default. */
+  privacyLogYears(): Promise<number>;
+  /** Deletes lines closed before `beforeDay`, oldest first, also while the log is switched off. */
+  deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog>;
   /**
    * Deletes payments whose every revision was paid before `beforeDay`, oldest first, at most
    * `limit` payments, with all their revisions and audit events (ADR 0053 amendment).
