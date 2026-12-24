@@ -1,0 +1,700 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1c434c35d0153768edcc0e01",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "eeaacb431c8367a5c20e0528c542e84d1bfc8951",
+  "startedAt": "2026-12-24T05:54:46Z",
+  "completedAt": "2026-12-24T06:03:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "ghent-public-peace-safety-police-regulation-2026",
+      "sourceSha256": "f8a6e3c10cfe393033d94bc8ad255914abc2de84ddf3e296730d353397cd6031"
+    },
+    {
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e"
+    }
+  ],
+  "assigned": [
+    "lk-8b58749c-7629-4e66-9b84-b9833325cadf",
+    "lk-8d004f67-0c0a-41f3-bf15-1d1fb5062b45",
+    "lk-8ebbf712-c252-45ab-b7a3-5f0e29ad165a",
+    "lk-981ff420-40eb-4599-8f7f-ba902eda61a9",
+    "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+    "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+    "lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9260 propositions, worktree at main eeaacb431c83 with the six corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9260 records, 3345 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-b412f86a-e4a9-4322-877d-e1159be3efad and validate.history fr-cade14b8-d2f5-4bf4-ba70-1350f8fa86cc",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main 517a12c901aa, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1c434c35d0153768edcc0e01, fence 1505 (scope improvement:lp-e005f1e695eecb99b627e345), routed by improvement.plan fr-252a73a0-7de4-42b0-a2e2-c68db378b989. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; both MAJOR findings and all MINOR findings resolved except one MINOR modality finding on lk-8d004f67 dismissed with evidence (record unchanged). lk-d6caaf9a was narrowed (CORRECT), not split: its police-regulation conditions duplicate the active unassigned records lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f and lk-3429a2d5-47c0-4e63-b348-be7c61595bf6, which were not edited and are now cross-referenced. No new records, no splits or merges. No other NINF record cites the police regulations (grep), so no twin of the d6caaf9a defect was found.",
+  "items": [
+    {
+      "propositionId": "lk-8b58749c-7629-4e66-9b84-b9833325cadf",
+      "inputSha256": "6b8e624e2c095f79ca92bccb6a8977739c5bc0987f826410b458f0ed04cea002",
+      "outputSha256": "746c1274e7c9e1a9540471861a54662fe7957d06e5b6139d7e560141b811d090",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] The Ghent interpretative note to section 8 (definitions) says the definitions apply only insofar as they agree with the GIPOD decree, its implementing decrees or other higher rules; the record does not mention this subordination.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: per the Ghent interpretative note to section 8, the categories apply only insofar as consistent with the GIPOD decree and higher regulation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Afdeling 8 (Definities), Ghent interpretative note (PDF p. 42): 'De definities zijn van toepassing voor zover deze in overeenstemming zijn met het GIPOD-decreet en uitvoeringsbesluiten of andere hogere regelgeving.' Quoted as e16 and stated as a new last condition and in the title.",
+          "resolutionEvidence": [
+            "e16",
+            "p-e789c99e46220ebdef239407"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 50.6 defines a specific work generally (hard to classify and/or needing specific arrangements with the municipality, see art. 17) and lists further examples (serial overkoppelingen outside category 1/2 works; network reinforcement for unforeseeable future needs); the record names only the serial customer-connection example, and art. 50.4 (borings) and the single-customer-connection example of art. 50.3 are not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e14"
+          ],
+          "proposedCorrection": "State the general art. 50.6 definition of a specific work and mark the serial-connection threshold as one listed example.",
+          "resolutionNote": "Accepted. Art. 50.6 (PDF p. 44) defines a specific work as one 'dat moeilijk onder de hier vooraf gedefinieerde categorieën in te delen is en/of waarvoor specifieke afspraken met de gemeenten moeten gemaakt worden (zie art. 17)' and lists 'o.a.' serial renewal of customer connections, serial overkoppelingen not part of a category 1 or 2 work and network reinforcement for unforeseeable needs; condition on specific works rewritten with the general definition and all three listed examples (e17-e19, e22). Added the art. 50.4 boring definition (e20) and the art. 50.3 single-customer example (e21); the art. 50.1/50.2 examples are noted as not stated.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "p-ce03bf0d03afec3152332bd0",
+            "p-8c323228a836aad47274a244"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c55944d99c0b7c38eedc2d60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d2ee2828bee1ad8d386320a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99c37bf6ca6f947fc35e56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce03bf0d03afec3152332bd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c323228a836aad47274a244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e789c99e46220ebdef239407",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021 (none archived; currency on the review date not verifiable from the archive)",
+        "Later amendments or consolidated versions of the Ghent NINF regulation (council 25 January 2021): none archived; force on the review date relies on the single archived 56-page PDF with art. 69."
+      ],
+      "notes": "LR5 improvement 2026-12-24: general art. 50.6 definition and examples, art. 50.4 boring definition, art. 50.3 example and the GIPOD subordination note added."
+    },
+    {
+      "propositionId": "lk-8d004f67-0c0a-41f3-bf15-1d1fb5062b45",
+      "inputSha256": "8251372366b4017c819b3aaac554e1a6c12d7fe0e79d1d631acadf1b4842f024",
+      "outputSha256": "8251372366b4017c819b3aaac554e1a6c12d7fe0e79d1d631acadf1b4842f024",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 40 confers a power on the City or police (stop, change, terminate works); it imposes no duty on the client, so kind obligation is loose, although actor text already describes it as a power.",
+          "resolution": "DISMISSED",
+          "proposedCorrection": "Consider a kind that reflects an authority power, or keep obligation with the actor text as is.",
+          "resolutionNote": "Not changed. The proposition schema's kind enum (obligation, prohibition, exception, definition, deadline, threshold, financial, amendment, reference) has no kind for an authority power, and the reviewer's own proposal allows keeping 'obligation' with the actor text as is. The actor text already reads 'The City of Ghent or the police (power); the utility company or client (bears the consequences)', matching art. 40: 'dan kan de Stad Gent of de politie, met gemotiveerde beslissing, ...' (e2).",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-953dbb5d48b889ab0c5b270a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5aa7cd4c3a8da393766bebf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953dbb5d48b889ab0c5b270a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021 (none archived; currency on the review date not verifiable from the archive)",
+        "Later amendments or consolidated versions of the Ghent NINF regulation (council 25 January 2021): none archived; force on the review date relies on the single archived 56-page PDF with art. 69."
+      ],
+      "notes": "No change: the MINOR modality finding is dismissed (no 'power' kind in the schema; actor text already states the power)."
+    },
+    {
+      "propositionId": "lk-8ebbf712-c252-45ab-b7a3-5f0e29ad165a",
+      "inputSha256": "d0355fa0c4c165e6793d928d8bf1b2f1e5fc42a47656eb1180bd3152cb0da3c2",
+      "outputSha256": "1dbba14bf3e0a48137417b1feff35d67d0fc3510b5ee2e79d2a35279419ff249",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 63 § 3 (works with traffic hindrance always need a signalling permit unless otherwise agreed under the art. 21 derogation) limits what the annual authorisation covers; it is stated in the separate active record lk-4009a054-2ed3-4733-ba50-b711010dfaa1 but not cross-referenced here.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation pointing to art. 63 § 3 and lk-4009a054-2ed3-4733-ba50-b711010dfaa1.",
+          "resolutionNote": "Accepted. Art. 63 § 3 (PDF p. 50): 'Voor werken met verkeershinder is altijd een signalisatievergunning vereist, tenzij er andersluidende afspraken zijn gemaakt met de bevoegde dienst van de Stad Gent zoals voorzien in de deels afwijkende bepaling onder artikel 21 van dit reglement.' A dated limitation now states this and cross-references the active record lk-4009a054-2ed3-4733-ba50-b711010dfaa1, which holds it.",
+          "resolutionEvidence": [
+            "p-e987cb01ddc1c9585b417abb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3ae3105cd9be3a909204f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf47416e3714efac49398344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1cfe907fdb9372241dc8396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e987cb01ddc1c9585b417abb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b3a7fc699131a8d6edd6f5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ead016b2bcb47645513c85a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ed494c4cc8df002ed6136b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03a5ae71778dbc05455b06a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0c6f7c60dc45afd2b242659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021 (none archived; currency on the review date not verifiable from the archive)",
+        "College decision setting the commencement (and any transitional rules) of NINF chapter III (art. 69): not archived, so whether chapter III applies on a given date is unknown.",
+        "Decision of the college of mayor and aldermen setting the commencement of NINF chapter III (art. 69) and any transitional rules: not archived",
+        "Later amendments or consolidated versions of the Ghent NINF regulation (council 25 January 2021): none archived; force on the review date relies on the single archived 56-page PDF with art. 69."
+      ],
+      "notes": "LR5 improvement 2026-12-24: limitation cross-referencing art. 63 § 3 and lk-4009a054 added."
+    },
+    {
+      "propositionId": "lk-981ff420-40eb-4599-8f7f-ba902eda61a9",
+      "inputSha256": "d6c57dbde351eb014eae62344d5ea337f4f551227e9916019197f84be7a30560",
+      "outputSha256": "dc8ad9d1a672e8a724fcd11f8e59cf43d2f4157a8b12fd4f906673ea61c199aa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-a f1] The Ghent partly derogating provision to art. 24 requires the start notification to state how the art. 26 information duty was met 'tenzij dit reeds op voorhand is gebeurd' (unless this was already done beforehand); the record states the requirement without that proviso.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e7"
+          ],
+          "proposedCorrection": "Add to condition 3: 'unless this was already done beforehand'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. The Ghent partly derogating provision to art. 24 (PDF p. 24) reads 'op welke manier de informatieplicht van artikel 26 vervuld werd, tenzij dit reeds op voorhand is gebeurd.' Quoted as e12; condition 3 and the title now carry the proviso.",
+          "resolutionEvidence": [
+            "e7",
+            "e12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f1] The Ghent provision requires the start notification to state how the art. 26 information duty was met 'tenzij dit reeds op voorhand is gebeurd' (unless this was already done beforehand); the record omits that qualifier.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e7"
+          ],
+          "proposedCorrection": "Add: unless this was already reported beforehand.",
+          "resolutionNote": "Accepted; same correction as rev-a f1: proviso 'tenzij dit reeds op voorhand is gebeurd' quoted as e12 and added to condition 3 and the title.",
+          "resolutionEvidence": [
+            "e7",
+            "e12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0ae1eb4b1aa82a148163679",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21bb3846f13cf40bf6396722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85da86c78ed141e59baf6f88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d52e3674027e8ae6009c51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d1093284d0b9608052853a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021 (none archived; currency on the review date not verifiable from the archive)",
+        "Later amendments or consolidated versions of the Ghent NINF regulation (council 25 January 2021): none archived; force on the review date relies on the single archived 56-page PDF with art. 69."
+      ],
+      "notes": "LR5 improvement 2026-12-24: 'unless already done beforehand' proviso of the Ghent provision to art. 24 added."
+    },
+    {
+      "propositionId": "lk-af5874ec-2555-4a6b-9dcd-179269958290",
+      "inputSha256": "c03f3077ff6f99746a40829a17060418967c67cf0eb787174d2cf1beda0cc9b1",
+      "outputSha256": "3a2abc71115fba1de0e4269301ee438004c67445b0cffaa47a13c2d08299c96e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The actor is limited to 'category 1 and 2 and specific works', but the Ghent supplementary provision to art. 26 (7-calendar-day residents' letter, 5-calendar-day contact with operators, content of the communication) applies to works generally, with adapted rules only for urgent works and stand-alone category 3 works (art. 26.3); only the 48-hour written information is specific to art. 26.2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e9",
+            "e12"
+          ],
+          "proposedCorrection": "State the actor as the utility company or client of works in Ghent, and tie only the 48-hour written information to category 1 and 2 and specific works.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. The Ghent supplementary provision to art. 26 (PDF p. 26) sets the communication content, the 7-calendar-day residents' letter and the 5-calendar-day contact without limiting them to categories, and says 'Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of project, gelden aangepaste regels' (e12); only art. 26.2 ('Werken van categorie 1 en 2 en specifieke werken') adds the 48-hour information (e9, e10). The actor now names the utility company or client of works in Ghent and ties only the art. 26.2 duties to category 1 and 2 and specific works.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e9",
+            "e12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 26.2 also requires the client to send the City a digital copy of the residents letter before the works start and to place a site board with client name, phone, start and expected end date; neither is stated or listed as omitted.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the copy-to-City and site-board duties of art. 26.2 or note them as not stated.",
+          "resolutionNote": "Accepted. Art. 26.2 (PDF p. 27): 'Voor aanvang van de werken bezorgt het nutsbedrijf / de opdrachtgever aan de Stad Gent digitaal een kopie van deze brief .' and 'Een bord aan de werf vermeldt de naam van de opdrachtgever, een telefoonnummer van de opdrachtgever de startdatum, de vermoedelijke einddatum of de uitvoeringstermijn.' Quoted as e16 and e17 and added as two conditions and in the title.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "p-f76a9bcdf6b63d95926d69d0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d1093284d0b9608052853a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021 (none archived; currency on the review date not verifiable from the archive)",
+        "Later amendments or consolidated versions of the Ghent NINF regulation (council 25 January 2021): none archived; force on the review date relies on the single archived 56-page PDF with art. 69."
+      ],
+      "notes": "LR5 improvement 2026-12-24: actor widened to clients of works in Ghent; art. 26.2 copy-to-City and site-board duties added."
+    },
+    {
+      "propositionId": "lk-d1745a70-1d13-43ba-86e1-cc8b8509eeba",
+      "inputSha256": "c333a756f987c898d0904e72be1221173c6afaa527f4d2c27217df64b8a76721",
+      "outputSha256": "e99ac8fba312d00d2db1739d5708f4b531b756410323420d77bd212df7046752",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] In the archived layout the technical-reasons exception ('op deze bepalingen') is indented under the weekend/holiday bullet; the record states it as an exception to 'these provisions' generally, which may extend it to the accessibility and 250 m rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e15",
+            "e16"
+          ],
+          "proposedCorrection": "Tie the technical-reasons exception to the weekend and holiday rules, or say its scope is unclear from the text.",
+          "resolutionNote": "Accepted. In the archived PDF (pdftotext -layout, pp. 33-34) the paragraph 'In overleg tussen de contactpersoon van de Stad Gent en het nutsbedrijf/ de opdrachtgever kan op deze bepalingen een uitzondering worden toegestaan om technische redenen' is indented at the level of items (1) and (2) under the bullet 'Voor het begin van het weekend of een vakantieperiode van minstens twee kalenderdagen', while the next paragraph returns to the margin. Exception 1 now ties it to the weekend and holiday rules as the layout indicates and states that the text does not say expressly whether it reaches the other art. 34.1 measures.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "p-89bbb28ec197e9f88cdaf21e",
+            "p-11fb3f72bd9ff76763bc360c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c1e0f77a7e8085b245b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011d392986bdc83267611a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11fb3f72bd9ff76763bc360c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d969d5facbffdab07e45ea5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021 (none archived; currency on the review date not verifiable from the archive)",
+        "Later amendments or consolidated versions of the Ghent NINF regulation (council 25 January 2021): none archived; force on the review date relies on the single archived 56-page PDF with art. 69."
+      ],
+      "notes": "LR5 improvement 2026-12-24: technical-reasons exception tied to the weekend and holiday rules per the archived layout; wider reach left unknown."
+    },
+    {
+      "propositionId": "lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75",
+      "inputSha256": "a9de3868522cb0b3bff55e7afa5ae1e31919b488b818453faf85b7075541a4f6",
+      "outputSha256": "dbb3e5a3068dae19a8557e8860efe01434644879f248f50323df3af7bb70b96f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f1] Conditions 2 and 3 import separate rules of two other instruments into the NINF working-hours record: the night-noise ban of art. 7 of the Ghent police regulation on public peace and safety, and arts. 5 and 10 of the Ghent police regulation on the execution of works. They have different actors (art. 5 binds whoever delivers building materials to any building site, not only utility-works clients), their own scope (art. 13 of the works regulation excludes the port area except its residential streets, which this record does not state) and are independently amendable; they are not conditions of the NINF rule. Art. 5 (and the art. 7 noise ban) are already stated in the active record lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f and art. 10 in the active record lk-3429a2d5-47c0-4e63-b348-be7c61595bf6, so this record duplicates them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ],
+          "proposedCorrection": "Keep this record to NINF arts. 29, 30 and 59 (working days 7:00-18:00 for all linked activities, City permission, exceptions for urgent works and category 3 customer connections incl. Saturday, City may restrict/extend hours, night deliveries and night work only with prior permission under the police regulations, City may stop works under art. 30). Remove conditions 2 and 3, the police-regulation parts of the title and the REG link only they need; replace them by a limitation cross-referencing lk-8eaeec2d (works regulation art. 5 and the public peace regulation art. 7) and lk-3429a2d5 (works regulation art. 10) instead of creating new duplicates.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (both reviewers agree; rev-a's SPLIT disposition proposes the same narrowing, with no new duplicates). Verified: art. 5 of the works execution police regulation ('Het is verboden om bouwmaterialen op de bouwwerven te leveren tussen 22 uur en 6 uur, behalve met toelating van de burgemeester.') and art. 7 of the public peace and safety police regulation are held by the active record lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f (its e1/e2 cite the same passages), and art. 10 ('kan de burgemeester, bij werken met belangrijke verkeershinder ... de uitvoering geheel of gedeeltelijk buiten de normale werkuren opleggen') by the active record lk-3429a2d5-47c0-4e63-b348-be7c61595bf6. Conditions 2 and 3, evidence e12-e17 and the police-regulation part of the title were removed; a dated limitation cross-references both records. The record keeps NINF arts. 29 and 59 (e1-e9, e11); both REG links stay because they serve the working-hours rule itself (REG-bc1cc87f municipal noise and working-hour limits; REG-21d350fa utilities).",
+          "resolutionEvidence": [
+            "e1",
+            "e6",
+            "e7",
+            "p-b285d69e351670c4c9e74b50",
+            "p-9e22508a80e4cb80c521558d",
+            "p-7c625551aba8685cd5784181",
+            "p-7e9e788ed8a69c599f379d9a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins the NINF art. 29 working-hours rule with separate rules from two other instruments with their own actors and currency: the night-noise ban of art. 7 of the public peace and safety police regulation, the 22:00-6:00 delivery ban with mayor's permission of art. 5 and the mayor's power of art. 10 of the works execution police regulation; the art. 5 ban and the art. 7 night-noise ban are already stated in the active record lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f, and the art. 10 permit rule in lk-3429a2d5-47c0-4e63-b348-be7c61595bf6.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Limit the record to NINF arts. 29 and 59 (hours 7:00-18:00 on working days, exceptions, Saturday for category 3 customer connections, City may restrict or extend, night deliveries and night work only with prior permission under the police regulations); drop conditions 2 and 3, evidence e12-e17 and the police-regulation part of the title, and replace them with a limitation referring to lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f and lk-3429a2d5-47c0-4e63-b348-be7c61595bf6.",
+          "resolutionNote": "Accepted; same correction as rev-a f1: conditions 2 and 3 and evidence e12-e17 removed, title limited to NINF arts. 29 and 59, dated limitation cross-references lk-8eaeec2d-08a3-457f-a9ce-a368b15dbe3f (works regulation art. 5, public peace regulation art. 7) and lk-3429a2d5-47c0-4e63-b348-be7c61595bf6 (works regulation art. 10).",
+          "resolutionEvidence": [
+            "e1",
+            "e6",
+            "e7",
+            "p-9e22508a80e4cb80c521558d",
+            "p-7c625551aba8685cd5784181",
+            "p-7e9e788ed8a69c599f379d9a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The title also states the art. 30 stop power, which is separate and has its own consequences (penalty clauses in lk-0d710966-0c00-4a5b-813d-000249f9176f).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention art. 30 only as a limitation.",
+          "resolutionNote": "Accepted. The title no longer states the art. 30 stop power and names arts. 29 and 59 only; art. 30 (stop power and penalty clauses, p-2423092d1cfc36ffc3be8a5e) stays in the existing limitation as a separate proposition. e10 (art. 30) still supports the actor and is kept.",
+          "resolutionEvidence": [
+            "e10",
+            "p-2423092d1cfc36ffc3be8a5e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30c9f7623d98a431c8ad1e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb44514aee0ce259a03137e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-134b1838ea9ecbd9fb564b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e86c0e097e2b8cdcac8be20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2423092d1cfc36ffc3be8a5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-171393f550d1f238da220974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b9b342ef85138f7e3567b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e9e788ed8a69c599f379d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090589d4e5a88c5c4061262f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3612cafe1d032664333c1a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e22508a80e4cb80c521558d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6905821748d417dd27e29b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffed25ab68a9f5388834b10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c625551aba8685cd5784181",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f7ed3412bf88e27e3623301",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any amendment of the Ghent NINF regulation after the council decision of 25 January 2021 (none archived; currency on the review date not verifiable from the archive)",
+        "Later amended versions of the Ghent police regulations on the execution of works (archived version amended up to 27 June 2023) and on public peace and safety (archived up to 29 September 2026): not checked beyond the archived files.",
+        "Later amendments of the Ghent works execution police regulation after 27 June 2023 and of the public peace and safety police regulation after 29 September 2026: not checked",
+        "Later amendments or consolidated versions of the Ghent NINF regulation (council 25 January 2021): none archived; force on the review date relies on the single archived 56-page PDF with art. 69."
+      ],
+      "notes": "LR5 improvement 2026-12-24: narrowed to NINF arts. 29 and 59; police-regulation rules removed and cross-referenced to lk-8eaeec2d and lk-3429a2d5 (no split, no new records)."
+    }
+  ]
+}
