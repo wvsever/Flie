@@ -253,6 +253,35 @@ describe('writing a site diary entry', () => {
     ).toBe(1);
   });
 
+  it('keeps the measures ticked on a cold day, and offers the list only once switched on', async () => {
+    const date = localDay();
+    const list = async (cookie: string): Promise<boolean> =>
+      (await json<{ temperatureList: boolean }>(await read(cookie, date))).temperatureList;
+    expect(await list(sam)).toBe(false);
+    const current = await json(await call('/api/v1/company-choices', { cookie: admin }));
+    const saved = await call('/api/v1/company-choices', {
+      method: 'PUT',
+      cookie: admin,
+      body: { ...current, diaryTemperature: true },
+    });
+    expect(saved.status).toBe(200);
+    expect(await list(sam)).toBe(true);
+
+    const cold = { date, version: 0, note: '', dayMark: 'cold', measures: ['heating', 'clothing'] };
+    expect((await write(sam, cold)).status).toBe(200);
+    expect(await json(await write(sam, cold))).toMatchObject({ replayed: true });
+    // A page that does not know the list leaves the ticks as they are.
+    await write(sam, { date, version: 1, weather: 'frost', note: 'Started at 9.' });
+    expect((await json<Day>(await read(admin, date))).entry).toMatchObject({
+      weather: 'frost',
+      dayMark: 'cold',
+      measures: ['heating', 'clothing'],
+      version: 2,
+    });
+    const wrong = await write(sam, { ...cold, version: 2, measures: ['cool-drinks'] });
+    expect(wrong.status).toBe(422);
+  });
+
   it('lists the entries a member last changed in their data export', async () => {
     await write(sam, { date: localDay(), version: 0, weather: 'dry', note: 'Scaffold inspected.' });
     const exported = await json<{

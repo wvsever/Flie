@@ -9,10 +9,18 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
-import type { ChainDeclarationStatus, ChainParty, ChainRole, Project } from '../api/models';
+import type {
+  CatenaMode,
+  ChainDeclarationStatus,
+  ChainParty,
+  ChainRole,
+  Project,
+} from '../api/models';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { AGENCY_SUBCONTRACTOR_SOURCE, formatCompanyNumber, treeOrder } from './chain';
+import { ChainStatement, type StatementDays } from './chain-statement';
+import { ProjectCatena } from './project-catena';
 import { readEuro } from './project-scope';
 
 /** The official online service for declarations of works (art. 30bis), as the register records. */
@@ -28,7 +36,7 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
  */
 @Component({
   selector: 'flie-project-chain',
-  imports: [RouterLink],
+  imports: [ChainStatement, ProjectCatena, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -171,6 +179,10 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
               <span [attr.data-testid]="'chain-clause-' + line.party.id">{{
                 clauseText(line.party)
               }}</span>
+              @if (line.party.instructionsClause && givesInstructions(line.party)) {
+                <br />
+                <span class="muted">{{ i18n.t('chain.clauseCouncil') }}</span>
+              }
               @if (clauseEditing() === line.party.id) {
                 <form (submit)="saveClause($event, line.party)">
                   <label class="check">
@@ -226,11 +238,28 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
                 </button>
               }
             }
+            @if (hiredOnFlemishSite(line.party)) {
+              <flie-chain-statement
+                [party]="line.party"
+                [project]="project().label"
+                [sites]="flemishSites()"
+                [busy]="busy()"
+                (changed)="saveStatement($event, line.party)"
+              />
+            }
           </li>
         } @empty {
           <li class="small muted">{{ i18n.t('chain.empty') }}</li>
         }
       </ul>
+      @if (catena(); as mode) {
+        <flie-project-catena
+          [projectId]="project().id"
+          [mode]="mode"
+          [parties]="parties()"
+          (useReference)="useReference($event)"
+        />
+      }
       <form (submit)="add($event)" [attr.aria-label]="i18n.t('chain.add')">
         <label>
           <span class="small">{{ i18n.t('chain.role') }}</span>
@@ -296,6 +325,9 @@ const STATUSES: readonly ChainDeclarationStatus[] = ['not-declared', 'declared',
         }}</a>
       </p>
       <p class="small muted">{{ i18n.t('chain.clauseHint') }}</p>
+      @if (flemishSites().length > 0) {
+        <p class="small muted">{{ i18n.t('chain.statement.hint') }}</p>
+      }
       <!-- Guidance, not a rule (ADR 0038, amendment of 3 December 2026). -->
       <p class="small muted">
         {{ i18n.t('chain.agencyGuidance') }}
@@ -310,6 +342,8 @@ export class ProjectChain {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   readonly project = input.required<Project>();
+  /** The names of the project's active sites recorded as in Flanders. */
+  readonly flemishSites = input<readonly string[]>([]);
   /** The chain each time it is read, so the project's scope shows what it says (ADR 0042). */
   readonly chainRead = output<readonly ChainParty[]>();
 
@@ -317,6 +351,8 @@ export class ProjectChain {
   protected readonly agencySource = AGENCY_SUBCONTRACTOR_SOURCE;
   protected readonly statuses = STATUSES;
   protected readonly parties = signal<ChainParty[]>([]);
+  /** Null unless the installation can read RSZ's Catena (ADR 0043). */
+  protected readonly catena = signal<CatenaMode | null>(null);
   protected readonly lines = computed(() => treeOrder(this.parties()));
   /** The client comes first and once; after it, contractors. */
   protected readonly roles = computed<ChainRole[]>(() =>
@@ -356,10 +392,11 @@ export class ProjectChain {
 
   async load(): Promise<void> {
     try {
-      const answer = await this.api.get<{ parties: ChainParty[] }>(
+      const answer = await this.api.get<{ parties: ChainParty[]; catena?: CatenaMode | null }>(
         `/projects/${this.project().id}/chain`,
       );
       this.parties.set(answer.parties);
+      this.catena.set(answer.catena ?? null);
       this.chainRead.emit(answer.parties);
       if (answer.parties.some((party) => party.role === 'client')) this.role.set('main-contractor');
     } catch (error: unknown) {
@@ -431,6 +468,26 @@ export class ProjectChain {
       : this.i18n.t('chain.clauseRecordedWith', { details: details.join(' · ') });
   }
 
+  /** The company itself hired this party, so under the contract it gives the instructions. */
+  protected givesInstructions(party: ChainParty): boolean {
+    return this.parties().some((other) => other.ownCompany && other.id === party.parentId);
+  }
+
+  /** Whether the company itself hired this party, on a project with a site in Flanders. */
+  protected hiredOnFlemishSite(party: ChainParty): boolean {
+    if (this.flemishSites().length === 0 || party.parentId === null) return false;
+    return this.parties().some((other) => other.ownCompany && other.id === party.parentId);
+  }
+
+  protected async saveStatement(days: StatementDays, party: ChainParty): Promise<void> {
+    await this.send(async () => {
+      await this.api.send('PATCH', `/chain-parties/${party.id}`, {
+        version: party.version,
+        ...days,
+      });
+    });
+  }
+
   protected editClause(party: ChainParty): void {
     this.clauseEditing.set(party.id);
     this.clause.set(party.instructionsClause);
@@ -468,6 +525,13 @@ export class ProjectChain {
     this.reference.set(party.declarationReference ?? '');
     this.declaredOn.set(party.declaredOn ?? '');
     this.note.set(party.declarationNote ?? '');
+  }
+
+  /** Opens the declaration's form with the reference; Catena gives no day, so a person types it. */
+  protected useReference(chosen: { readonly party: ChainParty; readonly reference: string }): void {
+    this.edit(chosen.party);
+    this.status.set('declared');
+    this.reference.set(chosen.reference);
   }
 
   protected async add(event: Event): Promise<void> {
@@ -533,6 +597,8 @@ export class ProjectChain {
       'own-company-exists',
       'company-number',
       'stale-version',
+      'future',
+      'before-asked',
     ];
     const key =
       reason !== null && known.includes(reason)

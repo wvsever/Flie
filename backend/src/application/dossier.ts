@@ -8,7 +8,7 @@
  * (amendment of 4 December 2026); never a reference, country, note, who checked it or a
  * withdrawn document.
  */
-import type { LocalDate } from '../domain/dates';
+import { isLocalDate, type LocalDate } from '../domain/dates';
 import {
   DOCUMENTS_PER_SUBJECT,
   readDocument,
@@ -21,6 +21,7 @@ import {
 import { hasPermission } from '../domain/roles';
 import type { Engagement } from '../domain/sites';
 import { addDays } from '../domain/timesheets';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Actor } from './identity-ports';
 import { fail, ok, type Result } from './result';
 import { today, type SiteDeps } from './sites';
@@ -59,6 +60,22 @@ export interface DossierStore {
     readonly workerIds: readonly string[];
     readonly employerIds: readonly string[];
   }): Promise<DossierDocument[]>;
+  /** The posted engagements whose Limosa receipt the company saw, with the day. */
+  listLimosaSeen(): Promise<LimosaSeen[]>;
+  /** Null clears the day; false when the stored version no longer matches. */
+  setLimosaSeen(
+    actorId: string,
+    engagementId: string,
+    seenOn: LocalDate | null,
+    expectedVersion: number,
+    now: string,
+  ): Promise<boolean>;
+}
+
+/** The day an administrator saw a posted worker's Limosa receipt; never the receipt itself. */
+export interface LimosaSeen {
+  readonly engagementId: string;
+  readonly seenOn: LocalDate;
 }
 
 /** How long ahead an engagement that has not started yet is shown, as on the Dossier page. */
@@ -77,6 +94,8 @@ export interface SiteDossier {
       readonly startsOn: LocalDate;
       readonly endsOn: LocalDate | null;
       readonly postingStatus: PostingStatus;
+      /** Only while the company's choice is on and a day is recorded. */
+      readonly limosaSeenOn?: LocalDate;
     } | null;
   }[];
   readonly documents: readonly {
@@ -91,6 +110,19 @@ export interface SiteDossier {
 
 export interface DossierDeps extends SiteDeps {
   readonly dossier: DossierStore;
+  readonly choices: CompanyChoicesStore;
+}
+
+/** The recorded days by engagement, or null while the company's choice is off. */
+export async function limosaSeenDays(deps: {
+  readonly dossier: DossierStore;
+  readonly choices: CompanyChoicesStore;
+}): Promise<ReadonlyMap<string, LocalDate> | null> {
+  const [seen, choices] = await Promise.all([
+    deps.dossier.listLimosaSeen(),
+    currentChoices(deps.choices),
+  ]);
+  return choices.limosaSeen ? new Map(seen.map((row) => [row.engagementId, row.seenOn])) : null;
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -111,15 +143,23 @@ export async function readDossier(
   Result<{
     readonly documents: DossierDocument[];
     readonly onwardSubcontracting: OnwardSubcontracting[];
+    /** Null while the company has not switched the choice on (ADR 0045). */
+    readonly limosaSeen: readonly LimosaSeen[] | null;
   }>
 > {
   const allowed = dossierAdministrator(actor);
   if (!allowed.ok) return allowed;
-  const [documents, onwardSubcontracting] = await Promise.all([
+  const [documents, onwardSubcontracting, seen] = await Promise.all([
     deps.dossier.list(),
     deps.dossier.onwardSubcontracting(),
+    limosaSeenDays(deps),
   ]);
-  return ok({ documents, onwardSubcontracting });
+  return ok({
+    documents,
+    onwardSubcontracting,
+    limosaSeen:
+      seen === null ? null : [...seen].map(([engagementId, seenOn]) => ({ engagementId, seenOn })),
+  });
 }
 
 /** A document ready to add, once its subject is known and still has room; adds nothing itself. */
@@ -256,6 +296,53 @@ export async function setPosting(
 }
 
 /**
+ * Records the day the company saw a posted worker's Limosa receipt, or clears it (ADR 0031
+ * amendment of 23 December 2026). Administrators only, and only while the company's choice is on;
+ * clearing a day is always possible. A repeat of the same request answers the stored day. Advice
+ * only: it takes a question off the checks and says nothing to an authority.
+ */
+export async function setLimosaSeen(
+  deps: DossierDeps,
+  actor: Actor | null,
+  id: string,
+  raw: unknown,
+): Promise<
+  Result<{
+    readonly engagementId: string;
+    readonly seenOn: LocalDate | null;
+    readonly version: number;
+  }>
+> {
+  const allowed = dossierAdministrator(actor);
+  if (!allowed.ok) return allowed;
+  const current = UUID.test(id) ? await deps.store.getEngagement(id) : null;
+  if (current === null) return fail({ kind: 'not-found' });
+  const body = asBody(raw);
+  const version = body['version'];
+  if (typeof version !== 'number' || !Number.isSafeInteger(version))
+    return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  const seenOn = body['seenOn'];
+  if (seenOn !== null) {
+    if (!isLocalDate(seenOn)) return fail({ kind: 'invalid', field: 'seenOn', reason: 'date' });
+    if (seenOn > (await today(deps)))
+      return fail({ kind: 'invalid', field: 'seenOn', reason: 'future' });
+    if (!(await currentChoices(deps.choices)).limosaSeen)
+      return fail({ kind: 'conflict', reason: 'choice-off' });
+    if (current.postingStatus !== 'posted') return fail({ kind: 'conflict', reason: 'not-posted' });
+  }
+  if (current.version === version + 1) {
+    const stored = (await deps.dossier.listLimosaSeen()).find((row) => row.engagementId === id);
+    if ((stored?.seenOn ?? null) === seenOn)
+      return ok({ engagementId: id, seenOn, version: current.version });
+  }
+  if (
+    !(await deps.dossier.setLimosaSeen(allowed.value.userId, id, seenOn, version, deps.clock.now()))
+  )
+    return fail({ kind: 'conflict', reason: 'stale-version' });
+  return ok({ engagementId: id, seenOn, version: version + 1 });
+}
+
+/**
  * The engagement shown for a worker: the one covering the day or, failing that, the first one
  * starting within the next 30 days, as the Dossier page lists it.
  */
@@ -311,12 +398,14 @@ export async function readSiteDossier(
     if (active.has(assignment.workerId)) names.set(assignment.workerId, assignment.workerName);
   const employerById = new Map(employers.map((employer) => [employer.id, employer]));
 
+  const seen = await limosaSeenDays(deps);
   const crew = [...names].map(([workerId, workerName]) => {
     const shown = shownEngagement(
       engagements.filter((engagement) => engagement.workerId === workerId),
       date,
     );
     const employer = shown === null ? undefined : employerById.get(shown.employerId);
+    const seenOn = shown === null ? undefined : seen?.get(shown.id);
     return {
       workerId,
       workerName,
@@ -329,6 +418,7 @@ export async function readSiteDossier(
               startsOn: shown.startsOn,
               endsOn: shown.endsOn,
               postingStatus: shown.postingStatus ?? 'unknown',
+              ...(seenOn === undefined ? {} : { limosaSeenOn: seenOn }),
             },
     };
   });

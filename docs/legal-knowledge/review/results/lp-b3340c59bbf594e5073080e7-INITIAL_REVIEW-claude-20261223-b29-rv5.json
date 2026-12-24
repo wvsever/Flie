@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b3340c59bbf594e5073080e7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-rv5"
+  },
+  "baseCommit": "27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+  "startedAt": "2026-12-23T11:37:44Z",
+  "completedAt": "2026-12-23T11:43:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    }
+  ],
+  "assigned": [
+    "lk-527d8a1b-a39d-4c72-9b56-8e21d4f9a017",
+    "lk-6a2f147d-a39d-4c72-9b56-8e21d4f9a015"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-527d8a1b-a39d-4c72-9b56-8e21d4f9a017",
+      "inputSha256": "a1cf68587cc32416c0dbb41fe9e2804051c1cdaf87788a9a8e2956baad6b30c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The actor is correct under Article 5(1), but the quotations do not name it.",
+          "proposedCorrection": "Add Article 5(1)(a) as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "General Principles 2 and 3 of Annex I limit this requirement: it applies only if the hazard exists when the machine is used as intended or in foreseeable abnormal conditions, and where the state of the art does not allow the objective to be reached, it must be approached as far as possible. The record states the duty without these limits.",
+          "proposedCorrection": "Add a condition and an exception based on General Principles 2 and 3 of Annex I.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The successor text in Regulation (EU) 2023/1230, Annex III, is worded differently: with wireless control, a failure of communication or connection, or a faulty connection, must not lead to a hazardous situation. It does not repeat the express automatic stop. The rule in this record therefore cannot be carried over unchanged for products under the Regulation.",
+          "proposedCorrection": "Mention the different wording in the limitation on the transition and link a separate record for the Regulation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b34c4e51d6670b2128d3835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da66a28f104979cea5df6aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e7ae0c0332a0d8cab440d8a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e0e7c4d43016511e1fcd5b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "a1cf68587cc32416c0dbb41fe9e2804051c1cdaf87788a9a8e2956baad6b30c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6a2f147d-a39d-4c72-9b56-8e21d4f9a015",
+      "inputSha256": "0296c04cd92ffbe80cf6a41d929f9e7c5cd14921891411788ad7eec81343af4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 13(1) requires the three documents before partly completed machinery is placed on the market (\"alvorens een niet voltooide machine in de handel te brengen\"). This trigger stands in e1, but neither the action, the conditions nor the timing states it. The duty is therefore recorded without a deadline.",
+          "proposedCorrection": "Add timing: \"Before placing the partly completed machinery on the market\", evidence e1.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "The text requires the manufacturer or authorised representative to ensure that the documents are drawn up (\"zich ervan vergewissen dat\"). The record says \"prepare\".",
+          "proposedCorrection": "Write \"Ensure that ... are drawn up\".",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e5"],
+          "explanation": "Article 13(2) (documents stay with the partly completed machinery and then enter the technical file of the final machinery) has its own trigger and reaches into the file of the final manufacturer. Keeping it here is acceptable if explained.",
+          "proposedCorrection": "Explain the non-split or give Article 13(2) its own record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": ["e2", "e4"],
+          "explanation": "Retention for at least ten years (Annex II, part 2, for the declaration; Annex VII, part B, for the technical documents) is not mentioned.",
+          "proposedCorrection": "Refer to the retention rules or link their record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c916cc9bf09ef413d5277737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74e077bb31d691715595e41",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4d4234b5a2521172750695ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-682550577e12b75390a5819a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-755e353b8734af93a09a6378",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-165a0960e5787b5dfc9dbb52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian provisions that transpose Directive 2006/42/EC: not found in the archive; the national form of this duty was not checked."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 41.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 27db7f5e97e0e4426c665560bf2b433a3f11fdfe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ]
+}

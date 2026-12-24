@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-52dc5cde4f97489abebde8f2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr217a"
+  },
+  "baseCommit": "b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+  "startedAt": "2026-12-23T14:36:45Z",
+  "completedAt": "2026-12-23T14:43:10Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "sourceSha256": "1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f"
+    },
+    {
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+    },
+    {
+      "sourceId": "plant-protection-sustainable-use-royal-decree-2013-03-19",
+      "sourceSha256": "4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161"
+    },
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    }
+  ],
+  "assigned": [
+    "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff",
+    "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+    "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e0dd44d-9a86-4044-8ddf-b057b54de8ff",
+      "inputSha256": "c3f12feb44fdb19b69b2775c4df4f11dafdd182159acb392908968aa00b25012",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation leaves open how the parallel offence of art. 24, § 1, 3° (art. 33, 23° of the ordinance of 25 March 1999) relates to art. 22. An archived source answers part of it: Brudalex, art. 1.1, 26° (source brussels-brudalex-2016, passage p-7ab433abc97668e392cfe5ec), describes the Code named in art. 22 as instituted by the ordinance of 8 May 2014 'tot wijziging van de ordonnantie van 25 maart 1999 ... en tot instelling van een Wetboek'. Both provisions therefore lead to the same 2014 reform. Whether art. 33, 23° survived it is still not shown and stays UNKNOWN. The rule stated in the record is not affected.",
+          "proposedCorrection": "Mention the description in Brudalex, art. 1.1, 26°, and keep the survival of art. 33, 23° UNKNOWN.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/kind",
+          "explanation": "The article is a penalty provision; the record's kind is 'prohibition'. The title and action state the penalty correctly, so nothing is misread, but unlike lk-73f428fb the record does not say that the schema has no kind for this.",
+          "proposedCorrection": "Add a line on the kind, as in lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e55146f8688f0cda92cdeec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a6d9eca9c5cf9649730bca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ab433abc97668e392cfe5ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4299080add5173e6187c5818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Code of inspection, prevention, establishment and punishment of environmental offences, art. 31, § 1: not archived; penalty level UNKNOWN.",
+        "Brussels ordinance of 8 May 2014, arts. 132 and 159: not archived; transitional effect UNKNOWN.",
+        "The French text of the ordinance of 20 June 2013: not archived; the live Justel page answered with a browser check on 23 December 2026, so its current text was not read."
+      ],
+      "notes": "Art. 22, opening words and b), read in full with arts. 13 to 16, 24 and 26. The claim is limited to the reference to art. 31, § 1; the penalty itself is not stated. Negative scenario: a breach of the use rules of arts. 6 to 12 falls under a), not under this record.",
+      "attestation": {
+        "propositionSha256": "c3f12feb44fdb19b69b2775c4df4f11dafdd182159acb392908968aa00b25012",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+        "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7": "8b8ec71b9cc306d1b83027661b4fb02dab52caf179ce61ee6a5062fd1714e876",
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734"
+      }
+    },
+    {
+      "propositionId": "lk-73f428fb-1dc6-4c67-9c08-18b470c2ddf9",
+      "inputSha256": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The record asks for a valid certificate without saying which certificates count. Art. 1, 8° of the decree defines it as the certificate issued under art. 7, so by a body whose basic training is recognised, and art. 6, § 1, 1° requires that training to be organised in the Brussels-Capital Region. On this text a certificate from training followed elsewhere is not covered. The dependency on lk-f4e279fe carries the recognised training body, but not the place.",
+          "proposedCorrection": "Add arts. 1, 8° and 6, § 1, 1° of the decree to the certificate condition, or as a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74f95e1a9f24d254921c6b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbe7f72c56ae4fe7edc08d7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4299080add5173e6187c5818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The French text of the ordinance of 20 June 2013: not archived; the live Justel page answered with a browser check on 23 December 2026, so its current text was not read."
+      ],
+      "notes": "Art. 14, § 2 of the ordinance and arts. 1, 3, 4, 6 and 7 of the decree read. Arts. 3 and 7 of the decree were also compared with the French and Dutch columns of the Gazette of 9 May 2017 (source flemish-lez-annex-gazette-2017-05-09): same admission routes, three years, two attempts. Negative scenario: a first attempt without the training needs no certificate (art. 3, § 1, 1°).",
+      "attestation": {
+        "propositionSha256": "7d3131486ea0dba7c85ee0c6985622028239ca454ae965139e313d60fddf2597",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-d1a9c8d4-876f-458b-b9ab-ce1bf258586d": "b15a1c85df89fec4fee6234ab59f8c19c8ecec9dddee8554b910b54f779fa734",
+        "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86"
+      }
+    },
+    {
+      "propositionId": "lk-886536e8-1d87-4ceb-ba59-5147768b4eb7",
+      "inputSha256": "8b8ec71b9cc306d1b83027661b4fb02dab52caf179ce61ee6a5062fd1714e876",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The record gives two features of a continuing-training activity but not that the activity must be recognised (decree, art. 8, § 2 with arts. 10 to 12), nor that only a body with a recognised activity may issue the certificate, to participants who attended all of it (art. 9, § 1). The limitation on what is not restated names only art. 8, § 1. The certificate rule is in lk-95436492, which is mentioned but not linked as a relationship.",
+          "proposedCorrection": "Name the recognition requirement of art. 8, § 2 and add a relationship to lk-95436492-a47d-419d-b285-34ff51bfdea3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "Art. 19, § 2 of the decree allowed activities held between 25 November 2015 and the decree's entry into force to be recognised as well. This historical transitional rule is not mentioned; it can matter only for activities from that period.",
+          "proposedCorrection": "Mention art. 19, § 2 as a historical transitional rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b942d8ef2f499bf175b2c02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f95e1a9f24d254921c6b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4299080add5173e6187c5818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ced0e3f30a1d7375d8e15a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The French text of the ordinance of 20 June 2013: not archived; the live Justel page answered with a browser check on 23 December 2026, so its current text was not read."
+      ],
+      "notes": "Art. 13, § 1, all four paragraphs, and art. 16 read. The numbers 6, 4, 2 and 3 match P3, P2, NP and P1 in that order, and agree with federal art. 38, read in the archived royal decree of 19 March 2013. Art. 8, § 1, 1° compared with the French Gazette text. The reach of the fourth paragraph beyond holders linked to Brussels rightly stays UNKNOWN. Negative scenario: a holder who does not seek renewal is not subject to the condition.",
+      "attestation": {
+        "propositionSha256": "8b8ec71b9cc306d1b83027661b4fb02dab52caf179ce61ee6a5062fd1714e876",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-c17e11fe-48b9-4d5b-b170-4d412109012e": "e1039bff6f44d1871d62116a57de049103479c8eee8033dbc9b241f6c5f05b54"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b72ed3a9a15093da467170d1e1f64851c7fd3bba",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.5
+    }
+  ],
+  "notes": "Not attested blind: the records' own limitations summarise what an earlier review (claude-20261223-r217a) led to be changed. No earlier result, verdict, improvement result or other thread was opened. Applicability is NOT_CHECKED because the texts rest on an undated Dutch consolidation and later amendments could not be excluded. The line 'not yet independently reviewed' in each record dates from the improvement and is superseded by the review records."
+}

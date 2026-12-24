@@ -17,6 +17,7 @@ import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import type { CalendarEntry } from '../shared/calendar';
 import { pc124FitOn, type Pc124Fit, type WorkerCategories } from '../shared/joint-committee';
 import { localToday, shiftDays } from '../shared/today';
+import { EconomicUnemploymentCrew } from './economic-unemployment-crew';
 import {
   economicPeriods,
   monthlyChecklist,
@@ -105,7 +106,8 @@ const PERIOD_LABEL: Readonly<Record<EconomicPeriod['kind'], MessageKey>> = {
 /**
  * Economic unemployment on the plan, per worker (BC42 Part B, ADR 0064 amendment of 16 December
  * 2026). Supervisors plan days of "no work, economic reasons" for the workers of their sites and
- * administrators for anyone; the browser counts per worker the periods against their limits and
+ * administrators for anyone, one worker at a time or a site's crew in one action (amendment of 23
+ * December 2026); the browser counts per worker the periods against their limits and
  * the days planned in Flie per service year, and fills the RVA monthly-message checklist from what
  * Flie holds. Administrators record the notices as the office states them, with the RVA's number.
  * The INSZ is never shown: administrators see whether one is recorded and its last four digits
@@ -113,7 +115,7 @@ const PERIOD_LABEL: Readonly<Record<EconomicPeriod['kind'], MessageKey>> = {
  */
 @Component({
   selector: 'flie-economic-unemployment-days',
-  imports: [RouterLink],
+  imports: [RouterLink, EconomicUnemploymentCrew],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .econ-days {
@@ -176,19 +178,35 @@ const PERIOD_LABEL: Readonly<Record<EconomicPeriod['kind'], MessageKey>> = {
 
       <section class="card" aria-labelledby="econ-mark-heading">
         <h2 id="econ-mark-heading">{{ i18n.t('econDays.markTitle') }}</h2>
-        <div class="field">
-          <label class="field-label" for="econ-worker">{{ i18n.t('econDays.worker') }}</label>
-          <select
-            id="econ-worker"
-            [value]="workerId()"
-            (change)="workerId.set($any($event.target).value)"
-          >
-            <option value="">{{ i18n.t('econDays.chooseWorker') }}</option>
-            @for (worker of view()?.workers ?? []; track worker.id) {
-              <option [value]="worker.id">{{ worker.displayName }}</option>
-            }
-          </select>
-        </div>
+        <fieldset class="chooser">
+          <legend>{{ i18n.t('econDays.who') }}</legend>
+          @for (crew of whoOptions; track crew) {
+            <label class="choice">
+              <input
+                type="radio"
+                name="econ-who"
+                [checked]="forCrew() === crew"
+                (change)="forCrew.set(crew)"
+              />
+              <span>{{ i18n.t(crew ? 'econDays.who.crew' : 'econDays.who.worker') }}</span>
+            </label>
+          }
+        </fieldset>
+        @if (!forCrew()) {
+          <div class="field">
+            <label class="field-label" for="econ-worker">{{ i18n.t('econDays.worker') }}</label>
+            <select
+              id="econ-worker"
+              [value]="workerId()"
+              (change)="workerId.set($any($event.target).value)"
+            >
+              <option value="">{{ i18n.t('econDays.chooseWorker') }}</option>
+              @for (worker of view()?.workers ?? []; track worker.id) {
+                <option [value]="worker.id">{{ worker.displayName }}</option>
+              }
+            </select>
+          </div>
+        }
         <div class="field">
           <label class="field-label" for="econ-from">{{ i18n.t('econDays.from') }}</label>
           <input
@@ -223,20 +241,34 @@ const PERIOD_LABEL: Readonly<Record<EconomicPeriod['kind'], MessageKey>> = {
           </div>
         </fieldset>
         <p class="small muted">{{ i18n.t('econDays.daysOffSkipped') }}</p>
-        <p class="small" data-testid="econ-to-plan">
-          {{ i18n.t('econDays.toPlan', { count: toPlan().length }) }}
-        </p>
-        <button
-          type="button"
-          class="btn btn-primary"
-          [disabled]="
-            busy() || workerId() === '' || toPlan().length === 0 || toPlan().length > maxDays
-          "
-          (click)="markDays()"
-        >
-          {{ i18n.t('econDays.mark') }}
-        </button>
-        @if (toPlan().length > maxDays) {
+        @if (forCrew()) {
+          <p class="small" data-testid="econ-to-plan">
+            {{ i18n.t('econDays.crew.days', { count: chosenDates().length }) }}
+          </p>
+          @if (chosenDates().length <= maxDays) {
+            <flie-economic-unemployment-crew
+              [dates]="chosenDates()"
+              [planned]="view()?.days ?? []"
+              [categories]="categories()"
+              (changed)="crewPlanned()"
+            />
+          }
+        } @else {
+          <p class="small" data-testid="econ-to-plan">
+            {{ i18n.t('econDays.toPlan', { count: toPlan().length }) }}
+          </p>
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="
+              busy() || workerId() === '' || toPlan().length === 0 || toPlan().length > maxDays
+            "
+            (click)="markDays()"
+          >
+            {{ i18n.t('econDays.mark') }}
+          </button>
+        }
+        @if ((forCrew() ? chosenDates() : toPlan()).length > maxDays) {
           <p class="small">{{ i18n.t('econDays.tooMany', { count: maxDays }) }}</p>
         }
       </section>
@@ -555,6 +587,8 @@ export class EconomicUnemploymentDays implements OnInit {
 
   protected readonly admin = computed(() => this.session.isAdmin());
   protected readonly weekdayOptions = WEEKDAYS;
+  /** One worker, or a site's crew. */
+  protected readonly whoOptions = [false, true] as const;
   protected readonly kinds = KINDS;
   protected readonly forms = FORMS;
   protected readonly maxDays = MAX_DAYS_AT_ONCE;
@@ -562,13 +596,15 @@ export class EconomicUnemploymentDays implements OnInit {
   private readonly today = localToday(this.company.timeZone());
   protected readonly year = signal(serviceYearOf(this.today));
   protected readonly view = signal<EconomicView | null>(null);
-  private readonly categories = signal<WorkerCategories | null>(null);
+  protected readonly categories = signal<WorkerCategories | null>(null);
   /** Administrators only: worker id → last four digits of the recorded INSZ. */
   private readonly identifiers = signal<ReadonlyMap<string, string> | null>(null);
   private readonly entries = signal<readonly CalendarEntry[]>([]);
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
 
+  /** Plan for a site's crew instead of one worker. */
+  protected readonly forCrew = signal(false);
   protected readonly workerId = signal('');
   protected readonly from = signal(this.today);
   protected readonly to = signal(this.today);
@@ -593,25 +629,31 @@ export class EconomicUnemploymentDays implements OnInit {
     this.offDays(['public-holiday', 'rest-day']),
   );
 
-  protected readonly toPlan = computed(() => {
+  /** The days of the chosen period and weekdays that are not days off; one more than fits at most. */
+  protected readonly chosenDates = computed(() => {
     const from = this.from();
     const to = this.to();
     const view = this.view();
     if (view === null || from === '' || to === '' || to < from) return [];
-    const planned = new Set(
-      view.days.filter((day) => day.workerId === this.workerId()).map((day) => day.date),
-    );
     const dates: string[] = [];
-    for (let day = from; day <= to && dates.length <= MAX_DAYS_AT_ONCE; day = shiftDays(day, 1))
-      if (
-        view.from <= day &&
-        day <= view.to &&
-        this.chosenDays().includes(weekday(day)) &&
-        !this.daysOff().has(day) &&
-        !planned.has(day)
-      )
-        dates.push(day);
+    const last = to < view.to ? to : view.to;
+    for (
+      let day = from > view.from ? from : view.from;
+      day <= last && dates.length <= MAX_DAYS_AT_ONCE;
+      day = shiftDays(day, 1)
+    )
+      if (this.chosenDays().includes(weekday(day)) && !this.daysOff().has(day)) dates.push(day);
     return dates;
+  });
+
+  /** The same for one worker, without the days they already have. */
+  protected readonly toPlan = computed(() => {
+    const planned = new Set(
+      (this.view()?.days ?? [])
+        .filter((day) => day.workerId === this.workerId())
+        .map((day) => day.date),
+    );
+    return this.chosenDates().filter((day) => !planned.has(day));
   });
 
   private readonly allSummaries = computed<WorkerSummary[]>(() => {
@@ -798,6 +840,12 @@ export class EconomicUnemploymentDays implements OnInit {
             error: true,
           },
     );
+    await this.load();
+  }
+
+  /** The crew part shows its own result; the counts are read again. */
+  protected async crewPlanned(): Promise<void> {
+    this.message.set(null);
     await this.load();
   }
 

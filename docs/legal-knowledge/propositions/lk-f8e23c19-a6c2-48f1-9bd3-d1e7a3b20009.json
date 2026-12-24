@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009",
   "kind": "obligation",
-  "title": "Machinery safety-related control system fault tolerance",
+  "title": "Machinery Directive 2006/42 Annex I point 1.2.1: control systems must be designed and built so that loads, external influences, hardware, software or logic faults and foreseeable human error do not lead to hazardous situations",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
   "evidence": [
@@ -45,32 +45,115 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "fouten in de besturingslogica niet tot een gevaarlijke situatie leiden,"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-a0b6022b364b868c51102e32",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De fabrikant of diens gemachtigde moet, alvorens een machine in de handel te brengen en/of in bedrijf te stellen:\na)\nzich ervan vergewissen dat deze machine in overeenstemming is met de toepasselijke, in bijlage I vermelde essentiële gezondheids- en veiligheidseisen;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-9b34c4e51d6670b2128d3835",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "redelijkerwijs voorzienbare menselijke fouten gedurende de werking niet tot een gevaarlijke situatie leiden."
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-b8f648b0edf8a653a62b4d25",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verplichtingen die zijn vervat in de essentiële veiligheids- en gezondheidseisen zijn alleen van toepassing indien het gevaar in kwestie bij de betrokken machine aanwezig is wanneer deze op de door de fabrikant of diens gemachtigde bedoelde wijze, dan wel in voorzienbare abnormale omstandigheden wordt gebruikt."
+    },
+    {
+      "id": "e8",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-b8f648b0edf8a653a62b4d25",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Gezien de stand van de techniek is het evenwel mogelijk dat de daarin gestelde doelen niet kunnen worden bereikt. In dat geval moeten die doelstellingen bij het ontwerp en de bouw van de machine zoveel mogelijk worden nagestreefd."
+    },
+    {
+      "id": "e9",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-26ead602469a1923ba8f064a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Richtlijn 2006/42/EG wordt met ingang van ►C1 20 januari 2027 ◄ ingetrokken."
+    },
+    {
+      "id": "e10",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-a06daab11490f2b92f419673",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van ►C1 20 januari 2027 ◄ ."
+    },
+    {
+      "id": "e11",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-bd60525390b43d8906f5cfe8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De lidstaten belemmeren niet dat producten die vóór ►C1 20 januari 2027 ◄ overeenkomstig Richtlijn 2006/42/EG in de handel zijn gebracht, op de markt worden aangeboden."
     }
   ],
   "actor": {
-    "text": "Manufacturer or authorised representative",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Manufacturer or authorised representative of the machinery",
+    "evidenceIds": ["e5"]
   },
   "action": {
-    "text": "Design and construct control systems to avoid hazardous situations, including foreseeable operating loads and external influences, hardware or software faults and control logic errors.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Must design and build control systems so that no hazardous situations arise. In particular, they must be designed and built so that all four of the following are met: (a) they withstand normal operating loads and external influences; (b) a fault in the hardware or software of the control system does not lead to a hazardous situation; (c) errors in the control system logic do not lead to hazardous situations; (d) reasonably foreseeable human error during operation does not lead to a hazardous situation.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e6"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "conditions": [
+    {
+      "text": "The hazard concerned exists for the machinery when it is used as intended by the manufacturer or authorised representative, or in foreseeable abnormal situations (Annex I, general principle 2).",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "If the state of the art does not allow the objective to be reached, the machinery must be designed and built to approach it as far as possible (Annex I, general principle 3).",
+      "evidenceIds": ["e8"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Regulation (EU) 2023/1230 repeals the Directive with effect from 20 January 2027 (Art. 51(2)) and applies in general from that date; some of its articles apply on other dates (Art. 54).",
+      "evidenceIds": ["e9", "e10"]
+    },
+    {
+      "text": "Member States may not impede the making available on the market of products placed on the market in conformity with the Directive before 20 January 2027 (Regulation (EU) 2023/1230, Art. 52(1)).",
+      "evidenceIds": ["e11"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Verify Belgian implementation and transition to Regulation 2023/1230. Product-design duties are not automatically employer inspection duties.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Read in the archived Dutch consolidations of Directive 2006/42/EC and Regulation (EU) 2023/1230. Missing source: the Belgian transposition of the Directive is not archived and was not read, so the Belgian rule itself is UNKNOWN. The Directive is addressed to the Member States (Art. 29).",
+    "The archive labels Annex I passages \"Art. 29\" by inheritance; the actual place is Annex I.",
+    "A product-design duty; it is not by itself an employer inspection duty. Research proposition, not validated; empty arrays do not establish absence of other conditions or exceptions. The corresponding requirement of Regulation (EU) 2023/1230 was not compared.",
+    "Point 1.2.1 continues with points that need particular attention (such as unexpected start-up and stopping that must not be prevented); they are not part of this record. The rule for wireless control is recorded in lk-527d8a1b-a39d-4c72-9b56-8e21d4f9a017.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im3): the human error requirement, the addressee under Art. 5(1), the general principles of Annex I and the repeal and transition dates were added, and \"normal operating loads\" was corrected. Not yet independently reviewed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
-    "propositionSha256": "5204da57290de499ae9551beb20afbf72ed55afe18ec290ba0cced4c7d2df29f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Directive Annex I point 1.2.1 read; control systems must withstand loads and external influences and must not create hazards from hardware, software or logic faults. It applies because it applies to machinery the company buys or modifies for machinery placed on the market under the directive, which Regulation (EU) 2023/1230 replaces from 20 January 2027."
-  }
+  "review": null
 }
