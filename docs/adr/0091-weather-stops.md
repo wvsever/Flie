@@ -54,7 +54,7 @@ Status: accepted by the agent on 24 December 2026 on the same terms, for the las
 - **Left out:** other staff, and days with recorded time. Each line names the worker's employer that day, since that employer makes the notice, which for hired or posted workers is another company.
 - **Nothing is decided.** Flie does not know whether a worker is put on temporary unemployment, stores nothing new, sends nothing and refuses nothing.
 
-Not built: keeping the RVA's receipt number for a bad-weather notice, and a warning when time is approved on such a day.
+Not built: a warning when time is approved on such a day. The RVA's receipt number followed in the [last amendment](#amendment-24-december-2026-the-number-on-the-rvas-receipt).
 
 ## Amendment, 24 December 2026: bad-weather days since 1 October against the 24 days
 
@@ -65,3 +65,14 @@ Status: accepted by the agent on 24 December 2026 on the same terms, for the cou
 - **What counts:** each recorded whole day not worked, once per worker, from 1 October to the end of the month shown. Left out: days with recorded time, days that started and were stopped (guaranteed wage, never an unemployment day), other staff, and workers recorded outside PC 124.
 - **Unknown, and said on the card:** which days were temporary unemployment or were accepted, days at other employers, and the conversion to the six-day week the 24 days are counted in. Outside the agreement's two service years the days are counted and not compared.
 - **Nothing is decided** or stored, no amount is worked out, and nothing is refused.
+
+## Amendment, 24 December 2026: the number on the RVA's receipt
+
+Status: accepted by the agent on 24 December 2026 on the same terms, for the last remaining item of [BC6](../belgian-construction-plan.md#ticket-bc6). The table is that of migration 0206. Synthetic data only; no legal validation.
+
+- **Source.** Royal decree of 14 November 2011, art. 2: after the electronic notice the employer gets a receipt with a unique number.
+- **What.** On the card for the monthly notice, an administrator types that number per worker and calendar month, changes it, or clears it. A worker without one reads "none typed". Flie never says that a notice was made or was in time, and cannot check the number; its form is in no saved text, so only its length (40) is limited.
+- **Switch.** It belongs to the existing choice for whole days not worked, off by default. While that is off, no number is listed or taken; one that is stored can still be removed through the API, on erasure and by the nightly run.
+- **Encrypted.** That somebody was reported for temporary unemployment is a fact about a person, so the month and the number are sealed as in [ADR 0153](0153-encrypted-personal-records.md), in `sealed_worker_records`. Readable without the key: whose record it is, that it is such a number, and its year. Without a key the card says that numbers cannot be shown or kept.
+- **One per worker and month.** The table cannot compare sealed months, so the server reads the list first and answers `already-there`. Two requests at the same instant could both pass; the card then shows one of them.
+- **Deleted** by the administrator, on erasure of the worker with the audit events, and by the nightly run with ended records, counted from the end of the year of the notice. The person's data export opens it.

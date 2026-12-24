@@ -247,6 +247,10 @@ export type RouteId =
   | 'workerRequests.due'
   | 'workerRequest.update'
   | 'workerRequest.remove'
+  | 'noticeNumbers.list'
+  | 'noticeNumbers.add'
+  | 'noticeNumber.update'
+  | 'noticeNumber.remove'
   | 'vehicleLetters.list'
   | 'vehicleLetters.due'
   | 'vehicleLetters.add'
@@ -1031,6 +1035,14 @@ const ROUTES: readonly RouteDefinition[] = [
   {
     path: '/worker-requests/:id',
     methods: { PUT: 'workerRequest.update', DELETE: 'workerRequest.remove' },
+  },
+  {
+    path: '/weather-notice-numbers',
+    methods: { GET: 'noticeNumbers.list', POST: 'noticeNumbers.add' },
+  },
+  {
+    path: '/weather-notice-numbers/:id',
+    methods: { PUT: 'noticeNumber.update', DELETE: 'noticeNumber.remove' },
   },
   { path: '/vehicle-letters', methods: { GET: 'vehicleLetters.list', POST: 'vehicleLetters.add' } },
   { path: '/vehicle-letters/due', methods: { GET: 'vehicleLetters.due' } },

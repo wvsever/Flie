@@ -11378,6 +11378,98 @@ paths:
                         adviserConfirmed: { type: boolean }
         '403': { $ref: '#/components/responses/Problem' }
         '503': { $ref: '#/components/responses/Problem' }
+  /weather-notice-numbers:
+    get:
+      operationId: listWeatherNoticeNumbers
+      summary: The numbers on the RVA's receipts for bad-weather notices (administrators, BC6, ADR 0091).
+      description: >-
+        Typed by the office; Flie sends no notice and can't check them. While the company choice
+        weatherAbsences is off, enabled is false and the list is empty. The records are stored encrypted (ADR 0153); 503 personal-data-key-missing without a key.
+      responses:
+        '200':
+          description: Whether the company keeps this in Flie, and the records, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/WeatherNoticeNumber' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addWeatherNoticeNumber
+      summary: Record one (administrators).
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200, other fields 409
+        mutation-reused. 409 already-there when the worker has a number for that month, choice-off
+        while the company choice weatherAbsences is off. 503
+        personal-data-key-missing without a key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WeatherNoticeNumberFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeatherNoticeNumber' }
+        '201':
+          description: Recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeatherNoticeNumber' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /weather-notice-numbers/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateWeatherNoticeNumber
+      summary: Change one record against the version read (administrators).
+      description: 409 stale-version when it changed since, choice-off while the company choice is off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/WeatherNoticeNumberFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The stored record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeatherNoticeNumber' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeWeatherNoticeNumber
+      summary: Remove one record (administrators), also while the choice is off or the key is missing.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /customer-payments:
     get:
       operationId: listCustomerPayments
@@ -17222,6 +17314,24 @@ components:
     WorkerRequest:
       allOf:
         - $ref: '#/components/schemas/WorkerRequestFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, minimum: 1 }
+    WeatherNoticeNumberFields:
+      type: object
+      required: [workerId, month, number]
+      properties:
+        workerId: { type: string, format: uuid }
+        month:
+          type: string
+          pattern: '^20[0-9]{2}-(0[1-9]|1[0-2])$'
+          description: The calendar month of the notice, not after the current one.
+        number: { type: string, minLength: 1, maxLength: 40 }
+    WeatherNoticeNumber:
+      allOf:
+        - $ref: '#/components/schemas/WeatherNoticeNumberFields'
         - type: object
           required: [id, version]
           properties:

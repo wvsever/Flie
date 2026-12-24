@@ -3,6 +3,10 @@ import { readFlexiJob } from '../../src/domain/flexi-jobs';
 import { quarterRange, readQuarters } from '../../src/domain/quarters';
 import { readStudentContract, studentHours } from '../../src/domain/student-contracts';
 import type { EventType, TimeEvent } from '../../src/domain/time';
+import {
+  noticeNumberKeptFrom,
+  readWeatherNoticeNumber,
+} from '../../src/domain/weather-notice-numbers';
 import { readWorkerRequest, requestKeptFrom, requestOpen } from '../../src/domain/worker-requests';
 
 const today = '2027-07-20';
@@ -163,5 +167,25 @@ describe('a written request (BC91)', () => {
     expect(requestOpen({ answeredOn: today, alreadyGiven: false })).toBe(false);
     expect(requestOpen({ answeredOn: null, alreadyGiven: true })).toBe(false);
     expect(requestKeptFrom({ madeOn: '2027-03-10' })).toBe('2027-12-31');
+  });
+});
+
+describe('the RVA receipt number of a bad-weather notice (BC6)', () => {
+  const read = (over: Over = {}) =>
+    outcome(
+      readWeatherNoticeNumber(
+        { workerId: A, month: '2027-03', number: ' DEMO-1 ', ...over },
+        today,
+      ),
+    );
+  it('takes a month up to this one and a number of at most 40 characters', () => {
+    expect(read()).toEqual({ workerId: A, month: '2027-03', number: 'DEMO-1' });
+    expect(read({ month: today.slice(0, 7) })).toMatchObject({ month: today.slice(0, 7) });
+    expect(read({ month: '2027-13' })).toEqual(['month', 'month']);
+    expect(read({ month: '2099-01' })).toEqual(['month', 'not-after-today']);
+    expect(read({ number: ' ' })).toEqual(['number', 'required']);
+    expect(read({ number: 5 })).toEqual(['number', 'required']);
+    expect(read({ number: 'x'.repeat(41) })).toEqual(['number', 'too-long']);
+    expect(noticeNumberKeptFrom({ month: '2027-03' })).toBe('2027-12-31');
   });
 });

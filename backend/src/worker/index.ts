@@ -58,6 +58,7 @@ import * as workerContracts from '../application/worker-contracts';
 import { contractEngagementStore } from './adapters/d1-contract-engagement-store';
 import {
   flexiJobStore,
+  noticeNumberStore,
   studentContractStore,
   workerRequestStore,
 } from './adapters/d1-sealed-record-store';
@@ -249,6 +250,7 @@ import * as maintainedAppliances from '../application/maintained-appliances';
 import { D1MaintainedApplianceStore } from './adapters/d1-maintained-appliance-store';
 import type { Apprentice } from '../domain/apprentices';
 import type { SickPayClaim } from '../domain/sick-pay-claims';
+import type { WeatherNoticeNumber } from '../domain/weather-notice-numbers';
 import type { WorkerRequest } from '../domain/worker-requests';
 import type { Training } from '../domain/trainings';
 import * as energyEvidence from '../application/energy-evidence';
@@ -2431,6 +2433,10 @@ const workerRequestDeps = (c: Context): officeRecords.OfficeRecordDeps<WorkerReq
   ...c.sites,
   records: workerRequestStore(c.env.DB, () => recordSealer(c.env)),
 });
+const noticeNumberDeps = (c: Context): officeRecords.OfficeRecordDeps<WeatherNoticeNumber> => ({
+  ...c.sites,
+  records: noticeNumberStore(c.env.DB, () => recordSealer(c.env)),
+});
 const period = (c: Context): { readonly from: string | null; readonly to: string | null } => ({
   from: c.url.searchParams.get('from'),
   to: c.url.searchParams.get('to'),
@@ -2500,6 +2506,21 @@ const SEALED_RECORD_HANDLERS = {
   'workerRequest.update': registerUpdate(officeRecords.WORKER_REQUEST_REGISTER, workerRequestDeps),
   'workerRequest.remove': siteRead(
     (c) => officeRecords.removeOfficeRecord(workerRequestDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'noticeNumbers.list': siteRead(
+    (c) =>
+      officeRecords.listOfficeRecords(
+        officeRecords.NOTICE_NUMBER_REGISTER,
+        noticeNumberDeps(c),
+        c.actor,
+      ),
+    (value) => value,
+  ),
+  'noticeNumbers.add': registerAdd(officeRecords.NOTICE_NUMBER_REGISTER, noticeNumberDeps),
+  'noticeNumber.update': registerUpdate(officeRecords.NOTICE_NUMBER_REGISTER, noticeNumberDeps),
+  'noticeNumber.remove': siteRead(
+    (c) => officeRecords.removeOfficeRecord(noticeNumberDeps(c), c.actor, id(c)),
     (value) => value,
   ),
 } satisfies Partial<Record<RouteId, Handler>>;

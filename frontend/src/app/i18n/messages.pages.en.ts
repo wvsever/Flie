@@ -6976,6 +6976,14 @@ export const pagesEn = {
   'weatherNotice.weather': 'Weather: {weather}',
   'weatherNotice.owed':
     'Catch-up rest to give first, for work on: {days}. The contract can be suspended only after full rest days that are owed have been given (Act of 3 July 1978, art. 51bis).',
+  'weatherNotice.number': 'RVA receipt number typed by the office: {number}',
+  'weatherNotice.noNumber': 'RVA receipt number: none typed',
+  'weatherNotice.numberField': 'RVA receipt number, {name}',
+  'weatherNotice.numberHint':
+    'The unique number on the receipt of the electronic notice (royal decree of 14 November 2011, art. 2). Flie does not check it. Clear the field and save to remove it.',
+  'weatherNotice.saveOne': 'Save the RVA receipt number of {name}',
+  'weatherNotice.numbersFailed':
+    'RVA receipt numbers can’t be shown or kept now. They are stored encrypted, and this installation may have no key for that.',
   'weatherNotice.missing':
     'Still to add yourself: the employer’s address and enterprise number, the worker’s national number, the kind of work under way and why this weather made it impossible.',
   'weatherNotice.partial':

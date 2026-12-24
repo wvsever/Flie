@@ -7171,6 +7171,14 @@ export const pagesFr: PageMessages = {
   'weatherNotice.weather': 'Temps : {weather}',
   'weatherNotice.owed':
     'Repos compensatoire à accorder d’abord, pour le travail du : {days}. Le contrat ne peut être suspendu qu’après l’octroi des jours complets de repos dus (loi du 3 juillet 1978, art. 51bis).',
+  'weatherNotice.number': 'Numéro de l’accusé de réception de l’ONEM tapé par le bureau : {number}',
+  'weatherNotice.noNumber': 'Numéro de l’accusé de réception de l’ONEM : non tapé',
+  'weatherNotice.numberField': 'Numéro de l’accusé de réception de l’ONEM, {name}',
+  'weatherNotice.numberHint':
+    'Le numéro unique sur l’accusé de réception de la communication électronique (arrêté royal du 14 novembre 2011, art. 2). Flie ne le vérifie pas. Videz le champ et enregistrez pour le supprimer.',
+  'weatherNotice.saveOne': 'Enregistrer le numéro de l’accusé de réception de l’ONEM de {name}',
+  'weatherNotice.numbersFailed':
+    'Les numéros des accusés de réception de l’ONEM ne peuvent pas être affichés ou conservés pour le moment. Ils sont conservés chiffrés, et cette installation n’a peut-être pas de clé pour cela.',
   'weatherNotice.missing':
     'À ajouter vous-même : l’adresse et le numéro d’entreprise de l’employeur, le numéro de registre national de l’ouvrier, la nature du travail en cours et la raison pour laquelle ce temps le rendait impossible.',
   'weatherNotice.partial':

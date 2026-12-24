@@ -122,6 +122,13 @@ const request = (over: Fields = {}): Fields => ({
   adviserConfirmed: false,
   ...over,
 });
+const noticeNumber = (over: Fields = {}): Fields => ({
+  id: crypto.randomUUID(),
+  workerId: ROBIN,
+  month: '2026-12',
+  number: 'DEMO-0001',
+  ...over,
+});
 const REGISTERS = [
   {
     path: 'flexi-jobs',
@@ -149,6 +156,15 @@ const REGISTERS = [
     make: request,
     change: { answeredOn: '2026-12-10' },
     secret: 'time-credit',
+  },
+  {
+    path: 'weather-notice-numbers',
+    choice: 'weatherAbsences',
+    type: 'weather-notice-number',
+    section: 'weatherNoticeNumbers',
+    make: noticeNumber,
+    change: { number: 'DEMO-0002' },
+    secret: 'DEMO-0001',
   },
 ] as const;
 
@@ -197,7 +213,9 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
     const row = await env.DB.prepare('SELECT * FROM sealed_worker_records').first<Fields>();
     expect(row?.['sealed']).toMatch(/^v1\.[\w-]{16}\.[\w-]+$/);
     expect(JSON.stringify({ ...row, created_at: '', updated_at: '' })).not.toContain(secret);
-    expect(row?.['kept_from']).toBe(type === 'worker-request' ? '2026-12-31' : null);
+    expect(row?.['kept_from']).toBe(
+      type === 'worker-request' || type === 'weather-notice-number' ? '2026-12-31' : null,
+    );
     expect(await events(type)).toEqual([`${type}.add{}`]);
     await send('GET', path);
     expect(await events(type)).toEqual(
@@ -289,6 +307,23 @@ describe.each(REGISTERS)('the encrypted register $path', (register) => {
 });
 
 describe('what a record may be about', () => {
+  it('takes one RVA receipt number per worker and month (BC6)', async () => {
+    await choose({ weatherAbsences: true });
+    const path = 'weather-notice-numbers';
+    expect((await send('POST', path, noticeNumber())).status).toBe(201);
+    const second = await send('POST', path, noticeNumber({ number: 'DEMO-0002' }));
+    expect(await reasonOf(second)).toEqual([409, undefined, 'already-there']);
+    const other = noticeNumber({ month: '2026-11' });
+    expect((await send('POST', path, other)).status).toBe(201);
+    const moved = { ...other, month: '2026-12', version: 1 };
+    expect(await reasonOf(await send('PUT', `${path}/${String(other['id'])}`, moved))).toEqual([
+      409,
+      undefined,
+      'already-there',
+    ]);
+    expect((await send('POST', path, noticeNumber({ workerId: KIM }))).status).toBe(201);
+  });
+
   it('takes the worker’s own engagement with the company, once', async () => {
     await choose({ flexiJobs: true, studentContracts: true });
     const refused = async (over: Fields) => reasonOf(await send('POST', 'flexi-jobs', flexi(over)));

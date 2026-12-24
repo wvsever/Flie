@@ -1178,7 +1178,7 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
       this.db
         .prepare(
           `DELETE FROM audit_events
-           WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request')
+           WHERE resource_type IN ('flexi-job', 'student-contract', 'worker-request', 'weather-notice-number')
              AND resource_id IN (SELECT id FROM sealed_worker_records WHERE worker_id = ?1)`,
         )
         .bind(w),

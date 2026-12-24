@@ -1,8 +1,8 @@
 /**
  * The office's registers about workers: sick-pay certificates (ADR 0141), yearly leave (BC71,
  * ADR 0142), trainings (BC74, ADR 0143), apprentices (BC75, ADR 0144) and, encrypted (ADR 0153),
- * flexi-jobs, student contracts and written requests (BC89 to BC91, ADRs 0154 to 0156). Each is a company choice
- * that is off by default, for administrators only. While it is off nothing is listed, added or
+ * flexi-jobs, student contracts, written requests (BC89 to BC91, ADRs 0154 to 0156) and the RVA's
+ * numbers for bad-weather notices (BC6, ADR 0091). Each is a company choice that is off by default, for administrators only. While it is off nothing is listed, added or
  * changed; a record can still be removed. The browser chooses a record's id, so a repeated request
  * returns the same one, and a change names the version read.
  */
@@ -16,6 +16,11 @@ import { hasPermission } from '../domain/roles';
 import { readSickPayClaim, type SickPayClaim } from '../domain/sick-pay-claims';
 import { readStudentContract, type StudentContract } from '../domain/student-contracts';
 import { readTraining, type Training } from '../domain/trainings';
+import {
+  readWeatherNoticeNumber,
+  sameNotice,
+  type WeatherNoticeNumber,
+} from '../domain/weather-notice-numbers';
 import { readWorkerRequest, type WorkerRequest } from '../domain/worker-requests';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import type { AbsenceRequest, AbsenceRequestStore } from './absence-request-ports';
@@ -57,12 +62,15 @@ export interface Register<F> {
     | 'apprentices'
     | 'flexiJobs'
     | 'studentContracts'
-    | 'workerRequests';
+    | 'workerRequests'
+    | 'weatherAbsences';
   read(body: Body, today: LocalDate): ReadFields<F>;
   /** The workers a record names, and in which field. */
   workers(fields: F): readonly { readonly field: string; readonly ids: readonly string[] }[];
   /** The engagement a record is about: the worker's own, with the company itself. */
   engagement?(fields: F): { readonly workerId: string; readonly engagementId: string };
+  /** Whether two records are about the same thing, where the table itself can't tell. */
+  readonly same?: (a: F, b: F) => boolean;
   /** Whether each reading is audited. */
   readonly audited?: true;
   refuse?(fields: F, choices: CompanyChoiceValues, today: LocalDate): [string, string] | null;
@@ -116,6 +124,13 @@ export const WORKER_REQUEST_REGISTER: Register<WorkerRequest> = {
   workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
   // A request often touches on care or illness.
   audited: true,
+};
+
+export const NOTICE_NUMBER_REGISTER: Register<WeatherNoticeNumber> = {
+  choice: 'weatherAbsences',
+  read: readWeatherNoticeNumber,
+  workers: ({ workerId }) => [{ field: 'workerId', ids: [workerId] }],
+  same: sameNotice,
 };
 
 export interface OfficeRecordDeps<F> extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
@@ -183,6 +198,17 @@ async function checked<F>(
   return ok(read.fields);
 }
 
+/** Whether another record is already about the same thing; read only where a register says so. */
+async function alreadyThere<F>(
+  { same }: Register<F>,
+  deps: OfficeRecordDeps<F>,
+  fields: F,
+  id: string,
+): Promise<boolean> {
+  if (same === undefined) return false;
+  return (await deps.records.list()).some((other) => other.id !== id && same(other, fields));
+}
+
 export async function addOfficeRecord<F extends object>(
   register: Register<F>,
   deps: OfficeRecordDeps<F>,
@@ -206,6 +232,8 @@ export async function addOfficeRecord<F extends object>(
       : fail({ kind: 'conflict', reason: 'mutation-reused' });
   const existing = await deps.records.get(id);
   if (existing !== null) return replay(existing);
+  if (await alreadyThere(register, deps, fields.value, id))
+    return fail({ kind: 'conflict', reason: 'already-there' });
   if ((await deps.records.add(id, fields.value, allowed.value.userId, now(deps))) === 'taken') {
     // Either the same request arrived twice at once, or there is another record for this.
     const stored = await deps.records.get(id);
@@ -235,6 +263,8 @@ export async function updateOfficeRecord<F extends object>(
   const fields = await checked(register, deps, choices, body);
   if (!fields.ok) return fields;
   if (sameFields<F>(existing, fields.value)) return ok(existing);
+  if (await alreadyThere(register, deps, fields.value, id))
+    return fail({ kind: 'conflict', reason: 'already-there' });
   const done = await deps.records.update(
     id,
     fields.value,

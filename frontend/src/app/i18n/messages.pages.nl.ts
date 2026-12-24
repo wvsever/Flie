@@ -7102,6 +7102,14 @@ export const pagesNl: PageMessages = {
   'weatherNotice.weather': 'Weer: {weather}',
   'weatherNotice.owed':
     'Eerst nog inhaalrust te geven, voor werk op: {days}. De overeenkomst kan pas geschorst worden nadat de verschuldigde volledige inhaalrustdagen gegeven zijn (wet van 3 juli 1978, art. 51bis).',
+  'weatherNotice.number': 'Nummer van het RVA-ontvangstbewijs, getypt door het kantoor: {number}',
+  'weatherNotice.noNumber': 'Nummer van het RVA-ontvangstbewijs: niet getypt',
+  'weatherNotice.numberField': 'Nummer van het RVA-ontvangstbewijs, {name}',
+  'weatherNotice.numberHint':
+    'Het unieke nummer op het ontvangstbewijs van de elektronische mededeling (koninklijk besluit van 14 november 2011, art. 2). Flie controleert het niet. Maak het veld leeg en bewaar om het te verwijderen.',
+  'weatherNotice.saveOne': 'Bewaar het nummer van het RVA-ontvangstbewijs van {name}',
+  'weatherNotice.numbersFailed':
+    'Nummers van RVA-ontvangstbewijzen kunnen nu niet getoond of bewaard worden. Ze worden versleuteld bewaard, en deze installatie heeft daar misschien geen sleutel voor.',
   'weatherNotice.missing':
     'Zelf nog toe te voegen: adres en ondernemingsnummer van de werkgever, het rijksregisternummer van de arbeider, de aard van het werk dat bezig was en waarom dit weer het onmogelijk maakte.',
   'weatherNotice.partial':

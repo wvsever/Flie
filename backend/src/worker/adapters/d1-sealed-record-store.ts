@@ -6,9 +6,18 @@ import {
 import { MissingRecordKey, openRecord, type RecordSealer } from '../../application/sealed-records';
 import type { FlexiJob } from '../../domain/flexi-jobs';
 import type { StudentContract } from '../../domain/student-contracts';
+import {
+  noticeNumberKeptFrom,
+  type WeatherNoticeNumber,
+} from '../../domain/weather-notice-numbers';
 import { requestKeptFrom, type WorkerRequest } from '../../domain/worker-requests';
 
-export const SEALED_REGISTERS = ['flexi-job', 'student-contract', 'worker-request'] as const;
+export const SEALED_REGISTERS = [
+  'flexi-job',
+  'student-contract',
+  'worker-request',
+  'weather-notice-number',
+] as const;
 export type SealedRegister = (typeof SEALED_REGISTERS)[number];
 /** What the sealed text is bound to, beside the record's id. */
 const SCOPE = 'sealed_worker_records.sealed';
@@ -189,12 +198,23 @@ export const studentContractStore = (
   new D1SealedRecordStore<StudentContract>(db, key, 'student-contract');
 export const workerRequestStore = (db: D1Database, key: Key): OfficeRecordStore<WorkerRequest> =>
   new D1SealedRecordStore<WorkerRequest>(db, key, 'worker-request', requestKeptFrom);
+export const noticeNumberStore = (
+  db: D1Database,
+  key: Key,
+): OfficeRecordStore<WeatherNoticeNumber> =>
+  new D1SealedRecordStore<WeatherNoticeNumber>(
+    db,
+    key,
+    'weather-notice-number',
+    noticeNumberKeptFrom,
+  );
 
 /** The data export's sections for these registers (ADR 0153). */
 export const EXPORT_SECTIONS: Readonly<Record<SealedRegister, string>> = {
   'flexi-job': 'flexiJobs',
   'student-contract': 'studentContracts',
   'worker-request': 'workerRequests',
+  'weather-notice-number': 'weatherNoticeNumbers',
 };
 
 /**

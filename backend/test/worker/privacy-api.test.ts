@@ -118,6 +118,7 @@ async function fixture(): Promise<void> {
         ['flexi-job', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['student-contract', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
         ['worker-request', null, '2026-12-31'],
+        ['weather-notice-number', null, '2026-12-31'],
       ] as const
     ).map(([register, engagement, keptFrom]) =>
       env.DB.prepare(
@@ -451,6 +452,7 @@ describe('personal data export', () => {
         'worker',
         'workOrders',
         'workerRequests',
+        'weatherNoticeNumbers',
         'workingTimeAgreements',
         'wageCategories',
         'travelDays',

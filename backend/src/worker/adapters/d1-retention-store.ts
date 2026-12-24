@@ -110,6 +110,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'flexi-job': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'student-contract': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'worker-request': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
+  'weather-notice-number': 'SELECT 1 FROM sealed_worker_records r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
   'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
   'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
