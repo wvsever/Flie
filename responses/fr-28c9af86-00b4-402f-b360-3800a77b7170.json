@@ -1,0 +1,87 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T19:14:58Z",
+  "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "requestCommit": "828e154afd734b4a28fa41fe591254148ba7c44e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 15227031778,
+   "processPeakRssBytes": 865529856,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 15227030315,
+   "waitedChildCpuNanoseconds": 2171624000,
+   "waitedChildPeakRssBytes": 865529856
+  },
+  "runAttempt": "1",
+  "runId": "51650751406",
+  "startedAt": "2026-12-24T19:14:41Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1779,
+   "path": "responses/fr-28c9af86-00b4-402f-b360-3800a77b7170/plan.json",
+   "sha256": "723bb9cbb935b1bcf2ca5b8a5924c0e2463b29d5114b3cbb5297e2de2877f8c6"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-28c9af86-00b4-402f-b360-3800a77b7170",
+ "requestSha256": "e3ca2abed5f2c68b8acbd83fa2f6c9c15be19f3dc2f9028e57771d1f6f8836f0",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 0,
+   "REMARKS": 0
+  },
+  "items": [
+   {
+    "currentDigest": "f747f414260300c2006c2ac622a097e26e61f99bd9751bebf47712cefd37d322",
+    "id": "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64",
+    "pinnedDigest": "f747f414260300c2006c2ac622a097e26e61f99bd9751bebf47712cefd37d322",
+    "readinessReasons": [
+     "Opus claude-20261224-lr7g2-z3a: CORRECT with 1 open material finding(s)",
+     "needs an independent blind PASS from Opus on this digest (1 more session, each separate)",
+     "needs an independent blind PASS from Opus on this digest (2 more sessions, each separate) [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable on this digest [policy 1.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-8e6d8c77cdbc87c3a48c9ee8-FINAL_REVIEW-claude-20261224-lr7g2-z3a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-9bf860aa49fa2ce630381584-FINAL_REVIEW-claude-20261224-lr7g2-z3b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "f747f414260300c2006c2ac622a097e26e61f99bd9751bebf47712cefd37d322",
+      "id": "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64"
+     }
+    ],
+    "packageId": "lp-00b5605265493461506e6060",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-46b26be89a86132e869b9891"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-lr7g2-imp",
+ "status": "OK"
+}
