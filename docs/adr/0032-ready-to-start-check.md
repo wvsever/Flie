@@ -180,3 +180,7 @@ An AI reading of two saved RSZ portal pages, `limosa-client-report-before-you-st
 ## Note, 7 December 2026: prior notice and coordinator gaps from BC23
 
 Accepted by the agent on 7 December 2026 with the [ADR 0046 amendment of 7 December 2026](0046-site-coordination.md#amendment-figures-from-the-plan-and-the-chain-and-gaps-in-the-ready-to-start-check-7-december-2026), which owns the detail. The check's read also returns the planned sites' prior notice and coordination facts, within the same scope and without the notice's reference, the coordinator's company or a linked person, and the check adds two site gaps: a prior notice that the site page's advice says appears to be needed, and a coordinator that appears to be needed, with none recorded, on a site whose recorded start is that day or earlier, or not recorded. Advice in the office's records only; nothing is blocked.
+
+## Note, 23 December 2026: direct subcontractors in Flanders
+
+While the company's choice is on, `GET /ready-check` also returns `chainChecks` to administrators, and the check adds one open question per direct subcontractor with no day recorded for its statement or documents. The [ADR 0031 amendment](0031-subcontractor-dossier.md#amendment-23-december-2026-the-flemish-chain-check-as-a-company-choice) owns the detail; the owner accepted it.

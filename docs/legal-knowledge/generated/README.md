@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1382. Passage ranges: 168371.
+Sources: 1384. Passage ranges: 168630.
 
 ## Extraction status
 
-- EXTRACTED: 1351
+- EXTRACTED: 1353
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -35,7 +35,7 @@ Sources: 1382. Passage ranges: 168371.
 - [KBO registration of working partners and helpers (P0)](topics/reg-96ac678f-1845-4ae9-9916-89baa3ad985f.md) (0 explicitly linked sources)
 - [Construction Products Regulation (EU) 2024/3110 (P1)](topics/reg-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.md) (2 explicitly linked sources)
 - [Electrical installations: AREI / RGIE (P1)](topics/reg-36746b90-b0ee-4a77-aa2a-efbe3ec886d7.md) (2 explicitly linked sources)
-- [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (4 explicitly linked sources)
+- [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (5 explicitly linked sources)
 - [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (4 explicitly linked sources)
 - [Flanders: soil movement (grondverzet) (P1)](topics/reg-1cc2f949-a294-424f-92f2-1da01744e317.md) (2 explicitly linked sources)
 - [Flanders: soil investigation and remediation duties (P2)](topics/reg-13bb05c1-4dc9-4261-abea-04c747b06c05.md) (0 explicitly linked sources)
@@ -485,6 +485,7 @@ Sources: 1382. Passage ranges: 168371.
 | [Royal decree of 16 December 1971 setting the works and acts exempt from the cooperation of an architect, from the building permit or from the binding advice of the delegated official, Justel page (title and amendment list only; repealed for Brussels by the decree of 29 June 1992 and for Flanders by the decree of 23 May 2003)](sources/architect-exemption-royal-decree-1971-12-16.md) | VERIFIED | EXTRACTED | 7 |
 | [Act of 20 February 1939 on the protection of the title and profession of architect](sources/architect-profession-act-1939-02-20.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 20 July 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 3 chapter 7.1)](sources/arei-amendment-royal-decree-2026-07-20.md) | VERIFIED | EXTRACTED | 47 |
+| [Royal decree of 20 July 2026 amending Book 3 chapter 7.1 of the electrical installations rules (AREI), Dutch and French, as published in the Belgian Official Gazette of 10 August 2026 with the tables that Justel leaves out (excerpt: PDF pages 13 to 26 of a copy of the issue hosted by Unia)](sources/arei-amendment-royal-decree-2026-07-20-gazette.md) | SECONDARY_SOURCE | EXTRACTED | 64 |
 | [Royal decree of 13 August 2026 amending the royal decree of 8 September 2019 on electrical installations (AREI, Book 1 parts 4 and 6)](sources/arei-amendment-royal-decree-2026-08-13.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 19 December 2025 amending the Codex on well-being at work with regard to asbestos](sources/asbestos-codex-amendment-royal-decree-2025-12-19.md) | VERIFIED | EXTRACTED | 113 |
 | [Royal decree of 11 May 2007 implementing chapter VI of title IV of the Programme Act (I) of 27 December 2006 establishing the Asbestos Fund, Justel consolidated text](sources/asbestos-fund-royal-decree-2007-05-11.md) | VERIFIED | EXTRACTED | 59 |
@@ -504,6 +505,7 @@ Sources: 1382. Passage ranges: 168371.
 | [Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136](sources/be-2016206136-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
 | [Flemish decree of 17 February 2017 amending the Energiedecreet concerning energy performance of buildings, NUMAC 2017011332](sources/be-2017011332-gazette-article.md) | VERIFIED | EXTRACTED | 42 |
 | [Flemish decree of 10 November 2023 amending the Energiedecreet concerning network management, energy efficiency and environmentally friendly energy production, NUMAC 2023047706](sources/be-2023047706-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
+| [Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)](sources/be-2024009613-gazette-article.md) | VERIFIED | EXTRACTED | 195 |
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree of 21 October 1971 implementing the Breyne Act of 9 July 1971, consolidated](sources/breyne-royal-decree-1971.md) | VERIFIED | EXTRACTED | 15 |

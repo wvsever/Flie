@@ -6,6 +6,7 @@ import {
 } from '@angular/common/http/testing';
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { PaymentDrafts } from '../shared/payment-draft';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { CounterpartyPaymentsPage } from './counterparty-payments';
@@ -28,6 +29,7 @@ const ENTRY: PaymentEntry = {
   paidOn: '2026-12-10',
   amountCents: 125_050,
   invoiceReference: '=SYNTH-1',
+  withheld: null,
   check: {
     id: 'c1',
     checkedAt: '2026-12-10T09:00:00.000Z',
@@ -72,6 +74,19 @@ describe('payment rules (BC3, ADR 0053 amendment)', () => {
     expect(lines[2]).toContain('"1250.50","\'=SYNTH-1","corrected","1"');
     expect(lines[2]).toContain('"no-obligation","2026-12-10T09:00:00.000Z","SYNTH-CHECK-1"');
     expect(lines.join()).not.toContain('Alex Admin');
+  });
+
+  it('ends each CSV line with the amounts withheld, empty when none were recorded', () => {
+    const withheld = { rszCents: 35_000, taxCents: 0, rsvzCents: 5 };
+    const [header, first, second] = paymentsCsv(
+      [{ ...ENTRY, withheld }, CORRECTION],
+      'Synthetic',
+    ).split('\r\n');
+    expect(header).toContain('"entryId","withheldRszEur","withheldTaxEur","withheldRsvzEur"');
+    expect([first, second].filter((line) => line?.endsWith('"350.00","0.00","0.05"'))).toHaveLength(
+      1,
+    );
+    expect([first, second].filter((line) => line?.endsWith('"","",""'))).toHaveLength(1);
   });
 });
 
@@ -180,6 +195,28 @@ describe('CounterpartyPaymentsPage', () => {
     expect(text()).toContain('Payment saved.');
   });
 
+  it('sends the amounts withheld: an empty one beside others is 0, an unreadable one blocks', async () => {
+    const save = [...root.querySelectorAll('button')].find((b) =>
+      b.textContent.includes('Save the payment'),
+    );
+    await type('#paid-amount', '650');
+    await type('#withheld-rsz', 'abc');
+    expect(save?.disabled).toBe(true);
+    await type('#withheld-rsz', '350');
+    const request = await submit();
+    const withheld = { rszCents: 35_000, taxCents: 0, rsvzCents: 0 };
+    expect(request.request.body).toMatchObject({ withheld });
+    request.flush({ entry: ENTRY, replayed: false });
+    await settle(fixture);
+    http
+      .expectOne(`${PATH}?companyNumber=${ROOFER}`)
+      .flush({ ...LISTING, entries: [{ ...ENTRY, withheld }] });
+    await settle(fixture);
+    expect(text()).toContain('Withheld: Social debts (RSZ): €350.00');
+    await press('Correct');
+    expect(root.querySelector<HTMLInputElement>('#withheld-rsz')?.value).toBe('350.00');
+  });
+
   it('corrects a payment to not made, and says so when it changed meanwhile', async () => {
     await press('Correct');
     expect(root.querySelector<HTMLInputElement>('#paid-amount')?.value).toBe('1250.50');
@@ -222,5 +259,39 @@ describe('CounterpartyPaymentsPage', () => {
     await settle(fixture);
     expect(text()).toContain('1 payments deleted.');
     expect(text()).toContain('No payments recorded for this company.');
+  });
+});
+
+describe('CounterpartyPaymentsPage opened from Before a payment', () => {
+  it.each([
+    [ROOFER, '650.00', '350.00'],
+    ['0102030439', '', ''],
+  ])('fills in the confirmed payment only for its own company: %s', async (number, paid, rsz) => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const drafts = TestBed.inject(PaymentDrafts);
+    drafts.put({
+      companyNumber: number,
+      paidOn: '2026-12-10',
+      amountCents: 65_000,
+      invoiceReference: 'SYNTH-2',
+      withheld: { rszCents: 35_000, taxCents: 0, rsvzCents: 0 },
+    });
+    const fixture = TestBed.createComponent(CounterpartyPaymentsPage);
+    fixture.componentRef.setInput('number', ROOFER);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/withholding-checks').flush(CHECKS);
+    http.expectOne('/api/v1/counterparty-payments').flush({ ...LISTING, entries: [] });
+    await settle(fixture);
+    http.expectOne(`/api/v1/counterparty-payments?companyNumber=${ROOFER}`).flush(LISTING);
+    await settle(fixture);
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector<HTMLInputElement>('#paid-amount')?.value).toBe(paid);
+    expect(root.querySelector<HTMLInputElement>('#withheld-rsz')?.value).toBe(rsz);
+    expect(drafts.take()).toBeNull();
+    http.verify();
+    fixture.destroy();
   });
 });

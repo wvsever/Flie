@@ -14,6 +14,7 @@ import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { localToday } from '../shared/today';
 import {
+  REGIONAL_PAGES,
   TRANSPORT_CATEGORIES,
   VEHICLE_PAPER_KINDS,
   paperState,
@@ -197,6 +198,14 @@ export function paperName(i18n: I18n, paper: Pick<VehiclePaper, 'kind' | 'catego
             <p class="muted small">{{ i18n.t('vehiclePapers.categoryHint') }}</p>
             <p class="muted small" data-on-board>{{ i18n.t('vehiclePapers.onBoardHint') }}</p>
           }
+          <p class="small" data-regional-pages>
+            {{ i18n.t('vehiclePapers.regionalPages') }}
+            @for (page of regionalPages[kind()]; track page.region; let last = $last) {
+              <a [href]="page.url" rel="noopener noreferrer" target="_blank">{{
+                i18n.t(regionKey(page.region))
+              }}</a>{{ last ? '' : ' · ' }}
+            }
+          </p>
           <div class="row-actions">
             <button
               type="submit"
@@ -237,6 +246,9 @@ export class VehiclePapers {
   readonly saved = output();
   protected readonly kinds = VEHICLE_PAPER_KINDS;
   protected readonly categories = TRANSPORT_CATEGORIES;
+  protected readonly regionalPages = REGIONAL_PAGES;
+  protected readonly regionKey = (region: 'flanders' | 'brussels' | 'wallonia'): MessageKey =>
+    `region.${region}`;
   protected readonly kind = signal<VehiclePaperKind>('inspection-certificate');
   protected readonly validUntil = signal('');
   protected readonly reference = signal('');

@@ -13,6 +13,7 @@ import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
 import { I18n } from '../i18n/i18n.service';
 import { formatEuro } from '../shared/expense-receipts';
+import { PaymentDrafts, type WithheldAmounts } from '../shared/payment-draft';
 import { amountText, parseAmountCents } from '../shared/quotations';
 import { localToday } from '../shared/today';
 import { formatCompanyNumber } from './chain';
@@ -32,6 +33,12 @@ import {
   type CheckOutcome,
   type WithholdingListing,
 } from './withholding-check-rules';
+
+/** The three debts the official service can show, in the order of the proposal. */
+const DEBTS = ['rsz', 'tax', 'rsvz'] as const;
+type Debt = (typeof DEBTS)[number];
+type DebtTexts = Readonly<Record<Debt, string>>;
+const NO_TEXTS: DebtTexts = { rsz: '', tax: '', rsvz: '' };
 
 /** Refusals the server explains; its check is the one that counts. */
 const REFUSALS: Readonly<Record<string, MessageKey>> = {
@@ -66,6 +73,14 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
     .payment p {
       margin: 0;
       overflow-wrap: anywhere;
+    }
+    fieldset {
+      display: grid;
+      gap: 0.5rem;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
     }
     .company-field {
       flex: 2 1 16rem;
@@ -165,6 +180,28 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
               />
             </div>
           </div>
+          <fieldset [attr.aria-describedby]="'paid-withheld-hint'">
+            <legend class="field-label">{{ i18n.t('payments.withheldTitle') }}</legend>
+            <span id="paid-withheld-hint" class="muted small">{{
+              i18n.t('payments.withheldHint')
+            }}</span>
+            <div class="form-row">
+              @for (debt of debts; track debt) {
+                <div class="field grow">
+                  <label class="field-label" [for]="'withheld-' + debt">{{
+                    i18n.t(debtKey(debt))
+                  }}</label>
+                  <input
+                    [id]="'withheld-' + debt"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    [value]="withheld()[debt]"
+                    (input)="setWithheld(debt, $any($event.target).value)"
+                  />
+                </div>
+              }
+            </div>
+          </fieldset>
           <div class="actions">
             <button type="submit" class="btn btn-primary" [disabled]="busy() || !complete()">
               {{ busy() ? i18n.t('common.saving') : i18n.t('payments.save') }}
@@ -200,6 +237,9 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                     · {{ i18n.t('payments.invoiceShown', { reference }) }}
                   }
                 </p>
+                @if (payment.current.withheld; as amounts) {
+                  <p class="small" data-withheld>{{ withheldText(amounts) }}</p>
+                }
                 @if (payment.current.amountCents > 0) {
                   @for (finding of findings(payment.current); track finding.kind) {
                     <p class="small" [attr.data-finding]="finding.kind">
@@ -288,6 +328,8 @@ export class CounterpartyPaymentsPage implements OnInit {
   protected readonly i18n = inject(I18n);
   private readonly api = inject(Api);
   private readonly company = inject(CompanyProfile);
+  private readonly drafts = inject(PaymentDrafts);
+  protected readonly debts = DEBTS;
   /** A company to choose, from a link. */
   readonly number = input<string | undefined>(undefined);
 
@@ -299,6 +341,7 @@ export class CounterpartyPaymentsPage implements OnInit {
   protected readonly paidOn = signal('');
   protected readonly amount = signal('');
   protected readonly invoice = signal('');
+  protected readonly withheld = signal<DebtTexts>(NO_TEXTS);
   /** The entry the form corrects; null when it records a new payment. */
   protected readonly correcting = signal<PaymentEntry | null>(null);
   protected readonly busy = signal(false);
@@ -333,6 +376,20 @@ export class CounterpartyPaymentsPage implements OnInit {
     () => this.options().find((option) => option.companyNumber === this.companyNumber()) ?? null,
   );
   private readonly cents = computed(() => parseAmountCents(this.amount()));
+  /**
+   * The typed amounts; null when all three are empty, or for a payment that was not made, and
+   * undefined when one can't be read. An empty one beside others counts as 0.
+   */
+  private readonly withheldAmounts = computed((): WithheldAmounts | null | undefined => {
+    const texts = this.withheld();
+    if (this.cents() === 0 || DEBTS.every((debt) => texts[debt].trim() === '')) return null;
+    const [rszCents, taxCents, rsvzCents] = DEBTS.map((debt) =>
+      texts[debt].trim() === '' ? 0 : parseAmountCents(texts[debt]),
+    );
+    return rszCents == null || taxCents == null || rsvzCents == null
+      ? undefined
+      : { rszCents, taxCents, rsvzCents };
+  });
   protected readonly complete = computed(() => {
     const cents = this.cents();
     return (
@@ -340,6 +397,7 @@ export class CounterpartyPaymentsPage implements OnInit {
       isDay(this.paidOn()) &&
       this.paidOn() <= this.today() &&
       cents !== null &&
+      this.withheldAmounts() !== undefined &&
       (cents > 0 || this.correcting() !== null)
     );
   });
@@ -360,6 +418,13 @@ export class CounterpartyPaymentsPage implements OnInit {
       const asked = readCompanyNumber(this.number() ?? '');
       if (asked !== null && this.options().some((option) => option.companyNumber === asked))
         await this.choose(asked);
+      // Amounts confirmed on Before a payment, once and only for the company they belong to.
+      const draft = this.drafts.take();
+      if (draft === null || draft.companyNumber !== this.companyNumber()) return;
+      this.paidOn.set(draft.paidOn);
+      this.amount.set(amountText(draft.amountCents));
+      this.invoice.set(draft.invoiceReference);
+      this.fillWithheld(draft.withheld);
     } catch (error: unknown) {
       this.error.set(this.failure(error));
     }
@@ -396,6 +461,7 @@ export class CounterpartyPaymentsPage implements OnInit {
     this.paidOn.set(current.paidOn);
     this.amount.set(amountText(current.amountCents));
     this.invoice.set(current.invoiceReference ?? '');
+    this.fillWithheld(current.withheld);
     this.message.set(null);
     document.getElementById('paid-amount')?.focus();
   }
@@ -406,6 +472,7 @@ export class CounterpartyPaymentsPage implements OnInit {
     this.paidOn.set(this.today());
     this.amount.set('');
     this.invoice.set('');
+    this.withheld.set(NO_TEXTS);
   }
 
   protected async record(event: Event): Promise<void> {
@@ -421,6 +488,7 @@ export class CounterpartyPaymentsPage implements OnInit {
         paidOn: this.paidOn(),
         amountCents: this.cents(),
         invoiceReference: this.invoice(),
+        withheld: this.withheldAmounts(),
         corrects:
           correcting === null
             ? null
@@ -489,6 +557,41 @@ export class CounterpartyPaymentsPage implements OnInit {
     if (error.reason === 'stale-version') return this.i18n.t('payments.changed');
     const refusal = REFUSALS[`${error.field ?? ''}:${error.reason ?? ''}`];
     return this.i18n.t(refusal ?? error.messageKey());
+  }
+
+  protected debtKey(debt: Debt): MessageKey {
+    return `withholdingProposal.regime.${debt}`;
+  }
+
+  protected setWithheld(debt: Debt, text: string): void {
+    this.withheld.update((texts) => ({ ...texts, [debt]: text }));
+  }
+
+  private fillWithheld(amounts: WithheldAmounts | null): void {
+    this.withheld.set(
+      amounts === null
+        ? NO_TEXTS
+        : {
+            rsz: amountText(amounts.rszCents),
+            tax: amountText(amounts.taxCents),
+            rsvz: amountText(amounts.rsvzCents),
+          },
+    );
+  }
+
+  /** The debts something was withheld for, or that nothing was. */
+  protected withheldText(amounts: WithheldAmounts): string {
+    const parts = DEBTS.map((debt) => ({ debt, cents: amounts[`${debt}Cents`] }))
+      .filter(({ cents }) => cents > 0)
+      .map(({ debt, cents }) =>
+        this.i18n.t('payments.withheldPart', {
+          name: this.i18n.t(this.debtKey(debt)),
+          amount: formatEuro(cents, this.i18n.locale()),
+        }),
+      );
+    return parts.length === 0
+      ? this.i18n.t('payments.withheldNone')
+      : this.i18n.t('payments.withheldShown', { parts: parts.join(' · ') });
   }
 
   protected chosenLabel(): string {

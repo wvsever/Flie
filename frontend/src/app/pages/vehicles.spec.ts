@@ -130,12 +130,19 @@ describe('Vehicles', () => {
     expect(root.textContent).toContain('Papers: inspection certificate ended on');
     expect(root.textContent).toContain('Inspection certificate SYNTH-CERT-0001, until');
     expect(root.querySelector('[data-on-board]')).toBeNull();
+    // Each region's official page on the chosen paper (ADR 0049 amendment of 23 December 2026).
+    const pages = (): (string | null)[] =>
+      [...root.querySelectorAll('[data-regional-pages] a')].map((a) => a.getAttribute('href'));
+    const inspection = pages();
+    expect(inspection).toHaveLength(3);
     type('#paper-kind-v1', 'exceptional-transport');
     await settle(fixture);
     // The Walloon on-board line, as help text only (ADR 0049 amendment of 7 December 2026).
     expect(root.querySelector('[data-on-board]')?.textContent).toContain(
       'Walloon decree of 4 April 2019, art. 8, § 2',
     );
+    expect(pages()).toHaveLength(3);
+    expect(pages().some((url) => inspection.includes(url))).toBe(false);
     type('#paper-until-v1', '2027-04-05');
     type('#paper-category-v1', '3');
     await settle(fixture);

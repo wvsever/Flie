@@ -1532,6 +1532,17 @@ def persist_bulk_request(remote_name, branch, parent, request_id, raw, message_p
     return commit
 
 
+def request_bulk_continuation(plan):
+    """Ask the workflow for one more bulk run while eligible reviews remain.
+
+    Only called after progress: an admitted batch, an unanswered request that this run's sweep answers, or a new main.
+    The follow-up plans again from scratch, so a chain ends as soon as nothing more can be admitted.
+    """
+    if (plan.get("deferredSubmissions") or plan.get("overlappingSubmissions")) and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write("bulk_more=1\n")
+
+
 def cmd_bulk_plan(args):
     """Persist one ordinary publish.prepare request before the publication sweep.
 
@@ -1549,6 +1560,7 @@ def cmd_bulk_plan(args):
     main = git("rev-parse", main_ref).strip()
     if main != git("rev-parse", "HEAD").strip():
         step_summary("Bulk publication admission", {"trigger": "MAIN_ADVANCED"})
+        request_bulk_continuation({"deferredSubmissions": ["not planned"]})
         return 0
     ex = executor(args)
     ex.store.refresh()
@@ -1560,6 +1572,7 @@ def cmd_bulk_plan(args):
         if any(path.rsplit("/", 1)[1][:-5] not in answered
                for path, _ in request_entries(tip)):
             step_summary("Bulk publication admission", {"trigger": "UNANSWERED_BULK_REQUEST"})
+            request_bulk_continuation({"deferredSubmissions": ["not planned"]})
             return 0
     markerless = sorted(health.valid_ids(ex.store.names("submissions"))
                         - health.valid_ids(ex.store.names("publications")))
@@ -1599,6 +1612,7 @@ def cmd_bulk_plan(args):
     commit = persist_bulk_request(args.remote, branch, tip or main, request_id, raw)
     plan.update(requestId=request_id, requestCommit=commit, durableRequest=True)
     step_summary("Bulk publication admission", plan)
+    request_bulk_continuation(plan)
     return 0
 
 
