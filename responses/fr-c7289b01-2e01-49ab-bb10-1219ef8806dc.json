@@ -1,0 +1,116 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:50:24Z",
+  "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "requestCommit": "975888cfaa7d2c4d64cd1900c97861671c32215c",
+  "resourceUsage": {
+   "processCpuNanoseconds": 128910196,
+   "processPeakRssBytes": 850481152,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 128910437,
+   "waitedChildCpuNanoseconds": 3924000,
+   "waitedChildPeakRssBytes": 850481152
+  },
+  "runAttempt": "1",
+  "runId": "51618355698",
+  "startedAt": "2026-12-24T15:50:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-c7289b01-2e01-49ab-bb10-1219ef8806dc",
+ "requestSha256": "c3a6000b57372e92d30a49d57c6743e795c38dcec42a69ef8801382344de45b9",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8d0efa14861578541012aa23e9dde1e1cbb93ac62c28f0ff9597bc38f1489365",
+   "digestVersion": "2",
+   "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "mainCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "propositionDigests": {
+    "lk-db736c56-3905-4760-ae71-413eda225edd": "c2f3d72e2b34f78565b20400762e7e6bd54deb23a0f9b359eabca8661fd7f78e"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "536ee029a1fe78f26ab09d9b540675d3a48ec367c4dad9e21664c2016e54d0ba",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1dde4e8ceb80dc679fac784a09dd3f955e880f9f52150e619bc45983dea028d5"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "6a10c552bb79e950906fca2ad6ed7ebc6512070620f75dd5bde5de01820be0b4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6a10c552bb79; this record has c2f3d72e2b34",
+      "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c2f3d72e2b34f78565b20400762e7e6bd54deb23a0f9b359eabca8661fd7f78e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eafafcd57f1d64287f5463ef",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eafafcd57f1d64287f5463ef",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8c09f0add4ebabaaf3d0438d",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8c09f0add4ebabaaf3d0438d",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-200fc8e16e24fda813b5f2de",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
