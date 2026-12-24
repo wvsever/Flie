@@ -1,0 +1,884 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T03:15:29Z",
+  "executorCommit": "7c92ce6b4e06196b4b61c3fdfe7051285bd480de",
+  "requestCommit": "a9948307090a1b46572b24ea2b3f287ee82d5a69",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1358062109,
+   "processPeakRssBytes": 780988416,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1358062056,
+   "waitedChildCpuNanoseconds": 1325396000,
+   "waitedChildPeakRssBytes": 780988416
+  },
+  "runAttempt": "1",
+  "runId": "51498569687",
+  "startedAt": "2026-12-24T03:15:26Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-55ecf2ab-b48e-47ae-a8ae-bcbbeeb8b6c8",
+ "requestSha256": "eac1a373ab7369feb5c8235a835ed651ae09137a93d1bd047c3204924819074f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3659e3de80750616f144695a59566c835b8fec5f8b7d2af207c550a088e4b491",
+   "digestVersion": "2",
+   "executorCommit": "7c92ce6b4e06196b4b61c3fdfe7051285bd480de",
+   "mainCommit": "7c92ce6b4e06196b4b61c3fdfe7051285bd480de",
+   "propositionDigests": {
+    "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01": "d2095608d51b299e6154ba945edc484b595f851f7861ee5dab949acc7067052f",
+    "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005": "1236d8b00c39f4f977fdf5d818f1f8f9b5f70a1b2f1880c51d003ea1a9667ef4",
+    "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007": "b7e13a6256718ce8ea13d042ced458663fef023dbbc31f564646fa5388e830d8",
+    "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003": "e4756170923d69b3b99cc240bac790ba4fffb67f5d281adbbc44b0852425b5ee"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "57e8362544c35c978f5956ff3d363669ae5225123ec76f480be2b346dd53f0ca",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "e92812142b10a932e4f15e7b7c17f15524dfa16b48ed02f4a3d7ed2cfd291273"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "88e701ab985c2233a6161f94293efd6b026bc66570a4c78c6092d549852ffc97",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 88e701ab985c; this record has d2095608d51b",
+      "propositionId": "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d2095608d51b299e6154ba945edc484b595f851f7861ee5dab949acc7067052f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-44e2d2a9c1eaae77395a4073",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-9c31354c79407ae58bee5cbb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b900341a13885d6cf72fabab",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b900341a13885d6cf72fabab",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b900341a13885d6cf72fabab",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-53e01651b0dcb38d30a1e185",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-44e2d2a9c1eaae77395a4073",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-44e2d2a9c1eaae77395a4073",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-b18c6179fe6bcc6cecd89fe6",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-8c8d8f6790acb369c67243e9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-8c8d8f6790acb369c67243e9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-8c8d8f6790acb369c67243e9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-44e2d2a9c1eaae77395a4073",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-6f6e358da9727b6542d06099",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-4c42de263b20eef7e80a0c15",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d50b9d56f17683a292cd50cf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-d50b9d56f17683a292cd50cf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-d50b9d56f17683a292cd50cf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-d50b9d56f17683a292cd50cf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-07313550e030a766dcf15d21",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+    "valid": true
+   },
+   {
+    "currentDigest": "8123b01bc148af98abf479debba76a324f7a0e7b2a4b3ff0d35f487551987018",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8123b01bc148; this record has 1236d8b00c39",
+      "propositionId": "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1236d8b00c39f4f977fdf5d818f1f8f9b5f70a1b2f1880c51d003ea1a9667ef4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b6516009617b218514f78b9a",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-eaa4f3e5c048ef61db54fb1c",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d445853fecedb4d36358a8b3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d445853fecedb4d36358a8b3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-06e14e157108e240e7387bd8",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-06e14e157108e240e7387bd8",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-5c2c7843493d81204bde08b6",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-3ea3848bfd46c583fe14ae28",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-d5b0479adce21af9418bb085",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-ba1646247e866b97c7381d0d",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+    "valid": true
+   },
+   {
+    "currentDigest": "1854553cae4c1c13e9f71c6b2c46e675f3088e5b908ea50cb6bff1ecedb95be5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1854553cae4c; this record has b7e13a625671",
+      "propositionId": "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b7e13a6256718ce8ea13d042ced458663fef023dbbc31f564646fa5388e830d8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-049ebe81938ca8b78a3398aa",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5037a783b310e8cc0e78f73a",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2cf6e18a7d42caaa88f745d5",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2cf6e18a7d42caaa88f745d5",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2cf6e18a7d42caaa88f745d5",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2cf6e18a7d42caaa88f745d5",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-049ebe81938ca8b78a3398aa",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-d6d594c922620a5b29238f4c",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-049ebe81938ca8b78a3398aa",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-d6d594c922620a5b29238f4c",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-8d96c1641e3841350bc57929",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-09a4cf69ec9516bcb5d89211",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-09a4cf69ec9516bcb5d89211",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-09a4cf69ec9516bcb5d89211",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-09a4cf69ec9516bcb5d89211",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-09a4cf69ec9516bcb5d89211",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-6569e28506651d81ff2aa429",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-37b581470751bfb978f8e885",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-bc58449cd239f4a6ffd73dcd",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-75afb259de943532efa038d0",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-75afb259de943532efa038d0",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-75afb259de943532efa038d0",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-75afb259de943532efa038d0",
+      "sourceId": "tachograph-royal-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e36",
+      "passageId": "p-71b967d8dfaff042ea5d87b4",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e37",
+      "passageId": "p-71b967d8dfaff042ea5d87b4",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e38",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e39",
+      "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e40",
+      "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e41",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e42",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e43",
+      "passageId": "p-fcce1177c6d43776cb12719f",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e44",
+      "passageId": "p-fcce1177c6d43776cb12719f",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e45",
+      "passageId": "p-049ebe81938ca8b78a3398aa",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e46",
+      "passageId": "p-764b4abe0dc0a3a746db2e0b",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e47",
+      "passageId": "p-049ebe81938ca8b78a3398aa",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e48",
+      "passageId": "p-049ebe81938ca8b78a3398aa",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+    "valid": true
+   },
+   {
+    "currentDigest": "94a29c2e5dea38d762801951d0991301d75c4b2dda4b0eed6f7f5a4b1a08c958",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 94a29c2e5dea; this record has e4756170923d",
+      "propositionId": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e4756170923d69b3b99cc240bac790ba4fffb67f5d281adbbc44b0852425b5ee",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8d19caa3ae5911eeec2c972f",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-483fc1b4e70cb7186dd01e09",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-3ba029f5fd98afc8ee61667b",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-91ef9306fc5b68509d78631d",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-91ef9306fc5b68509d78631d",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-964aff1263e691484fb53cf3",
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-764b4abe0dc0a3a746db2e0b",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-b29-im5",
+ "status": "OK"
+}
