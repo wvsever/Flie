@@ -1,0 +1,146 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T23:09:42Z",
+  "executorCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+  "requestCommit": "22cbb6d96ce109ba56042cb816d68c734fa80d91",
+  "resourceUsage": {
+   "processCpuNanoseconds": 49153355,
+   "processPeakRssBytes": 878960640,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 49153550,
+   "waitedChildCpuNanoseconds": 3149000,
+   "waitedChildPeakRssBytes": 878960640
+  },
+  "runAttempt": "1",
+  "runId": "51683715167",
+  "startedAt": "2026-12-24T23:09:42Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-93d06141-223d-46f3-b3ee-17b877889c39",
+ "requestSha256": "0a49cbaa98cd7868287fc607d1bddead89a62de3fcc0119cdb985f868b44f895",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "4ac4bf3254089501dcd46ac9d21b4b3d951715ef66e10a8c07f1999783870ffe",
+   "digestVersion": "2",
+   "executorCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+   "mainCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+   "propositionDigests": {
+    "lk-3b55890d-21e2-4d93-9178-207fb56cc615": "4cecf488faad52b8da3e515e1ce91d9d593b4bd3574678d33f8f48c840277030",
+    "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+    "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a": "9a5e87ecfcd2533260fad27bde956e60126601012718a409098691269c7960a3"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "cc257ca0207097236f9afedce703ddcf7442a46bd8f940ee983d641594aac079",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against ea13c6262a79; main is 3fe631970ceb",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "120c40b88827a30601d9510bf12212cff7567ca07779cacb81fd47a09a82c5fb",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is 120c40b88827a30601d9510bf12212cff7567ca07779cacb81fd47a09a82c5fb and outputSha256 is b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4 (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes 120c40b88827 -> b90da4f63477",
+      "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+    "evidence": [],
+    "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+    "valid": true
+   },
+   {
+    "currentDigest": "ca3e31be8776e99bfacfee25295268dce868552af2b9b2c5fbe46d689fb37369",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is ca3e31be8776e99bfacfee25295268dce868552af2b9b2c5fbe46d689fb37369 and outputSha256 is d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7 (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes ca3e31be8776 -> d1c67e52d436",
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+    "evidence": [],
+    "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [
+     {
+      "action": "a new record needs no history chain",
+      "check": "history",
+      "code": "NEW_RECORD",
+      "message": "main holds no record with this id",
+      "propositionId": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9a5e87ecfcd2533260fad27bde956e60126601012718a409098691269c7960a3",
+    "evidence": [],
+    "propositionId": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [
+     {
+      "action": "a new record needs no history chain",
+      "check": "history",
+      "code": "NEW_RECORD",
+      "message": "main holds no record with this id",
+      "propositionId": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4cecf488faad52b8da3e515e1ce91d9d593b4bd3574678d33f8f48c840277030",
+    "evidence": [],
+    "propositionId": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "IMPROVEMENT_CHAIN_REQUIRED": 2,
+    "NEW_RECORD": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 2
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
