@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1411. Passage ranges: 174260.
+Sources: 1415. Passage ranges: 174393.
 
 ## Extraction status
 
-- EXTRACTED: 1380
+- EXTRACTED: 1384
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -754,6 +754,7 @@ Sources: 1411. Passage ranges: 174260.
 | [Flemish decree of 18 July 2003 on integral water policy, coordinated on 15 June 2018 (codified decree, ratified by the decree of 30 November 2018, Gazette 18 December 2018, numac 201815130, in force 1 January 2019), Codex text](sources/flemish-integral-water-policy-decree-2018-codified.md) | VERIFIED | EXTRACTED | 566 |
 | [Flemish decree of 14 March 2008 on underground cables and pipes (KLIP decree) (Codex Vlaanderen open data)](sources/flemish-klip-decree-2008.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 20 March 2009 implementing the KLIP decree of 14 March 2008, registration rules (Codex Vlaanderen open data)](sources/flemish-klip-government-decree-2009.md) | VERIFIED | EXTRACTED | 15 |
+| [Flemish decree of 19 July 1973 on the use of languages between employers and employees and in company documents required by law, Codex document 1000236, annotated: arts. 1 to 16](sources/flemish-language-decree-1973-07-19.md) | VERIFIED | EXTRACTED | 37 |
 | [Flemish government decree of 6 September 2019 amending various provisions of the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-amendment-decree-2019-09-06.md) | VERIFIED | EXTRACTED | 10 |
 | [Flemish government decree of 22 September 2023 amending the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-amendment-decree-2023-09-22.md) | VERIFIED | EXTRACTED | 11 |
 | [Flemish government decree of 26 April 2024 amending the decree of 26 February 2016 on low-emission zones (Codex Vlaanderen open data)](sources/flemish-lez-amendment-decree-2024-04-26.md) | VERIFIED | EXTRACTED | 5 |
@@ -1242,6 +1243,7 @@ Sources: 1411. Passage ranges: 174260.
 | [Road Traffic Act of 16 March 1968, consolidated](sources/road-traffic-act-1968.md) | VERIFIED | EXTRACTED | 224 |
 | [Ministerial decree of 7 May 1999 on signalling works and obstacles on the public road, consolidated](sources/road-works-signalling-ministerial-decree-1999.md) | VERIFIED | EXTRACTED | 39 |
 | [Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays)](sources/royal-decree-1974-04-18.md) | VERIFIED | EXTRACTED | 31 |
+| [Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays), new copy with readable characters](sources/royal-decree-1974-04-18-recopy-2026-12.md) | VERIFIED | EXTRACTED | 31 |
 | [Royal decree of 25 January 2001 on temporary or mobile construction sites, consolidated to amendments published by 14 April 2023 (prior notice, arts. 44 to 47)](sources/royal-decree-2001-01-25.md) | VERIFIED | EXTRACTED | 251 |
 | [Royal decree of 27 December 2007 executing art. 53 of the recovery code and arts. 12, 30bis and 30ter of the Act of 27 June 1969 (title since 2020), consolidated](sources/royal-decree-2007-12-27.md) | VERIFIED | EXTRACTED | 81 |
 | [Belgian Official Gazette of 31 December 2007, fourth edition, with the royal decree of 27 December 2007 as first published](sources/royal-decree-2007-12-27-gazette.md) | VERIFIED | EXTRACTED | 239 |
@@ -1250,6 +1252,7 @@ Sources: 1411. Passage ranges: 174260.
 | [Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel consolidated text](sources/royal-decree-2023-04-07.md) | VERIFIED | EXTRACTED | 19 |
 | [Royal decree of 17 July 2024 on paying, assigning and refunding the RSVZ withholding (arts. 53bis/1-53bis/5 RD 19 December 1967)](sources/royal-decree-2024-07-17.md) | VERIFIED | EXTRACTED | 16 |
 | [Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025](sources/royal-decree-2025-01-07.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025, new copy with readable characters](sources/royal-decree-2025-01-07-recopy-2026-12.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014, as published in the Belgian Official Gazette of 25 September 2026, first edition (excerpt: PDF pages 37 and 38)](sources/royal-decree-2026-09-16.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree no. 213 of 26 September 1983 on working time in companies under the Joint Committee for Construction, Justel consolidated text](sources/royal-decree-213-1983.md) | VERIFIED | EXTRACTED | 32 |
 | [Royal decree no. 38 of 27 July 1967 on the social status of the self-employed, consolidated to amendments published by 1 June 2026 (arts. 15/1 and 17bis)](sources/royal-decree-38-1967.md) | VERIFIED | EXTRACTED | 272 |
@@ -1278,6 +1281,7 @@ Sources: 1411. Passage ranges: 174260.
 | [Act of 29 June 1981 establishing the general principles of social security for employees, Justel consolidated text (art. 23bis, departure holiday pay)](sources/social-security-principles-act-1981.md) | VERIFIED | EXTRACTED | 127 |
 | [Special Act of 8 August 1980 on institutional reform, Justel consolidated text (art. 6, § 1, IX)](sources/special-act-institutional-reform-1980-08-08.md) | VERIFIED | EXTRACTED | 238 |
 | [Act of 15 May 2024 amending social criminal law and various labour law provisions (ban on financial subcontracting)](sources/subcontracting-act-2024-05-15.md) | VERIFIED | EXTRACTED | 252 |
+| [Act of 7 January 1958 on subsistence funds, NUMAC 1958010703, Dutch Justel consolidated text: arts. 1 to 25, updated to 10 November 2022](sources/subsistence-funds-act-1958-01-07.md) | VERIFIED | EXTRACTED | 53 |
 | [Royal decree of 3 December 1987 on Sunday work in the distribution sector](sources/sunday-work-distribution-royal-decree-1987-12-03.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 9 November 1979 on Sunday rest and working time in education and boarding homes, French text](sources/sunday-work-education-boarding-royal-decree-1979-11-09.md) | VERIFIED | EXTRACTED | 12 |
 | [Act of 27 March 2023 protecting the profession and title of surveyor-expert and setting up an Order of surveyors-experts, Justel consolidated text](sources/surveyors-experts-act-2023-03-27.md) | VERIFIED | EXTRACTED | 116 |
