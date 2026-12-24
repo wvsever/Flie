@@ -1283,6 +1283,37 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
+  /worksites/{id}/works-declarations:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: getSiteWorksDeclarations
+      summary: The declarations of works whose copy lies on the site (BC2).
+      description: >-
+        Administrators and the site's supervisors today; another site is 404. The recorded declarations of the main
+        contractors in the project's chain, without contract values. Empty without a project or a declaration.
+      responses:
+        '200':
+          description: The declarations.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [declarations]
+                properties:
+                  declarations:
+                    type: array
+                    items:
+                      type: object
+                      required: [declaredBy, ownCompany, reference, declaredOn]
+                      properties:
+                        declaredBy: { type: string }
+                        ownCompany: { type: boolean }
+                        reference: { type: [string, 'null'] }
+                        declaredOn: { type: [string, 'null'], format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /worksites/{id}/public-contract:
     parameters:
       - $ref: '#/components/parameters/Id'
