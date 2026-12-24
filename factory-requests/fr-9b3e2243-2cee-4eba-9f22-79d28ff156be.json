@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9b3e2243-2cee-4eba-9f22-79d28ff156be",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2406,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6585fa52df0cf8c0e6f8e6c0",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+      "startedAt": "2026-12-24T22:59:28Z",
+      "completedAt": "2026-12-24T22:59:28Z",
+      "assigned": [
+        "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+        "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+          "inputSha256": "d285b5d89dc55ff0ea3ee23cc3620d75f5ca5ec1e8f4fc40fd93988ce1579480",
+          "outputSha256": "952ab37c4a48d499693c520131c68fe8834b095289a8f17507fc03e7c83a71e0",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The recorded start of 1 November 1991 is too early for the wording that names the Regional Government, which art. 10 has only since 1 January 1994.",
+              "resolutionNote": "Start date set to 1 January 1994 on the amendment marker in the cited art. 10.",
+              "resolutionEvidence": [
+                "p-8de2139ba5a4db14f4cfe70c"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8de2139ba5a4db14f4cfe70c",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+          "inputSha256": "52a5022356f1be535733a9ae15a608d343dbc899ab21ac55bee3e000aece7a2a",
+          "outputSha256": "86e1dc8febf7b0fdc826773dabe08da7aefc56300d68a8a3e8710eb37a5d7c30",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The recorded start of 15 April 2023 is too early for the art. 8bis period on Saturday students that the record also states; it applies from 1 July 2023.",
+              "resolutionNote": "Start date set to 1 July 2023 on arts. 7 and 8 of the archived agreement of 26 June 2023.",
+              "resolutionEvidence": [
+                "p-5564e5bcf0aaf1a7edf03b8c",
+                "p-19d76d8d6c7e89ed79ec3554"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-19d76d8d6c7e89ed79ec3554",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-f5f19c0e-b487-4a78-a3c0-be789d92d35e and validate.history fr-4e74f8f9-f5af-4b1f-adbf-a7aa3ca2fc8c",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+    },
+    "propositions": {
+      "lk-6d247d70-5872-4de5-958e-22991fd638b1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+        "kind": "reference",
+        "title": "Contractor recognition, Act of 20 March 1991 art. 10, second paragraph: provisional recognition is valid for twenty months and may be renewed twice at the contractor's request, each time for twenty months",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-780d9ef1-f339-41fe-8732-1c158757b304"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "contractor-recognition-act-1991",
+            "sourceSha256": "b94bafeed87e5cf66920b69f4960f3a90104cf6474198eaaa8b9c8fa73429d71",
+            "passageId": "p-8de2139ba5a4db14f4cfe70c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De voorlopige erkenning is twintig maanden geldig. Ze kan op verzoek van de betrokkene tweemaal worden verlengd, telkens met een zelfde termijn van twintig maanden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "contractor-recognition-act-1991",
+            "sourceSha256": "b94bafeed87e5cf66920b69f4960f3a90104cf6474198eaaa8b9c8fa73429d71",
+            "passageId": "p-8de2139ba5a4db14f4cfe70c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "<W 1994-09-19/38, art. , 003; Inwerkingtreding : 01-01-1994>"
+          }
+        ],
+        "actor": {
+          "text": "A contractor holding provisional recognition, and the granting Regional Government.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Provisional recognition is valid for twenty months; at the request of the person concerned it may be renewed twice, each time for a further twenty months.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Twenty months, renewable twice by twenty months (at most sixty months in total, by arithmetic).",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Validity 20 months; at most two renewals of 20 months each.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Split in LR5 from lk-425a87be-a8ac-4ccd-9a59-175121c07f55; passages p-dcc9521eb663f0e4faabe453 (RD art. 14) and p-8de2139ba5a4db14f4cfe70c (Act art. 10), with Act arts. 1-3 (p-c1b6153e46a241644a87528f, p-a571be4ebc1a08e312fe59a7, p-74dae1394d56495c60025c54) as scope context.",
+          "Source: royal decree of 26 September 1991 laying down implementing measures of the Act of 20 March 1991 on the recognition of contractors of works, archived Justel consolidated Dutch text (text updated to 26 April 2024; in force 1 November 1991); art. 14 carries no amendment marker. The archived HTML renders legacy-encoded characters as U+FFFD; quotes stop before them. Amendments after 26 April 2024 were not verified.",
+          "Source: Act of 20 March 1991 on the recognition of contractors of works, archived Justel consolidated Dutch text (text updated to 6 October 2017; 'Inwerkingtreding : 1 november 1991'). The archived HTML renders legacy-encoded characters (§, °, é) as U+FFFD; quotes avoid them. Amendments after 6 October 2017 were not verified.",
+          "The deadline for renewal requests and the effect of a late request are in RD art. 14 § 6 (separate successor).",
+          "Competent authority: Act art. 10 (as amended in 1994) names 'de Gewestregering', defined in Act art. 1, 3° by the contractor's domicile or registered office, its main establishment, or a region of its choice for a foreign contractor without establishment; the royal decree still names 'the Minister' (art. 14 § 3) and Act art. 1, 1° the federal Minister. Regional implementing rules (Flemish, Walloon, Brussels) were not archived or verified, so which authority and procedure apply in each region today is unknown.",
+          "Scope: under Act art. 3, recognition (or proof of meeting its conditions) is required only to perform the public works contracts and concessions of Act art. 2 whose estimated value exceeds an amount set by royal decree (that amount was not read and stays unknown). Negative scenario: a contractor doing only private works that are not subsidised or financed within Act art. 2, 4° needs no recognition under this Act. Nothing in art. 10 or art. 14 obliges a contractor to apply for provisional recognition.",
+          "For Flie: recognition (erkenning) is a status of the company, not of a worker. At most Flie could store the company's recognition certificate (number, categories, classes, dates) as the administrator's own record and remind the office before expiry; Flie never decides whether a contract needs recognition.",
+          "LR5 improvement 2026-12-16: split from the compound record lk-425a87be-a8ac-4ccd-9a59-175121c07f55 after two blind Opus initial reviews (run-lr5-opus-w12-5985-a and -b, package lp-59850a9bfec060d375866b53) found it bundled independently amendable rules and typed a permission as an obligation; this record states the validity and renewals of provisional recognition (Act art. 10, second paragraph) only. Provisional recognition is a possibility the contractor may use ('kan verkregen worden'), not a duty. Quotations re-checked against the archived texts; the original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-425a87be-a8ac-4ccd-9a59-175121c07f55",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the validity and renewals of provisional recognition (Act art. 10, second paragraph)."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "1994-01-01",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "The record names the Regional Government as the granting authority. The amendment marker in art. 10, first paragraph, gives 1 January 1994 as the start of that wording. The twenty-month term in the second paragraph carries no marker of its own and may date from 1 November 1991, when the Act entered into force."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      },
+      "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+        "kind": "obligation",
+        "title": "PC 124 basic safety training CAO 2022 art. 4: on sites requiring a safety coordinator all PC 124 workers must have basic VCA or equivalent training from a recognised centre",
+        "actor": {
+          "text": "Blue-collar workers of PC 124 companies working on temporary or mobile sites where a safety coordinator is mandatory (royal decree of 25 January 2001); the statutory duty to give the training lies on the contractor (art. 50bis § 1 of that royal decree, proposition lk-79448326-cb1b-4a88-9693-aeafd60330cd).",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e13"
+          ]
+        },
+        "action": {
+          "text": "Must have followed a basic VCA training or an equivalent training meeting art. 3, in a training centre recognised by Constructiv's management committee.",
+          "evidenceIds": [
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Since the 2023 amendment, those centres must also apply a quality assurance system (art. 50quater of the royal decree of 25 January 2001).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Exemptions and assimilations under arts. 6-7 (separate propositions).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Art. 4 is not a precondition on the first day: where no art. 6 exemption or art. 7 assimilation applies, the training is followed within the month following the start of employment on a site, under the rules of art. 4 on coordinator sites (art. 7 § 3, proposition lk-b9a475b8-33e5-48ff-8abb-9f6bcd9380d5); from 15 April 2023 sector entrants follow it if possible before starting work on the site and in any case within that month (art. 8 as replaced, proposition lk-c1325838-7886-4c24-b5df-cbf601f3c681); students working on Saturdays have the period of art. 8bis (proposition lk-fafd84eb-d939-435e-84af-d1551e2fb517); the royal decree likewise requires the training if possible before and in any case within one month after the worker starts (art. 50bis § 3).",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Research package rq-9292ad8dfcf8866c27928f3c9e5310c1 (batch P1-039).",
+          "Source is the deposited PC 124 collective agreement of 12 May 2022 on basic safety training (174204/CO/124), not legislation; declared generally binding by royal decree of 17 February 2023 (archived as pc124-basic-safety-cao-binding-2023-02-17, Official Gazette 24 April 2023; not re-read here). Art. 12: indefinite, in force 1 April 2022. Amended by the agreements of 26 June 2023 (181723, in force 1 July 2023, inserting art. 8bis on students working on Saturdays), 14 September 2023 (183496, in force 15 April 2023, aligning with arts. 50bis-50septies of the royal decree of 25 January 2001 as inserted by the royal decree of 7 April 2023; binding royal decree of 21 February 2024, archived as pc124-basic-safety-cao-binding-2024-02-21) and 19 March 2026 (199090, in force 1 April 2026, ten-yearly refresher, binding royal decree of 3 September 2026). The statutory basic safety training under the royal decree of 7 April 2023 (arts. 50bis-50septies of the royal decree of 25 January 2001, archived) applies alongside; it is recorded in propositions lk-79448326-cb1b-4a88-9693-aeafd60330cd (art. 50bis, 50quater) and lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01 (arts. 50quinquies, 50septies).",
+          "p-0fa0685116ca1e8053f0f133 is only the section heading for coordinator sites; it carries no separate claim. Whether a coordinator is mandatory on a site follows from the royal decree of 25 January 2001, not from this CAO.",
+          "LR5 improvement 2026-12-11: added the one-month training window of CAO arts. 7 § 3 and 8 (as replaced from 15 April 2023) and of art. 50bis § 3 of the royal decree of 25 January 2001, so that art. 4 is not read as barring an untrained worker from a coordinator site on day one, and named the contractor's statutory duty in the actor.",
+          "Research proposition only (PROPOSED, review null), not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist."
+        ],
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "pc124-cao-2022-05-12-basic-safety",
+            "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+            "passageId": "p-0fa0685116ca1e8053f0f133",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "veiligheidscoördinator verplicht is sécurité est obligatoire"
+          },
+          {
+            "id": "e2",
+            "sourceId": "pc124-cao-2022-05-12-basic-safety",
+            "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+            "passageId": "p-ad9afc4f96ab8250a964f87c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 4. Overeenkomstig de bepalingen die staan Article 4. Conformément aux dispositions prévues"
+          },
+          {
+            "id": "e3",
+            "sourceId": "pc124-cao-2022-05-12-basic-safety",
+            "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+            "passageId": "p-ad9afc4f96ab8250a964f87c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bouwplaatsen waar een veiligheidscoördinator sécurité est obligatoire, les ouvriers des"
+          },
+          {
+            "id": "e4",
+            "sourceId": "pc124-cao-2022-05-12-basic-safety",
+            "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+            "passageId": "p-ad9afc4f96ab8250a964f87c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "arbeidsovereenkomst een basisopleiding VCA of VCA ou une formation équivalente répondant aux"
+          },
+          {
+            "id": "e5",
+            "sourceId": "pc124-cao-2022-05-12-basic-safety",
+            "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+            "passageId": "p-ad9afc4f96ab8250a964f87c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "dat erkend is door het Beheerscomité bedoeld bij Constructiv."
+          },
+          {
+            "id": "e6",
+            "sourceId": "pc124-cao-2023-09-14-basic-safety",
+            "sourceSha256": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be",
+            "passageId": "p-50257cbc9555c43d957381b9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "besluit van 25 januari 2001, moeten de door vorige royal du 25 janvier 2001, les centres de formation"
+          },
+          {
+            "id": "e7",
+            "sourceId": "pc124-cao-2022-05-12-basic-safety",
+            "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+            "passageId": "p-b14f8248f188cd10de314836",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "wanneer een van de door artikel 6 van deze qu'une des dispenses prévues par l'article 6 de"
+          },
+          {
+            "id": "e8",
+            "sourceId": "pc124-cao-2022-05-12-basic-safety",
+            "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+            "passageId": "p-b14f8248f188cd10de314836",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "binnen de maand die volgt op het begin van de de l'occupation sur un chantier. Selon le cas, cette"
+          },
+          {
+            "id": "e9",
+            "sourceId": "pc124-cao-2022-05-12-basic-safety",
+            "sourceSha256": "21089ddd45840b60e75e6f70581660376060f63e497b4ae203fc2257e83ee108",
+            "passageId": "p-b14f8248f188cd10de314836",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "tewerkstelling op een bouwplaats. Naargelang het formation à la sécurité de base sera dispensée"
+          },
+          {
+            "id": "e10",
+            "sourceId": "pc124-cao-2023-09-14-basic-safety",
+            "sourceSha256": "89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be",
+            "passageId": "p-ed1ad95963db515084fc936c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien mogelijk vooraleer de werkzaamheden op sécurité de base si possible avant de commencer"
+          },
+          {
+            "id": "e11",
+            "sourceId": "royal-decree-2001-01-25",
+            "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+            "passageId": "p-c991d05c6ff8dd53b9f60246",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 3. De in § 1 bedoelde opleiding wordt aan de werknemer verstrekt, indien mogelijk vooraleer de"
+          },
+          {
+            "id": "e12",
+            "sourceId": "royal-decree-2001-01-25",
+            "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+            "passageId": "p-c991d05c6ff8dd53b9f60246",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "werkzaamheden op de tijdelijke of mobiele bouwplaats aan te vatten, en in elk geval, binnen een termijn van één"
+          },
+          {
+            "id": "e13",
+            "sourceId": "royal-decree-2001-01-25",
+            "sourceSha256": "0422bc92c04697260a63d5e362af5851ea841252673e5058b25db0b424cb3c93",
+            "passageId": "p-e5fae1dd03b7a050504d5ff7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "het realiseren van het bouwwerk, is elke aannemer ertoe gehouden aan zijn werknemers een"
+          },
+          {
+            "id": "e16",
+            "sourceId": "pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25",
+            "sourceSha256": "7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80",
+            "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Voor de studenten die op zaterdag worden tewerkgesteld conform de regels bepaald door artikel 53bis van de collectieve arbeidsovereenkomst van 22 december 2005 - Arbeidstijdorganisatie, moet de basisveiligheidsopleiding gevolgd worden binnen de 5 werkdagen zoals door bepaald door het arbeidsregime van deze student, onverminderd de bepalingen van het koninklijk besluit van 7 april 2023"
+          },
+          {
+            "id": "e17",
+            "sourceId": "pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25",
+            "sourceSha256": "7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80",
+            "passageId": "p-19d76d8d6c7e89ed79ec3554",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Ze treedt in werking op 1 juli 2023."
+          }
+        ],
+        "review": null,
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-08",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-07-01",
+            "evidenceIds": [
+              "e16",
+              "e17"
+            ],
+            "note": "Latest start among the parts the record states: the period of art. 8bis for students who work on Saturdays was added by the agreement of 26 June 2023, in force 1 July 2023 (its arts. 7 and 8). Art. 4 itself applies since 1 April 2022 and the changes by the agreement of 14 September 2023 since 15 April 2023. The start of the generally binding force for employers that are not members of a signatory organisation was not checked."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-24"
+        }
+      }
+    }
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "createdAt": "2026-12-24T22:59:31Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
