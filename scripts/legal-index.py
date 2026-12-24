@@ -307,6 +307,28 @@ HTML_CHARSETS = {
 }
 
 
+# UTF-8 sequences for accented capitals, C1 controls and punctuation, such as "\u2019". Inside a page
+# labelled ISO-8859-1 they mean that the page mixes encodings.
+EMBEDDED_UTF8 = re.compile(rb"[\xc2\xc3][\x80-\x9f]|\xe2[\x80-\x84][\x80-\xbf]")
+
+
+def decode_latin1_label(raw):
+    """Decode as browsers must: the WHATWG Encoding Standard reads the label ISO-8859-1 as Windows-1252.
+
+    The two differ only in bytes 0x80-0x9F: control characters in ISO-8859-1, but bullets, dashes, quotes
+    and the euro sign in Windows-1252. Refuse those bytes where Windows-1252 leaves them undefined or
+    where they may be UTF-8.
+    """
+    if re.search(rb"[\x80-\x9f]", raw) is None:
+        return raw.decode("iso-8859-1")
+    if EMBEDDED_UTF8.search(raw):
+        raise ValueError("ambiguous HTML bytes: UTF-8 sequences under a legacy charset declaration")
+    try:
+        return raw.decode("cp1252")
+    except UnicodeDecodeError:
+        raise ValueError("ambiguous HTML bytes: undefined in Windows-1252") from None
+
+
 def decode_archived_html(raw):
     """Strict, bounded declaration-based decoding of original archive bytes.
 
@@ -332,7 +354,7 @@ def decode_archived_html(raw):
     if encoding == "utf-8":
         decoded = raw.decode("utf-8-sig")
     else:
-        decoded = raw.decode(encoding)
+        decoded = decode_latin1_label(raw) if encoding == "iso-8859-1" else raw.decode(encoding)
         try:
             utf8 = raw.decode("utf-8")
         except UnicodeDecodeError:

@@ -1,0 +1,759 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-13792f14c3ecbc43ae2e5064",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b29-im1"
+  },
+  "baseCommit": "56a5c23ed92ccc2aa02ac7e5b3a6c6eea587f048",
+  "startedAt": "2026-12-23T12:56:14Z",
+  "completedAt": "2026-12-23T13:01:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ],
+  "assigned": [
+    "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+    "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+    "lk-8a7b42c0-0c9d-4ad2-91b5-ade8b4e1000c",
+    "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+    "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+    "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+    "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-59b2e0da-0c9d-4ad2-91b5-ade8b4e10007",
+      "inputSha256": "8dc281b847924fdab38f9bc0ba61ff1f91e3731b34acaffca56b10d859a0ae61",
+      "outputSha256": "8311fcda4c945591e82b36078da843a60ec2d735d919015d544fe63fd83b3bd4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote Article 8(7) and add the condition: the compensation is attached to another rest period of at least nine hours.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv2 f1] Article 8(7), directly after the quoted text in the same passage, requires that compensatory rest is taken attached to another rest period of at least nine hours. The record gives only equivalence, en bloc and the deadline, so a stand-alone compensation block would look compliant. No other record on this source covers Article 8(7).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 8(7) is quoted and stated as a condition.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the second paragraph and add this special case.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv2 f2] The second paragraph of Article 8(6 ter) sets a different timing where two reduced weekly rests are taken consecutively under Article 8(6), third subparagraph (international goods transport): the next weekly rest must be preceded by a rest compensating both. The record presents the end of the third following week as the only deadline.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The second paragraph of Article 8(6b) is quoted with the Article 8(6) derogation it refers to, and the general deadline is marked as not the only one.",
+          "resolutionEvidence": ["e2", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention both as out-of-scope variations or link them.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv2 f3] Two narrower variations are not mentioned: Article 8(6 bis)(b)(ii) counts the three weeks from the end of the derogation period for occasional passenger transport, and Art. 41 of the Belgian Royal Decree of 17 October 2016 waives compensation for charitable truck runs.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both variations are stated as exceptions with quotations.",
+          "resolutionEvidence": ["e5", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv2 f4] The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 40 of the Royal Decree of 17 October 2016 is quoted and named as the Belgian derogation list; no proposition on Article 40 exists, so there is none to link.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e617ee7b741313f1d1130d7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+      "inputSha256": "88069e51e0c4828517bd3661869ae6ba8b7854debcaca662d215cb6349ce9f82",
+      "outputSha256": "83d6c73cb4072150931aa7391168377a41ea5b9494ff26c06e8458c2d67490cb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/evidence/1/quote",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 to 'die elk zodanig tijdens de periode worden ingelast, dat aan de bepalingen van de eerste alinea wordt voldaan' and state that both parts must fall within the driving period so that the 4.5 hour limit is respected.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv2 f1] The quotation of the split break stops before its operative condition: both parts must be inserted during the driving period in such a way that the first paragraph is complied with. The record instead ties both e1 and e2 to timing 'After 4.5 hours of driving', which reads as if the 15 minute part could follow the 4.5 hours. The word 'qualifying' does not tell the reader what qualifies.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotation e2 runs to the end of the sentence; the split parts are stated to fall within the driving period.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace the open note by these two rules with their quotations, or link separate records.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[claude-20261223-b29-rv2 f2] The passenger and multi-manning provisions are left as 'require review' although they stand in the same cited article: occasional passenger transport may use two breaks of at least 15 minutes each, and a multi-manned driver may take the 45 minutes in the moving vehicle if not assisting the driver.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both rules are quoted and replace the open note.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention that the driving period may be interrupted and is cumulative.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv2 f3] The 4.5 hours is accumulated driving time (Article 4(q)), not elapsed time.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The Article 4(q) definition is quoted: the period is accumulated and may be interrupted.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv2 f4] The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 40 of the Royal Decree of 17 October 2016 is quoted and named as the Belgian derogation list; no proposition on Article 40 exists, so there is none to link.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the archived consolidation of 31 December 2024: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-8a7b42c0-0c9d-4ad2-91b5-ade8b4e1000c",
+      "inputSha256": "251f4b20a9720237d184a2f46dd9d5bff987d89dd4aecbf517cbf5804f8f25e1",
+      "outputSha256": "1e7f0ed373f4572f6de66571846c31739922f24cbaac9e5deca74a7a7756a3ee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the exception, quoting 'Voorzover dit niet tot een gevaarlijke situatie leidt, mag het opnieuw in werking stellen of het wijzigen van de bedrijfsomstandigheden geschieden door een opzettelijk verrichte handeling met een ander orgaan dan het hiervoor bestemde bedieningsorgaan', and change 'the stated safe automatic-mode exception' to cover both.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv3 f1] Point 1.2.3, third paragraph, contains a second derogation that the record omits: where it does not lead to a hazardous situation, restarting or changing the operating conditions may be done by a deliberate act on a device other than the designated control. The action names the automatic-mode exception as the only one, so the record forbids something the text allows.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The second derogation is in the archived point 1.2.3 and is stated as an exception; its text covers restart and change of operating conditions, not the first start.",
+          "resolutionEvidence": ["e9"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Extend the action to restart after any stoppage and to significant changes in operating conditions, with the quotation.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv3 f2] The same requirement applies to restarting after a stoppage, whatever the cause, and to a significant change in operating conditions ('Dezelfde eis geldt wanneer'). The action covers only starting, although the automatic-mode exception it quotes refers to all three.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action now covers restart after any stoppage and significant changes in operating conditions.",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv3 f3] Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. This record states a prescriptive control requirement without limiting it to machinery that has the hazard.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "General principles 2 and 3 are quoted and stated as conditions.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[claude-20261223-b29-rv3 f4] The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor is now the manufacturer or authorised representative, quoted from Article 5(1)(a) and the Article 2(i) definition.",
+          "resolutionEvidence": ["e3", "e4", "e5"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[claude-20261223-b29-rv3 f5] The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Repeal with effect from 20 January 2027 and the Article 52(1) rule for products placed on the market earlier are stated under timing with quotations; the open verification note is removed.",
+          "resolutionEvidence": ["e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a7a32eed2e834f69fb9d999",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."]
+    },
+    {
+      "propositionId": "lk-b4fe0d29-a39d-4c72-9b56-8e21d4f9a014",
+      "inputSha256": "75e53459f187af55859296af80aae4ad261b22c3d77ceb424f3878733a4b3861",
+      "outputSha256": "b609cfeb8e691ff580c107c082119f1f34c4d5032b2efac97aa2067ca720d734",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into records for points (a) to (f), all with the trigger 'before placing on the market and/or putting into service', and link them as successors.",
+          "rootCause": "COMPOUND",
+          "explanation": "[claude-20261223-b29-rv3 f1] Article 5(1) lists six separate duties, (a) to (f), each with its own content and reference: essential requirements (Annex I), technical file (Annex VII A), information, conformity assessment (Article 12), EC declaration (Annex II 1 A) and CE marking (Article 16). The record compresses them into one list of nouns under 'ensure', so they cannot be tracked or amended separately.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into one successor record for each of points (a) to (f), all with the trigger of the opening words of Article 5(1); no existing record states these duties (searched by passage and topic).",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3", "e5", "e6", "e7"],
+          "proposedCorrection": "State each act as in Article 5(1)(b) and (d) to (f), including that the declaration accompanies the machinery.",
+          "rootCause": "COMPOUND",
+          "explanation": "[claude-20261223-b29-rv3 f2] The compression loses operative content that is quoted in the evidence: the technical file must be available; the conformity assessment must be carried out under Article 12; the EC declaration must be drawn up under Annex II 1 A and must accompany the machinery; and the CE marking must be affixed under Article 16.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor states the act as in the text: file available, assessment under Article 12 with its routes, declaration under Annex II 1 A that accompanies the machinery, marking under Article 16.",
+          "resolutionEvidence": [
+            "e3",
+            "e5",
+            "e6",
+            "e7",
+            "p-714b1e2d02c98a6600f7bfe6",
+            "p-cc9062a57d4296dfcdbbcbec"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Use titles that match each successor record.",
+          "explanation": "[claude-20261223-b29-rv3 f3] The title 'conformity documentation' is narrower than the action, which also covers substantive safety compliance, conformity assessment and CE marking.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor has a title that matches its own duty; the split record keeps its historical title.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add that partly completed machinery follows Articles 5(2) and 13.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv3 f4] In the Directive 'machinery' means the products in Article 1(1)(a) to (f). Partly completed machinery follows Articles 5(2) and 13 instead. The record does not say so.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Every successor quotes Article 2 (meaning of machinery) and Article 5(2) and says that partly completed machinery follows Articles 5(2) and 13.",
+          "resolutionEvidence": ["p-bcaa06f19095a013db244e84", "p-a0b6022b364b868c51102e32"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "proposedCorrection": "Add the emergency derogation as a limitation, with its activation conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv3 f5] Article 21 quinquies(1) and (7) allow a Member State to authorise specific machinery without the notified-body procedures and without CE marking, but only under the emergency conditions of Article 21 ter. The record does not mention this.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The emergency derogation is stated with its three activation conditions as an exception to points (d) (Article 21 quinquies(1)) and (f) (Article 21 quinquies(7)), and as a limitation in the others.",
+          "resolutionEvidence": [
+            "p-81ea19ccfca3ef74e62f5196",
+            "p-e4a803bdc0a3ba67567fef3e",
+            "p-5285050b25db7f94cdeaee0d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-755e353b8734af93a09a6378",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714b1e2d02c98a6600f7bfe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5285050b25db7f94cdeaee0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81ea19ccfca3ef74e62f5196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9062a57d4296dfcdbbcbec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a803bdc0a3ba67567fef3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ca5e3d0b55080bdae4cabe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c916cc9bf09ef413d5277737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241683d68744746965522f25",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2006/42/EC: not archived.",
+        "Any implementing act under Article 28 of Regulation (EU) 2024/2747: not archived."
+      ],
+      "successorIds": [
+        "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+        "lk-b667c243-da9f-400b-806b-92787bd0c5db",
+        "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+        "lk-265b2972-c840-4904-8b19-20c4f3e15792",
+        "lk-58454ee9-6088-44fb-be9a-3a2ee249375a",
+        "lk-6ad58e63-c959-46b1-b29d-82b11158daa9"
+      ]
+    },
+    {
+      "propositionId": "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+      "inputSha256": "cada66f1d2248f5c5ea0e827852b92023111c7ae9c0191ae1db651bc360a8e36",
+      "outputSha256": "acc4bdddb8f4c6a0f1c8fe7416f41f66e6a766e301fd5e2f829c73c0ff7ea14c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Write: 'Directive 2006/42/EC applies to machinery, interchangeable equipment, safety components, lifting accessories, chains, ropes and webbing, removable mechanical transmission devices and partly completed machinery.'",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[claude-20261223-b29-rv3 f1] Article 1(1) states the scope: 'Deze richtlijn is van toepassing op de volgende producten'. The action turns this into an instruction to determine a product's category and never says that the Directive applies to the listed products.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Article 1(1) states what the Directive applies to; the action now says that.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'Not applicable (scope provision)' or mark the actor as an editorial aid.",
+          "rootCause": "OTHER",
+          "explanation": "[claude-20261223-b29-rv3 f2] Article 1(1) has no addressee. 'Manufacturer or supplier evaluating scope' is not in the text and is not marked as an inference.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The invented addressee is removed; the actor field says the scope rule has none.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the words 'Deze richtlijn is niet van toepassing op:' from passage p-3a09de13039dee41d7ffe552 as evidence for the condition.",
+          "explanation": "[claude-20261223-b29-rv3 f3] The condition refers to the Article 1(2) exclusions, but its evidence e1 to e8 quotes only Article 1(1).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The words 'Deze richtlijn is niet van toepassing op:' are quoted and support the exclusion statement.",
+          "resolutionEvidence": ["e9"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[claude-20261223-b29-rv3 f4] The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Repeal with effect from 20 January 2027 and the Article 52(1) rule for products placed on the market earlier are stated under timing with quotations; the open verification note is removed.",
+          "resolutionEvidence": ["e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcaa06f19095a013db244e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fdce880c5fcfa0a7dfd9682",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."]
+    },
+    {
+      "propositionId": "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+      "inputSha256": "8989723f6c6ea7c361a41d351dc6e7fa74dc772e5eb45c06f04925aa3d5003c4",
+      "outputSha256": "3f1a14a5e5ac82eae31b5346e92839565a2dc0a0e80153bacb82550a73e45eca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "proposedCorrection": "Add both general principles as conditions, quoted from passage p-b8f648b0edf8a653a62b4d25.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv3 f1] Annex I, General principles, point 2: the obligations in the essential requirements apply only if the hazard in question exists for the machinery when used as intended by the manufacturer or in foreseeable abnormal situations. Point 3: where the state of the art does not allow the objectives to be reached, design and construction must approach them as far as possible. The record has no conditions and does not mention either rule. This record states that emergency-stop hardware must be provided and presents the two listed exclusions as the only limits.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "General principles 2 and 3 are quoted and stated as conditions.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Add these points, or link a record that covers them.",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[claude-20261223-b29-rv3 f2] Point 1.2.4.3 also says that emergency stops support other safety measures and do not replace them, and that the function must be available in every operating mode. Without this the record can be read as if an emergency stop were enough.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both sentences are quoted; availability is in the action and the supporting role is a condition.",
+          "resolutionEvidence": ["e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 to the end of the indent and state both reasons.",
+          "rootCause": "EXTRACTION",
+          "explanation": "[claude-20261223-b29-rv3 f3] The first exclusion applies because the device would not shorten the normal stopping time or would not allow the special measures the risk requires. Quotation e2 stops before these two reasons.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotation e2 now runs to the end of the indent and both reasons are stated.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Use 'Manufacturer (or authorised representative)' and cite Article 5(1).",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[claude-20261223-b29-rv3 f4] The Annex I duty falls on the manufacturer or authorised representative (Article 5(1)(a), Annex I point 1). Article 2(i) covers whoever designs and/or manufactures and is responsible for conformity; a designer without that responsibility is not an addressee. 'Designer/manufacturer' also leaves out the authorised representative.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor is now the manufacturer or authorised representative, quoted from Article 5(1)(a) and the Article 2(i) definition.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[claude-20261223-b29-rv3 f5] The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Repeal with effect from 20 January 2027 and the Article 52(1) rule for products placed on the market earlier are stated under timing with quotations; the open verification note is removed.",
+          "resolutionEvidence": ["e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0fa5409a5c27eec422a932dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."]
+    },
+    {
+      "propositionId": "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001",
+      "inputSha256": "f2db579642cf295639162b659cd61332b7ef5ea032d525907588f5c538cc53c2",
+      "outputSha256": "ef27df4765ea9527dc0803826fa703e18048e03313cbbb0d089477231fdb462a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence quoting 'Deze richtlijn is niet van toepassing op:' from passage p-3a09de13039dee41d7ffe552.",
+          "rootCause": "EXTRACTION",
+          "explanation": "[claude-20261223-b29-rv3 f1] The only quotation describes the components but does not say that they are excluded. The operative words 'Deze richtlijn is niet van toepassing op:' are in the preceding passage and are not cited. Read alone, e1 does not support the claim.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The words 'Deze richtlijn is niet van toepassing op:' from the preceding passage are quoted and support the exclusion.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to that record.",
+          "explanation": "[claude-20261223-b29-rv3 f2] This is an exception to the scope in Article 1(1), which is recorded as lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000. The record has no link to it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "EXCEPTION_TO relationship to the Article 1(1) scope record added (schema 1.2.0, which has that field).",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the supply requirement to the conditions, together with 'intended to replace identical components'.",
+          "explanation": "[claude-20261223-b29-rv3 f3] Article 1(2)(a) excludes products and has no addressee. Supply by the original manufacturer is a condition of the exclusion, not an actor's duty.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor field states there is no addressee; identical replacement and supply by the original manufacturer are two conditions.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "proposedCorrection": "State the repeal date of 20 January 2027 (Regulation (EU) 2023/1230, Article 51(2)) and point to Article 52(1) for products placed on the market earlier.",
+          "rootCause": "STALE_NOTE",
+          "explanation": "[claude-20261223-b29-rv3 f4] The limitation says only to verify the transition to Regulation 2023/1230. The archived Regulation repeals the Directive with effect from 20 January 2027 (Article 51(2)) and lets products lawfully placed on the market under the Directive before that date continue to be made available (Article 52(1)). The record gives neither the date nor that rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Repeal with effect from 20 January 2027 and the Article 52(1) rule for products placed on the market earlier are stated under timing with quotations; the open verification note is removed.",
+          "resolutionEvidence": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Belgian transposition of Directive 2006/42/EC: not archived."]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-b76ee601-80ca-4612-816b-1d3189ea0ded (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-b76ee601-80ca-4612-816b-1d3189ea0ded (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "Machinery records: repeal of Directive 2006/42/EC with effect from 20 January 2027 quoted from archived Regulation (EU) 2023/1230. Article 5(1) record split into six successors, submitted with it. Driving-time records quote the Belgian Royal Decree of 17 October 2016 for the national derogations. No source outside the archive was used."
+}

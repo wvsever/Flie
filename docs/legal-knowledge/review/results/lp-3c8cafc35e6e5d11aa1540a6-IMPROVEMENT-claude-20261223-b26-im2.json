@@ -1,0 +1,567 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3c8cafc35e6e5d11aa1540a6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-b26-im2"
+  },
+  "baseCommit": "b394cb1458c2f8249ea72fc73c4a00415214ff85",
+  "startedAt": "2026-12-23T13:12:15Z",
+  "completedAt": "2026-12-23T13:21:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab"
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ],
+  "assigned": [
+    "lk-19ae14de-2fca-4fdc-bbef-19e4f6b98262",
+    "lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0",
+    "lk-9617c33c-aec5-4780-a530-76ea183da52f",
+    "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9",
+    "lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f",
+    "lk-f29c3e69-d28c-4803-bc26-3ba87548b12d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19ae14de-2fca-4fdc-bbef-19e4f6b98262",
+      "inputSha256": "5aecf21129d4cddb1fd713f5415c9b5822a98673f99c4de64ee84be943e30e05",
+      "outputSha256": "4edcbb8f588ef5e63dd7cb4ff71a134c6ff78852d854a39f8bfdc9187367c7aa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The archived title note states that the decree's provisions on rail transport were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. The action and condition state RID limbs without any time limit, and the limitation speaks only of regional versions and Brussels markers. The rail limb of this prohibition is therefore presented without its repeal, which the archived source itself shows.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in the limitations that the rail provisions were repealed from 7 December 2017 (evidence: title note, passage p-8bd8bf993a47b99be8c73b6c) and limit any present reading to road transport (ADR).",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed: the title note marks the rail provisions as repealed from 7 December 2017. It is quoted as an exception and the action is limited to the ADR part for the present reading. The Brussels repeal is quoted in the same way.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Art. 4, second paragraph, is a separate rule (permission for transport depends on compliance with RID/ADR and the decree). It is not a condition for the prohibition in the first paragraph, where it is now placed.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move the second paragraph to its own record, or word it clearly as a separate rule.",
+          "evidenceIds": ["e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The second paragraph is now worded as a separate rule that is not a condition of the prohibition. It is not split off: the finding allows this and it only restates that the ADR and the decree must be complied with.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Art. 4 is in the passive voice and names no addressee. Art. 16 names the consignor, forwarding and transport commission agents, carrier and driver.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "The actor now says that Art. 4 names no addressee and quotes the persons named in Art. 16.",
+          "resolutionEvidence": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32b0234a62f79f82921db7d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3576dd0f9a8c05921afaa9f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37e37f0edf08b118886a021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 2 November 2017 (2017-11-02/09), Art. 28: not archived; only the Justel title note was read.",
+        "ADR and RID: not archived, not read.",
+        "Brussels government decree of 22 September 2022 and its implementing decree: not read; only the repeal markers were read."
+      ]
+    },
+    {
+      "propositionId": "lk-6ac9dac5-2658-45c1-8c46-c285a2d4d7f0",
+      "inputSha256": "4611a788ddd06ec9754dd5d9cf100d9326ba2f14593b97f68bbeb5e69a2d6410",
+      "outputSha256": "1768949b71e6c7160e1e838a927c1221e5926c7a8dbfd70daa0806cbcfbe937a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The derogation applies only when one of four listed conditions is met (Article 6(3), second subparagraph, points a-d: narrow procedural task, improving a completed human activity, detecting decision patterns without replacing human review, preparatory task). It never applies when the system profiles natural persons (third subparagraph). The record only refers the reader to 'remaining paragraph 3 text'. These alternative conditions and the profiling exclusion decide the outcome, are in the archived source (p-7aca8284f01699e612a0c91d), and no other record on this source states them.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote and state points a-d as alternatives and the profiling exclusion; refer to the provider's documentation and registration duties in paragraph 4.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Points (a) to (d) are quoted as alternatives, the profiling exclusion is stated as a limit on the derogation, and the documentation and registration duties of paragraph 4 are quoted.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7", "e8", "e9", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The archived Article 113, third paragraph, point (c), makes Chapter III sections 1-3 (which include Article 6, except paragraph 5) applicable from 2 December 2027 for systems classified under Article 6(2) and Annex III. The record only asks to verify application dates, though the text is in the same archived source (p-6abc0547ec41fe9c00919b55; see lk-a0e931a9-797c-4080-8aa1-289a836b9dc2).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add this date as timing with the Article 113 quotation, or link the staged-dates record.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The date 2 December 2027 is stated as timing with the Article 113 quotation.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Rule and direct derogation are kept together; acceptable as one classification test once the derogation is complete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "Rule and derogation stay together as one classification test; the derogation is now complete.",
+          "resolutionEvidence": ["e1", "e2", "e4", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published in the Official Journal: not archived; only its effect in the archived consolidated text was read.",
+        "Commission guidelines under Article 6(5): not found in the archive, not read."
+      ]
+    },
+    {
+      "propositionId": "lk-9617c33c-aec5-4780-a530-76ea183da52f",
+      "inputSha256": "0a16e7fdec963daf8df42b081dd74ef9fd92f983fce94ad640a03e171b30b889",
+      "outputSha256": "7198f49c6f9a7d21af7aa6294798e6cb2ecc077deed5207a4c8b8c75beebbce3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "explanation": "Two separate rules are joined. Art. 20, first paragraph, requires the recognised institution to inform the minister's delegate of negative results. The second paragraph requires repeat checks to be done by the same institution, on another trigger (a repeat check) and binding also whoever has the tank rechecked. The second rule is recorded as a condition of the notification, which it is not: the notice is due whether or not a repeat inspection follows.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split: (1) notification of negative results by the recognised institution; (2) repeat checks or inspections must be carried out by the same institution. Give each the tank scope as its condition. Keep this record with successor links.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: the notice is due whether or not a repeat check follows. Split into lk-b4a3a24a-1f86-4f0e-aecf-2258445a5537 (notice) and lk-33ff05f3-fe20-499f-a8fd-d6e6a686a26e (same institution), each with the tank scope as a condition; this record is kept with successor links.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The archived title note states that the decree's provisions on rail transport were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. This article concerns road tanks only, so the repeal does not affect the claim.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in the limitations that the rail provisions were repealed from 7 December 2017 (evidence: title note, passage p-8bd8bf993a47b99be8c73b6c) and limit any present reading to road transport (ADR).",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Both successors state the rail repeal and that it does not affect this article, which concerns road tanks only.",
+          "resolutionEvidence": ["p-8bd8bf993a47b99be8c73b6c", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43610a61a2fdbf902244602e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bb16d5b3a3ef3b79f33a92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-416017f1609beaba3e506541",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 2 November 2017 (2017-11-02/09), Art. 28: not archived; only the Justel title note was read.",
+        "ADR and RID: not archived, not read.",
+        "Brussels government decree of 22 September 2022 and its implementing decree: not read; only the repeal markers were read."
+      ],
+      "successorIds": [
+        "lk-b4a3a24a-1f86-4f0e-aecf-2258445a5537",
+        "lk-33ff05f3-fe20-499f-a8fd-d6e6a686a26e"
+      ]
+    },
+    {
+      "propositionId": "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9",
+      "inputSha256": "462e82ac1f7dcca8c3aa9cdf9db211d65b63c008b51c848ab62c758d5f365c30",
+      "outputSha256": "6f43649151e8e8371ed6531f8ebfc24f7baa0bd164eba9442197608864f3d27f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The archived title note states that the decree's provisions on rail transport were repealed by the royal decree of 2 November 2017, art. 28, with effect from 7 December 2017. This is the record that defines the decree's scope, and it says road or rail. Its limitation mentions only regional replacement or repeal, not that the archived source itself marks the rail part as repealed.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in the limitations that the rail provisions were repealed from 7 December 2017 (evidence: title note, passage p-8bd8bf993a47b99be8c73b6c) and limit any present reading to road transport (ADR).",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed: the title note marks the rail provisions as repealed from 7 December 2017. It is quoted as an exception, and the actor and title now limit the present reading to road transport.",
+          "resolutionEvidence": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The decree's title excludes explosive and radioactive substances, and art. 1, 9°, defines dangerous goods by listed classes with UN-number exclusions. A scope record should say that 'dangerous goods' has this restricted meaning.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the restricted definition of art. 1, 9°, and the title exclusion as evidence-backed exceptions.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The definition of Art. 1, 9°, is quoted in full as a condition and the exclusion in the title as an exception.",
+          "resolutionEvidence": ["e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/jurisdiction",
+          "explanation": "UNKNOWN, although the source is a Belgian royal decree and sibling records of the same decree use BE. The archived text shows the Brussels article as repealed from 27 October 2022.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Set BE and state that the Brussels-Capital Region version was repealed from 27 October 2022.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "resolutionNote": "Jurisdiction set to BE; the Brussels repeal of Art. 2 from 27 October 2022 is quoted as an exception. Which text applies in each Region stays UNKNOWN in the limitations.",
+          "resolutionEvidence": ["e1", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e124f3e87a65da328fe6b514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a1b5fe0db710d79058da40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 2 November 2017 (2017-11-02/09), Art. 28: not archived; only the Justel title note was read.",
+        "ADR and RID: not archived, not read.",
+        "Brussels government decree of 22 September 2022 and its implementing decree: not read; only the repeal markers were read."
+      ]
+    },
+    {
+      "propositionId": "lk-ecc3f7f8-290d-4268-9af6-9e8ccf735c4f",
+      "inputSha256": "6f9d62ed5b68cd4e8e972ff7223e131d2a9220c4d2364f20d1dd72515e68914f",
+      "outputSha256": "a1ccc22a4d0e81af43becb1b18acb6144acb45c2cd50ebb2f6a98ad275a80391",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Two independently amendable deadlines with different triggers are joined: Article 73(3) (widespread infringement or critical-infrastructure incident, two days) and Article 73(4) (death, ten days, with its own causal-link or suspicion trigger). The action only says 'apply the accelerated reporting deadlines'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record for Article 73(3) and one for Article 73(4), each naming the report to the market surveillance authority as the action. Keep this record with successor links.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: two deadlines with different triggers. Split into lk-617d7841-2697-495a-ba4d-e642b3b1e8e0 (Article 73(3)) and lk-eec69d00-0933-4633-a142-a1ddb95bf4ae (Article 73(4)), each with the report to the market surveillance authority as the action; this record is kept with successor links.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 73(9) and (10) limit reporting to incidents under Article 3(49)(c) for certain Annex III systems whose providers have equivalent Union reporting duties, and for medical-device systems. For these, the critical-infrastructure and death deadlines do not apply under this article. The record has no exception and does not mention these paragraphs.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add Article 73(9) and (10) (p-05c4f8219beb25e4e766c489) as exceptions in the successors.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors quote Article 73(9) and (10) as exceptions. They also state the AI Office route of Article 75(1 bis) and the exclusion for Annex I, section B products in Article 2(2), which the finding does not mention. Whether a widespread infringement stays reportable within two days under paragraphs 9 and 10 is kept as UNKNOWN.",
+          "resolutionEvidence": [
+            "p-05c4f8219beb25e4e766c489",
+            "p-b082dc361adc270efaf212cf",
+            "p-a531c8f2edf4c8d07fe9dfdb"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The general 15-day period of paragraph 2, from which these deadlines depart, is in lk-3cda3b61-f1c4-474f-8cea-5184bca443e5 and is not linked. Paragraph 5 allows an initial incomplete report; not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Link the general reporting record and mention paragraph 5.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors are linked to the general reporting record as an exception to its time limit and state the initial incomplete report of paragraph 5.",
+          "resolutionEvidence": ["e1", "e2", "p-656e652d721d92eb40fd8512"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Article 113 delays the high-risk classification rules to 2 December 2027 (Annex III) and 2 August 2028 (Annex I). Article 73 applies to high-risk systems, so these dates matter; the record only says to verify Article 113.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "State the staged dates and the open question of how Article 73 operates before them.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors quote the general application date and the two staged dates of Article 113. How Article 73 operates before the classification rules apply is kept as UNKNOWN, because the text does not say.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-656e652d721d92eb40fd8512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdeef1367d5a51839c3aade9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-015b2cae79a8fbfe893a95e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c4f8219beb25e4e766c489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b082dc361adc270efaf212cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47bee2b7107ca9cea49bfb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9586dd430c274c30d44e9b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b2eea23c7afb2ad1739cc12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published in the Official Journal: not archived; only its effect in the archived consolidated text was read.",
+        "Commission guidance under Article 73(7): not found in the archive, not read."
+      ],
+      "successorIds": [
+        "lk-617d7841-2697-495a-ba4d-e642b3b1e8e0",
+        "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae"
+      ]
+    },
+    {
+      "propositionId": "lk-f29c3e69-d28c-4803-bc26-3ba87548b12d",
+      "inputSha256": "f57e6751be3ff5574258ea0bd30273f4059e9cb78f75da1a36b5b4633f5a4986",
+      "outputSha256": "3a7e1a63ab34ebb57aacfdfb50c328e3ebf11afd6dab3a5e22267f91af3db9e9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Regulation (EU) 2026/1744 inserted Article 6(1 bis), (1 ter) and (1 quater) in the same archived passage. They change both conditions: systems used only for non-safety assistance, optimisation, efficiency, automation, convenience or quality control are not safety components; systems whose failure would endanger health and safety are; and third-party assessment required only for other risks does not meet point (b). The record states the two conditions with no exception and no reference. The records that hold these rules (lk-8dc9655b-af66-4304-bc28-5e8a4c1115dc, lk-5fc00e4a-0a06-4ad3-9eb3-027c04dc5c10) are marked rejected, so a reader of this record is not led to them.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add paragraphs 1 bis, 1 ter and 1 quater as evidence-backed qualifications of points (a) and (b), or link them once reinstated.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Paragraphs 1 bis, 1 ter and 1 quater are quoted as qualifications of points (a) and (b). The two rejected records are named with their status; this record does not rely on them.",
+          "resolutionEvidence": ["e6", "e4", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The archived Article 113, third paragraph, point (c), makes Chapter III sections 1-3 (which include Article 6, except paragraph 5) applicable from 2 August 2028 for systems classified under Article 6(1) and Annex I. The record only asks to verify application dates, though the text is in the same archived source (p-6abc0547ec41fe9c00919b55; see lk-a0e931a9-797c-4080-8aa1-289a836b9dc2).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add this date as timing with the Article 113 quotation, or link the staged-dates record.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The date 2 August 2028 is stated as timing with the Article 113 quotation.",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "For products under Annex I, section B, Article 2(2) leaves only Article 6(1), Article 60 bis and Articles 102-112 applicable (and Articles 57-59 conditionally). High-risk classification there does not trigger the ordinary high-risk duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "Article 2(2) is quoted: for Annex I, section B products the classification does not trigger the ordinary high-risk duties. The limitations note that the Machinery Regulation is listed in section B.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83059fe26d5bf1956c357bfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 as published in the Official Journal: not archived; only its effect in the archived consolidated text was read."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-e5b88475-c86a-436a-abb1-38df9975e34d",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-e5b88475-c86a-436a-abb1-38df9975e34d",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-677348fd-1d29-468f-aada-72578989f1bf",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}

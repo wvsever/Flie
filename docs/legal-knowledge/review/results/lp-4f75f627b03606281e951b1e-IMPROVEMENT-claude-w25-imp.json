@@ -1,0 +1,724 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4f75f627b03606281e951b1e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "cd757a12c77927cd5ec3dfb2e46a4a1676f87922",
+  "startedAt": "2026-12-23T18:33:47Z",
+  "completedAt": "2026-12-23T18:51:20Z",
+  "assigned": [
+    "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+    "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+    "lk-0a12c7f7-44c2-42e4-8313-388173041193",
+    "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+    "lk-0cac25e5-5765-4383-a931-2466db01d502",
+    "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+    "lk-10255010-6550-492b-b523-c8ef9d908bce",
+    "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+    "lk-d504a903-dbd9-4052-98d0-78575e0a1e94"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-068d02ac-5c02-4f9d-af5b-e961067fa6bb",
+      "inputSha256": "010bc18204bd36271a38199824f56c396af0baa03bd18005d7268e08b0010bf8",
+      "outputSha256": "e1768228e54d4c53a66eb64ab8d7cef742b29c4fca4dcf55583e7fa719c42554",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] Annex 5.28, chapter II, § 1 lists three minimum service lives: 20 years for concrete, steel or timber constructions, 10 years for inner liner foils and 10 years for 'overige constructies'; the record omits the third category.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add '10 years for other constructions (10 jaar voor overige constructies)' to the quantities, with a quote.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified: annex 5.28, chapter II, § 1 lists '10 jaar voor overige constructies' (p-e7ab73393f9f0c9301736f07); added as evidence e14 and to title and quantities.",
+          "resolutionEvidence": ["e14", "p-e7ab73393f9f0c9301736f07"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Art. 5.28.4.3, § 2, last paragraph, says that for installations permitted before 1 October 2019 the § 2 obligations apply from 1 October 2022; the record does not mention it (date passed, so not material today).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally note the 1 October 2022 transitional date for stores of other liquid fertilisers permitted before 1 October 2019.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.28.4.3, § 2, last paragraph: 'Voor inrichtingen die voor 1 oktober 2019 vergund zijn, gelden deze verplichtingen vanaf 1 oktober 2022.' (p-b1a32f77de84946d0b901a41); added as timing with evidence e15.",
+          "resolutionEvidence": ["e15", "p-b1a32f77de84946d0b901a41"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] Annex 5.28, chapter II, § 1 lists a third minimum service life, '10 jaar voor overige constructies', which the quantities and the e1-e3 quotes leave out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'and 10 years for other constructions' with a quote of that line of passage p-e7ab73393f9f0c9301736f07.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as Opus a f1: third service life (10 years for other constructions) added with evidence e14.",
+          "resolutionEvidence": ["e14", "p-e7ab73393f9f0c9301736f07"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7ab73393f9f0c9301736f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Added the third minimum service life and the 1 October 2022 transitional date from the archived passages; nothing else changed."
+    },
+    {
+      "propositionId": "lk-0790c314-d81f-4c19-b221-5fb807f4d6c4",
+      "inputSha256": "18b81f4a53995ee905545914688ece6e3920a0d185e31146caac68a6d135ec03",
+      "outputSha256": "3c2e518a579d5085de757273faed835653d0723005a390fd42aece1b5ebc1358",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The record combines the scope rule of section 5.17.4 (art. 5.17.4.1.1 and 5.17.4.1.2: rubric 17, CLP pictograms, transport exception) with the classification thresholds and classes of annex 1 rubrics 17.3.2.1.1, 6.4 and 17.4. These are independently amendable rules from a different instrument part, and the rubric 17.3.2.1.1 and 6.4 thresholds are already stated by the ACTIVE records lk-220d70e6-d147-496a-839b-95f0be4b5c32 and lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56, so this part duplicates them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Keep this record to art. 5.17.4.1.1 and 5.17.4.1.2 (scope, pictogram rule, transport exception and its port/quay/rail-yard counter-exception). Remove the classification quantities and the rubric 6.4 redirection from the title, conditions and quantities, and point to lk-220d70e6-d147-496a-839b-95f0be4b5c32 (rubric 17.3.2.1.1) and lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 (rubric 6.4); move the rubric 17.4 class 3 band to its own record if none exists.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified that the classification thresholds (rubrics 17.3.2.1.1, 6.4, 17.4) and the rubric 17 note are annex 1 rules held by ACTIVE records lk-220d70e6 (17.3.2.1.1 and the GHS02 note), lk-894d0923 (6.4) and lk-b0457a31 (17.4). The record is narrowed to art. 5.17.4.1.1-5.17.4.1.2: evidence e9-e13, the second condition and the quantities are removed and a limitation cross-references those records. Not SPLIT or MERGED: the remaining scope rule is held by no other record.",
+          "resolutionEvidence": [
+            "p-bed215324516fc36b4f4ceb3",
+            "p-256c0827eccaf30608e03f3f",
+            "p-87ff9921f54b4ffc71c6d2eb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] Art. 5.17.4.1.2, § 2 takes short-term transport-linked storage out of 'de voorschriften van dit reglement' (the whole regulation), not only out of section 5.17.4; the record's wording 'the rules' is acceptable but could say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Say that such storage is not subject to the provisions of VLAREM II as a whole (art. 5.17.4.1.2, § 2).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: art. 5.17.4.1.2, § 2 says the storage 'is niet onderworpen aan de voorschriften van dit reglement' (p-87ff9921f54b4ffc71c6d2eb); title and exception now say it is outside VLAREM II as a whole.",
+          "resolutionEvidence": ["e5", "p-87ff9921f54b4ffc71c6d2eb"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] Besides the scope rule of arts. 5.17.4.1.1-5.17.4.1.2, the record restates the classification thresholds of annex 1 rubrics 17.3.2.1.1, 6.4 and 17.4 and the rubric 17 note on liquid fuels without GHS02 (e9-e13). These are separate rules of a separate part of the instrument and are already stated by ACTIVE records lk-220d70e6-d147-496a-839b-95f0be4b5c32 (17.3.2.1.1), lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56 and lk-6305034e-fb96-4463-b7ee-8eb6f5ce0925 (6.4 and the GHS02 note) and lk-b0457a31-1546-4395-9b54-bfe2aa08497f (17.4), so the record is compound and partly duplicates them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Keep the record to the scope of section 5.17.4 (art. 5.17.4.1.1), the pictogram rule and the transport exclusion with its port/quay/rail-yard counter-exception (art. 5.17.4.1.2), and the art. 1.1.2 liquid groups if needed; remove the classification-list quantities, the second condition and evidence e9-e13 from the title and body and point to the rubric records named here.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f1; narrowed to the scope rule; lk-6305034e (named by Opus b) is SPLIT, so the cross-reference names the ACTIVE records lk-220d70e6, lk-894d0923 and lk-b0457a31.",
+          "resolutionEvidence": ["p-bed215324516fc36b4f4ceb3", "p-87ff9921f54b4ffc71c6d2eb"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] Rubric 17.4 covers stores of dangerous liquids and solids 'in verpakkingen met een inhoudsvermogen van maximaal 30 liter of 30 kilogram' with a maximum storage between 50 and 5000 kg or l; the record states 'small stores of dangerous liquids and solids between 50 kg or 50 l and 5,000 kg or 5,000 l ... are class 3' without the packaging limit, which overgeneralises the class 3 threshold to bulk storage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Remove the rubric 17.4 statement with the other classification thresholds (f1); if it is kept, state the packaging limit of at most 30 l or 30 kg per packaging.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The unbounded rubric 17.4 statement is removed with the other thresholds; the cross-referenced lk-b0457a31 states the packaging limit of at most 30 l or 30 kg, as in rubric 17.4 ('in verpakkingen met een inhoudsvermogen van maximaal 30 liter of 30 kilogram', p-5a57bc352109346f6caef774).",
+          "resolutionEvidence": ["p-5a57bc352109346f6caef774"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-256c0827eccaf30608e03f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a57bc352109346f6caef774",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Narrowed to the scope rule of art. 5.17.4.1.1 and 5.17.4.1.2 with a cross-reference to the ACTIVE classification-list records; transport exception worded as the text has it."
+    },
+    {
+      "propositionId": "lk-0a12c7f7-44c2-42e4-8313-388173041193",
+      "inputSha256": "e94934208eabb5cc87356e2cff926e639cdc3036b11049060bc3000d97ae0723",
+      "outputSha256": "99380c9924efc3316e0d340e139ecb51067ac9ae45468057a9fa5b5e90a909eb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The record is pinned to the art. 1.1.2 version 'vanaf 2026-11-03 tot 2026-12-10', which is no longer in force, and its limitation says the archive holds no later consolidated version and that the later wording was not read. The archive now holds the version from 12 December 2026 with no end date (flemish-vlarem-ii-art-1-1-2-2026-12-12, Codex version 1533300), the one-day version of 11 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-11) and the codex copy of 13 December 2026 (art. 1.1.2 listed '12/12/2026 - ...'). I read the definition of 'code van goede praktijk', the list a. to g. with its order of precedence, and the sentence on application to other parts in those texts: the wording is identical. As it stands the record presents a current definition as expired and its limitation is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Re-cite the definition from the version of art. 1.1.2 in force from 12 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-12, version 1533300, open end), state that the wording is unchanged since 3 November 2026 (including the one-day version of 11 December 2026), update the title and timing accordingly, and replace the stale limitation.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: art. 1.1.2 version 1533300 from 12 December 2026 (p-58d80095f69d3ade95b76b0f, no end date; Codex copy of 13 December 2026 lists '1.1.2. (12/12/2026 - ...)', p-3d6b4aa71f0dd4ed70bda150) has the same definition, list a.-g., precedence clause and application sentence as the version of 3 November-10 December 2026 (p-48da6d7684e6d9148a1ac489) and the one-day version of 11 December 2026 (p-76a7a2a34d7223c2ee3944f3). Evidence re-cited (e5-e7), title, timing and first limitation updated.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "p-58d80095f69d3ade95b76b0f",
+            "p-76a7a2a34d7223c2ee3944f3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The record is bound to the art. 1.1.2 version that ended on 10 December 2026 and says the later consolidated version was not read. The archive now holds it: the Codex consolidation of 13 December 2026 shows art. 1.1.2 from 12 December 2026 with the 'code van goede praktijk' definition, its list a-g and the precedence clause word for word unchanged (passage p-60c08c22d6f7ea1d47f31e3d); the same version is saved as flemish-vlarem-ii-art-1-1-2-2026-12-12.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from the current version (from 12 December 2026) and update the title, timing and first limitation to say the definition continues unchanged from 11 December 2026.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same as Opus a f1: evidence now from the version from 12 December 2026; stale limitation replaced.",
+          "resolutionEvidence": ["e5", "e6", "e7", "p-58d80095f69d3ade95b76b0f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76a7a2a34d7223c2ee3944f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6b4aa71f0dd4ed70bda150",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Re-cited from the current version of art. 1.1.2 (12 December 2026); wording compared with the two earlier versions."
+    },
+    {
+      "propositionId": "lk-0ae9b6ff-3720-4935-afc6-59c61b06b9fd",
+      "inputSha256": "7c6d3c6b91f764f95da9d7c20f5d9500cc3455f8df8d95e9e7eca552d172710b",
+      "outputSha256": "441fcddbca6b8b2e117947e75217e62e08df7d607105ac08423ea54e5e4cb366",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 5.16.4.4.10, § 2 (and the general condition of art. 5.16.4.4.0, 6°) lets the environmental permit impose conditions that derogate from the subsection for refuelling motor vehicles that stay within the company and are refuelled on site with LPG. That is the typical case of a construction company's own LPG refuelling point, and the record lists only the anchoring alternative as an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception: for refuelling vehicles that stay within the company and are refuelled there with LPG, the environmental permit may impose conditions departing from these rules (art. 5.16.4.4.10, § 2; art. 5.16.4.4.0, 6°), with a quote.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.16.4.4.10, § 2 (p-a04747077dacd459c98c6ed1) lets the permit impose conditions departing from 'onderhavige afdeling' for company vehicles refuelled on site with LPG; art. 5.16.4.4.0, 6° (p-856abbf196f87981d9073c1f) says the same for 'deze subafdeling'. Added as an exception with evidence e9 and e10.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "p-a04747077dacd459c98c6ed1",
+            "p-856abbf196f87981d9073c1f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f2] Section 5.16.4 applies to installations of subrubric 16.4 and not to loading and unloading of tank trucks, tank wagons and loading vessels (art. 5.16.4.1.1); the record does not state this scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the subrubric 16.4 scope and the loading/unloading exclusion of art. 5.16.4.1.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 5.16.4.1.1 (p-f3480a381e2960978446f584) applies section 5.16.4 to subrubric 16.4 and not to loading and unloading of tank trucks, tank wagons and loading vessels; added as a condition (e11, e12). The archived heading gives no start date ('(vanaf )'); recorded in a limitation.",
+          "resolutionEvidence": ["e11", "e12", "p-f3480a381e2960978446f584"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] The record bundles eleven points of § 1 (installation, distances, inspection, fencing, decommissioning); points 10° and 11° are also restated in art. 5.16.4.4.0, 2° and 3°. Acceptable as one article paragraph, but splitting the decommissioning duty would ease amendment tracking.",
+          "resolution": "DISMISSED",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "§ 1 is one list of conditions for one installation type with the same actor and trigger ('beantwoorden ... aan de volgende voorwaarden', p-e791fc1461d7638bbbc49cf2); the reviewer calls it acceptable. The overlap of 10° and 11° with art. 5.16.4.4.0, 2° and 3° is now noted in a limitation.",
+          "resolutionEvidence": ["p-e791fc1461d7638bbbc49cf2", "p-856abbf196f87981d9073c1f"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 5.16.4.4.10 § 2 (and art. 5.16.4.4.0, 6°, for the whole subsection) allows the environmental permit to impose conditions that depart from these rules for refuelling motor vehicles that stay within the company and are refuelled there with LPG. The record states the § 1 conditions as absolute and omits this derogation, which matters for a contractor's own LPG refuelling point.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception quoting § 2 (passage p-a04747077dacd459c98c6ed1): for company vehicles refuelled on site with LPG, the permit may set conditions that depart from this section.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1; exception added quoting § 2 and art. 5.16.4.4.0, 6°.",
+          "resolutionEvidence": ["e9", "e10", "p-a04747077dacd459c98c6ed1"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The exception 'Other anchoring methods giving an equivalent guarantee are allowed' cites e4, but the e4 quote stops before 'indien andere methoden van verankering een gelijkwaardige waarborg verzekeren zijn deze eveneens toegelaten'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Extend the e4 quote or add a quote covering the alternative-anchoring clause.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "e4 now quotes point 5° to its end, including 'indien andere methoden van verankering een gelijkwaardige waarborg verzekeren zijn deze eveneens toegelaten' (p-e791fc1461d7638bbbc49cf2).",
+          "resolutionEvidence": ["e4", "p-e791fc1461d7638bbbc49cf2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e791fc1461d7638bbbc49cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04747077dacd459c98c6ed1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856abbf196f87981d9073c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Added the permit derogation for on-site LPG refuelling of company vehicles and the section scope; e4 extended to the alternative-anchoring clause."
+    },
+    {
+      "propositionId": "lk-0cac25e5-5765-4383-a931-2466db01d502",
+      "inputSha256": "b76b49df703ed78c135965a90cdd9a879eb68376911541810280c27e7d1207b9",
+      "outputSha256": "b5acb6ca79d7a61dde238373a73744d3af810c1c0a51319b8a915b196b3ca41f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The limitation leaves open whether construction dewatering is covered. Under art. 5.53.4.1 § 1 section 5.53.4 applies only to first-class activities of rubrics 53.5.2°, c), 53.6, 53.7, 53.8 and 53.12; dewatering technically needed for works is rubric 53.2 in the classification list (version from 3 November 2026), which is not listed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that construction dewatering under rubric 53.2 falls outside section 5.53.4 and therefore outside this duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: rubric 53.2 is 'bemaling die technisch noodzakelijk is voor de verwezenlijking van werken of de aanleg van nutsvoorzieningen' (p-616080d736b9a0de54f47319, version 1553171 from 3 November 2026) and art. 5.53.4.1, § 1 (p-e5105981344cd985ee9aa7db) lists only 53.5.2°, c), 53.6, 53.7, 53.8 and 53.12; added as an exception (e5) and the open limitation replaced.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-616080d736b9a0de54f47319",
+            "p-e5105981344cd985ee9aa7db"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3e18bb2072c720a89cd0738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5105981344cd985ee9aa7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71c1ef07d662b2559e980e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Construction dewatering under rubric 53.2 recorded as outside section 5.53.4."
+    },
+    {
+      "propositionId": "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+      "inputSha256": "55ce0e64231e309d641376c9c160946518bbfc20711c32b699f6d52f5b953e78",
+      "outputSha256": "7d15beedb4784ea772ff7f785357b5c3f8d5051e0a5fd0baa8880b89fb939783",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[GPT-6.2 p1020 f1] The actual cited text and a second non-authentic consolidation both show mg/Nm® rather than the claimed cubic-metre unit. The likely correction is not an authenticated unit.",
+          "proposedCorrection": "Acquire the Belgian Gazette publication of the 16 May 2014 inserting decree and verify the unit; until then preserve unknown rather than asserting the unit in the title.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the archived text reads '10 mg/Nm®' (p-b9df34378171a26e81b9b36d); the Gazette is not archived. The title no longer asserts mg/Nm³ and states the unit as archived with the evident reading unconfirmed; quantities and limitation already said so.",
+          "resolutionEvidence": ["e6", "p-b9df34378171a26e81b9b36d"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 p1020 f2] Article 4.4.7.2.1 permits operator classification for persistently different or unlisted substance properties; the examples do not establish unconditional category. Article 4.4.7.2.3 expressly covers 2.4–2.9, not 2.2bis.",
+          "proposedCorrection": "Link classification context, bound examples to their actual properties and do not import 2.3 thresholds into 2.2bis.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 4.4.7.2.1 (p-4a670db8708e3fb17d08efb8) lets the operator determine another category for a listed substance whose properties on site consistently differ, or for an unlisted one; added as an exception (e13, e14) and the annex condition bounded. Art. 4.4.7.2.3 (p-43a2c3799b69fe5f7930a825) names only 'Artikel 4.4.7.2.4 tot en met 4.4.7.2.9'; the limitation now says so and that its thresholds are not a condition of this rule. The record imported no 4.4.7.2.3 threshold.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "p-4a670db8708e3fb17d08efb8",
+            "p-43a2c3799b69fe5f7930a825"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] Art. 4.4.7.2.1, third paragraph, lets the operator determine a different dust category where a listed substance's properties during its stay on site consistently put it in another category, or for unlisted substances; the record's statement that silos of the listed products 'fall under the rule' is slightly too absolute.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that the annex category can be displaced by the operator's own documented determination under art. 4.4.7.2.1, third paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as GPT f2 (first part): operator determination under art. 4.4.7.2.1, third paragraph, added.",
+          "resolutionEvidence": ["e13", "e14"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 4.4.7.2.1 lets the operator itself set the dust category, with reasons, when a listed substance's properties on site consistently put it in another category or the substance is not listed; the annex 4.4.7.1 listing is therefore not conclusive for a given silo.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that the operator determines the category under art. 4.4.7.2.1 where the annex listing does not fit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as GPT f2 (first part): operator determination under art. 4.4.7.2.1 added; annex listing stated as not conclusive.",
+          "resolutionEvidence": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9df34378171a26e81b9b36d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43a2c3799b69fe5f7930a825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Title keeps the unit as archived; operator category determination added; art. 4.4.7.2.3 limitation corrected."
+    },
+    {
+      "propositionId": "lk-10255010-6550-492b-b523-c8ef9d908bce",
+      "inputSha256": "39d240f714bae972861fad1120254ec53eea255d0747682b86fdea3972e78cb0",
+      "outputSha256": "8b37007a6ec9460ff4d79cf2f5bf78ebcfcc5a1737e1acd50adbe1d45547b29e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The limitation says force on 9 December 2026 was not verified; the codex copy of 13 December 2026 lists 'Rubriek 19 tot 20.5. (03/11/2026 - ...)' open-ended with the same rubric 19.6 rows.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation: the 3 November 2026 version is still shown as current in the codex of 13 December 2026.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the Codex copy of 13 December 2026 lists 'Rubriek 19 tot 20.5. (03/11/2026 - ...)' (p-163d5435da6cc55abca26505); limitation updated.",
+          "resolutionEvidence": ["p-163d5435da6cc55abca26505"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f1] Rubric 19.6 classifies any store of wood and similar products whoever operates it; naming only carpentry, timber-frame or roofing companies narrows the actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Describe the actor as the operator of a store of wood, bark, reed, flax, straw or similar products (for example a carpentry, timber-frame or roofing company).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Rubric 19.6 classifies 'opslagplaatsen van hout ...' whoever operates them (p-ab56b748e24d114362314115); actor is now the operator of such a store, trades given as examples.",
+          "resolutionEvidence": ["e2", "p-ab56b748e24d114362314115"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab56b748e24d114362314115",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc87d190ff4073343abfa7d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-163d5435da6cc55abca26505",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Actor broadened to any operator of such a store; force limitation updated."
+    },
+    {
+      "propositionId": "lk-cc9c7408-40f0-431c-a80c-49ac19bc691b",
+      "inputSha256": "ddd1c0f63800f64ef4bbb554e9bdcf8c69925967fff9cc3ad8703f8029d31064",
+      "outputSha256": "52495d1733123dccbed397f60ed1fb2718bbe33ac8e0daa184b39a3068adac1d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The archive holds the decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06): its art. 71 (in force 31 December 2024) replaces '2025' by '2027' in art. 90 of the decree of 24 June 2022, postponing the GPS duty (introduced by the VLAREM train 2019) to 1 January 2027; its explanatory note says the minister may set an earlier date. The record's limitation says the amending decree was not identified.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the postponement (art. 71 of the decree of 6 September 2024 amending art. 90 of the decree of 24 June 2022) and note that, per the explanatory note, the minister could set an earlier date; the codex shows no earlier date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 71 of the decree of 6 September 2024 (p-a75eb364186f783cfa3ba105) replaces '2025' by '2027' in art. 90 of the decree of 24 June 2022, in force 31 December 2024 under art. 72 (p-9277940993c007a797e02c9a). Added as timing (e5, e6). The earlier ministerial date is stated only as the explanatory note's statement (p-9429062fc8e659bc1f674a4c), not as law; the 2022 decree is not archived.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-a75eb364186f783cfa3ba105",
+            "p-9277940993c007a797e02c9a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The limitation says the inserting decree and any transition were not checked, but the archive holds art. 71 of the Flemish government decree of 6 September 2024, which in art. 90 of the decree of 24 June 2022 replaces the year 2025 by 2027; its report to the government explains this as postponing the GPS duty, with the minister still able to set an earlier commencement date. The Codex start date of 1 January 2027 agrees.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the commencement chain (art. 90 of the decree of 24 June 2022 as amended by art. 71 of the decree of 6 September 2024) and note that the commencement may be set earlier by the minister; the report itself is not law.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1: commencement chain named; the report is cited as explanation only.",
+          "resolutionEvidence": ["e5", "e6", "p-a75eb364186f783cfa3ba105"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b, lp-6a98 f1] The archived amending decree of 6 September 2024 (art. 71, in force 31 December 2024) replaces '2025' by '2027' in art. 90 of the decree of 24 June 2022 (VLAREM train), which governs the entry into force of point 11°; its explanatory text says the minister may set an earlier date. The limitation says the amending decree is unnamed and not checked.",
+          "proposedCorrection": "Name the insertion via the VLAREM train and the postponement by art. 71 of the decree of 6 September 2024, and note that a ministerial decree could set an earlier date (none archived; the Codex shows 1 January 2027).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as Opus a f1 of lp-9997; the note's 'Vlarem-trein 2019' is reported but the inserting decree is not archived, so it is not named as law.",
+          "resolutionEvidence": ["e5", "e6", "p-a75eb364186f783cfa3ba105"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-092a2bc275e1c228fb9e8f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a75eb364186f783cfa3ba105",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9277940993c007a797e02c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9429062fc8e659bc1f674a4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Commencement chain (art. 71 of the decree of 6 September 2024) added; explanatory note used as non-binding context only."
+    },
+    {
+      "propositionId": "lk-d504a903-dbd9-4052-98d0-78575e0a1e94",
+      "inputSha256": "d039b3cb0735474048c40dbe6498bf506a4043280c0eee73bdd0a8c92a5f027e",
+      "outputSha256": "f7071469027f4c2973993a7e26d11bb6d952bdb23945c323da15ae7b7d934ad3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] VLAREL art. 41 contains two independently amendable rules: the continuing-training duty of §§ 1-2 (obligation, thirty hours a year, credit for the supplementary course) and the conflict-of-interest bar of § 3 (prohibition on using the recognition for a client with the listed links). The record joins them under kind prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (1) the training obligation of art. 41 §§ 1-2 and (2) the prohibition of art. 41 § 3, both with the end date 31 December 2026.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified art. 41 §§ 1-2 (p-fdac1d6257da55cc3161f15a, p-04860d613f02cc62d8c15e96) and § 3 (p-24139afa5fda34afe0bffdc9). Split into lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f (obligation, §§ 1-2) and lk-c25a0221-8219-47d1-a83f-4a8a194fa779 (prohibition, § 3), both ending 31 December 2026.",
+          "resolutionEvidence": [
+            "p-fdac1d6257da55cc3161f15a",
+            "p-04860d613f02cc62d8c15e96",
+            "p-24139afa5fda34afe0bffdc9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f2] Art. 41 § 1 also says seminars and study days count only if their content concerns environmental issues in general; the record omits this condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the condition on seminars and study days to the training record.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified § 1: 'Seminaries, studiedagen en dergelijke komen alleen in aanmerking als de inhoud van de bijscholing betrekking heeft op de leefmilieuproblematiek in het algemeen.' Added as a condition of successor lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f.",
+          "resolutionEvidence": ["p-fdac1d6257da55cc3161f15a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] The record combines two different rules of VLAREL art. 41: the continuing-training obligation of §§ 1-2 (at least thirty hours a year, credit for the supplementary course) and the prohibition of § 3 on using the recognition where management, family, financial or control links exist with the client. They differ in modality, condition and trigger, while the record is typed as one prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into an obligation record (art. 41 §§ 1-2) and a prohibition record (art. 41 § 3), both bounded to 31 December 2026.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as Opus a f1: split into lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f and lk-c25a0221-8219-47d1-a83f-4a8a194fa779.",
+          "resolutionEvidence": ["p-fdac1d6257da55cc3161f15a", "p-24139afa5fda34afe0bffdc9"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/5",
+          "explanation": "[Opus b f2] Evidence e10 quotes the art. 6 version that ended on 10 December 2026; the limitation says the version from 11 to 31 December 2026 keeps the same wording, but the evidence is not bound to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Cite art. 6, 3°, a) from the version from 11 December 2026 (passage p-9b5e68cee2f72f0f9e49c5c4).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Both successors cite art. 6, 3°, a) from the version from 11 to 31 December 2026 (p-9b5e68cee2f72f0f9e49c5c4); the historical original keeps its evidence.",
+          "resolutionEvidence": ["p-9b5e68cee2f72f0f9e49c5c4"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f3] Art. 41 § 1 also says seminars and study days count only when their content concerns environmental issues in general; the record leaves this out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the condition on qualifying seminars to the training record.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as Opus a f2: seminar condition in lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f.",
+          "resolutionEvidence": ["p-fdac1d6257da55cc3161f15a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efaba3f47c17a52d8a6294cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdac1d6257da55cc3161f15a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04860d613f02cc62d8c15e96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24139afa5fda34afe0bffdc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Compound record split into the training duty (§§ 1-2) and the conflict-of-interest prohibition (§ 3); original kept as SPLIT for history.",
+      "successorIds": [
+        "lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f",
+        "lk-c25a0221-8219-47d1-a83f-4a8a194fa779"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 8779 propositions; ENDS_SOON warnings for the two successors (wording ends 31 December 2026), existing NOT_YET_IN_FORCE for lk-cc9c7408 and ENDED for the SPLIT original"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8779 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-ed453d11-5556-483a-ab5c-7208b4d5779c",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, archived evidence and graph valid for every corrected and new record"
+    },
+    {
+      "command": "validate.history fr-5b1560ab-7cce-4677-8b70-0d66b0e78b06",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}

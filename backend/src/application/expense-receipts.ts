@@ -821,6 +821,25 @@ export async function sweepReceiptReservations(
   return stale.length;
 }
 
+/** Today for the company, and the instant before which decided receipts are past their period. */
+export interface ReceiptPeriod {
+  readonly day: LocalDate;
+  readonly before: string;
+}
+
+/** Read once a night and shared with the purchases that follow the same period (ADR 0086). */
+export async function receiptPeriod(
+  deps: Pick<ExpenseReceiptDeps, 'retention' | 'companyTimeZone'>,
+  now: string,
+): Promise<ReceiptPeriod> {
+  const [policy, timeZone] = await Promise.all([
+    deps.retention.getPolicy(),
+    deps.companyTimeZone(),
+  ]);
+  const day = localDateIn(new Date(now), timeZone);
+  return { day, before: startOfLocalDay(receiptCutoffDay(day, policy.receiptYears), timeZone) };
+}
+
 /**
  * Deletes decided receipts, image and record, after 31 December of the year that is the
  * receipt period (its own setting under Record retention, not the photos') after the year of the
@@ -830,16 +849,9 @@ export async function sweepReceiptReservations(
  */
 export async function sweepExpiredReceipts(
   deps: ExpenseReceiptDeps,
-  now: string,
+  { day, before }: ReceiptPeriod,
   maxPerRun = 200,
 ): Promise<number> {
-  const [policy, timeZone] = await Promise.all([
-    deps.retention.getPolicy(),
-    deps.companyTimeZone(),
-  ]);
-  const day = localDateIn(new Date(now), timeZone);
-  const cutoff = receiptCutoffDay(day, policy.receiptYears);
-  const before = startOfLocalDay(cutoff, timeZone);
   let removed = 0;
   while (removed < maxPerRun) {
     const batch = await deps.expenseReceipts.expired(
@@ -860,8 +872,9 @@ export async function sweepExpiredReceipts(
 export async function receiptMaintenance(
   deps: ExpenseReceiptDeps,
   now: string,
+  period: ReceiptPeriod,
 ): Promise<{ expiredReceipts: number; receiptReservations: number }> {
-  const expiredReceipts = await sweepExpiredReceipts(deps, now);
+  const expiredReceipts = await sweepExpiredReceipts(deps, period);
   const receiptReservations = await sweepReceiptReservations(deps, now, 100);
   return { expiredReceipts, receiptReservations };
 }

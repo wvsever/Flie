@@ -21,7 +21,31 @@ export const FINDING_NOTE_MAX = 1000;
 export const TOLD_WHOM_MAX = 200;
 export const OFFSET_CM_MAX = 10_000;
 
-export interface GroundWorks {
+/** Works near a transport pipeline or a gas distribution pipe, as the office types them (ADR 0090). */
+export interface SpecialWorks {
+  /** In the protected zone of a transport pipeline. */
+  readonly nearPipeline: boolean;
+  readonly operatorsNotifiedOn: string | null;
+  readonly operatorsAnsweredOn: string | null;
+  readonly startConfirmedOn: string | null;
+  readonly findingsSignedOn: string | null;
+  readonly nearGas: boolean;
+}
+
+/** A record's fields for these works; none for no record or a copy kept from before they existed. */
+export function specialWorks(record: Partial<SpecialWorks> | null): SpecialWorks {
+  return {
+    nearPipeline: record?.nearPipeline ?? false,
+    operatorsNotifiedOn: record?.operatorsNotifiedOn ?? null,
+    operatorsAnsweredOn: record?.operatorsAnsweredOn ?? null,
+    startConfirmedOn: record?.startConfirmedOn ?? null,
+    findingsSignedOn: record?.findingsSignedOn ?? null,
+    nearGas: record?.nearGas ?? false,
+  };
+}
+
+/** A copy this phone kept from before ADR 0090 has none of the fields of `SpecialWorks`. */
+export interface GroundWorks extends Partial<SpecialWorks> {
   readonly workOrderId: string;
   readonly flagged: boolean;
   readonly klipReference: string | null;

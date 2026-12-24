@@ -11,11 +11,13 @@ const AGENT: AgentRow = {
   companyPapers: true,
   workerPapers: false,
   state: 'active',
+  connectedWith: null,
   keyExpiresAt: '2027-03-23T10:00:00.000Z',
   createdByName: 'Alex Admin',
   lastUsedAt: null,
   version: 1,
 };
+const ADDRESS = 'https://flie.example.invalid/api/v1/agent/mcp';
 const KEY = `flie_agent_${'a'.repeat(43)}`;
 
 describe('Agents', () => {
@@ -41,7 +43,9 @@ describe('Agents', () => {
 
   async function answerList(agents: readonly AgentRow[]): Promise<void> {
     await settle(fixture);
-    http.expectOne({ method: 'GET', url: '/api/v1/agents' }).flush({ agents });
+    http
+      .expectOne({ method: 'GET', url: '/api/v1/agents' })
+      .flush({ agents, address: ADDRESS, signIn: true });
     await settle(fixture);
   }
   const tick = (name: string): void => {
@@ -53,7 +57,7 @@ describe('Agents', () => {
     return button;
   };
   const shownKey = (): string | undefined =>
-    root.querySelector<HTMLInputElement>('input[readonly]')?.value;
+    root.querySelector<HTMLInputElement>('input[aria-label^="Key of"]')?.value;
 
   async function fill(): Promise<void> {
     const name = root.querySelector<HTMLInputElement>('#agent-name');
@@ -137,5 +141,21 @@ describe('Agents', () => {
     await answerList([revoked]);
     expect(shownKey()).toBeUndefined();
     expect(root.querySelector('.row-actions')).toBeNull();
+  });
+
+  it('shows the web address with its warning, and no new key for a connected assistant', async () => {
+    await answerList([
+      { ...AGENT, connectedWith: 'claude.ai' },
+      { ...AGENT, id: '2', displayName: 'Other', connectedWith: 'chatgpt.com', state: 'paused' },
+    ]);
+    expect(
+      root.querySelector<HTMLInputElement>('input[aria-label="Connect by web address"]')?.value,
+    ).toBe(ADDRESS);
+    expect(root.textContent).toContain('sign in to Flie');
+    expect(root.textContent).toContain('Everyone who can use the connector');
+    expect(root.textContent).toContain('connected with claude.ai · connected until');
+    expect(root.textContent).toContain('Paused');
+    expect(root.querySelector('button[aria-label^="New key for"]')).toBeNull();
+    expect(root.querySelectorAll('button[aria-label^="Revoke"]')).toHaveLength(2);
   });
 });

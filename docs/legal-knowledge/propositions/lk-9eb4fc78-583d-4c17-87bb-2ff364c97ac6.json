@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6",
   "kind": "exception",
   "title": "Permit-free acts decree art. 12.1 (Justel text updated to 26 November 2026): no urban-development permit is needed for telecommunication transmitting and receiving installations placed entirely inside existing buildings or constructions (where applicable behind radio-transparent materials that look like the existing ones), on the outside of existing buildings in the façade colour or a neutral colour without rising above them, on an existing building in an industrial area with a supporting structure of at most 5 m above the building and the accompanying technical installation housed in the building, underground or on the roof, on a permitted pylon or mast without increasing its height, on an existing permitted high-voltage pylon raising it by at most 5 m with the accompanying technical installation underground or immediately adjoining the pylon and at most 30 m³ per public telecom operator, on existing lighting poles on public domain up to 5 m above the luminaire, for stability and safety of existing installations, ground-based installations up to 5 m high with their underground constructions and an above-ground volume per public operator of 3, 5 or 10 m³ where the highest antenna is lower than 15, 25 or 35 m and 30 m³ where it is higher than 35 m, and installations on public domain of at most 30 m³ per public operator and 5 m high",
@@ -157,7 +157,8 @@
     "The general limits of arts. 1.2 to 1.6 apply to every exemption in this decree (other legislation such as heritage and archaeology, conflicting permit conditions, plans and recent subdivision permits, acts needing an EIA, appropriate assessment or mobility study, watercourse strips); see the companion proposition on those articles.",
     "For Flie: whether a job is permit-free depends on facts Flie cannot verify (zoning, whether the building is mainly permitted or deemed permitted, heritage status, distances, plans). Flie may at most record the company's own assessment for a site as unvalidated office data; it must not decide that no permit is needed.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-23: after a GPT-6.2 review (gpt62-lr7c-20261220-1723) and two blind Opus reviews (claude-w25-rev-a, claude-w25-rev-b), verified against art. 12.1: added the radio-transparent look-alike materials of item 1°, the technical-installation conditions of items 3° and 5° with the 30 m³ cap per operator in item 5°, the 5 and 10 m³ steps of item 8°, b) and c), the per-operator qualifier of item 9°, and the open boundary at exactly 35 m. The items stay in one record; they share the actor, the installation type and the article."
+    "LR5 improvement 2026-12-23: after a GPT-6.2 review (gpt62-lr7c-20261220-1723) and two blind Opus reviews (claude-w25-rev-a, claude-w25-rev-b), verified against art. 12.1: added the radio-transparent look-alike materials of item 1°, the technical-installation conditions of items 3° and 5° with the 30 m³ cap per operator in item 5°, the 5 and 10 m³ steps of item 8°, b) and c), the per-operator qualifier of item 9°, and the open boundary at exactly 35 m. The items stay in one record; they share the actor, the installation type and the article.",
+    "LR5 improvement 2026-12-23: split into lk-52495d4d-b9db-4f9c-bd54-aa40debd297c, lk-d4da926b-a5be-4480-bd88-693b88f7b245, lk-1f1e515b-dc76-407a-9758-62b3e375cf47, lk-05958d50-a124-4502-a274-812a6716cd4c, lk-ae39479f-c452-4f12-aaac-051af9a4e1cf, lk-b3886c9d-e8ae-4823-b619-c427d6c15873, lk-e8b2b658-d673-4602-a78f-e30df5ae7e6b (items 1° and 2° (inside and outside of buildings), 3° (industrial-area buildings), 4° and 5° (masts and high-voltage pylons), 6° (lighting poles), 7° (stability and safety), 8° (ground-based installations) and 9° (public domain)), each with the conditions that apply to it; this record is kept as history."
   ],
   "secondOpinions": [
     {
@@ -173,5 +174,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining nine exemptions of art. 12.1 (items 1° to 9°) for different placements of telecom installations, with their own triggers and limits and separately amended wording; a blind Opus final review (claude-w25-rev-a, package lp-073f2869fc68b86ade3d5ddd) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-52495d4d-b9db-4f9c-bd54-aa40debd297c",
+      "lk-d4da926b-a5be-4480-bd88-693b88f7b245",
+      "lk-1f1e515b-dc76-407a-9758-62b3e375cf47",
+      "lk-05958d50-a124-4502-a274-812a6716cd4c",
+      "lk-ae39479f-c452-4f12-aaac-051af9a4e1cf",
+      "lk-b3886c9d-e8ae-4823-b619-c427d6c15873",
+      "lk-e8b2b658-d673-4602-a78f-e30df5ae7e6b"
+    ]
+  }
 }

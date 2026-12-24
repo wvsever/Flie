@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eb86943a822c388db710ac96",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "171f8385e07c9edd7e4f00654f79729857311c1b",
+  "startedAt": "2026-12-23T16:08:41Z",
+  "completedAt": "2026-12-23T16:08:41Z",
+  "assigned": ["lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"],
+  "items": [
+    {
+      "propositionId": "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3",
+      "inputSha256": "137a7527c114e8d9ffb108911ae7b50402788d723bbd9a4d7ffe0d00c5377ad2",
+      "outputSha256": "baa35ab72d6f3ba5037d9540914097aa657267695746a8a8155fce1c03f0b837",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-c and -d, 23 December 2026] The employer's duty to supply a registration means was stated without the derogation that art. 127 adds for the social security online application.",
+          "resolutionNote": "The derogation is stated next to the duty.",
+          "resolutionEvidence": ["e2", "e21"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "[Final reviews claude-20261223-lr7g-fr-c and -d, 23 December 2026] The memorandum's statement that the employer's sanctions stay unchanged was missing.",
+          "resolutionNote": "Added and quoted, marked as the memorandum's statement.",
+          "resolutionEvidence": ["e23", "e24", "e25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a2801dc268be09cbf4422a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-d8fef577-8bb7-4eb5-b4c0-dc4daf6f56d8 and validate.history fr-1808007b-67c4-43ce-8ac5-03d514895807",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects one record after two independent final reviews. New independent final reviews are needed."
+}

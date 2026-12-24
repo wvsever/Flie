@@ -10,11 +10,19 @@ import type { Api } from '../api/api';
 import type { Arrangement } from './working-time';
 import { shiftDays } from './today';
 
+export interface DayWindow {
+  readonly day: number;
+  readonly windowStart: string;
+  readonly windowEnd: string;
+}
+
 export interface WorkRulesFramework {
   /** ISO weekdays, 1 Monday to 7 Sunday. */
   readonly days: readonly number[];
   readonly windowStart: string;
   readonly windowEnd: string;
+  /** Days with another window; absent from an older server. */
+  readonly dayWindows?: readonly DayWindow[];
   readonly minDailyMinutes: number | null;
   readonly maxDailyMinutes: number | null;
   readonly normalWeeklyMinutes: number | null;
@@ -52,6 +60,13 @@ export function isoWeekday(date: string): number {
   const day = new Date(`${date}T12:00:00Z`).getUTCDay();
   return day === 0 ? 7 : day;
 }
+
+/** The window that counts on a weekday: its own, or the general one. */
+export const windowOn = (
+  hours: WorkRulesFramework,
+  day: number,
+): Pick<DayWindow, 'windowStart' | 'windowEnd'> =>
+  hours.dayWindows?.find((window) => window.day === day) ?? hours;
 
 /** Hours as the form shows them: whole hours bare, otherwise hours and minutes. */
 export function hoursLabel(minutes: number): string {
@@ -114,7 +129,8 @@ export type WorkRulesNote =
       readonly limit: string;
     }
   | {
-      readonly kind: 'daily-max';
+      /** Planned time on a day above the stated maximum, or below the stated minimum. */
+      readonly kind: 'daily-max' | 'daily-min';
       readonly workerId: string;
       readonly workerName: string;
       readonly date: string;
@@ -131,10 +147,19 @@ export type WorkRulesNote =
       readonly limitMinutes: number;
     };
 
+/** The daily minimum on a weekday, never more than a shorter window of its own allows. */
+function dailyMinimum(hours: WorkRulesFramework, day: number): number | null {
+  if (hours.minDailyMinutes === null) return null;
+  const own = hours.dayWindows?.find((window) => window.day === day);
+  return own === undefined
+    ? hours.minDailyMinutes
+    : Math.min(hours.minDailyMinutes, minutesOf(own.windowEnd) - minutesOf(own.windowStart));
+}
+
 /**
  * The notes on one plan week, from its Monday. Each shift is checked against the hours in force
  * on its day: a day the work rules leave out, a start before or an end after the daily window.
- * Each worker's planned time on a day is checked against the daily maximum, and the week's
+ * Each worker's planned time on a day is checked against the daily maximum and minimum, and the week's
  * against the weekly maximum in force on the Monday (or, if none, on the first planned day).
  * Planned time runs from a shift's start to its end: the plan holds no breaks. Notes come in
  * order of worker name, date and start.
@@ -177,17 +202,27 @@ export function planWeekNotes(
       startsAt: shift.startsAt,
       endsAt: shift.endsAt,
     };
+    const window = windowOn(hours, isoWeekday(shift.date));
     if (!hours.days.includes(isoWeekday(shift.date))) notes.push({ kind: 'day', ...base });
-    if (shift.startsAt < hours.windowStart)
-      notes.push({ kind: 'early', ...base, limit: hours.windowStart });
-    if (shift.endsAt > hours.windowEnd)
-      notes.push({ kind: 'late', ...base, limit: hours.windowEnd });
+    if (shift.startsAt < window.windowStart)
+      notes.push({ kind: 'early', ...base, limit: window.windowStart });
+    if (shift.endsAt > window.windowEnd)
+      notes.push({ kind: 'late', ...base, limit: window.windowEnd });
   }
   for (const { shift, minutes } of perDay.values()) {
-    const limit = hoursOn(values, shift.date)?.maxDailyMinutes ?? null;
-    if (limit !== null && minutes > limit)
+    const hours = hoursOn(values, shift.date);
+    const above = hours?.maxDailyMinutes ?? null;
+    const below = hours === null ? null : dailyMinimum(hours, isoWeekday(shift.date));
+    const kind =
+      above !== null && minutes > above
+        ? 'daily-max'
+        : below !== null && minutes < below
+          ? 'daily-min'
+          : null;
+    const limit = kind === 'daily-max' ? above : below;
+    if (kind !== null && limit !== null)
       notes.push({
-        kind: 'daily-max',
+        kind,
         workerId: shift.workerId,
         workerName: shift.workerName,
         date: shift.date,
@@ -208,7 +243,14 @@ export function planWeekNotes(
         limitMinutes: limit,
       });
   }
-  const order = { day: 0, early: 1, late: 2, 'daily-max': 3, 'weekly-max': 4 } as const;
+  const order = {
+    day: 0,
+    early: 1,
+    late: 2,
+    'daily-max': 3,
+    'daily-min': 4,
+    'weekly-max': 5,
+  } as const;
   return notes.sort(
     (a, b) =>
       a.workerName.localeCompare(b.workerName) ||

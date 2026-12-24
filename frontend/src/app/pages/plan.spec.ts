@@ -114,7 +114,9 @@ describe('PlanPage', () => {
     origin: 'Synthetic calendar',
   });
 
-  async function open() {
+  async function open(
+    worksites: object[] = [{ id: 'site1', label: 'Harbour Lane 12', state: 'active' }],
+  ) {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
@@ -126,9 +128,7 @@ describe('PlanPage', () => {
     http.expectOne('/api/v1/workers').flush({
       workers: [{ id: 'w1', displayName: 'Robin Worker', active: true }],
     });
-    http.expectOne('/api/v1/worksites').flush({
-      worksites: [{ id: 'site1', label: 'Harbour Lane 12', state: 'active' }],
-    });
+    http.expectOne('/api/v1/worksites').flush({ worksites });
     const request = http.expectOne((r) => r.url.startsWith('/api/v1/plan?from='));
     const monday = new URL(request.request.url, 'http://x').searchParams.get('from') ?? '';
     return { http, fixture, request, monday, root: fixture.nativeElement as HTMLElement };
@@ -170,6 +170,55 @@ describe('PlanPage', () => {
     expect(entries[0]?.textContent).toContain('On a day off (Rest day)');
     expect(entries[1]?.classList).not.toContain('entry-warning');
     expect(entries[1]?.textContent).toContain('Day off: Urgent repair');
+  });
+
+  // ADR 0033 amendment of 23 December 2026: a day off of one site or region.
+  it('warns only for a shift at a site the day off reaches, and leaves the day itself unmarked', async () => {
+    const { http, fixture, request, monday, root } = await open([
+      { id: 'site1', label: 'Harbour Lane 12', state: 'active', region: 'flanders' },
+      { id: 'site2', label: 'Mill Road 3', state: 'active', region: null },
+    ]);
+    const shift = (id: string, worksiteId: string, startsAt: string, endsAt: string) => ({
+      id,
+      workerId: 'w1',
+      workerName: 'Robin Worker',
+      worksiteId,
+      worksiteLabel: worksiteId,
+      date: monday,
+      startsAt,
+      endsAt,
+      note: '',
+      dayOffReason: null,
+    });
+    const region = { ...REST_DAY(monday), region: 'flanders' };
+    request.flush({
+      shifts: [shift('s1', 'site1', '07:00', '12:00'), shift('s2', 'site2', '13:00', '16:00')],
+      absences: [],
+      latestRevision: null,
+      unpublished: true,
+      calendar: [],
+      siteCalendar: [region],
+    });
+    http
+      .expectOne((r) => r.url.startsWith('/api/v1/calendar?'))
+      .flush({ entries: [], siteEntries: [region] });
+    await settle(fixture);
+    expect(root.querySelector('.week-grid tbody td.day-off')).toBeNull();
+    const entries = [...root.querySelectorAll('.week-grid .entry')];
+    expect(entries[0]?.textContent).toContain('On a day off (Rest day)');
+    expect(entries[1]?.textContent).not.toContain('On a day off');
+    // The form warns once a site the day off reaches is chosen.
+    const choose = async (value: string) => {
+      const select = root.querySelector<HTMLSelectElement>('#plan-site');
+      if (select === null) throw new Error('site');
+      select.value = value;
+      select.dispatchEvent(new Event('change'));
+      await settle(fixture);
+    };
+    await choose('site2');
+    expect(root.querySelector('#plan-day-off-warning')).toBeNull();
+    await choose('site1');
+    expect(root.querySelector('#plan-day-off-warning')?.textContent).toContain('Rest day');
   });
 
   it('warns before planning a shift on a day off and sends an optional reason', async () => {
