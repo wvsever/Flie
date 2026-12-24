@@ -1927,6 +1927,15 @@ export class D1RetentionStore implements RetentionStore {
         .prepare(`DELETE FROM supplier_payment_file_lines WHERE invoice_id IN (${old})`)
         .bind(beforeDay, limit),
     );
+    // Which document at the provider they came from, and the ones set aside that long ago (ADR 0185).
+    matches.push(
+      this.db
+        .prepare(
+          `DELETE FROM e_invoice_receipts WHERE invoice_id IN (${old})
+             OR (invoice_id IS NULL AND substr(handled_at, 1, 10) < ?1)`,
+        )
+        .bind(beforeDay, limit),
+    );
     // An amount held back from one keeps standing without the link (BC68, ADR 0172).
     matches.push(
       this.db
@@ -1951,7 +1960,7 @@ export class D1RetentionStore implements RetentionStore {
       ORDER BY f.closed_on, f.id LIMIT ?2`;
     const statement = (sql: string): D1PreparedStatement =>
       this.db.prepare(sql).bind(beforeDay, limit);
-    const [, , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
+    const [, , , , , , auditEvents, invoices, , entries, , , files, , shortcomings] =
       await this.db.batch([
         ...matches,
         statement(`DELETE FROM supplier_invoice_settlements

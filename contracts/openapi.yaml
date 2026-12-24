@@ -17631,6 +17631,79 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /e-invoice-inbox:
+    get:
+      operationId: listEInvoiceInbox
+      summary: Invoices waiting at the company's Peppol provider (administrators, BC38, ADR 0185).
+      description: >-
+        Asks the provider now. Documents that were recorded or set aside are left out. 409 switched-off without a provider; 503 with the reason when it gave no answer.
+      responses:
+        '200':
+          description: At most 50; truncated says that more are waiting.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documents, truncated]
+                properties:
+                  truncated: { type: boolean }
+                  documents:
+                    type: array
+                    items:
+                      type: object
+                      required: [reference, sender, receivedOn]
+                      properties:
+                        reference: { type: string }
+                        sender: { type: [string, 'null'] }
+                        receivedOn: { type: string, format: date }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /e-invoice-inbox/document:
+    parameters:
+      - name: reference
+        in: query
+        required: true
+        description: The provider's reference.
+        schema: { type: string, pattern: '^[A-Za-z0-9._:-]{1,200}$' }
+    get:
+      operationId: readEInvoiceInboxDocument
+      summary: One waiting document, passed on and not stored (administrators, BC38).
+      responses:
+        '200':
+          description: The document.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [xml]
+                properties:
+                  xml: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '503': { $ref: '#/components/responses/Problem' }
+  /e-invoice-inbox/set-aside:
+    post:
+      operationId: setEInvoiceInboxDocumentAside
+      summary: Stop offering a waiting document; the provider keeps it (administrators, BC38).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reference]
+              properties:
+                reference: { type: string, pattern: '^[A-Za-z0-9._:-]{1,200}$' }
+      responses:
+        '200': { description: Set aside. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /supplier-invoices:
     get:
       operationId: listSupplierInvoices
@@ -17646,8 +17719,9 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [invoices, truncated, years]
+                required: [invoices, truncated, years, provider]
                 properties:
+                  provider: { type: [string, 'null'] }
                   invoices:
                     type: array
                     items: { $ref: '#/components/schemas/SupplierInvoice' }
@@ -17679,6 +17753,10 @@ paths:
                 dueOn: { type: [string, 'null'], format: date }
                 netCents: { type: integer, minimum: 0, maximum: 10000000000 }
                 vatCents: { type: integer, minimum: 0, maximum: 10000000000 }
+                receivedReference:
+                  type: [string, 'null']
+                  pattern: '^[A-Za-z0-9._:-]{1,200}$'
+                  description: The document in the provider's inbox it was read from.
                 projectId: { type: [string, 'null'], format: uuid }
       responses:
         '200': { description: A replay of the same document. }

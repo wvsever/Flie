@@ -177,6 +177,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Interest and costs on a late payment decision | [docs/adr/0177-interest-and-costs-on-late-payment.md](adr/0177-interest-and-costs-on-late-payment.md) |
 | Matching a bank file decision | [docs/adr/0178-matching-a-bank-file.md](adr/0178-matching-a-bank-file.md) |
 | Handing invoices to a Peppol provider decision | [docs/adr/0184-handing-invoices-to-a-peppol-provider.md](adr/0184-handing-invoices-to-a-peppol-provider.md) |
+| Invoices waiting at the Peppol provider decision | [docs/adr/0185-invoices-waiting-at-the-peppol-provider.md](adr/0185-invoices-waiting-at-the-peppol-provider.md) |
 | Payment file for the bank decision | [docs/adr/0179-payment-file-for-the-bank.md](adr/0179-payment-file-for-the-bank.md) |
 | One worker record fills in another decision | [docs/adr/0180-links-between-worker-records.md](adr/0180-links-between-worker-records.md) |
 | Visits planned from a maintenance contract decision | [docs/adr/0181-visits-planned-from-a-contract.md](adr/0181-visits-planned-from-a-contract.md) |

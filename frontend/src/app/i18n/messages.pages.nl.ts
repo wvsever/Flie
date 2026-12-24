@@ -7716,6 +7716,27 @@ export const pagesNl: PageMessages = {
     'Eerdere facturen voor hetzelfde werk, als die er zijn: Flie vindt alleen eerdere vorderingen op het contract',
   'invoices.particular.other-statements':
     'Vermeldingen die andere btw-regels vragen, zoals bij btw verlegd op bouwwerk en bij 6% voor renovatie',
+  'inbox.title': 'Van je Peppol-aanbieder',
+  'inbox.hint':
+    'Flie vraagt het aan je aanbieder als je op de knop drukt en bewaart geen kopie. Open een factuur om ze in het formulier hieronder in te lezen; er wordt niets genoteerd voor je opslaat.',
+  'inbox.mock': 'Dit is een testaanbieder met verzonnen facturen.',
+  'inbox.look': 'Nieuwe facturen zoeken',
+  'inbox.none': 'Geen nieuwe facturen bij je aanbieder.',
+  'inbox.more': 'Dit zijn de eerste {count}. Noteer ze of leg ze opzij om de rest te zien.',
+  'inbox.from': 'Van onderneming {number}',
+  'inbox.unknownSender': 'Afzender onbekend',
+  'inbox.open': 'Openen',
+  'inbox.openNamed': '{reference} openen',
+  'inbox.aside': 'Opzijleggen',
+  'inbox.asideNamed': '{reference} opzijleggen',
+  'inbox.confirm':
+    '{reference} opzijleggen? Flie toont ze niet meer. Je aanbieder houdt ze, en de leverancier krijgt geen bericht.',
+  'inbox.error.unauthorized':
+    'Je aanbieder aanvaardde de toegang van deze installatie niet. Controleer de instellingen met wie ze beheert.',
+  'inbox.error.rate-limited': 'Je aanbieder vraagt om even te wachten.',
+  'inbox.error.unavailable':
+    'Je aanbieder antwoordde niet. Er kunnen nieuwe facturen op je wachten.',
+  'inbox.error.switched-off': 'Deze installatie heeft geen aanbieder meer.',
   'eInvoice.title': 'Gestructureerde e-factuur',
   'eInvoice.noVatNumber':
     'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',

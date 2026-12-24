@@ -184,3 +184,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-da9f9b4c-06c2-449b-b009-3e1e046b3999"></a>[BC17: premium product facts on a quotation line](decisions/d-da9f9b4c-06c2-449b-b009-3e1e046b3999.md)
 - <a id="d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35"></a>[BC10: reduced VAT rates for special buildings and a suggestion on quotations](decisions/d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35.md)
 - <a id="d-a8086d01-26c6-4a5c-886e-acf18828a798"></a>[BC38: handing invoices to a Peppol provider](decisions/d-a8086d01-26c6-4a5c-886e-acf18828a798.md)
+- <a id="d-76311b23-aab6-42de-ab14-4987713e4b9f"></a>[BC38: invoices waiting at the Peppol provider](decisions/d-76311b23-aab6-42de-ab14-4987713e4b9f.md)

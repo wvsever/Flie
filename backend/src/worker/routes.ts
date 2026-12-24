@@ -90,6 +90,9 @@ export type RouteId =
   | 'interestRates.save'
   | 'customerPayments.addEntry'
   | 'customerPayments.saveCollection'
+  | 'eInvoiceInbox.list'
+  | 'eInvoiceInbox.read'
+  | 'eInvoiceInbox.setAside'
   | 'invoiceSends.list'
   | 'invoiceSends.send'
   | 'invoiceSends.followUp'
@@ -904,6 +907,9 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'invoiceSends.list', POST: 'invoiceSends.send' },
   },
   { path: '/invoice-sends/:id/follow-up', methods: { POST: 'invoiceSends.followUp' } },
+  { path: '/e-invoice-inbox', methods: { GET: 'eInvoiceInbox.list' } },
+  { path: '/e-invoice-inbox/document', methods: { GET: 'eInvoiceInbox.read' } },
+  { path: '/e-invoice-inbox/set-aside', methods: { POST: 'eInvoiceInbox.setAside' } },
   { path: '/invoice-sends/:id/file', methods: { GET: 'invoiceSends.file' } },
   { path: '/invoice-payment-entries/:id', methods: { DELETE: 'customerPaymentEntry.remove' } },
   // Letters that a creditor claims what the company owes, a company choice (BC82, ADR 0158).

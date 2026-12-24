@@ -7578,6 +7578,26 @@ export const pagesEn = {
     'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
   'invoices.particular.other-statements':
     'Statements that other VAT rules ask for, such as for reverse charge on construction work and the 6% rate for renovation',
+  'inbox.title': 'From your Peppol provider',
+  'inbox.hint':
+    'Flie asks your provider when you press the button and keeps no copy. Open an invoice to read it into the form below; nothing is recorded until you save.',
+  'inbox.mock': 'This is a test provider with invented invoices.',
+  'inbox.look': 'Look for new invoices',
+  'inbox.none': 'No new invoices at your provider.',
+  'inbox.more': 'These are the first {count}. Record them or set them aside to see the rest.',
+  'inbox.from': 'From company {number}',
+  'inbox.unknownSender': 'Sender unknown',
+  'inbox.open': 'Open',
+  'inbox.openNamed': 'Open {reference}',
+  'inbox.aside': 'Set aside',
+  'inbox.asideNamed': 'Set {reference} aside',
+  'inbox.confirm':
+    'Set {reference} aside? Flie will not show it again. Your provider keeps it, and the supplier is not told.',
+  'inbox.error.unauthorized':
+    'Your provider did not accept this installation’s access. Check the settings with whoever manages it.',
+  'inbox.error.rate-limited': 'Your provider asks to wait a moment.',
+  'inbox.error.unavailable': 'Your provider did not answer. New invoices may be waiting there.',
+  'inbox.error.switched-off': 'This installation has no provider any more.',
   'eInvoice.title': 'Structured e-invoice',
   'eInvoice.noVatNumber':
     'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',

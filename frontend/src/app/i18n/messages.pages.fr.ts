@@ -7783,6 +7783,28 @@ export const pagesFr: PageMessages = {
     'Les factures antérieures pour les mêmes travaux, s’il y en a : Flie ne trouve que les états d’avancement antérieurs',
   'invoices.particular.other-statements':
     'Les mentions qu’exigent d’autres règles de TVA, par exemple pour l’autoliquidation de travaux immobiliers et le taux de 6 % pour la rénovation',
+  'inbox.title': 'De votre fournisseur Peppol',
+  'inbox.hint':
+    'Flie interroge votre fournisseur quand vous appuyez sur le bouton et ne garde pas de copie. Ouvrez une facture pour la lire dans le formulaire ci-dessous ; rien n’est noté avant l’enregistrement.',
+  'inbox.mock': 'Ceci est un fournisseur de test avec des factures inventées.',
+  'inbox.look': 'Chercher de nouvelles factures',
+  'inbox.none': 'Pas de nouvelles factures chez votre fournisseur.',
+  'inbox.more':
+    'Voici les {count} premières. Enregistrez-les ou mettez-les de côté pour voir la suite.',
+  'inbox.from': 'De l’entreprise {number}',
+  'inbox.unknownSender': 'Expéditeur inconnu',
+  'inbox.open': 'Ouvrir',
+  'inbox.openNamed': 'Ouvrir {reference}',
+  'inbox.aside': 'Mettre de côté',
+  'inbox.asideNamed': 'Mettre {reference} de côté',
+  'inbox.confirm':
+    'Mettre {reference} de côté ? Flie ne la montrera plus. Votre fournisseur la garde et l’expéditeur n’est pas averti.',
+  'inbox.error.unauthorized':
+    'Votre fournisseur n’a pas accepté l’accès de cette installation. Vérifiez les réglages avec la personne qui la gère.',
+  'inbox.error.rate-limited': 'Votre fournisseur demande d’attendre un moment.',
+  'inbox.error.unavailable':
+    'Votre fournisseur n’a pas répondu. De nouvelles factures peuvent vous y attendre.',
+  'inbox.error.switched-off': 'Cette installation n’a plus de fournisseur.',
   'eInvoice.title': 'Facture électronique structurée',
   'eInvoice.noVatNumber':
     'Cette facture n’indique pas de numéro de TVA du client, donc Flie ne propose pas de fichier structuré. Le numéro de TVA d’un client professionnel s’ajoute aux données du client avant l’émission de la facture.',
