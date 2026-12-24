@@ -1,0 +1,1049 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7953e908e4cba659894fe3e1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-5"
+  },
+  "baseCommit": "e77274e2426cf29f49879b9ecd2681e7b545ecfb",
+  "startedAt": "2026-12-24T00:13:24Z",
+  "completedAt": "2026-12-24T00:24:38Z",
+  "assigned": [
+    "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+    "lk-226f7afc-847c-41d2-9a54-1ea9a2e4260e",
+    "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+    "lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7",
+    "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+    "lk-77124784-cc81-4f00-9b92-220cc02f7285",
+    "lk-77b1d2b0-fd0b-4430-ad48-62972250ecde",
+    "lk-8171a223-c06c-4192-8cf7-34dbbc6b11ef",
+    "lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f",
+    "lk-b4552a84-842f-4813-997f-747275b481c4",
+    "lk-c0967449-04f6-423b-aa68-e04ebfc27b0a",
+    "lk-c26bff5b-7b49-4d24-9548-fb84f698308f",
+    "lk-d44b074c-8444-458d-be65-07d7493c2c86",
+    "lk-d4842be8-5d62-4f06-96bf-ea0610b67846",
+    "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+    "lk-d9707a41-d4aa-412c-9b0f-8cbaafcf88f3",
+    "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+    "lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1",
+    "lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+      "inputSha256": "b8c304d9678ef0484faf24e128a90276a414d49012df79bd06d3afbe41f8353f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary. Footnote 7 (KB 2022-01-26/02, 1 January 2022) only added a payment term for provincial and local administrations, which the record does not state. The latest marker on stated wording is footnote 5 (KB 2016-02-22/08, 1 April 2016).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set applicationFrom to 2016-04-01 on e14.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "See finding f1. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "b8c304d9678ef0484faf24e128a90276a414d49012df79bd06d3afbe41f8353f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+      "inputSha256": "9d54ac68773b14d2812e9405b73bfe96d3201363f41fbf4115b3eb3c7951ff65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Art. 54ter § 2 contains a paragraph deleted by KB 2018-03-18/08, art. 7, with effect from 1 January 2016 (marker [2 ...]2). Its text is not in the archive and was not found. If it limited the late-filing indemnity, the date would have to be 2016-01-01. RSZ's employer instructions for the first quarter of 2010 state the same amounts and the same rule for habitual errors without such a limit, so 2010-04-01 is supported for the wording recorded, but the deleted paragraph itself is unverified.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the paragraph deleted from 1 January 2016 in the validity note, or archive KB 18 March 2018 art. 7.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e12"],
+          "missingSource": "Text of art. 54ter § 2, second paragraph, before KB 18 March 2018 art. 7"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a93b8289a9fdd8bd129daeba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 March 2018, art. 7: text of the paragraph it deleted from art. 54ter § 2"
+      ],
+      "notes": "See finding f1. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "9d54ac68773b14d2812e9405b73bfe96d3201363f41fbf4115b3eb3c7951ff65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-226f7afc-847c-41d2-9a54-1ea9a2e4260e",
+      "inputSha256": "90cdb4b16439950cf66650431d2170ea4cd1539ee0440a1d9d49b3c301e8d242",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-462b5b246adc111b2f362f4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee15cf39e84629e515719c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71cb68001458447a03c3279a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e854163fe3416e25ad9ebc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58022b4c58a122767dd15ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18f3c1f7dec3f33eac8340dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 2 has no amendment markers; art. 18 sets 1 April 2014. The amending royal decree of 16 September 2026 (in force 1 January 2027) does not touch arts 2 and 3. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "90cdb4b16439950cf66650431d2170ea4cd1539ee0440a1d9d49b3c301e8d242",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns on-site presence registration on construction sites.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+      "inputSha256": "45833ebe17042b5dab1d4286ff9075a5c794f19cf9e2655b355a9ee705c2a2cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Footnote 5 gives 1 July 2024 for stated wording. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "45833ebe17042b5dab1d4286ff9075a5c794f19cf9e2655b355a9ee705c2a2cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7",
+      "inputSha256": "2291e5c59ef91ba90f2bb924f4e442bbc64900647019122c32e9117ed719120a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The legal start date 1 July 2024 is right (royal decree of 17 July 2024, art. 3). An RSVZ press release of 28 September 2026 says that the withholding only takes effect in practice at the end of October 2026. The date is the start of the legal text, not of the operational withholding.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766c0766bd9dd4bf0b59f471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd29c1cbcebe8f1d9358d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add1de60db2972367b73b541",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 19 December 1967, chapter IIbis: amendments after the archived 2024 text were not checked"
+      ],
+      "notes": "Date is right for the legal text. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there.",
+      "attestation": {
+        "propositionSha256": "2291e5c59ef91ba90f2bb924f4e442bbc64900647019122c32e9117ed719120a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding chapter covers contractors and subcontractors for works within art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (art. 15/1 of royal decree no. 38), including construction.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+      "inputSha256": "870bdf693698fc6b93bd75eb6b18b3f5c90982e25adc5f37c062949da07e7caa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b4052f233f16758b1d6c0ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ccd63258b6fef933823e7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34489f698b34797ddbda425a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date follows from the sentence added with effect from 1 July 2005. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "870bdf693698fc6b93bd75eb6b18b3f5c90982e25adc5f37c062949da07e7caa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-77124784-cc81-4f00-9b92-220cc02f7285",
+      "inputSha256": "02300134a7b6f0eae864112adec4258c7d1d3033839292ca138d8a553edf5a71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date is right. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "02300134a7b6f0eae864112adec4258c7d1d3033839292ca138d8a553edf5a71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-77b1d2b0-fd0b-4430-ad48-62972250ecde",
+      "inputSha256": "fcbd1146c2d02f22b0da9255a0599e98ae705703ca2eaec21b52b76c8ea6dd2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date is right (Act of 12 August 2000, art. 170). Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "fcbd1146c2d02f22b0da9255a0599e98ae705703ca2eaec21b52b76c8ea6dd2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The text names PC 124 employers and manual workers.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8171a223-c06c-4192-8cf7-34dbbc6b11ef",
+      "inputSha256": "9d0111a4428af6af6dda215e41cfdcca2c6117955e997a724f3045840873aa0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9d26a45a0105674989d6ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89022550d7d80deb978cb892",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7df673acc769cc725fb83bae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6bd5646771da688815732d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd00c99e7c3224928aa26aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0bdcd2d89b2875967968ffe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Quoted wording has no markers; art. 29 sets 1 January 1981. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "9d0111a4428af6af6dda215e41cfdcca2c6117955e997a724f3045840873aa0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f",
+      "inputSha256": "b6d9fe48baa0715120fd214d8b7ec9a841ac400bc22b4e49458583432b010799",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Footnote 30 on the capped amount gives 1 July 2024. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "b6d9fe48baa0715120fd214d8b7ec9a841ac400bc22b4e49458583432b010799",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b4552a84-842f-4813-997f-747275b481c4",
+      "inputSha256": "eff85dbed4aa1f062b96bebb378affb2d64ea4c4eca28ced8ad04af1b2eba282",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89022550d7d80deb978cb892",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7df673acc769cc725fb83bae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ec3415978652db79d9a1eee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6bd5646771da688815732d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd00c99e7c3224928aa26aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0bdcd2d89b2875967968ffe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Quoted wording has no markers; art. 29 sets 1 January 1981. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "eff85dbed4aa1f062b96bebb378affb2d64ea4c4eca28ced8ad04af1b2eba282",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c0967449-04f6-423b-aa68-e04ebfc27b0a",
+      "inputSha256": "33616d1f079a9466795d9d904d9299a7cee7a83f7d7bfc6c9667cb1f688958d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The legal start date 1 July 2024 is right (royal decree of 17 July 2024, art. 3). An RSVZ press release of 28 September 2026 says that the withholding only takes effect in practice at the end of October 2026. The date is the start of the legal text, not of the operational withholding.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766c0766bd9dd4bf0b59f471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd29c1cbcebe8f1d9358d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add1de60db2972367b73b541",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 19 December 1967, chapter IIbis: amendments after the archived 2024 text were not checked"
+      ],
+      "notes": "Date is right for the legal text. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there.",
+      "attestation": {
+        "propositionSha256": "33616d1f079a9466795d9d904d9299a7cee7a83f7d7bfc6c9667cb1f688958d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding chapter covers contractors and subcontractors for works within art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (art. 15/1 of royal decree no. 38), including construction.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c26bff5b-7b49-4d24-9548-fb84f698308f",
+      "inputSha256": "7b8f46477859b2d1eb4f62edf7658177cda98fa7190bd507033022d0492b9e9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "5° and 6° carry no markers; art. 65 sets 1 January 1970. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "7b8f46477859b2d1eb4f62edf7658177cda98fa7190bd507033022d0492b9e9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d44b074c-8444-458d-be65-07d7493c2c86",
+      "inputSha256": "9733287cd004b480d5377712646b8129b41487848c511d9319c9fd877f7f0844",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-260db1982738258eb4f75030",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a960a2b8d164dbc8397e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6abca1e49b4b060d49b716c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-011b65d5711e77fdf19fa14b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Date is right for the wording (Act of 12 August 2000, art. 169). The rule covers years after 2000, so it first gives rest days for 2001. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "9733287cd004b480d5377712646b8129b41487848c511d9319c9fd877f7f0844",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The text names PC 124 employers and manual workers.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d4842be8-5d62-4f06-96bf-ea0610b67846",
+      "inputSha256": "ac43cd2548be794d5f1d509c3cbfe7d2a6e9a95eb6217b974265be04ba943119",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee15cf39e84629e515719c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71cb68001458447a03c3279a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d021b5b8f853768ab857b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e854163fe3416e25ad9ebc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58022b4c58a122767dd15ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18f3c1f7dec3f33eac8340dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 3 has no amendment markers; art. 18 sets 1 April 2014. The amending royal decree of 16 September 2026 (in force 1 January 2027) does not touch arts 2 and 3. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "ac43cd2548be794d5f1d509c3cbfe7d2a6e9a95eb6217b974265be04ba943119",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns on-site presence registration on construction sites.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+      "inputSha256": "3f9f67003520b68f547799aa45c8c3970edd0f9f7e514d95237b574369a3a003",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b82033424c8310bedcc9efd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46dd4b219708563ffe8f0b0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6bd5e408c81ee62e8c45c35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 36 wording dates from 2014; the record also states the wording of the Act in force since 1 January 2024, so that date is right. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "3f9f67003520b68f547799aa45c8c3970edd0f9f7e514d95237b574369a3a003",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-d9707a41-d4aa-412c-9b0f-8cbaafcf88f3",
+      "inputSha256": "f53281515b3fad6c73cba6ecf27206661395e340dd4ac1e9316f03681ff24651",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7df673acc769cc725fb83bae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ec3415978652db79d9a1eee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b5dde5909ff784005bffa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a08747f84ee8789f06bf1d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-763ba46b02f559ebb9566c2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8180cfd4cdae47961609e242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6bd5646771da688815732d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd00c99e7c3224928aa26aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0bdcd2d89b2875967968ffe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Quoted wording has no markers; art. 29 sets 1 January 1981. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "f53281515b3fad6c73cba6ecf27206661395e340dd4ac1e9316f03681ff24651",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+      "inputSha256": "47e31927ce816a457b10dae0340f0fb98bcb16b319f07ed046b8b200695ed0ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "Later than necessary. Footnote 28 (KB 2024-03-21/19, 1 January 2024) belongs to art. 19 § 2, 16° (kilometre allowance), not to 14° (gifts). All markers in 14° are [9 ...]9: KB 2018-07-03/02, in force 1 January 2017. The rule stated today is not affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set applicationFrom to 2017-01-01 on e10 and correct the note.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e10", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "See finding f1. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there. blind is false because the record is listed in knownReviewExposure; no reviewer conclusions beyond the record's own text were seen.",
+      "attestation": {
+        "propositionSha256": "47e31927ce816a457b10dae0340f0fb98bcb16b319f07ed046b8b200695ed0ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule for private employers with employees; construction employers are not excluded.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1",
+      "inputSha256": "ef6a7539cf49bc7b8c2a190e26a91b669404bc0aea20c89880aa74f73e0f635c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The legal start date 1 July 2024 is right (royal decree of 17 July 2024, art. 3). An RSVZ press release of 28 September 2026 says that the withholding only takes effect in practice at the end of October 2026. The date is the start of the legal text, not of the operational withholding.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766c0766bd9dd4bf0b59f471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd29c1cbcebe8f1d9358d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add1de60db2972367b73b541",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 19 December 1967, chapter IIbis: amendments after the archived 2024 text were not checked"
+      ],
+      "notes": "Date is right for the legal text. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there.",
+      "attestation": {
+        "propositionSha256": "ef6a7539cf49bc7b8c2a190e26a91b669404bc0aea20c89880aa74f73e0f635c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding chapter covers contractors and subcontractors for works within art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (art. 15/1 of royal decree no. 38), including construction.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a",
+      "inputSha256": "0b4adbc8b56ed50b7a20eb70435e1416d02d920c02bd5e9b5b1613cc16728410",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The legal start date 1 July 2024 is right (royal decree of 17 July 2024, art. 3). An RSVZ press release of 28 September 2026 says that the withholding only takes effect in practice at the end of October 2026. The date is the start of the legal text, not of the operational withholding.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766c0766bd9dd4bf0b59f471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd29c1cbcebe8f1d9358d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add1de60db2972367b73b541",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 19 December 1967, chapter IIbis: amendments after the archived 2024 text were not checked"
+      ],
+      "notes": "Date is right for the legal text. Later amendments were judged from the archived consolidation only; no end date or repeal is shown there.",
+      "attestation": {
+        "propositionSha256": "0b4adbc8b56ed50b7a20eb70435e1416d02d920c02bd5e9b5b1613cc16728410",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding chapter covers contractors and subcontractors for works within art. 30bis § 1, 1°, a) of the Act of 27 June 1969 (art. 15/1 of royal decree no. 38), including construction.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.4,
+      "detail": "run by the remote factory executor at e77274e2426cf29f49879b9ecd2681e7b545ecfb"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.1,
+      "detail": "run by the remote factory executor at e77274e2426cf29f49879b9ecd2681e7b545ecfb"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c"
+    },
+    {
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b"
+    },
+    {
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "social-documents-royal-decree-1980",
+      "sourceSha256": "89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    }
+  ]
+}
