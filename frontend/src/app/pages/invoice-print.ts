@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import type { InvoiceDetail, InvoiceSettings } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
+import { vatPaybackStatement } from './credit-note-statement';
 import { formatMoney, formatQuantity, formatRate, totalsOf, unitKey } from './invoice-rules';
 
 /**
@@ -216,6 +217,9 @@ import { formatMoney, formatQuantity, formatRate, totalsOf, unitKey } from './in
       @for (note of taxNotes(); track note) {
         <p class="small">{{ note }}</p>
       }
+      @if (vatPayback(); as statement) {
+        <p class="small" data-vat-payback>{{ statement }}</p>
+      }
       @if (invoice().note; as note) {
         <p class="small" style="white-space: pre-line">{{ note }}</p>
       }
@@ -268,6 +272,9 @@ export class InvoicePrint {
         .filter((note): note is string => note !== null),
     ),
   ]);
+  protected readonly vatPayback = computed(() =>
+    vatPaybackStatement(this.detail(), this.i18n.language()),
+  );
   /** Progress claimed on this invoice, and before it on the project's other issued invoices. */
   protected readonly progress = computed(() => {
     const detail = this.detail();

@@ -9,12 +9,16 @@
  * - `ten-year-liability-insurance-act-2017` (to 21 March 2024);
  * - `economic-law-code-2013`, Book VI (to 4 August 2026).
  *
+ * Version 2, 24 December 2026: a withdrawal period that ends on a Saturday, Sunday or public holiday
+ * runs to the next working day (`regulation-1182-71-time-limits`, art. 3 (4)).
+ *
  * The Law of 22 July 2026, from 1 September 2027, changes none of the articles cited here (its
  * arts. 38 to 42).
  */
+import { lastDayAfter } from '../shared/last-day';
 import { shiftDays } from '../shared/today';
 
-export const CONTRACT_RULES_VERSION = 1;
+export const CONTRACT_RULES_VERSION = 2;
 
 export type Answer = 'yes' | 'no' | 'adviser';
 export const ANSWERS: readonly Answer[] = ['yes', 'no', 'adviser'];
@@ -128,7 +132,8 @@ export type NoteId =
   | 'withdrawal-ask'
   | 'withdrawal-none'
   | 'withdrawal-applies'
-  | 'withdrawal-until';
+  | 'withdrawal-until'
+  | 'withdrawal-moved';
 
 /** warn: look at this; ask: not known; ok: recorded and in order; info: what the text says. */
 export type Tone = 'warn' | 'ask' | 'ok' | 'info';
@@ -341,14 +346,17 @@ function withdrawalNotes(checks: ContractChecks): ContractNote[] {
   const notes: ContractNote[] = [
     { id: 'withdrawal-applies', tone: 'info', source, article: 'VI.64, § 1, 7°; VI.67; VI.68' },
   ];
-  if (checks.signedOn !== null)
+  if (checks.signedOn !== null) {
+    const counted = shiftDays(checks.signedOn, WITHDRAWAL_DAYS);
+    const date = lastDayAfter(checks.signedOn, WITHDRAWAL_DAYS);
     notes.push({
-      id: 'withdrawal-until',
+      id: date === counted ? 'withdrawal-until' : 'withdrawal-moved',
       tone: 'info',
       source,
       article: 'VI.67, § 2, 1°',
-      dates: { date: shiftDays(checks.signedOn, WITHDRAWAL_DAYS) },
+      dates: { date, counted },
     });
+  }
   return notes;
 }
 

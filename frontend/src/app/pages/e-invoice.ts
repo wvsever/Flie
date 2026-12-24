@@ -253,7 +253,7 @@ export class EInvoice {
 
   /** Builds the file on the device and hands it to the browser as a download. */
   protected download(): void {
-    const xml = eInvoiceXml(this.detail(), this.choices());
+    const xml = eInvoiceXml(this.detail(), this.choices(), this.i18n.language());
     if (xml === null) return;
     const url = URL.createObjectURL(new Blob([xml], { type: 'application/xml' }));
     const link = document.createElement('a');

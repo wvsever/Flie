@@ -1,5 +1,4 @@
 import {
-  lastDayAfter,
   tenderDates,
   tenderFor,
   tenderReminders,
@@ -7,6 +6,7 @@ import {
   type TenderDate,
   type TenderDateId,
 } from './tender-rules';
+import { lastDayAfter } from '../shared/last-day';
 
 // BC58, ADR 0126: the last days of a public tender. Synthetic data.
 const TENDER: Tender = {

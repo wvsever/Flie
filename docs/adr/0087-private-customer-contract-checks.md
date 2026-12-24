@@ -12,7 +12,7 @@ A contract with a private customer can fall under three laws at once: the ten-ye
 - **Four answers, each yes, no, ask the adviser or not recorded:** an architect is required for works on a home; a housing contract under the Breyne Act; signed away from the company's premises; and, only when that is yes, a new building or substantial conversion. What is not recorded, or left to the adviser, reads *not known* and gives no advice.
 - **For a Breyne contract** the office also types: each of the eleven items of art. 7 as present or missing; the deposit, the value of the works done and the amount asked so far; the kind of guarantee; and the dates of signing, proof, acceptances and release requests.
 - **The insurance once per company** (`liability_insurance`): insurer, its number and the policy number, on **Quotations**. A number that is not a valid Belgian enterprise number is pointed out, not refused, because a foreign insurer may have another.
-- **The browser works out the advice** in `contract-check-rules.ts`, rules version 1, each note with its article. The server keeps the facts, a version and an audit event without any value, and applies no rule. A quotation can be sent, accepted and invoiced in every case; an API test holds this.
+- **The browser works out the advice** in `contract-check-rules.ts`, rules version 2 (version 1 until the [amendment of 24 December 2026](#amendment-a-withdrawal-period-that-ends-on-a-weekend-24-december-2026)), each note with its article. The server keeps the facts, a version and an audit event without any value, and applies no rule. A quotation can be sent, accepted and invoiced in every case; an API test holds this.
 - **The customer copy** gains the insurance mention when an architect is required and the insurance is recorded, and the withdrawal instructions with the model form when the right applies. Both follow what is saved, not what is being typed.
 - **The withdrawal text is the Dutch official model,** word for word from the saved Code (Book VI, annexes 1 and 2, with the options for a service). No official French text is saved, and a translation by Flie would not be the model, so the page says to use the official model in the customer's language. Telephone and e-mail are left as dotted lines: Flie does not hold them.
 - **Administrators only** (`quotations:manage`), reads included.
@@ -37,3 +37,14 @@ A nudge from another quotation of the project; the basic conditions of the regio
 - **Facts on the project page.** One entry for several quotations, but wrong as soon as an extra is signed elsewhere.
 - **Printing a translated withdrawal form.** Rejected: only the official model gives the company the certainty of art. VI.64, § 3.
 - **Refusing to send a quotation with a gap.** Rejected by the ticket: advice only.
+
+## Amendment: a withdrawal period that ends on a weekend (24 December 2026)
+
+Rules version 1 showed the fourteenth day after signing, also when that was a Saturday, Sunday or public holiday. That day was too early. Rules version 2 shows the next working day, says why, and names the fourteenth day beside it.
+
+- **Text.** Regulation 1182/71, art. 3 (4) (`regulation-1182-71-time-limits`): "Indien de laatste dag van een anders dan in uren omschreven termijn een feestdag, een zondag of een zaterdag is, dan loopt deze termijn af bij het einde van het laatste uur van de daaropvolgende werkdag". Civil Code, art. 1.7, § 4 says the same ("de daaropvolgende werkdag").
+- **Why it governs this period.** Book VI carries out Directive 2011/83. The European Commission's [guidance of June 2014](https://enterprise.gov.ie/en/legislation/legislation-files/european-commission-guidance-document-on-directive-2011-83-eu-on-consumer-rights.pdf) (not law, not saved in `legal-sources/`), section 6.1.1, says that recital 41 makes the Regulation apply to the Directive and that a withdrawal period ending on such a day "should be extended to the next working day". It adds that a trader has no express obligation to tell the consumer so; the official model text on the customer copy is therefore unchanged.
+- **The holidays** are the ten legal public holidays. The counting is shared with the public tender dates ([ADR 0126](0126-public-tender-dates.md)).
+- **Not changed:** the 30 days for the Breyne guarantee proof and the 15 days for a release are the company's own deadlines, so the earlier day stays the safe one to show.
+
+An AI reading, not validated by a specialist; no migration.

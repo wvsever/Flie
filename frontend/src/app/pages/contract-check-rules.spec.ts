@@ -138,6 +138,7 @@ describe('contractNotes', () => {
     const facts: Partial<ContractChecks> = { offPremises: 'yes', signedOn: '2027-03-01' };
     expect(note('withdrawal-until', { ...facts, newOrConverted: 'no' })?.dates).toEqual({
       date: '2027-03-15',
+      counted: '2027-03-15',
     });
     for (const newOrConverted of ['adviser', null] as const)
       expect(ids({ ...facts, newOrConverted })).toEqual([
@@ -146,5 +147,16 @@ describe('contractNotes', () => {
         'withdrawal-ask',
       ]);
     expect(ids({ ...facts, offPremises: 'no', newOrConverted: 'no' })).toContain('premises-no');
+  });
+
+  it('moves a withdrawal period that ends on a weekend or public holiday to the next working day', () => {
+    const moved = (signedOn: string) =>
+      note('withdrawal-moved', { offPremises: 'yes', newOrConverted: 'no', signedOn })?.dates;
+    // Saturday 20 March, Sunday 21 March, Easter Monday 29 March, and Friday 1 January.
+    expect(moved('2027-03-06')).toEqual({ date: '2027-03-22', counted: '2027-03-20' });
+    expect(moved('2027-03-07')).toEqual({ date: '2027-03-22', counted: '2027-03-21' });
+    expect(moved('2027-03-15')).toEqual({ date: '2027-03-30', counted: '2027-03-29' });
+    expect(moved('2026-12-18')).toEqual({ date: '2027-01-04', counted: '2027-01-01' });
+    expect(moved('2027-03-08')).toBeUndefined();
   });
 });
