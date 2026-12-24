@@ -1,0 +1,296 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T05:34:58Z",
+  "executorCommit": "02ea781060a160ec0b2bf41bf8e1c1491d13f4c7",
+  "requestCommit": "055c3fef68537d36dffca4c42a837f40f4ce3568",
+  "resourceUsage": {
+   "processCpuNanoseconds": 4865608444,
+   "processPeakRssBytes": 746184704,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 4865608024,
+   "waitedChildCpuNanoseconds": 1284685000,
+   "waitedChildPeakRssBytes": 746184704
+  },
+  "runAttempt": "1",
+  "runId": "51518609366",
+  "startedAt": "2026-12-24T05:34:49Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-3e537f53-1d07-4150-8beb-f56e5b4d350b",
+ "requestSha256": "fca97a5610debc1f94abdbd1a79fdf6cbc7baf05ade81692a737f44525651420",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ee73c35a09f94849e7d6b2cf8bf47086d8d8043c71c2a9b0777ec35333cb26ae",
+   "digestVersion": "2",
+   "executorCommit": "02ea781060a160ec0b2bf41bf8e1c1491d13f4c7",
+   "mainCommit": "02ea781060a160ec0b2bf41bf8e1c1491d13f4c7",
+   "propositionDigests": {
+    "lk-074fa834-efef-4f51-ada5-749c9b279c7e": "39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539",
+    "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6": "1a1697588a6c0ec1f3ecadbe8ba8b487d75621cb3c049f6f9c7e2f91c85f1dd1",
+    "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869": "17f594ccbb98c56e788c6de9dcc2db6031c9a7f66ab5ea52bc9eff428b1140a7",
+    "lk-db736c56-3905-4760-ae71-413eda225edd": "929e10eebedac173bf9d42f76de19f231cc287ec9b2fc7056aac81ed3c6ee56f"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "21d4c3e1af6d0643bf0945f2f458358e2da77c475545a6e9557f33f1bfc2f960",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "e92812142b10a932e4f15e7b7c17f15524dfa16b48ed02f4a3d7ed2cfd291273"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f7b313f3f4617e7039a87a7c0ad173de5a6b5d17074ddb1bbe6dc36114bdfe0a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f7b313f3f461; this record has 39a9728739cb",
+      "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "39a9728739cb41cf4142c6ee1cbf14f88e4fd6b0d7be3065b968e17f4a34b539",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-413f6dff82de3eb96e2d2524",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0887e8391b47c67ebce7d3c6",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-19f86fb107ea7c7278daba5d",
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+    "valid": true
+   },
+   {
+    "currentDigest": "495aed3fa04f203ebc320411630b6d495b47fde829ce616ab860e2ae706063a6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 495aed3fa04f; this record has 1a1697588a6c",
+      "propositionId": "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1a1697588a6c0ec1f3ecadbe8ba8b487d75621cb3c049f6f9c7e2f91c85f1dd1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eafafcd57f1d64287f5463ef",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eafafcd57f1d64287f5463ef",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+    "valid": true
+   },
+   {
+    "currentDigest": "89925910fcbff69defcb4b1418d7752a17a3370bbc0d3370730cad2b65a48b2f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 89925910fcbf; this record has 17f594ccbb98",
+      "propositionId": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "17f594ccbb98c56e788c6de9dcc2db6031c9a7f66ab5ea52bc9eff428b1140a7",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2329699ea5fd59e361793797",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2329699ea5fd59e361793797",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2329699ea5fd59e361793797",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-9be97cacc692c948a4775e23",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-5ee8901224f57ad2248b262d",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-5ee8901224f57ad2248b262d",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-5ee8901224f57ad2248b262d",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-79642991730e931e857f2d18",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-79642991730e931e857f2d18",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e6a07380db50180000467241",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-487bdff6dc56cdae14c76092",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+    "valid": true
+   },
+   {
+    "currentDigest": "1122652b318e43fc28a9c61d66592a1153e923b19dce35e4845d92fb3dfea0a4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1122652b318e; this record has 929e10eebeda",
+      "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "929e10eebedac173bf9d42f76de19f231cc287ec9b2fc7056aac81ed3c6ee56f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eafafcd57f1d64287f5463ef",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eafafcd57f1d64287f5463ef",
+      "sourceId": "flemish-sewage-plant-discharge-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
