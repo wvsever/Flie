@@ -1,0 +1,473 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f65e1615d0b11a456402e6d7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "0743492453f8c94287aad392ea9893963c451736",
+  "startedAt": "2026-12-24T03:16:25Z",
+  "completedAt": "2026-12-24T03:21:10Z",
+  "assigned": [
+    "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+    "lk-5eeea191-519c-437c-8d76-832016aeb6f5",
+    "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+    "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+    "lk-db736c56-3905-4760-ae71-413eda225edd",
+    "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+      "inputSha256": "f7b313f3f4617e7039a87a7c0ad173de5a6b5d17074ddb1bbe6dc36114bdfe0a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation says it was not verified whether the quoted text is the one in force on 9 December 2026. The archived Codex consolidation shows art. 13.2 only in its version from 24 August 2024 without an end date (with the same wording as the Justel text), and the Justel text, updated to 26 November 2026, carries no later footnote on art. 13.2; the 2026-02-06 and 2026-07-10 amending decrees archived locally do not amend art. 13.2 or art. 1.6.",
+          "proposedCorrection": "State that the Codex version from 24 August 2024 without an end date and the Justel text updated to 26 November 2026 show this wording, with no later amendment of art. 13.2 found in the archived amending decrees; keep that the Official Gazette texts were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0887e8391b47c67ebce7d3c6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Justel art. 13.2 with footnotes (1)-(5)"
+        },
+        {
+          "passageId": "p-19f86fb107ea7c7278daba5d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Codex art. 13.2, version 1512654 from 2024-08-24, no end date"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Justel art. 1.6, second paragraph derogation for chapter 13 demolitions"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Codex art. 1.6 version from 2025-01-01"
+        },
+        {
+          "passageId": "p-efc534bfca2b33939fbe954b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.1, separate record"
+        },
+        {
+          "passageId": "p-b71a12493a95ced571d2f1a6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.3 pylons and masts, separate rule"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1 definitions; 'vrijstaand' not defined"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.2"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.3"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.4"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.5"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 2.1 dwelling works"
+        },
+        {
+          "passageId": "p-a6815242aed29e097b6ef95e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "industrial-area conditions"
+        },
+        {
+          "passageId": "p-dcc034b5d162d9f38fb70cb8",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "charging points"
+        }
+      ],
+      "unreadSources": [
+        "Commencement provisions of BVR 2014-01-17/15 (art. 11 reference to art. 4.1.1 of the Immovable Heritage Decree, Justel 'onbepaald'): not archived/not read; the record already bounds this.",
+        "Belgian Official Gazette texts of the decree of 16 July 2010 and its amending decrees: not read; Justel and Codex consolidations were read."
+      ],
+      "attestation": {
+        "propositionSha256": "f7b313f3f4617e7039a87a7c0ad173de5a6b5d17074ddb1bbe6dc36114bdfe0a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish exemption from the urban-development environmental permit for complete demolition of free-standing buildings or constructions is directly relevant to Belgian construction and demolition contractors working in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Title, four cumulative requirements (1°-4°), volume thresholds (strictly greater than 1,000/5,000/250 m³, single-family houses excepted from the residential limit), dates of footnotes (4) 1 January 2023 and (5) 24 August 2024 and the art. 1.6, second paragraph, derogation all match the Justel text (updated to 26 November 2026) and the Codex version of 24 August 2024. Atomic after the split; arts. 13.1 and 13.2, second paragraph, are separate ACTIVE records, no duplicate found. Arts. 1.2-1.5 limits are referenced. Negative scenario: demolition of a non-residential building over 1,000 m³ or of an inventoried building is not exempt."
+    },
+    {
+      "propositionId": "lk-5eeea191-519c-437c-8d76-832016aeb6f5",
+      "inputSha256": "a66a07798e2eef30b19353de733dd2c97d3265d749f022599dcfffa5aa93034f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10, first paragraph, third sentence"
+        },
+        {
+          "passageId": "p-3ac846472c69fc12ff7d0720",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 12"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 1, 18° bronbemaling; 2° calendar day"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1 (same article)"
+        },
+        {
+          "passageId": "p-e37d94f053dd73f3715687cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 22, fourth paragraph: dewatering application gives start and end date"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11"
+        },
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 8"
+        },
+        {
+          "passageId": "p-95666e9fc9634b467beaf73c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 13 emergency discharges"
+        },
+        {
+          "passageId": "p-29361e8d12a648e6f96c6f0a",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 37 execution"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) text of the Flemish Government decree of 21 February 2014 and of its amending decrees: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "a66a07798e2eef30b19353de733dd2c97d3265d749f022599dcfffa5aa93034f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site dewatering (bronbemaling) for building works discharged onto a public sewage plant under an Aquafin sanitation contract is a Flemish construction-site activity.",
+        "blind": false
+      },
+      "notes": "Matches art. 10, first paragraph, third sentence (Codex version 1237948 from 19 April 2014, no end date): the 48-hour report of actual start and end dates is tied to the option of indicative dates ('kan ... indicatief ... waarbij'); actor is the operator; art. 12 contract procedure is context. Negative scenario: fixed dates in the timetable are not stated to trigger this report. Split original lk-e5e86b49 is SPLIT history, not an ACTIVE duplicate. Attested non-blind only because the Factory lists this member in knownReviewExposure; the law was verified independently."
+    },
+    {
+      "propositionId": "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+      "inputSha256": "495aed3fa04f203ebc320411630b6d495b47fde829ce616ab860e2ae706063a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10, first paragraph, first and second sentences, and second paragraph"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11 time-bound loads in addition to the timetable"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1 definitions of permanent, temporary, emergency discharge and bronbemaling"
+        },
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 8 specific operating costs"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) text of the Flemish Government decree of 21 February 2014 and of its amending decrees: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "495aed3fa04f203ebc320411630b6d495b47fde829ce616ab860e2ae706063a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The timetable is part of every Aquafin sanitation contract, including those for construction-site dewatering, so it concerns Flemish construction companies that discharge site water onto a public sewage plant.",
+        "blind": true
+      },
+      "notes": "Paragraph structure verified in the Codex HTML (three <P> paragraphs): first and second sentences of the first paragraph and the whole second paragraph are stated correctly, including validity period and renewal procedure; the dewatering indicative-date option is referred to lk-5eeea191 and nullity to lk-db736c56. Related statutory content rule (integral water policy decree art. 2.6.2.1, § 3, timetable) is a different instrument in lk-f4ff0585, not a duplicate."
+    },
+    {
+      "propositionId": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+      "inputSha256": "89925910fcbff69defcb4b1418d7752a17a3370bbc0d3370730cad2b65a48b2f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record says that art. 25, second paragraph, does not say from when the 28 days for signing the proposal confirmed or adjusted on appeal run, that it chooses no starting point and that the appeal procedure beyond art. 29, first paragraph, was not assessed. The same decree settles this: art. 33 (Codex version 1380034 from 1 January 2019, no end date, p-79642991730e931e857f2d18) provides that within 28 days after receipt of the minister's decision on the appeal (art. 32) nv Aquafin signs the reasoned contract proposal that conforms to that decision and submits it to the operator, and that the operator signs that proposal at the latest 28 days after receiving it and submits the signed sanitation contract to Aquafin by notification, on pain of nullity (art. 33, first and second paragraphs; the third to fifth paragraphs set Aquafin's extra-cost compensation if it misses its own 28 days). The appeal branch of this nullity deadline is therefore left open although binding text in the same instrument fixes its trigger.",
+          "proposedCorrection": "Add art. 33, first and second paragraphs (version from 1 January 2019), as evidence for the appeal branch: the 28 days for the operator run from receipt of the proposal Aquafin signs and submits within 28 days after receiving the minister's appeal decision, and the signed contract is submitted by notification on pain of nullity; replace the limitation that no starting point is stated, and list art. 33 among the 2019 versions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2329699ea5fd59e361793797",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 25"
+        },
+        {
+          "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 23"
+        },
+        {
+          "passageId": "p-5ee8901224f57ad2248b262d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 24"
+        },
+        {
+          "passageId": "p-9be97cacc692c948a4775e23",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 29"
+        },
+        {
+          "passageId": "p-79642991730e931e857f2d18",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 33, version from 2019-01-01: start of the 28 days after an appeal decision (finding f1); omitted from the prepared bundle, read in the archived Codex JSON"
+        },
+        {
+          "passageId": "p-e6a07380db50180000467241",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 28 appeal to the minister"
+        },
+        {
+          "passageId": "p-bf86df9e30137c79dad65803",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 30"
+        },
+        {
+          "passageId": "p-5acd2f6eded469442d4994c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 31"
+        },
+        {
+          "passageId": "p-487bdff6dc56cdae14c76092",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 32 minister's appeal decision"
+        },
+        {
+          "passageId": "p-3c46348ad5024d74adaee818",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 26 copy to VMM"
+        },
+        {
+          "passageId": "p-e37d94f053dd73f3715687cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 22 application routes"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1, 2° calendar day; 3° kennisgeving"
+        },
+        {
+          "passageId": "p-130c1b5231a777af126f42c8",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 21 emergency restrictions"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) text of the Flemish Government decree of 21 February 2014 and of its amending decrees: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "89925910fcbff69defcb4b1418d7752a17a3370bbc0d3370730cad2b65a48b2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An operator of construction-site dewatering or another discharge under an Aquafin sanitation contract must sign within this deadline, which concerns Flemish construction companies acting as operator.",
+        "blind": true
+      },
+      "notes": "First-paragraph rule, the dewatering route (art. 23, second paragraph) and the VMM-advice route (art. 24, first, second and fourth paragraphs, deemed favourable advice) and the art. 29, first paragraph, appeal period are correct. Only the appeal-branch timing omits art. 33 (f1)."
+    },
+    {
+      "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+      "inputSha256": "1122652b318e43fc28a9c61d66592a1153e923b19dce35e4845d92fb3dfea0a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action states, besides the art. 10, third paragraph, nullity rule, the separate art. 7, 5°, contract-content requirement for contracts with specific investment measures. That is an independently amendable rule with its own trigger; it already appears correctly as context in the second limitation.",
+          "proposedCorrection": "Keep the action to the art. 10, third paragraph, consequence (void by law if the discharge starts without a valid timetable; the termination fee remains due) and leave art. 7, 5°, only in the limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10, third paragraph"
+        },
+        {
+          "passageId": "p-8c09f0add4ebabaaf3d0438d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7, 5° termination fee"
+        },
+        {
+          "passageId": "p-022a43be5b3b959dfcef0457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6 model contracts"
+        },
+        {
+          "passageId": "p-8fcc48ad5361f301107abd27",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 27: non-compliant contracts are not sanitation contracts"
+        },
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 8 specific operating costs; no termination fee"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 11"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) text of the Flemish Government decree of 21 February 2014 and of its amending decrees: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "1122652b318e43fc28a9c61d66592a1153e923b19dce35e4845d92fb3dfea0a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every Aquafin sanitation contract, including construction-site dewatering, so a Flemish construction company acting as operator can be affected.",
+        "blind": true
+      },
+      "notes": "Nullity by law and continuing termination fee match art. 10, third paragraph (Codex 1237948). The unknown about which fee applies without specific investment measures is correctly preserved; no other article read defines it."
+    },
+    {
+      "propositionId": "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c",
+      "inputSha256": "93dce71130e1456e4e270d77844fa286107e5c73804a97e05f4d24f9fc25cdd7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+        "lk-5eeea191-519c-437c-8d76-832016aeb6f5"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "This revision is the split original kept as history (lifecycle SPLIT). It still joins the timetable rule of art. 10, first paragraph, first and second sentences, and second paragraph, which applies to every sanitation contract and is drawn up by Aquafin and the operator, with the 48-hour report of art. 10, first paragraph, third sentence, which applies only to dewatering with indicative dates and binds the operator alone; its actor and action also narrow the timetable rule to dewatering and omit the validity period and renewal procedure. It must not be used as an active rule.",
+          "proposedCorrection": "No change to the text: keep it as SPLIT history with successors lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6 and lk-5eeea191-519c-437c-8d76-832016aeb6f5, which state the two rules correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 10"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11"
+        },
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 8"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) text of the Flemish Government decree of 21 February 2014 and of its amending decrees: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "93dce71130e1456e4e270d77844fa286107e5c73804a97e05f4d24f9fc25cdd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns Aquafin sanitation contracts for construction-site dewatering in Flanders.",
+        "blind": false
+      },
+      "notes": "Quotes are verbatim from art. 10 (Codex 1237948). Disposition SPLIT confirms the lifecycle state; the successors are reviewed in this package. Non-blind because the Factory lists this member in knownReviewExposure."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Blind REVIEWER final review against the archived Codex Vlaanderen JSON of the decree of 21 February 2014 and the Justel HTML and Codex JSON of the decree of 16 July 2010 (read from origin/main 7c92ce6b; members and sources unchanged since the base commit). Members in knownReviewExposure attested blind false."
+}
