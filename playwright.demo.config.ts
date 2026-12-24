@@ -34,7 +34,8 @@ export default defineConfig({
       // The server answers health checks while the company is still being built, so wait for
       // the generator's own line instead of a URL.
       wait: { stdout: /Serving the demo company/ },
-      timeout: 300_000,
+      // Just before midnight the generator first waits up to three minutes for the new day.
+      timeout: 480_000,
       reuseExistingServer: false,
       stdout: 'pipe',
       stderr: 'pipe',

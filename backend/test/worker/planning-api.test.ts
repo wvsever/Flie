@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { localDateIn } from '../../src/domain/dates';
 import { addDays } from '../../src/domain/timesheets';
+import { D1PlanningStore } from '../../src/worker/adapters/d1-planning-store';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 const SITE = {
@@ -43,6 +44,25 @@ async function reason(response: Response): Promise<string | undefined> {
 }
 
 describe('planning shifts', () => {
+  // The office's counts read an answer this long again in halves (frontend shared/plan-reads.ts).
+  it('returns every shift of a range, however many', async () => {
+    await env.DB.prepare(
+      `WITH RECURSIVE n (i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 2099)
+       INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at)
+       SELECT 'synthetic-' || i, ?, ?, date('2026-03-02', '+' || (i / 50) || ' days'),
+         '07:00', '15:00', ?, '2026-03-01T00:00:00.000Z' FROM n`,
+    )
+      .bind(ROBIN, SITE.harbour, DEMO.admin)
+      .run();
+    const count = async (from: string, to: string): Promise<number> =>
+      (
+        await json<{ shifts: unknown[] }>(
+          await call(`/api/v1/plan?from=${from}&to=${to}`, { cookie: admin }),
+        )
+      ).shifts.length;
+    expect(await count('2026-03-02', '2026-04-12')).toBe(2100);
+  });
+
   it('plans shifts back to back, refuses overlaps and replays a repeated request', async () => {
     const first = shift();
     expect((await post('/plan/shifts', first)).status).toBe(201);
@@ -221,4 +241,46 @@ describe('publishing', () => {
     ).all<{ action: string }>();
     expect(actions.results.map((row) => row.action)).toEqual(['shift.add', 'schedule.publish']);
   });
+
+  // 9,000 shifts pass the 2,000,000 bytes D1 holds in one row, which the local D1 does not enforce.
+  it.each([2_100, 9_000])(
+    'publishes every one of %i shifts and compares them all with the draft',
+    async (count) => {
+      await env.DB.prepare(
+        `WITH RECURSIVE n (i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i + 1 < ?1)
+         INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, note, created_by, created_at)
+         SELECT printf('00000000-0000-4000-8000-%012d', i), ?2, ?3, date(?4, '+' || (i / 100) || ' days'),
+                '07:00', '15:00', '', ?5, '2026-01-01T00:00:00.000Z' FROM n`,
+      )
+        .bind(count, KIM, SITE.harbour, tomorrow(), DEMO.admin)
+        .run();
+      const last = shift({ date: addDays(tomorrow(), 120) });
+      expect((await post('/plan/shifts', last)).status).toBe(201);
+
+      const mutationId = crypto.randomUUID();
+      expect((await post('/plan/publish', { mutationId, basedOn: null })).status).toBe(201);
+      const largest = await env.DB.prepare(
+        `SELECT max(bytes) AS bytes, count(*) AS parts FROM (
+           SELECT length(CAST(shifts AS BLOB)) AS bytes FROM schedule_revisions
+           UNION ALL SELECT length(CAST(shifts AS BLOB)) FROM schedule_revision_parts)`,
+      ).first<{ bytes: number; parts: number }>();
+      expect(largest?.bytes).toBeLessThan(1_600_000);
+      expect(largest?.parts).toBe(count > 5_000 ? 2 : 1);
+      const [revision] = await new D1PlanningStore(env.DB).latestRevisions(1);
+      expect(revision?.shifts.length).toBe(count + 1);
+      expect(new Set(revision?.shifts.map((s) => s.id)).size).toBe(count + 1);
+      expect(revision?.shifts.at(-1)?.id).toBe(last.id);
+
+      const state = async () =>
+        (
+          await json<{ unpublished: boolean }>(
+            await call(`/api/v1/plan?from=${tomorrow()}&to=${tomorrow()}`, { cookie: admin }),
+          )
+        ).unpublished;
+      expect(await state()).toBe(false);
+      // A change to the very last shift still counts as not published.
+      await call(`/api/v1/plan/shifts/${last.id}`, { method: 'DELETE', cookie: admin });
+      expect(await state()).toBe(true);
+    },
+  );
 });
