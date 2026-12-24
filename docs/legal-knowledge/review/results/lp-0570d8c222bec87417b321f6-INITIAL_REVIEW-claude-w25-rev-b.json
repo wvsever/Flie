@@ -1,0 +1,675 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0570d8c222bec87417b321f6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T20:27:33Z",
+  "completedAt": "2026-12-23T20:36:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+    }
+  ],
+  "assigned": [
+    "lk-3743e9a6-f647-4ec1-a247-d8727da5766f",
+    "lk-39c01d4b-dfba-4d1e-847c-c46f046b7f10",
+    "lk-4183d9ab-3497-4013-acc8-fed04e61e406",
+    "lk-450cce78-8881-4f92-bc84-d692d004390f",
+    "lk-45e3b5d9-db66-4fba-8950-92ca394f8299",
+    "lk-d1a78b41-8337-430f-99a5-f24cccc2fe61",
+    "lk-d759d1bf-047b-49e8-80ab-d6a9738b7979",
+    "lk-deb3de1c-2248-4876-9666-dc8fe48d04ed",
+    "lk-df0a928b-06ff-4e70-888a-40b4ac909316",
+    "lk-e1e73c04-7d98-49ed-b19f-a2a910cde4a9",
+    "lk-ee791d3b-6797-4ff4-a48c-9e2e79f74fea",
+    "lk-efa803b5-894b-430b-be64-15480be4d6f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3743e9a6-f647-4ec1-a247-d8727da5766f",
+      "inputSha256": "4de10bb47493654576b93530d08d09067452b5f1b757685b2f1313a15f2d3f46",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-4adcb8ed-93fe-4789-bd92-420914f986b9",
+        "lk-5c921a57-8eea-47ea-acdd-e03af0314a65",
+        "lk-529e9ceb-240d-444e-a6df-5309e187cd00",
+        "lk-d2604189-55bb-4ebc-9e04-d7a606ccf81a"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Retained compound record (VLAREM II arts. 3.2.3.1-3.2.3.4) with lifecycle state SPLIT; it joins independently amendable rules. Its successors lk-4adcb8ed-93fe-4789-bd92-420914f986b9, lk-5c921a57-8eea-47ea-acdd-e03af0314a65, lk-529e9ceb-240d-444e-a6df-5309e187cd00, lk-d2604189-55bb-4ebc-9e04-d7a606ccf81a exist at the base commit as ACTIVE records with SPLIT_FROM edges to this record, so no further edit of this historical record is needed.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split by the improver; the composite keeps its text and history as the protocol requires.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c53f5c95fcfaf584dbafa82",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-f306875d92221782b826f12f",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-161658459248d49218d28d1e",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Historical SPLIT composite: checked lifecycle, successor existence and verbatim quotations only; the successors were not reviewed in this package. Listed in knownReviewExposure; no blind attestation is made."
+    },
+    {
+      "propositionId": "lk-39c01d4b-dfba-4d1e-847c-c46f046b7f10",
+      "inputSha256": "5a6fe54229bb64f8323c4892437524dabf62a591dd8206891bcd2036797d47ed",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-7bfb9b13-1ba4-4ce9-904a-57174c706bfa",
+        "lk-930784f1-ffce-4ae8-80a2-d3fd7f081ff8"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Retained compound record (VLAREM II arts. 5.6.1.2.13 and 5.17.4.2.13, §§ 2 and 3) with lifecycle state SPLIT; it joins independently amendable rules. Its successors lk-7bfb9b13-1ba4-4ce9-904a-57174c706bfa, lk-930784f1-ffce-4ae8-80a2-d3fd7f081ff8 exist at the base commit as ACTIVE records with SPLIT_FROM edges to this record, so no further edit of this historical record is needed.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split by the improver; the composite keeps its text and history as the protocol requires.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-841cbaf349996066f6f0d3a1",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-e945e4d3081aa222e4ec1c06",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-3d65297ed886fe814c21c2b9",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-b44353b65dbb1b6a364c55e3",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-dd4d491f365dbc468e47c5f7",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-31b3bc72f222f22882ba606f",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Historical SPLIT composite: checked lifecycle, successor existence and verbatim quotations only; the successors were not reviewed in this package."
+    },
+    {
+      "propositionId": "lk-4183d9ab-3497-4013-acc8-fed04e61e406",
+      "inputSha256": "d3482ef662e55e8ff0632687541d3ec614cb6b00228ebd029592c0b91eda78f6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-2541596a-90ac-40be-9dcc-7a7965d1447b",
+        "lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc",
+        "lk-8aa2aafe-a849-4757-988e-7333e58abe21"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Retained compound record (VLAREM II art. 3.1.1 § 5, three paragraphs) with lifecycle state SPLIT; it joins independently amendable rules. Its successors lk-2541596a-90ac-40be-9dcc-7a7965d1447b, lk-24ad7dc6-5ad9-4c3f-874e-0957289cb3cc, lk-8aa2aafe-a849-4757-988e-7333e58abe21 exist at the base commit as ACTIVE records with SPLIT_FROM edges to this record, so no further edit of this historical record is needed.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split by the improver; the composite keeps its text and history as the protocol requires.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78a75d56aafbb7ca60a2131d",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Historical SPLIT composite: checked lifecycle, successor existence and verbatim quotations only; the successors were not reviewed in this package. Listed in knownReviewExposure; no blind attestation is made."
+    },
+    {
+      "propositionId": "lk-450cce78-8881-4f92-bc84-d692d004390f",
+      "inputSha256": "600559d8e0063eeda3bb0fdad113ed0454499a4662e9d7017cd297ed75d05066",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-b137a10c-912b-4ea1-9ccc-3f7048b0e842",
+        "lk-bd43e489-d6e6-4588-8c06-c434dd734ab1",
+        "lk-0e5b314a-e21c-42f0-b01f-526caee4ca0b",
+        "lk-b9f30594-a877-43e6-8e2d-10d16d05c425"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Retained compound record (VLAREM II arts. 5.17.3.1.6, 5.16.1.6 and 5.17.3.1.3) with lifecycle state SPLIT; it joins independently amendable rules. Its successors lk-b137a10c-912b-4ea1-9ccc-3f7048b0e842, lk-bd43e489-d6e6-4588-8c06-c434dd734ab1, lk-0e5b314a-e21c-42f0-b01f-526caee4ca0b, lk-b9f30594-a877-43e6-8e2d-10d16d05c425 exist at the base commit as ACTIVE records with SPLIT_FROM edges to this record, so no further edit of this historical record is needed.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split by the improver; the composite keeps its text and history as the protocol requires.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-243232e6ddf8b41cee082a2c",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-73bf616f1d909c1f1b2e9231",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-7c85f0e9aabdb92f84780e21",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-2f93e72319af4fe25d235fa4",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-97bec8d205a23630325cd0a6",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-8a9c05863872fd03c8cd9894",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-d3888da469f4e3be5b7c1329",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Historical SPLIT composite: checked lifecycle, successor existence and verbatim quotations only; the successors were not reviewed in this package. Listed in knownReviewExposure; no blind attestation is made."
+    },
+    {
+      "propositionId": "lk-45e3b5d9-db66-4fba-8950-92ca394f8299",
+      "inputSha256": "81e839b271079d8073341b2c0d3b2f470cd6a882da7e2e829c2b5717d4e1b614",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5",
+        "lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a",
+        "lk-19b705cf-2c25-41b2-8cdc-ad2b55b1e2d1",
+        "lk-b380981e-24ca-42cd-a683-95e77faaf170"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Retained compound record (VLAREM II arts. 5.6.1.2.11 and 5.17.4.2.11) with lifecycle state SPLIT; it joins independently amendable rules. Its successors lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5, lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a, lk-19b705cf-2c25-41b2-8cdc-ad2b55b1e2d1, lk-b380981e-24ca-42cd-a683-95e77faaf170 exist at the base commit as ACTIVE records with SPLIT_FROM edges to this record, so no further edit of this historical record is needed.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Already split by the improver; the composite keeps its text and history as the protocol requires.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-e58056b7286e2a3a785795fe",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-1c168efe819523938ba2b3a0",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-3db6330df5d8a3ab65656449",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        },
+        {
+          "passageId": "p-8de4c898266316b00a8a4a4b",
+          "outcome": "DUPLICATE",
+          "note": "quotation found verbatim in the archived source; the claims are carried by the split successors"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Historical SPLIT composite: checked lifecycle, successor existence and verbatim quotations only; the successors were not reviewed in this package."
+    },
+    {
+      "propositionId": "lk-d1a78b41-8337-430f-99a5-f24cccc2fe61",
+      "inputSha256": "819f68da13ff9596116822a519203ac794b19f196c5c77abfc4d7fd51603ba3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-18dc736d0ae7d5a619e93129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3dd292e2fedd6f569638292",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) publications of the decree of 6 February 2026 and of the consolidated articles: not archived as Gazette text; Codex Vlaanderen and Justel consolidations read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "819f68da13ff9596116822a519203ac794b19f196c5c77abfc4d7fd51603ba3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors renovating or rebuilding buildings place temporary site and replacement units, so this exemption applies directly to construction work in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 7.1 second paragraph (Codex version 1539380 from 1 March 2026, no future version listed) matches the record verbatim, including the limitation of the exempt and non-permit-bound case to renovations; art. 15, 2° and 3° of the decree of 6 February 2026 confirm the insertions. No ACTIVE duplicate found (lk-01c1d237 states the first paragraph; lk-4f6ad5e4 is art. 7.2)."
+    },
+    {
+      "propositionId": "lk-d759d1bf-047b-49e8-80ab-d6a9738b7979",
+      "inputSha256": "1fd640c9ae05bf4bcbe06609205741eca79be86115e67141ab5baeb2fb0d2c5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says whether a ditch is a road ditch (baangracht) was not researched, but art. 1.1, 3°/0 of the same decree (Codex version from 1 March 2026) defines baangracht as a ditch running parallel to a road whose priority is to collect, infiltrate and drain the road's rainwater and that is not a classified watercourse. The definition bounds the exemption and could be stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 1.1, 3°/0 definition of baangracht as a condition or limitation, citing the art. 1.1 passage; keep the factual qualification of a given ditch as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'the same culvert' was art. 3.1, 8°/1 until 1 March 2026, but the former 8°/1 (Justel text) had no cycle-path exception to the five-metre limit and was subject to the 30 m radius of art. 3.2, 1°; the former rule was similar, not identical.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'a similar culvert exemption (without the cycle-path carve-out) was item 8°/1 of art. 3.1 until its repeal on 1 March 2026'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87f1f7e6dcb8792edc331cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc36a61bd4f79c7f9d8251a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5a02cd361ce32266e5d129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-282d3c3c88d03d495aee7d84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548eb1b5e1b68b3381633efa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96fa612104af220317177dd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-965aafa027f24637f6687283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-427aa42350050312011d13eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) publications of the decree of 6 February 2026 and of the consolidated articles: not archived as Gazette text; Codex Vlaanderen and Justel consolidations read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "1fd640c9ae05bf4bcbe06609205741eca79be86115e67141ab5baeb2fb0d2c5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors lay driveway culverts over road ditches for clients, so this exemption applies directly to Flemish groundworks.",
+        "blind": true
+      },
+      "notes": "Art. 12/1.3 (Codex version 1539397 from 1 March 2026; Justel notes insertion by art. 25 of BVR 2026-02-06 in force 1 March 2026) and the repeal of art. 3.1, 8°/1 by art. 4, 7° match. Art. 3.2 does not name 12/1.3, as the record says. Only MINOR points; no ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-deb3de1c-2248-4876-9666-dc8fe48d04ed",
+      "inputSha256": "44524b3c83b62f89f8bdbd3efd93a0ce5f87ec7c54d09d0aff604147fb2e840f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d5a02cd361ce32266e5d129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73566ae9256c5c4618935a55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548eb1b5e1b68b3381633efa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96fa612104af220317177dd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) publications of the decree of 6 February 2026 and of the consolidated articles: not archived as Gazette text; Codex Vlaanderen and Justel consolidations read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "44524b3c83b62f89f8bdbd3efd93a0ce5f87ec7c54d09d0aff604147fb2e840f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors carry out these works at non-dwelling buildings, so whether an urban-development permit is needed bears directly on their jobs.",
+        "blind": true
+      },
+      "notes": "Art. 3.1, 3° (Codex version 1549452 from 5 September 2026) and art. 3.2, 1°, 2° and 4° (version 1539366 from 1 March 2026, as inserted by art. 5 of BVR 2026-02-06) match verbatim; the Justel text agrees. The reading that art. 3.2, 4° covers only 3°, c) and d) follows the wording. The 2026-07-10 amendment touches only items 2° and 4°. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-df0a928b-06ff-4e70-888a-40b4ac909316",
+      "inputSha256": "d87e2a3bcc8091281529b00f903de90636bab9060479a6cf7f451d20e13a2244",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'tot op twee meter van de perceelsgrens ... of tot tegen een bestaande scheidingsmuur' means the unit may come as close as two metres to the boundary (or right against an existing party wall); the English 'placed up to two metres from the plot boundary' can be misread as 'within two metres'. The Dutch is quoted, so the meaning is recoverable.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Render as 'placed at least two metres from the plot boundary, or against an existing party wall' in the title and condition.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d5a02cd361ce32266e5d129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73566ae9256c5c4618935a55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548eb1b5e1b68b3381633efa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) publications of the decree of 6 February 2026 and of the consolidated articles: not archived as Gazette text; Codex Vlaanderen and Justel consolidations read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "d87e2a3bcc8091281529b00f903de90636bab9060479a6cf7f451d20e13a2244",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers of heat pumps and air conditioners at offices, shops and workshops rely on this exemption, so it applies directly to construction and HVAC work.",
+        "blind": true
+      },
+      "notes": "Art. 3.1, 7°/2 (wording from 1 March 2026 per art. 4, 5° of BVR 2026-02-06) and the 10° carve-out match verbatim; art. 3.2, 1° includes 7°/2. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-e1e73c04-7d98-49ed-b19f-a2a910cde4a9",
+      "inputSha256": "24fcc59afaf6eded796204185704144ccf89a652cd68e2ed2ed56871b716d164",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca4f905921452ab2c51a4dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b681742a2407e5906a34ac3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed25387492a0db7a5762c33f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e499fb7844a1d9e1358d3ab5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending decrees of the Environmental Permit Government Decree 2015: not archived; Codex Vlaanderen consolidation read (art. 35 version 1533853 from 1 December 2025, no future versions listed)."
+      ],
+      "attestation": {
+        "propositionSha256": "24fcc59afaf6eded796204185704144ccf89a652cd68e2ed2ed56871b716d164",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permit applications for construction projects on protected heritage or world heritage land trigger this advice, which affects the permit procedure a construction company's client or the company follows.",
+        "blind": true
+      },
+      "notes": "Art. 35, §§ 1 and 3 (with the Heritage Commission derogation in the second paragraph of § 3) match verbatim; art. 36 confirms the advice is given under VCRO arts. 4.3.3-4.3.4, which the record does not need to state. Record correctly states an authority's competence, not a contractor duty. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-ee791d3b-6797-4ff4-a48c-9e2e79f74fea",
+      "inputSha256": "1c0bf037a59f7d818fba2ade8d1a8b627fb6d25f03d86c7d0f8aa6db4ab4c661",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a2b15deafd65289d09fd42a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c712c7cc8b3b606782bc73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cf4d325e04eed53e2dfd3a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14dd7f0f1d4bebac9eccb7e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9dac7b64a108cafb7d30ed5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the amending decrees of the Environmental Permit Government Decree 2015: not archived; Codex Vlaanderen consolidation read (art. 37 version 1516687 from 20 September 2024, no future versions listed)."
+      ],
+      "attestation": {
+        "propositionSha256": "1c0bf037a59f7d818fba2ade8d1a8b627fb6d25f03d86c7d0f8aa6db4ab4c661",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies operating classified installations (depots, fuel storage, crushers) near protected heritage face this advisory step in their permit procedure.",
+        "blind": true
+      },
+      "notes": "Art. 37, §§ 1 and 14, including its second paragraph, match verbatim. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-efa803b5-894b-430b-be64-15480be4d6f6",
+      "inputSha256": "012a842b209bd149eb9e068d1363fd34c9b8476ed2028f0f54e037c72fb5cb9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d5a02cd361ce32266e5d129",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548eb1b5e1b68b3381633efa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73566ae9256c5c4618935a55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b5b3156c0d179c4189c74dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette (Belgisch Staatsblad) publications of the decree of 6 February 2026 and of the consolidated articles: not archived as Gazette text; Codex Vlaanderen and Justel consolidations read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "012a842b209bd149eb9e068d1363fd34c9b8476ed2028f0f54e037c72fb5cb9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies store waste temporarily at depots and workshops that are non-dwelling buildings, so the exemption bears on their premises.",
+        "blind": true
+      },
+      "notes": "Art. 3.1, 12° and art. 3.2, 1° and 2° match verbatim in Codex and Justel; 12° falls within the 7°/2-13° range of the 30 m radius. Waste-law duties correctly left out. No ACTIVE duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ],
+  "notes": "Blind for the seven ACTIVE successors (their limitations mention that earlier reviews found the predecessors compound, which is not a conclusion on these digests); the three members in knownReviewExposure received SPLIT dispositions without attestation. Base commit sources unchanged on origin/main at review time."
+}

@@ -1,0 +1,888 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dead260b84017989e8723075",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "8cad74914ab40878e46286630cb9a690120d578a",
+  "startedAt": "2026-12-24T00:29:15Z",
+  "completedAt": "2026-12-24T00:34:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    }
+  ],
+  "assigned": [
+    "lk-38a3ecd7-2d32-48ec-9b7f-c50ec3a6c258",
+    "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+    "lk-4e442cac-bf04-4d42-b038-71576b02e876",
+    "lk-582adf48-2868-4479-8889-d0ddd9e9845c",
+    "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+    "lk-64532bee-ebd3-4ccb-9f8b-ce7e90e98aba",
+    "lk-7aa7d70c-a050-48ae-9bf9-773b039c9872",
+    "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+    "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+    "lk-ef39a076-254d-4aa7-875f-ca1915f10af8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-38a3ecd7-2d32-48ec-9b7f-c50ec3a6c258",
+      "inputSha256": "e35c547910e4eaee51127e92f6b31c8e63a87e634abda68d0a9ff3a1058fd9f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "§ 1, 1°, a) (starting a site without an execution permit) is read with art. 11: no permit is needed in duly reasoned urgent necessity stated in the execution declaration or for sites the Government exempted (decree of 4 April 2019 art. 10). Such sites are covered by the separate § 2, 1°-2° fines for a missing or late declaration; the record does not say that the § 1, 1°, a) offence concerns only sites that need a permit.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the condition or a limitation that § 1, 1°, a) concerns sites that need an execution permit under art. 11, § 1; sites exempt under art. 11, § 2 (urgency, decree art. 10) fall under § 2 (lk-cf434c02).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b39e28126627cbeb5b30fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baf1bb067ede9ae91a286b66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e0b300bd5d64efde8a6603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e222a4989fd1fb2f7ea6eb3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061f7c0b10babe544393453f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)",
+        "Consumer price index figures needed to compute the art. 81, § 8 / decree art. 44 indexed amounts: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e35c547910e4eaee51127e92f6b31c8e63a87e634abda68d0a9ff3a1058fd9f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works on Brussels public roads start and run worksites and are exposed to this fine.",
+        "blind": true
+      },
+      "notes": "Art. 81 § 1 re-read in full in the archived Justel copy with arts. 2, 11, 51, 63, 67, 68 and decree arts. 10, 44, 49; one penalty bracket for the listed offences; administrative fine, so Criminal Code art. 78 multipliers are not relevant. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+      "inputSha256": "95347b3160c723bdc18865a597cf158180a457543a3e2e6676d46afea01d06b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-515b8ca33a641d5dedb66233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66de411bd26843e83d2078b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440d51020dac4837e1b37828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2685dba3ebb3079dbf1ff40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b39e28126627cbeb5b30fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2e208f2c7bdf76ec888fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c52cb02a0ad50d49ef815a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d00bf3583fe2d48b68c72c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d4439d88143469adb516c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02719c6c4855e4d1575c017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcb8e05d8c7da1b42350b20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90f4fab4d6b58adc941136ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "3988801fbf512fdc468aba044e15648f62071eab3de1a801ea97b76aaf4f6bb1",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "7f42de5c1b2446fb94783428e84ca60b0fa47373ced31c5730de784a4c2565cd",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "a89d910494f95afbb7e8cd46eb20424217019b73a91e1cad671c7ce7339dc95b"
+      },
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)",
+        "Brussels special-powers decrees 2020/034 and 2020/048 (exceptional regime for execution permits, 2020): listed in Justel implementing-decree lists, not archived",
+        "Any later Brussels Government decree setting the commencement of the deferred provisions of decree of 4 April 2019 art. 49, § 1: none found in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "95347b3160c723bdc18865a597cf158180a457543a3e2e6676d46afea01d06b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or client applying for an execution permit for road works in Brussels depends on these decision periods for planning.",
+        "blind": false
+      },
+      "notes": "Art. 36 § 1 matches the archived text; both start points and both branches correct; art. 4 counting rule stated; subsection 4 delegation (arts. 37-41) deferred by decree art. 49 § 1, 2°, so not an exception now. No duplicate."
+    },
+    {
+      "propositionId": "lk-4e442cac-bf04-4d42-b038-71576b02e876",
+      "inputSha256": "0468d6acaa1d5784e5c9eaca0e62c7d7a498f876aab081a15bd0e2e3b9184720",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor renders 'verzoeker' in art. 61 as 'applicant'; art. 2, 6° defines the verzoeker as anyone who intends to carry out, carries out or has carried out the worksite or for whose account it is carried out, so the executing contractor is also bound to present the documents. The other records of this ordinance were corrected on this point.",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Replace 'applicant (verzoeker)' with 'verzoeker (art. 2, 6°: including the person carrying out the worksite, e.g. the contractor, and the person for whose account it is carried out)'.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-021edcfc3de4b0053de8b77e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a484b3c8c9616e7e3472bac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61c678e37032ae026816a900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b37f4f11e61ebaedc4d10b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)",
+        "Consumer price index figures for the decree art. 44 indexation: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0468d6acaa1d5784e5c9eaca0e62c7d7a498f876aab081a15bd0e2e3b9184720",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors executing Brussels road worksites must be able to show the permit documents on site.",
+        "blind": true
+      },
+      "notes": "Art. 81 § 4 and art. 61 match the archived text; range 100-6,250 euro correct; art. 53 point on declared exempt sites is a fair open limitation. No duplicate."
+    },
+    {
+      "propositionId": "lk-582adf48-2868-4479-8889-d0ddd9e9845c",
+      "inputSha256": "3988801fbf512fdc468aba044e15648f62071eab3de1a801ea97b76aaf4f6bb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 4 provides that, absent a contrary provision, periods of the ordinance are counted in working days from the validation in the information system of the procedural step concerned; the record (unlike lk-3952a88c) does not state this counting rule for the thirty-working-day period running from the filing of the application.",
+          "proposedCorrection": "Add the art. 4 counting rule (p-bf1e836742e6b8e9d9425bc1) to the timing or quantities, as in lk-3952a88c.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01e1dec4a5fa7d85221b3d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d4439d88143469adb516c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02719c6c4855e4d1575c017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2685dba3ebb3079dbf1ff40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b39e28126627cbeb5b30fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2e208f2c7bdf76ec888fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4b96d892df1e98172168d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5872a7ce922a8a74a8ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcb8e05d8c7da1b42350b20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66de411bd26843e83d2078b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)",
+        "Brussels special-powers decrees 2020/034 and 2020/048 (exceptional regime for execution permits, 2020): listed in Justel implementing-decree lists, not archived",
+        "Any later Brussels Government decree setting the commencement of the deferred provisions of decree of 4 April 2019 art. 49, § 1: none found in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "3988801fbf512fdc468aba044e15648f62071eab3de1a801ea97b76aaf4f6bb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors or clients applying for a Brussels execution permit receive this acknowledgement and must complete incomplete files.",
+        "blind": false
+      },
+      "notes": "Art. 31 §§ 1-2 match the archived text; restart of the period on completion correct; delegation route of art. 38 deferred. No duplicate."
+    },
+    {
+      "propositionId": "lk-5c098515-cc74-4052-b4ae-24fd434074f8",
+      "inputSha256": "0f2c645c262ea1013e8ba95b03bcc782df0742f7faf8721a56e68108cc818f23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b4b4352cffcf2d6be29d10a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49bf503d2da41f35070c11a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c87bc099bf13a6c36b082b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4b96d892df1e98172168d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5872a7ce922a8a74a8ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01e1dec4a5fa7d85221b3d40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)"
+      ],
+      "attestation": {
+        "propositionSha256": "0f2c645c262ea1013e8ba95b03bcc782df0742f7faf8721a56e68108cc818f23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The executing contractor is a verzoeker under art. 2, 6° and must clear the site within three working days and notify the road manager.",
+        "blind": true
+      },
+      "notes": "Art. 65 §§ 1-3 match the archived text; arts. 53-55 scope, lead verzoeker and joint liability correctly stated; art. 66 is in the bundle and only links release of the bank guarantee to the end of the site. No duplicate."
+    },
+    {
+      "propositionId": "lk-64532bee-ebd3-4ccb-9f8b-ce7e90e98aba",
+      "inputSha256": "0d465b34b7534c0aff65d1fecb4e9256f0aba4fa1e408299ee02b73b0e36efc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b37f4f11e61ebaedc4d10b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2bca9bb8-9d62-4799-bf80-dc71f1478ff2": "3e2deaa61724faea52016fdf60eb01828602163f7c9f9df41eaeeeabcd758f71"
+      },
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d465b34b7534c0aff65d1fecb4e9256f0aba4fa1e408299ee02b73b0e36efc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies fined under art. 81 can rely on this five-year limitation.",
+        "blind": true
+      },
+      "notes": "Art. 82 § 3 matches the archived text (five years from the facts; invitation to submit defences interrupts and starts a new period of equal length). Dependency lk-2bca9bb8 (art. 82 §§ 1-2) read at its current digest. No duplicate."
+    },
+    {
+      "propositionId": "lk-7aa7d70c-a050-48ae-9bf9-773b039c9872",
+      "inputSha256": "cb115f86d05fad66cc2199abef8f1cd986307e9f277afb4d8fcd4bb409341fd8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Decree of 4 April 2019 art. 41 (in force since 1 October 2019) implements the art. 67, § 2 posting: model of annex 6, DIN A2, on the pavement at 1.50 m, kept legible for 6 working days, at each end and at most every 100 m, with a QR code; failing this no execution permit for a coordinated worksite can be issued. The record gives only the ordinance's 'one week' and does not link lk-616d0894, which holds decree art. 41.",
+          "proposedCorrection": "Add a limitation or relationship pointing to lk-616d0894 (decree art. 41: 6 working days, form and placement, consequence for the coordinated-site permit).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Limitation 0 says the entry into force of each provision and the implementing decrees were not verified, while limitation 3 relies on decree art. 49, § 1, 1°. Art. 67 is in Book III and not among the deferred provisions; only the coordination procedure (Book II, title 4) and the call for coordination it uses are deferred. Also, art. 67, § 3 adds that the Government rules within fifty working days and silence counts as refusal of the lifting; the record states the appeal but not this.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace the 'not verified' sentence with: art. 67 in force since 1 October 2019 (decree art. 49, § 1); Book II, title 4 deferred. Either add the fifty-working-day decision period and deemed refusal of art. 67, § 3, second paragraph, or state the appeal only as context.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c87bc099bf13a6c36b082b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061f7c0b10babe544393453f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e222a4989fd1fb2f7ea6eb3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2e3401c55042ec27595fa55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)",
+        "Any later Brussels Government decree setting the commencement of the deferred provisions of decree of 4 April 2019 art. 49, § 1: none found in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "cb115f86d05fad66cc2199abef8f1cd986307e9f277afb4d8fcd4bb409341fd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors executing utility or connection works for institutional verzoekers in recently coordinated streets are affected by the three-year ban.",
+        "blind": true
+      },
+      "notes": "Art. 67 §§ 1-3 and art. 2, 6°-8° match the archived text; ban, exceptions, posting and validity condition correct. lk-616d0894 (decree art. 41) is an implementing rule, not a duplicate."
+    },
+    {
+      "propositionId": "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+      "inputSha256": "7f42de5c1b2446fb94783428e84ca60b0fa47373ced31c5730de784a4c2565cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d4439d88143469adb516c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02719c6c4855e4d1575c017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcb8e05d8c7da1b42350b20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec784a5b120977c33a5740b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95eff0632513e6ed8b22875",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29bb94a4656a6e71b33425b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66de411bd26843e83d2078b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-515b8ca33a641d5dedb66233",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4": "774b900dd11b157c5983b356a53043e9d4ae355c45d07515df7a3c3063ee4908"
+      },
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)",
+        "Annex 2 to the decree of 4 April 2019 (list of municipal roads): archived only as gazette scan/OCR, not checked road by road",
+        "Brussels special-powers decrees 2020/034 and 2020/048 (exceptional regime for execution permits, 2020): listed in Justel implementing-decree lists, not archived",
+        "Any later Brussels Government decree setting the commencement of the deferred provisions of decree of 4 April 2019 art. 49, § 1: none found in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "7f42de5c1b2446fb94783428e84ca60b0fa47373ced31c5730de784a4c2565cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors applying for permits for works on regional or listed roads in Brussels go through the Commission advice, which lengthens the procedure.",
+        "blind": true
+      },
+      "notes": "Art. 32 and decree arts. 20, 21, 38 § 1 first paragraph and § 2 and 49 § 2 match the archived texts. Dependency lk-d5e7414b (decree art. 20) read at its current digest and consistent; not a duplicate (it holds the exemption, this record the referral scope)."
+    },
+    {
+      "propositionId": "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+      "inputSha256": "a0577e04d7d83c05b77819338987eac2c8af61a0805bfda3451c91c9e8616e52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-515b8ca33a641d5dedb66233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66de411bd26843e83d2078b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440d51020dac4837e1b37828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90f4fab4d6b58adc941136ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2685dba3ebb3079dbf1ff40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b39e28126627cbeb5b30fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2e208f2c7bdf76ec888fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4b96d892df1e98172168d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5872a7ce922a8a74a8ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01e1dec4a5fa7d85221b3d40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02719c6c4855e4d1575c017f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3952a88c-5694-4e8d-ad71-0283ff75b183": "95347b3160c723bdc18865a597cf158180a457543a3e2e6676d46afea01d06b0",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "7f42de5c1b2446fb94783428e84ca60b0fa47373ced31c5730de784a4c2565cd",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "a89d910494f95afbb7e8cd46eb20424217019b73a91e1cad671c7ce7339dc95b"
+      },
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)",
+        "Brussels special-powers decrees 2020/034 and 2020/048 (exceptional regime for execution permits, 2020): listed in Justel implementing-decree lists, not archived",
+        "Any later Brussels Government decree setting the commencement of the deferred provisions of decree of 4 April 2019 art. 49, § 1: none found in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "a0577e04d7d83c05b77819338987eac2c8af61a0805bfda3451c91c9e8616e52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that applied for a Brussels execution permit bears the effect of the road manager's silence.",
+        "blind": false
+      },
+      "notes": "Art. 36 § 2 matches the archived text; the open question whether a deemed favourable advice (art. 35 § 2) counts is properly left open; Book VI (arts. 77-79) deferral and the NL note naming Book V correctly explained. No duplicate."
+    },
+    {
+      "propositionId": "lk-ef39a076-254d-4aa7-875f-ca1915f10af8",
+      "inputSha256": "a89d910494f95afbb7e8cd46eb20424217019b73a91e1cad671c7ce7339dc95b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d4439d88143469adb516c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02719c6c4855e4d1575c017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcb8e05d8c7da1b42350b20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90f4fab4d6b58adc941136ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515b8ca33a641d5dedb66233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66de411bd26843e83d2078b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1d94110c-0f79-47c7-980f-bef50c984c5c": "5d8ffde2175678ae05a9111b56f62072b592e61f65b6c2bfe6d1e1f40404c20b",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "7f42de5c1b2446fb94783428e84ca60b0fa47373ced31c5730de784a4c2565cd"
+      },
+      "unreadSources": [
+        "brussels-public-road-works-ordinance-2018-recopy-2026-12 (French text not archived; Justel copy shows no amendments)",
+        "Brussels special-powers decrees 2020/034 and 2020/048 (exceptional regime for execution permits, 2020): listed in Justel implementing-decree lists, not archived",
+        "Any later Brussels Government decree setting the commencement of the deferred provisions of decree of 4 April 2019 art. 49, § 1: none found in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "a89d910494f95afbb7e8cd46eb20424217019b73a91e1cad671c7ce7339dc95b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicants for permits on roads referred to the Commission, including contractors, can be heard and must supply requested information within twenty working days.",
+        "blind": true
+      },
+      "notes": "Arts. 34 and 35 match the archived text; start points, the twenty-working-day fallback and the deemed favourable advice are correct; art. 34 is kept because it sets the art. 35 start points. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8cad74914ab40878e46286630cb9a690120d578a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8cad74914ab40878e46286630cb9a690120d578a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.2
+    }
+  ],
+  "notes": "Blind for members not in knownReviewExposure; lk-3952a88c, lk-582adf48 and lk-d8636ea6 attested non-blind per knownReviewExposure and still verified independently. All articles re-read in the archived Justel ordinance copy and the archived decree of 4 April 2019."
+}
