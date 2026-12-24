@@ -1011,6 +1011,9 @@ const SITE_HANDLERS = {
   'invoice.line.remove': siteMutation((c, b) =>
     invoices.removeInvoiceLine(c.sites, c.actor, id(c), c.params['lineId'] ?? '', b),
   ),
+  'invoice.vat.confirm': siteMutation((c, b) =>
+    invoices.confirmInvoiceVat(c.sites, c.actor, id(c), b),
+  ),
   'project.billable': siteRead(
     (c) => invoices.readBillable(c.sites, c.actor, id(c)),
     (value) => value,

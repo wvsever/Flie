@@ -106,6 +106,7 @@ export type RouteId =
   | 'inspectionVisitPhoto.remove'
   | 'worksite.inspectionRepairs'
   | 'officeReminders.read'
+  | 'invoice.vat.confirm'
   | 'invoice.premiumSheet.get'
   | 'invoice.premiumSheet.save'
   | 'invoice.premiumStatements.issue'
@@ -843,6 +844,7 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { POST: 'invoice.premiumStatements.issue' },
   },
   { path: '/invoices/:id/lines', methods: { POST: 'invoice.lines.add' } },
+  { path: '/invoices/:id/vat', methods: { PUT: 'invoice.vat.confirm' } },
   { path: '/invoices/:id/lines/:lineId/remove', methods: { POST: 'invoice.line.remove' } },
   { path: '/projects/:id/billable', methods: { GET: 'project.billable' } },
   { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },

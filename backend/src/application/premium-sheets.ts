@@ -10,6 +10,7 @@ import {
   samePremiumFacts,
   type PremiumContent,
   type PremiumFacts,
+  type PremiumLine,
   type PremiumSheet,
 } from '../domain/premium-sheets';
 import { hasPermission } from '../domain/roles';
@@ -51,6 +52,8 @@ export interface PremiumSources {
     readonly orderTitle: string;
     readonly addedAt: string;
   }[];
+  /** Per invoice line that bills a quotation line: the product facts typed there (ADR 0166). */
+  readonly quoted: Readonly<Record<string, PremiumLine>>;
 }
 
 export interface PremiumStatement {
@@ -71,7 +74,8 @@ export interface PremiumSheetStore {
     expectedVersion: number,
     now: string,
   ): Promise<boolean>;
-  sources(projectId: string): Promise<PremiumSources>;
+  sources(projectId: string): Promise<Omit<PremiumSources, 'quoted'>>;
+  quoted(invoiceId: string): Promise<PremiumSources['quoted']>;
   statements(invoiceId: string): Promise<readonly PremiumStatement[]>;
   statement(id: string): Promise<(PremiumStatement & { readonly invoiceId: string }) | null>;
   /** False when the sheet moved on from `sheetVersion`, or the id was used meanwhile. */
@@ -124,12 +128,13 @@ export async function getPremiumSheet(
 > {
   const opened = await open(deps, actor, invoiceId);
   if (!opened.ok) return opened;
-  const [sheet, sources, statements] = await Promise.all([
+  const [sheet, sources, quoted, statements] = await Promise.all([
     deps.premiums.get(invoiceId),
     deps.premiums.sources(opened.value.invoice.projectId),
+    deps.premiums.quoted(invoiceId),
     deps.premiums.statements(invoiceId),
   ]);
-  return ok({ sheet: sheet ?? EMPTY_PREMIUM_SHEET, sources, statements });
+  return ok({ sheet: sheet ?? EMPTY_PREMIUM_SHEET, sources: { ...sources, quoted }, statements });
 }
 
 /** Saves the whole sheet against the version read; the same request again returns the record. */

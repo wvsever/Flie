@@ -5,7 +5,10 @@
  * about which one the law asks for. Pure functions, no I/O.
  */
 export const TAX_LABEL_MAX = 40;
-export const TAX_NOTE_MAX = 300;
+/** Room for a statement a VAT decree prescribes, in Dutch and in French (ADR 0165). */
+export const TAX_NOTE_MAX = 2000;
+/** What the older column holds; a longer statement goes in its own (migration 0220). */
+export const SHORT_TAX_NOTE_MAX = 300;
 /** 100%, in hundredths of a percent. */
 export const RATE_MAX_BASIS_POINTS = 10_000;
 
