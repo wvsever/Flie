@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bdab7947af263e45839e953f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "startedAt": "2026-12-24T09:36:55Z",
+  "completedAt": "2026-12-24T09:44:09Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "sourceSha256": "2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06",
+      "sourceSha256": "847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7"
+    }
+  ],
+  "assigned": [
+    "lk-82218606-e5ee-41c9-b3c4-20c4777db0cd",
+    "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-82218606-e5ee-41c9-b3c4-20c4777db0cd",
+      "inputSha256": "3127380e0bbbf28d256f301d6f1e750107e24b71fb699639c44489e49bb08c0a",
+      "outputSha256": "e05b271f476bbd13e31738a6628c152a39c3aa5bac305f69109abf1237759f84",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says that force of the 'vanaf 2025-01-01' annex version on 24 December 2026 was not verified, but the archived Codex copies of 10 and 13 December 2026 show annex 5.17.2 with the same version heading and identical text, and the archived amending decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06) replaced the annex with effect from 1 January 2025.",
+          "proposedCorrection": "State that the Codex copies of 10 and 13 December 2026 show the same version and text and name the replacing decree of 6 September 2024; keep the Gazette caveat.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified: in the archived Codex copies of 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10, -2026-12-13) annex 5.17.2 carries the heading 'BIJLAGE 5.17.2. (vanaf 2025-01-01)' and its text (heading to annex 5.17.3) is line-for-line identical to the copy the record cites; their tables of contents list '5.17.2. (01/01/2025 - ...)'. Art. 68 of the archived decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06) reads 'Bijlage 5.17.2 bij hetzelfde besluit, ... wordt vervangen door de bijlage die als bijlage 1 bij dit besluit is gevoegd.' and art. 72 'Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71'. Limitation 0 now states this, keeps the caveat that the Gazette texts were not read and that an amendment after 13 December 2026 was not checked; a dated LR5 limitation line records the change.",
+          "resolutionEvidence": [
+            "p-68508edbb8528bf31f1a08ea",
+            "p-40c226b3e6cc5d2b2d905a70",
+            "p-a146d5cd91d2821e02763952",
+            "p-f6710c9397118420c766a6b7",
+            "p-a409a5d28c7dd1055dfab81f",
+            "p-9277940993c007a797e02c9a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68508edbb8528bf31f1a08ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40c226b3e6cc5d2b2d905a70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6710c9397118420c766a6b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a409a5d28c7dd1055dfab81f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9277940993c007a797e02c9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree of 6 September 2024 and of any later amending decree: not read; the archived Codex texts were used.",
+        "Annex 5.17.2 as it applied before 1 January 2025 (governs tanks built before that date): not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: currency limitation 0 updated from the Codex copies of 10 and 13 December 2026 and arts. 68 and 72 of the decree of 6 September 2024; no other field changed."
+    },
+    {
+      "propositionId": "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+      "inputSha256": "a6a7af9b73fdbef1b5eba31197834c4681892425b0fe1e4566a15dc28652cebe",
+      "outputSha256": "e8f12ef25bf85825f18cc1715bac24fecced9b4fd2338acd957112ad99b2ac04",
+      "digestVersion": "2",
+      "changeKind": "STALE_LIMITATION",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says that force of the 'vanaf 2025-01-01' annex version on 24 December 2026 was not verified, but the archived Codex copies of 10 and 13 December 2026 show annex 5.17.2 with the same version heading and identical text, and the archived amending decree of 6 September 2024 replaced the annex with effect from 1 January 2025.",
+          "proposedCorrection": "State that the Codex copies of 10 and 13 December 2026 show the same version and text and name the replacing decree of 6 September 2024; keep the Gazette caveat.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified: in the archived Codex copies of 10 and 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10, -2026-12-13) annex 5.17.2 carries the heading 'BIJLAGE 5.17.2. (vanaf 2025-01-01)' and its text (heading to annex 5.17.3) is line-for-line identical to the copy the record cites; their tables of contents list '5.17.2. (01/01/2025 - ...)'. Art. 68 of the archived decree of 6 September 2024 (flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06) reads 'Bijlage 5.17.2 bij hetzelfde besluit, ... wordt vervangen door de bijlage die als bijlage 1 bij dit besluit is gevoegd.' and art. 72 'Dit besluit treedt in werking op 1 januari 2025, met uitzondering van artikel 71'. Limitation 0 now states this, keeps the caveat that the Gazette texts were not read and that an amendment after 13 December 2026 was not checked; a dated LR5 limitation line records the change.",
+          "resolutionEvidence": [
+            "p-68508edbb8528bf31f1a08ea",
+            "p-40c226b3e6cc5d2b2d905a70",
+            "p-a146d5cd91d2821e02763952",
+            "p-f6710c9397118420c766a6b7",
+            "p-a409a5d28c7dd1055dfab81f",
+            "p-9277940993c007a797e02c9a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68508edbb8528bf31f1a08ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40c226b3e6cc5d2b2d905a70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a146d5cd91d2821e02763952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6710c9397118420c766a6b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a409a5d28c7dd1055dfab81f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9277940993c007a797e02c9a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decree of 6 September 2024 and of any later amending decree: not read; the archived Codex texts were used.",
+        "Annex 5.17.2 as it applied before 1 January 2025 (governs tanks built before that date): not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-24: currency limitation 0 updated from the Codex copies of 10 and 13 December 2026 and arts. 68 and 72 of the decree of 6 September 2024; no other field changed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9463 propositions, worktree at main 752622393c7e with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9463 records, 3569 edges, 0 errors, 0 dependency cycles, 30 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-e2ae7e14-ab70-44fe-a4a2-755c034910b7 and validate.history fr-4d7c3bfe-f468-41fa-95c1-a589db59e839",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main 20ee02a0698d, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-bdab7947af263e45839e953f, fence 1774 (scope improvement:lp-c84c9135b785a91176efd59a), routed by improvement.plan fr-888e5312-cb6b-4aa8-b20e-2ed8167f0f37. Findings handled: f1 (CURRENCY, MINOR) of the FINAL_REVIEW claude-w25-rev-b on both members, resolved; claude-w25-rev-a had no findings. No MAJOR finding, no split, merge or dismissal. Twins not edited (outside the package): lk-d5855840-ce1c-4a09-8096-9120c0e0c765 carries the same 'not verified' annex 5.17.2 currency limitation, as does the SPLIT original lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24 (history). The EXCLUDED SPLIT record lk-cf30352b-e25c-4d92-8649-5199f0769c4a has a MINOR rubric 2.2.2 h) finding (claude-w25-rev-b f1) whose sentence is repeated in its unassigned successors lk-31da274d-7c37-4d09-9200-4f8d52dcfa7c, lk-cef5979b-c7d7-422d-ba30-c89ddcfe8f15 and lk-74d7f256-994a-4011-b537-81cbfa0bafdb; not handled here."
+}

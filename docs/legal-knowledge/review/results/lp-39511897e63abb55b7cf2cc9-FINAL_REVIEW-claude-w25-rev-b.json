@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-39511897e63abb55b7cf2cc9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "7c7a8abfd5e544383a810a129eddbada3b422a9d",
+  "startedAt": "2026-12-24T08:26:11Z",
+  "completedAt": "2026-12-24T08:32:20Z",
+  "assigned": [
+    "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc",
+    "lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a",
+    "lk-2faff152-1a7f-4165-8de7-2af3f6c5534e",
+    "lk-4110802e-d69f-46a6-8c7e-223eb57b7be2",
+    "lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3",
+    "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
+    "lk-77eba064-8a55-49b9-bd5f-371e62b8cabf",
+    "lk-82265e82-499a-4045-a6e5-d0856527f986",
+    "lk-94da6fb3-4d31-4292-a574-7fb0309b9213",
+    "lk-a22e6ca1-4775-4ee9-96bf-81eb9bc1ef27",
+    "lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1",
+    "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-200e6aa6-6207-4c0b-81c9-f712880c39dc",
+      "inputSha256": "aa5bda27faeb219b6053efcac0b31024b5fe5d041bec6b813b5723172d9d0933",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "The only quantities entry is the EUR 10 plan-request fee of art. 4 of the amending decree, marked 'context only, not a rule of this record'. A structured quantities field holding a non-rule amount can be picked up mechanically as an amount of this commencement record; the same context is already stated in the limitations.",
+          "proposedCorrection": "Drop the quantities entry (keep the limitation pointing to lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad).",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8879b82f31bdca30659dc886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bbb3682fb737d549841ac50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d5cd054ce432e69f17e95b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea4ff0cfef6249324cc4df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e11d027dbcbdd76896ee526",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b96f3a95dd53294d54c5f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-109fc6d41dadaf29ef9b0ed9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab9a8a2c2f9c0a34f8dbf1f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6ce89586378b3f9328ae2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Flemish Government decree of 6 June 2014 (B.S. 6 October 2014): not archived; the commencement date of art. 3, 3° rests on Codex metadata and commentary, as the record says."
+      ],
+      "attestation": {
+        "propositionSha256": "aa5bda27faeb219b6053efcac0b31024b5fe5d041bec6b813b5723172d9d0933",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical commencement of the KLIP plan-request regime that construction companies digging in Flanders use; it creates no current duty itself.",
+        "blind": true
+      },
+      "notes": "Verified against the full Codex JSON of the government decree (arts. 1-3 and preamble) and of the amending decree of 17 January 2014 (arts. 1-13 with Codex commentary on arts. 3 and 13). Art. 2 wording, the art. 3, 3° exception and the art. 13 delegation match."
+    },
+    {
+      "propositionId": "lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a",
+      "inputSha256": "ca978572f9b24ae15da40012f1aa3031087f92d07a723c38ce19f3af101c273b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1914116695af3a2bb4faed0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["R.T. Gaz (AGW 12 July 2007): not archived."],
+      "attestation": {
+        "propositionSha256": "ca978572f9b24ae15da40012f1aa3031087f92d07a723c38ce19f3af101c273b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "ORES connection rules bind the URD under section II; a Belgian construction company is affected when it works on or near a Walloon ORES gas connection for a client or is itself the URD.",
+        "blind": true
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); every successor exists on main with a SPLIT_FROM edge back to it; the quoted text matches the archived ORES PDF (SHA-256 6dceb5d8...). No further action. Successors: 82265e82, a22e6ca1, f153d0db, 4f827445 (III.c.1 and III.c.5 covered)."
+    },
+    {
+      "propositionId": "lk-2faff152-1a7f-4165-8de7-2af3f6c5534e",
+      "inputSha256": "55078f1b9977b65a51282b2fc429931c9aa1375a62e65eeb6d06f338f9cdbb12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["R.T. Gaz (AGW 12 July 2007): not archived."],
+      "attestation": {
+        "propositionSha256": "55078f1b9977b65a51282b2fc429931c9aa1375a62e65eeb6d06f338f9cdbb12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "ORES connection rules bind the URD under section II; a Belgian construction company is affected when it works on or near a Walloon ORES gas connection for a client or is itself the URD.",
+        "blind": false
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); every successor exists on main with a SPLIT_FROM edge back to it; the quoted text matches the archived ORES PDF (SHA-256 6dceb5d8...). No further action. Successors: de1412bd (supply contract before commissioning), bd3fb364 (several suppliers, measured flow, three months); the GRD-side EAN sentences are deliberately not restated (de1412bd says so)."
+    },
+    {
+      "propositionId": "lk-4110802e-d69f-46a6-8c7e-223eb57b7be2",
+      "inputSha256": "d6d6d9315f8383869a02c9f2ac51f175ea7e3f41f8c573bfa9d1ad5a29b459bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-30601f05a5444b8100abacbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4f7d75ce1f7df4ec20826b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a7e5958731ad1f466a1df2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["R.T. Gaz (AGW 12 July 2007): not archived."],
+      "attestation": {
+        "propositionSha256": "d6d6d9315f8383869a02c9f2ac51f175ea7e3f41f8c573bfa9d1ad5a29b459bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "ORES connection rules bind the URD under section II; a Belgian construction company is affected when it works on or near a Walloon ORES gas connection for a client or is itself the URD.",
+        "blind": true
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); every successor exists on main with a SPLIT_FROM edge back to it; the quoted text matches the archived ORES PDF (SHA-256 6dceb5d8...). No further action. Section IV.k read in full; successors 79adeec6, 3e4e9036, 3878be20, 24d45954."
+    },
+    {
+      "propositionId": "lk-44f0ad79-23d1-47c3-bf86-bcb4ab9a50b3",
+      "inputSha256": "104f8dc88242c526938541890fd803c13668de306da9313ec269bda48a39cc26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6100e79692c5415cc8ad4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6960a1cbd78d5d3a2991f1ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b1a42446c288b18d374092c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["R.T. Gaz (AGW 12 July 2007) and the tariff decisions: not archived."],
+      "attestation": {
+        "propositionSha256": "104f8dc88242c526938541890fd803c13668de306da9313ec269bda48a39cc26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "ORES connection rules bind the URD under section II; a Belgian construction company is affected when it works on or near a Walloon ORES gas connection for a client or is itself the URD.",
+        "blind": false
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); every successor exists on main with a SPLIT_FROM edge back to it; the quoted text matches the archived ORES PDF (SHA-256 6dceb5d8...). No further action. Sections IX.a-IX.c read; successors e5bdcf77, adb7c69b, 3325cb6d, b5cdabd4."
+    },
+    {
+      "propositionId": "lk-61c62134-3f52-4cb8-aa15-d9470b4ac6ad",
+      "inputSha256": "3dfe04aa6ea294c1499f1a909f42054baf4df22b94077ca8f4f4df12d7a159cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "evidenceIds": ["e1", "e11"],
+          "explanation": "Art. 3/1 links to the index 'de bedragen, vermeld in artikel 5, §1, eerste lid, van het KLIP-decreet ... en artikel 1, 2 en 3 van dit besluit', so the ministerial minimum and maximum bounds of art. 3 (EUR 5-8 and EUR 5-30) are indexed too. The title ('indexes these amounts') and the quantities do not say that the bounds are indexed.",
+          "proposedCorrection": "State in the title and in the quantities that art. 3/1 indexes the base EUR 10, the amounts of arts. 1 and 2 and the bounds of art. 3.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cdd2f38406cc4d384dc499ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba42d4895f00703105b50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f93ff5e6ddb81cc62229803",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd31c70529b645641435535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a3105d9fc7ac8b04ed4a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc299b641db6edae23fe7011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-360d849d67e2c853a928d4f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bff9ea39f2525e70793d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b28d94bda027d27dcda66b7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73baaf9b2eb23a05f9a4aa21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e11d027dbcbdd76896ee526",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b96f3a95dd53294d54c5f8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6ce89586378b3f9328ae2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5658dbca37d468bb57da7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81d32dcfc1e1ced4e7cf3f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14677bf6c033592689fcdd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1295051e5331fdf89b09b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc37b7b2fbb6a624608a8adb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecfe14413a6262a88d89394c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette texts of the fee decree of 8 September 2017 and of the decree of 30 January 2026: not read (Codex and Justel copies read).",
+        "Consumer price index figures: not archived, so no current indexed amount can be computed (the record says so)."
+      ],
+      "attestation": {
+        "propositionSha256": "3dfe04aa6ea294c1499f1a909f42054baf4df22b94077ca8f4f4df12d7a159cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that submits KLIP plan requests before ground works in Flanders owes these fees.",
+        "blind": false
+      },
+      "notes": "Checked against Codex arts. 1-5 and 3/1 of the fee decree, KLIP decree art. 5 (version 1461192, the only version in the copy), amending decree of 17 January 2014 art. 4 and the Justel text of the decree of 30 January 2026 (arts. 1-4, published 5 February 2026, art. 3 puts art. 2 into force on 1 February 2026). Quotes and dates match. The non-split across three instruments is explained in the record and acceptable because the amount owed needs all of them. lk-5dc39719 states the amending act and points here; not a duplicate."
+    },
+    {
+      "propositionId": "lk-77eba064-8a55-49b9-bd5f-371e62b8cabf",
+      "inputSha256": "2dd48bc849973768aeb1c8c62d96c8836fde9a026e324ae135fd07ad5327f161",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Walloon gas decree of 19 December 2002, art. 26 § 3, and R.T. Gaz arts. 61 § 1 and 95 § 4: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "2dd48bc849973768aeb1c8c62d96c8836fde9a026e324ae135fd07ad5327f161",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "ORES connection rules bind the URD under section II; a Belgian construction company is affected when it works on or near a Walloon ORES gas connection for a client or is itself the URD.",
+        "blind": false
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); every successor exists on main with a SPLIT_FROM edge back to it; the quoted text matches the archived ORES PDF (SHA-256 6dceb5d8...). No further action. Section III.b read in full; successors 49a8f8ff, 239e9eba, c0491758, 0ca82e02."
+    },
+    {
+      "propositionId": "lk-82265e82-499a-4045-a6e5-d0856527f986",
+      "inputSha256": "2bd049db766811307498ae67ec84ca8b57267a541bd924932c7baaee970512f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-172fe6b82095732212ead192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24afe0deb2d10f2ffdd56ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5123295a1a0360ac519c424f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "R.T. Gaz (AGW 12 July 2007): not archived; it prevails over the ORES regulation in case of conflict.",
+        "Current ORES regulation version on the GRD website: not archived (in-force status of the 2014 text unknown, as the record says)."
+      ],
+      "attestation": {
+        "propositionSha256": "2bd049db766811307498ae67ec84ca8b57267a541bd924932c7baaee970512f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "ORES connection rules bind the URD under section II; a Belgian construction company is affected when it works on or near a Walloon ORES gas connection for a client or is itself the URD.",
+        "blind": true
+      },
+      "notes": "III.c.1 (last paragraphs) and section II (URD alone bound; regulation subordinate to the R.T. Gaz; in force from publication on the GRD website, replaced by any new published version) read in the archived PDF. Quotes, actor and the agreement-plus-protection exception match. No other ACTIVE record states the same rule (lk-e8d19deb covers the other III.c.1 rules; lk-7560e569 is the separate CWaPE regulation for 250 m3(n)/h or more)."
+    },
+    {
+      "propositionId": "lk-94da6fb3-4d31-4292-a574-7fb0309b9213",
+      "inputSha256": "d6fb47b866ec60efac14a9e6b31223e87dafebf1c000e8e9cf2051707006d22c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-101938e5380559684cc1b6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d4c5c2af0631f5aeed6dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d127b90871b35f057e8c1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fda2126b1a9fa6c68cbafa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["R.T. Gaz (AGW 12 July 2007): not archived."],
+      "attestation": {
+        "propositionSha256": "d6fb47b866ec60efac14a9e6b31223e87dafebf1c000e8e9cf2051707006d22c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "ORES connection rules bind the URD under section II; a Belgian construction company is affected when it works on or near a Walloon ORES gas connection for a client or is itself the URD.",
+        "blind": false
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); every successor exists on main with a SPLIT_FROM edge back to it; the quoted text matches the archived ORES PDF (SHA-256 6dceb5d8...). No further action. Section III.a read in full; successors 96a8df1d (which also carries the connection-type and flow rules), 78c3322e, 3ec11a24, 454f4aec; the one-connection rule is in lk-8e4a0b34 (III.c.4)."
+    },
+    {
+      "propositionId": "lk-a22e6ca1-4775-4ee9-96bf-81eb9bc1ef27",
+      "inputSha256": "f97f9bdc62554327773008860025e13ea4e3ec714a8d0aa861602235a668cda1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01da4f17471b764394106792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a6bc8b1d19e2083b736af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97651b46759f330a4fc97fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "R.T. Gaz (AGW 12 July 2007) provisions on the wall penetration: not archived.",
+        "GRD technical prescriptions referred to: not archived except sheets G-02 and G-04."
+      ],
+      "attestation": {
+        "propositionSha256": "f97f9bdc62554327773008860025e13ea4e3ec714a8d0aa861602235a668cda1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "ORES connection rules bind the URD under section II; a Belgian construction company is affected when it works on or near a Walloon ORES gas connection for a client or is itself the URD.",
+        "blind": true
+      },
+      "notes": "III.c.5 read in full in the archived PDF. Quotes match; the sealing duty, its GRD-service exception and the ban on other pipes through the opening are correctly stated; the 1 m pipe/sleeve request and the meter room are in sibling successors f153d0db and 4f827445. No other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1",
+      "inputSha256": "1f1de3c53c46432dfc81d84b374fa3eb38671d9d338e80eb75240b470117ad56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a1ac1150208b36affc4d181a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b20ee0dcda098dd574b6aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments of the Ghent regulation after 27 June 2023: not verified (the record says so)."
+      ],
+      "attestation": {
+        "propositionSha256": "1f1de3c53c46432dfc81d84b374fa3eb38671d9d338e80eb75240b470117ad56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors executing works on or occupying the public road in Ghent outside the port area (art. 13).",
+        "blind": true
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT); successors 9f701a64 (fine) and 74323038 (ex officio repair) exist on main with SPLIT_FROM edges. Art. 12 and 13 text matches the archived PDF. The fine is a municipal administrative fine, not a criminal fine, so Criminal Code art. 78 is not engaged."
+    },
+    {
+      "propositionId": "lk-f4329111-8e63-4892-b9fe-26cd7cb1cd40",
+      "inputSha256": "097520c868215fd9193001c3078807de59b485c9ff2b2ac3e68ac8cb11aa2390",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e7"],
+          "explanation": "'Er is geen verplichting om in te gaan op de projectaanvraag' means there is no obligation to take up (accept, cooperate on) the project request, not that there is no duty to respond to it. The title and the exception say 'no duty to respond'. In practice a recipient that does not answer is treated as answering negatively, so the consequence is close, but the translation should follow the text.",
+          "proposedCorrection": "Replace 'no duty to respond' / 'no obligation to respond to' with 'no obligation to take up (accept)' the project request in the title and /exceptions/0.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5cb1250b90df026b8b7c42e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c2e4700eeceb3fa60c78fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94286962816dcaecb6dc3571",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4110a3878ad382d57dbd65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cf56478a2a57a4e7910082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865059a9ee34950a3d90a619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a014a8e397da066df025d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54207350bf721a7c404980d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b09cc7daff7fd3d0fc3eb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99f3481021252dffe47169d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db8908ee5b05f887ebb5b51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07249f3d02846aeb6bb196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f5ea6647be7806e4b7bd2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d424b20f8ea420e5675c2cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a9564610d4a8904a9140f25",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7a6c53e0-32c7-4f47-a6c9-2d3a6fb88336": "9b52dbe78808294949efcd6077cc3e1cdf90bf58b4c362daf922b1171b13cb3e"
+      },
+      "unreadSources": [
+        "Act of 1 July 2011 on the security and protection of critical infrastructures: not read; which infrastructure is designated is unknown, as the record says.",
+        "Flemish list of critical infrastructure: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "097520c868215fd9193001c3078807de59b485c9ff2b2ac3e68ac8cb11aa2390",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is the initiatiefnemer of a work of more than 50 m2 on the Flemish public road, or a recipient of such a project request, is concerned.",
+        "blind": false
+      },
+      "notes": "Verified against the Codex text of art. 16 of the decree of 3 July 2026 (no entry-into-force article; arts. 1-23 all dated 23 July 2026), the Justel header (publication 13 July 2026, in force 23 July 2026), the consolidated GIPOD decree arts. 3, 4, 10, 11 and 11/1 (version 1546595, no later version) and Regulation 2024/1309 arts. 5(5) and 19. Terms of at least 20 and 55 days and the deemed negative answers match. Art. 11 § 5 (inserted by art. 15) uses the same 'geen verplichting om in te gaan op' formula for the sleufsynergieaanvraag, which supports reading 'synergieaanvraag' in art. 11/1 § 2 as the project request. DEPENDS_ON target lk-7a6c53e0 read; digest recomputed with scripts/legal-review.py proposition_digest. Not a duplicate of lk-7a6c53e0 (first and second subparagraphs) or lk-92ef3d3d (art. 11 § 4)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Blind false for the members in knownReviewExposure; blind true for the others. Sources were read from the archived files at origin/main 23f7005 (no proposition or cited source changed since the base commit). All passages cited are in the prepared bundle."
+}

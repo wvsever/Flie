@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-63a29dc9334f731724ddad10",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "startedAt": "2026-12-24T09:36:59Z",
+  "completedAt": "2026-12-24T09:43:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+    }
+  ],
+  "assigned": ["lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf"],
+  "items": [
+    {
+      "propositionId": "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf",
+      "inputSha256": "0f2d9c9956aa1887b89aec0d1fa3790c08ccaaa5a7e4726bb33ad35e63fd106e",
+      "outputSha256": "4a758122a894c9bcee4fd23865e4c591bbd75da26077dda5b67ce5a31ec75c80",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] The classes turn on whether the installation lies wholly in an 'industriegebied'; annex 1 defines 'gebied' for the area-dependent rubrics expressly including rubric 31.1 (stated in ACTIVE record lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec), but this record neither states nor links that definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Add a limitation or a relationship pointing to lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec for the meaning of 'industriegebied' in rubric 31.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the definition of 'gebied' in the explanatory part of annex 1 (archived Codex consolidation flemish-vlarem-ii-1995, passage p-32a956e5f9a96d92793b5555; same wording in flemish-vlarem-ii-1995-codex-2026-12-13) reads 'De gebieden, vermeld in indelingsrubriek 4.3, ... rubriek 30, rubriek 31.1, rubriek 33, ... zijn de gebieden zoals bepaald door de stedenbouwkundige voorschriften van een goedgekeurd plan van aanleg, een ruimtelijk uitvoeringsplan of een behoorlijk vergunde, niet-vervallen verkavelingsvergunning ...', and rubric 31.1 (version 1553169) sets its classes by whether the installation lies 'volledig ... in een industriegebied'. Added this sentence as evidence e13, a condition stating it, a DEPENDS_ON edge to lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec (which also states the 'bedrijvigheid' reading in a spatial implementation plan) and a dated limitation. Which area applies to a given parcel stays undetermined.",
+          "resolutionEvidence": ["e13", "e7", "e8", "p-32a956e5f9a96d92793b5555"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a50a5af3cf235ae95b9a869f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebce4aa5304a1412d91801fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64f65492eda843ba1e93ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec": "2d052c0b7c294b55bc9dfee03a4957303f707824e79c38762ba5d1ad63cce071"
+      },
+      "unreadSources": [
+        "Rubric 43.3 named in the overlap remark, and the environmental permit decree of 25 April 2014 (meaning of the classes and the T/N cells), were not read."
+      ],
+      "notes": "Added the annex 1 definition of 'gebied' that applies to rubric 31.1 (evidence e13, a condition, DEPENDS_ON lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec) and a dated limitation; the classes, thresholds and 50% rule were re-read in rubric 31.1 (version 1553169) and left unchanged.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 102,
+      "detail": "exit 0; 9463 propositions (worktree at main 752622393c7e with the correction); no warning names the changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9463 records, 3570 edges, 0 errors, 0 dependency cycles, 30 warnings, none naming the changed record or its new target"
+    },
+    {
+      "command": "validate.proposition fr-e1b1caa4-2151-44e0-a27e-4f62d2cfb054 and validate.history fr-40003fc4-d66c-444a-9160-7f4f03bed71a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 20ee02a0698d (expectedDigests matched, 0 errors); history requires an IMPROVEMENT chain 0f2d9c9956aa -> 4a758122a894"
+    }
+  ],
+  "notes": "One MINOR finding (rev-b f1) resolved by linking the annex 1 area definition. Other ACTIVE area-dependent annex 1 class records with no link to lk-2be12d60-bb2b-4165-bc4d-9dc1122b63ec were not edited (unassigned)."
+}

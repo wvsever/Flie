@@ -1,0 +1,979 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3834a60bfdd314e594be2300",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "d6d34197d2808d3d259fde7584c1807937dc0ed3",
+  "startedAt": "2026-12-24T10:27:49Z",
+  "completedAt": "2026-12-24T10:27:49Z",
+  "assigned": [
+    "lk-06db70dd-0142-40bb-afba-ecd3eabc3f21",
+    "lk-0cf59e71-33a7-4d57-b2d8-9a0a3dd97a78",
+    "lk-0f6a8227-3231-4f3e-8d5e-959d2fdbc539",
+    "lk-11c5a720-00db-43e6-809b-2615f23efd51",
+    "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+    "lk-23d3bf4f-f999-44a7-908f-6eab577b1162",
+    "lk-434abf3e-0498-4e96-918e-ff1288424a9b",
+    "lk-45c3ac62-eb85-43e3-8b74-14affb4cf45a",
+    "lk-4cbd91e4-31fa-40e3-9b2e-6c0c2fdb2df3",
+    "lk-61ecc235-7088-42b1-831c-436f5138a34f",
+    "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+    "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+    "lk-6c9be111-b7c4-4fc6-a755-5e139e5b68ef",
+    "lk-73cbd1d3-1ce1-4410-849a-882886e87268",
+    "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+    "lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1",
+    "lk-8be934ec-c61b-4500-b155-87346c701919",
+    "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+    "lk-9e3aa2f3-67bf-46f3-9ffc-158b4140a7a6",
+    "lk-a649bfb5-04e6-4069-b7da-637f90ad5b64",
+    "lk-b073b329-69d9-41dc-a7f6-7f1c3f5ee024",
+    "lk-bdaa703c-0bf9-485f-b36e-9eb1cfa0ac65",
+    "lk-bfde2f09-b798-408c-8e1f-4b4e77138f17",
+    "lk-cc437424-1686-4550-a92c-70dab1f9bca0",
+    "lk-cf0ee4c4-5eb7-48d7-9d71-6b57e780589b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06db70dd-0142-40bb-afba-ecd3eabc3f21",
+      "inputSha256": "01570a4455b9c7c71bebb1b6ac6c5bef25b962d684f44414020335fca76db61c",
+      "outputSha256": "ef10730b826fae8e1f2bbad82a24dbb865f5c4bd91128e2f4f82db7b779cd2b4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e7, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way.",
+          "resolutionNote": "Start set to 12 December 2013 with art. I.10's own marker; the marker of book X is removed and the note adjusted.",
+          "resolutionEvidence": [
+            "p-ba3fe9634502f75f91ab8344",
+            "p-a2558c21d2d67dfdad41813b",
+            "p-a30738163014614f6839f9d0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0cf59e71-33a7-4d57-b2d8-9a0a3dd97a78",
+      "inputSha256": "4c78aec8383061538cd90b96b3bfdb4092514a1de64d29eda12ad206450ca626",
+      "outputSha256": "a471444d627074b6c1c45115b58fd46f69db69672dfdc87acc3a6a76937a5c72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e16, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way. Art. IX.12 also dates from 12-12-2013; its 2016 amendment replaces only 'gebruikers' in item 1, which the record does not state.",
+          "resolutionNote": "Start set to 12 December 2013 with art. I.10's own marker; the marker of book X is removed and the note adjusted.",
+          "resolutionEvidence": [
+            "p-ba3fe9634502f75f91ab8344",
+            "p-a2558c21d2d67dfdad41813b",
+            "p-a30738163014614f6839f9d0",
+            "p-34d7f0a582cf2cb66a75a2a7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34d7f0a582cf2cb66a75a2a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0f6a8227-3231-4f3e-8d5e-959d2fdbc539",
+      "inputSha256": "d2ae05ac2defb7466e68d7eea04cf407a07bb11d395fcddba1c55144263126fa",
+      "outputSha256": "4b0192ee7844e38a468e189f3d222ab7b17f0d5ff9f459140664ea5da0cc1c17",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "OPEN_ENDED with the note \"No end date in the archived text; later amendments not checked\" does not match the record's own limitation. The archived Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code (art. 45, 7°) from 1 September 2027 (art. 50: first day of the twelfth month after publication, published 23 September 2026). Mechanical retrieval would keep showing the rule as in force after that date. Not blocking: the rule applies today, the limitation states the repeal date, and under art. 49 the old rules keep applying to earlier contracts.",
+          "resolutionNote": "Repeal recorded from 1 September 2027 (art. 45, 7° and art. 50 of the Act of 22 July 2026) with the transitional rule of art. 49; the end-date note now says that earlier contracts keep the old rules.",
+          "resolutionEvidence": [
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-11c5a720-00db-43e6-809b-2615f23efd51",
+      "inputSha256": "27935e7bf3ffc9a20c4bd6fe9cab06dfdf2c44921e16547216c9cd78af62f23a",
+      "outputSha256": "92cf75a7babcf2bcfe7218af1ec8fab4bb43ae283e49b1895c10bcdeda4b765f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The exception for agricultural enterprises (art. III.82 § 1, second paragraph, 2°) has its current wording since 1 May 2019 (footnotes 2 and 3 of the article: W 2019-03-23/06 art. 28 and W 2019-03-17/14 art. 118). The record states it only as 'certain agricultural enterprises', which was already true under the 2018 text (enterprises operating a farm, except those subject to corporate income tax; the 2019 text adds 'uitsluitend'). The date 2018-11-01 is thus right for what the record states, but the note does not show that a listed exception was amended later.",
+          "resolutionNote": "The note now says that the wording of the agricultural exception dates from 1 May 2019.",
+          "resolutionEvidence": ["p-b63bf30eba300bbbeb0e80ed"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b63bf30eba300bbbeb0e80ed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+      "inputSha256": "ac43868b3fed372808b16459682d800aa8f1c2080aaa5e1609ddcbb419715ac8",
+      "outputSha256": "a46320c5dd7049a6ce09440883ab26b92802860b7aca1a31651fbae4bd6e01a4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation lists items 12 and 22 to 25 as changed from 27 September 2026, but footnote 5 also marks item 7 (payment and delivery arrangements, including environmentally friendly delivery options) and new § 1/1 (form of the harmonised notice and label). None of these contents is stated in the record, so the date 14 August 2026 stands.",
+          "resolutionNote": "Item 7 and § 1/1 are added to the limitation.",
+          "resolutionEvidence": ["p-5e31d9180c5f305c5825fb75", "p-9794f1b7686cf48995297390"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e31d9180c5f305c5825fb75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9794f1b7686cf48995297390",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23d3bf4f-f999-44a7-908f-6eab577b1162",
+      "inputSha256": "ab799b2bdd33cfb9fc5864fe296e18d2dc45097689388c31b67aebc63ac464b6",
+      "outputSha256": "dbd4b865818393d84ced1317806b96f42d36bcf7909457228c16b0b403c1a23a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "15 April 2023 is right for the binding training rules that the FAQ interprets, but the record's main claim is the fund's reading in an undated FAQ. The archived FAQ text refers to the collective agreement amendment of 19 March 2026, so that text cannot date from 2023. The note gives only the date of the decree and does not say so.",
+          "resolutionNote": "The note now says that the date is that of the interpreted decree and that the date of the FAQ text is unknown.",
+          "resolutionEvidence": ["p-e8b4a8341c0e538ea8017548", "p-7d9f59110285e28a51b491d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b4a8341c0e538ea8017548",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-434abf3e-0498-4e96-918e-ff1288424a9b",
+      "inputSha256": "5122e706e72ad00b6105b59e18b9f7a8bdebda9451bfa2f03ce04cd6a70057e6",
+      "outputSha256": "49ae5d6b89a97316079d63f5a16c3b420ff947306adc3e01344e2a9c850a1759",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date is later than necessary. Every quoted part of art. 1649bis and of art. 1649quater § 3 carries marker 1 (Act of 20 March 2022, in force 1 June 2022) or older text; marker 2 (Act of 21 February 2024, 1 May 2024) concerns only animals and is not quoted. The note calls 1 May 2024 the start of the quoted wording, which is not right. The rule is not hidden today.",
+          "resolutionNote": "Start set to 1 June 2022 (Act of 20 March 2022); the marker of 1 May 2024, which concerns animals, is no longer cited.",
+          "resolutionEvidence": [
+            "p-9e3c6add11779a780a5daded",
+            "p-4a107b53078fd8ccf80a411e",
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "OPEN_ENDED with the note \"No end date in the archived text; later amendments not checked\" does not match the record's own limitation. The archived Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code (art. 45, 7°) from 1 September 2027 (art. 50: first day of the twelfth month after publication, published 23 September 2026). Mechanical retrieval would keep showing the rule as in force after that date. Not blocking: the rule applies today, the limitation states the repeal date, and under art. 49 the old rules keep applying to earlier contracts.",
+          "resolutionNote": "Repeal recorded from 1 September 2027 (art. 45, 7° and art. 50 of the Act of 22 July 2026) with the transitional rule of art. 49; the end-date note now says that earlier contracts keep the old rules.",
+          "resolutionEvidence": [
+            "p-9e3c6add11779a780a5daded",
+            "p-4a107b53078fd8ccf80a411e",
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e3c6add11779a780a5daded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a107b53078fd8ccf80a411e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-45c3ac62-eb85-43e3-8b74-14affb4cf45a",
+      "inputSha256": "b1ab46699b703b9d30f0655e934f15936713d762d265dd1cadb34dcef25796ae",
+      "outputSha256": "96075f997b2de1a4186f6ece88d9f7d515c0790c9274dd5479934f4938d878be",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date is later than necessary. The record states art. 12 alone, whose text dates from 1 July 2007 (e2), as the title and timing also say. 22 June 2024 comes from art. 2 § 2, which is cited only to identify legal persons that practise. The rule is not hidden today.",
+          "resolutionNote": "Start set to 1 July 2007 (marker of art. 12); the note says that art. 2 § 2 was replaced on 22 June 2024.",
+          "resolutionEvidence": ["p-9a8bdce85da30b120ad360ea", "p-ab9dc17ed161902501003b33"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note says the archived consolidation also prints a version that applies from 1 January 2027. The archived file has one version of art. 2 and of art. 12 and contains no 2027 date.",
+          "resolutionNote": "The sentence about a version of 1 January 2027 is removed; the archived page has no such version.",
+          "resolutionEvidence": ["p-9a8bdce85da30b120ad360ea", "p-ab9dc17ed161902501003b33"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a8bdce85da30b120ad360ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9dc17ed161902501003b33",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4cbd91e4-31fa-40e3-9b2e-6c0c2fdb2df3",
+      "inputSha256": "4f1919a6bfe1ec6b0aa08296c59097006e3d26fb3dbf911dbf4f91d2b3aaef5f",
+      "outputSha256": "609d56485e59bb62badc50a95e0c0f1880ed18abb29881adcf851721e9677f05",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date 2019-09-01 comes from a marker of another provision: e6 (W 2019-04-04/53 art. 26) belongs to the heading of the section on unfair market practices between enterprises, after art. VI.103/1. The footnotes of arts. VI.95, VI.103 and VI.38 give W 2013-12-21/23 art. 3, in force 31-05-2014, and the later amendments of art. VI.38 (2022, 2026) concern its second paragraph, not the third paragraph quoted here. The date is over five years too late and the note is wrong that art. VI.103 shows it. The rule is in force today either way.",
+          "resolutionNote": "Start set to 31 May 2014 with the markers of arts. VI.103, VI.95 and VI.38; the 2019 marker is removed.",
+          "resolutionEvidence": [
+            "p-d7af5494648cd81dedb2fc0d",
+            "p-fac0e7da2aad249fd724baa9",
+            "p-5da1049eedbb8f3a7c2acdaf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7af5494648cd81dedb2fc0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fac0e7da2aad249fd724baa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da1049eedbb8f3a7c2acdaf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-61ecc235-7088-42b1-831c-436f5138a34f",
+      "inputSha256": "1ba6351679ab2d4144f2ea80d0cd978bb76319a343840f440bba6d14acf79122",
+      "outputSha256": "6915b1cf53f1ac31a20c780ad1a820ad260ca95362c7e5c93140a411df3f6fe4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The last paragraph of art. I.1 (Act of 8 July 2018, in force 1 December 2020) says that point 1° (enterprise) does not apply to Book XI. The record does not state this. It mentions only that some books have their own definitions. No effect on the start date and little effect for a construction company.",
+          "resolutionNote": "The exclusion of Book XI is added as an exception with a quote; the date note gives its start, 1 December 2020.",
+          "resolutionEvidence": ["p-27ceb1588b732a9e8f9eae5e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+      "inputSha256": "cca850aa44c13bba980f77fa06807e814237cb143e81a849524e2327de4e83eb",
+      "outputSha256": "ed4671574c4723d7b0e7794375a528ede7e403064c7e051d8459bde19ad11de9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e16, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way.",
+          "resolutionNote": "Start set to 12 December 2013 with art. I.10's own marker; the marker of book X is removed and the note adjusted.",
+          "resolutionEvidence": [
+            "p-ba3fe9634502f75f91ab8344",
+            "p-a2558c21d2d67dfdad41813b",
+            "p-a30738163014614f6839f9d0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+      "inputSha256": "d1673a7786928d843291afd39434fbf61669b4583dd9e1829b9edce87c2fc857",
+      "outputSha256": "903c8afccceef66b1957c616ce9a4fbbd145236fa48ccb4d4f169ae5260f9d03",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e16, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way.",
+          "resolutionNote": "Start set to 12 December 2013 with art. I.10's own marker; the marker of book X is removed and the note adjusted.",
+          "resolutionEvidence": [
+            "p-ba3fe9634502f75f91ab8344",
+            "p-a2558c21d2d67dfdad41813b",
+            "p-a30738163014614f6839f9d0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6c9be111-b7c4-4fc6-a755-5e139e5b68ef",
+      "inputSha256": "8734ba0c0facb28915e7244bc91bb7094438e4f2eb9822bf589020195eee6e50",
+      "outputSha256": "825bad5e5b802df54c2264178784512e65594670dcfd7292b03e9fab82b44273",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "resolution": "RESOLVED",
+          "explanation": "The summary of art. 7.2.40 says free and open-source software for which no price is paid is excluded. Point 6 of the article has a further cumulative condition: the undertaking may process the personal data the consumer supplies only to improve the security, compatibility or interoperability of that software. Without that condition the exclusion reads wider than the law. The closing words 'supplied by public bodies' are also repeated by mistake.",
+          "resolutionNote": "The second condition of art. 7.2.40, 6° (limited use of personal data) is added with a quote; the repeated words at the end are removed.",
+          "resolutionEvidence": ["p-91183db713c34dbf3392c9a9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91183db713c34dbf3392c9a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-73cbd1d3-1ce1-4410-849a-882886e87268",
+      "inputSha256": "9c914a1f730ace0f333ffa8775d43841e9facc67bba7b15c77f860fd41d73e61",
+      "outputSha256": "b9fa2a1d7a6dae3bc3726f6c228a95edea473ea095110e4989e488579f20b7f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The date 31 March 2024 belongs to art. VI.90/1 (automatic renewal, co-owners), a different article at the end of the same passage. Arts. VI.89 and VI.90 were inserted from 31 May 2014; the only later change (art. VI.89 § 3, advisory committee, 1 January 2018) is not stated in the record. The date is almost ten years later than necessary; it does not hide the rule today.",
+          "resolutionNote": "Start set to 31 May 2014 with the markers of arts. VI.89 and VI.90; the 2024 marker is removed.",
+          "resolutionEvidence": ["p-cd624a594323484348e4f2e8", "p-973bc229c44a534bfe2858a2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7771eb8a-6098-425a-94b6-ecee823ee502",
+      "inputSha256": "77f205ab097964b7fa416e05249e31a725c996a7e53d0b3e86ea78e86852d7fe",
+      "outputSha256": "a3d3e72243022820d46e1c07105f33b5c2db4dfe31e660ef1e760fd08162d868",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "Art. VI.72 § 2 ends the ancillary contract without cost to the consumer 'except the costs of art. VI.70 § 2 and art. VI.71' and without prejudice to art. VII.92. The record drops both reservations. It also omits art. VI.70 § 2: the extra cost of a more expensive delivery method that the consumer chose need not be refunded.",
+          "resolutionNote": "The reservations of art. VI.72 § 2 and the exception of art. VI.70 § 2 (extra delivery cost) are added with quotes; a limitation says that art. VII.92 was not read.",
+          "resolutionEvidence": ["p-9705091efaebe8b9f3f9b9b6", "p-726448d68da9af4d4b143b3c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9705091efaebe8b9f3f9b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726448d68da9af4d4b143b3c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1",
+      "inputSha256": "1e1f8502ba78e1554103ed727697b1c5e57689246572bb3ddc36fee1c85781e2",
+      "outputSha256": "2e0c18d08454fffbcae285cd2c36203f2dff1a46a04baafe4d250a8bb35374a4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date 2014-05-31 comes from a marker of another provision. The quoted marker (e17, W 2014-04-02/21 art. 2) stands under the heading 'HOOFDSTUK 8 - Definities eigen aan boek X' that follows art. I.10 in the same passage. Art. I.10's own footnote (1) is W 2013-04-25/10 art. 2, in force 12-12-2013; footnote (2), W 2016-06-29/01, changes only item 5 (service), which this record does not state. Arts. IX.1 and IX.8 are also in force since 12-12-2013. The date is therefore over five months too late and the note is wrong that it is the start shown for art. I.10. The rule is in force today either way.",
+          "resolutionNote": "Start set to 12 December 2013 with art. I.10's own marker; the marker of book X is removed and the note adjusted.",
+          "resolutionEvidence": [
+            "p-ba3fe9634502f75f91ab8344",
+            "p-a2558c21d2d67dfdad41813b",
+            "p-a30738163014614f6839f9d0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8be934ec-c61b-4500-b155-87346c701919",
+      "inputSha256": "ca75567c62ac15d8a8ff09455a98c4eadffe4f05d2a5a89d3263e6badbed952d",
+      "outputSha256": "519f1dccc2d8fd5715afb9334527afbc98a8bce1660fe9da7b3b6f458ebbf614",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "OPEN_ENDED with the note \"No end date in the archived text; later amendments not checked\" does not match the record's own limitation. The archived Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code (art. 45, 7°) from 1 September 2027 (art. 50: first day of the twelfth month after publication, published 23 September 2026). Mechanical retrieval would keep showing the rule as in force after that date. Not blocking: the rule applies today, the limitation states the repeal date, and under art. 49 the old rules keep applying to earlier contracts.",
+          "resolutionNote": "Repeal recorded from 1 September 2027 (art. 45, 7° and art. 50 of the Act of 22 July 2026) with the transitional rule of art. 49; the end-date note now says that earlier contracts keep the old rules.",
+          "resolutionEvidence": [
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8edcff18-e2e7-45dd-a8d8-8cb96daccce6",
+      "inputSha256": "718eefd89e01f12af389f21c393324d19bec28210c54fd2481ee916e124a9240",
+      "outputSha256": "298ec3feeb7db5e4a8a55cf366df7848ee4f915639f3e51453039d099e438238",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "Art. VI.52 § 2 ends the ancillary contract without cost to the consumer 'except the costs of art. VI.50 § 2 and art. VI.51' and without prejudice to art. VII.92, first and second paragraphs. The record drops both reservations. It also omits art. VI.50 § 2: the extra cost of a more expensive delivery method that the consumer chose need not be refunded.",
+          "resolutionNote": "The reservations of art. VI.52 § 2 and the exception of art. VI.50 § 2 (extra delivery cost) are added with quotes; a limitation says that art. VII.92 was not read.",
+          "resolutionEvidence": ["p-04f1b9c25fbed2fedd643c08", "p-6463277a21fcc0992062256b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04f1b9c25fbed2fedd643c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6463277a21fcc0992062256b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9e3aa2f3-67bf-46f3-9ffc-158b4140a7a6",
+      "inputSha256": "f2da3bdad22a56f242965ebc582f5e7a6377ec77d647d3071b9cbad0296e67c2",
+      "outputSha256": "ec4778da36dced992a6e688ee4de9722ade2786c5b61f86dd4a106e98a0dc01d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note says the copy shows no later amendment for the quoted parts of art. 8.11. The archived page's list of amendments names the Act of 22 July 2026 (published 23 September 2026) for art. 8.11, and art. 10 of that Act deletes exactly the words 'zoals omschreven in artikel I.1, eerste lid' that e9 quotes, from 1 September 2027 (art. 50). The start date is right and the exception itself (all means of proof between enterprises) stays; only the definition of enterprise changes.",
+          "resolutionNote": "The note now states that art. 10 of the Act of 22 July 2026 deletes the quoted definition words from 1 September 2027.",
+          "resolutionEvidence": [
+            "p-09cbca68ac75e87434cc0b0b",
+            "p-a43a88d6504c57cf2c883aae",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09cbca68ac75e87434cc0b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43a88d6504c57cf2c883aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a649bfb5-04e6-4069-b7da-637f90ad5b64",
+      "inputSha256": "4399c914830af8c68b23b4def3ef658ece5e00677b157985f4c4ed6246947085",
+      "outputSha256": "094a5b59a79b4b66f285cff68a6a538ec164a2db7588920db0cab9a0c1c5b8a9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The date 10 June 2024 belongs to the headings of title 3 (amicable debt mediation) that follow art. XIX.15 in the same passage. Arts. XIX.2 and XIX.15 were both inserted by the Act of 4 May 2023 from 1 September 2023 and carry no later marker. The date is nine months later than necessary; it does not hide the rule today. According to secondary sources, contracts concluded before 1 September 2023 came under Book XIX only from 1 December 2023; that transitional article is not archived.",
+          "resolutionNote": "Start set to 1 September 2023 with the markers of arts. XIX.2 and XIX.15; the 2024 marker is removed; the note names the later start for older contracts as unverified.",
+          "resolutionEvidence": ["p-4af995514d12ed5891750bbc", "p-98704a4e28669156ae1323a6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4af995514d12ed5891750bbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98704a4e28669156ae1323a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b073b329-69d9-41dc-a7f6-7f1c3f5ee024",
+      "inputSha256": "9e8ef6db8807a81a793d7c1273ab0d577f2bbb831ba409a26723ae3ff5101992",
+      "outputSha256": "8c0d314d22b4450b949353aa9f00dbfbba9407d7e49b21e6a77ceba7713b95e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "resolution": "RESOLVED",
+          "explanation": "The summary of art. 7.2.40 says free and open-source software for which no price is paid is excluded. Point 6 of the article has a further cumulative condition: the undertaking may process the personal data the consumer supplies only to improve the security, compatibility or interoperability of that software. Without that condition the exclusion reads wider than the law. The closing words 'supplied by public bodies' are also repeated by mistake.",
+          "resolutionNote": "The second condition of art. 7.2.40, 6° (limited use of personal data) is added with a quote; the repeated words at the end are removed.",
+          "resolutionEvidence": ["p-91183db713c34dbf3392c9a9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91183db713c34dbf3392c9a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bdaa703c-0bf9-485f-b36e-9eb1cfa0ac65",
+      "inputSha256": "2680a009142ec7bddbd37ae17394909083fd6740ea8b4647ec84a8305c04b71d",
+      "outputSha256": "7526474a8f23529551b0781405604a0a20d42d2f89d06856373c8890af2599a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "OPEN_ENDED with the note \"No end date in the archived text; later amendments not checked\" does not match the record's own limitation. The archived Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code (art. 45, 7°) from 1 September 2027 (art. 50: first day of the twelfth month after publication, published 23 September 2026). Mechanical retrieval would keep showing the rule as in force after that date. Not blocking: the rule applies today, the limitation states the repeal date, and under art. 49 the old rules keep applying to earlier contracts.",
+          "resolutionNote": "Repeal recorded from 1 September 2027 (art. 45, 7° and art. 50 of the Act of 22 July 2026) with the transitional rule of art. 49; the end-date note now says that earlier contracts keep the old rules.",
+          "resolutionEvidence": [
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bfde2f09-b798-408c-8e1f-4b4e77138f17",
+      "inputSha256": "6f1fab76e2cd96fa7475ba311a7173d3c6141de5062b5254ff9db1f6046704c9",
+      "outputSha256": "07e81bc3c7553824bbe350a64ca8070806424ec70339cb46eab59e265edcbe1f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date is later than necessary. Every quoted part of art. 1649bis and of art. 1649quater § 2, first paragraph carries marker 1 (Act of 20 March 2022, in force 1 June 2022) or older text; marker 2 (Act of 21 February 2024, 1 May 2024) concerns only animals and is not quoted. The note calls 1 May 2024 the start of the quoted wording, which is not right. The rule is not hidden today.",
+          "resolutionNote": "Start set to 1 June 2022 (Act of 20 March 2022); the marker of 1 May 2024, which concerns animals, is no longer cited.",
+          "resolutionEvidence": [
+            "p-9e3c6add11779a780a5daded",
+            "p-4a107b53078fd8ccf80a411e",
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "OPEN_ENDED with the note \"No end date in the archived text; later amendments not checked\" does not match the record's own limitation. The archived Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code (art. 45, 7°) from 1 September 2027 (art. 50: first day of the twelfth month after publication, published 23 September 2026). Mechanical retrieval would keep showing the rule as in force after that date. Not blocking: the rule applies today, the limitation states the repeal date, and under art. 49 the old rules keep applying to earlier contracts.",
+          "resolutionNote": "Repeal recorded from 1 September 2027 (art. 45, 7° and art. 50 of the Act of 22 July 2026) with the transitional rule of art. 49; the end-date note now says that earlier contracts keep the old rules.",
+          "resolutionEvidence": [
+            "p-9e3c6add11779a780a5daded",
+            "p-4a107b53078fd8ccf80a411e",
+            "p-231f8eb57d4d9d76bf27b425",
+            "p-a1b1b703e0b194d9db44abbe",
+            "p-da7fd04b0ab41bd3c847781a",
+            "p-9b050d20d4c883a5b70e6267"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e3c6add11779a780a5daded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a107b53078fd8ccf80a411e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231f8eb57d4d9d76bf27b425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cc437424-1686-4550-a92c-70dab1f9bca0",
+      "inputSha256": "bee9527650a872f272a48991c58f0e891578cdba84e5321557ede28a656c69eb",
+      "outputSha256": "923d03b5953cfaf17a9e4d2e9b7796cb8f5edecf34bd20d7f44f6c83fb8f547d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record says it was not verified whether earlier certificates remain valid. The archived FPS asbestos FAQ (fps-asbestos-faq) answers this: basic training and refreshers given under the previous system remain valid. It is guidance, not law, but it matters for workers trained before 22 December 2025.",
+          "resolutionNote": "The limitation now gives the FAQ answer (previous basic training and refreshers stay valid) as guidance, not law.",
+          "resolutionEvidence": ["p-f7c58fa66ea5eba14fffd84c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cf0ee4c4-5eb7-48d7-9d71-6b57e780589b",
+      "inputSha256": "feb6e4c1c4922b5cd006e55c30149e2b9a315c9e8fb10e36d7c373dbbf3f30c6",
+      "outputSha256": "8a2409657d7c651d48a973d8069318908bd5f4da6fd0524187a6fd9cd327f334",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "This record states both commencement rules of art. 50. The date 1 September 2027 is right for the general rule, but the note does not say that the exception stated in the record has its own start: arts. 6, 8, 11, 14 and 15 entered into force on the tenth day after publication on 23 September 2026, that is 3 October 2026. Those articles amend Books 5 and 8 and old Civil Code arts. 1649quater and 1649quinquies, not Book 7. The record's exceptions field does state the rule, so the reader is not misled about it.",
+          "resolutionNote": "The note now gives 3 October 2026 for arts. 6, 8, 11, 14 and 15.",
+          "resolutionEvidence": ["p-a1b1b703e0b194d9db44abbe", "p-da7fd04b0ab41bd3c847781a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-04256f28-f12d-4f58-974a-4dbb5cda08fa and validate.history fr-9a7f1ff9-48c5-4364-8927-b1523536e70e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects the mistakes that independent reviewers reported on these records. Agents working for this improver session checked each finding against the archived legal text; findings without archived support were left alone and are not in this package. Changed text needs independent review."
+}

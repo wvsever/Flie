@@ -1,0 +1,822 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a82fac0b4acc4985a3493335",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+  "startedAt": "2026-12-24T09:06:41Z",
+  "completedAt": "2026-12-24T09:10:45Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000123",
+    "lk-7016b71a-2f4a-42a2-af92-000000000124",
+    "lk-7016b71a-2f4a-42a2-af92-000000000125",
+    "lk-7016b71a-2f4a-42a2-af92-000000000126",
+    "lk-7016b71a-2f4a-42a2-af92-000000000131",
+    "lk-7016b71a-2f4a-42a2-af92-000000000132",
+    "lk-7016b71a-2f4a-42a2-af92-000000000133",
+    "lk-7016b71a-2f4a-42a2-af92-000000000134",
+    "lk-7016b71a-2f4a-42a2-af92-000000000135",
+    "lk-7016b71a-2f4a-42a2-af92-000000000136"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000123",
+      "inputSha256": "9768799b2d0aed02cf6d7df5a3c81569a71a1a70cb2e43e23996e93fac3d6d17",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (\"VLAREBO Annex I: historical rubric 15.2. category A\") states the same rule (Annex I rubric 15.2 workshops other than 15.3 and 15.5 are category A) from the same instrument; its consolidated-version evidence and art. 21 context are fuller. Two ACTIVE records for one classification row double-count the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep that record); carry over only the legalValidity metadata if useful, then mark this record MERGED with that successor.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9c84475edb48ed67ae4e308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        },
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I version 1356683 rubric 15 rows"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I version 1356683 rubric 15 rows"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Text verified against archived items 1540305 (2014-10-04) and 1356683 (2019-04-01): quote, actor and category A are correct; only the duplication blocks.",
+      "successorIds": ["lk-3ddbbc43-882d-403f-af80-dec29ca41aa3"]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000124",
+      "inputSha256": "7de6379b8db9a0734b3bec002b410baf9527b56c15e141906f14aa203d2c9562",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9c84475edb48ed67ae4e308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        },
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I version 1356683 rubric 15 rows"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I version 1356683 rubric 15 rows"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Quote matches item 1540305 and version 1356683; strict \"meer dan\" 10/4 pits or lifts and the industrial-area split are correctly rendered; 15.5 exclusion stated.",
+      "attestation": {
+        "propositionSha256": "7de6379b8db9a0734b3bec002b410baf9527b56c15e141906f14aa203d2c9562",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company that has operated its own vehicle and plant repair workshop since before 1 June 2015 can fall under this historical Annex I row.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+      "inputSha256": "0ef468078b5c2c95bc8bdcd2e1e72164e3bd78b6ca43d9bfae0711b21facb823",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe (\"VLAREBO Annex I: historical rubric 15.5. category A\") states the same rule (Annex I rubric 15.5 standard garages and body shops are category A) from the same instrument, with art. 21 exclusions spelled out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep that record); carry over only the legalValidity metadata if useful, then mark this record MERGED with that successor.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9c84475edb48ed67ae4e308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        },
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I version 1356683 rubric 15 rows"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I version 1356683 rubric 15 rows"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Text verified against items 1540305 and 1356683: rubric 15.5 category A is correct; only the duplication blocks.",
+      "successorIds": ["lk-1241ac74-12bd-45b8-9241-925e1d39cefe"]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000126",
+      "inputSha256": "0f5940ef669be6fe34abacbdb33f146bccf877db6abd178999c00cfe63502841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9c84475edb48ed67ae4e308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        },
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I version 1356683 rubric 15 rows"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I version 1356683 rubric 15 rows"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Quote matches; \"maximaal 25\" (A, inclusive) and \"meer dan 25\" (B) correctly rendered.",
+      "attestation": {
+        "propositionSha256": "0f5940ef669be6fe34abacbdb33f146bccf877db6abd178999c00cfe63502841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company storing accident-damaged fleet vehicles on a Flemish site operated before 1 June 2015 can fall under this row; relevance is limited.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000131",
+      "inputSha256": "4e112f3f3e9cfdd4476f3dfbf851cf8bb96868d88a267d6c3bb60daca6ee589e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Quote matches items 1540308 and 1356683; only subentries 2° and 3° are listed, so the lower-power band 1° is not a risk installation under Annex I, consistent with the quantities summary; 19.2 exclusion stated.",
+      "attestation": {
+        "propositionSha256": "4e112f3f3e9cfdd4476f3dfbf851cf8bb96868d88a267d6c3bb60daca6ee589e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Wood-panel manufacture is an industrial activity outside ordinary construction work; the row is relevant only to a construction group that also runs such a plant.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000132",
+      "inputSha256": "da30d6b62e7464fa0a1bf0a772385b5e638425e671b084aba0ff326bef11d145",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Quote matches; category O for the listed bands correct.",
+      "attestation": {
+        "propositionSha256": "da30d6b62e7464fa0a1bf0a772385b5e638425e671b084aba0ff326bef11d145",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Wet-process fibreboard manufacture is not a construction activity.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000133",
+      "inputSha256": "e524c20aefa92759b4a9809d0c905c389df13362b126443b3540e741a7e64815",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Quote matches; at most 25 t solvent, below 150 g VOC/l, brushing/dipping/soaking at an ATG-approved station gives O; other wood preservation A; 19.8 exclusion stated; capacity subentries 3°/4° covered by lk-...134.",
+      "attestation": {
+        "propositionSha256": "e524c20aefa92759b4a9809d0c905c389df13362b126443b3540e741a7e64815",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish joinery or carpentry business within a construction company that has preserved wood on site since before 1 June 2015 can fall under this row.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000134",
+      "inputSha256": "d6f008a11c85b37524f3b1dbc7a5e5c5e6b6236cabc67248f1042904d2db15cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Subentry 4° (B, more than 75 m3/day) concerns \"de conservering van hout en houtproducten met behulp van chemische stoffen\" and is not limited to \"industriële installaties\" like 3°; the actor text \"Industrial chemical wood preservation installations\" narrows 4°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Actor: \"Industrial installations preserving wood with chemicals (3°) and any chemical wood preservation (4°) at the listed capacities.\"",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Quote matches; inclusive 50 m3/day and strict 75 m3/day boundaries and the sapstain exception limited to 4° are correct; overlap kept open.",
+      "attestation": {
+        "propositionSha256": "d6f008a11c85b37524f3b1dbc7a5e5c5e6b6236cabc67248f1042904d2db15cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with its own large timber-treatment plant operated before 1 June 2015 can fall under this row; ordinary sites will not reach the capacities.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000135",
+      "inputSha256": "7b39ac7f1baa028001b88ee5d1f68a49c4bb5256b65ecd111ff6cf8b85da5a5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af332bf2c15d3a4bfe324ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df6411187ab56f696a4bb066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222e74ba630a2f892c30e9cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Quote matches item 1540319 and version 1356683; 1° a) is not listed, so 10 kW or less is not a risk installation; bands correct.",
+      "attestation": {
+        "propositionSha256": "7b39ac7f1baa028001b88ee5d1f68a49c4bb5256b65ecd111ff6cf8b85da5a5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Plastics and artificial-fibre production is manufacturing, not construction work.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000136",
+      "inputSha256": "5bd9cd7150efc1159fe0dd65b55bece91e937430b1950a8c1949c2503eaaa391",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af332bf2c15d3a4bfe324ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df6411187ab56f696a4bb066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222e74ba630a2f892c30e9cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 21 (version 1494946 from 2024-02-12): scope of Annex I (operation begun before 1 June 2015) and the five exclusions"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex I consolidated version 1356683 (from 2019-04-01): heading and category legend; the rubric rows of this version were read in full from the archived JSON and match the cited 2014-10-04 items word for word"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (category B schedule), context for category meaning"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (category A schedule)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06 (category A schedule, same Annex I reference)"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (its notes, remarks and exceptions apply through Annex I note (4)); not archived, so incorporated definitions and exceptions remain unknown"
+      ],
+      "notes": "Quote matches; rubric 41 exclusion stated; only 2° and 3° bands listed (O).",
+      "attestation": {
+        "propositionSha256": "5bd9cd7150efc1159fe0dd65b55bece91e937430b1950a8c1949c2503eaaa391",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that processes plastics into products on a Flemish site (e.g. window or pipe fabrication) operated before 1 June 2015 can fall under this row above the power thresholds.",
+        "blind": true
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.1
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW by claude-w25-rev-a (model claude-opus-5-5). All quotes checked against the archived Codex JSON flemish-vlarebo-2007 (items 1540305, 1540308, 1540319, consolidated Annex I 1356683, art. 21, 61, 62 and future versions). Other ACTIVE propositions were searched for duplicates without opening their review fields."
+}

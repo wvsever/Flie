@@ -296,6 +296,45 @@ class BatchTests(unittest.TestCase):
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
 
     @patch.object(batch, "member_changes")
+    def test_prepared_group_counts_the_older_prs_it_passes(self, changes):
+        # Older PRs 1 and 2 are behind main; preparation synchronized 3 and 5, so these rank first.
+        prs = [source(i, format(i, "040x")) for i in range(1, 7)]
+        prs[1]["labels"] = ["queue:blocked"]
+        comments = {}
+        def api(method, path, body=None):
+            number = int(path.split("/")[2])
+            if method == "POST":
+                comments.setdefault(number, []).append({"user": {"login": batch.BOT}, **body})
+                return {}
+            return prs[number - 1]
+        current = {3, 5}
+        q = SimpleNamespace(labels=lambda p: set(p.get("labels", [])), candidates=lambda p: p, notice=Mock(), api=api,
+                            in_flight_first=lambda p: sorted(p, key=lambda pr: pr["number"] not in current),
+                            pages=lambda path: (prs if path.startswith("/pulls?")
+                                                else comments.get(int(path.split("/")[2]), [])),
+                            main_sha=lambda: BASE, recover_blocked_candidate=Mock(return_value=False))
+        def changed(q, pr, owner, base, cache, **kw):
+            if pr["number"] not in current:
+                raise batch.Ineligible("incompatible")
+            return [{"path": f"docs/{pr['number']}.md"}]
+        changes.side_effect = changed
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "potentially_queue_authorized", return_value=True), \
+                patch.object(batch, "untried_prefix", side_effect=lambda q, data: data), \
+                patch.object(batch._recovery, "blocker", return_value=False), \
+                patch.object(batch, "start", return_value="busy") as start:
+            for count in range(1, batch.MAX_OVERTAKES + 2):
+                self.assertEqual(batch.step(q, "owner", "token", 2, allow_prepare=False), "busy")
+                # 6 is younger than every member, 2 is blocked; the invested group is never refused.
+                self.assertEqual({n: len(c) for n, c in comments.items()},
+                                 {n: min(count, batch.MAX_OVERTAKES) for n in (1, 4)})
+        self.assertEqual([n for n, _ in start.call_args.args[1]["members"]], [3, 5])
+        # Before the next preparation every head is behind main again: the oldest PR gets its turn.
+        current.clear()
+        self.assertEqual(batch.scan(q, prs, "owner", BASE, 2, preparing=True), ([], []))
+        self.assertTrue(any("#1: batch fairness fence" in call.args[0] for call in q.notice.call_args_list))
+
+    @patch.object(batch, "member_changes")
     def test_reserved_head_is_first_and_cannot_be_overtaken(self, changes):
         prs = [source(2, B), source(1, A)]
         q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,

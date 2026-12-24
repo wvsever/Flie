@@ -1,0 +1,2239 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3caf681d23b4cf947486fb4b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-60"
+  },
+  "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+  "startedAt": "2026-12-24T07:33:12Z",
+  "completedAt": "2026-12-24T07:47:47Z",
+  "assigned": [
+    "lk-0c20e0ad-679e-442b-87b7-92691ccc6686",
+    "lk-23aa11d8-f0f1-40d3-9f1a-917d27fbe5be",
+    "lk-3a1432ef-fecd-4933-b774-92312e5abaf8",
+    "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+    "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+    "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "lk-6eb08350-9a3c-4916-89a8-b18550982152",
+    "lk-6ff34a47-6346-4a85-a4d5-6843a94ec165",
+    "lk-773117be-ca88-4b57-ad4a-62d99e3176d3",
+    "lk-886f278a-b436-49d1-9fff-245841989d20",
+    "lk-8b23f3c7-97d6-4ab8-920e-be9453c45ddc",
+    "lk-8dd7889d-af6a-4fb1-a544-18723cc51335",
+    "lk-938448a3-7569-437f-8176-978c5f75921c",
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+    "lk-afe34239-0d12-42db-ba41-5d4e4e117c63",
+    "lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64",
+    "lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6",
+    "lk-bb1975b0-1d99-4c64-a964-52a9d4e5f6a7",
+    "lk-bcf7a134-31b6-4497-aa53-163fd4e5f6a7",
+    "lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612",
+    "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+    "lk-ee0fc065-f7c6-4374-b213-3473425c2152"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c20e0ad-679e-442b-87b7-92691ccc6686",
+      "inputSha256": "a557617e2db89d633aaabb7508619a13be7545d74bd4a369250677c5a5e017e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2026-01-08, so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2461dca1437a821735bc9bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4bf76a57e81b9c240a924a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f9ecbc0403e1a34e309b8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc93016c9753ef9f645d5b30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2b0e34da3ebb44e6484acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "a557617e2db89d633aaabb7508619a13be7545d74bd4a369250677c5a5e017e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-637f6531-3db2-4662-a090-058cef92fee8": "5bf28477219081edfcec39620fbc038001755e2d6748ae56c39c99c637a7a1dd"
+      }
+    },
+    {
+      "propositionId": "lk-23aa11d8-f0f1-40d3-9f1a-917d27fbe5be",
+      "inputSha256": "06e5d9bec61d21fc4983241977334942dea691e11266fd58f014f47f35391690",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2026-01-08 (art. 9.2.4 itself: 2023-10-01), so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-55e530968d449954cfb67994",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd02c0b41add9a15bfb83fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6093259f681a8528336ec55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7896c212c9d2a41d7f633c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395066559418d9b096c27d53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "06e5d9bec61d21fc4983241977334942dea691e11266fd58f014f47f35391690",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3a1432ef-fecd-4933-b774-92312e5abaf8",
+      "inputSha256": "45f2dadb87a784ca7336043944b9eb6b34a5cabcf4f254d48e1a64f42058bf5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2026-01-01, so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d7a0b9896860f2767e4af8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-813471889569088b03547deb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c12a49528e75f9a0859180ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7424f9d654e83daf81ae52dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-514fd96d6f0c7478d6b9fc0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80ed97c6c1f8c42d98902548",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7789b74068464c27b073368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "45f2dadb87a784ca7336043944b9eb6b34a5cabcf4f254d48e1a64f42058bf5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3ed6e565-9afb-42a1-b521-72f1701a990e",
+      "inputSha256": "791b5a95c22437558759e3874f6a64a34d251effccaccfae19cd43d97a70bcd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2026-08-13 is the version start of Energy Decree art. 1.1.3 (a definitions article), not the start of this duty. Under art. 9.2.10/1 the minister sets, per type of non-residential building, the date from which the certificate must be available for arts. 9.2.8 and 9.2.9; the record itself calls that date UNKNOWN. The status KNOWN and the note do not mention this. Not rated as misleading about the duty: a stored copy of the official Flemish page on the EPC NR says it has been required since 1 January 2023 for transfer and since 1 May 2023 for every notarial transfer in full ownership, so 2026-08-13 is probably late, not early. That page is guidance and cites no ministerial decision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Ministerial decision under art. 9.2.10/1 of the Energiebesluit setting the start date per building type",
+          "proposedCorrection": "Archive the ministerial decision and use its date; until then say in the note that the ministerial start date per building type was not found."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91b17d295c00e22315f4461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the original act",
+        "Ministerial decision under art. 9.2.10/1 of the Energiebesluit (start date per building type): not found"
+      ],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "791b5a95c22437558759e3874f6a64a34d251effccaccfae19cd43d97a70bcd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4ea6d8d6-7221-4074-913b-e624d37c6f14",
+      "inputSha256": "e2bd0110862a682cf6aef790465b623165e5416fe8696e831c17c68771067c17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2026-08-13 is the version start of Energy Decree art. 1.1.3 (a definitions article), not the start of this duty. Under art. 9.2.10/1 the minister sets, per type of non-residential building, the date from which the certificate must be available for arts. 9.2.8 and 9.2.9; the record itself calls that date UNKNOWN. The status KNOWN and the note do not mention this. Not rated as misleading about the duty: a stored copy of the official Flemish page on the EPC NR says it has been required since 1 January 2023 for transfer and since 1 May 2023 for every notarial transfer in full ownership, so 2026-08-13 is probably late, not early. That page is guidance and cites no ministerial decision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Ministerial decision under art. 9.2.10/1 of the Energiebesluit setting the start date per building type",
+          "proposedCorrection": "Archive the ministerial decision and use its date; until then say in the note that the ministerial start date per building type was not found."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91b17d295c00e22315f4461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the original act",
+        "Ministerial decision under art. 9.2.10/1 of the Energiebesluit (start date per building type): not found"
+      ],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "e2bd0110862a682cf6aef790465b623165e5416fe8696e831c17c68771067c17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "791b5a95c22437558759e3874f6a64a34d251effccaccfae19cd43d97a70bcd7"
+      }
+    },
+    {
+      "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+      "inputSha256": "e709057b7ab8b83f0a6df0dba27d199b625343e282a3aeecf3e1d38f476f6a26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2020-12-05 (art. 3/1.1.1 itself: 2020-11-07), so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af540a5563656a1be7475c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42dbbf7df4e00e376d302a89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d2eca10b64c0d821bc1560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7bd9f546d80b2727483208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea414bdd86ab9f6363d5af7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e65f209c2a3d0345de9a3cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44561a79c68d5f6202c06770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c38c5911ef6dcdbdf8e03cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f1724703f12bc6336c0f6e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e771738d0b44dd7e21f5c1ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f88fd5d654ada81ddcce2a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d25b7192d1ecf9fb7612f39c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "e709057b7ab8b83f0a6df0dba27d199b625343e282a3aeecf3e1d38f476f6a26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-6eb08350-9a3c-4916-89a8-b18550982152",
+      "inputSha256": "b44fad005945b628dd995f5bda71e4a34c7440e9d3f53190fcff845b3c358977",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2026-01-08, so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ddadf108deda7b2858a53bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b53d2f7144bbcfe25bae337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bea0a8f66a814a1746ab89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fad2bcd2557c23363bdab83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78f15f2546ac59df51dfad05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-044a547907683760a9018bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78b5c92fc2a8af3d3a43746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "b44fad005945b628dd995f5bda71e4a34c7440e9d3f53190fcff845b3c358977",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-773117be-ca88-4b57-ad4a-62d99e3176d3": "78d8e3f9b502aa19054fb1c11102357138314e340543dbe19df292b06234b40c"
+      }
+    },
+    {
+      "propositionId": "lk-6ff34a47-6346-4a85-a4d5-6843a94ec165",
+      "inputSha256": "1307dcbbd39a786c8357615fd265001eef9a1851e2e24ee57a400d8244d205bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2023-09-07 (the operative article itself: 2021-01-01), so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bda6599e6e61399f0d633584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b4c9c51ae5893aed158a35c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1de5fa48c4eec2ea16d5d680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e8e46e11c177dc7d3e54b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7896c212c9d2a41d7f633c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f07b3d61f555710b881307f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bf144707323e209cdeeeb71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "1307dcbbd39a786c8357615fd265001eef9a1851e2e24ee57a400d8244d205bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-8b23f3c7-97d6-4ab8-920e-be9453c45ddc": "26c93f75cfacd23ee07eca019efc860ca32390de275eedda6f7fbb00b879c8c3"
+      }
+    },
+    {
+      "propositionId": "lk-773117be-ca88-4b57-ad4a-62d99e3176d3",
+      "inputSha256": "78d8e3f9b502aa19054fb1c11102357138314e340543dbe19df292b06234b40c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2026-01-08, so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ddadf108deda7b2858a53bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b53d2f7144bbcfe25bae337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bea0a8f66a814a1746ab89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fad2bcd2557c23363bdab83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78f15f2546ac59df51dfad05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-044a547907683760a9018bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78b5c92fc2a8af3d3a43746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd02c0b41add9a15bfb83fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6093259f681a8528336ec55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f336fbbfbc91a41880442467",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "78d8e3f9b502aa19054fb1c11102357138314e340543dbe19df292b06234b40c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-886f278a-b436-49d1-9fff-245841989d20",
+      "inputSha256": "7159f0cf70afc3e3a9c9cc70bd2bd6e5c12ac8f046eadbc2a6de804b0a5128e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of arts. 6.4.1/1, 6.4.1/1/1 and 6.4.1/1/4 (the premium articles that the exclusion names), a definition or context article, not from the operative provision. The other quoted passages have the version start 2025-07-01 (art. 6.4.1/6, § 6), so the date is probably later than necessary. The archive holds no earlier version of arts. 6.4.1/1, 6.4.1/1/1 and 6.4.1/1/4 (the premium articles that the exclusion names), so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04ab4c63b1255d2da98e5bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7a0b9896860f2767e4af8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-813471889569088b03547deb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c12a49528e75f9a0859180ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7789b74068464c27b073368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b75e7832d44e4e17136701f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c22825c5901228700013bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb395840a5aba82816657dca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "7159f0cf70afc3e3a9c9cc70bd2bd6e5c12ac8f046eadbc2a6de804b0a5128e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8b23f3c7-97d6-4ab8-920e-be9453c45ddc",
+      "inputSha256": "26c93f75cfacd23ee07eca019efc860ca32390de275eedda6f7fbb00b879c8c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2023-09-07 (the operative article itself: 2021-01-01), so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bda6599e6e61399f0d633584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62ba0e626f5e7bac1944ca34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2daf60f06ffb32349bdc767a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f07b3d61f555710b881307f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bf144707323e209cdeeeb71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974534895b6a2ab570e698d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2b0e34da3ebb44e6484acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7896c212c9d2a41d7f633c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b4c9c51ae5893aed158a35c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1de5fa48c4eec2ea16d5d680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e8e46e11c177dc7d3e54b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "26c93f75cfacd23ee07eca019efc860ca32390de275eedda6f7fbb00b879c8c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8dd7889d-af6a-4fb1-a544-18723cc51335",
+      "inputSha256": "0ba9f21d50e2014e701e31acfb7ea08589cf157f9209f50998bf794de06afe34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "0ba9f21d50e2014e701e31acfb7ea08589cf157f9209f50998bf794de06afe34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-938448a3-7569-437f-8176-978c5f75921c",
+      "inputSha256": "d1f1bfa7148bba2ea85bbdd01caf69d1a84987e3c8fe94c81fd306e89b9addad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2026-01-08, so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ddadf108deda7b2858a53bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b53d2f7144bbcfe25bae337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bea0a8f66a814a1746ab89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fad2bcd2557c23363bdab83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78f15f2546ac59df51dfad05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa106950edd35e135b228501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-044a547907683760a9018bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a78b5c92fc2a8af3d3a43746",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b3b07ee10fd47e0df4cb899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62e28dd6bb17c1b256a90fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b1fc6fddc2aa0530e597afb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "d1f1bfa7148bba2ea85bbdd01caf69d1a84987e3c8fe94c81fd306e89b9addad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-773117be-ca88-4b57-ad4a-62d99e3176d3": "78d8e3f9b502aa19054fb1c11102357138314e340543dbe19df292b06234b40c"
+      }
+    },
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "03383918d84c96f600a248fdf6f474823b05832205124286fc66338597f505da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of arts. 6.4.1/1, 6.4.1/2 and 6.4.1/5, a definition or context article, not from the operative provision. The other quoted passages have the version start 2025-07-01 (art. 6.4.1/6, § 3), so the date is probably later than necessary. The archive holds no earlier version of arts. 6.4.1/1, 6.4.1/2 and 6.4.1/5, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcf9f3166849e51f554d76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d80fe10190fb0e8ebef65d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "03383918d84c96f600a248fdf6f474823b05832205124286fc66338597f505da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ad7ce7d2-7917-446a-af04-29b8708e2d53",
+      "inputSha256": "d7bca4589c6a61cdaec4beffb7dfc419bb9128fa70735ae1472e0070ab263173",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2026-08-13 is the version start of Energy Decree art. 1.1.3 (a definitions article), not the start of this duty. Under art. 9.2.10/1 the minister sets, per type of non-residential building, the date from which the certificate must be available for arts. 9.2.8 and 9.2.9; the record itself calls that date UNKNOWN. The status KNOWN and the note do not mention this. Not rated as misleading about the duty: a stored copy of the official Flemish page on the EPC NR says it has been required since 1 January 2023 for transfer and since 1 May 2023 for every notarial transfer in full ownership, so 2026-08-13 is probably late, not early. That page is guidance and cites no ministerial decision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Ministerial decision under art. 9.2.10/1 of the Energiebesluit setting the start date per building type",
+          "proposedCorrection": "Archive the ministerial decision and use its date; until then say in the note that the ministerial start date per building type was not found."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91b17d295c00e22315f4461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the original act",
+        "Ministerial decision under art. 9.2.10/1 of the Energiebesluit (start date per building type): not found"
+      ],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "d7bca4589c6a61cdaec4beffb7dfc419bb9128fa70735ae1472e0070ab263173",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "791b5a95c22437558759e3874f6a64a34d251effccaccfae19cd43d97a70bcd7"
+      }
+    },
+    {
+      "propositionId": "lk-afe34239-0d12-42db-ba41-5d4e4e117c63",
+      "inputSha256": "93027a8061fe0bee9cd742bd5d023ddffeae29a6c7465787fb479241eead206d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date 2026-07-20 is only the version start of the definitions article 1.1.1. The duty itself starts later: art. 9.2.7/3, first paragraph, requires the certificate with the minimum label only 'vanaf 1 januari 2030', and the table starts with the column 2030. The record's own title and timing say 2030 as well. The structured date therefore shows the label duty as applying today, more than three years too early.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISREAD_TEXT",
+          "proposedCorrection": "Set applicationFrom to KNOWN 2030-01-01 with evidence e1 and e2, and say in the note that the text of art. 9.2.7/3 has been in the consolidated order since 5 July 2024 but the duty applies from 1 January 2030 (stricter labels from 2035 and 2040)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9c53cbccebb173cf83853ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "93027a8061fe0bee9cd742bd5d023ddffeae29a6c7465787fb479241eead206d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b1db21a5-1ca3-4300-a568-eb03c0f8be64",
+      "inputSha256": "2fcba6e43330bd94476323578309275b82b80e40466bb864d8c7a791a775fb9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "2fcba6e43330bd94476323578309275b82b80e40466bb864d8c7a791a775fb9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6",
+      "inputSha256": "8cf8fca52990b89c16d5445e19c2ef8b6837a6f53d655d7c7450520055cc5aa8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date 2023-02-06 is the version start of art. 9.1.11, but the quoted paragraph covers notifications and permit applications from 1 January 2023. The date is about five weeks later than the reference date in the rule. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56cfa8ec98c47f0dfb4fad45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b86ba39bec7667f1b17f483d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73851119b8901827a81f2cb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "8cf8fca52990b89c16d5445e19c2ef8b6837a6f53d655d7c7450520055cc5aa8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bb1975b0-1d99-4c64-a964-52a9d4e5f6a7",
+      "inputSha256": "5cb9689b815daff917aa950f65dc42df9fa8ca0103cb9722e4480d983aaee8fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-566b96ba23a365f6fb805b98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb1975b01d992c64b96452a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67f230aaeb9a8ccd6a5b87ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "5cb9689b815daff917aa950f65dc42df9fa8ca0103cb9722e4480d983aaee8fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-59a17a7d-5a42-47c1-a152-b150c669aa3e": "9bccad758564fa8c26cced6bbf6eab2893dceccf9285cd19d23af0677d4f16e2",
+        "lk-75bef8f9-134e-4dc6-9bf8-8c72f549d393": "ac954d3e811a950213f150cba83b0917c05449cbec082ced20d41b9dff359747"
+      }
+    },
+    {
+      "propositionId": "lk-bcf7a134-31b6-4497-aa53-163fd4e5f6a7",
+      "inputSha256": "b7bc48dd9a35a129b1c288cf26ed46968eb9eac53ef12e940405db872150db2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0d48c9e287307658e7fd4112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf7a13431b684978a53163f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c1fb54c628cdb674adb4f28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "b7bc48dd9a35a129b1c288cf26ed46968eb9eac53ef12e940405db872150db2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612",
+      "inputSha256": "c59eb52b257834e6a11aa97f0de7d1fd966d1efac29bee7e3213cb19a95cf4f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version start of art. 1.1.1, a definition or context article, not from the operative provision. The other quoted passages have the version start 2026-04-16, so the date is probably later than necessary. The archive holds no earlier version of art. 1.1.1, so it is not shown whether the quoted words there changed. The rule is not hidden today and the note says that an earlier version may have applied.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4564493775c1c64a44f3c9fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8365f76e4566d04997d4aef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd47b2d1a1ec044027e27134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eead70fd32cd38618467da73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-644e6de45eb2fe5f5dbd8c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a154499f549e6c2870b58841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-161b068f659f8e363058334a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette.",
+      "attestation": {
+        "propositionSha256": "c59eb52b257834e6a11aa97f0de7d1fd966d1efac29bee7e3213cb19a95cf4f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972": "dd56a19ed55724c062cc50323150fefcbee2241c5a2567252d9797683e55cfb0"
+      }
+    },
+    {
+      "propositionId": "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+      "inputSha256": "796e64610d0f1f8dd8259f21d048ac2b4baeb04d23fdd5893ad21e235334157a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Belgian Official Gazette publication of the original act"],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "796e64610d0f1f8dd8259f21d048ac2b4baeb04d23fdd5893ad21e235334157a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-ee0fc065-f7c6-4374-b213-3473425c2152",
+      "inputSha256": "98155808f36d8114961cb30259b1887eaf8a76dc516b04795c37b489f837232c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 2026-08-13 is the version start of Energy Decree art. 1.1.3 (a definitions article), not the start of this duty. Under art. 9.2.10/1 the minister sets, per type of non-residential building, the date from which the certificate must be available for arts. 9.2.8 and 9.2.9; the record itself calls that date UNKNOWN. The status KNOWN and the note do not mention this. Not rated as misleading about the duty: a stored copy of the official Flemish page on the EPC NR says it has been required since 1 January 2023 for transfer and since 1 May 2023 for every notarial transfer in full ownership, so 2026-08-13 is probably late, not early. That page is guidance and cites no ministerial decision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Ministerial decision under art. 9.2.10/1 of the Energiebesluit setting the start date per building type",
+          "proposedCorrection": "Archive the ministerial decision and use its date; until then say in the note that the ministerial start date per building type was not found."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d066eba178678d86229a934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9029adc7906211d792be0e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d196b9d5115e006507d200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ed129b25d42fd3032830cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13a618f326bae84e2b8c23e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c636bd69313a48fb0b287d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-974cd1eed331f1ce55f05175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efafa341c8d85e5db9aa8242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-984e6a627fe6078fd2c7cdb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df54e1ef4e62e035f3994f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f13b4b8c5dfe2314ce6ddf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b89e931db7eb76daf2c2318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd8987b16a1590b828e8b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e487a1c26dd98bcd437093f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cff50bdb412c4ab927f21eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bc6ad3123fe3a756ad22d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91b17d295c00e22315f4461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d10739ff268779d4b7556cf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-151898f73f0baf29dd0fcc02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab2659d91532284df06d9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8170d0b1b52659f492f9a480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca9e93dbb0185c209259ccfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f002a876d900b5412126e615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bdbc86c199ac6dd5693ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00fe90f3698c193dcca0fcde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529d425bbe28251596643a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b569ef6c80341f0b276a9de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the original act",
+        "Ministerial decision under art. 9.2.10/1 of the Energiebesluit (start date per building type): not found"
+      ],
+      "notes": "Checked the start date against the archived article version(s), the quoted wording in the current and the 2027 version, and the archived transitional and amending texts. Not compared with the Belgian Official Gazette. blind is false because the record's own text (or the bundle's exposure list) mentions an earlier reviewer or reviewer conclusion on an earlier version; I saw no conclusion on this start date and opened no review files.",
+      "attestation": {
+        "propositionSha256": "98155808f36d8114961cb30259b1887eaf8a76dc516b04795c37b489f837232c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The provision applies in the Flemish Region to the actor and object that the record names; whether a particular construction company falls under it depends on its own facts.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-3ed6e565-9afb-42a1-b521-72f1701a990e": "791b5a95c22437558759e3874f6a64a34d251effccaccfae19cd43d97a70bcd7"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.9,
+      "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    },
+    {
+      "sourceId": "flemish-nonresidential-energy-guidance",
+      "sourceSha256": "fff81793bac4c06199f9ae054882b5888e59787fbcd2a2b04aec3e87241d217c"
+    }
+  ]
+}

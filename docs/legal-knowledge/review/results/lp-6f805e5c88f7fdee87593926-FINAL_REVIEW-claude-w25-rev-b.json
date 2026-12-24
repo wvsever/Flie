@@ -1,0 +1,407 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6f805e5c88f7fdee87593926",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7c7a8abfd5e544383a810a129eddbada3b422a9d",
+  "startedAt": "2026-12-24T08:26:12Z",
+  "completedAt": "2026-12-24T08:30:14Z",
+  "assigned": [
+    "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+    "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
+    "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+    "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+    "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+    "lk-dd912544-4523-442d-9b18-113d7a7dc9ae",
+    "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b028d0d-06c4-4e4d-9f36-a57d1ea086b6",
+      "inputSha256": "0b512b35d3e345f5b618e77e5385aeb43ce82d05e4ceb8882ef663d89638f533",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "The record joins the applicant's art. 4, § 1 application procedure and deadlines with the art. 4, § 4 delivery term and extension by law, which have another actor and trigger. It is already kept as SPLIT history with successors lk-f94e7944-3321-47e6-a512-33a32ec248c6 (art. 4, § 1) and lk-a1fc1102-0bd8-4331-b9d9-ad401c5bdcdc (art. 4, § 4), both ACTIVE on main; the historical text matches art. 4, §§ 1 and 4 of the archived regulation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split already recorded with successor edges; no further action.",
+          "resolutionEvidence": ["e1", "e6", "e7"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27b1d8010dfd1a6c0b09a68f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6097faa1dd6e359e517adcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b078f69a9b0a86064b2ad01e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-387b9ebd7903c0e80a923e3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, repeal or consolidated version of the Ghent parking annual authorisation regulation of 19 November 2018 after the archived copy (none archived; currency on the review date not verifiable locally)."
+      ],
+      "attestation": {
+        "propositionSha256": "0b512b35d3e345f5b618e77e5385aeb43ce82d05e4ceb8882ef663d89638f533",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The authorisation serves companies delivering goods or services for construction works in Ghent (art. 1, art. 3, § 1), so it applies to a Belgian construction company working in Ghent.",
+        "blind": true
+      },
+      "notes": "SPLIT history record; text verified against art. 4, §§ 1 and 4 (and the spent 2019 transition of art. 4, § 1, a and art. 8)."
+    },
+    {
+      "propositionId": "lk-1d190250-d87d-41f2-bc63-dd76a56889ab",
+      "inputSha256": "535e1eeee3b60e2aae7c0f28ae8a4d9548a722ac346feeb5d2e0c585bacbcbaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aeb6d04c65ad11b38b53632e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a61582ff0d70f3d32f8146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db8ea65cd61397884b8ef613",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eace0a80a4f7287264615d4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0735a29dc751647be276d3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, repeal or consolidated version of the Ghent parking annual authorisation regulation of 19 November 2018 after the archived copy (none archived; currency on the review date not verifiable locally)."
+      ],
+      "attestation": {
+        "propositionSha256": "535e1eeee3b60e2aae7c0f28ae8a4d9548a722ac346feeb5d2e0c585bacbcbaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Duty of a holder of the Ghent annual authorisation, which construction companies placing containers or similar on Ghent parking places can hold (arts. 1, 3).",
+        "blind": true
+      },
+      "notes": "Art. 5, § 8 and art. 7, § 4 verified verbatim; § 9 limitation accurate; no ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-2dfcab48-a869-41a8-a859-2ad206e4be8b",
+      "inputSha256": "6a6c33cc3608ec0e36134708a1c05c90c68134c152603d2cbc37c88969aeea7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ded2717da3a1b1fafbbc20d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37bdc293b80726901d7c6b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387b9ebd7903c0e80a923e3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b078f69a9b0a86064b2ad01e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, repeal or consolidated version of the Ghent parking annual authorisation regulation of 19 November 2018 after the archived copy (none archived; currency on the review date not verifiable locally)."
+      ],
+      "attestation": {
+        "propositionSha256": "6a6c33cc3608ec0e36134708a1c05c90c68134c152603d2cbc37c88969aeea7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Refusal grounds for the Ghent annual authorisation that construction companies can apply for (arts. 1, 3, 4).",
+        "blind": true
+      },
+      "notes": "Art. 4, § 3 grounds and next-year bar verified; college as decider follows art. 4, §§ 2 and 4; the limitation on the scope of the bar and art. 7, § 3 is accurate."
+    },
+    {
+      "propositionId": "lk-bea43a2e-7995-4986-a6cc-0c1c70d57702",
+      "inputSha256": "54b77efaf8d990f917d051538c303966bf874c9525c084d9ca654d10cefb3906",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action paraphrases the measures of art. 7, § 1, a and b (ex officio invalidation of signalling by covering it or a similar measure; ex officio moving or removing signalling or any other unpermitted occupation). The paraphrase is correct, but no evidence quote carries art. 7, § 1; e5 (art. 7, § 2) only refers to 'de maatregel van artikel 7,§1,a en b'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an evidence quote from p-9664e1f4e6159f7102f0a644 (art. 7, § 1, a and b) and cite it in /action/evidenceIds.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception joins the art. 5, § 3 statement that the authorisation gives no priority with the art. 5, § 4 power of the competent service (another actor) to refuse a use at a given place or date and order removal of signs. It is a closely related qualifier on the holder's use, not a separate holder duty, so it does not block, but the non-split is not explained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Either state art. 5, § 4 as a limitation or separate record, or add a limitation explaining why it is kept with the notification duty.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c63309678f8ba7539302fb9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed2f363944e846b4ecfbc8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc0fa972af22bb19bf47fe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448c1c6dad2be2996dd6d4f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9664e1f4e6159f7102f0a644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5e71f17c2bd4711e17ca7df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eace0a80a4f7287264615d4e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, repeal or consolidated version of the Ghent parking annual authorisation regulation of 19 November 2018 after the archived copy (none archived; currency on the review date not verifiable locally)."
+      ],
+      "attestation": {
+        "propositionSha256": "54b77efaf8d990f917d051538c303966bf874c9525c084d9ca654d10cefb3906",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Notification duty of a holder of the Ghent annual authorisation, which construction companies can hold (arts. 1, 3, 5).",
+        "blind": true
+      },
+      "notes": "Art. 5, §§ 3-4 and art. 7, §§ 1-2 verified; 4 working days, e-mail consent, portal-failure report and no-priority statement match the text."
+    },
+    {
+      "propositionId": "lk-d00e8688-1645-4bd6-a8f1-b9ad64c7d221",
+      "inputSha256": "dac614b384ce7f58e83e02e43c78faedc3b125c540e0ab106adf2ed8dfb0a97b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9bc0fa972af22bb19bf47fe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448c1c6dad2be2996dd6d4f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2be7ab781e3bf58f7df885b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeb6d04c65ad11b38b53632e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c77c4476f52f0d834ba95b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11224b53ca19b8f5a4ab517b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b155fdcd5af9d1fa3bc3859",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, repeal or consolidated version of the Ghent parking annual authorisation regulation of 19 November 2018 after the archived copy (none archived; currency on the review date not verifiable locally)."
+      ],
+      "attestation": {
+        "propositionSha256": "dac614b384ce7f58e83e02e43c78faedc3b125c540e0ab106adf2ed8dfb0a97b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Sign placement and marking duties of a holder of the Ghent annual authorisation, which construction companies can hold (arts. 1, 3, 5).",
+        "blind": true
+      },
+      "notes": "Art. 5, §§ 5-6 and art. 4, § 5 verified verbatim; the 48-hour term is correctly limited to the no-parking signs and plate reporting; the non-split of §§ 5-6 (same actor, same signs) is explained and acceptable."
+    },
+    {
+      "propositionId": "lk-dd912544-4523-442d-9b18-113d7a7dc9ae",
+      "inputSha256": "7c4ed4a9337f9649642887c32b8608631c9a3ef9d3b61ab73b5b1b5378418a86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32bfbfff4557861f8d6d586f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8a02fb793e424093205045d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48d13cf751c2d0f982799bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88201575c1ae0024afe49f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e1f711b40e59eed1b028c39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b1d8010dfd1a6c0b09a68f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendment, repeal or consolidated version of the Ghent parking annual authorisation regulation of 19 November 2018 after the archived copy (none archived; currency on the review date not verifiable locally)."
+      ],
+      "attestation": {
+        "propositionSha256": "7c4ed4a9337f9649642887c32b8608631c9a3ef9d3b61ab73b5b1b5378418a86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Eligibility and scope of the Ghent annual authorisation for companies delivering goods or services in connection with construction works (building or renovating a building) in Ghent.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 2 (definitions of occupation, construction works, removals), 3, §§ 1-2 verified; 50 jobs, 7 days, 20 m and 5 consecutive calendar days match; cross-reference to lk-f36d7316 (art. 5, §§ 1-2) exists and is not a duplicate."
+    },
+    {
+      "propositionId": "lk-e19297b9-7290-4f18-b457-4e589bbb9d3d",
+      "inputSha256": "41823f203054c97e152251d284869ef26226aba2e0870e5998ea6545901da9e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The ex officio placement or removal after the 1-hour or 24-hour term, the photographs and the cost recovery are labelled 'Consequence' but stored in the exceptions array; they are not an exception to the duty to correct the signalling and could be read as one by a rule consumer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Move the consequence text to the action (as a stated consequence) or to a limitation, keeping only the acute-safety immediate intervention as an exception.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-111b3a0fdf9df016201d9485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0ec7cd47883800fdc3d6590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28039aa2de438ee5a6885df8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 (Flemish standard specification) provision on the 1-hour term: not archived; the record relies only on the regulation's own text.",
+        "Any amendment of the Ghent NINF regulation after the archived copy of 25 January 2021: none archived."
+      ],
+      "attestation": {
+        "propositionSha256": "41823f203054c97e152251d284869ef26226aba2e0870e5998ea6545901da9e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 21 of chapter II (in force 1 April 2021 under art. 69) binds utility companies, other clients and their contractors doing works on Ghent public domain, which includes construction companies acting as contractors.",
+        "blind": true
+      },
+      "notes": "Art. 21 correction paragraph verified verbatim (pp. 23-24); no Ghent derogation in art. 21 alters it (the partly derogating provision concerns category 3 answer terms only); chapter II in force 1 April 2021; no ACTIVE duplicate among the art. 21 successors of lk-4decdd2d."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Full archived texts of both regulations read (PDF text extraction of the archived files, SHA-256 a7c88563…470766 and 907f63f1…c321d2); records unchanged between base commit and current origin/main."
+}

@@ -1,0 +1,774 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d9e24c4f1e8689e930c3d65f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr24"
+  },
+  "baseCommit": "4df862de4c3eb383058526999d55a375ffe99871",
+  "startedAt": "2026-12-24T10:33:34Z",
+  "completedAt": "2026-12-24T10:42:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    }
+  ],
+  "assigned": [
+    "lk-298b8d82-362f-45a8-a34f-593e7ed50005",
+    "lk-357d499b-6a2b-4658-adf1-d8ff10577b39",
+    "lk-7c34028a-f2d2-4839-8994-95ad21cbc302",
+    "lk-8c96089d-39f0-42b0-bf1e-ef258b1efe61",
+    "lk-90bc389e-44b3-42b4-9921-e5a64124c648",
+    "lk-c46d41c3-b369-4795-9d09-0be759b50d6d",
+    "lk-c954a5ac-3910-45f4-8a9d-6c624eec61d5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-298b8d82-362f-45a8-a34f-593e7ed50005",
+      "inputSha256": "32ed35483e3e22ae84366079f8c95d960c7f9815a0f3045f1834ffc054866c9a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says only that art. 7.19.1 does not state whether the premium can be combined with other support. The Energy Decree of 8 May 2009, art. 8.7.4 (p-9f124988ab0396b28cfffa2f), does hold a general rule: the Government limits support given under that title so that, with support under other rules, the maximum percentages of art. 8.7.2 are not exceeded. The records on the amounts mention art. 8.7.2; this one does not.",
+          "proposedCorrection": "Add to the limitation that art. 8.7.4 of the Energy Decree limits cumulation for support under title VIII to the maximum percentages of art. 8.7.2, and that its effect on this premium was not worked out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0488577c61ea1a0f542c1836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07e151715ad38b7d0955e0bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e2b6ba21ddeef2df7a124d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f5f7bab4c49d41e140256f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e796e7e3b2226edc04ead38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc10b33a42377f59f0fe35b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d6289294de78d0e6eb6f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f172cd927ed50343734f4904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50004e7d9f57bc9a33c9785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede1708f396129b61b480efe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-257095f8f89b50aa71fae293",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1171b0c34b101f9860b2e2f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50068338c23376f375225a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b6a6c288c0b76a5d937d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f124988ab0396b28cfffa2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Order and of the amending decree of 29 May 2026: only the archived Codex texts were read, so the start date of each sentence rests on publisher metadata.",
+        "Regulation (EU) 2023/2831 (de minimis): not archived; aid ceiling and period not checked.",
+        "Ministerial decisions under art. 7.19.1 (credit, technical requirements, eligible costs, lowered amounts): none found in the archive.",
+        "Rules on who can receive ecology support (Government decree of 19 April 2024): not archived; the reach of that exclusion stays unknown, as the record says."
+      ],
+      "notes": "Read against art. 7.19.1, § 1 (version 1545988), art. 1.1.1 of the Order and art. 1.1.3 of the Energy Decree. All three exclusions, the date of 1 January 2021 and the excluded building types agree with the text; 92°/1/0/1 f) is repealed, so its absence is right. Non-triggering case: a contractor that owns only a stand-alone storage hall.",
+      "attestation": {
+        "propositionSha256": "32ed35483e3e22ae84366079f8c95d960c7f9815a0f3045f1834ffc054866c9a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Read as applying to a construction company that owns a connected building and is not large; it does not apply to it as contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-357d499b-6a2b-4658-adf1-d8ff10577b39",
+      "inputSha256": "fffc48dfe5b60cd0db527b74e931e082d8b1098beeed74e8632ca72ad05b2ee0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-257095f8f89b50aa71fae293",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e796e7e3b2226edc04ead38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2b0e34da3ebb44e6484acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc10b33a42377f59f0fe35b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede1708f396129b61b480efe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1171b0c34b101f9860b2e2f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50068338c23376f375225a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b6a6c288c0b76a5d937d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1227713a1370f5d9372cfe3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adcc1c07d759bae56b9c51c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f160816f90d0a736ae0cac30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Order and of the amending decree of 29 May 2026: only the archived Codex texts were read, so the start date of each sentence rests on publisher metadata.",
+        "Regulation (EU) 2023/2831 (de minimis): not archived; aid ceiling and period not checked.",
+        "Ministerial decisions under art. 7.19.1 (credit, technical requirements, eligible costs, lowered amounts): none found in the archive."
+      ],
+      "notes": "Amount, period and 40% limit agree with § 2 and with art. 28, 1° to 4°, of the amending decree of 29 May 2026. The two powers of the minister in § 4 are stated and the unclear 'maximumbedrag' is kept as UNKNOWN. Non-triggering case: a final invoice of 15 January 2029.",
+      "dependencyDigests": {
+        "lk-298b8d82-362f-45a8-a34f-593e7ed50005": "32ed35483e3e22ae84366079f8c95d960c7f9815a0f3045f1834ffc054866c9a",
+        "lk-f10a29b6-c08b-4181-be61-1133674a9dc4": "1e15e4f70b9ce0f2d312e3f3b28cf04cec1c0717c8b48256bbdc802ca7ef0ecb"
+      },
+      "attestation": {
+        "propositionSha256": "fffc48dfe5b60cd0db527b74e931e082d8b1098beeed74e8632ca72ad05b2ee0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to an owner of a connected building with a final invoice in 2025 to 2028; not to the contractor.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7c34028a-f2d2-4839-8994-95ad21cbc302",
+      "inputSha256": "48dce956653621c472b04de2252021ee4829b2eb537253549e3315d35470af5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The amounts are counted per 'gebouweenheid', but the record does not say that this is a defined term. Art. 1.1.1, § 2, 44°/1 of the Energy Order (p-fefdee3c1a89aaa44de7fa6c) and art. 1.1.3, 56°/0 of the Energy Decree define it as the smallest unit in a building that is suitable for living, business or recreation or is a common part, has its own lockable access and is functionally independent. The count of units decides the sum.",
+          "proposedCorrection": "Add the definition as a condition with a quotation of art. 1.1.1, § 2, 44°/1, and note that how common parts are counted for this premium is not explained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-257095f8f89b50aa71fae293",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e796e7e3b2226edc04ead38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2b0e34da3ebb44e6484acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc10b33a42377f59f0fe35b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede1708f396129b61b480efe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1171b0c34b101f9860b2e2f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50068338c23376f375225a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b6a6c288c0b76a5d937d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1227713a1370f5d9372cfe3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adcc1c07d759bae56b9c51c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f160816f90d0a736ae0cac30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fefdee3c1a89aaa44de7fa6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Order and of the amending decree of 29 May 2026: only the archived Codex texts were read, so the start date of each sentence rests on publisher metadata.",
+        "Regulation (EU) 2023/2831 (de minimis): not archived; aid ceiling and period not checked.",
+        "Ministerial decisions under art. 7.19.1 (credit, technical requirements, eligible costs, lowered amounts): none found in the archive."
+      ],
+      "notes": "Table checked at its boundaries: 10 units 11,000 euro; 30 units 23,000 euro; above 30 units 266 euro each up to 31,300 euro. Agrees with § 3 and with art. 28, 5° to 10°, of the amending decree. Non-triggering case: an individual owner applying for one house (§ 2 applies).",
+      "dependencyDigests": {
+        "lk-298b8d82-362f-45a8-a34f-593e7ed50005": "32ed35483e3e22ae84366079f8c95d960c7f9815a0f3045f1834ffc054866c9a",
+        "lk-357d499b-6a2b-4658-adf1-d8ff10577b39": "fffc48dfe5b60cd0db527b74e931e082d8b1098beeed74e8632ca72ad05b2ee0",
+        "lk-f10a29b6-c08b-4181-be61-1133674a9dc4": "1e15e4f70b9ce0f2d312e3f3b28cf04cec1c0717c8b48256bbdc802ca7ef0ecb"
+      },
+      "attestation": {
+        "propositionSha256": "48dce956653621c472b04de2252021ee4829b2eb537253549e3315d35470af5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to associations of co-owners; a construction company meets it only as client-side information.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8c96089d-39f0-42b0-bf1e-ef258b1efe61",
+      "inputSha256": "5e226bd0db0e51d06cd64525c297bc327aca1ff88a679dce425a5dd59df6f675",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "The record calls the reference installation UNKNOWN because no ministerial decision is archived. The Energy Order itself defines it: art. 1.1.1, § 2, 85° (p-1a55164cf8b94935d4cb9031): 'referentie-installatie : installatie voor elektriciteitsproductie of voor warmteproductie, die gebruikmaakt van de best beschikbare technologie die algemeen toepasbaar is'. The eligible costs are the difference with exactly this installation, so the comparator is a material part of the rule. Without it a reader can compare with any ordinary boiler, or conclude that the law gives no standard. Only the more detailed choice of the minister is unknown.",
+          "proposedCorrection": "Add a condition: the reference installation is an installation for producing electricity or heat that uses the best available technology that is generally applicable (art. 1.1.1, § 2, 85°, with quotation; the definition applies unless the minister settles the reference installation more precisely). Limit the UNKNOWN to the ministerial decision and to VEKA's rules on the document.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The third condition lists only the ministerial powers of art. 7.4.3, § 3. Two others bear on the same costs: art. 7.4.1, § 7, first paragraph (p-1fa2eb22347a7cbad616ec55), the minister can determine which investment costs are eligible, next to further conditions for residual-heat and district heating projects; and art. 7.4.3, § 1 (p-82e3301896981e59f3bd814a), rules on calculating the eligible costs and on which investment costs count. This matters most for district heating, where the eligible costs are otherwise simply 'the investment costs'.",
+          "proposedCorrection": "Name both powers in the condition, with quotations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e9"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Support covers only part of the installation or network when heat goes to buildings connected to the electricity grid on or after 1 January 2014 without an older permit, and never the parts on the sites of certain new large projects (art. 7.4.2, § 1, thirteenth to fifteenth paragraphs, p-3ec77b9b75785b49446d8701). Separate records exist, but this record on eligible costs does not refer to them.",
+          "proposedCorrection": "Add a reference to lk-1c27bd5c-f78d-4588-ac74-4ea523ac7fbe, lk-34c724f6-66a1-4aa6-a451-049a440eae67 and lk-ef44b931-5cfa-481d-8956-e46c73c4596e.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e7b55c3a718991135bcb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be174fea3a41d39f414581e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a546f225990619ec7dfc4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5249359ffcef154e143c9480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c192b00f7a0722c7352a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa2eb22347a7cbad616ec55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94673973ed917c2d0e3f242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5105748b837ec0c35e0b4976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82e3301896981e59f3bd814a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19944b368dc21bf0493f05d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45ed40b516554c3a2e3e9314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a55164cf8b94935d4cb9031",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Order and of the amending decree of 29 May 2026: only the archived Codex texts were read, so the start date of each sentence rests on publisher metadata.",
+        "Regulation (EU) No 651/2014 (General Block Exemption Regulation): not archived; the limits art. 7.4.1, § 1 refers to were not checked.",
+        "Ministerial decisions under arts. 7.4.1 and 7.4.3 (calls, reference installation, eligible costs, credit): none found in the archive.",
+        "Government decree of 19 April 2024 on ecology spending: not archived; which investments are excluded stays unknown, as the record says."
+      ],
+      "notes": "The seventh and eighth paragraphs themselves are rendered correctly, paragraph numbers included.",
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      }
+    },
+    {
+      "propositionId": "lk-90bc389e-44b3-42b4-9921-e5a64124c648",
+      "inputSha256": "e08ca9a68b1dba219c17ffae577f4222c76efc5b2e23161835a51f769f746b5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-257095f8f89b50aa71fae293",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e796e7e3b2226edc04ead38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc10b33a42377f59f0fe35b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede1708f396129b61b480efe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1171b0c34b101f9860b2e2f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50068338c23376f375225a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b6a6c288c0b76a5d937d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Order and of the amending decree of 29 May 2026: only the archived Codex texts were read, so the start date of each sentence rests on publisher metadata.",
+        "Ministerial decisions under art. 7.19.1 (credit, technical requirements, eligible costs, lowered amounts): none found in the archive."
+      ],
+      "notes": "Term, starting point, content of the form and attachments agree with § 4, first to third paragraphs. The term runs from putting into service, not from the invoice. Non-triggering case: the contractor that installs the connection has no filing duty.",
+      "dependencyDigests": {
+        "lk-298b8d82-362f-45a8-a34f-593e7ed50005": "32ed35483e3e22ae84366079f8c95d960c7f9815a0f3045f1834ffc054866c9a"
+      },
+      "attestation": {
+        "propositionSha256": "e08ca9a68b1dba219c17ffae577f4222c76efc5b2e23161835a51f769f746b5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the owner or association that applies; the contractor only supplies invoices.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c46d41c3-b369-4795-9d09-0be759b50d6d",
+      "inputSha256": "586cc0b449527ffb10687e0ecc6f915ad2b61c2dc4a00072c19b1b49d00ce581",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The eighth paragraph of the same § 1 (p-73e7b55c3a718991135bcb3c) is missing: 'Als de beschikbare kredieten worden aangepast, kan de minister het maximumbedrag herzien, na motivering en publicatie.' The seventh paragraph, just before it, uses 'dat maximumbedrag' for the maximum of EUR 1 or 2 million per project, so the power can concern exactly the figures of this record. The record presents the Flemish Government as the only one that can depart from the maximum, and does not say that whether the figures were revised is unknown. The two records on the heat network premium in this package (lk-357d499b-6a2b-4658-adf1-d8ff10577b39 and lk-7c34028a-f2d2-4839-8994-95ad21cbc302) state the same sentence of art. 7.19.1, § 4 as an exception and keep its meaning UNKNOWN; this record is silent.",
+          "proposedCorrection": "Add as an exception, with the quotation: if the available credits are adjusted, the minister may revise 'the maximum amount', with reasons and publication (eighth paragraph). Add as limitations that the text does not say whether this is the maximum per project or the maximum of the credit, and that no such decision was found in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The list of other limits leaves out art. 7.4.1, § 7: for use of residual heat within the establishment where it arises, support is limited to what is needed to reach the profitability required for obligatory measures of the energy policy agreement (third paragraph, p-e352485538108b0c28858893); and the minister can link the level of support for residual-heat and district heating projects to further conditions (first paragraph, p-1fa2eb22347a7cbad616ec55).",
+          "proposedCorrection": "Mention both limits in the limitation, or link a separate record.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5249359ffcef154e143c9480",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e7b55c3a718991135bcb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a546f225990619ec7dfc4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be174fea3a41d39f414581e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c192b00f7a0722c7352a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa2eb22347a7cbad616ec55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94673973ed917c2d0e3f242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5105748b837ec0c35e0b4976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82e3301896981e59f3bd814a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19944b368dc21bf0493f05d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45ed40b516554c3a2e3e9314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Order and of the amending decree of 29 May 2026: only the archived Codex texts were read, so the start date of each sentence rests on publisher metadata.",
+        "Regulation (EU) No 651/2014 (General Block Exemption Regulation): not archived; the limits art. 7.4.1, § 1 refers to were not checked.",
+        "Ministerial decisions under arts. 7.4.1 and 7.4.3 (calls, reference installation, eligible costs, credit): none found in the archive."
+      ],
+      "notes": "The sixth and seventh paragraphs, the amounts and the role of the Flemish Government (art. 7.4.3, § 2, second paragraph) are rendered correctly.",
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      }
+    },
+    {
+      "propositionId": "lk-c954a5ac-3910-45f4-8a9d-6c624eec61d5",
+      "inputSha256": "9315f1a5538da61723dc22b769a8b1e49208900950efc11b588f4403069234b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "The record says it is UNKNOWN which percentage applies to energy-efficient district cooling below 70 °C, because the first series names only 'stadsverwarming'. It leaves out the definition in the same Order, art. 1.1.1, § 2, 97°/0 (p-2ef28a7bf54b006eec38006f): 'Wanneer hier sprake is van \"stadsverwarming\", moet dit worden begrepen als stadsverwarmings- en/of stadskoelingssystemen, al naar gelang de netwerken samen of apart warmte of koude leveren'. If that applies to art. 7.4.3, § 3, fourth paragraph, cooling networks below 70 °C fall in the higher series (65%, 55%, 45%, 65%). Cooling networks nearly always run below 70 °C, so this decides the maximum for the whole category. There is a counter-argument: 'hier' may mean only the definition, and the fifth paragraph does write 'stadsverwarming of -koeling'.",
+          "proposedCorrection": "Quote art. 1.1.1, § 2, 97°/0 and state that on this definition district cooling below 70 °C falls under the first series. If the doubt is kept, state both readings and why, instead of saying only that the first series names heating. Adjust the second condition and the quantities accordingly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e10"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Energy Decree of 8 May 2009, art. 8.7.2, § 2 (p-ae08539b4afa946bf68373d8), sets maxima of 50% for small and medium-sized and 40% for large enterprises for support under title VIII, which the Government adapts to the European framework (third paragraph; art. 7.1.1 of the Order). The percentages of 65%, 55% and 45% are higher. The record does not mention this higher-ranking rule, while the records on the heat network premium in this package do.",
+          "proposedCorrection": "Add a limitation naming art. 8.7.2, § 2 of the Decree and art. 7.1.1 of the Order, and that their relation to these percentages was not worked out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The other limits named leave out the special limit for use of residual heat within the establishment where it arises (art. 7.4.1, § 7, third paragraph, p-e352485538108b0c28858893) and the minister's power to link the level of support for residual-heat and district heating projects to further conditions (first paragraph, p-1fa2eb22347a7cbad616ec55).",
+          "proposedCorrection": "Mention both, or link a separate record.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e7b55c3a718991135bcb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be174fea3a41d39f414581e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be4d17b64f0a546b7b653dfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a546f225990619ec7dfc4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5249359ffcef154e143c9480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c192b00f7a0722c7352a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa2eb22347a7cbad616ec55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94673973ed917c2d0e3f242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5105748b837ec0c35e0b4976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82e3301896981e59f3bd814a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19944b368dc21bf0493f05d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45ed40b516554c3a2e3e9314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1227713a1370f5d9372cfe3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adcc1c07d759bae56b9c51c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f160816f90d0a736ae0cac30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d66bafffb7190909ca0425c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae08539b4afa946bf68373d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ef28a7bf54b006eec38006f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the Order and of the amending decree of 29 May 2026: only the archived Codex texts were read, so the start date of each sentence rests on publisher metadata.",
+        "Regulation (EU) No 651/2014 (General Block Exemption Regulation): not archived; the limits art. 7.4.1, § 1 refers to were not checked.",
+        "Ministerial decisions under arts. 7.4.1 and 7.4.3 (calls, reference installation, eligible costs, credit): none found in the archive."
+      ],
+      "notes": "All eight percentages, the 70 °C boundary, the inclusion of other support and the paragraph numbers agree with the text.",
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968",
+        "lk-8c96089d-39f0-42b0-bf1e-ef258b1efe61": "5e226bd0db0e51d06cd64525c297bc327aca1ff88a679dce425a5dd59df6f675"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.1,
+      "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871"
+    }
+  ],
+  "notes": "No other review of these digests was opened. The limitations of four split records name the submission that led to the split and say that the replaced record joined several rules; that is a remark on the replaced record, not a conclusion on the text reviewed here."
+}
