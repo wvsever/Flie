@@ -1,0 +1,95 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T08:31:15Z",
+  "executorCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+  "requestCommit": "e1b18b875e24e68695294282a9e9c82d5a98018b",
+  "resourceUsage": {
+   "processCpuNanoseconds": 197840422,
+   "processPeakRssBytes": 1046556672,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 197840182,
+   "waitedChildCpuNanoseconds": 698855000,
+   "waitedChildPeakRssBytes": 1046556672
+  },
+  "runAttempt": "1",
+  "runId": "51545619371",
+  "startedAt": "2026-12-24T08:31:09Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-d8365ead-fd34-43a4-a210-6918f4817e2a",
+ "requestSha256": "c1ce1d42bc1634d077d1cf6704b501f2e14d759f4570919279ff6528a9f1635c",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-24T11:31:11Z",
+   "fence": 1701,
+   "members": [
+    {
+     "digest": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+     "id": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a"
+    }
+   ],
+   "packageId": "lp-db18285ed90ac8c6daacd156",
+   "role": "REVIEWER",
+   "session": "claude-20261224-rv279p",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e1",
+    "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+    "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "sourceId": "programme-act-2006-limosa"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e2",
+    "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+    "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "sourceId": "programme-act-2006-limosa"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e3",
+    "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+    "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "sourceId": "programme-act-2006-limosa"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e4",
+    "passageId": "p-cc5b7f2bbc1587a0ff64fce2",
+    "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "sourceId": "programme-act-2006-limosa"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e5",
+    "passageId": "p-156fcbfeca561e666804f27b",
+    "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "sourceId": "programme-act-2006-limosa"
+   }
+  ],
+  "fence": 1701,
+  "leaseUsable": true,
+  "preparedReview": {
+   "baseCommit": "23f7005f08fe81734bb9f8f652bdb255dcb3c611",
+   "bundleSha256": "267d4be24e4eb73870014f49a2b7ed64fbd4fd4922f127056529e0bd4ac97bae",
+   "packageId": "lp-db18285ed90ac8c6daacd156",
+   "requestId": "fr-96e3dcea-ac6a-4ca7-9adb-dec376e384de",
+   "states": [
+    "INDEPENDENCE_BLOCKED",
+    "CONTEXT_INCOMPLETE"
+   ]
+  },
+  "replayed": false,
+  "revision": 3027
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-rv279p",
+ "status": "OK"
+}
