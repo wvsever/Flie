@@ -871,10 +871,10 @@ export class QuotationPage implements OnInit {
       this.dirty.set(false);
     } catch (error: unknown) {
       this.fail(error);
-    } finally {
-      this.busy.set(false);
     }
+    // The buttons wait for the new version number; the old one would be refused as stale.
     await this.load();
+    this.busy.set(false);
     restore();
   }
 

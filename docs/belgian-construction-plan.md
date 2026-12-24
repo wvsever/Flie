@@ -114,6 +114,28 @@ BC64 to BC78 were added on 24 December 2026 from the [analysis of the open items
 - Qualification: use synthetic boundary cases, mock outages, lost response, retries, duplicates, amendments, rejected/unknown official status and current simulation contract. Require separate human approval for production credentials, charges, deployment and real submissions.
 - Pilot: measure office time, duplicate typing, payroll discrepancy rate, acknowledgement reconciliation, days from completion to invoice, project margin forecast error and setup/recovery time. Validate with real operators outside the public repository; no invented results.
 
+## Second reading of 24 December 2026: BC79 to BC93
+
+BC79 to BC93 were added on 24 December 2026 at the project owner's request, from a [second reading of the saved texts and propositions](legal-analysis-2026-12-24.md). Each is *proposed — awaiting owner acceptance* ([owner checklist](owner-decisions.md), item 201). Nothing in them is built or validated by a specialist, and each needs its own ADR first. Like every BC ticket, they advise and never block.
+
+| Ticket | Priority | Scope | Depends on |
+|---|---|---|---|
+| <a id="ticket-bc79"></a>[BC79](belgian-construction/bc79.md) | P1 | Work ordered at a customer's home: the signed request to start within the 14 days | BC24, B1, F1, BC11 |
+| <a id="ticket-bc80"></a>[BC80](belgian-construction/bc80.md) | P1 | Toilets, washing place, canteen and a first-aider on each site | F1, BC2, BC8, BC11, BC23 |
+| <a id="ticket-bc81"></a>[BC81](belgian-construction/bc81.md) | P2 | The advance on a public contract: is it due, how much, and when it is taken back | BC25, BC58, BC66 |
+| <a id="ticket-bc82"></a>[BC82](belgian-construction/bc82.md) | P2 | A bailiff or the tax office claims money you owe to a subcontractor or worker | BC3, BC34, BC53, BC70 |
+| <a id="ticket-bc83"></a>[BC83](belgian-construction/bc83.md) | P2 | A customer who pays with a renovation loan: do not sign, invoice or start too early | B1, B3, BC17, BC24, BC69 |
+| <a id="ticket-bc84"></a>[BC84](belgian-construction/bc84.md) | P2 | Pollution on site: a fuel or oil spill, or bad soil found while digging | BC13, BC27, BC39, BC52, BC73 |
+| <a id="ticket-bc85"></a>[BC85](belgian-construction/bc85.md) | P2 | A self-employed person in your crew: the nine points on one sheet | BC4, BC26, BC36, BC72 |
+| <a id="ticket-bc86"></a>[BC86](belgian-construction/bc86.md) | P2 | A subcontractor or supplier who does not deliver: formal notice, term and replacement | BC4, BC13, BC19, BC64, BC70 |
+| <a id="ticket-bc87"></a>[BC87](belgian-construction/bc87.md) | P2 | Road signs around our work: who answers, the round and the training proof | BC7, BC8, BC16 |
+| <a id="ticket-bc88"></a>[BC88](belgian-construction/bc88.md) | P2 | Pumping groundwater during works in Flanders: meter readings, consent and the yearly return | BC6, BC16, BC39 |
+| <a id="ticket-bc89"></a>[BC89](belgian-construction/bc89.md) | P2 | Flexi-job workers: who may do what, the papers, and a start and stop for every shift | I2, T3, BC8, BC11, BC29, BC55 |
+| <a id="ticket-bc90"></a>[BC90](belgian-construction/bc90.md) | P2 | Student workers: contract before the first hour, hours used, and Saturdays | I2, BC8, BC11, BC42, BC75 |
+| <a id="ticket-bc91"></a>[BC91](belgian-construction/bc91.md) | P2 | A worker's written request that needs an answer by a certain day | E2, I2, BC53, BC55 |
+| <a id="ticket-bc92"></a>[BC92](belgian-construction/bc92.md) | P3 | After an inspection or a stop order: what was asked, by when, and what was sent | BC6, BC7, BC37, BC46 |
+| <a id="ticket-bc93"></a>[BC93](belgian-construction/bc93.md) | P3 | The customer stops the job: what was done, bought and lost, on one sheet | B1, B3, F1, BC13 |
+
 ## Cross-cutting user experience
 
 The worker's Today screen remains simple and unrestricted for internal time. Show only relevant next actions; permit a manual site selection or unknown-site start and shared-device workflows. Official actor and timing restrictions apply only to statutory actions. Office screens show obligations, evidence status and deadlines, not blanket compliance badges. Provide NL/FR/EN first; consider PL/RO/PT/UK language support after pilot demand and native review. Offer an official link/manual evidence path before every costly or unavailable integration.

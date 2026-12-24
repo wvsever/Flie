@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-28e6d5cd640fbfa1b2dc853e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-fr23"
+  },
+  "baseCommit": "4df862de4c3eb383058526999d55a375ffe99871",
+  "startedAt": "2026-12-24T10:33:26Z",
+  "completedAt": "2026-12-24T10:40:14Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    }
+  ],
+  "assigned": [
+    "lk-84bb2b43-8a0a-4cf7-818e-4a7710a25eff",
+    "lk-86118026-be00-4f5c-b5fe-2d62fa3e0124",
+    "lk-914731de-193e-43b1-b7b5-0dda2bf939b6",
+    "lk-a5cefa40-6d42-4e50-9090-f56a16ff6de3",
+    "lk-c7ec9fa3-ae1d-4082-a4e1-203e6d18f664",
+    "lk-e74c82d6-0f59-4978-b6cf-7b469e8f273f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-84bb2b43-8a0a-4cf7-818e-4a7710a25eff",
+      "inputSha256": "9d2cde63d4b0c70fc22b19825864c9595c8325f057618a4d7c6e1225d5257a7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c225be03d98bc1d8ca269c97",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5f9370646e214243d6391c9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c712191755965761352ffb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c55b435e55e9b3072164e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-750a400ee87af92494dc31b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94673973ed917c2d0e3f242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5105748b837ec0c35e0b4976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      },
+      "unreadSources": [
+        "General Block Exemption Regulation (EU) No 651/2014: not read; general aid conditions, bounded in the record.",
+        "Flemish Government decree of 2 July 2021 and other earlier amending decrees with their transition rules: not archived; rules for older applications stay unknown, bounded in the record.",
+        "Ministerial call decisions and implementing rules: not archived; bounded in the record.",
+        "VLAREM emission provisions: not read; they do not change the condition stated."
+      ],
+      "attestation": {
+        "propositionSha256": "9d2cde63d4b0c70fc22b19825864c9595c8325f057618a4d7c6e1225d5257a7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish support condition for biomass or biogas heat installations above 300 kWth up to 1 MWth; relevant to a construction company only as applicant, or as supplier of the installation.",
+        "blind": true
+      },
+      "notes": "Negative scenarios checked: 300 kWth exactly, above 1 MWth, pellet-only installation. The two filter values are alternatives, as stated. Agrees with the three sibling conditions and lk-617c5a95."
+    },
+    {
+      "propositionId": "lk-86118026-be00-4f5c-b5fe-2d62fa3e0124",
+      "inputSha256": "3a077e67ac1505f7db0dd6c38e5a49fcaa58d3efafc3786f603c9975f4b9255c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "evidenceIds": ["e13"],
+          "explanation": "The former last sentence of art. 7.4.4, § 1, first paragraph (quoted in e13) required the report within the period of art. 7.4.3, § 4, first paragraph, 3° \"of tweede lid\". The record says only \"within the period of art. 7.4.3, § 4\". The omitted words matter: they treat the second paragraph (commissioning late with a 1% reduction, up to three years) as a period within which a report was still in time. That is a textual indication for Reading 1 in the unresolved conflict with the fifth paragraph. It does not settle the conflict.",
+          "proposedCorrection": "Write \"within the period of art. 7.4.3, § 4, first paragraph, 3°, or second paragraph\" and mention the indication for Reading 1 in the UNRESOLVED limitation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5c192b00f7a0722c7352a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b3a15a4c0eb356821fd8325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b84e4f5c4fbadaae6da50210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5249359ffcef154e143c9480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be174fea3a41d39f414581e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a180f9bb0d2590403c6fe85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-722b347ab2bea0755faa7ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f66248d80e4ba9221b6ed8b2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b2c7b3ba44feb0ea47af2905",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5024d1978117cef6496a2636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c34c1107deda2d4019298fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad60fa24fe1ff63d95981000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-840a013da7475d6742e9f7e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219aadcb147b3ad7a79603f3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-45ed40b516554c3a2e3e9314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4b2e41040c208f05563fbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3c1805fb2d0df881a3e843",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-faad51b57a93a507cd2ba5de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8fa46e88e50ae4cc899614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e46d85a83b4ace4eeb5d48",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-73e7b55c3a718991135bcb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a546f225990619ec7dfc4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f5d12cb0ebcc567d76c57fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 69: no special commencement date for arts. 22 to 25."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      },
+      "unreadSources": [
+        "General Block Exemption Regulation (EU) No 651/2014: not read; general aid conditions, bounded in the record.",
+        "Flemish Government decree of 2 July 2021 and other earlier amending decrees with their transition rules: not archived; rules for older applications stay unknown, bounded in the record.",
+        "Ministerial call decisions and implementing rules: not archived; bounded in the record."
+      ],
+      "attestation": {
+        "propositionSha256": "3a077e67ac1505f7db0dd6c38e5a49fcaa58d3efafc3786f603c9975f4b9255c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish support deadline for the beneficiary; it drives the construction schedule but is not addressed to the contractor.",
+        "blind": false
+      },
+      "notes": "Checked every period, the filing boundary of 1 September 2022, the extension, the suspension, the 2020 rule, arts. 25, 52, 67 and 69 of the decree of 29 May 2026, and the milestone siblings. The conflict between the second and fifth paragraphs is real on the wording and is correctly left open. blind is false: a limitation dated 2026-12-24 describes what the previous correction changed and so hints at an earlier finding. No review was opened."
+    },
+    {
+      "propositionId": "lk-914731de-193e-43b1-b7b5-0dda2bf939b6",
+      "inputSha256": "8a64519da430553d1fd3f52980289b598e8caf3a0c69a45c6d089eabea83c3ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1", "e5"],
+          "explanation": "For residual-heat projects inside the company that generates the heat (art. 7.4.1, § 7, second paragraph, 2°, b), art. 7.4.1, § 7, third paragraph sets a further cap: support is limited to what is needed, on the advice of the verification office, to reach the profitability required for mandatory measures under the energy policy agreement. The record covers residual heat and does not mention it. The 13% rule stays correct as an upper limit, so this is not material to the rule stated.",
+          "proposedCorrection": "Add a limitation that names the additional cap of art. 7.4.1, § 7, third paragraph (p-e352485538108b0c28858893).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-823a18fb0d679ca8dc5f31d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e2d402d274e5979eb0a85e5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0453c8badb3350bb91544bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e46d85a83b4ace4eeb5d48",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-73e7b55c3a718991135bcb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a546f225990619ec7dfc4e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      },
+      "unreadSources": [
+        "General Block Exemption Regulation (EU) No 651/2014: not read; general aid conditions, bounded in the record.",
+        "Flemish Government decree of 2 July 2021 and other earlier amending decrees with their transition rules: not archived; rules for older applications stay unknown, bounded in the record.",
+        "Ministerial call decisions and implementing rules: not archived; bounded in the record."
+      ],
+      "attestation": {
+        "propositionSha256": "8a64519da430553d1fd3f52980289b598e8caf3a0c69a45c6d089eabea83c3ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish support condition for the applicant; not addressed to the contractor as such.",
+        "blind": true
+      },
+      "notes": "Boundaries checked: equal to 13% is excluded; after support the rate may equal but not exceed 13%. Art. 6.5.5 has no later archived version and is not amended by the decree of 29 May 2026."
+    },
+    {
+      "propositionId": "lk-a5cefa40-6d42-4e50-9090-f56a16ff6de3",
+      "inputSha256": "2f32e9944dd854b900ab2fd703beff7605bc377ff8b117b9300891d0c60f8146",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 7.4.2, § 1, ninth paragraph says support is granted only if (alleen ... als) all four conditions are met. This is a funding condition, not a free-standing duty. The record has kind \"obligation\" and says this only through the word \"supported\" or the limitations; no condition states the consequence. For a condition that is met only at commissioning, after the decision in principle, the consequence is recovery within ten years after commissioning if the conditions of the Order are not met (art. 7.4.4, § 4, first paragraph, 8°), which is not mentioned.",
+          "proposedCorrection": "Add a condition: support is granted only if this and the other three conditions of the ninth paragraph are met; without support there is no duty under this article.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c225be03d98bc1d8ca269c97",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5f9370646e214243d6391c9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c712191755965761352ffb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c55b435e55e9b3072164e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8fa46e88e50ae4cc899614",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Recovery rules of art. 7.4.4, § 4."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      },
+      "unreadSources": [
+        "General Block Exemption Regulation (EU) No 651/2014: not read; general aid conditions, bounded in the record.",
+        "Flemish Government decree of 2 July 2021 and other earlier amending decrees with their transition rules: not archived; rules for older applications stay unknown, bounded in the record.",
+        "Ministerial call decisions and implementing rules: not archived; bounded in the record."
+      ],
+      "attestation": {
+        "propositionSha256": "2f32e9944dd854b900ab2fd703beff7605bc377ff8b117b9300891d0c60f8146",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish support condition on the manager of the installation; not addressed to the contractor as such.",
+        "blind": true
+      },
+      "notes": "Definition of the manager, all five topics and the VEKA and minister powers match the text."
+    },
+    {
+      "propositionId": "lk-c7ec9fa3-ae1d-4082-a4e1-203e6d18f664",
+      "inputSha256": "45b3682f6b67f21e4695157c3ff5745b98d95026879bb73fe87fcd838e941706",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 7.4.2, § 1, ninth paragraph says support is granted only if (alleen ... als) all four conditions are met. This is a funding condition, not a free-standing duty. The record has kind \"obligation\" and says this only through the word \"supported\" or the limitations; no condition states the consequence.",
+          "proposedCorrection": "Add a condition: support is granted only if this and the other three conditions of the ninth paragraph are met; without support there is no duty under this article.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c225be03d98bc1d8ca269c97",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5f9370646e214243d6391c9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c712191755965761352ffb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c55b435e55e9b3072164e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-750a400ee87af92494dc31b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94673973ed917c2d0e3f242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5105748b837ec0c35e0b4976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      },
+      "unreadSources": [
+        "General Block Exemption Regulation (EU) No 651/2014: not read; general aid conditions, bounded in the record.",
+        "Flemish Government decree of 2 July 2021 and other earlier amending decrees with their transition rules: not archived; rules for older applications stay unknown, bounded in the record.",
+        "Ministerial call decisions and implementing rules: not archived; bounded in the record."
+      ],
+      "attestation": {
+        "propositionSha256": "45b3682f6b67f21e4695157c3ff5745b98d95026879bb73fe87fcd838e941706",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish support condition for the applicant; relevant to a construction company as applicant or as author of the study.",
+        "blind": true
+      },
+      "notes": "All five study elements (a) to (e) and both power bounds match the text. Item b) of the law refers to \"punt 1°\" where a) must be meant; the record reads it that way, correctly."
+    },
+    {
+      "propositionId": "lk-e74c82d6-0f59-4978-b6cf-7b469e8f273f",
+      "inputSha256": "f1ad69c315c8919cdaf7ae05d44536697724109f3ed09faf207c093d8ed1c5ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 7.4.2, § 1, ninth paragraph says support is granted only if (alleen ... als) all four conditions are met. This is a funding condition, not a free-standing duty. The record has kind \"obligation\" and says this only through the word \"supported\" or the limitations; no condition states the consequence. For a condition that is met only at commissioning, after the decision in principle, the consequence is recovery within ten years after commissioning if the conditions of the Order are not met (art. 7.4.4, § 4, first paragraph, 8°), which is not mentioned.",
+          "proposedCorrection": "Add a condition: support is granted only if this and the other three conditions of the ninth paragraph are met; without support there is no duty under this article.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e352485538108b0c28858893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86b66519a4d519202425f827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ec77b9b75785b49446d8701",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c225be03d98bc1d8ca269c97",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5f9370646e214243d6391c9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c712191755965761352ffb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c55b435e55e9b3072164e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b84e4f5c4fbadaae6da50210",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad60fa24fe1ff63d95981000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-840a013da7475d6742e9f7e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8fa46e88e50ae4cc899614",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Recovery rules of art. 7.4.4, § 4."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-617c5a95-e480-4251-a691-d0cf1f90ff75": "6ec5342e881f73cb5236fb491946a04667c58c0cecbba387576003927ac55968"
+      },
+      "unreadSources": [
+        "General Block Exemption Regulation (EU) No 651/2014: not read; general aid conditions, bounded in the record.",
+        "Flemish Government decree of 2 July 2021 and other earlier amending decrees with their transition rules: not archived; rules for older applications stay unknown, bounded in the record.",
+        "Ministerial call decisions and implementing rules: not archived; bounded in the record.",
+        "VLAREM emission provisions: not read; they do not change the condition stated."
+      ],
+      "attestation": {
+        "propositionSha256": "f1ad69c315c8919cdaf7ae05d44536697724109f3ed09faf207c093d8ed1c5ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish support condition for the applicant; relevant to planning of commissioning.",
+        "blind": true
+      },
+      "notes": "The four substances, the recognised laboratory, the thirty days and the transitional caveat of art. 67 match the text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4df862de4c3eb383058526999d55a375ffe99871",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ]
+}
