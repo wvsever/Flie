@@ -137,3 +137,4 @@
 | [EV-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6](evidence/ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6.md#ev-687b0ead-f8a5-4505-bfa0-4a89cbf8cdd6) | Letters still to send and a claim's expected payment (BC43, BC81) |
 | [EV-0af76921-9351-438d-8ba9-ef48bc38666e](evidence/ev-0af76921-9351-438d-8ba9-ef48bc38666e.md#ev-0af76921-9351-438d-8ba9-ef48bc38666e) | Reminders for open paperwork (BC52, BC56, BC63, BC86) |
 | [EV-25e511ff-737e-4410-8156-34159c6ad825](evidence/ev-25e511ff-737e-4410-8156-34159c6ad825.md#ev-25e511ff-737e-4410-8156-34159c6ad825) | VAT rates for special buildings, the suggestion on quotations, and deposits without an invoice (BC10, BC83) |
+| [EV-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156](evidence/ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156.md#ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156) | Interest on late payment, bank files and payment files (BC66, BC68, BC70) |

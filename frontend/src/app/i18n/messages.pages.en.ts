@@ -9044,7 +9044,7 @@ export const pagesEn = {
   'choices.customerPayments.what':
     'Per issued invoice, the day and amount of each payment, the reminders, the kind of customer and whether the customer disputes it. A private customer’s payments are personal data. They are kept as long as payments to subcontractors. Switching it off hides everything and deletes nothing.',
   'choices.customerPayments.law':
-    'After a first reminder, which is free, a consumer has at least fourteen calendar days before any costs may be asked (art. XIX.2, Economic Law Code). Flie shows that term and never adds interest or costs. A specialist has not reviewed this.',
+    'After a first reminder, which is free, a consumer has at least fourteen calendar days before any costs may be asked (art. XIX.2, Economic Law Code). Flie shows that term and works out interest and costs only when you ask. A specialist has not reviewed this.',
   'choices.customerPayments.link': 'Open paid and late invoices',
   'choices.bankruptcy.title': 'Files for a bankruptcy',
   'choices.bankruptcy.question':
@@ -9074,7 +9074,7 @@ export const pagesEn = {
   'customerPayments.off':
     'This company does not follow customers’ payments in Flie. An administrator can switch it on under',
   'customerPayments.never':
-    'You record what came in yourself. Flie reads no bank account, sends no reminder and adds no interest or costs.',
+    'You record what happened yourself, or confirm it from a bank file. Flie reads no bank account and sends no reminder. It works out interest and costs only when you ask.',
   'customerPayments.truncated': 'Only the newest 1,000 invoices are shown.',
   'customerPayments.group.late-more': 'More than 60 days late',
   'customerPayments.group.late-60': '31 to 60 days late',
@@ -9218,7 +9218,7 @@ export const pagesEn = {
   'toPay.title': 'Supplier invoices to pay',
   'toPay.hint': 'What is still to pay, by due day, with the latest check beside it.',
   'toPay.never':
-    'Flie pays nothing, prepares no transfer and never says that a payment may be made. Pay at your bank and record here which invoice you paid.',
+    'Flie pays nothing and never says that a payment may be made. It can make a file with transfers that you sign at your bank. Record here which invoice you paid.',
   'toPay.group.overdue': 'Overdue',
   'toPay.group.week': 'This week',
   'toPay.group.later': 'Later',
@@ -9260,6 +9260,151 @@ export const pagesEn = {
   'toPay.error.already-settled': 'Somebody else linked this meanwhile. Reload the page.',
   'toPay.error.other-company': 'That belongs to another company.',
   'toPay.error.future': 'The day cannot be after today.',
+  'interest.missing.commercial':
+    'Flie does not know the rate for late payment between businesses from {day} yet. Type the official rate; everyone in the company then uses it.',
+  'interest.missing.legal':
+    'Flie does not know the legal rate of interest from {day} yet. Type the official rate; everyone in the company then uses it.',
+  'interest.official': 'Look it up at FPS Finance',
+  'interest.rate': 'Rate from {day}, in % a year',
+  'interest.save': 'Save the rate',
+  'interest.failed': 'That did not work. Try again.',
+  'lateClaim.title': 'Interest and costs',
+  'lateClaim.open': 'Work out interest and costs',
+  'lateClaim.lastDay': 'Last day to pay',
+  'lateClaim.lastDayHint':
+    'This invoice has no due day. Without an agreement a business or public authority pays within 30 days of receiving the invoice, or of the work if that came later. Flie does not keep this day.',
+  'lateClaim.rate': 'Interest in your terms, in % a year (optional)',
+  'lateClaim.rateHint.business': 'Leave it empty to use the official rate.',
+  'lateClaim.rateHint.consumer':
+    'A private person owes only what your terms say, up to the official rate between businesses.',
+  'lateClaim.compensation': 'Fixed compensation in your terms, in euro (optional)',
+  'lateClaim.compensationHint':
+    'Up to €20 for an open amount up to €150; €30 plus 10% of the part from €150 to €500; €65 plus 5% of the part above €500, and never more than €2,000. Flie lowers what is above that.',
+  'lateClaim.fromReminder':
+    'Our company is an SME and lets interest run from the day after the reminder',
+  'lateClaim.wrong': 'Type an amount or a percentage, for example 100 or 8.5.',
+  'lateClaim.failed': 'The rates could not be loaded. Reload the page.',
+  'lateClaim.line': 'Interest at {rate}% on {amount}, {from} to {until} ({days} days)',
+  'lateClaim.line.one': 'Interest at {rate}% on {amount}, {from} (1 day)',
+  'lateClaim.costs.business': 'Fixed amount for recovery costs',
+  'lateClaim.costs.consumer': 'Fixed compensation in our terms',
+  'lateClaim.total': '{extra} on top, {total} in all today',
+  'lateClaim.rateLowered':
+    'The interest in your terms is above the most allowed for a private person. Flie used the official rate.',
+  'lateClaim.costsLowered':
+    'The compensation in your terms is above the most allowed for this amount. Flie used the maximum.',
+  'lateClaim.check.business':
+    'Check first that you did what the contract asks and that the customer has no valid reason for the delay. Compensation in your terms and higher costs, such as a lawyer’s, are not counted here.',
+  'lateClaim.check.consumer':
+    'You may ask this only if your terms say it, if they give the customer a similar right against you, and if the first reminder was complete. In doubt, ask your adviser.',
+  'lateClaim.check.authority':
+    'For public works the time to check your statement comes before the time to pay, so the last day to pay can be later than on the invoice.',
+  'lateClaim.counted':
+    'Simple interest, 365 days a year, from the day after the last day to pay. The day of a payment still counts. Payments lower the invoice first; money held back and credit notes bear no interest. The invoice itself does not change and Flie keeps nothing of this.',
+  'lateClaim.source':
+    'Act of 2 August 2002, arts. 5 and 6; Economic Law Code, arts. XIX.2 and XIX.4; rates published by FPS Finance. An AI reading of the official texts; no lawyer checked it.',
+  'lateClaim.state.unknown-customer':
+    'Choose above what kind of customer this is. The rules differ, so Flie works nothing out yet.',
+  'lateClaim.state.disputed': 'The customer disputes this invoice. Settle that first.',
+  'lateClaim.state.no-day': 'Type the last day to pay.',
+  'lateClaim.state.not-late':
+    'Nothing was paid late, so there is no interest and there are no costs.',
+  'lateClaim.state.no-reminder':
+    'Send a first, free reminder after the due day and record it above. Only after its term may you ask a private person for interest or costs.',
+  'lateClaim.state.term-runs':
+    'The term of the first reminder runs up to and including {day}. Until then you may ask no interest and no costs.',
+  'lateClaim.state.no-terms':
+    'Type what your terms ask for late payment. If they say nothing about it, ask your adviser what you can claim.',
+  'lateClaim.letter': 'Text of the letter',
+  'lateClaim.doc.subject': 'Late payment of invoice {number}',
+  'lateClaim.doc.open': 'Invoice {number} was payable by {day}. {amount} is still open.',
+  'lateClaim.doc.late': 'Invoice {number} was payable by {day}. It was paid after that day.',
+  'lateClaim.doc.reminded': 'We sent you a first reminder on {day}, and its term has ended.',
+  'lateClaim.doc.basis.business':
+    'We therefore ask for interest and a fixed amount for recovery costs (Act of 2 August 2002, arts. 5 and 6).',
+  'lateClaim.doc.basis.consumer':
+    'We therefore ask for what our terms provide for late payment, within the limits of art. XIX.4 of the Economic Law Code.',
+  'lateClaim.doc.total': 'To pay on {day}: {amount}',
+  'lateClaim.doc.runs': 'Interest goes on until the day you pay.',
+  'held.interest': '{amount} interest at {rate}%, {from} to {until}',
+  'held.doc.interest':
+    'The fifteen days are over. Up to and including {day} we are also owed {amount} of interest at the legal rate, and it goes on until the release.',
+  'bankFile.title': 'Payments from a bank file',
+  'bankFile.hint':
+    'Open the statement file of your bank and see which invoice each payment is for.',
+  'bankFile.choose': 'Statement file of your bank',
+  'bankFile.chooseHint':
+    'A CODA file or a camt.053 file (XML). Your online banking can make one, or ask your bank.',
+  'bankFile.private':
+    'The file stays on this device and is gone when you leave the page. Flie shows no account numbers and keeps none. Only a payment you record is stored, with its day and amount.',
+  'bankFile.payments': 'Money that came in',
+  'bankFile.found': 'Payments in the file: {count}. Fully recorded: {done}.',
+  'bankFile.skipped':
+    'Left out, because the bank had not booked them yet or turned a payment back: {count}.',
+  'bankFile.none': 'No money came in according to this file.',
+  'bankFile.noName': 'no name',
+  'bankFile.noText': 'No message',
+  'bankFile.invoice': 'For invoice',
+  'bankFile.pick': 'Not for an invoice, or choose one',
+  'bankFile.option': '{number} · {name} · {amount} open',
+  'bankFile.match.number': 'The message names this invoice.',
+  'bankFile.match.amount-and-name': 'Same amount and same name. Check it.',
+  'bankFile.match.amount': 'Only the amount is the same. Check it.',
+  'bankFile.match.name': 'Only the name is the same. Check it.',
+  'bankFile.amount': 'Amount for this invoice, in euro',
+  'bankFile.rest': '{amount} of this payment is not recorded yet.',
+  'bankFile.record': 'Record',
+  'bankFile.recordNamed': 'Record the payment {payment}',
+  'bankFile.recorded': '{amount} recorded on {number}',
+  'bankFile.typed': 'Somebody may have typed this payment already: see {number}.',
+  'bankFile.reused': 'Somebody recorded this payment meanwhile. The list is up to date again.',
+  'bankFile.problem.not-a-statement':
+    'This is not a CODA or camt.053 file. Ask your bank for one of these.',
+  'bankFile.problem.damaged':
+    'The file is not complete or its totals are wrong. Download it again from your bank.',
+  'bankFile.problem.not-euro': 'The account in this file is not in euro.',
+  'bankFile.problem.too-large': 'The file is larger than 10 MB. Download a shorter period.',
+  'paymentFile.title': 'Payment file for the bank',
+  'paymentFile.hint': 'Tick the invoices you want to pay and make one file with all the transfers.',
+  'paymentFile.never':
+    'Flie pays nothing and sends nothing. You upload the file at your bank, check it there and sign it. Flie does not say that a payment may be made.',
+  'paymentFile.from': 'Paid from',
+  'paymentFile.payerName': 'Name of your account',
+  'paymentFile.payerIban': 'Your account number (IBAN)',
+  'paymentFile.payOn': 'Pay on',
+  'paymentFile.invoices': 'Invoices',
+  'paymentFile.read': 'Read account numbers from the suppliers’ invoice files',
+  'paymentFile.readHint':
+    'The XML files you received, for example through Peppol. They stay on this device. You can also type the numbers.',
+  'paymentFile.readDone': 'Account numbers read from {found} of {count} files.',
+  'paymentFile.fraud':
+    'Flie keeps no account numbers. Is a number new or different from before? Call the supplier on a number you already know. Fraudsters send invoices with their own account.',
+  'paymentFile.iban': 'Account number of the supplier (IBAN)',
+  'paymentFile.amount': 'Amount in euro',
+  'paymentFile.withhold':
+    'The last check reported a duty to withhold. Type only what goes to the supplier; you pay the rest to RSZ or tax yourself.',
+  'paymentFile.message': 'Message',
+  'paymentFile.messageHint':
+    'A structured reference such as +++090/9337/55493+++, or the number of the invoice.',
+  'paymentFile.problem.name': 'The supplier has no name the bank can read.',
+  'paymentFile.problem.iban': 'This account number is not complete or not right.',
+  'paymentFile.problem.amount': 'Type an amount above zero and no more than is open.',
+  'paymentFile.problem.message':
+    'Type a message. A structured reference has to be exactly as on the invoice.',
+  'paymentFile.none': 'No supplier invoices to pay.',
+  'paymentFile.total': 'Invoices: {count}, {amount} in all',
+  'paymentFile.make': 'Make the file',
+  'paymentFile.after':
+    'The file goes to your downloads and holds account numbers: delete it once the bank has it. When the bank has paid, record the payment as usual. The invoices stay open until then.',
+  'paymentFile.made': 'File made with {count} transfers. Upload it at your bank and sign it there.',
+  'paymentFile.failed': 'The file was not made. Check your connection and try again.',
+  'paymentFile.filed': 'Already in a payment file for {day}: {amount}',
+  'paymentFile.forget': 'That file was not used',
+  'paymentFile.confirmForget':
+    'Did nobody give this file to the bank? Flie then forgets it for all invoices in it.',
+  'paymentFile.forgotten': 'Forgotten. The invoices can go into a new file.',
+  'paymentFile.confirmTwice':
+    'Already in an earlier file: {numbers}. If the bank has that file, you pay twice. Make a new file anyway?',
   'bankruptcy.title': 'Bankruptcy of a customer or subcontractor',
   'bankruptcy.hint': 'What is still owed and the last day to enter your claim.',
   'bankruptcy.off':
@@ -9577,7 +9722,7 @@ export const pagesEn = {
   'held.left': 'Still held: {left} of {total}',
   'held.canAsk': 'You can ask for {amount} ({part}, recorded on {date}).',
   'held.breyneHint':
-    'Royal decree of 21 October 1971, art. 3: the buyer releases each half within fifteen days of the request. After that, interest is due; Flie does not work it out. Not checked by a specialist.',
+    'Royal decree of 21 October 1971, art. 3: the buyer releases each half within fifteen days of the request. After that, interest is due; the legal rate counts, and Flie shows it below each late request. Not checked by a specialist.',
   'held.releases': 'Requests to release',
   'held.releases.none': 'No request recorded.',
   'held.part': 'For',

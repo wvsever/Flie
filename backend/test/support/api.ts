@@ -42,6 +42,8 @@ export async function resetDatabase(): Promise<void> {
       'hazardous_product_sites',
       'hazardous_products',
       'supplier_invoice_settlements',
+      'supplier_payment_file_lines',
+      'interest_rates',
       'supplier_invoices',
       'shortcomings',
       'renovation_loans',

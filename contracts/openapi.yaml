@@ -13320,7 +13320,8 @@ paths:
       summary: Supplier invoices with what is still open, and what settled them (administrators, BC70, ADR 0135).
       description: >-
         openCents is what an invoice still asks, or what a credit note still has to set off. payments are recorded payments with
-        an amount no invoice is linked to yet. Flie pays nothing and prepares no transfer.
+        an amount no invoice is linked to yet. filed says which
+        invoices went into a payment file made in the browser; Flie pays nothing and does not know whether the bank did.
       responses:
         '200':
           description: The documents, the links and the payments without one.
@@ -13328,7 +13329,7 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [documents, settlements, payments, truncated]
+                required: [documents, settlements, payments, filed, truncated]
                 properties:
                   documents:
                     { type: array, items: { $ref: '#/components/schemas/PayableDocument' } }
@@ -13339,6 +13340,8 @@ paths:
                     }
                   payments:
                     { type: array, items: { $ref: '#/components/schemas/UnlinkedSupplierPayment' } }
+                  filed:
+                    { type: array, items: { $ref: '#/components/schemas/FiledSupplierInvoice' } }
                   truncated: { type: boolean }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
@@ -13401,6 +13404,92 @@ paths:
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
+  /supplier-payment-files:
+    post:
+      operationId: recordSupplierPaymentFile
+      summary: Remember which invoices went into a payment file for the bank (administrators, BC70, ADR 0179).
+      description: >-
+        The browser makes the file itself; its account numbers and names are never sent. 422 over-invoice when an amount is more
+        than the invoice still has. The browser chooses the id; the same id and lines again answers 200, other lines 409
+        mutation-reused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, payOn, lines]
+              properties:
+                id: { type: string, format: uuid }
+                payOn: { type: string, format: date }
+                lines:
+                  type: array
+                  minItems: 1
+                  maxItems: 200
+                  items:
+                    type: object
+                    required: [invoiceId, amountCents]
+                    properties:
+                      invoiceId: { type: string, format: uuid }
+                      amountCents: { type: integer, minimum: 1 }
+      responses:
+        '200': { description: A replay of what is stored. }
+        '201': { description: Remembered. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /supplier-payment-files/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: forgetSupplierPaymentFile
+      summary: Forget a payment file that nobody gave to the bank (administrators).
+      responses:
+        '200': { description: Forgotten; the invoices stay. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /interest-rates:
+    get:
+      operationId: listInterestRates
+      summary: Official rates of interest on a late payment that the office typed (administrators, ADR 0177).
+      description: >-
+        Only periods the installed version does not know. The browser holds the published rates and works out the interest.
+      responses:
+        '200': { $ref: '#/components/responses/InterestRates' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: saveInterestRate
+      summary: Store the official rate of one half year or year, or remove it (administrators).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kind, startsOn, rateBp]
+              properties:
+                kind: { type: string, enum: [commercial, legal] }
+                startsOn:
+                  {
+                    type: string,
+                    format: date,
+                    description: 1 January or 1 July for commercial and 1 January for legal.,
+                  }
+                rateBp:
+                  {
+                    type: [integer, 'null'],
+                    minimum: 1,
+                    maximum: 5000,
+                    description: Hundredths of a percent a year; null removes the rate.,
+                  }
+      responses:
+        '200': { $ref: '#/components/responses/InterestRates' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /shortcomings:
     get:
       operationId: listShortcomings
@@ -20165,6 +20254,15 @@ components:
         invoiceReference: { type: [string, 'null'] }
         totalCents: { type: integer }
         leftCents: { type: integer, minimum: 0 }
+    FiledSupplierInvoice:
+      type: object
+      required: [fileId, invoiceId, amountCents, payOn, madeAt]
+      properties:
+        fileId: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        amountCents: { type: integer, minimum: 1 }
+        payOn: { type: string, format: date }
+        madeAt: { type: string, format: date-time }
     BankruptcyClaimLine:
       type: object
       required: [kind, description]
@@ -26700,6 +26798,23 @@ components:
         receipt: { $ref: '#/components/schemas/ExpenseReceipt' }
         replayed: { type: boolean }
   responses:
+    InterestRates:
+      description: What the office typed, by kind and day.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [rates]
+            properties:
+              rates:
+                type: array
+                items:
+                  type: object
+                  required: [kind, startsOn, rateBp]
+                  properties:
+                    kind: { type: string, enum: [commercial, legal] }
+                    startsOn: { type: string, format: date }
+                    rateBp: { type: integer, minimum: 1, maximum: 5000 }
     Removed:
       description: removed is false when nothing was stored.
       content:

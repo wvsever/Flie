@@ -20,6 +20,7 @@ import { PageRun, RunMessage } from '../shared/page-run';
 import { localToday } from '../shared/today';
 import { HeldAmountDetail } from './held-amount';
 import { HeldAmountForm } from './held-amount-form';
+import type { InterestRate } from './interest-rules';
 import {
   heldTasks,
   outstanding,
@@ -96,6 +97,8 @@ interface ReceivedInvoice {
                         [documents]="documents()"
                         [today]="today()"
                         [run]="run"
+                        [rates]="rates()"
+                        (ratesSaved)="rates.set($event)"
                         (gone)="open.set(null)"
                       />
                     }
@@ -139,6 +142,8 @@ export class HeldAmounts implements OnInit {
   protected readonly projects = signal<readonly Project[]>([]);
   protected readonly documents = signal<readonly HeldDocument[]>([]);
   protected readonly shownProject = linkedSignal(() => this.project() ?? '');
+  /** Official rates the office typed (ADR 0177). */
+  protected readonly rates = signal<readonly InterestRate[]>([]);
   protected readonly open = signal<string | null>(null);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   protected readonly projectOptions = computed((): FieldOption[] => [
@@ -150,12 +155,14 @@ export class HeldAmounts implements OnInit {
 
   ngOnInit(): void {
     void this.run.do(async () => {
-      const [{ projects }, own, received] = await Promise.all([
+      const [{ projects }, own, received, { rates }] = await Promise.all([
         this.api.get<{ projects: Project[] }>('/projects'),
         this.api.get<{ invoices: InvoiceSummary[] }>('/invoices'),
         this.api.get<{ invoices: ReceivedInvoice[] }>('/supplier-invoices'),
+        this.api.get<{ rates: InterestRate[] }>('/interest-rates'),
       ]);
       this.projects.set(projects);
+      this.rates.set(rates);
       this.documents.set([
         ...own.invoices
           .filter(({ kind, state }) => kind === 'invoice' && state === 'issued')

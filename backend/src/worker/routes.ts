@@ -86,6 +86,8 @@ export type RouteId =
   | 'invoices.list'
   | 'invoices.create'
   | 'customerPayments.list'
+  | 'interestRates.list'
+  | 'interestRates.save'
   | 'customerPayments.addEntry'
   | 'customerPayments.saveCollection'
   | 'customerPaymentEntry.remove'
@@ -657,6 +659,8 @@ export type RouteId =
   | 'supplierInvoices.toPay'
   | 'supplierInvoice.settle'
   | 'supplierInvoiceSettlement.remove'
+  | 'supplierPaymentFiles.add'
+  | 'supplierPaymentFile.remove'
   | 'supplierInvoice.link'
   | 'supplierInvoice.remove'
   | 'supplierInvoice.order'
@@ -876,6 +880,8 @@ const ROUTES: readonly RouteDefinition[] = [
   { path: '/invoice-settings', methods: { PUT: 'invoiceSettings.save' } },
   // What customers paid and the reminders sent, a company choice (BC66, ADR 0133).
   { path: '/customer-payments', methods: { GET: 'customerPayments.list' } },
+  // Official rates of interest that this version does not know yet (ADR 0177).
+  { path: '/interest-rates', methods: { GET: 'interestRates.list', PUT: 'interestRates.save' } },
   {
     path: '/invoices/:id/payment-entries',
     methods: { POST: 'customerPayments.addEntry' },
@@ -1780,6 +1786,9 @@ const ROUTES: readonly RouteDefinition[] = [
     path: '/supplier-invoice-settlements/:id',
     methods: { DELETE: 'supplierInvoiceSettlement.remove' },
   },
+  // Which of them went into a payment file made in the browser (ADR 0179).
+  { path: '/supplier-payment-files', methods: { POST: 'supplierPaymentFiles.add' } },
+  { path: '/supplier-payment-files/:id', methods: { DELETE: 'supplierPaymentFile.remove' } },
   // Expense receipts by photo (BC14, ADR 0037).
   {
     path: '/expense-receipts',
