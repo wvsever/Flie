@@ -1,0 +1,82 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T15:50:29Z",
+  "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "requestCommit": "3d28a755d385055c6da91f877f946aaeee9746f9",
+  "resourceUsage": {
+   "processCpuNanoseconds": 19700988,
+   "processPeakRssBytes": 850481152,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 19701348,
+   "waitedChildCpuNanoseconds": 3739000,
+   "waitedChildPeakRssBytes": 850481152
+  },
+  "runAttempt": "1",
+  "runId": "51618355698",
+  "startedAt": "2026-12-24T15:50:29Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-418234d3-5ba8-4e2f-863d-29c8c38bb0c9",
+ "requestSha256": "ee6496e70df16efe83de39c962cf1fcd07044da756de023cdc6e2b82761c1575",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "8bd2b5bb1c4cc84a82f333be9eef50111d873a37179871a9b68e06c13d235f38",
+   "digestVersion": "2",
+   "executorCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "mainCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+   "propositionDigests": {
+    "lk-db736c56-3905-4760-ae71-413eda225edd": "c2f3d72e2b34f78565b20400762e7e6bd54deb23a0f9b359eabca8661fd7f78e"
+   },
+   "sourcesDigest": "2558d1ef23f402f67dde5e130e7249c9d6ac9529e43c2c106ac3846390fdad69",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "536ee029a1fe78f26ab09d9b540675d3a48ec367c4dad9e21664c2016e54d0ba",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "1dde4e8ceb80dc679fac784a09dd3f955e880f9f52150e619bc45983dea028d5"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "6a10c552bb79e950906fca2ad6ed7ebc6512070620f75dd5bde5de01820be0b4",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is 6a10c552bb79e950906fca2ad6ed7ebc6512070620f75dd5bde5de01820be0b4 and outputSha256 is c2f3d72e2b34f78565b20400762e7e6bd54deb23a0f9b359eabca8661fd7f78e (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes 6a10c552bb79 -> c2f3d72e2b34",
+      "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "c2f3d72e2b34f78565b20400762e7e6bd54deb23a0f9b359eabca8661fd7f78e",
+    "evidence": [],
+    "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "IMPROVEMENT_CHAIN_REQUIRED": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 1
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
