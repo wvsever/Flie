@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-61016d37b46417038c3f4bb5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "937631fb930fad1edfe3cc6628e459856a8b67a7",
+  "startedAt": "2026-12-24T18:29:15Z",
+  "completedAt": "2026-12-24T18:35:27Z",
+  "assigned": [
+    "lk-0aea768d-b5f3-4559-9aa1-b51c428b0690",
+    "lk-1c0b15d0-01b1-429e-9070-8eb6c2e55ac7",
+    "lk-1f7ef859-1267-44f7-93d7-242f883fe524",
+    "lk-23150fbf-8efc-40f9-9b5b-d0c9e923cb2b",
+    "lk-5c83ffb3-5afd-40d7-b64c-28329b097c8e",
+    "lk-6aa1d9ff-dc26-4f30-9520-b249bac2ca1f",
+    "lk-6de0073a-7a0a-4bf9-bea6-5fecdf8e241e",
+    "lk-72317679-ee5d-440e-aa8c-78710e1f84cd",
+    "lk-a7ea66da-3dc6-49fa-91ad-924e81639b5d",
+    "lk-b683ca29-8583-44ca-992b-439b766192aa",
+    "lk-daf275d0-72d2-454a-a1e9-d7b21e482841",
+    "lk-f7c57ee7-5875-49a5-a179-440aaedcd9a9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0aea768d-b5f3-4559-9aa1-b51c428b0690",
+      "inputSha256": "d6d1ec873721751c881a5283a773e1f47120ed7cbfaad5d4712bc7b909163680",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "The heritage non-exemption bites on a 'modification de l'enveloppe'; art. R.IV.1-1, definition 3°, defines 'enveloppe' as all walls of the thermally protected volume. Whether row A5 works change the envelope in that sense (and so lose the exemption in a protection zone or on a pastillé property) depends on that definition, which the record does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to the definition of 'enveloppe' in art. R.IV.1-1 (recorded in lk-dec778f0-b293-434c-b543-173c452ff437) and saying that whether the row's works change the envelope in that sense is not settled by the text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "d6d1ec873721751c881a5283a773e1f47120ed7cbfaad5d4712bc7b909163680",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A5: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    },
+    {
+      "propositionId": "lk-1c0b15d0-01b1-429e-9070-8eb6c2e55ac7",
+      "inputSha256": "db63cb062776f3cd3fe727209e7cba3c23f09ba35b2f6c7bbe2bb7a02776d7ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "db63cb062776f3cd3fe727209e7cba3c23f09ba35b2f6c7bbe2bb7a02776d7ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A7: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    },
+    {
+      "propositionId": "lk-1f7ef859-1267-44f7-93d7-242f883fe524",
+      "inputSha256": "bb0489da6122907069333b430d57d7995da7c6dea00cfc3289f7d00de9ac2368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-476a163eb66cd3573d4934f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-a7ea66da-3dc6-49fa-91ad-924e81639b5d": "81c03607e71423e111a3d42e46266f762e00a9dadb886266a3264fe0238f2811"
+      },
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "bb0489da6122907069333b430d57d7995da7c6dea00cfc3289f7d00de9ac2368",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A12: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED). DEPENDS_ON target A11 read in this package."
+    },
+    {
+      "propositionId": "lk-23150fbf-8efc-40f9-9b5b-d0c9e923cb2b",
+      "inputSha256": "4240ebfda7f5b11d3b6d29624eaa9385ea3c5f833b2d5c1740b2c9bdbb356a51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e7", "e8"],
+          "explanation": "The heritage non-exemption bites on a 'modification de l'enveloppe'; art. R.IV.1-1, definition 3°, defines 'enveloppe' as all walls of the thermally protected volume. Whether row A2 works change the envelope in that sense (and so lose the exemption in a protection zone or on a pastillé property) depends on that definition, which the record does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to the definition of 'enveloppe' in art. R.IV.1-1 (recorded in lk-dec778f0-b293-434c-b543-173c452ff437) and saying that whether the row's works change the envelope in that sense is not settled by the text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "4240ebfda7f5b11d3b6d29624eaa9385ea3c5f833b2d5c1740b2c9bdbb356a51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A2: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    },
+    {
+      "propositionId": "lk-5c83ffb3-5afd-40d7-b64c-28329b097c8e",
+      "inputSha256": "a7a4db489b0d65f863ff0a47131feb44bf9a673178d8dffcff0b69844aabb2ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "a7a4db489b0d65f863ff0a47131feb44bf9a673178d8dffcff0b69844aabb2ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A6: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    },
+    {
+      "propositionId": "lk-6aa1d9ff-dc26-4f30-9520-b249bac2ca1f",
+      "inputSha256": "1d9f84f4895b2bc51eb240f6c55bf7ac406eaeddd59b278f9bdaf7f241cea093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e6", "e7"],
+          "explanation": "The heritage non-exemption bites on a 'modification de l'enveloppe'; art. R.IV.1-1, definition 3°, defines 'enveloppe' as all walls of the thermally protected volume. Whether row A4 works change the envelope in that sense (and so lose the exemption in a protection zone or on a pastillé property) depends on that definition, which the record does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to the definition of 'enveloppe' in art. R.IV.1-1 (recorded in lk-dec778f0-b293-434c-b543-173c452ff437) and saying that whether the row's works change the envelope in that sense is not settled by the text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "1d9f84f4895b2bc51eb240f6c55bf7ac406eaeddd59b278f9bdaf7f241cea093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A4: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    },
+    {
+      "propositionId": "lk-6de0073a-7a0a-4bf9-bea6-5fecdf8e241e",
+      "inputSha256": "a62bee54b4de70c838e4782996208be5588607cc6c5dc8f04ece60ee4512296f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e4"],
+          "explanation": "The unnumbered flat-roof cell is a separate act (an alternative to the roof-slope act), not a further condition of it; listed under conditions it reads as cumulative with the roof-slope act. The text is stated honestly as descriptive and the limitation keeps its marks unknown, so this is not blocking. The authentic Gazette (p. 45483) also prints the cell unnumbered and without marks right after row 8 across the page break.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the flat-roof cell from conditions to a limitation (or state it as an alternative act whose row attribution and marks are unknown), keeping the roof-slope act as the only condition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "a62bee54b4de70c838e4782996208be5588607cc6c5dc8f04ece60ee4512296f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A8: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    },
+    {
+      "propositionId": "lk-72317679-ee5d-440e-aa8c-78710e1f84cd",
+      "inputSha256": "aa3a90897f009e11496fdbf1942579f244ccd61bc4ef159b327e622d5f545387",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1c0b15d0-01b1-429e-9070-8eb6c2e55ac7": "db63cb062776f3cd3fe727209e7cba3c23f09ba35b2f6c7bbe2bb7a02776d7ec",
+        "lk-6de0073a-7a0a-4bf9-bea6-5fecdf8e241e": "a62bee54b4de70c838e4782996208be5588607cc6c5dc8f04ece60ee4512296f",
+        "lk-f7c57ee7-5875-49a5-a179-440aaedcd9a9": "6000e9bcb925197ae17afd3901c8c775cd1ae78fab6b24cced228c9e9206a929"
+      },
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "aa3a90897f009e11496fdbf1942579f244ccd61bc4ef159b327e622d5f545387",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A10: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED). DEPENDS_ON targets A7, A8, A9 read in this package."
+    },
+    {
+      "propositionId": "lk-a7ea66da-3dc6-49fa-91ad-924e81639b5d",
+      "inputSha256": "81c03607e71423e111a3d42e46266f762e00a9dadb886266a3264fe0238f2811",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e7", "e8"],
+          "explanation": "The heritage non-exemption bites on a 'modification de l'enveloppe'; art. R.IV.1-1, definition 3°, defines 'enveloppe' as all walls of the thermally protected volume. Whether row A11 works change the envelope in that sense (and so lose the exemption in a protection zone or on a pastillé property) depends on that definition, which the record does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to the definition of 'enveloppe' in art. R.IV.1-1 (recorded in lk-dec778f0-b293-434c-b543-173c452ff437) and saying that whether the row's works change the envelope in that sense is not settled by the text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-476a163eb66cd3573d4934f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "81c03607e71423e111a3d42e46266f762e00a9dadb886266a3264fe0238f2811",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A11: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    },
+    {
+      "propositionId": "lk-b683ca29-8583-44ca-992b-439b766192aa",
+      "inputSha256": "eb2aa7efa681b00c5302a923346d15c531aa6c02f08dfb4750a651eb39cabc98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb75009463a6ed7e01954542",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-23150fbf-8efc-40f9-9b5b-d0c9e923cb2b": "4240ebfda7f5b11d3b6d29624eaa9385ea3c5f833b2d5c1740b2c9bdbb356a51",
+        "lk-daf275d0-72d2-454a-a1e9-d7b21e482841": "2a5c2be586c963a96238d7327545faec55d7f1f14a453bebdfdd398d8f1be4f0"
+      },
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "eb2aa7efa681b00c5302a923346d15c531aa6c02f08dfb4750a651eb39cabc98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A3: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED). DEPENDS_ON targets A1, A2 read in this package."
+    },
+    {
+      "propositionId": "lk-daf275d0-72d2-454a-a1e9-d7b21e482841",
+      "inputSha256": "2a5c2be586c963a96238d7327545faec55d7f1f14a453bebdfdd398d8f1be4f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c870f64c1ded152367b31dc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "2a5c2be586c963a96238d7327545faec55d7f1f14a453bebdfdd398d8f1be4f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A1: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    },
+    {
+      "propositionId": "lk-f7c57ee7-5875-49a5-a179-440aaedcd9a9",
+      "inputSha256": "6000e9bcb925197ae17afd3901c8c775cd1ae78fab6b24cced228c9e9206a929",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9501626ff2901a452f2433e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d20cb55f6942716c07fc29e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96512b5e0e375bbdfa7fc53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65b4ac53be4e0e79f8f90ba6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882ec6125af9a2c4395546ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577bbbcbbeeae35e35dc8b44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b4a0bc1bed49261ff0ed39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9947e85f7975f67386e3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc157d6d13819177d3ef8f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f00fc74e5de31cc985321be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7941befad215c45d62493969",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed16b4f394ed0b58a38753cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ea961f61093908f58bda7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-779beb3e49d0bec86bfec4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f952b1e481a4bb2b78a3091a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff44a6af6ee89c51aaa36904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e578bbbfaf18d896967136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45053659d0e8a837dfd01550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef1159c30b54c887428bef6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2f3631fa45e2e0dcd6ad0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "walloon-heritage-code: Walloon Heritage Code arts. D.3, 45° (protection zone), D.32 (pastillé inventory entries) and D.85 (small popular heritage) are not in the bundle and were not read; the heritage non-exemption is checked only as worded in art. R.IV.1-1.",
+        "walloon-planning-code-codt-regulatory-part-fr: art. R.IV.35-1 consultation table (which refers to rows A3, A6, A10 and A12 as amended by art. 3 of the decree of 10 April 2025) is an image not reproduced in the Justel consolidation; not read.",
+        "Amendments to art. R.IV.1-1 published after the Justel update of 12 October 2026, and force on 24 December 2026: not archived, not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "6000e9bcb925197ae17afd3901c8c775cd1ae78fab6b24cced228c9e9206a929",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Envelope works (cladding, roofing, openings, frames, shutters, railings, paint, chimneys, gutters) on existing buildings in Wallonia are core work of Belgian construction companies; whether a permit or an architect is needed is information a contractor records for a site.",
+        "blind": true
+      },
+      "notes": "Row A9: description, conditions, quantities and column marks match the authentic Gazette table and the Wallex consolidation. Verified against the archived binding text: the authentic Official Gazette table (M.B. 29 April 2025, pp. 45482-45483, PDF pages 40-41 rendered as images by the reviewer) shows for heading A rows 1, 2, 4, 5, 7, 8, 9, 11 and 13 marks under 'Sont exonérés du permis d'urbanisme' and 'Ne requièrent pas l'intervention obligatoire d'un architecte', and for rows 3, 6, 10 and 12 marks under 'Sont d'impact limité' and the architect column; the Wallex v.41.2 layout extraction (PDF pages 1-4) matches. The opening paragraphs of art. R.IV.1-1 and decree arts. 3, 4 and 7 read in the Gazette text; Justel regulatory-part consolidation (update 12-10-2026) lists no Walloon amendment of art. R.IV.1-1 after the decree of 10 April 2025; decree-part art. D.IV.1, § 2 (nomenclature mandate, heritage carve-out power) and art. D.IV.16 read in the archived decree-part consolidation. No other ACTIVE record states the same row (predecessors lk-9c7a8c67 SPLIT and lk-b0d7f514 MERGED)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.6
+    }
+  ],
+  "notes": "Blind final review of twelve successor records (rows A1-A12 of heading A of the art. R.IV.1-1 nomenclature). Prepared bundle fr-45aa4620-7259-409a-9b2e-41302fa6c551 read before anything else; no other review result, second opinion or run log was opened."
+}
