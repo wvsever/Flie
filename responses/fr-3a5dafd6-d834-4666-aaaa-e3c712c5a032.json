@@ -1,0 +1,889 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T05:07:15Z",
+  "executorCommit": "3426bc1d8c67e9e40b996838a497731269b78aa4",
+  "requestCommit": "7e613a6f6de1f00a63e7bfcc6e554377f7329ee8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5804267040,
+   "processPeakRssBytes": 814927872,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5804267036,
+   "waitedChildCpuNanoseconds": 1188093000,
+   "waitedChildPeakRssBytes": 814927872
+  },
+  "runAttempt": "1",
+  "runId": "51514549757",
+  "startedAt": "2026-12-24T05:07:05Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-3a5dafd6-d834-4666-aaaa-e3c712c5a032",
+ "requestSha256": "5dcaacd8753bd9e29dddd63b8d84461487ef5a2ec3ca8b32bff1255483d9755a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "0fd06964df981b6059b3f3d4dbb13e9757bcd76c62d1e103d3ed9140422ddc9e",
+   "digestVersion": "2",
+   "executorCommit": "3426bc1d8c67e9e40b996838a497731269b78aa4",
+   "mainCommit": "3426bc1d8c67e9e40b996838a497731269b78aa4",
+   "propositionDigests": {
+    "lk-05a27fda-3e87-4bd6-884f-04daff5274f9": "4a477da8e71e294b940e147487761b911a15e7664084775cd56dab9d1698aacf",
+    "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff": "5d0cf8ee500fd60d627cdf62db2197fb7755a64e4e5876e8fa8af4c7d71807b4",
+    "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c": "37f85fca350ae4d08e2db0719d4107f4d011f98a0134e3f6bf81f42bcd763306",
+    "lk-6684d369-5dee-42fa-9669-f7b4dcab6007": "b5e42a151bdae5b2e154add6ccfe9e5c9ff7c93ab08c0198b9dab4114bed6a2a",
+    "lk-708923ba-1ef1-4d1c-b755-bf8942b36da4": "0bd9f89ef14960c50b9f528df4a97a7ba0b854306a4319753e01a045f7f2e6af",
+    "lk-925309ab-a523-4454-b163-6762066379ca": "273c93bd1a4dd61d3a83bf7a5b9b57cc275ccf0d290fdf61349a91a2cf6a3d2f",
+    "lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a": "79a585b574b49e6294fb03fc50eb6c952673297f6d1674d82fb185452c6b6a5f",
+    "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf": "0f2d9c9956aa1887b89aec0d1fa3790c08ccaaa5a7e4726bb33ad35e63fd106e",
+    "lk-c50f66c2-0170-47fc-af45-e9555aa98701": "dfca773a67a702ee496364dee724031b6b3707b37f28ebf5d40cfd224fa5b7ca",
+    "lk-d6c12e1c-9674-46c8-829e-599379e9cec3": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34",
+    "lk-d7c9c564-1287-433b-8fe8-24cd83de62e1": "b31a4c0748e8b383ae071a9bf7e0720b2e61b120b3e8b71e1e02652b7e252171",
+    "lk-d7e19079-af36-424f-b151-8444c17d17e4": "9bcea1f0442c6800f15186e6909c750139d3dda85466790933556fbdc6d35d2e",
+    "lk-db1690aa-5eae-4613-86c4-d91c4aecfcad": "970b6c2106581d0b2a8fbb6f87991385fcc3f117da6c4c57676efdfda56865a6",
+    "lk-e8766b27-bd12-4e53-a648-304a842fd507": "a1946184bf68d9823672dcef79cf096c5ebdd72dbf7812ca3226a381a1e5f69e"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "2de45f087df5aefcff332d8c19b520746809b61a92f28243d8bdc036e1deb9f9",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "e92812142b10a932e4f15e7b7c17f15524dfa16b48ed02f4a3d7ed2cfd291273"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 2fcc36f99cd0; main is 3426bc1d8c67",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f1ea3580b73fb3756dfd194c10fb2ed846dbb93fa3c95edefdef48607f240612",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f1ea3580b73f; this record has 5d0cf8ee500f",
+      "propositionId": "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5d0cf8ee500fd60d627cdf62db2197fb7755a64e4e5876e8fa8af4c7d71807b4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+    "valid": true
+   },
+   {
+    "currentDigest": "78a2aeef1d953cc5f7cc6981d5a103c31619a794e16b835e4d0c13f0667acca8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 78a2aeef1d95; this record has 37f85fca350a",
+      "propositionId": "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "37f85fca350ae4d08e2db0719d4107f4d011f98a0134e3f6bf81f42bcd763306",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3188d8af2700ae4c754c7990",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-be648d51382738f745eb011e",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-05137fec9946590a6bb4d997",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-05137fec9946590a6bb4d997",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-39540b031a1c8e32448c9ada",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-39540b031a1c8e32448c9ada",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ab77e3acc6ab7d98fb1a54c2",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ab77e3acc6ab7d98fb1a54c2",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-be648d51382738f745eb011e",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-3188d8af2700ae4c754c7990",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-045547985e3d7e305a6b281d",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-be648d51382738f745eb011e",
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+    "valid": true
+   },
+   {
+    "currentDigest": "76a7022f5887cc9f2a13c112a39c13f7dd62778f90d4805229fba7628d266edd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 76a7022f5887; this record has b5e42a151bda",
+      "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b5e42a151bdae5b2e154add6ccfe9e5c9ff7c93ab08c0198b9dab4114bed6a2a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eebc543041c06a7aaa448dce",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-628a88590184136c92f453f6",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-628a88590184136c92f453f6",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-628a88590184136c92f453f6",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+    "valid": true
+   },
+   {
+    "currentDigest": "bb71927dd33d2580ff9e2f7b720f5e591f90cc54bde1c103f748fd0e8fb298fa",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bb71927dd33d; this record has dfca773a67a7",
+      "propositionId": "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "dfca773a67a702ee496364dee724031b6b3707b37f28ebf5d40cfd224fa5b7ca",
+    "evidence": [
+     {
+      "evidenceId": "e13",
+      "passageId": "p-31c50edccae2c55576312163",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-31c50edccae2c55576312163",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-4fe538d379aef43dee59aebb",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-4fe538d379aef43dee59aebb",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-78b2d92763b274a0ed8410f6",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-78b2d92763b274a0ed8410f6",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-9a69e4f2e07d5c8600ad83b8",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-b0f2dcf605c4560975adf007",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-5da3f713d884227c0742285c",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d48999a4d8c028aed66f96f3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-ff85aa410463a7a9e992127b",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-5f69bcd8954496c12018462e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-9f4657917077dc475d5f9452",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-49a5b45774b735949ff6e5a8",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-435db22208bd8b80c6a8ab43",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0e83babd7ae53fbe751c715d",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+    "valid": true
+   },
+   {
+    "currentDigest": "1a8487a400ff50d4e2fa634686c368ae7d2a1f303a70254ebb7e89451370c097",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1a8487a400ff; this record has efc138d83bb6",
+      "propositionId": "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "efc138d83bb6481a99cec36f7d16f5e500b25e7799e26f4efbcce9bea22f4a34",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-450bcef7eaa7ec2123293f4e",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-450bcef7eaa7ec2123293f4e",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-450bcef7eaa7ec2123293f4e",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-450bcef7eaa7ec2123293f4e",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-450bcef7eaa7ec2123293f4e",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-450bcef7eaa7ec2123293f4e",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-450bcef7eaa7ec2123293f4e",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-450bcef7eaa7ec2123293f4e",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+    "valid": true
+   },
+   {
+    "currentDigest": "d889bcaa501054f2b86f829a427f48e3be4bf6eecb3ad9802271fec43bcf030e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d889bcaa5010; this record has a1946184bf68",
+      "propositionId": "lk-e8766b27-bd12-4e53-a648-304a842fd507",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a1946184bf68d9823672dcef79cf096c5ebdd72dbf7812ca3226a381a1e5f69e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-38063aaba5350e2b993fd58b",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c7d80904f337a9ba9dcbcfe0",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5c55f993247e4c3872de6dee",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5c55f993247e4c3872de6dee",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-435db22208bd8b80c6a8ab43",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e8766b27-bd12-4e53-a648-304a842fd507",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "4a477da8e71e294b940e147487761b911a15e7664084775cd56dab9d1698aacf",
+    "evidence": [
+     {
+      "evidenceId": "e13",
+      "passageId": "p-31c50edccae2c55576312163",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-5da3f713d884227c0742285c",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-5f69bcd8954496c12018462e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-435db22208bd8b80c6a8ab43",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-5f69bcd8954496c12018462e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-05a27fda-3e87-4bd6-884f-04daff5274f9",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "0bd9f89ef14960c50b9f528df4a97a7ba0b854306a4319753e01a045f7f2e6af",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-708923ba-1ef1-4d1c-b755-bf8942b36da4",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "273c93bd1a4dd61d3a83bf7a5b9b57cc275ccf0d290fdf61349a91a2cf6a3d2f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-925309ab-a523-4454-b163-6762066379ca",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "79a585b574b49e6294fb03fc50eb6c952673297f6d1674d82fb185452c6b6a5f",
+    "evidence": [
+     {
+      "evidenceId": "e13",
+      "passageId": "p-31c50edccae2c55576312163",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-d48999a4d8c028aed66f96f3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-5da3f713d884227c0742285c",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-5f69bcd8954496c12018462e",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-435db22208bd8b80c6a8ab43",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9285a11d-19d0-4e86-bd49-49d4a8658d8a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "0f2d9c9956aa1887b89aec0d1fa3790c08ccaaa5a7e4726bb33ad35e63fd106e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b31a4c0748e8b383ae071a9bf7e0720b2e61b120b3e8b71e1e02652b7e252171",
+    "evidence": [
+     {
+      "evidenceId": "e13",
+      "passageId": "p-31c50edccae2c55576312163",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-ff85aa410463a7a9e992127b",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-435db22208bd8b80c6a8ab43",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d7c9c564-1287-433b-8fe8-24cd83de62e1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9bcea1f0442c6800f15186e6909c750139d3dda85466790933556fbdc6d35d2e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ebce4aa5304a1412d91801fa",
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d7e19079-af36-424f-b151-8444c17d17e4",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "970b6c2106581d0b2a8fbb6f87991385fcc3f117da6c4c57676efdfda56865a6",
+    "evidence": [
+     {
+      "evidenceId": "e13",
+      "passageId": "p-31c50edccae2c55576312163",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-31c50edccae2c55576312163",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-4fe538d379aef43dee59aebb",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-4fe538d379aef43dee59aebb",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-78b2d92763b274a0ed8410f6",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-78b2d92763b274a0ed8410f6",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-9a69e4f2e07d5c8600ad83b8",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-b0f2dcf605c4560975adf007",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-9f4657917077dc475d5f9452",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-49a5b45774b735949ff6e5a8",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-435db22208bd8b80c6a8ab43",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-0e83babd7ae53fbe751c715d",
+      "sourceId": "flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-db1690aa-5eae-4613-86c4-d91c4aecfcad",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 6
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 14,
+   "valid": 14
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
