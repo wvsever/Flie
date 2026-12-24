@@ -1594,12 +1594,16 @@ def cmd_bulk_plan(args):
     if plan["trigger"] not in {"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"}:
         step_summary("Bulk publication admission", plan)
         return 0
-    if remote.remote_branch_tip(ex, args.main) != main:
-        return 0
-    ex.store.refresh()
-    if any(ex.store.exists(f"publications/{rid}") for rid in plan["submissionRequestIds"]):
-        return 0
-    if fetch_request_tip(args, branch) != tip:
+    # Something moved while this run planned. Plan again: on a busy main the reviews would otherwise wait for the
+    # next wake-up although a complete batch was ready.
+    superseded = remote.remote_branch_tip(ex, args.main) != main
+    if not superseded:
+        ex.store.refresh()
+        superseded = (any(ex.store.exists(f"publications/{rid}") for rid in plan["submissionRequestIds"])
+                      or fetch_request_tip(args, branch) != tip)
+    if superseded:
+        step_summary("Bulk publication admission", {"trigger": "SUPERSEDED_WHILE_PLANNING"})
+        request_bulk_continuation({"deferredSubmissions": ["not planned"]})
         return 0
     request_id = f"fr-{uuid.uuid4()}"
     request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": request_id,

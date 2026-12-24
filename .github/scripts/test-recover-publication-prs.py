@@ -159,6 +159,47 @@ class RecoveryTest(unittest.TestCase):
                     cli.request_bulk_continuation(plan)
                 self.assertEqual(output.read_text(), expected)
 
+    def test_bulk_plan_asks_for_a_follow_up_when_main_moves_while_planning(self):
+        import datetime
+        import tempfile
+        import types
+        scripts = pathlib.Path(__file__).resolve().parents[2] / "scripts"
+        spec = importlib.util.spec_from_file_location("factory_cli", scripts / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        with mock.patch.object(sys, "path", [str(scripts), *sys.path]):
+            spec.loader.exec_module(cli)
+        plan = {"trigger": "AGE_LIMIT", "submissionRequestIds": [RID], "propositionCount": 1,
+                "deferredSubmissions": [], "overlappingSubmissions": []}
+        health = types.SimpleNamespace(
+            BULK_SESSION="flie-bulk-publication", valid_ids=set, prefetch_blobs=lambda *_: None,
+            staged_report=lambda *_: {"classified": 1}, bulk_publication_settings=dict,
+            review_publication_plan=lambda *_, **__: dict(plan))
+        for now_main, published, admitted in ((HEAD, False, 0), (MAIN, True, 0), (MAIN, False, 1)):
+            store = mock.Mock()
+            store.names.side_effect = lambda kind: [RID] if kind == "submissions" else []
+            store.blobs.return_value = {}
+            store.exists.return_value = published
+            ex = mock.Mock(store=store)
+            ex.now.return_value = datetime.datetime(2026, 12, 24, tzinfo=datetime.timezone.utc)
+            with tempfile.TemporaryDirectory() as folder:
+                output = pathlib.Path(folder) / "out"
+                output.touch()
+                with mock.patch.dict("os.environ", {"GITHUB_OUTPUT": str(output)}), \
+                        mock.patch.object(cli.importlib.util, "spec_from_file_location"), \
+                        mock.patch.object(cli.importlib.util, "module_from_spec", return_value=health), \
+                        mock.patch.object(cli, "fetch_main", return_value="main"), \
+                        mock.patch.object(cli, "git", return_value=MAIN), \
+                        mock.patch.object(cli, "executor", return_value=ex), \
+                        mock.patch.object(cli, "fetch_request_tip", return_value=None), \
+                        mock.patch.object(cli, "step_summary"), \
+                        mock.patch.object(cli.remote, "remote_branch_tip", return_value=now_main), \
+                        mock.patch.object(cli, "persist_bulk_request", return_value=BASE) as persist:
+                    self.assertEqual(cli.cmd_bulk_plan(
+                        types.SimpleNamespace(lane="publication", remote="origin", main="main")), 0)
+                self.assertEqual(persist.call_count, admitted)
+                # Nothing is left after the admitted batch, so only a superseded plan asks for another run.
+                self.assertEqual(output.read_text(), "" if admitted else "bulk_more=1\n")
+
     def test_recovery_window_always_holds_the_newest_requests(self):
         rows = [(f"r{n:02}", "h") for n in range(45)]
         newest = [f"r{n:02}" for n in (7, 31, 2)]
