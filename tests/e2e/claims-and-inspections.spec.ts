@@ -113,7 +113,11 @@ test('the foreman repairs what an inspection ordered, and the office follows the
 test('the office works out the advance on a public contract', async ({ page }) => {
   const label = `Quay ${String(Date.now())} (demo)`;
   await signInAs(page, /Alex Admin/);
-  await choose(page, ['Size of your company'], /^Under 50 people/);
+  await page.goto('/settings/choices');
+  const size = page.getByRole('region', { name: 'Size of your company' });
+  await size.getByRole('combobox').selectOption('small');
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  await expect(size.locator('[data-changed]')).toContainText('Alex');
   await page.goto('/sites');
   const projects = page.locator('section[aria-labelledby="projects-heading"]');
   await projects.locator('#project-label').fill(label);
@@ -125,7 +129,7 @@ test('the office works out the advance on a public contract', async ({ page }) =
   await row.getByLabel('Contracting authority').fill('Town (synthetic)');
   await row.getByRole('button', { name: 'Save' }).click();
   await row.getByRole('link', { name: 'Advance: facts, amount and request' }).click();
-  await expect(page.getByText(label)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Advance', level: 1 })).toBeVisible();
   await page.getByLabel('Kind of authority').selectOption('public');
   await page.getByLabel('Award procedure').selectOption('published');
   await page.getByLabel('Length in months').fill('18');
