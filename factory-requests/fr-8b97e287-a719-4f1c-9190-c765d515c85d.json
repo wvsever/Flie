@@ -1,0 +1,1280 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-8b97e287-a719-4f1c-9190-c765d515c85d",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1497,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-c556b29e8abd2b1ec4a7da6a",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "a8baa6d61782358c9633202355ac846f644d9b3a",
+      "startedAt": "2026-12-24T05:24:57Z",
+      "completedAt": "2026-12-24T05:34:10Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarema-2012",
+          "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+        },
+        {
+          "sourceId": "flemish-vlarema-amendment-decree-2026-06-05",
+          "sourceSha256": "4811ab94f18239c13799b4e1b6ec349e6e2fc6cc8f997afda1fdb15074fb8227"
+        }
+      ],
+      "assigned": [
+        "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+        "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+        "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+        "lk-fce8ee9a-2183-40f1-987d-baacb275bedd"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+          "inputSha256": "d9f2bd45ed7a7b3cb7b89b6a2803855a39493c134ad3f5106b4a12ea5b4b61df",
+          "outputSha256": "94f0a839daa100f39f597fdacc2b1ceb39202b673fd2ba0733cde3ae3b33423f",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[Opus claude-w25-rev-a f1] The title and actor describe subsection 5.5.3 only as 'the regime of a visual check at the producer'. By its heading (archived VLAREMA Inhoudstafel, inserted by BVR 2 July 2021 art. 64) subsection 5.5.3 governs collection at several producers in one round with one vehicle in which the waste becomes mixed; that criterion is not stated here (it belongs mainly in the dependency lk-fce8ee9a).",
+              "proposedCorrection": "Add to the actor or a limitation: subsection 5.5.3 applies to round collection from several producers with one vehicle in which their business residual waste becomes mixed (heading of onderafdeling 5.5.3).",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Verified: the heading of onderafdeling 5.5.3 in the archived flemish-vlarema-2012 Inhoudstafel (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021) reads 'Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling bij meerdere afvalstoffenproducenten in \u00e9\u00e9n ronde met \u00e9\u00e9n voertuig gebeurt, waarbij het bedrijfsrestafval van die afvalstoffenproducenten in dat voertuig gemengd raakt'; headings are not indexed passages, so the heading is quoted in a limitation and not cited as evidence. The title and actor now describe subsection 5.5.3 by that heading instead of 'the regime of a visual check at the producer'; art. 5.5.3.7, 1\u00b0, itself speaks of the 'ophaalronde' (e3). The full scope rule is in the dependency lk-fce8ee9a.",
+              "resolutionEvidence": [
+                "e3",
+                "e8",
+                "p-2a304bfa8860d8b819899652"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-30676c7506b7b276b6797f7a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a304bfa8860d8b819899652",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a703fb544549d68b3ca06928",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6da8c91f95933fd5e8979b9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA section 5.5 and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: subsection 5.5.3 described by its heading in title and actor; limitation on the heading added."
+        },
+        {
+          "propositionId": "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+          "inputSha256": "838b70d736f5b7b5f4c603ce31e1b0f12574ac0193440dcf0df53b67cdfaf664",
+          "outputSha256": "cb461ed784ceb8f3720121c0828d43d3b04f122b2d7b00180fbb1e2639c98233",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.5.4 is labelled 'the regime without a check at the producer', yet art. 5.5.4.5 itself concerns sorting errors noticed during collection at the customer; by its heading subsection 5.5.4 governs collection individually per producer, without mixing of several producers' waste in one vehicle.",
+              "proposedCorrection": "Describe subsection 5.5.4 by its heading: collection individually per waste producer, without mixing of several producers' waste in one vehicle.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Verified: the heading of onderafdeling 5.5.4 in the archived flemish-vlarema-2012 Inhoudstafel (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021) reads 'Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling individueel per afvalstoffenproducent gebeurt, waarbij bedrijfsrestafval van meerdere afvalstoffenproducenten niet in \u00e9\u00e9n voertuig gemengd raakt'; headings are not indexed passages, so the heading is quoted in a limitation and not cited as evidence. The title and actor now describe subsection 5.5.4 by that heading instead of 'the regime without a check at the producer'; the refusal at the customer of art. 5.5.4.5 (e1) is unchanged.",
+              "resolutionEvidence": [
+                "e1",
+                "p-9c4125a6f86801415c79de18"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9c4125a6f86801415c79de18",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA section 5.5 and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: subsection 5.5.4 described by its heading in title and actor; limitation on the heading added."
+        },
+        {
+          "propositionId": "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+          "inputSha256": "428e9c13b46c681fa13ccac57099fa1e8a56edc35e34e63167deddae4245d30d",
+          "outputSha256": "015e56b554c588cd2aeb574f4fd8f36b6b16f6742acaba511612ec1db03ab155",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-a f1] The record presents subsection 5.5.4 as a residual regime that applies 'where the waste is shown to fall under it', where it is unclear which subsection applies, to mixed-collection loads and to direct acceptance by a processor. It omits the primary scope rule: by its heading (archived VLAREMA Inhoudstafel, inserted by BVR 2 July 2021 art. 64, in force 27 August 2021) subsection 5.5.4 governs collection individually per waste producer, where the business residual waste of several producers is not mixed in one vehicle. That is the usual case for a construction site's own container, so the omission misstates when the tip-and-check duty applies.",
+              "proposedCorrection": "State in the title and conditions that subsection 5.5.4 applies to collection individually per waste producer without mixing of several producers' business residual waste in one vehicle (heading of onderafdeling 5.5.4); in addition, under art. 5.5.6.1, where there is no clarity about the art. 5.5.3.7 choice and exclusively to jointly incinerated loads collected in different ways; and under art. 5.5.5.1 to a processor accepting directly. Drop the label 'without a check at the producer' or explain it.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Verified: the heading of onderafdeling 5.5.4 in the archived flemish-vlarema-2012 Inhoudstafel (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021) reads 'Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling individueel per afvalstoffenproducent gebeurt, waarbij bedrijfsrestafval van meerdere afvalstoffenproducenten niet in \u00e9\u00e9n voertuig gemengd raakt'; headings are not indexed passages, so the heading is quoted in a limitation and not cited as evidence. Title, actor and condition 0 now state that primary scope first; the further cases of art. 5.5.6.1 (unclear acceptance choice under art. 5.5.3.7 for waste under 5.5.3, e13; loads collected in different ways, e14) and art. 5.5.5.1, first paragraph (processor accepting directly, e15) follow; the label 'regime without a check at the producer' is dropped.",
+              "resolutionEvidence": [
+                "e12",
+                "e13",
+                "e14",
+                "e15",
+                "p-c6da8c91f95933fd5e8979b9",
+                "p-2bb47cb7147d59dea3836b96"
+              ]
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/3",
+              "explanation": "[Opus claude-w25-rev-a f2] Art. 5.5.4.2, second paragraph (register on an electronic medium in OVAM's standard format, compulsory for exchange) and the last sentence of art. 5.5.4.1 (check of the visible material of transparent or protruding bags) are not stated.",
+              "proposedCorrection": "Mention the electronic register in OVAM's standard format and the bag-visibility check, or list them as not restated in the limitations.",
+              "rootCause": "OTHER",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 5.5.4.2, second paragraph (e17, e18: register on an electronic medium, OVAM standard format on its website, template compulsory for the exchange) and the last sentence of art. 5.5.4.1 (e16: visible material of transparent or protruding bags checked without opening) are now stated in conditions 3 and 1.",
+              "resolutionEvidence": [
+                "e16",
+                "e17",
+                "e18"
+              ]
+            },
+            {
+              "code": "LOGIC",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 5.5.6.1 applies subsection 5.5.4 'als er geen duidelijkheid is' in the sentence about the acceptance choice under art. 5.5.3.7 for waste under subsection 5.5.3; the record (condition 0 and title) widens this to any lack of clarity about which subsection applies. The exact quote e13 is present, so the effect is limited.",
+              "proposedCorrection": "State that subsection 5.5.4 applies where waste falls under subsection 5.5.3 but the acceptance choice under art. 5.5.3.7 is not clear, as in lk-fce8ee9a and lk-c7425d13.",
+              "rootCause": "OVERGENERALISED",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; the binding text supports it. Art. 5.5.6.1 reads 'Als het afval valt onder de toepassing van onderafdeling 5.5.3, moet duidelijk zijn welke keuze gemaakt is voor de acceptatie, vermeld in artikel 5.5.3.7. Als er geen duidelijkheid is, gelden de regels, vermeld in onderafdeling 5.5.4.' (e13). Title and condition 0 now limit the fallback to waste under subsection 5.5.3 whose acceptance choice under art. 5.5.3.7 is not clear.",
+              "resolutionEvidence": [
+                "e13",
+                "p-c6da8c91f95933fd5e8979b9"
+              ]
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/3",
+              "explanation": "[Opus claude-w25-rev-b f2] Art. 5.5.4.2, second paragraph, requires the register to be kept on an electronic medium in OVAM's standard format, whose template is compulsory for exchange; not stated or listed as not restated.",
+              "proposedCorrection": "Add the electronic-medium and OVAM-template requirement of art. 5.5.4.2, second paragraph, or list it in the limitations as not restated.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The electronic medium and the compulsory OVAM template of art. 5.5.4.2, second paragraph, are now stated in condition 3 (e17, e18) and the title.",
+              "resolutionEvidence": [
+                "e17",
+                "e18"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-926a3ee84e32955fd3f9e56c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b64f24340b271064fe43e691",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46b672e302a16e7e2c2770cb",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7385820d021f903d5d89085b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6da8c91f95933fd5e8979b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2bb47cb7147d59dea3836b96",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA section 5.5 and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: primary scope of subsection 5.5.4 by its heading, art. 5.5.6.1 fallback narrowed to the art. 5.5.3.7 choice, bag-visibility rule and electronic standard-format register added."
+        },
+        {
+          "propositionId": "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+          "inputSha256": "7d5a353f4bc3d8df92a9b47d87cd76c838648a5c49b1a3d0ef6ab3386539f020",
+          "outputSha256": "f16370f615b8eeae2764df44eb7c8ea8151eb5e1c5fac3d4bcce459430133d56",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus claude-w25-rev-a f1] The record says the rules apply 'where the collector ... applies the regime of a visual check at the producer' and 'only where the collector shows that the waste falls under subsection 5.5.3', which presents 5.5.3 as a regime the collector opts into. By its heading (archived VLAREMA Inhoudstafel, inserted by BVR 2 July 2021 art. 64, in force 27 August 2021) subsection 5.5.3 governs collection at several waste producers in one round with one vehicle in which their business residual waste becomes mixed; art. 5.5.6.1 only requires the collector to show which subsection applies and sends unclear cases to 5.5.4. The scope criterion that decides whether the check before loading applies is missing.",
+              "proposedCorrection": "State in the title and conditions that subsection 5.5.3 applies where business residual waste is collected at several waste producers in one round with one vehicle in which it becomes mixed (heading of onderafdeling 5.5.3), that the collector must show under art. 5.5.6.1 which subsection applies, and that without clarity about the art. 5.5.3.7 choice subsection 5.5.4 applies.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f1",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Verified: the heading of onderafdeling 5.5.3 in the archived flemish-vlarema-2012 Inhoudstafel (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021) reads 'Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling bij meerdere afvalstoffenproducenten in \u00e9\u00e9n ronde met \u00e9\u00e9n voertuig gebeurt, waarbij het bedrijfsrestafval van die afvalstoffenproducenten in dat voertuig gemengd raakt'; headings are not indexed passages, so the heading is quoted in a limitation and not cited as evidence. Title, actor and condition 0 now state that scope instead of a regime the collector applies; art. 5.5.6.1 only requires the collector to show which subsection applies (e15), sends an unclear acceptance choice under art. 5.5.3.7 to subsection 5.5.4 (e16), and its last sentence, now added (e17), applies exclusively subsection 5.5.4 to loads collected in different ways.",
+              "resolutionEvidence": [
+                "e15",
+                "e16",
+                "e17",
+                "p-c6da8c91f95933fd5e8979b9"
+              ]
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus claude-w25-rev-a f2] The limitation points to lk-16b4eac0 for the ban on non-transparent bags, but that record is now a retained SPLIT original; the active successor for art. 5.3.13.2 is lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2.",
+              "proposedCorrection": "Refer to lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 for art. 5.3.13.2.",
+              "rootCause": "STALE_NOTE",
+              "id": "f2",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. lk-16b4eac0 is SPLIT with successors lk-a9b31a1d and lk-825e1ab0; lk-a9b31a1d (ACTIVE) states art. 5.3.13.2. Limitation 2 now names lk-a9b31a1d as the record for the ban and lk-16b4eac0 only as its split original. The art. 5.3.13.2 reference in the binding text is e6.",
+              "resolutionEvidence": [
+                "e6",
+                "p-f74ac3fa10fe68fa7a898b7d"
+              ]
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "[Opus claude-w25-rev-a f3] Art. 5.5.3.2 also requires the lid of a lidded container to be opened for the check and the visible material of transparent or protruding bags to be checked; art. 5.5.3.4, second paragraph, requires the register on an electronic medium in OVAM's standard format. These are not stated.",
+              "proposedCorrection": "Add the lid-opening and bag-visibility rules of art. 5.5.3.2 and the electronic standard-format register, or list them as not restated.",
+              "rootCause": "OTHER",
+              "id": "f3",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 5.5.3.2 lid opening (e18) and bag visibility (e19) are added to condition 1; art. 5.5.3.4, second paragraph, electronic medium and compulsory OVAM template (e20, e21) to condition 3 and the title.",
+              "resolutionEvidence": [
+                "e18",
+                "e19",
+                "e20",
+                "e21"
+              ]
+            },
+            {
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/limitations/2",
+              "explanation": "[Opus claude-w25-rev-b f1] The limitation points to lk-16b4eac0 for the ban on non-transparent bags, but that record is now SPLIT; the ACTIVE successor for art. 5.3.13.2 is lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2.",
+              "proposedCorrection": "Refer to lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 for the art. 5.3.13.2 ban.",
+              "rootCause": "STALE_NOTE",
+              "id": "f4",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted (same as claude-w25-rev-a f2). Limitation 2 now refers to the active successor lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 for art. 5.3.13.2 (cited in e6).",
+              "resolutionEvidence": [
+                "e6",
+                "p-f74ac3fa10fe68fa7a898b7d"
+              ]
+            },
+            {
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/3",
+              "explanation": "[Opus claude-w25-rev-b f2] Art. 5.5.3.4, second paragraph, requires the register on an electronic medium in OVAM's standard format (template compulsory for exchange), and art. 5.5.3.2 requires a container lid to be opened for the check; neither is stated or listed as not restated.",
+              "proposedCorrection": "Add these two points or list them in the limitations as not restated.",
+              "rootCause": "MISSING_CONTEXT",
+              "id": "f5",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. The register on an electronic medium with the compulsory OVAM template (art. 5.5.3.4, second paragraph, e20, e21) and the opening of a container lid (art. 5.5.3.2, e18) are now stated in conditions 3 and 1.",
+              "resolutionEvidence": [
+                "e18",
+                "e20",
+                "e21"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2066c36fb08e4da78d182688",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-56807515f260a3ab92c9b1ea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-90eeb527fd467758cc27710e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f486e231faa8f3a68ee0e09b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c6da8c91f95933fd5e8979b9",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {},
+          "unreadSources": [
+            "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREMA section 5.5 and its amending decrees: not read; the archived Codex Vlaanderen consolidation was used."
+          ],
+          "notes": "LR5 improvement 2026-12-24: scope of subsection 5.5.3 by its heading, last sentence of art. 5.5.6.1, lid-opening and bag-visibility rules, electronic standard-format register added; art. 5.3.13.2 reference now names the active successor lk-a9b31a1d."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 9235 propositions, worktree at main a8baa6d61782 with the four corrections"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "9235 records, 3313 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-f6168156-3a03-43b8-9c0d-cd1cba28be5e and validate.history fr-3e611a59-784c-47b3-836a-3a4981c3b6fb",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true for 4 records at main 02ea781060a1, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-c556b29e8abd2b1ec4a7da6a, fence 1497 (scope improvement:lp-f1c540818658907bb3980054), routed by improvement.plan fr-9036ede6-2d35-4ae8-b7a8-39f3282e05d4. Findings handled: FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; both MAJOR and all nine MINOR findings resolved, none dismissed. No split or merge. Scope criteria rest on the Inhoudstafel headings of onderafdelingen 5.5.3 and 5.5.4 of the archived consolidation, which are not indexed passages; they are quoted in limitations. The amending decree of 5 June 2026 contains no provision of section 5.5. No twin carries the same defect: the unassigned siblings lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0 and lk-197725ac-abff-45a3-8d64-b9f34c5b531d mention 'check at the producer' only in their historical LR5 split line. Typed edges to the SPLIT record lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d come only from its own successors lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2 and lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d (SPLIT_FROM); lk-fce8ee9a named it only in limitation text, now corrected."
+    },
+    "propositions": {
+      "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38",
+        "kind": "obligation",
+        "title": "VLAREMA arts. 5.5.3.6 to 5.5.3.8 (versions from 27 August and 1 September 2021): under subsection 5.5.3 (collection at several waste producers in one round with one vehicle in which their business residual waste becomes mixed), business residual waste in which hazardous waste is seen is refused and the container is not loaded; where non-hazardous waste under the sorting duty is seen, the collector, dealer or broker either refuses the waste and leaves the container unloaded, or loads it and enters the non-conformity in OVAM's central register by the next working day (sole traders without legal personality excepted), or loads it and tips the whole load at a permitted location so that it meets the result requirements of art. 5.5.4.4, if necessary after post-sorting, before incineration; each refusal is also noted in the non-conformity register",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-30676c7506b7b276b6797f7a",
+            "versionId": "1431682",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "Als bij de visuele controle gevaarlijke afvalstoffen worden waargenomen, wordt het afval geweigerd en mag de inhoud van het recipi\u00ebnt niet in het voertuig worden meegenomen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-2a304bfa8860d8b819899652",
+            "versionId": "1431683",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Als bij de visuele controle niet-gevaarlijke afvalstoffen worden waargenomen die onder de sorteerplicht vallen, kan de inzamelaar, afvalstoffenhandelaar of -makelaar:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-2a304bfa8860d8b819899652",
+            "versionId": "1431683",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 het afval weigeren en de inhoud van het recipi\u00ebnt niet meenemen in het voertuig. Als de weigering gebeurt bij elk recipi\u00ebnt waarvoor een sorteerfout is opgemerkt tijdens de ophaalronde, mag het bedrijfsrestafval dat wel meegenomen wordt tijdens de ophaalronde naar verbranding worden afgevoerd, ook al zijn er alsnog niet-gevaarlijke afvalstoffen die onder de sorteerplicht vallen in aanwezig. Er zijn daarvoor geen verdere resultaatsvoorschriften van toepassing. Voor gevaarlijke afvalstoffen blijft een nultolerantie gelden voor afvoer naar verbranding of storten;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-2a304bfa8860d8b819899652",
+            "versionId": "1431683",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "2\u00b0 het afval meenemen in het voertuig en de non-conformiteit, met alle elementen, vermeld in artikel 5.5.3.4 uiterlijk de volgende werkdag ingeven in het centraal non-conformiteitenregister beheerd door de OVAM, met uitzondering voor non-conformiteiten bij eenmanszaken zonder rechtspersoonlijkheid."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-2a304bfa8860d8b819899652",
+            "versionId": "1431683",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "3\u00b0 het afval meenemen in het voertuig en de volledige vracht uitkiepen op een daartoe vergunde locatie. Vervolgens moet het afval van de volledige vracht, waar nodig door middel van nasortering, voldoen aan de resultaatsvoorschriften van artikel 5.5.4.4 alvorens naar verbranding te worden afgevoerd."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-2a304bfa8860d8b819899652",
+            "versionId": "1431683",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Als dat gebeurt bij elk recipi\u00ebnt waarvoor een sorteerfout is opgemerkt tijdens de ophaalronde, mag het bedrijfsrestafval naar verbranding worden afgevoerd, ook al zijn er alsnog niet-gevaarlijke afvalstoffen die onder de sorteerplicht vallen aanwezig."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-a703fb544549d68b3ca06928",
+            "versionId": "1431684",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Elke weigering van gevaarlijk of niet-gevaarlijk afval, waarbij het afval niet wordt meegenomen, wordt bijkomend genoteerd in het register, vermeld in artikel 5.5.3.4."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-c6da8c91f95933fd5e8979b9",
+            "versionId": "1431701",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "Als het afval valt onder de toepassing van onderafdeling 5.5.3, moet duidelijk zijn welke keuze gemaakt is voor de acceptatie, vermeld in artikel 5.5.3.7. Als er geen duidelijkheid is, gelden de regels, vermeld in onderafdeling 5.5.4."
+          }
+        ],
+        "actor": {
+          "text": "The collector, dealer or broker of business residual waste whose collection falls under subsection 5.5.3 (round collection at several waste producers with one vehicle, waste mixed, by the heading of the subsection); the waste producer keeps a refused container.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Refuses waste in which hazardous waste is seen; for non-hazardous waste under the sorting duty, applies one of the three options of art. 5.5.3.7, and notes each refusal in the register.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Hazardous waste seen at the visual check: the waste is refused and the content of the container may not be taken into the vehicle.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Non-hazardous waste under the sorting duty seen at the visual check: the collector may (1\u00b0) refuse the waste and not load the container, (2\u00b0) load it and enter the non-conformity with all elements of art. 5.5.3.4 in OVAM's central register at the latest on the next working day, except for sole traders without legal personality, or (3\u00b0) load it and tip the whole load at a permitted location, after which the whole load must meet the result requirements of art. 5.5.4.4, if necessary by post-sorting, before it is sent to incineration.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Under options 1\u00b0 and 2\u00b0, applied to every container in which a sorting error was noticed during the round, the business residual waste taken along may be sent to incineration even if non-hazardous waste under the sorting duty is still present; zero tolerance remains for hazardous waste.",
+            "evidenceIds": [
+              "e3",
+              "e6"
+            ]
+          },
+          {
+            "text": "The choice made for acceptance under art. 5.5.3.7 must be clear; if it is not, the rules of subsection 5.5.4 apply (art. 5.5.6.1).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "Each refusal of hazardous or non-hazardous waste, where the waste is not taken along, is additionally noted in the non-conformity register of art. 5.5.3.4.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Option 2\u00b0: entry in OVAM's central register at the latest on the next working day.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6\u2026ab20b5a); the articles are shown in the versions named in the title, without an end date in the archive. Later amendments were not verified.",
+          "Section 5.5 does not apply in the cases of art. 5.5.1.1 (among others business residual waste comparable to household waste that is collected through the municipal channels and charged under art. 10 of the Materials Decree); not restated here.",
+          "The check and the register are in lk-fce8ee9a-2183-40f1-987d-baacb275bedd and the notice to the producer in lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0. Refusal under subsection 5.5.4 (collection individually per waste producer) is in lk-d38e2623-953b-4500-bf39-7752ef58bf61.",
+          "For Flie: a site lead could record a refused container or a received non-conformity notice as an event on the site, for the office's follow-up; Flie does not record non-conformities for collectors.",
+          "LR5 improvement 2026-12-24: split from lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3, which two blind Opus reviews (claude-w25-rev-a and -b) found joined the rules of subsections 5.5.3, 5.5.4 and 5.5.5 with different actors and triggers, presented the check at the producer as the general rule and gave refusal as optional also for hazardous waste; this record states the refusal and acceptance options of arts. 5.5.3.6 to 5.5.3.8.",
+          "Scope criterion from the heading of onderafdeling 5.5.3 in the archived consolidation (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021): \"Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling bij meerdere afvalstoffenproducenten in \u00e9\u00e9n ronde met \u00e9\u00e9n voertuig gebeurt, waarbij het bedrijfsrestafval van die afvalstoffenproducenten in dat voertuig gemengd raakt\". Headings are not indexed as passages, so it is not cited as evidence.",
+          "LR5 improvement 2026-12-24: after final review claude-w25-rev-a, subsection 5.5.3 is described by its heading (round collection at several producers with one vehicle, waste mixed) instead of 'the regime of a visual check at the producer'.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "Atomic successor (subsection 5.5.3, refusal and acceptance options) of the compound original, from the same archived text."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+            "evidenceIds": [
+              "e7"
+            ],
+            "note": "Art. 5.5.3.8 notes each refusal in the non-conformity register of art. 5.5.3.4."
+          }
+        ]
+      },
+      "lk-d38e2623-953b-4500-bf39-7752ef58bf61": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d38e2623-953b-4500-bf39-7752ef58bf61",
+        "kind": "obligation",
+        "title": "VLAREMA art. 5.5.4.5 (version from 1 September 2021): under subsection 5.5.4 (collection individually per waste producer, without mixing of several producers' business residual waste in one vehicle), a collector, dealer or broker that notices sorting errors during collection at the customer may refuse the waste and leave it at the waste producer; it draws up a non-conformity, informs the producer and notes each refusal in the register, except refusals concerning sole traders without legal personality",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-9c4125a6f86801415c79de18",
+            "versionId": "1431690",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Als een inzamelaar, afvalstoffenhandelaar of -makelaar tijdens de ophaling bij de klant sorteerfouten opmerkt, mag het afval geweigerd worden en blijven staan bij de afvalstoffenproducent."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-9c4125a6f86801415c79de18",
+            "versionId": "1431690",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "De inzamelaar, afvalstoffenhandelaar of -makelaar maakt een non-conformiteit op conform artikel 5.5.4.2 en brengt de afvalstoffenproducent daarvan op de hoogte conform artikel 5.5.4.3."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-9c4125a6f86801415c79de18",
+            "versionId": "1431690",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Elke weigering, waarbij het afval niet wordt meegenomen, wordt genoteerd in het register, vermeld in artikel 5.5.4.2, met uitzondering van weigeringen die betrekking hebben op eenmanszaken zonder rechtspersoonlijkheid."
+          }
+        ],
+        "actor": {
+          "text": "The collector, dealer or broker of business residual waste under subsection 5.5.4 (collection individually per waste producer, by the heading of the subsection); the waste producer keeps the refused waste.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "May refuse the waste and leave it at the waste producer; then draws up a non-conformity, informs the producer and notes the refusal in the register.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Sorting errors noticed during collection at the customer.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "The non-conformity is drawn up under art. 5.5.4.2 and the producer informed under art. 5.5.4.3.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Refusals concerning sole traders without legal personality are not noted in the register.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6\u2026ab20b5a); the articles are shown in the versions named in the title, without an end date in the archive. Later amendments were not verified.",
+          "Section 5.5 does not apply in the cases of art. 5.5.1.1 (among others business residual waste comparable to household waste that is collected through the municipal channels and charged under art. 10 of the Materials Decree); not restated here.",
+          "The register is in lk-f7911266-c211-4ef2-b246-36f2bcba1472 and the notice by the next working day in lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0. A permitted processor accepting directly refuses at its site instead (lk-197725ac-abff-45a3-8d64-b9f34c5b531d).",
+          "For Flie: a site lead could record a refused container or a received non-conformity notice as an event on the site, for the office's follow-up; Flie does not record non-conformities for collectors.",
+          "LR5 improvement 2026-12-24: split from lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3, which two blind Opus reviews (claude-w25-rev-a and -b) found joined the rules of subsections 5.5.3, 5.5.4 and 5.5.5 with different actors and triggers, presented the check at the producer as the general rule and gave refusal as optional also for hazardous waste; this record states the refusal at the customer of art. 5.5.4.5.",
+          "Scope criterion from the heading of onderafdeling 5.5.4 in the archived consolidation (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021): \"Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling individueel per afvalstoffenproducent gebeurt, waarbij bedrijfsrestafval van meerdere afvalstoffenproducenten niet in \u00e9\u00e9n voertuig gemengd raakt\". Headings are not indexed as passages, so it is not cited as evidence.",
+          "LR5 improvement 2026-12-24: after final review claude-w25-rev-a, subsection 5.5.4 is described by its heading (collection individually per producer, no mixing in one vehicle) instead of 'the regime without a check at the producer'.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor (art. 5.5.4.5, refusal at the customer) of the compound original, from the same archived text."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ],
+            "note": "Art. 5.5.4.5 requires a non-conformity under art. 5.5.4.2 and notes refusals in that register."
+          }
+        ]
+      },
+      "lk-f7911266-c211-4ef2-b246-36f2bcba1472": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f7911266-c211-4ef2-b246-36f2bcba1472",
+        "kind": "obligation",
+        "title": "VLAREMA subsection 5.5.4 (art. 5.5.4.1 and 5.5.4.3/1 in versions from 8 April 2024, arts. 5.5.4.2 and 5.5.4.6 from 1 September 2021) with arts. 5.5.5.1 and 5.5.6.1: where business residual waste is collected individually per waste producer, without the waste of several producers becoming mixed in one vehicle (heading of subsection 5.5.4), and also where waste falls under subsection 5.5.3 but the acceptance choice under art. 5.5.3.7 is not clear, where waste sent to incineration together was collected in different ways and can fall under different subsections, and for a permitted processor accepting directly from the first waste producer, the business residual waste of each first waste producer is tipped at a permitted location and there thoroughly checked for waste under the sorting duty; each observed sorting error or non-transparent bag is a non-conformity recorded in a non-conformity register kept on an electronic medium (date, producer's name and enterprise number, establishment number or collection address, description; sole traders without legal personality excluded), updated every working day and kept at least five years; in OVAM's optional central register the data are erased after 18 months",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-926a3ee84e32955fd3f9e56c",
+            "versionId": "1499465",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Het bedrijfsafval van elke eerste afvalstoffenproducent wordt uitgekipt op een daartoe vergunde locatie. Daar gebeurt een grondige visuele controle op de sorteerplicht."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-926a3ee84e32955fd3f9e56c",
+            "versionId": "1499465",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Tijdens de controle hoeven gesloten zakken niet te worden geopend."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Als bij de visuele controle afvalstoffen worden waargenomen die onder de sorteerplicht vallen, wordt er een non-conformiteit opgesteld. Elke non-conformiteit wordt bijgehouden in een non-conformiteitenregister, met uitzondering van non-conformiteiten die betrekking hebben op eenmanszaken zonder rechtspersoonlijkheid, waarin volgende elementen worden beschreven:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 de datum van de non-conformiteit;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "2\u00b0 de naam en het ondernemingsnummer van de afvalstoffenproducent waarbij de non-conformiteit werd opgesteld;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "3\u00b0 het vestigingsnummer of ophaaladres van de afvalstoffenproducent waarbij de non-conformiteit werd opgesteld;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "4\u00b0 een duidelijke omschrijving van de non-conformiteit, met minstens een beschrijving van de afvalstoffen die zijn waargenomen en die onder de sorteerplicht vallen."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Als alternatief kan de inzamelaar, afvalstoffenhandelaar of -makelaar zijn non-conformiteiten bijhouden in een centraal non-conformiteitenregister dat wordt beheerd door de OVAM en waarin overtreders in kaart worden gebracht."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "De gegevens in het centraal non-conformiteitenregister worden gewist na 18 maanden."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-46b672e302a16e7e2c2770cb",
+            "versionId": "1499466",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Als de inzamelaar, afvalstoffenhandelaar of -makelaar bij de visuele controle een niet-transparante afvalzak waarneemt, zoals verboden door artikel 5.3.13.2, behandelt hij dat als een non-conformiteit op dezelfde manier als bij het waarnemen van afvalstoffen die onder de sorteerplicht vallen."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-7385820d021f903d5d89085b",
+            "versionId": "1431691",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Het non-conformiteitenregister wordt minstens elke werkdag aangevuld met de meest recente gegevens. De gegevens in het register worden minstens vijf jaar bijgehouden."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-c6da8c91f95933fd5e8979b9",
+            "versionId": "1431701",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "De inzamelaar, afvalstoffenhandelaar of -makelaar van bedrijfsrestafval of de vergunde verwerker die bedrijfsrestafval aanvaardt, toont aan of het door hem naar verbranding afgevoerde of verbrande bedrijfsrestafval valt onder de regels van onderafdeling 5.5.3, 5.5.4 of 5.5.5."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-c6da8c91f95933fd5e8979b9",
+            "versionId": "1431701",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "Als het afval valt onder de toepassing van onderafdeling 5.5.3, moet duidelijk zijn welke keuze gemaakt is voor de acceptatie, vermeld in artikel 5.5.3.7. Als er geen duidelijkheid is, gelden de regels, vermeld in onderafdeling 5.5.4."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-c6da8c91f95933fd5e8979b9",
+            "versionId": "1431701",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "Als gelijktijdig naar verbranding afgevoerd bedrijfsrestafval bestaat uit afval dat op verschillende wijzen is ingezameld en onder verschillende onderafdelingen kan vallen, gelden uitsluitend de regels, vermeld in onderafdeling 5.5.4."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-2bb47cb7147d59dea3836b96",
+            "versionId": "1431699",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "De vergunde verwerker die rechtstreeks bedrijfsrestafval aanvaardt van een eerste afvalstoffenproducent zonder tussenkomst van een geregistreerde inzamelaar, afvalstoffenhandelaar of -makelaar, leeft de bepalingen van onderafdeling 5.5.4 na."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-926a3ee84e32955fd3f9e56c",
+            "versionId": "1499465",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Als de zak doorzichtig is of als er afvalstoffen gedeeltelijk uit de zak steken, wordt het zichtbare materiaal gecontroleerd volgens een visuele controle en voor zover dat mogelijk is zonder de zak te openen."
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Het non-conformiteitenregister wordt bijgehouden op een elektronische drager met het oog op een eenvoudige uitwisseling van registergegevens tussen de OVAM, de toezichthouders en de houder van het register."
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-b64f24340b271064fe43e691",
+            "versionId": "1431687",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "De OVAM voorziet in een standaardformaat voor het register en stelt dat op de website ter beschikking. Bij de uitwisseling is het gebruik van dat sjabloon verplicht."
+          }
+        ],
+        "actor": {
+          "text": "The collector, dealer or broker of business residual waste whose collection falls under subsection 5.5.4 (collection individually per waste producer, without mixing of several producers' business residual waste in one vehicle, by the heading of the subsection) or to which art. 5.5.6.1 applies subsection 5.5.4, and the permitted processor that accepts business residual waste directly from the first waste producer (art. 5.5.5.1, first paragraph).",
+          "evidenceIds": [
+            "e12",
+            "e15"
+          ]
+        },
+        "action": {
+          "text": "Has the waste of each first waste producer tipped at a permitted location for a thorough visual check, and records each sorting error as a non-conformity in a non-conformity register.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Subsection 5.5.4 governs collection individually per waste producer, where the business residual waste of several producers is not mixed in one vehicle (heading of the subsection; see limitations). The collector, dealer or broker must show whether the waste falls under subsection 5.5.3, 5.5.4 or 5.5.5; subsection 5.5.4 also applies where the waste falls under subsection 5.5.3 but the acceptance choice under art. 5.5.3.7 is not clear, and exclusively where business residual waste sent to incineration together was collected in different ways and can fall under different subsections (art. 5.5.6.1).",
+            "evidenceIds": [
+              "e12",
+              "e13",
+              "e14"
+            ]
+          },
+          {
+            "text": "Closed bags need not be opened during the check; where a bag is transparent or waste protrudes from it, the visible material is checked visually as far as possible without opening the bag.",
+            "evidenceIds": [
+              "e2",
+              "e16"
+            ]
+          },
+          {
+            "text": "A non-transparent waste bag (prohibited by art. 5.3.13.2) is treated as a non-conformity in the same way as observed waste under the sorting duty.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "Each non-conformity records the date, the producer's name and enterprise number, its establishment number or collection address, and a clear description with at least the waste observed that falls under the sorting duty. Instead of its own register, the collector may keep its non-conformities in a central register managed by OVAM. The register is kept on an electronic medium for easy exchange of register data between OVAM, the supervisors and its holder; OVAM provides a standard format on its website, and the use of that template is compulsory for the exchange.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e17",
+              "e18"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Non-conformities concerning sole traders without legal personality are not kept in the register.",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The register is updated at least every working day and its data are kept for at least five years; the data in OVAM's central register are erased after 18 months.",
+            "evidenceIds": [
+              "e11",
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6\u2026ab20b5a); the articles are shown in the versions named in the title, without an end date in the archive. Later amendments were not verified.",
+          "Section 5.5 does not apply in the cases of art. 5.5.1.1 (among others business residual waste comparable to household waste that is collected through the municipal channels and charged under art. 10 of the Materials Decree); not restated here.",
+          "The result requirements of art. 5.5.4.4 (maximum pieces and volumes per 10 m3 of business residual waste sent to incineration) are not restated. The notice to the producer by the next working day is in lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0, refusal at the customer under this regime in lk-d38e2623-953b-4500-bf39-7752ef58bf61 and the processor's refusal at its site in lk-197725ac-abff-45a3-8d64-b9f34c5b531d; the check before loading under subsection 5.5.3 (round collection at several producers with one vehicle) is in lk-fce8ee9a-2183-40f1-987d-baacb275bedd.",
+          "The non-conformity register is a collector-side record; it contains producer identification (enterprise data, not personal data of workers).",
+          "For Flie: a site lead could record a refused container or a received non-conformity notice as an event on the site, for the office's follow-up; Flie does not record non-conformities for collectors.",
+          "LR5 improvement 2026-12-24: split from lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3, which two blind Opus reviews (claude-w25-rev-a and -b) found joined the rules of subsections 5.5.3, 5.5.4 and 5.5.5 with different actors and triggers, presented the check at the producer as the general rule and gave refusal as optional also for hazardous waste; this record states the check and the register under subsection 5.5.4.",
+          "Scope criterion from the heading of onderafdeling 5.5.4 in the archived consolidation (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021): \"Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling individueel per afvalstoffenproducent gebeurt, waarbij bedrijfsrestafval van meerdere afvalstoffenproducenten niet in \u00e9\u00e9n voertuig gemengd raakt\". Headings are not indexed as passages, so it is not cited as evidence.",
+          "LR5 improvement 2026-12-24: after final reviews claude-w25-rev-a and -b, the primary scope of subsection 5.5.4 is stated by its heading (collection individually per producer, no mixing in one vehicle) instead of the label 'regime without a check at the producer', the art. 5.5.6.1 fallback is limited to an unclear acceptance choice under art. 5.5.3.7 for waste under subsection 5.5.3, and the bag-visibility rule of art. 5.5.4.1 and the electronic standard-format register of art. 5.5.4.2, second paragraph, are added.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "Atomic successor (subsection 5.5.4, visual check after tipping and register) of the compound original, from the same archived text."
+          }
+        ]
+      },
+      "lk-fce8ee9a-2183-40f1-987d-baacb275bedd": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-fce8ee9a-2183-40f1-987d-baacb275bedd",
+        "kind": "obligation",
+        "title": "VLAREMA subsection 5.5.3 (arts. 5.5.3.1, 5.5.3.2 and 5.5.3.5/1 in versions from 8 April 2024, arts. 5.5.3.4 and 5.5.3.9 from 1 September 2021): where business residual waste is collected at several waste producers in one round with one vehicle in which it becomes mixed (heading of subsection 5.5.3), the collector, dealer or broker checks each container (opening the lid of a lidded container) for waste under the sorting duty when collecting at the first waste producer before loading (or during emptying with an OVAM-approved camera system), records observed sorting errors or a non-transparent bag as one non-conformity per producer and collection in a non-conformity register kept on an electronic medium (date, producer's name and enterprise number, establishment number or collection address, description; sole traders without legal personality excluded), updates the register every working day and keeps its data at least five years; in OVAM's optional central register the data are erased after 18 months",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-2066c36fb08e4da78d182688",
+            "versionId": "1499462",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Er gebeurt een visuele controle op de sorteerplicht op het moment dat het bedrijfsrestafval wordt opgehaald bij de eerste afvalstoffenproducent, vooraleer het afval in het voertuig wordt geladen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-2066c36fb08e4da78d182688",
+            "versionId": "1499462",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid kan een visuele controle ook gebeuren tijdens de lediging van de recipi\u00ebnten in het voertuig, als de afvalstoffen worden herkend via een camerasysteem en een dergelijk systeem aantoonbaar performanter werkt dan een visuele controle die voorafgaat aan de lediging van de recipi\u00ebnt. Een dergelijk camerasysteem moet door de OVAM goedgekeurd worden voor het in gebruik kan worden genomen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-56807515f260a3ab92c9b1ea",
+            "versionId": "1499463",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "De visuele controle gebeurt door minstens een inspectie van de afvalstoffen die aan de oppervlakte van het recipi\u00ebnt zichtbaar zijn."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-56807515f260a3ab92c9b1ea",
+            "versionId": "1499463",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Gesloten zakken hoeven niet te worden geopend."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+            "versionId": "1499464",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Als bij \u00e9\u00e9n afvalstoffenproducent tijdens dezelfde ophaling het bedrijfsrestafval uit verschillende recipi\u00ebnten wordt meegenomen, gebeurt de visuele controle bij elke recipi\u00ebnt. Als in meerdere recipi\u00ebnten afvalstoffen worden waargenomen die onder de sorteerplicht vallen, wordt er maar \u00e9\u00e9n non-conformiteit opgemaakt."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+            "versionId": "1499464",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Als de inzamelaar, afvalstoffenhandelaar of -makelaar bij de visuele controle een niet-transparante afvalzak waarneemt, zoals verboden door artikel 5.3.13.2, behandelt hij dat als een non-conformiteit op dezelfde manier als bij het waarnemen van afvalstoffen die onder de sorteerplicht vallen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Als bij de visuele controle afvalstoffen worden waargenomen die onder de sorteerplicht vallen, wordt een non-conformiteit opgesteld. Elke non-conformiteit wordt bijgehouden in een non-conformiteitenregister, met uitzondering van non-conformiteiten die betrekking hebben op eenmanszaken zonder rechtspersoonlijkheid, waarin de volgende elementen worden beschreven:"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "1\u00b0 de datum van de non-conformiteit;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "2\u00b0 de naam en het ondernemingsnummer van de afvalstoffenproducent waarbij de non-conformiteit werd opgesteld;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "3\u00b0 het vestigingsnummer of ophaaladres van de afvalstoffenproducent waarbij de non-conformiteit werd opgesteld;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "4\u00b0 een duidelijke omschrijving van de non-conformiteit, met minstens een beschrijving van de afvalstoffen die zijn waargenomen en die onder de sorteerplicht vallen."
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Als alternatief kan de inzamelaar, afvalstoffenhandelaar of -makelaar zijn non-conformiteiten bijhouden in een centraal non-conformiteitenregister dat wordt beheerd door de OVAM, waarin overtreders in kaart worden gebracht."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "De gegevens in het centraal non-conformiteitenregister worden gewist na 18 maanden."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-f486e231faa8f3a68ee0e09b",
+            "versionId": "1431685",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Het non-conformiteitenregister wordt minstens elke werkdag aangevuld met de meest recente gegevens. De gegevens in het non-conformiteitenregister worden minstens vijf jaar bijgehouden. Enkel de gegevens in het centraal non-conformiteitenregister beheerd door de OVAM worden na 18 maanden niet meer uitgewisseld met de toezichthouders en gewist."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-c6da8c91f95933fd5e8979b9",
+            "versionId": "1431701",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "De inzamelaar, afvalstoffenhandelaar of -makelaar van bedrijfsrestafval of de vergunde verwerker die bedrijfsrestafval aanvaardt, toont aan of het door hem naar verbranding afgevoerde of verbrande bedrijfsrestafval valt onder de regels van onderafdeling 5.5.3, 5.5.4 of 5.5.5."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-c6da8c91f95933fd5e8979b9",
+            "versionId": "1431701",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "Als het afval valt onder de toepassing van onderafdeling 5.5.3, moet duidelijk zijn welke keuze gemaakt is voor de acceptatie, vermeld in artikel 5.5.3.7. Als er geen duidelijkheid is, gelden de regels, vermeld in onderafdeling 5.5.4."
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-c6da8c91f95933fd5e8979b9",
+            "versionId": "1431701",
+            "versionStart": "2021-08-27",
+            "versionEnd": "",
+            "quote": "Als gelijktijdig naar verbranding afgevoerd bedrijfsrestafval bestaat uit afval dat op verschillende wijzen is ingezameld en onder verschillende onderafdelingen kan vallen, gelden uitsluitend de regels, vermeld in onderafdeling 5.5.4."
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-56807515f260a3ab92c9b1ea",
+            "versionId": "1499463",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Als de inzameling gebeurt door middel van containers met deksel, wordt het deksel van de container geopend om de controle uit te voeren."
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-56807515f260a3ab92c9b1ea",
+            "versionId": "1499463",
+            "versionStart": "2024-04-08",
+            "versionEnd": "",
+            "quote": "Als de zak doorzichtig is, of als er afvalstoffen gedeeltelijk uit de zak steken, wordt het zichtbare materiaal gecontroleerd voor zover dat mogelijk is zonder de zak te openen."
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "Het non-conformiteitenregister wordt bijgehouden op een elektronische drager met het oog op een eenvoudige uitwisseling van registergegevens tussen de OVAM, de toezichthouders en de houder van het non-conformiteitenregister."
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-vlarema-2012",
+            "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+            "passageId": "p-90eeb527fd467758cc27710e",
+            "versionId": "1431680",
+            "versionStart": "2021-09-01",
+            "versionEnd": "",
+            "quote": "De OVAM voorziet in een standaardformaat voor het non-conformiteitenregister en stelt dat op de website ter beschikking. Bij de uitwisseling is het gebruik van dat sjabloon verplicht."
+          }
+        ],
+        "actor": {
+          "text": "The collector, dealer or broker of business residual waste whose collection falls under subsection 5.5.3: collection at several waste producers in one round with one vehicle, in which their business residual waste becomes mixed (heading of the subsection).",
+          "evidenceIds": [
+            "e1",
+            "e15"
+          ]
+        },
+        "action": {
+          "text": "Visually checks the business residual waste for waste under the sorting duty at collection, before loading, and records each sorting error as a non-conformity in a non-conformity register.",
+          "evidenceIds": [
+            "e1",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Subsection 5.5.3 governs collection at several waste producers in one round with one vehicle in which their business residual waste becomes mixed (heading of the subsection; see limitations). The collector, dealer or broker must show whether the business residual waste it sends to incineration falls under subsection 5.5.3, 5.5.4 or 5.5.5 (art. 5.5.6.1). For waste under subsection 5.5.3 the acceptance choice under art. 5.5.3.7 must be clear; if there is no clarity, the rules of subsection 5.5.4 apply. Where business residual waste sent to incineration together was collected in different ways and can fall under different subsections, exclusively the rules of subsection 5.5.4 apply.",
+            "evidenceIds": [
+              "e15",
+              "e16",
+              "e17"
+            ]
+          },
+          {
+            "text": "The check covers at least the waste visible at the surface of the container; the lid of a lidded container is opened for the check. Closed bags need not be opened; where a bag is transparent or waste protrudes from it, the visible material is checked as far as possible without opening the bag. Where several containers are collected from one producer in the same collection, each is checked, but only one non-conformity is drawn up.",
+            "evidenceIds": [
+              "e3",
+              "e18",
+              "e4",
+              "e19",
+              "e5"
+            ]
+          },
+          {
+            "text": "A non-transparent waste bag (prohibited by art. 5.3.13.2) is treated as a non-conformity in the same way as observed waste under the sorting duty.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "Each non-conformity records the date, the producer's name and enterprise number, its establishment number or collection address, and a clear description with at least the waste observed that falls under the sorting duty. Instead of its own register, the collector may keep its non-conformities in a central register managed by OVAM. The register is kept on an electronic medium for easy exchange of register data between OVAM, the supervisors and its holder; OVAM provides a standard format on its website, and the use of that template is compulsory for the exchange.",
+            "evidenceIds": [
+              "e8",
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e20",
+              "e21"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "By derogation from the check before loading, the check may take place during emptying of the containers into the vehicle if the waste is recognised by a camera system that demonstrably performs better; the system must be approved by OVAM before use.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Non-conformities concerning sole traders without legal personality are not kept in the register.",
+            "evidenceIds": [
+              "e7"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The register is updated at least every working day and its data are kept for at least five years; only the data in OVAM's central register are erased after 18 months.",
+            "evidenceIds": [
+              "e14",
+              "e13"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6\u2026ab20b5a); the articles are shown in the versions named in the title, without an end date in the archive. Later amendments were not verified.",
+          "Section 5.5 does not apply in the cases of art. 5.5.1.1 (among others business residual waste comparable to household waste that is collected through the municipal channels and charged under art. 10 of the Materials Decree); not restated here.",
+          "The notice to the producer by the next working day is in lk-abe73fcf-c7f6-4544-bdef-a820e5bf0de0; what happens to a container with a sorting error (refusal, central registration or post-sorting) is in lk-c7425d13-bb26-40c6-8c1d-a6e7edc31b38; the rules for collection individually per waste producer (subsection 5.5.4) are in lk-f7911266-c211-4ef2-b246-36f2bcba1472. The ban on non-transparent bags itself (art. 5.3.13.2) is lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2, a successor of the split record lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d.",
+          "The non-conformity register is a collector-side record; it contains producer identification (enterprise data, not personal data of workers).",
+          "For Flie: a site lead could record a refused container or a received non-conformity notice as an event on the site, for the office's follow-up; Flie does not record non-conformities for collectors.",
+          "LR5 improvement 2026-12-24: split from lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3, which two blind Opus reviews (claude-w25-rev-a and -b) found joined the rules of subsections 5.5.3, 5.5.4 and 5.5.5 with different actors and triggers, presented the check at the producer as the general rule and gave refusal as optional also for hazardous waste; this record states the check and the register under subsection 5.5.3.",
+          "Scope criterion from the heading of onderafdeling 5.5.3 in the archived consolidation (inserted by BVR 2 July 2021, art. 64, in force 27 August 2021): \"Regels voor de inzamelaars, afvalstoffenhandelaars en -makelaars van bedrijfsrestafval als de inzameling bij meerdere afvalstoffenproducenten in \u00e9\u00e9n ronde met \u00e9\u00e9n voertuig gebeurt, waarbij het bedrijfsrestafval van die afvalstoffenproducenten in dat voertuig gemengd raakt\". Headings are not indexed as passages, so it is not cited as evidence.",
+          "LR5 improvement 2026-12-24: after final reviews claude-w25-rev-a and -b, the scope of subsection 5.5.3 is stated by its heading (round collection at several producers with one vehicle, waste mixed) instead of as a regime the collector applies, the last sentence of art. 5.5.6.1 (loads collected in different ways: only subsection 5.5.4) is added, the lid-opening and bag-visibility rules of art. 5.5.3.2 and the electronic standard-format register of art. 5.5.3.4, second paragraph, are added, and the reference for art. 5.3.13.2 now names the active successor lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+            "evidenceIds": [
+              "e1",
+              "e7"
+            ],
+            "note": "Atomic successor (subsection 5.5.3, visual check at the producer and register) of the compound original, from the same archived text."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "02ea781060a160ec0b2bf41bf8e1c1491d13f4c7",
+  "createdAt": "2026-12-24T05:34:23Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
