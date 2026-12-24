@@ -1,0 +1,858 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6fd880ef7b327f7daf9575bb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-b29-im5"
+  },
+  "baseCommit": "7c92ce6b4e06196b4b61c3fdfe7051285bd480de",
+  "startedAt": "2026-12-24T03:01:22Z",
+  "completedAt": "2026-12-24T03:17:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    },
+    {
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb"
+    },
+    {
+      "sourceId": "eu-uk-trade-cooperation-agreement-consolidated-2025-01-04",
+      "sourceSha256": "4ff076f13a5a4428d89b6b1e2e9b743c23b07b6470da65e60d35b1accdab2516"
+    },
+    {
+      "sourceId": "tachograph-royal-decree-2016",
+      "sourceSha256": "bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425"
+    }
+  ],
+  "assigned": [
+    "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+    "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+    "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+    "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-31ed54ca-9be3-4ba7-8c28-18054461fc01",
+      "inputSha256": "88e701ab985c2233a6161f94293efd6b026bc66570a4c78c6092d549852ffc97",
+      "outputSha256": "d2095608d51b299e6154ba945edc484b595f851f7861ee5dab949acc7067052f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[claude-20261223-b26-rv1 f1] 'Actors responsible for conformity assessment' does not say who. Article 43(4) is passive, but the archived text answers it: Article 16(f) puts the procedure on the provider, and Article 25(1)(b) treats a distributor, importer, deployer or third party that substantially modifies the system as the provider.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the provider, including a party treated as provider under Article 25(1)(b), and add evidence from Articles 16(f) and 25(1)(b).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed. The actor is now the provider (Article 16(f)), including the distributor, importer, deployer or other third party that is considered the provider because of its substantial modification (Article 25(1)(b)); Article 25(2) on the original provider and Article 25(3) on product manufacturers were added from the neighbouring paragraphs.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "[claude-20261223-b26-rv1 f2] The condition refers to the exception for predetermined learning changes but does not link its record (lk-1ea156e9-1177-4a46-8f83-188ee5d44b39) or the definition of substantial modification in Article 3(23).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the links, or quote the second subparagraph and Article 3(23).",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed. The second subparagraph of Article 43(4) and the definition of Article 3(23) are quoted; the record lk-1ea156e9-1177-4a46-8f83-188ee5d44b39 is named in the limitations.",
+          "resolutionEvidence": ["e18", "e19", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[claude-20261223-b26-rv1 f3] The record only asks to verify commencement dates, though the same archived source gives them in Article 113: general application from 2 August 2026; high-risk classification (Chapter III, section 1) from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State these dates from the archived text or link lk-a0e931a9-797c-4080-8aa1-289a836b9dc2.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed. Article 113 and Article 111(1) and (2) are now timing claims with quotations. Article 43 itself (Section 5) is not among the delayed parts, so 2 August 2026 is stated for it, with the later dates for Sections 1 to 3 on which the duty depends; that combined reading is marked as a reading. The record lk-a0e931a9-797c-4080-8aa1-289a836b9dc2 is named in the limitations.",
+          "resolutionEvidence": ["e29", "e30", "e31", "e32", "e33", "e34", "e35", "e36"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261224-b29-rv9 f1] The actor \"Actors responsible for conformity assessment\" does not say who must act, and e1 (passive wording) names nobody. The Regulation does: Article 16(f) puts the Article 43 procedure on the provider, and Article 25(1)(b) makes a distributor, importer, deployer or other third party that substantially modifies a high-risk system (which stays high-risk) the provider, with the Article 16 duties. A deployer that modifies the system would not learn from this record that the duty falls on it.",
+          "proposedCorrection": "Name the provider, including the person who is treated as provider under Article 25(1)(b) because it made the substantial modification; quote Article 16(f) and Article 25(1)(b).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The actor is now the provider (Article 16(f)), including the distributor, importer, deployer or other third party that is considered the provider because of its substantial modification (Article 25(1)(b)); Article 25(2) on the original provider and Article 25(3) on product manufacturers were added from the neighbouring paragraphs.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e15"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261224-b29-rv9 f2] The continuing-learning carve-out is placed in a condition as a bare pointer (\"exception for predetermined learning changes\") and cites e1, which does not contain it. The second subparagraph of Article 43(4) has cumulative limits that are lost: the system continues to learn after placing on the market or putting into service, the changes were predetermined by the provider at the initial conformity assessment, and they are part of the information in the technical documentation of Annex IV, point 2(f).",
+          "proposedCorrection": "Move it to exceptions with these limits and add evidence quoting the second subparagraph of Article 43(4) (same passage).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The bare pointer was removed from the condition. The rule is now an exception with its limits: continued learning after placing on the market or putting into service, determination in advance by the provider at the initial conformity assessment, and inclusion in the Annex IV, point 2(f), documentation. Annex VII, point 4.7, under which a notified body decides whether a change requires a new assessment, was found nearby and added as a condition.",
+          "resolutionEvidence": ["e18", "e19", "e14"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "[claude-20261224-b29-rv9 f3] No timing is stated, only a general instruction to verify commencement dates. The archived Article 113 delays Chapter III, Sections 1 to 3 (classification and requirements) to 2 December 2027 (Annex III systems) and 2 August 2028 (Annex I systems), and Article 111(2) limits application to systems already on the market before that date.",
+          "proposedCorrection": "Add the dates of Article 113 and the transitional rule of Article 111(2), with quotations, or name them in a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Article 113 and Article 111(1) and (2) are now timing claims with quotations. Article 43 itself (Section 5) is not among the delayed parts, so 2 August 2026 is stated for it, with the later dates for Sections 1 to 3 on which the duty depends; that combined reading is marked as a reading.",
+          "resolutionEvidence": ["e29", "e30", "e31", "e32", "e33", "e34", "e35", "e36"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": [],
+          "explanation": "[claude-20261224-b29-rv9 f4] Not mentioned: Article 46 allows a temporary derogation from Article 43 authorised by a market surveillance authority, and under Article 2(2) Article 43 does not apply to high-risk systems related to products under Annex I, Section B.",
+          "proposedCorrection": "Add these as exceptions or as named limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Article 46(1), (2), (3) and (7) and Article 2(2) with Annex I, point 21, are exceptions with quotations. The exclusions of Article 2(3) and (6) were added after reading the whole of Article 2.",
+          "resolutionEvidence": ["e22", "e24", "e23", "e25", "e20", "e21", "e26", "e27", "e28"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44e2d2a9c1eaae77395a4073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c31354c79407ae58bee5cbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b900341a13885d6cf72fabab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e01651b0dcb38d30a1e185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd7c3ff4ff669ef829aa4e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b18c6179fe6bcc6cecd89fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8d8f6790acb369c67243e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f6e358da9727b6542d06099",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c42de263b20eef7e80a0c15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d50b9d56f17683a292cd50cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07313550e030a766dcf15d21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c974e5fde47e9bc3520e1887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5514d32db427c235288039b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6cc145a980745bb25482c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aaf89203c2be396e0ded12f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85d199b9e2edcdf5c3417dc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744 itself, the authentic Official Journal text of Regulation (EU) 2024/1689 and the Commission guidelines under Article 96(1)(c): not in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-a67c4e92-c48a-49e1-8d72-b7c1a6e20005",
+      "inputSha256": "8123b01bc148af98abf479debba76a324f7a0e7b2a4b3ff0d35f487551987018",
+      "outputSha256": "1236d8b00c39f4f977fdf5d818f1f8f9b5f70a1b2f1880c51d003ea1a9667ef4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "[claude-20261223-b29-rv1 f1] 'Unauthorised' drops whose authorisation counts: the text protects against manipulation or modification 'die niet door de gebruiker is toegestaan' (not permitted by the user).",
+          "proposedCorrection": "Write 'not permitted by the user'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: point 2(f) says 'die niet door de gebruiker is toegestaan'. Title and action now say 'not authorised by the user'.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[claude-20261223-b29-rv1 f2] The quoted Annex I text speaks of the products, not of an actor. The manufacturer follows from Article 13(1), which is neither quoted nor cited.",
+          "proposedCorrection": "Add Article 13(1) as evidence for the manufacturer.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Article 13(1) and the definition of manufacturer are quoted for the actor; the cases of Articles 21 and 22 in which another person counts as the manufacturer were added.",
+          "resolutionEvidence": ["e3", "e4", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv1 f3] No application date is stated. The limitation sends the reader to Article 71, but the archived text is available and definite: the Regulation applies from 11 December 2027 (Article 71(2)), and Article 69(2) limits it for products placed on the market before that date to those substantially modified afterwards. On 23 December 2026 this duty does not yet apply.",
+          "proposedCorrection": "State the 11 December 2027 application date and the Article 69(2) transition, with Articles 69 and 71 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The application date of 11 December 2027 (Article 71(2)) with its earlier exceptions and the transition of Article 69(2) and (3) are timing claims with quotations.",
+          "resolutionEvidence": ["e20", "e21", "e22", "e24", "e23"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "[claude-20261224-b29-rv9 f1] Point 2(f) protects against manipulation or modification \"die niet door de gebruiker is toegestaan\" (not authorised by the user). The record says only \"unauthorised\", so it loses whose authorisation counts. A change that the manufacturer or a third party authorises, but the user does not, is inside the text and could be read as outside the record.",
+          "proposedCorrection": "Write \"against any manipulation or modification not authorised by the user\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: the authorisation that counts is that of the user. Title and action were corrected, and a limitation says that the text does not state how the user gives it.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "[claude-20261224-b29-rv9 f2] The text names personal data or other data expressly; the record says only \"data\".",
+          "proposedCorrection": "Write \"personal or other data\".",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The action now says 'data, personal or other'.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "[claude-20261224-b29-rv9 f3] Annex I, Part I, point 2 addresses the product. The manufacturer follows from Article 13(1), which is not cited.",
+          "proposedCorrection": "Add Article 13(1) as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Article 13(1) and the definition of manufacturer are quoted for the actor.",
+          "resolutionEvidence": ["e3", "e4"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "[claude-20261224-b29-rv9 f4] The archived texts give the dates that the record leaves to be verified: application from 11 December 2027 (Article 71(2)); products placed on the market before that date fall under the requirements only if substantially modified from that date (Article 69(2)).",
+          "proposedCorrection": "Add both to timing with quotations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Articles 71(2) and 69(2) are timing claims with quotations. The scope and exclusions of Article 2 were added as well.",
+          "resolutionEvidence": ["e20", "e21", "e22", "e24", "e7", "e11", "e17", "e18"]
+        },
+        {
+          "id": "f8",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e2"],
+          "explanation": "[claude-20261224-b29-rv9 f5] \"Corruption reporting\" may be mistaken for the reporting duties of Article 14. Point 2(f) is a product property and does not say to whom corruption is reported.",
+          "proposedCorrection": "Say in a limitation that point 2(f) names no recipient and is separate from Article 14.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The title states the content of the requirement, and a limitation says that point 2(f) names no recipient and is separate from Article 14.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25fc9ee2be5eec6d93d7b4b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6516009617b218514f78b9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcd18c1a05c3cdc7011bbb5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa4f3e5c048ef61db54fb1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d445853fecedb4d36358a8b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e14e157108e240e7387bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c2c7843493d81204bde08b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1646247e866b97c7381d0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b0479adce21af9418bb085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce4a6f566c1dcc4e210af04e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaa37c81b66c92cff083f8a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa4fd6b0aa9b82ac95b1ef5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Official Journal text of Regulation (EU) 2024/2847, corrigenda, delegated and implementing acts and later amendments: not in the archive."
+      ]
+    },
+    {
+      "propositionId": "lk-a83c907e-e25a-4b13-8c40-8df9b31c0007",
+      "inputSha256": "1854553cae4c1c13e9f71c6b2c46e675f3088e5b908ea50cb6bff1ecedb95be5",
+      "outputSha256": "b7e13a6256718ce8ea13d042ced458663fef023dbbc31f564646fa5388e830d8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[claude-20261223-b29-rv2 f1] The derogations are flagged but not stated, although they are in the same passage: Article 8(5) gives multi-manned drivers 30 hours for a new daily rest of at least 9 hours, and Article 8(2 bis) allows up to 25 hours under conditions in occasional passenger transport.",
+          "proposedCorrection": "Move the two derogations to /exceptions with their quotations.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Confirmed. Article 8(5) and Article 8(2a) are now exceptions with their figures, conditions and quotations.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-20261223-b29-rv2 f2] The 24 hours run from the END of the previous daily or weekly rest; the action omits 'end of'.",
+          "proposedCorrection": "Write 'within 24 hours after the end of the previous daily or weekly rest'.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "resolutionNote": "Confirmed. The action now says 'after the end of the previous daily or weekly rest period'.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[claude-20261223-b29-rv2 f3] The limitation only says to check national derogations. The archive already holds the Belgian implementation: Belgian Royal Decree of 17 October 2016 (tachograph-royal-decree-2016), Art. 40 (p-75afb259de943532efa038d0) disapplies Articles 5 to 9 for listed transport, including vehicles used in connection with sewerage, flood protection, water, gas or electricity services and road maintenance (letter f).",
+          "proposedCorrection": "Name and link Art. 40 of the Royal Decree of 17 October 2016 as the Belgian derogation list for Articles 5 to 9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed. Article 40 of the Royal Decree of 17 October 2016 is quoted as the Belgian exception list, next to Article 13(1) of the Regulation.",
+          "resolutionEvidence": ["e32", "e33", "e34", "e35", "e31"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261224-b29-rv9 f1] The record states a 24-hour window for every driver in scope and only says that the multi-manning and passenger transport derogations \"require review\", citing e1, which contains neither. Both are in the cited article: under Article 8(5) a multi-manned driver must have taken a new daily rest of at least 9 hours within 30 hours of the end of a daily or weekly rest, and Article 8(2a) allows a 25-hour window once (or twice for longer services) for a single occasional passenger service under its conditions. For a two-driver crew the stated limit is wrong.",
+          "proposedCorrection": "Put both derogations in exceptions with their figures and conditions, quoting Article 8(5) and 8(2a) from the same passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Both derogations are exceptions with their figures and conditions, and the title announces them.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": [],
+          "explanation": "[claude-20261224-b29-rv9 f2] Article 12 (departure needed to reach a suitable stopping place, and the exceptional-circumstances rule that names Article 8(2)) and Article 9(1) (rest on a ferry or train may be interrupted) are not mentioned.",
+          "proposedCorrection": "Name both in exceptions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Articles 9(1) and 12 are exceptions with quotations. Reading on, Articles 3, 13 and 14, the AETR rule of Article 2(3) and the EU-UK rules were added too; Article 11 is an open point in the limitations.",
+          "resolutionEvidence": [
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e31",
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40",
+            "e42",
+            "e43",
+            "e44"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261224-b29-rv9 f3] What counts as a daily rest is not stated: at least 11 hours (or 3 plus 9), or a reduced rest of at least 9 but less than 11 hours (Article 4(g)). Without it the window cannot be checked.",
+          "proposedCorrection": "Refer to the definition in Article 4(g), or link the record that holds it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The definition of Article 4(f) and (g) is quoted as a condition, with the second subparagraph of Article 8(2) and Article 8(4). The record lk-e71f4a92-a6c2-48f1-9bd3-d1e7a3b20004 is named in the limitations.",
+          "resolutionEvidence": ["e10", "e11", "e12", "e13", "e45", "e47"]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261224-b29-rv9 f4] \"Daily driving rest window\" is unclear; the rule is about daily rest, not driving.",
+          "proposedCorrection": "Use, for example, \"Regulation 561/2006, Article 8(2): new daily rest within 24 hours\".",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The title now names the provision and the daily rest within 24 hours.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-049ebe81938ca8b78a3398aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf6e18a7d42caaa88f745d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d594c922620a5b29238f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d96c1641e3841350bc57929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09a4cf69ec9516bcb5d89211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc58449cd239f4a6ffd73dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75afb259de943532efa038d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71b967d8dfaff042ea5d87b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcce1177c6d43776cb12719f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4455dd00a60f7c85e5ad38fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e617ee7b741313f1d1130d7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-031606a623d029d7b553eb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bbf35cc84010e87882d6657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a694eb58040964469d49c634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57ee29088d55ec48907a3ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97ac278373b7685ed5c1a7d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf7ee8031c289f85a3aba260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c229ad25139764327c724ff8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d3da42ac9bc06e3f5ed5c40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of Regulation (EC) No 561/2006 after the consolidation of 31 December 2024: not archived.",
+        "Text of the AETR and Regulation (EC) No 1073/2009, Article 2, point 4: not read."
+      ]
+    },
+    {
+      "propositionId": "lk-d1b3c72e-e17b-4a6c-9d32-f8b2a1c90003",
+      "inputSha256": "94a29c2e5dea38d762801951d0991301d75c4b2dda4b0eed6f7f5a4b1a08c958",
+      "outputSha256": "e4756170923d69b3b99cc240bac790ba4fffb67f5d281adbbc44b0852425b5ee",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f1] The title says \"on international journeys\". The rule covers only international road transport partly outside the Article 2(2) area; journeys wholly within the EU, or between the EU, Switzerland and the EEA, stay under the Regulation. \"Company vehicles\" is not a term of the provision. The action and conditions are correct.",
+          "proposedCorrection": "Title: \"AETR whole-journey scope for EU or AETR-party registered vehicles on international transport partly outside the EU/EEA/Swiss area\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The title states the limit to international road transport partly outside the EU, Switzerland and the EEA and no longer says 'company vehicles'; a condition says that transport within those areas stays under the Regulation.",
+          "resolutionEvidence": ["e1", "e5", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-20261223-b29-rv5 f2] The EU-UK carve-out is only described as external context. The Trade and Cooperation Agreement is now archived: Article 465(1)(b) applies Annex 31, Part B, Sections 2 to 4 to Article 462 goods journeys, and Article 465(2) applies the AETR to the whole journey when it runs partly outside the Parties. This confirms the caution.",
+          "proposedCorrection": "Record the carve-out in exceptions with evidence from Articles 462 and 465, source eu-uk-trade-cooperation-agreement-consolidated-2025-01-04.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed against Articles 460 to 465 and Annex 31, Part B, Section 2, Article 1. The EU-UK goods rules and the return to the AETR under Article 465(2) are exceptions with quotations. The texts do not say expressly how they relate to Article 2(3); the limitations say so.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11", "e14", "e12", "e13"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "evidenceIds": [],
+          "explanation": "[claude-20261223-b29-rv5 f3] The limitation says that version dates are absent in the archived extraction. The archived text identifies itself as consolidated version 02006R0561, 31.12.2024, 005.001; only the index metadata has empty version fields.",
+          "proposedCorrection": "Say that the archive is the consolidated version of 31 December 2024 and that this is a consolidation date.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: the archived page identifies itself as consolidated version 02006R0561 of 31 December 2024, 005.001. The limitation now says this and that it is a consolidation date.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e4"],
+          "explanation": "[claude-20261223-b29-rv5 f4] Article 2(3)(a) attaches the regime to the vehicle and names no undertaking or driver. The actor is an inference.",
+          "proposedCorrection": "Mark the actor as inferred.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The actor now says that the provision names no person and that driver and undertaking are an inference.",
+          "resolutionEvidence": ["e1", "e4"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "evidenceIds": [],
+          "explanation": "[claude-20261223-b29-rv5 f5] The statement on the UK 2025 Regulations (regulation 2, effective 21 April 2025) could not be checked against the archive.",
+          "proposedCorrection": "Keep it marked as unverified external context.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Confirmed: the UK Regulations of 2025 are not in the archive. The limitation keeps them as unverified external context.",
+          "resolutionEvidence": ["e11"]
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "[claude-20261224-b29-rv9 f1] The title speaks of international journeys without the decisive limit. Article 2(3) applies only to international transport partly outside the areas of Article 2(2). Journeys within the EU, or between the EU, Switzerland and EEA countries, stay under Regulation 561/2006 whatever the country of registration. Read alone, the title points an ordinary Belgium-France trip to the AETR.",
+          "proposedCorrection": "Title such as: \"Regulation 561/2006, Article 2(3)(a): AETR applies to the whole journey for EU- or AETR-registered vehicles on international transport partly outside the EU, Switzerland and the EEA\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The title and a separate condition with Article 2(2) state the territorial limit; the Belgium-France journey is given as an example outside the rule.",
+          "resolutionEvidence": ["e1", "e5", "e2", "e3"]
+        },
+        {
+          "id": "f7",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e4"],
+          "explanation": "[claude-20261224-b29-rv9 f2] The action says that the provision \"sets out the general AETR whole-journey scope rule\" but not the consequence: the AETR applies instead of the Regulation, for the whole journey.",
+          "proposedCorrection": "Write \"The AETR, instead of Regulation 561/2006, applies to the whole journey\".",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. The action now states the consequence: the AETR, instead of the Regulation, applies to the whole journey.",
+          "resolutionEvidence": ["e1", "e4"]
+        },
+        {
+          "id": "f8",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": [],
+          "explanation": "[claude-20261224-b29-rv9 f3] The limitation treats the EU-UK Trade and Cooperation Agreement as outside context that is not archived evidence. A consolidated text is in the archive (eu-uk-trade-cooperation-agreement-consolidated-2025-01-04). Articles 462 and 465 can be cited; Article 465(2) itself sends transport partly outside the territory of the Parties to the AETR for the whole journey.",
+          "proposedCorrection": "Cite the archived articles for the EU-UK statement and keep only the UK regulations as unread.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed. Articles 460 to 462 and 465 and Annex 31 are quoted from the archived text; only the UK Regulations remain unread. For passenger transport, Article 476(5) refers to the Interbus Agreement, which is not read; that is a limitation.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11", "e14", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aad2f7fedae942cb597b69da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c0a2e986dd59ee5e9ad13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d19caa3ae5911eeec2c972f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483fc1b4e70cb7186dd01e09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba029f5fd98afc8ee61667b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-964aff1263e691484fb53cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91ef9306fc5b68509d78631d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764b4abe0dc0a3a746db2e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e60dff5f537b72c9c446f65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6569e28506651d81ff2aa429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b581470751bfb978f8e885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5037a783b310e8cc0e78f73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e38440c95a93735c4bd24d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66b639eaab12fb48807e7b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0db17f2263a90993e3322299",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae8b61a1c52fff0d77c48f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca2813d1fb34dc041bfbd6ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449b1834aa50045069ed185b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9707d77d8f34b88c93edfeff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text of the AETR and its list of contracting parties: not in the archive.",
+        "UK Drivers' Hours and Tachographs (Amendment and Modification) Regulations 2025: not in the archive.",
+        "Interbus Agreement, Section V: not read."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-55ecf2ab-b48e-47ae-a8ae-bcbbeeb8b6c8",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-55ecf2ab-b48e-47ae-a8ae-bcbbeeb8b6c8",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-48d87c8b-5b09-4f05-842e-d561d20e8812",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ]
+}

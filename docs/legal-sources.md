@@ -3116,3 +3116,15 @@ Original acquisition: [Actions run 51533198977](https://github.com/wvsever/Flie/
 | File id | Source | How | Authority | Status | Bytes | SHA-256 |
 |---|---|---|---|---|---|---|
 | `flemish-energy-amending-decree-2021-12-17-codex` | [Flemish decree of 17 December 2021 amending the Energiedecreet of 8 May 2009, Codex document 1036627: arts. 1 to 24 as shown on 24 December 2026; quantities missing in point 2.7.9 of art. 23; art. 24 in its version of 8 January 2023](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1036627) | browser | LEGISLATION | VERIFIED | 77769 | `dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499` |
+
+## Original wording of the Limosa decree of 2007 (24 December 2026)
+
+Archived for issue #279 from [Actions run 51550183860](https://github.com/wvsever/Flie/actions/runs/51550183860) after an independent archive review by session `claude-20261224-arei-archive`. This is original wording, partly replaced since: history only, not current law. The current text is `limosa-royal-decree-2007-03-20`. Source archive review only; legal force remains independently unverified.
+
+The downloaded file is not an extract of the decree alone. It holds 142 pages of the Gazette (printed pages 16975 to 17116), including notices about private persons, so only the decree's pages are kept ([ADR 0055](adr/0055-personal-data-in-archived-legal-sources.md)), cut with `scripts/legal-pdf-excerpt.py` (reproducible). Do not fetch the address again automatically.
+
+What was checked: number, date, title and signatures; report to the King and arts. 1 to 13 in both languages, read from the text layer, which is identical per page to that of the download; art. 3 also on the page images, where 1° to 3° are complete and legible in French and Dutch (printed pages 16982 and 16983). The Dutch text was compared by script with the archived Justel copy: 125 of 204 fragments are the same. The others are page headers and column joins, small spelling differences, the start of the next decree, and articles (among them arts. 3 to 7) whose wording here was not found in the consolidation, which shows a later version. Art. 12 sets commencement on 1 April 2007. Identity with the Gazette publisher's own file is UNKNOWN.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `limosa-royal-decree-2007-03-20-gazette-extract` | [Gazette of 28 March 2007](https://www.socialsecurity.be/site_nl/employer/applics/meldingsplicht/documents/pdf/ar_28032007.pdf#page=1), excerpt of PDF pages 1 to 12 (printed pages 16975 to 16986), numac 2007022443, French and Dutch, from a copy on the social security portal. The last page also holds the start of the royal decree of 19 March 2007 on risk groups (C-2007/12106), which is incomplete and must not be cited from here. Downloaded file SHA-256 `5ce3bd11292173bff0c26635e4f4b04552325e578e46c735ecb2a150f0c83cc6`, 1,306,672 bytes, not archived. | browser | LEGISLATION | SECONDARY_SOURCE | 416,778 | `2f4e99da00951b847be8e53a348d110cc6fe4fb19a7fd3ba2710b946e57f6983` |

@@ -5438,6 +5438,40 @@ class SubmissionTest(Fixture):
             package["packageId"], "IMPROVEMENT", SESSION_A, [mismatch])}))
         self.assertEqual(missing["status"], "INVALID")
 
+    def test_start_date_correction_cannot_restore_other_fields(self):
+        # Lost update of 24 Dec 2026: a start-date correction built from an older copy of the record
+        # carried the current input digest and restored the title, timing and exceptions it had replaced.
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], "IMPROVER")
+        finding = {"id": "f1", "code": "TIME", "severity": "MINOR", "path": "/legalValidity",
+                   "resolution": "RESOLVED", "explanation": "No sourced start date (synthetic)"}
+        stale = prop(1, "an older title")
+        it = dict(item(1, self.digest(1), "CORRECT", [finding]), outputSha256=DIGEST(stale))
+        refused = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "IMPROVEMENT", SESSION_A, [it]), "propositions": {pid(1): stale}}))
+        self.assertEqual(refused["errors"][0]["code"], "CHANGE_OUTSIDE_FINDINGS")
+        self.assertEqual(refused["result"]["records"], {pid(1): ["/title changed"]})
+        # A finding that names the title itself is an ordinary correction and is not limited.
+        named = dict(it, findings=[dict(finding, path="/title")])
+        self.assertEqual(self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "IMPROVEMENT", SESSION_A, [named]), "propositions": {pid(1): stale}})
+        )["status"], "OK")
+
+    def test_start_date_scope_rules(self):
+        lv = {"findings": [{"path": "/legalValidity/applicationFrom"}]}
+        before = {"title": "t", "timing": [{"text": "x", "evidenceIds": ["e1"]}],
+                  "legalValidity": {"evidenceIds": ["e2"]}, "limitations": ["a"],
+                  "evidence": [{"id": "e1", "quote": "q1"}, {"id": "e2", "quote": "old date"}]}
+        dated = dict(before, legalValidity={"evidenceIds": ["e3"]}, limitations=["a", "b"], review=None,
+                     evidence=[{"id": "e1", "quote": "q1"}, {"id": "e3", "quote": "new date"}])
+        self.assertEqual(remote.start_date_scope_problems(lv, before, dated), [])
+        dropped = dict(dated, evidence=[{"id": "e3", "quote": "new date"}])
+        self.assertEqual(remote.start_date_scope_problems(lv, before, dropped), ["/evidence e1 changed or removed"])
+        reverted = dict(dated, timing=[])
+        self.assertEqual(remote.start_date_scope_problems(lv, before, reverted), ["/timing changed"])
+        for other in ({"findings": []}, {"findings": [{"path": "/legalValidity"}, {"path": "/timing"}]}):
+            self.assertEqual(remote.start_date_scope_problems(other, before, reverted), [])
+
     def split(self, ex, n=1, successors=(101, 102), title=None):
         """(package, fence, parent, successor records, item) of a synthetic split of record n."""
         package, fence = self.claim(ex, [n], "IMPROVER")
