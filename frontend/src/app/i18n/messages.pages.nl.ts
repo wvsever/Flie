@@ -7721,6 +7721,42 @@ export const pagesNl: PageMessages = {
     'Op deze factuur staat geen btw-nummer van de klant, dus biedt Flie geen gestructureerd bestand aan. Het btw-nummer van een zakelijke klant vul je in bij de klantgegevens voordat je de factuur uitreikt.',
   'eInvoice.intro':
     'Voor een zakelijke klant in België is een gestructureerde factuur via het Peppol-netwerk de standaard. Flie maakt het bestand en verstuurt het niet: laad het in bij je eigen Peppol-aanbieder of facturatieprogramma.',
+  'eInvoice.introSend':
+    'Voor een zakelijke klant in België is een gestructureerde factuur via het Peppol-netwerk de standaard. Flie maakt het bestand en kan het aan je Peppol-aanbieder geven, of je downloadt het en verstuurt het zelf.',
+  'eInvoice.send.title': 'Versturen via Peppol',
+  'eInvoice.send.mock': 'Dit is een testaanbieder: er verlaat niets deze installatie.',
+  'eInvoice.send.start': 'Naar de klant versturen',
+  'eInvoice.send.confirm':
+    '{number} versturen naar {customer}? Je kunt het niet terugnemen; een fout verbeter je met een creditnota.',
+  'eInvoice.send.yes': 'Ja, versturen',
+  'eInvoice.send.retry': 'Opnieuw proberen',
+  'eInvoice.send.ask': 'Vragen wat ermee gebeurde',
+  'eInvoice.send.file': 'Verstuurd bestand downloaden',
+  'eInvoice.send.state.unconfirmed':
+    'Niet bevestigd: er kwam nog geen antwoord, dus misschien is ze verstuurd en misschien niet.',
+  'eInvoice.send.state.sent': 'Je aanbieder heeft ze aangenomen.',
+  'eInvoice.send.state.delivered': 'Afgeleverd bij de aanbieder van de klant.',
+  'eInvoice.send.state.refused': 'Geweigerd.',
+  'eInvoice.send.failure.rejected':
+    'De aanbieder of de kant van de klant heeft ze niet aanvaard. Controleer het bestand met je aanbieder.',
+  'eInvoice.send.failure.unknown-receiver':
+    'De klant is niet gevonden op het Peppol-netwerk. Verstuur de factuur op een andere manier, of vraag het aan de klant.',
+  'eInvoice.send.failure.unauthorized':
+    'Je aanbieder aanvaardde de toegang van deze installatie niet. Controleer de instellingen met wie ze beheert.',
+  'eInvoice.send.failure.rate-limited': 'Je aanbieder vraagt om even te wachten.',
+  'eInvoice.send.failure.unavailable': 'Je aanbieder antwoordde niet.',
+  'eInvoice.send.error.already-sent': 'Deze factuur is al aan je aanbieder gegeven.',
+  'eInvoice.send.error.switched-off': 'Deze installatie heeft geen aanbieder meer.',
+  'eInvoice.send.error.other-provider':
+    'Ze ging naar een andere aanbieder dan de huidige. Kijk daar wat ermee gebeurde.',
+  'eInvoice.send.error.amounts':
+    'De bedragen in het bestand verschillen van de uitgereikte factuur. Laad de pagina opnieuw en probeer nog eens.',
+  'eInvoice.send.error.parties':
+    'De ondernemingsnummers in het bestand verschillen van de uitgereikte factuur. Laad de pagina opnieuw en probeer nog eens.',
+  'eInvoice.send.error.unread':
+    'Flie kon niet lezen of deze factuur verstuurd is. Laad de pagina opnieuw.',
+  'eInvoice.send.error.general':
+    'Dat is niet gelukt. Kijk onder de titel wat er genoteerd is en probeer opnieuw.',
   'eInvoice.contract': 'Referentie van de overheidsopdracht',
   'eInvoice.contractHint':
     'Overgenomen uit de opdrachtgegevens van het project. Ze komt in het bestand als referentie van de opdracht; leeg laat ze weg. Kijk in de opdrachtdocumenten na wat de overheid nog vraagt.',

@@ -7583,6 +7583,42 @@ export const pagesEn = {
     'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',
   'eInvoice.intro':
     'For a business customer in Belgium, the default is a structured invoice sent over the Peppol network. Flie makes the file and does not send it: load it into your own Peppol provider or invoicing tool.',
+  'eInvoice.introSend':
+    'For a business customer in Belgium, the default is a structured invoice sent over the Peppol network. Flie makes the file and can hand it to your Peppol provider, or you download it and send it yourself.',
+  'eInvoice.send.title': 'Send over Peppol',
+  'eInvoice.send.mock': 'This is a test provider: nothing leaves this installation.',
+  'eInvoice.send.start': 'Send to the customer',
+  'eInvoice.send.confirm':
+    'Send {number} to {customer}? You cannot take it back; a mistake is corrected with a credit note.',
+  'eInvoice.send.yes': 'Yes, send it',
+  'eInvoice.send.retry': 'Try again',
+  'eInvoice.send.ask': 'Ask what happened',
+  'eInvoice.send.file': 'Download what was sent',
+  'eInvoice.send.state.unconfirmed':
+    'Not confirmed: no answer yet, so it may or may not have been sent.',
+  'eInvoice.send.state.sent': 'Your provider took it.',
+  'eInvoice.send.state.delivered': 'Delivered to the customer’s provider.',
+  'eInvoice.send.state.refused': 'Refused.',
+  'eInvoice.send.failure.rejected':
+    'The provider or the customer’s side did not accept it. Check the file with your provider.',
+  'eInvoice.send.failure.unknown-receiver':
+    'The customer was not found on the Peppol network. Send the invoice another way, or ask the customer.',
+  'eInvoice.send.failure.unauthorized':
+    'Your provider did not accept this installation’s access. Check the settings with whoever manages it.',
+  'eInvoice.send.failure.rate-limited': 'Your provider asks to wait a moment.',
+  'eInvoice.send.failure.unavailable': 'Your provider did not answer.',
+  'eInvoice.send.error.already-sent': 'This invoice was already handed to your provider.',
+  'eInvoice.send.error.switched-off': 'This installation has no provider any more.',
+  'eInvoice.send.error.other-provider':
+    'It was handed to another provider than the one configured now. Look there what happened.',
+  'eInvoice.send.error.amounts':
+    'The amounts in the file differ from the invoice as issued. Reload the page and try again.',
+  'eInvoice.send.error.parties':
+    'The company numbers in the file differ from the invoice as issued. Reload the page and try again.',
+  'eInvoice.send.error.unread':
+    'Flie could not read whether this invoice was sent. Reload the page.',
+  'eInvoice.send.error.general':
+    'That did not work. Look below the title what was recorded, and try again.',
   'eInvoice.contract': 'Reference of the public contract',
   'eInvoice.contractHint':
     'Taken from the project’s contract terms. It goes into the file as the contract reference; empty leaves it out. Check the contract documents for what else the authority asks for.',

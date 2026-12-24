@@ -7788,6 +7788,42 @@ export const pagesFr: PageMessages = {
     'Cette facture n’indique pas de numéro de TVA du client, donc Flie ne propose pas de fichier structuré. Le numéro de TVA d’un client professionnel s’ajoute aux données du client avant l’émission de la facture.',
   'eInvoice.intro':
     'Pour un client professionnel en Belgique, la règle par défaut est une facture structurée envoyée par le réseau Peppol. Flie crée le fichier et ne l’envoie pas : chargez-le chez votre propre fournisseur Peppol ou dans votre outil de facturation.',
+  'eInvoice.introSend':
+    'Pour un client professionnel en Belgique, la règle par défaut est une facture structurée envoyée par le réseau Peppol. Flie crée le fichier et peut le remettre à votre fournisseur Peppol, ou vous le téléchargez et l’envoyez vous-même.',
+  'eInvoice.send.title': 'Envoyer par Peppol',
+  'eInvoice.send.mock': 'Ceci est un fournisseur de test : rien ne quitte cette installation.',
+  'eInvoice.send.start': 'Envoyer au client',
+  'eInvoice.send.confirm':
+    'Envoyer {number} à {customer} ? Vous ne pourrez pas revenir en arrière ; une erreur se corrige par une note de crédit.',
+  'eInvoice.send.yes': 'Oui, envoyer',
+  'eInvoice.send.retry': 'Réessayer',
+  'eInvoice.send.ask': 'Demander ce qu’il en est',
+  'eInvoice.send.file': 'Télécharger le fichier envoyé',
+  'eInvoice.send.state.unconfirmed':
+    'Non confirmé : pas encore de réponse, la facture est peut-être partie ou non.',
+  'eInvoice.send.state.sent': 'Votre fournisseur l’a prise en charge.',
+  'eInvoice.send.state.delivered': 'Remise au fournisseur du client.',
+  'eInvoice.send.state.refused': 'Refusée.',
+  'eInvoice.send.failure.rejected':
+    'Le fournisseur ou le côté du client ne l’a pas acceptée. Vérifiez le fichier avec votre fournisseur.',
+  'eInvoice.send.failure.unknown-receiver':
+    'Le client est introuvable sur le réseau Peppol. Envoyez la facture autrement ou demandez au client.',
+  'eInvoice.send.failure.unauthorized':
+    'Votre fournisseur n’a pas accepté l’accès de cette installation. Vérifiez les réglages avec la personne qui la gère.',
+  'eInvoice.send.failure.rate-limited': 'Votre fournisseur demande d’attendre un moment.',
+  'eInvoice.send.failure.unavailable': 'Votre fournisseur n’a pas répondu.',
+  'eInvoice.send.error.already-sent': 'Cette facture a déjà été remise à votre fournisseur.',
+  'eInvoice.send.error.switched-off': 'Cette installation n’a plus de fournisseur.',
+  'eInvoice.send.error.other-provider':
+    'Elle a été remise à un autre fournisseur que l’actuel. Vérifiez là-bas ce qu’il en est.',
+  'eInvoice.send.error.amounts':
+    'Les montants du fichier diffèrent de la facture émise. Rechargez la page et réessayez.',
+  'eInvoice.send.error.parties':
+    'Les numéros d’entreprise du fichier diffèrent de la facture émise. Rechargez la page et réessayez.',
+  'eInvoice.send.error.unread':
+    'Flie n’a pas pu lire si cette facture a été envoyée. Rechargez la page.',
+  'eInvoice.send.error.general':
+    'Cela n’a pas fonctionné. Regardez sous le titre ce qui est noté, puis réessayez.',
   'eInvoice.contract': 'Référence du marché public',
   'eInvoice.contractHint':
     'Reprise des données du marché du projet. Elle figure dans le fichier comme référence du marché ; laissez vide pour l’omettre. Vérifiez dans les documents du marché ce que l’autorité demande encore.',

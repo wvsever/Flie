@@ -317,6 +317,9 @@ import * as supplierInvoices from '../application/supplier-invoices';
 import * as supplierSettlements from '../application/supplier-settlements';
 import { D1SettlementStore } from './adapters/d1-settlement-store';
 import * as customerPayments from '../application/customer-payments';
+import * as invoiceSends from '../application/e-invoice-sends';
+import { D1InvoiceSendStore } from './adapters/d1-invoice-send-store';
+import { eInvoiceProvider } from './e-invoice-provider';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
 import * as interestRates from '../application/interest-rates';
 import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
@@ -3706,6 +3709,12 @@ function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
   return { ...c.sites, customerPayments: new D1CustomerPaymentStore(c.env.DB) };
 }
 
+const invoiceSendDeps = (c: Context): invoiceSends.EInvoiceSendDeps => ({
+  clock: c.sites.clock,
+  sends: new D1InvoiceSendStore(c.env.DB),
+  provider: eInvoiceProvider(c.env, new URL(c.request.url).hostname),
+});
+
 const interestRateDeps = (c: Context): interestRates.InterestRateDeps => ({
   interestRates: new D1InterestRateStore(c.env.DB),
   clock: c.sites.clock,
@@ -3814,6 +3823,27 @@ const OFFICE_MONEY_HANDLERS = {
       const result = await customerPayments.addPaymentEntry(deps, c.actor, id(c), body);
       return respond(c, result, (value) => value, result.ok && !result.value.replayed ? 201 : 200);
     }),
+  'invoiceSends.list': siteRead(
+    (c) => invoiceSends.listInvoiceSends(invoiceSendDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'invoiceSends.send': (c) =>
+    withJson(
+      c,
+      async (body) => {
+        const result = await invoiceSends.sendInvoice(invoiceSendDeps(c), c.actor, id(c), body);
+        return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+      },
+      // The file, with room for the characters JSON escapes.
+      1_100_000,
+    ),
+  'invoiceSends.followUp': siteMutation((c) =>
+    invoiceSends.followUpSend(invoiceSendDeps(c), c.actor, id(c)),
+  ),
+  'invoiceSends.file': siteRead(
+    (c) => invoiceSends.readSentFile(invoiceSendDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'customerPayments.saveCollection': siteMutation((c, b) =>
     customerPayments.saveCollection(customerPaymentDeps(c), c.actor, id(c), b),
   ),

@@ -13409,6 +13409,97 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /invoices/{id}/sends:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listInvoiceSends
+      summary: What was handed to the company's Peppol provider for an issued invoice (administrators).
+      responses:
+        '200':
+          description: The configured provider, or null, and the sends, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [provider, sends]
+                properties:
+                  provider: { type: [string, 'null'] }
+                  sends:
+                    type: array
+                    items: { $ref: '#/components/schemas/InvoiceSend' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: sendInvoice
+      summary: Hand an issued invoice's structured file to the company's Peppol provider (administrators).
+      description: >-
+        The file must state the invoice as issued. An invoice goes out once: 409 already-sent unless the earlier send was refused, switched-off without a provider.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, xml]
+              properties:
+                id: { type: string, format: uuid }
+                xml: { type: string, minLength: 1, maxLength: 500000 }
+      responses:
+        '200':
+          description: The same request was recorded before.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSendResult' }
+        '201':
+          description: Recorded; the state says what the provider answered.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSendResult' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /invoice-sends/{id}/follow-up:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: followUpInvoiceSend
+      summary: Offer an unconfirmed send again with the same file, or ask what became of one (administrators).
+      description: >-
+        409 switched-off without a provider, other-provider when another one is configured now.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: The send as it is now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InvoiceSend' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+  /invoice-sends/{id}/file:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: readSentInvoiceFile
+      summary: The structured file exactly as it was handed over (administrators).
+      responses:
+        '200':
+          description: The file.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [xml]
+                properties:
+                  xml: { type: string }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /invoice-payment-entries/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -20292,6 +20383,28 @@ components:
             id: { type: string, format: uuid }
             invoiceId: { type: string, format: uuid }
             recordedAt: { type: string, format: date-time }
+    InvoiceSend:
+      type: object
+      required: [id, invoiceId, provider, state, failure, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        invoiceId: { type: string, format: uuid }
+        provider: { type: string }
+        state:
+          type: string
+          enum: [unconfirmed, sent, delivered, refused]
+          description: Unconfirmed until the provider answered; nobody knows whether it was sent.
+        failure:
+          type: [string, 'null']
+          enum: [rejected, unknown-receiver, unauthorized, rate-limited, unavailable, null]
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    InvoiceSendResult:
+      type: object
+      required: [send, replayed]
+      properties:
+        send: { $ref: '#/components/schemas/InvoiceSend' }
+        replayed: { type: boolean }
     InvoiceCollectionFields:
       type: object
       required: [customerKind]
