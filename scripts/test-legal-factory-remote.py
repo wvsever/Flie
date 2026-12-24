@@ -6620,6 +6620,48 @@ class BatchedPersistenceTest(Fixture):
                 if not initial:
                     self.assertEqual(fresh.read("responses/seed.json"), b"seed")
 
+    def test_atomic_publication_subtree_matches_full_index_tree(self):
+        store = self.runner().store
+        base = store.write({"responses/old.json": b"old", "responses/one/keep.bin": b"\x00\xff",
+                            "payloads/large/keep.bin": b"keep"}, "seed")
+        added = {"responses/new.json": b"receipt", "publications/new": b"marker"}
+        with tempfile.TemporaryDirectory() as temp:
+            env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
+            store.git("read-tree", base, env=env)
+            store.git("update-index", "-z", "--index-info", input=store.index_entries(added), env=env)
+            expected = store.git("write-tree", env=env).stdout.decode().strip()
+        published = git(store.repo, "rev-parse", "HEAD")
+        guard = mock.Mock()
+        with mock.patch.object(store, "git", wraps=store.git) as calls:
+            head = store.write(added, "publish", publication=("legal-factory/publish/subtree-fixture", published),
+                               before_push=guard)
+            commands = [c.args[0] for c in calls.call_args_list if c.args]
+        self.assertNotIn("read-tree", commands)
+        self.assertEqual(commands.count("diff-tree"), 1)
+        guard.assert_called_once_with()
+        self.assertEqual(git(store.repo, "rev-parse", head + "^{tree}"), expected)
+        self.assertEqual(git(store.repo, "rev-list", "--parents", "-n", "1", head).split(), [head, base])
+        self.assertEqual(git(self.origin, "rev-parse", "legal-factory/publish/subtree-fixture"), published)
+
+    def test_atomic_publication_subtree_delta_is_verified_before_any_push(self):
+        from legalfactory.remotestore import AlreadyExists
+        store = self.runner().store
+        base = store.write({"responses/old.json": b"old"}, "seed")
+        old_tree = git(store.repo, "rev-parse", base + "^{tree}")
+        empty = store.git("mktree", input=b"").stdout.decode().strip()
+        published = git(store.repo, "rev-parse", "HEAD")
+        branch = "legal-factory/publish/subtree-delta-fixture"
+        for wrong_tree in (old_tree, empty):  # nothing added; an existing response removed
+            guard = mock.Mock()
+            with self.subTest(tree=wrong_tree), mock.patch.object(store, "append_response_tree",
+                                                                  return_value=wrong_tree):
+                with self.assertRaises((AlreadyExists, claims.LedgerError)):
+                    store.write({"responses/new.json": b"receipt"}, "publish",
+                                publication=(branch, published), before_push=guard)
+            guard.assert_not_called()
+            self.assertEqual(git(self.origin, "rev-parse", store.branch), base)
+            self.assertEqual(git(self.seed, "ls-remote", "--heads", "origin", "refs/heads/" + branch), "")
+
     def test_single_receipt_subtree_matches_full_index_tree(self):
         store = self.runner().store
         initial = {"responses/old.json": b"old", "responses/nested/keep.bin": b"\x00\xff",
@@ -6678,7 +6720,7 @@ class BatchedPersistenceTest(Fixture):
             self.assertEqual(git(self.origin, "rev-parse", store.branch), base)
         self.assertFalse(self.runner().store.exists("responses/other.json"))
 
-    def test_large_or_guarded_response_keeps_full_index_strategy(self):
+    def test_large_response_keeps_full_index_and_guarded_response_verifies_its_delta(self):
         store = self.runner().store
         files = {f"responses/group-{i}/value.json": b"value" for i in range(33)}
         with mock.patch.object(store, "git", wraps=store.git) as calls:
@@ -6688,7 +6730,9 @@ class BatchedPersistenceTest(Fixture):
         with mock.patch.object(store, "git", wraps=store.git) as calls:
             store.write({"responses/guarded.json": b"guarded"}, "guarded", before_push=guard)
         guard.assert_called_once_with()
-        self.assertTrue(any(c.args and c.args[0] == "read-tree" for c in calls.call_args_list))
+        commands = [c.args[0] for c in calls.call_args_list if c.args]
+        self.assertNotIn("read-tree", commands)
+        self.assertEqual(commands.count("diff-tree"), 1)
 
     def test_single_receipt_refuses_directory_collision_without_replacing_content(self):
         from legalfactory.remotestore import AlreadyExists

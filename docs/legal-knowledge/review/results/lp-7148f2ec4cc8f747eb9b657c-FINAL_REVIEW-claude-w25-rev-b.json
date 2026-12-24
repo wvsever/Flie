@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7148f2ec4cc8f747eb9b657c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "0743492453f8c94287aad392ea9893963c451736",
+  "startedAt": "2026-12-24T03:16:24Z",
+  "completedAt": "2026-12-24T03:20:58Z",
+  "assigned": [
+    "lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6",
+    "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+    "lk-41ac5e29-1cff-4a45-bb6b-b6a77a1cc99f",
+    "lk-54e86423-4b08-4c9b-a9a5-90af63d196be",
+    "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+    "lk-723bd37b-8c35-461c-adfb-842edda7b253",
+    "lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf",
+    "lk-7bc1e8a8-5256-4214-ab51-4db923ee6231",
+    "lk-915bd6f3-6767-4ee9-abdd-7c20e9ed86f3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6",
+      "inputSha256": "3417b3aec915e0fd52917b01d1483c8200a43ad3a4eb2b611b99b1abcc66385f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The narrowed amendment record still restates much of the content of art. 4.1.9.5.1 § 1 (points 1° a) and c), 2° a), 4°, 5°, 6°) in its action and title, which lk-c4fa447f-4bf6-4289-adaa-a61a01c827da states in full; the partial restatement is accurate against art. 15 of the decree but is redundant and could drift. Not a true duplicate: the replacement of section 4.1.9 by art. 15 and its entry into force under art. 76, 2°, are not stated in lk-c4fa447f.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e9", "e11"],
+          "proposedCorrection": "Optionally reduce the action to the amendment event (art. 15 replaces section 4.1.9, arts. 4.1.9.1.1 to 4.1.9.3.1, by a new section including art. 4.1.9.5.1) and refer to lk-c4fa447f for the duties.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-038064afdd23d584d518d2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca926e25c88005f1185ee9c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6f1c0eb054fd2258a9fee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64369122499b8761ad741200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6b1cf003baad28340944e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839e5193825acc9048070807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce7dac0055dd3b12c54a413",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da": "14f37c1970c976c3a48da3127ebd34d1936fc924e14bd16ef9e0c54e83865c1f"
+      },
+      "unreadSources": [
+        "Federal well-being-at-work rules on when a committee for prevention and protection at work exists (not archived/read; the record states this as a limitation).",
+        "Pre-3 November 2026 wording of VLAREM II section 4.1.9 (old arts. 4.1.9.1.1 to 4.1.9.3.1) was not compared, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "3417b3aec915e0fd52917b01d1483c8200a43ad3a4eb2b611b99b1abcc66385f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates a class 1 or 2 classified installation that has a committee for prevention and protection at work (checked: rubric 2.2.2 a) 2°, storage and crushing of inert waste above 1000 m3, class 1, B, M2 in the 2026-11-03 classification list); no company facts were checked.",
+        "blind": true
+      },
+      "notes": "Verified against art. 15 (replacement text of section 4.1.9, art. 4.1.9.5.1 §§ 1-2), art. 75 and art. 76, 2°, of the decree of 1 October 2026 read in full in the archived text, and against the consolidated VLAREM II (codex 2026-12-13: art. 4.1.9.5.1 '(03/11/2026 - ...)', no later version). Quotes match. Dependency target lk-c4fa447f read at its current digest; it holds the full content but not the amendment provenance, so this narrowed record is not a true duplicate."
+    },
+    {
+      "propositionId": "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+      "inputSha256": "805905c9a9425943f3f6a7da843fd4537309d766d6e3ad86c69d5dc5de879960",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation names lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be for DABM art. 3.2.1; that record is now SPLIT and the current statement of DABM art. 3.2.1 §§ 1-3 is lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point the DABM art. 3.2.1 reference to lk-5dbc1ec9-6f6b-497f-b7ea-8115bc1e526b.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'The duty to appoint a coordinator existed before in other numbering' is not supported by any quoted evidence (e1 and e6 show only the scope and the entry into force).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Move that clause to the limitations as unverified context or cite the earlier consolidated version.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64369122499b8761ad741200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6b1cf003baad28340944e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839e5193825acc9048070807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55de7eee4d2ae6263b14a2c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a03fceab1e064b7456bbe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "CONTEXT_ONLY",
+          "note": "excerpt read in the bundle; rubric 2 heading and remarks"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2241d167f93a8b2a551daca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "DABM art. 3.2.1 (flemish-dabm-decree-1995) was not re-read in this review; the record mentions it only in a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "805905c9a9425943f3f6a7da843fd4537309d766d6e3ad86c69d5dc5de879960",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates a class 1 or 2 classified installation marked A or B in column 5 (checked: rubric 2.2.2 a) 2°, storage and crushing of inert waste above 1000 m3, class 1, B, M2 in the 2026-11-03 classification list); no company facts were checked.",
+        "blind": false
+      },
+      "notes": "Verified art. 4.1.9.1.1 and art. 4.1.9.2.1 §§ 1-2 as inserted by art. 15 of the decree of 1 October 2026 and in the consolidated VLAREM II (codex 2026-12-13, version '(03/11/2026 - ...)'); in force 3 November 2026 (art. 76, 2°). The subrubric 2.2.2 a) 2° example (class 1, column 5 B, column 6 M2) was checked in the consolidated passage and in the archived 2026-11-03 classification list (annex 1 rubrics 1 to 2.3.4.1). One rule (appointment duty with its N exemption); no other ACTIVE record states VLAREM II art. 4.1.9.2.1 (lk-22157659 is SUPERSEDED; lk-5dbc1ec9 states the DABM basis)."
+    },
+    {
+      "propositionId": "lk-41ac5e29-1cff-4a45-bb6b-b6a77a1cc99f",
+      "inputSha256": "3e3f0251a6e4cb69f65452ff55c100f0e0b6d4d6144fc6acb5914b008c8914ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a03fceab1e064b7456bbe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2816fb8b96d4590983c61b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae9c7e6c4331f20c3e1b730c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa74449171bcb7b198ee4ed7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e3229298-5344-4f2b-acdf-0ff466ed524d": "629ca2405678b281232a51810ef3f7ff09bd8694d9a2958586fadad8c818b067"
+      },
+      "attestation": {
+        "propositionSha256": "3e3f0251a6e4cb69f65452ff55c100f0e0b6d4d6144fc6acb5914b008c8914ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates a class 1 or 2 classified installation marked A or B in column 5 (checked: rubric 2.2.2 a) 2°, storage and crushing of inert waste above 1000 m3, class 1, B, M2 in the 2026-11-03 classification list); no company facts were checked.",
+        "blind": true
+      },
+      "notes": "Verified against art. 4.1.9.2.2 §§ 2 and 3 as inserted by art. 15 of the decree of 1 October 2026 (read in full, including the 1 January 2000 proviso, the one-off appointment, the pre-4 July 1996 derogation, the deemed-diploma sentence and the VLAREL recognition rule until 1 January 2027) and the consolidated VLAREM II (codex 2026-12-13, no later version). The sentence derogates only from the first subparagraph (degree and experience); the record states this correctly. lk-e3229298 restates this derogation among its exceptions; the EXCEPTION_TO link makes this the atomic statement, which is not a true duplicate of the composite qualification record."
+    },
+    {
+      "propositionId": "lk-54e86423-4b08-4c9b-a9a5-90af63d196be",
+      "inputSha256": "34760ebd31dc0fd9729dce0739893a37cbc3e74c1796d3cb4fe5c8524331bbd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f2816fb8b96d4590983c61b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae9c7e6c4331f20c3e1b730c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa74449171bcb7b198ee4ed7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a03fceab1e064b7456bbe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "34760ebd31dc0fd9729dce0739893a37cbc3e74c1796d3cb4fe5c8524331bbd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates a class 1 or 2 classified installation marked A or B in column 5 (checked: rubric 2.2.2 a) 2°, storage and crushing of inert waste above 1000 m3, class 1, B, M2 in the 2026-11-03 classification list); no company facts were checked.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record. The split is supported by the text: the three sentences derogate from different subparagraphs ('In afwijking van het eerste lid', 'In afwijking van het tweede lid') and only § 3 holds the deemed-diploma sentence. Successors lk-41ac5e29, lk-915bd6f3 and lk-815113a0 exist, are ACTIVE and carry SPLIT_FROM back-edges; together they cover the original content. Quotes match the archived decree text."
+    },
+    {
+      "propositionId": "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+      "inputSha256": "0e579114499bbfd1b4ae49b0b3618906497971110430ebe2d55c0a53935aaf34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ed42c9d9bef6b5a3f97eeae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eeab602cd5577d0e43bb359",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28173713cba7b2d90b8cb6af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0e579114499bbfd1b4ae49b0b3618906497971110430ebe2d55c0a53935aaf34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates a class 1 or 2 classified installation marked A or B in column 5 (checked: rubric 2.2.2 a) 2°, storage and crushing of inert waste above 1000 m3, class 1, B, M2 in the 2026-11-03 classification list); no company facts were checked.",
+        "blind": false
+      },
+      "notes": "Verified against art. 4.1.9.2.3 § 1 as inserted by art. 15 of the decree of 1 October 2026 (tasks 1° to 8°, quarterly own check unless the permit states otherwise, reduction to one check per calendar year for the five listed installation types with a management system and an online control system) and the consolidated VLAREM II (codex 2026-12-13, version '(03/11/2026 - ...)'). Tasks 1°, 6°, 7° and § 2 are acknowledged as not restated; § 2 and § 3 are stated in lk-1bde7f94 and lk-8af59d96. Task list of one actor in one paragraph with the frequency of task 2°; no other ACTIVE record states the quarterly check (lk-a5644624 is SPLIT and points here)."
+    },
+    {
+      "propositionId": "lk-723bd37b-8c35-461c-adfb-842edda7b253",
+      "inputSha256": "37929c06327394c8e89938c8efea14a87d7f0b85a55ee88b555b63ec5182fb15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b6f1c0eb054fd2258a9fee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e34a2d9e53a566f1b3c41a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6768b5379595ffade901dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f921c8b9790b0ffe307425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46bc517d024009b6d26da1ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040477e7ef66aae526d87f58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II art. 4.1.12.1 (scope of section 4.1.12) was not read in this review; it is a limitation of the historical record."
+      ],
+      "attestation": {
+        "propositionSha256": "37929c06327394c8e89938c8efea14a87d7f0b85a55ee88b555b63ec5182fb15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only for classified installations it operates itself (for example a dewatering, storage or treatment installation); no company facts were checked.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record. Art. 16 of the decree of 1 October 2026 replaces the third subparagraph of art. 4.1.12.2 § 3 (read in full); the consolidated § 3 shows the first-subparagraph third-party warning with its civil-protection exception, which does not extend to the manager warning. The split into lk-d23e838f (third-party warning) and lk-940a69a6 (manager warning) is supported; both successors are ACTIVE with SPLIT_FROM back-edges."
+    },
+    {
+      "propositionId": "lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf",
+      "inputSha256": "dcd33b43fdf12902a74e87f8da35f2ec3f0c70b733bbf59090042c50a88ca312",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b097d91e7d07110e22655d8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50471ecf0c8c20ddbb7acf1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a10daebf51c6540853aaf132",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a7c69718220251226d76e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "dcd33b43fdf12902a74e87f8da35f2ec3f0c70b733bbf59090042c50a88ca312",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates a class 1 or 2 classified installation marked A or B in column 5 (checked: rubric 2.2.2 a) 2°, storage and crushing of inert waste above 1000 m3, class 1, B, M2 in the 2026-11-03 classification list); no company facts were checked.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record. Art. 4.1.9.2.4 §§ 1-3 as inserted by art. 15 (read in full) holds three separately operating rules: prior agreement of the committee or union delegation (§ 1), the appointment file and its content (§ 2 first subparagraph, § 3) and the supervisor's power to require another appointment (§ 2 second subparagraph), which is not an exception to either. The split into lk-1716b652, lk-c37484c9 and lk-bda4c67b is supported; all are ACTIVE with SPLIT_FROM back-edges. Quotes match."
+    },
+    {
+      "propositionId": "lk-7bc1e8a8-5256-4214-ab51-4db923ee6231",
+      "inputSha256": "011ded1e540ab0834054eae9bbecba1fd32769b74c6043883ef44ac57e13604f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf796a1b93a529abe4101f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8660cb902ce1dedaa8e89eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715f6ec62930308a40fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32a36c8c864e229a3cbf978c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "011ded1e540ab0834054eae9bbecba1fd32769b74c6043883ef44ac57e13604f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified installation with an M1 or M2 code in column 6 (for example rubric 2.2.2 a) 2°, M2, in the 2026-11-03 classification list); no company facts were checked.",
+        "blind": false
+      },
+      "notes": "Historical SPLIT record. Arts. 4.1.9.3.2 (minimum content, §§ 1-2) and 4.1.9.3.3 (yearly assessment, first by 2028 for M1 and 2029 for M2) as inserted by art. 15 were read in full, with arts. 4.1.9.3.1 and 4.1.9.3.4 as context; they are separate articles with different duties and timing. The split into lk-a64bab20 and lk-967acd8b is supported; both are ACTIVE with SPLIT_FROM back-edges. Quotes match."
+    },
+    {
+      "propositionId": "lk-915bd6f3-6767-4ee9-abdd-7c20e9ed86f3",
+      "inputSha256": "cfae814a9392d82573205ff82a68c2e4bcc3b738d25f00df794cfe10558e3939",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title glosses the derogated second subparagraph as 'completed supplementary course or recognised professional qualification'; for the first level (§ 2) that subparagraph also lists the completed transition course from the second to the first level (2°). The operative claims (action, conditions) are correct.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Gloss it as 'the completed supplementary or transition course or recognised professional qualification' or simply 'the training condition of the second subparagraph'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a03fceab1e064b7456bbe8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2816fb8b96d4590983c61b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae9c7e6c4331f20c3e1b730c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa74449171bcb7b198ee4ed7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3265b63f4315364c58ce53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e3229298-5344-4f2b-acdf-0ff466ed524d": "629ca2405678b281232a51810ef3f7ff09bd8694d9a2958586fadad8c818b067"
+      },
+      "attestation": {
+        "propositionSha256": "cfae814a9392d82573205ff82a68c2e4bcc3b738d25f00df794cfe10558e3939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates a class 1 or 2 classified installation marked A or B in column 5 (checked: rubric 2.2.2 a) 2°, storage and crushing of inert waste above 1000 m3, class 1, B, M2 in the 2026-11-03 classification list); no company facts were checked.",
+        "blind": true
+      },
+      "notes": "Verified against art. 4.1.9.2.2 §§ 2 and 3 as inserted by art. 15 of the decree of 1 October 2026 (read in full) and the consolidated VLAREM II (codex 2026-12-13, no later version). The sentence is identical in § 2 and § 3, derogates only from the second subparagraph, applies only to an employee, once and for at most three years, while enrolled in the course; it has no reference date, so it is correctly not labelled transitional. Not a true duplicate of lk-e3229298 (composite qualification record with an EXCEPTION_TO link to this atomic exception)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.7
+    }
+  ],
+  "notes": "Final review of corrected revisions and split successors/originals. Binding text read locally: legal-sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.txt (arts. 15, 16, 75, 76), flemish-vlarem-ii-1995-codex-2026-12-13.txt (arts. 4.1.9.1.1 to 4.1.9.2.3 headers and text) and flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03.json (rubric 2.2.2). Blind false for members listed in knownReviewExposure."
+}
