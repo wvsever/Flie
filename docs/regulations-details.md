@@ -399,6 +399,8 @@ Built on 6 December 2026 ([ADR 0036](adr/0036-site-permits.md)): the "notice pos
 
 **Progress:** 23 December 2026: VLAREM II arts. 5.2.2.4bis.1 to 5.2.2.4bis.10 and rubric 2.2.2, h), on crushing a site's own rubble there, were read by an AI and are shown as advice on a Flemish site when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-23-december-2026-a-rubble-crusher-on-a-flemish-site)). No engine rule, nothing recorded, not validated by a specialist.
 
+**Progress:** 24 December 2026: the rules on sorting, carrying and tracing construction and demolition waste in Flanders (VLAREMA and Materials Decree, art. 25) and what the saved Walloon texts say (decree of 9 March 2023; storage on site, decree of 27 May 2004) are shown as advice when the company switches them on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-24-december-2026-construction-waste-in-flanders-and-wallonia)). Not saved, so not read: the detailed Walloon sorting rules and the limit of heading 45.92.01. No engine rule, not validated by a specialist.
+
 ## REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd
 
 **Privacy and retention**
@@ -732,6 +734,8 @@ The Brussels code was not read for this entry. Proposed, not built: per site, a 
 **Scope:** additional permits and conditions for works on protected monuments or in protected areas, by region. **Possible Flie function:** a site marked as protected, with the heritage permit and its conditions recorded like other permits ([BC16](belgian-construction-plan.md#ticket-bc16)). **Instruments to read:** the Flemish Immovable Heritage Decree of 12 July 2013, the Brussels Planning Code (CoBAT) and the Walloon Heritage Code. **Tests:** protected site without a permit, condition with a deadline. **Status:** research candidate; nothing read; no rule. Copies saved on 5 December 2026 ([legal sources](legal-sources.md#copies-taken-on-5-december-2026)): Flanders only: `flemish-heritage-decree-2013`, `flemish-heritage-government-decree-2014`.
 
 **Progress:** 6 December 2026 ([analysis](legal-analysis-2026-12-05.md#waste-soil-energy-heritage-and-premiums), [legal sources](legal-sources.md)). The status line's "nothing read" is outdated for Wallonia. Read on 5 December 2026: the Walloon Heritage Code of 28 September 2023 (text to 3 July 2026). Whoever finds archaeological goods by chance tells the municipality and the designated service within three working days (art. D.73). The Flemish and Brussels texts were not read for this entry. Status: research candidate; no rule.
+
+**Progress:** 24 December 2026: the three regions' duties after an archaeological find by chance were read, Flanders and Brussels for the first time: decree of 12 July 2013, art. 5.1.4; Brussels Planning Code, art. 246; Walloon Heritage Code, arts. D.73, D.74 and D.101. They are shown as advice on a site with a recorded region when the company switches it on ([ADR 0093](adr/0093-regional-rules-as-choices.md#amendment-24-december-2026-archaeological-finds-in-each-region)). Protected monuments and areas, and the permits they need, are still not read. No engine rule, not validated by a specialist.
 
 ## REG-bc1cc87f-bd32-45b6-8923-1029dd054ccc
 

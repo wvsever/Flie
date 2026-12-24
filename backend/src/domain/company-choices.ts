@@ -137,6 +137,9 @@ export interface CompanyChoiceValues {
   /** When an electrical installation is checked, beside a project's certificates (BC40). */
   readonly federalElectricalCheck: boolean;
   readonly regionalBrusselsWaste: boolean;
+  readonly regionalFlemishWaste: boolean;
+  readonly regionalWalloonWaste: boolean;
+  readonly regionalFinds: boolean;
   /** Per region, the papers for the energy performance declaration, beside the certificates (BC40). */
   readonly regionalEnergyPapers: boolean;
   /**
@@ -282,6 +285,9 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   federalAsbestos: false,
   federalElectricalCheck: false,
   regionalBrusselsWaste: false,
+  regionalFlemishWaste: false,
+  regionalWalloonWaste: false,
+  regionalFinds: false,
   regionalEnergyPapers: false,
   chainCheck: false,
 };
@@ -418,6 +424,12 @@ export function readChoiceValues(
   if (typeof electrical !== 'boolean') return { ok: false, field: 'federalElectricalCheck' };
   const brusselsWaste = body['regionalBrusselsWaste'] ?? current.regionalBrusselsWaste;
   if (typeof brusselsWaste !== 'boolean') return { ok: false, field: 'regionalBrusselsWaste' };
+  const flemishWaste = body['regionalFlemishWaste'] ?? current.regionalFlemishWaste;
+  if (typeof flemishWaste !== 'boolean') return { ok: false, field: 'regionalFlemishWaste' };
+  const walloonWaste = body['regionalWalloonWaste'] ?? current.regionalWalloonWaste;
+  if (typeof walloonWaste !== 'boolean') return { ok: false, field: 'regionalWalloonWaste' };
+  const finds = body['regionalFinds'] ?? current.regionalFinds;
+  if (typeof finds !== 'boolean') return { ok: false, field: 'regionalFinds' };
   const energyPapers = body['regionalEnergyPapers'] ?? current.regionalEnergyPapers;
   if (typeof energyPapers !== 'boolean') return { ok: false, field: 'regionalEnergyPapers' };
   const chainCheck = body['chainCheck'] ?? current.chainCheck;
@@ -455,6 +467,9 @@ export function readChoiceValues(
       federalAsbestos: asbestos,
       federalElectricalCheck: electrical,
       regionalBrusselsWaste: brusselsWaste,
+      regionalFlemishWaste: flemishWaste,
+      regionalWalloonWaste: walloonWaste,
+      regionalFinds: finds,
       regionalEnergyPapers: energyPapers,
       chainCheck,
     },
@@ -571,6 +586,9 @@ export type RegionalRule =
   | 'walloon-soil'
   | 'brussels-soil'
   | 'brussels-waste'
+  | 'flemish-waste'
+  | 'walloon-waste'
+  | 'finds'
   | 'flemish-soil'
   | 'flemish-crusher'
   | 'asbestos';
@@ -583,8 +601,14 @@ export const REGIONAL_RULE_FIELDS = [
   'regionalFlemishSoil',
   'regionalFlemishCrusher',
   'regionalBrusselsWaste',
+  'regionalFlemishWaste',
+  'regionalWalloonWaste',
+  'regionalFinds',
   'federalAsbestos',
 ] as const satisfies readonly (keyof CompanyChoiceValues)[];
+
+/** A rule each region has in its own version. */
+const EVERY_REGION = 'every';
 
 const REGIONAL_RULES: Readonly<
   Record<(typeof REGIONAL_RULE_FIELDS)[number], { rule: RegionalRule; region: string | null }>
@@ -596,6 +620,10 @@ const REGIONAL_RULES: Readonly<
   regionalFlemishSoil: { rule: 'flemish-soil', region: 'flanders' },
   regionalFlemishCrusher: { rule: 'flemish-crusher', region: 'flanders' },
   regionalBrusselsWaste: { rule: 'brussels-waste', region: 'brussels' },
+  regionalFlemishWaste: { rule: 'flemish-waste', region: 'flanders' },
+  regionalWalloonWaste: { rule: 'walloon-waste', region: 'wallonia' },
+  // Each region has its own text, so a site without a recorded region shows none.
+  regionalFinds: { rule: 'finds', region: EVERY_REGION },
   // Federal: in every region, and on a site whose region is not recorded.
   federalAsbestos: { rule: 'asbestos', region: null },
 };
@@ -608,6 +636,8 @@ export function regionalRulesFor(
   return REGIONAL_RULE_FIELDS.filter(
     (field) =>
       choices[field] &&
-      (REGIONAL_RULES[field].region === null || REGIONAL_RULES[field].region === region),
+      (REGIONAL_RULES[field].region === null ||
+        REGIONAL_RULES[field].region === region ||
+        (REGIONAL_RULES[field].region === EVERY_REGION && region !== null)),
   ).map((field) => REGIONAL_RULES[field].rule);
 }

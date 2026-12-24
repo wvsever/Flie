@@ -320,8 +320,11 @@ export class SiteDetail implements OnInit {
       ...(this.regionalRules().includes('flemish-crusher')
         ? [{ id: 'site-crusher-heading', label: 'siteCrusher.jump' as const }]
         : []),
-      ...(this.regionalRules().includes('brussels-waste')
+      ...(this.regionalRules().some((rule) => rule.endsWith('-waste'))
         ? [{ id: 'site-waste-heading', label: 'siteWaste.jump' as const }]
+        : []),
+      ...(this.regionalRules().includes('finds')
+        ? [{ id: 'site-finds-heading', label: 'siteFinds.jump' as const }]
         : []),
       { id: 'site-dossier-heading', label: 'siteDossier.title' },
       { id: 'site-wo-heading', label: 'workOrders.title' },

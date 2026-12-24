@@ -1,0 +1,616 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7b9ef84a05bb086ce65969f0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8cad74914ab40878e46286630cb9a690120d578a",
+  "startedAt": "2026-12-24T00:08:21Z",
+  "completedAt": "2026-12-24T00:15:46Z",
+  "assigned": [
+    "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+    "lk-394430ff-54aa-450b-a0c7-e4f68cf480d6",
+    "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+    "lk-5cc97ebc-1d0f-4615-a917-b32d4aba77d9",
+    "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+    "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+    "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+    "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+    "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+    "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00efb3a4-c598-43e2-b6bb-e27906eea4d5",
+      "inputSha256": "fcfc2d631e4ac14eaeab1af300574c8cd4a0610e2d07c3054c01c58a57f06cfc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The container clause (art. 8.5: name and telephone number on a side wall of a container) is a separate trigger, and it is already stated by the container record lk-ed05f988-6610-4600-a177-0b3589728e80 (art. 8). Keeping it here partly duplicates that record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Drop the art. 8.5 condition (and e15) or reduce it to a pointer to lk-ed05f988-6610-4600-a177-0b3589728e80.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and jurisdiction BE read as nationwide, while the Justel consolidation notes repeal for the Walloon Region from 1 March 2021; this is only said in the limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title that the decree is repealed for Wallonia from 1 March 2021 (Walloon government decree of 16 December 2020, art. 72).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb153a2790d0335b2c51943",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23aa6f252b711503fac6d435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3114b3d29009e609fb30c25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e0535d7bea36be3f5554f05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b74f3016156e42ccc442db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Annex drawings 1 to 4 of the 1999 ministerial decree (images, not extracted; not material to the panel rule)."
+      ],
+      "attestation": {
+        "propositionSha256": "fcfc2d631e4ac14eaeab1af300574c8cd4a0610e2d07c3054c01c58a57f06cfc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The contractor carrying out road works in Flanders or Brussels must place the panel; the Walloon repeal is stated in the limitations.",
+        "blind": false
+      },
+      "notes": "Checked against the Gazette passages and the Justel consolidation of the ministerial decree of 7 May 1999 (legal-sources/road-works-signalling-ministerial-decree-1999.html, Dutch text): arts. 2.1.1.4 b), 3.1.4 b), 4.1.4 b) (at most 50 m, 0.06 m), 4.2.4 b) (at most 30 m), 5.1.4 b) and 5.2.1.3 (about 30 m, 0.06 m), 6.5, 8.5 and 9.2 match the record; no amendment other than the Walloon repeal is listed. Distances and letter heights are correct per category."
+    },
+    {
+      "propositionId": "lk-394430ff-54aa-450b-a0c7-e4f68cf480d6",
+      "inputSha256": "a833f4cea8e81a052138bc56747e6fd65883a454aba537fcd30f7841ff3c0076",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The record joins four articles (laying, maintenance, mat replacement, decommissioning). Read as the conditions of one permission (art. 5.3.6.1 permits the infill only under the conditions of the subsection), the non-split is justified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-260e8a93758cdd9994ba9218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f441822c886667e5c51e502e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e4ad417eefd9577e6f55fb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc66cab50f4c9156a9211ff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any ministerial leaching standards under arts. 5.3.6.2 and 5.3.6.4 (not archived).",
+        "EU REACH annex XVII microplastics restriction on granular infill, not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "a833f4cea8e81a052138bc56747e6fd65883a454aba537fcd30f7841ff3c0076",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A landscaping or sports-field contractor laying, renewing or removing artificial turf with recycled tyre granulate in Flanders is within the conditions.",
+        "blind": true
+      },
+      "notes": "Archived Codex Vlaanderen VLAREMA consolidation (legal-sources/flemish-vlarema-2012.json) read article by article, including its future-versions list (no future version of the reviewed articles), and the amendment decree of 5 June 2026 (legal-sources/flemish-vlarema-amendment-decree-2026-06-05.txt): arts. 5.3.6.1-5.3.6.4 exist in one version from 1 June 2012 with no end date and no future version; all quotations match."
+    },
+    {
+      "propositionId": "lk-5c93db48-5fe4-40b6-ba36-38dc661e3d55",
+      "inputSha256": "64294e9e6e998feca8b68a97307faaf0f8e236a2491ab79437c782973a3c9385",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two independently amendable rules with different consequences: the landfill ban of art. 4.5.1 (D1/D5) and the incineration ban of art. 4.5.2 § 1 (R1/D10), each with its own exceptions. The two were amended separately by the decree of 5 June 2026 (arts. 5 and 6).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into one record for the art. 4.5.1 landfill ban with its exceptions and art. 4.5.3 derogation, and one for the art. 4.5.2 § 1 incineration ban with the § 3 exceptions.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The incineration-ban exceptions list only art. 4.5.2 § 3. Art. 4.5.3 § 1 also lets the minister grant individual, reasoned derogations from art. 4.5.2 § 1 (and from art. 4.5.1, first paragraph), on written application to OVAM by the operator of the incinerator or, for export, the producer, dealer or broker, for at most five years. As written, the record suggests the derogation route exists only for landfill.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add to the incineration-ban exceptions the individual ministerial derogation under art. 4.5.3 §§ 1-2 (applicant, OVAM opinion within 45 days, decision within 90 days, at most five years).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc6957d7fe149e803d4f172f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25671b7be07839f285fc56ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39017511f6cc8f214b79f0c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c05058fa02474c55fb9dea10",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 4.5.3 § 1: ministerial individual derogations from art. 4.5.1, first paragraph, and art. 4.5.2, § 1."
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "64294e9e6e998feca8b68a97307faaf0f8e236a2491ab79437c782973a3c9385",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders producing mixed construction and demolition waste and business residual waste is a holder delivering waste for incineration or landfill.",
+        "blind": true
+      },
+      "notes": "Archived Codex Vlaanderen VLAREMA consolidation (legal-sources/flemish-vlarema-2012.json) read article by article, including its future-versions list (no future version of the reviewed articles), and the amendment decree of 5 June 2026 (legal-sources/flemish-vlarema-amendment-decree-2026-06-05.txt): arts. 4.5.1 and 4.5.2 in versions from 23 July 2026 match the quotations; art. 4.5.3 (version from 1 January 2020) read; items 3° and 5° of art. 4.5.2 § 1 (household residual waste, bulky waste) are omitted, which is acceptable for construction relevance."
+    },
+    {
+      "propositionId": "lk-5cc97ebc-1d0f-4615-a917-b32d4aba77d9",
+      "inputSha256": "2ac52e319f4f6116ca223ac937c3d93ab59c638a8fb08ffbcd22a92a87335039",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f5fb814d78e752213de96a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1779a164b4b47395d7c3a512",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2ac52e319f4f6116ca223ac937c3d93ab59c638a8fb08ffbcd22a92a87335039",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that services its machines in Flanders holds waste oil and must not mix it where mixing hinders regeneration.",
+        "blind": true
+      },
+      "notes": "Archived Codex Vlaanderen VLAREMA consolidation (legal-sources/flemish-vlarema-2012.json) read article by article, including its future-versions list (no future version of the reviewed articles), and the amendment decree of 5 June 2026 (legal-sources/flemish-vlarema-amendment-decree-2026-06-05.txt): art. 5.2.13.1 (only article of the subsection, version from 27 August 2021) and art. 1.2.1 § 2, 1°/1 (version from 23 July 2026) match; no future version. No other record states the same Flemish rule."
+    },
+    {
+      "propositionId": "lk-5dffd995-ad28-42e5-8f5e-7872e194c7f3",
+      "inputSha256": "d55bfd98360f44f10b05f4619d7c58ab31ddbf8113240f5a5393939ed43c3c5f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins several rules with different actors and triggers from three subsections: the visual check before loading (5.5.3.1), the non-conformity register and its contents (5.5.3.4, 5.5.4.2), the next-working-day notice to the producer (5.5.3.5, 5.5.4.3), the collector refusal options (5.5.3.7, 5.5.4.5) and the processor refusal at the gate (5.5.5.1). These are independently amendable (versions from 2021 and 2024) and art. 5.5.6.1 makes the governing subsection a choice to be documented.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e10", "e11", "e12"],
+          "proposedCorrection": "Split per actor and trigger: (a) collector visual check and non-conformity register (5.5.3), (b) notice to the producer, (c) refusal and its consequences for the producer at collection (5.5.3.6, 5.5.3.7, 5.5.4.5), (d) the processor refusal at the site (5.5.5.1).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record says the collector may refuse the waste. Under art. 5.5.3.6, when hazardous waste is observed at the visual check the waste must be refused and may not be loaded; refusal is optional only for non-hazardous sorted fractions (art. 5.5.3.7), where the collector may instead take the waste and register the non-conformity centrally (2°) or tip and post-sort the load (3°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e10"],
+          "proposedCorrection": "State that refusal is mandatory for hazardous waste (art. 5.5.3.6) and that for non-hazardous sorting errors the collector chooses among the three options of art. 5.5.3.7.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Only the 18-month erasure of the central OVAM register is given; arts. 5.5.3.9 and 5.5.4.6 require the collector's own register to be updated every working day and kept for at least five years.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the five-year retention of the collector's own register.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2066c36fb08e4da78d182688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90eeb527fd467758cc27710e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b64f24340b271064fe43e691",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b55085cb1296314994b909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4125a6f86801415c79de18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.5.3.6: hazardous waste observed at the visual check must be refused."
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d55bfd98360f44f10b05f4619d7c58ab31ddbf8113240f5a5393939ed43c3c5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders producing business residual waste is the producer recorded, notified and, on refusal, left with the container.",
+        "blind": true
+      },
+      "notes": "Archived Codex Vlaanderen VLAREMA consolidation (legal-sources/flemish-vlarema-2012.json) read article by article, including its future-versions list (no future version of the reviewed articles), and the amendment decree of 5 June 2026 (legal-sources/flemish-vlarema-amendment-decree-2026-06-05.txt): arts. 5.5.3.1-5.5.3.9, 5.5.4.1-5.5.4.6, 5.5.5.1 and 5.5.6.1 read; quotations match. A future version of art. 5.5.4.4 applies from 1 January 2027 (not claimed here)."
+    },
+    {
+      "propositionId": "lk-60643400-7e62-4f74-84bf-e408f16e89f6",
+      "inputSha256": "3d62e0a72b2af61153e34abc224ef1be26320a096e5afd0d7446c3bde4cbad4b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the demolition-certificate duty of art. 4.3.5 § 2 with several distinct content requirements of the ministerial standard procedure in § 3 that have different triggers and actors: the conformity declaration on receipt of the demolition follow-up plan (2°, 2°/1), the processing permit on request before removal (4°), the transport control system and acceptance register (5°), the destination's receipt confirmation (6°) and the certificate on application (7°, 8°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep this record for § 2 and § 3, first paragraph, with 7° and 8° (certificate within 30 working days of the application, suspension on requests for additions), and move the plan conformity declaration (2°, 2°/1) and the traceability elements (4° to 6°) into their own records or into lk-273488b2-e463-4484-85b6-daf04dc5887d where they concern the processing permit.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states that the standard procedure provides for a processing permit within 5 working days, but no evidence item quotes art. 4.3.5 § 3, 4°.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote § 3, 4° or drop the clause from the title.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d20245a7032a40666e3a4b65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d36d7d7d0e10300824aebc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure for the demolition follow-up plan and traceability system (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "3d62e0a72b2af61153e34abc224ef1be26320a096e5afd0d7446c3bde4cbad4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish demolition or renovation contractor on works within art. 4.3.3 § 1 depends on the certificate and must hand it to the permit holder before handover.",
+        "blind": true
+      },
+      "notes": "Archived Codex Vlaanderen VLAREMA consolidation (legal-sources/flemish-vlarema-2012.json) read article by article, including its future-versions list (no future version of the reviewed articles), and the amendment decree of 5 June 2026 (legal-sources/flemish-vlarema-amendment-decree-2026-06-05.txt): art. 4.3.5 (version from 8 April 2024) and art. 4.3.3 (version from 1 July 2024) read; quotations match; no future version."
+    },
+    {
+      "propositionId": "lk-644eca9e-32fe-49be-be9d-c3509adfcbab",
+      "inputSha256": "f742e4b261bcf946a69d05cb251a1a8ab20787ed6c4e980d6049d21a6f438d7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The VLAREMA further-rule summary gives only the producer exclusion of art. 6.1.3.1; art. 6.1.2.1 § 2 also registers municipalities collecting household waste by law and excludes the actors of art. 6.1.1.2 § 1, first paragraph, 5° to 7° from carrier registration. These rules are already stated in lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Either complete the exclusions or reduce the VLAREMA condition to a pointer to lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a and lk-98967093-2fbd-482e-8a41-02c99d9e0050.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e0b408765cfe8e106438e83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d024095c1cc18de079bb61",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f742e4b261bcf946a69d05cb251a1a8ab20787ed6c4e980d6049d21a6f438d7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that collects or transports waste professionally in Flanders, or deals or brokers waste, falls under the registration duty; own-waste carriage is left open as the limitations say.",
+        "blind": false
+      },
+      "notes": "Materials Decree (legal-sources/flemish-materials-decree-2011.json): art. 13 has one version from 1 June 2012 and no future version (the only future version is art. 40); § 1 matches. VLAREMA arts. 1.2.1 § 2, 85°, 6.1.2.1 and 6.1.3.1 read in their current versions and match. Not a duplicate of the VLAREMA carrier records, which state the implementing rule."
+    },
+    {
+      "propositionId": "lk-65e84a79-e0e6-4a6c-b9f1-71f8e0f72cde",
+      "inputSha256": "8eebcce4a4a0ff9eb22eea2db9a3f4590babe831d31f6a26a1253fc119ae3250",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record states two independently amendable prohibitions with different definitions: the fly-tipping ban (art. 4.6.1, defined in art. 1.2.1 § 2, 77°/2, which requires deliberate evasion of collection) and the ban on creating litter (art. 4.6.2, defined in 91°, which has no intent element). They are separate articles and separate infringements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record for art. 4.6.1 with definition 77°/2 and one for art. 4.6.2 with definition 91°.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd6903efacd8a7d94611490d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483a7feb88a9f61dad92e702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8eebcce4a4a0ff9eb22eea2db9a3f4590babe831d31f6a26a1253fc119ae3250",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to anyone in Flanders, including a construction company and its workers on sites.",
+        "blind": true
+      },
+      "notes": "Archived Codex Vlaanderen VLAREMA consolidation (legal-sources/flemish-vlarema-2012.json) read article by article, including its future-versions list (no future version of the reviewed articles), and the amendment decree of 5 June 2026 (legal-sources/flemish-vlarema-amendment-decree-2026-06-05.txt): arts. 4.6.1 and 4.6.2 (versions from 27 August 2021) and art. 1.2.1 § 2, 77°/2 and 91° (version from 23 July 2026) match; no future version. The broader Materials Decree art. 12 § 1 ban on abandoning waste exists separately."
+    },
+    {
+      "propositionId": "lk-6a423174-6f15-4e72-90dc-389daaaace73",
+      "inputSha256": "630a1ec9afc92c4a8d50c86c57df94ae625e02ec394ff033770d21b9a2347956",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record does not mention that the take-back obligation behind this financing rule excludes, among others, large fixed installations and large non-mobile industrial tools (art. 3.4.4.1 §§ 2-3), which matters for equipment a construction company installs.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to the scope exclusions of art. 3.4.4.1 §§ 2-3 (see lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3bb8c5985fe17a69492d81b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e6e53a96c51f31501956aeb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3.4.4.1 § 2 scope exclusions."
+        },
+        {
+          "passageId": "p-193e116f8440408c8b4db640",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3.4.4.1 § 3 scope exclusions from 15 August 2018."
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "630a1ec9afc92c4a8d50c86c57df94ae625e02ec394ff033770d21b9a2347956",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders replacing its own professional electrical equipment is an other-than-household user covered by point 2°.",
+        "blind": true
+      },
+      "notes": "Archived Codex Vlaanderen VLAREMA consolidation (legal-sources/flemish-vlarema-2012.json) read article by article, including its future-versions list (no future version of the reviewed articles), and the amendment decree of 5 June 2026 (legal-sources/flemish-vlarema-amendment-decree-2026-06-05.txt): art. 3.4.4.4 (one version from 22 September 2014, no future version) read in full; point 2° a) to c) matches the quotations; art. 3.4.4.1 read for scope."
+    },
+    {
+      "propositionId": "lk-6faaf053-4b7f-42a2-8935-2174a0f0eeb1",
+      "inputSha256": "02398234c32889c9b97a0c37db3638a71dd477d080ab3d4520d17db3a11b4449",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins five separate duties of the holder with different triggers and deadlines (notification as soon as possible, reporting changes within three months, labelling above 1 litre, removal of used PCBs, cleaning or removal of devices) and adds the infringement classification from another instrument (Omgevingshandhavingsbesluit annex 1, art. 24), which itself treats § 1, 1° to 3° and § 2 differently from § 1, 4° and 5°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e13"],
+          "proposedCorrection": "Split into: notification and change reporting (§ 1, 1°-2° and § 2); labelling (§ 1, 3°); removal and cleaning as soon as possible (§ 1, 4°-5°); and keep the infringement listing as its own record or a relationship to the enforcement records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f53b9a1e3c385021bcc45eb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56d4f60618900aa840de1e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75176f4ffdc500ea78d222c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f3ee4ef34cf42ca67fcc971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2544eca13cd09b72fab724f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "02398234c32889c9b97a0c37db3638a71dd477d080ab3d4520d17db3a11b4449",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is a holder only where it owns or keeps PCB devices, as the limitations say.",
+        "blind": true
+      },
+      "notes": "Archived Codex Vlaanderen VLAREMA consolidation (legal-sources/flemish-vlarema-2012.json) read article by article, including its future-versions list (no future version of the reviewed articles), and the amendment decree of 5 June 2026 (legal-sources/flemish-vlarema-amendment-decree-2026-06-05.txt): art. 5.2.8.4 (one version from 1 June 2012, no future version) and art. 1.2.1 § 2, 40° match; the Omgevingshandhavingsbesluit annex 1, art. 24 passages (version from 23 July 2026) were read and list § 1, 1° to 3° and § 2. The substance of each claim is correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8cad74914ab40878e46286630cb9a690120d578a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8cad74914ab40878e46286630cb9a690120d578a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.2
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
