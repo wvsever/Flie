@@ -116,6 +116,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Boilers and cooling in service decision | [docs/adr/0116-maintenance-register.md](adr/0116-maintenance-register.md) |
 | Energy performance evidence decision | [docs/adr/0117-energy-evidence.md](adr/0117-energy-evidence.md) |
 | Sick-pay refund dates decision | [docs/adr/0123-sick-pay-refund-dates.md](adr/0123-sick-pay-refund-dates.md) |
+| Sick-pay list per worker decision | [docs/adr/0141-sick-pay-list.md](adr/0141-sick-pay-list.md) |
+| Leave taken and left decision | [docs/adr/0142-leave-balances.md](adr/0142-leave-balances.md) |
+| Trainings and refunds decision | [docs/adr/0143-trainings.md](adr/0143-trainings.md) |
+| Apprentices and young workers decision | [docs/adr/0144-apprentices.md](adr/0144-apprentices.md) |
 | Part-time schedules decision | [docs/adr/0124-part-time-schedules.md](adr/0124-part-time-schedules.md) |
 | Team work on site decision | [docs/adr/0125-team-work-list.md](adr/0125-team-work-list.md) |
 | Hazardous products and safety data sheets decision | [docs/adr/0114-hazardous-products.md](adr/0114-hazardous-products.md) |
@@ -127,10 +131,24 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Hours with a supplement and own tools decision | [docs/adr/0118-pay-records-per-worker.md](adr/0118-pay-records-per-worker.md) |
 | Privacy papers and log of requests decision | [docs/adr/0119-privacy-papers.md](adr/0119-privacy-papers.md) |
 | Certificate checklist per project decision | [docs/adr/0079-project-certificates.md](adr/0079-project-certificates.md) |
+| Events on public works and their deadlines decision | [docs/adr/0097-public-works-events.md](adr/0097-public-works-events.md) |
+| Notices about unpaid wages decision | [docs/adr/0098-unpaid-wages-notice.md](adr/0098-unpaid-wages-notice.md) |
 | Public works contracts decision | [docs/adr/0082-public-works-contracts.md](adr/0082-public-works-contracts.md) |
 | Public tender dates decision | [docs/adr/0126-public-tender-dates.md](adr/0126-public-tender-dates.md) |
 | Street and neighbour photos decision | [docs/adr/0127-street-and-neighbour-photos.md](adr/0127-street-and-neighbour-photos.md) |
+| Office registers, company papers and office year decision | [docs/adr/0137-office-registers.md](adr/0137-office-registers.md) |
+| Tools and things handed to workers decision | [docs/adr/0138-tools-and-items.md](adr/0138-tools-and-items.md) |
+| Damage and theft files decision | [docs/adr/0139-damage-files.md](adr/0139-damage-files.md) |
+| Dangerous products in a van decision | [docs/adr/0140-vehicle-loads.md](adr/0140-vehicle-loads.md) |
 | Vehicle fine letters decision | [docs/adr/0128-vehicle-fine-letters.md](adr/0128-vehicle-fine-letters.md) |
+| Customers' payments and reminders decision | [docs/adr/0133-customer-payments-and-reminders.md](adr/0133-customer-payments-and-reminders.md) |
+| Quotation follow-up decision | [docs/adr/0134-quotation-follow-up.md](adr/0134-quotation-follow-up.md) |
+| Supplier invoices to pay decision | [docs/adr/0135-supplier-invoices-to-pay.md](adr/0135-supplier-invoices-to-pay.md) |
+| Bankruptcy claim files decision | [docs/adr/0136-bankruptcy-claim-files.md](adr/0136-bankruptcy-claim-files.md) |
+| Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
+| Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
+| Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |
+| Maintenance contracts decision | [docs/adr/0132-maintenance-contracts.md](adr/0132-maintenance-contracts.md) |
 | Detailed statement of a public claim decision | [docs/adr/0094-claim-detailed-statement.md](adr/0094-claim-detailed-statement.md) |
 | Contractor recognition decision | [docs/adr/0083-contractor-recognition.md](adr/0083-contractor-recognition.md) |
 | Prevention documents decision | [docs/adr/0084-prevention-documents.md](adr/0084-prevention-documents.md) |

@@ -1,0 +1,107 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import type { ExpenseReceipt } from '../api/models';
+import { localToday } from '../shared/today';
+import { settle } from '../testing/settle';
+import { ReceiptRepayments } from './receipt-repayments';
+
+// BC14, ADR 0037 amendment of 24 December 2026; synthetic data.
+const receipt = (over: Partial<ExpenseReceipt>): ExpenseReceipt => ({
+  id: 'r1',
+  worksiteId: 's1',
+  worksiteLabel: 'Harbour Lane 12 (demo)',
+  projectId: null,
+  projectLabel: null,
+  workOrderId: null,
+  workOrderTitle: null,
+  spentOn: '2026-12-01',
+  amountCents: 1250,
+  category: 'parking',
+  note: null,
+  supplierName: null,
+  invoiceNumber: null,
+  hasImage: false,
+  state: 'approved',
+  decisionReason: null,
+  decidedByName: 'Sam Supervisor (demo)',
+  decidedAt: '2026-12-02T08:00:00.000Z',
+  repaidOn: null,
+  version: 2,
+  submittedAt: '2026-12-01T16:00:00.000Z',
+  submitterName: 'Robin Worker (demo)',
+  workerId: 'w1',
+  mine: false,
+  rejections: [],
+  ...over,
+});
+const PATH = '/api/v1/expense-receipts/repayment';
+
+async function render(receipts: ExpenseReceipt[]) {
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting()],
+  });
+  const fixture = TestBed.createComponent(ReceiptRepayments);
+  fixture.componentRef.setInput('receipts', receipts);
+  let changes = 0;
+  fixture.componentInstance.changed.subscribe(() => (changes += 1));
+  await settle(fixture);
+  const root = fixture.nativeElement as HTMLElement;
+  return {
+    fixture,
+    root,
+    http: TestBed.inject(HttpTestingController),
+    text: () => root.textContent.replace(/\s+/g, ' '),
+    button: (name: string) =>
+      [...root.querySelectorAll('button')].find((one) => one.textContent.trim() === name),
+    changes: () => changes,
+  };
+}
+
+describe('ReceiptRepayments (BC14)', () => {
+  it('records only the receipts still ticked, for the day chosen', async () => {
+    const page = await render([
+      receipt({}),
+      receipt({ id: 'r2', spentOn: '2026-12-03', amountCents: 4000 }),
+    ]);
+    expect(page.text()).toContain('Robin Worker (demo) · €52.50');
+    page.root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')[1]?.click();
+    await settle(page.fixture);
+    expect(page.text()).toContain('Robin Worker (demo) · €12.50');
+    page.button('Record as paid back')?.click();
+    const request = page.http.expectOne({ method: 'POST', url: PATH });
+    expect(request.request.body).toEqual({
+      receiptIds: ['r1'],
+      repaidOn: localToday('Europe/Brussels'),
+    });
+    request.flush({ receiptIds: ['r1'], repaidOn: '2026-12-11' });
+    await settle(page.fixture);
+    expect(page.text()).toContain('Recorded as paid back to Robin Worker (demo): €12.50.');
+    expect(page.changes()).toBe(1);
+  });
+
+  it('clears a repayment, and says so when the day is before an expense', async () => {
+    const page = await render([
+      receipt({ repaidOn: '2026-12-11' }),
+      receipt({ id: 'r2', spentOn: '2026-12-03' }),
+    ]);
+    expect(page.text()).toContain('€12.50 of 1 Dec 2026, paid back on 11 Dec 2026');
+    page.button('Undo')?.click();
+    const undo = page.http.expectOne(PATH);
+    expect(undo.request.body).toEqual({ receiptIds: ['r1'], repaidOn: null });
+    undo.flush({ receiptIds: ['r1'], repaidOn: null });
+    await settle(page.fixture);
+    page.button('Record as paid back')?.click();
+    page.http
+      .expectOne(PATH)
+      .flush({ reason: 'before-expense' }, { status: 422, statusText: 'Unprocessable' });
+    await settle(page.fixture);
+    expect(page.text()).toContain('That day is before one of the expenses');
+    expect(page.changes()).toBe(1);
+  });
+
+  it('says when nothing is left to pay back', async () => {
+    const page = await render([receipt({ state: 'rejected' })]);
+    expect(page.text()).toContain('Nothing to pay back in this period.');
+  });
+});

@@ -18,6 +18,7 @@ import type {
   DeletedLendingNotes,
   DeletedWithholdingChecks,
   DeletedAccidents,
+  DeletedSickPayClaims,
   DeletedPrivacyLog,
   DeletedInstalledDevices,
   DeletedCounterpartyPayments,
@@ -88,6 +89,13 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-permit': 'SELECT 1 FROM site_permits r WHERE r.id = a.resource_id',
   'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
   'equipment-inspection': 'SELECT 1 FROM equipment_inspections r WHERE r.id = a.resource_id',
+  'company-paper': 'SELECT 1 FROM company_papers r WHERE r.id = a.resource_id',
+  'office-task': 'SELECT 1 FROM office_tasks r WHERE r.id = a.resource_id',
+  'office-tick': 'SELECT 1 FROM office_ticks r WHERE r.id = a.resource_id',
+  tool: 'SELECT 1 FROM tools r WHERE r.id = a.resource_id',
+  'worker-item': 'SELECT 1 FROM worker_items r WHERE r.id = a.resource_id',
+  'damage-file': 'SELECT 1 FROM damage_files r WHERE r.id = a.resource_id',
+  'vehicle-load': 'SELECT 1 FROM vehicle_loads r WHERE r.id = a.resource_id',
   'hazardous-product': 'SELECT 1 FROM hazardous_products r WHERE r.id = a.resource_id',
   'waste-removal': 'SELECT 1 FROM waste_removals r WHERE r.id = a.resource_id',
   accident: 'SELECT 1 FROM accident_log r WHERE r.id = a.resource_id',
@@ -95,7 +103,15 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'maintained-appliance': 'SELECT 1 FROM maintained_appliances r WHERE r.id = a.resource_id',
   'condition-round': 'SELECT 1 FROM condition_rounds r WHERE r.id = a.resource_id',
   'access-notice': 'SELECT 1 FROM site_access_notices r WHERE r.id = a.resource_id',
+  'sick-pay-claim': 'SELECT 1 FROM sick_pay_claims r WHERE r.id = a.resource_id',
+  'leave-allowance': 'SELECT 1 FROM leave_allowances r WHERE r.id = a.resource_id',
+  training: 'SELECT 1 FROM trainings r WHERE r.id = a.resource_id',
+  apprentice: 'SELECT 1 FROM apprentices r WHERE r.id = a.resource_id',
   'vehicle-letter': 'SELECT 1 FROM vehicle_letters r WHERE r.id = a.resource_id',
+  'bankruptcy-file': 'SELECT 1 FROM bankruptcy_files r WHERE r.id = a.resource_id',
+  'after-sales-file': 'SELECT 1 FROM after_sales_files r WHERE r.id = a.resource_id',
+  'held-amount': 'SELECT 1 FROM held_amounts r WHERE r.id = a.resource_id',
+  'maintenance-contract': 'SELECT 1 FROM maintenance_contracts r WHERE r.id = a.resource_id',
   'expense-receipt': 'SELECT 1 FROM expense_receipts r WHERE r.id = a.resource_id',
   'purchase-request': 'SELECT 1 FROM purchase_requests r WHERE r.id = a.resource_id',
   'purchase-order': 'SELECT 1 FROM purchase_orders r WHERE r.id = a.resource_id',
@@ -167,6 +183,11 @@ const WORKER_REFERENCED = `(
   -- Work on a refrigerant is kept five years at least (BC57), with who did it.
   OR EXISTS (SELECT 1 FROM appliance_visits t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_letters t WHERE t.worker_id = w.id)
+  -- Things handed to them (BC72) go first, once returned or once they left before the cutoff.
+  OR EXISTS (SELECT 1 FROM worker_items t WHERE t.worker_id = w.id)
+  OR EXISTS (SELECT 1 FROM sick_pay_claims t WHERE t.worker_id = w.id)
+  -- A training goes whole, with everybody who followed it (BC74).
+  OR EXISTS (SELECT 1 FROM training_attendance t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_events t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM time_adjustments t WHERE t.worker_id = w.id)
@@ -234,6 +255,10 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM purchase_orders t WHERE t.worksite_id = s.id)
   -- An appliance in service (BC57) keeps its address; one that ended goes first, below.
   OR EXISTS (SELECT 1 FROM maintained_appliances t WHERE t.worksite_id = s.id)
+  -- So do a maintenance contract that runs (BC76) and a complaint after handover (BC64), which
+  -- goes after the years on Company choices.
+  OR EXISTS (SELECT 1 FROM maintenance_contracts t WHERE t.worksite_id = s.id)
+  OR EXISTS (SELECT 1 FROM after_sales_files t WHERE t.worksite_id = s.id)
   -- Workers' plans and "what changed" are read from the newest two published schedules,
   -- which hold shifts as JSON; a site named in one of them stays.
   OR EXISTS (SELECT 1 FROM schedule_revisions r
@@ -265,6 +290,9 @@ interface EndedDelete {
   readonly count?: keyof DeletedEndedRecords;
   readonly sql: string;
 }
+
+const OLD_TRAININGS = `SELECT t.id FROM trainings t WHERE t.ends_on < ?1 AND ?2 IS NOT NULL
+  ORDER BY t.ends_on, t.id LIMIT ?3`;
 
 const ENDED_DELETES: readonly EndedDelete[] = [
   // Plans kept against a low-emission warning (BC21, ADR 0035) dated before the cutoff day, so
@@ -301,6 +329,24 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      SELECT e.id FROM engagements e
      WHERE e.ends_on IS NOT NULL AND e.ends_on < ?1 AND NOT ${WORKER_HAS_OLD('e.worker_id')}
      LIMIT ?3)`,
+  },
+  // Things handed to a worker (BC72, ADR 0138): returned before the cutoff day, or never returned
+  // by somebody whose last engagement ended before it; also while the choice is off.
+  {
+    sql: `DELETE FROM worker_items WHERE id IN (
+     SELECT i.id FROM worker_items i
+     WHERE i.returned_on < ?1 OR (i.given_on < ?1 AND NOT EXISTS (
+       SELECT 1 FROM engagements e WHERE e.worker_id = i.worker_id
+         AND (e.ends_on IS NULL OR e.ends_on >= ?1)))
+     ORDER BY i.given_on, i.id LIMIT ?3 * 5)`,
+  },
+  // Trainings (BC74, ADR 0143) and apprenticeships (BC75, ADR 0144) that ended before the cutoff.
+  { sql: `DELETE FROM training_attendance WHERE training_id IN (${OLD_TRAININGS})` },
+  { sql: `DELETE FROM trainings WHERE id IN (${OLD_TRAININGS})` },
+  {
+    sql: `DELETE FROM apprentices WHERE id IN (
+     SELECT p.id FROM apprentices p WHERE p.ends_on < ?1 AND ?2 IS NOT NULL
+     ORDER BY p.ends_on, p.id LIMIT ?3)`,
   },
   // A former worker: no login, deactivated before the cutoff, and nothing left that refers to
   // them. Their name goes with the row; no snapshot or audit detail holds it (ADR 0013).
@@ -350,6 +396,27 @@ const ENDED_DELETES: readonly EndedDelete[] = [
      WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
      LIMIT ?3)`,
   },
+  // Their yearly holiday days (BC71, ADR 0142), and their apprenticeship without a last day or as
+  // somebody's mentor (BC75, ADR 0144).
+  {
+    sql: `DELETE FROM leave_allowances WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM apprentices WHERE worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
+  {
+    sql: `UPDATE apprentices SET mentor_worker_id = NULL, version = version + 1
+     WHERE mentor_worker_id IN (
+     SELECT w.id FROM workers w
+     WHERE w.user_id IS NULL AND w.active = 0 AND w.updated_at < ?2 AND NOT ${WORKER_REFERENCED}
+     LIMIT ?3)`,
+  },
   // Their lending notes (BC26, ADR 0047 amendment) lose the link and keep the company facts,
   // which go under their own period (deleteOldLendingNotes).
   {
@@ -373,6 +440,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM leave_allowances t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM apprentices t WHERE w.id IN (t.worker_id, t.mentor_worker_id))
        AND EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -398,6 +467,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM leave_allowances t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM apprentices t WHERE w.id IN (t.worker_id, t.mentor_worker_id))
        AND EXISTS (SELECT 1 FROM welcome_records t WHERE t.accompanied_by_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -414,6 +485,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM working_time_arrangements t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM wage_categories t WHERE t.worker_id = w.id)
        AND NOT EXISTS (SELECT 1 FROM own_tools t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM leave_allowances t WHERE t.worker_id = w.id)
+       AND NOT EXISTS (SELECT 1 FROM apprentices t WHERE w.id IN (t.worker_id, t.mentor_worker_id))
        AND NOT EXISTS (SELECT 1 FROM site_coordination t WHERE t.coordinator_worker_id = w.id)
      LIMIT ?3)`,
   },
@@ -466,6 +539,14 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND (SELECT COUNT(*) FROM appliance_visits n WHERE n.appliance_id = v.appliance_id
          AND n.kind = v.kind AND n.done_on > v.done_on) >= 2
      ORDER BY v.done_on, v.id LIMIT ?3)`,
+  },
+  // Maintenance contracts (BC76, ADR 0132) somebody ended, or whose period ended without a renewal,
+  // before the cutoff day.
+  {
+    sql: `DELETE FROM maintenance_contracts WHERE id IN (
+     SELECT c.id FROM maintenance_contracts c
+     WHERE COALESCE(c.ended_on, CASE WHEN c.renewal_months IS NULL THEN c.ends_on END) < ?1
+     ORDER BY c.id LIMIT ?3)`,
   },
   // A site's declarations of works go with it; the site follows once none is left.
   {
@@ -611,6 +692,26 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
      ORDER BY p.id LIMIT ?3)`,
   })),
+  // Its acceptance dates (BC65, ADR 0129) and the money held back with the requests to release it
+  // (BC68, ADR 0131), requests first, on the same terms.
+  ...[
+    'held_releases WHERE held_id IN (SELECT id FROM held_amounts WHERE project_id IN',
+    'held_amounts WHERE (project_id IN',
+    'project_acceptances WHERE (project_id IN',
+  ].map((from) => ({
+    sql: `DELETE FROM ${from} (
+     SELECT p.id FROM projects p
+     WHERE p.state = 'archived' AND p.updated_at < ?2
+       AND NOT EXISTS (SELECT 1 FROM worksites t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM customer_project_access t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_links t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM visits t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM shared_photos t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM withholding_checks t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM quotations t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM invoices t WHERE t.project_id = p.id)
+     ORDER BY p.id LIMIT ?3))`,
+  })),
   // Its public contract's claims, then the contract (BC25, ADR 0082), on the same terms.
   {
     sql: `DELETE FROM public_claims WHERE project_id IN (
@@ -659,6 +760,8 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM project_certificates t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM project_energy_files t WHERE t.project_id = p.id)
        AND NOT EXISTS (SELECT 1 FROM public_contracts t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM project_acceptances t WHERE t.project_id = p.id)
+       AND NOT EXISTS (SELECT 1 FROM held_amounts t WHERE t.project_id = p.id)
        -- A withholding check names it as the purpose of the consultation (ADR 0041 update of
        -- 5 December 2026), so the project and its chain stay until the check's own years have
        -- passed and the nightly run deleted it (ADR 0045).
@@ -678,6 +781,31 @@ const ENDED_DELETES: readonly EndedDelete[] = [
        AND NOT EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.vehicle_id = a.vehicle_id
          AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
      LIMIT ?3)`,
+  },
+  // The company's papers (BC67, ADR 0137) closed, ended or renewed before the cutoff day, unless a
+  // damage file still names them; the ticks and e-mails of those years; and tools gone by then.
+  {
+    sql: `DELETE FROM company_papers WHERE id IN (
+     SELECT p.id FROM company_papers p
+     WHERE (COALESCE(p.closed_on, p.ends_on) < ?1
+         OR EXISTS (SELECT 1 FROM company_papers n WHERE n.replaces_id = p.id AND n.starts_on < ?1))
+       AND NOT EXISTS (SELECT 1 FROM damage_files d WHERE d.paper_id = p.id)
+     ORDER BY p.created_at, p.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM office_ticks WHERE id IN (
+     SELECT k.id FROM office_ticks k WHERE k.done_on < ?1 AND k.year < CAST(substr(?1, 1, 4) AS INTEGER)
+     ORDER BY k.done_on, k.id LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM office_mails WHERE id IN (
+     SELECT m.id FROM office_mails m WHERE m.week_start < ?1 ORDER BY m.week_start LIMIT ?3)`,
+  },
+  {
+    sql: `DELETE FROM tools WHERE id IN (
+     SELECT t.id FROM tools t
+     WHERE t.gone_on < ?1 AND NOT EXISTS (SELECT 1 FROM damage_files d WHERE d.tool_id = t.id)
+     ORDER BY t.gone_on, t.id LIMIT ?3)`,
   },
   // Equipment inspections (BC37, ADR 0111) whose next day, or own day when none is named, is
   // before the cutoff day; also while the register is switched off.
@@ -1176,6 +1304,9 @@ export class D1RetentionStore implements RetentionStore {
     const letters = (date: string, max: string): string =>
       `SELECT letter_id FROM weekend_work_notices GROUP BY letter_id
        HAVING max(work_date) < ${date} ORDER BY max(work_date), letter_id LIMIT ${max}`;
+    const allowances = (date: string, max: string): string =>
+      `SELECT id FROM leave_allowances WHERE year < CAST(substr(${date}, 1, 4) AS INTEGER)
+       ORDER BY year, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
       `SELECT number FROM schedule_revisions
        WHERE published_at < ${iso} AND number <= (SELECT coalesce(max(number), 0) FROM schedule_revisions) - ${kept}
@@ -1288,6 +1419,16 @@ export class D1RetentionStore implements RetentionStore {
         .bind(beforeDate, limit),
       this.db
         .prepare(`DELETE FROM weekend_work_notices WHERE letter_id IN (${letters('?1', '?2')})`)
+        .bind(beforeDate, limit),
+      // The typed holiday days of a year (BC71, ADR 0142), once the whole year is before the cutoff.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'leave-allowance'
+             AND resource_id IN (${allowances('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM leave_allowances WHERE id IN (${allowances('?1', '?2')})`)
         .bind(beforeDate, limit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
@@ -1675,7 +1816,14 @@ export class D1RetentionStore implements RetentionStore {
       .all<{ payment_id: string }>();
     if (old.results.length === 0) return { payments: 0, entries: 0, auditEvents: 0 };
     const ids = JSON.stringify(old.results.map((row) => row.payment_id));
-    const [auditEvents, entries] = await this.db.batch([
+    const [, auditEvents, entries] = await this.db.batch([
+      // Which supplier invoices they settled (BC70, ADR 0135).
+      this.db
+        .prepare(
+          `DELETE FROM supplier_invoice_settlements
+           WHERE payment_id IN (SELECT value FROM json_each(?))`,
+        )
+        .bind(ids),
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'counterparty-payment'
@@ -1707,8 +1855,23 @@ export class D1RetentionStore implements RetentionStore {
     const matches = ['supplier_invoice_order_lines', 'supplier_invoice_orders'].map((table) =>
       this.db.prepare(`DELETE FROM ${table} WHERE invoice_id IN (${old})`).bind(beforeDay, limit),
     );
-    const [, , auditEvents, invoices] = await this.db.batch([
+    // Customers' payments go once the invoice and its last entry are that old (BC66, ADR 0133), and
+    // a bankruptcy file once it was closed before it (BC77, ADR 0136): the same years and the same
+    // call, as a run may make fewer than 50 to D1.
+    const paid = `SELECT i.id FROM invoices i WHERE i.issued_on < ?1
+      AND (EXISTS (SELECT 1 FROM invoice_payment_entries e WHERE e.invoice_id = i.id)
+        OR EXISTS (SELECT 1 FROM invoice_collections c WHERE c.invoice_id = i.id))
+      AND NOT EXISTS (SELECT 1 FROM invoice_payment_entries e
+        WHERE e.invoice_id = i.id AND e.happened_on >= ?1)
+      ORDER BY i.issued_on, i.id LIMIT ?2`;
+    const closed = `SELECT b.id FROM bankruptcy_files b WHERE b.closed_on < ?1
+      ORDER BY b.closed_on, b.id LIMIT ?2`;
+    const statement = (sql: string): D1PreparedStatement =>
+      this.db.prepare(sql).bind(beforeDay, limit);
+    const [, , , auditEvents, invoices, , entries, , , files] = await this.db.batch([
       ...matches,
+      statement(`DELETE FROM supplier_invoice_settlements
+        WHERE invoice_id IN (${old}) OR credit_note_id IN (${old})`),
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'supplier-invoice'
@@ -1716,22 +1879,55 @@ export class D1RetentionStore implements RetentionStore {
         )
         .bind(beforeDay, limit),
       this.db.prepare(`DELETE FROM supplier_invoices WHERE id IN (${old})`).bind(beforeDay, limit),
+      // What was said about the invoice first: it is found by its entries.
+      statement(`DELETE FROM invoice_collections WHERE invoice_id IN (${paid})`),
+      statement(`DELETE FROM invoice_payment_entries WHERE invoice_id IN (${paid})`),
+      statement(`DELETE FROM audit_events
+        WHERE resource_type = 'bankruptcy-file' AND resource_id IN (${closed})`),
+      statement(`DELETE FROM bankruptcy_lines WHERE file_id IN (${closed})`),
+      statement(`DELETE FROM bankruptcy_files WHERE id IN (${closed})`),
     ]);
-    return { invoices: changes(invoices), auditEvents: changes(auditEvents) };
+    return {
+      invoices: changes(invoices),
+      auditEvents: changes(auditEvents),
+      customerPaymentEntries: changes(entries),
+      bankruptcyFiles: changes(files),
+    };
   }
 
-  async deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents> {
+  async deleteOldHealthRecords(
+    accidentsBefore: LocalDate,
+    sickPayBefore: LocalDate,
+    today: LocalDate,
+    limit: number,
+  ): Promise<{ accidentLog: DeletedAccidents; sickPayClaims: DeletedSickPayClaims }> {
     const old = `SELECT a.id FROM accident_log a WHERE a.happened_on < ?1
       ORDER BY a.happened_on, a.id LIMIT ?2`;
-    const [auditEvents, accidents] = await this.db.batch([
+    const oldClaims = `SELECT c.id FROM sick_pay_claims c WHERE c.first_day < ?1
+      ORDER BY c.first_day, c.id LIMIT ?2`;
+    const [auditEvents, accidents, claimEvents, claims] = await this.db.batch([
       this.db
         .prepare(
           `DELETE FROM audit_events WHERE resource_type = 'accident' AND resource_id IN (${old})`,
         )
-        .bind(beforeDay, limit),
-      this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(beforeDay, limit),
+        .bind(accidentsBefore, limit),
+      this.db.prepare(`DELETE FROM accident_log WHERE id IN (${old})`).bind(accidentsBefore, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events
+           WHERE resource_type = 'sick-pay-claim' AND resource_id IN (${oldClaims})`,
+        )
+        .bind(sickPayBefore, limit),
+      this.db
+        .prepare(`DELETE FROM sick_pay_claims WHERE id IN (${oldClaims})`)
+        .bind(sickPayBefore, limit),
+      // An eighteenth birthday that has passed says only when someone was born (ADR 0144).
+      this.db.prepare('UPDATE apprentices SET adult_on = NULL WHERE adult_on <= ?').bind(today),
     ]);
-    return { accidents: changes(accidents), auditEvents: changes(auditEvents) };
+    return {
+      accidentLog: { accidents: changes(accidents), auditEvents: changes(auditEvents) },
+      sickPayClaims: { claims: changes(claims), auditEvents: changes(claimEvents) },
+    };
   }
 
   async deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog> {

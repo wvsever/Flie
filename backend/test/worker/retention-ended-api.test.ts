@@ -129,8 +129,22 @@ describe('retention of ended and archived records', () => {
     )
       .bind(crypto.randomUUID(), old.project, on(cutoff()))
       .run();
-    // So do its public contract and claims (BC25).
+    // So do its public contract and claims (BC25), its acceptance dates (BC65) and the money held
+    // back with a request to release it (BC68); and a maintenance contract that ended (BC76).
+    const held = crypto.randomUUID();
     await env.DB.batch([
+      env.DB.prepare(
+        'INSERT INTO project_acceptances (project_id, created_at, updated_at) VALUES (?1, ?2, ?2)',
+      ).bind(old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO held_amounts (id, project_id, side, party, form, amount_cents, rule, created_at, updated_at) VALUES (?1, ?2, 'ours', 'Bank (synthetic)', 'deposit', 100, 'breyne', ?3, ?3)",
+      ).bind(held, old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO held_releases (id, held_id, part, amount_cents, asked_on, created_at) VALUES (?1, ?1, 'final', 100, '2020-01-02', ?2)",
+      ).bind(held, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO maintenance_contracts (id, worksite_id, label, starts_on, ends_on, created_at, updated_at) VALUES (?1, ?2, 'Service (synthetic)', '2019-01-02', '2020-01-02', ?3, ?3)",
+      ).bind(crypto.randomUUID(), old.site, on(cutoff())),
       env.DB.prepare(
         "INSERT INTO public_contracts (project_id, authority, guarantee_basis_points, warranty_months, processing_days, updated_at) VALUES (?, 'Town (synthetic)', 500, 12, 30, ?)",
       ).bind(old.project, on(cutoff())),

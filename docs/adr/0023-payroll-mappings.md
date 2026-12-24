@@ -122,3 +122,11 @@ An AI reading of the saved copies, not legal advice ([fifth reading](../legal-an
 - **The mobility ceiling.** The royal decree of 18 May 2024 replaces "0,1579 euro" by "0,1929 euro" in the RSZ ceiling (royal decree of 28 November 1969, art. 19, § 2, 4°, c)) from 1 July 2024 (art. 2). The 2019 travel agreement's €0.1579 condition was met before then. Flie exports kilometres and roles, not amounts, so nothing changes. When €0.1579 first applied is not in the copy.
 - **Stamps are not a timesheet kind.** The loyalty and bad-weather stamps agreement of 12 September 2013 (117345/CO/124) sets employer contributions (9.12% and 2.10%) on gross wages; the file needs no column for them.
 
+## Amendment: facts about the worked minutes (24 December 2026)
+
+The file gets four more columns, after all earlier ones, on lines of worked hours only: `minutes_over_8h_day`, `minutes_over_9h_day`, `minutes_over_40h_week` and `day_type` (`saturday`, `sunday`, `public-holiday`, or two of them with a space between). This is the part of [BC5](../belgian-construction/bc5.md) that the approved figures can answer; no new data is stored.
+
+- **Facts, never pay.** The limits of 8 and 9 hours a day and 40 a week are those of the Labour Act of 16 March 1971, arts. 19 and 20, § 1. Whether minutes above them are overtime depends on the work rules, a flexible schedule and earlier rest, which the file does not judge. The page says so.
+- **Counting.** The minutes are the allocated ones of the line, so they agree with the `minutes` column. The first column includes the second. The week's count runs from Monday over every approved worked day, also a day that an agency pays and that is left out of the file; leave does not count. A period that cuts a week keeps the week's count.
+- **Public holiday** means a day in the company's own calendar, as the file already reads it. A replacement day is not worked out.
+- **Not built:** night and site-to-site travel minutes, because an approved week holds one total per day and no hours of the clock.

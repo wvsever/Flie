@@ -6,7 +6,7 @@
  * ends on the next working day. A day counted backwards never moves. Advice only: a date is shown
  * when the facts that decide whether it applies are known, and otherwise why it is missing.
  */
-import { belgianPublicHolidays } from '../shared/belgian-holidays';
+import { lastDayAfter, workingDay } from '../shared/last-day';
 import { shiftDays } from '../shared/today';
 
 export const TENDER_PROCEDURES = [
@@ -56,23 +56,6 @@ const REASONS_COME_ABOVE_CENTS = 14_000_000;
 /** The amount above is read for these two years; it is set again every two years. */
 const AMOUNTS_FROM = '2026-01-01';
 const AMOUNTS_UNTIL = '2027-12-31';
-
-const isWorkingDay = (date: string): boolean => {
-  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
-  return (
-    weekday !== 0 &&
-    weekday !== 6 &&
-    !belgianPublicHolidays(Number(date.slice(0, 4))).some((known) => known.date === date)
-  );
-};
-const workingDay = (date: string, step: 1 | -1): string => {
-  let day = date;
-  while (!isWorkingDay(day)) day = shiftDays(day, step);
-  return day;
-};
-/** The last day of a period of `days` after `event` (Regulation 1182/71, art. 3). */
-export const lastDayAfter = (event: string, days: number): string =>
-  workingDay(shiftDays(event, days), 1);
 
 export type TenderDateId = 'errors' | 'bound' | 'price' | 'reasons' | 'suspension';
 /** Why a date is not shown. */

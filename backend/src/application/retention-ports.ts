@@ -131,11 +131,21 @@ export interface DeletedCounterpartyPayments {
 export interface DeletedSupplierInvoices {
   readonly invoices: number;
   readonly auditEvents: number;
+  /** Customers' payments and reminders on invoices past the same years (BC66, ADR 0133). */
+  readonly customerPaymentEntries: number;
+  /** Bankruptcy files closed before them (BC77, ADR 0136). */
+  readonly bankruptcyFiles: number;
 }
 
 /** Accident log lines past the company's years (BC37, ADR 0112), with their audit events. */
 export interface DeletedAccidents {
   readonly accidents: number;
+  readonly auditEvents: number;
+}
+
+/** Lines of the sick-pay list past the company's years (ADR 0141), with their audit events. */
+export interface DeletedSickPayClaims {
+  readonly claims: number;
   readonly auditEvents: number;
 }
 
@@ -176,6 +186,8 @@ export interface RecordsSweepRecord {
   readonly lendingNotes: DeletedLendingNotes;
   /** Accident log lines past the years chosen on Company choices; always looked at. */
   readonly accidentLog: DeletedAccidents;
+  /** Lines of the sick-pay list past the years on Company choices; always looked at. */
+  readonly sickPayClaims: DeletedSickPayClaims;
   /** Closed privacy requests and incidents past the years on Company choices; always looked at. */
   readonly privacyLog: DeletedPrivacyLog;
   /** Installed devices past the years chosen on Company choices; always looked at. */
@@ -188,6 +200,7 @@ export interface ChoiceYears {
   readonly withholdingCheckYears: number;
   readonly counterpartyPaymentYears: number;
   readonly accidentYears: number;
+  readonly sickPayListYears: number;
   readonly privacyLogYears: number;
   readonly installedDeviceYears: number;
 }
@@ -330,7 +343,12 @@ export interface RetentionStore {
    */
   deleteOldWithholdingChecks(beforeIso: string, limit: number): Promise<DeletedWithholdingChecks>;
   /** Deletes accidents before `beforeDay`, oldest first, also while the log is switched off. */
-  deleteOldAccidents(beforeDay: LocalDate, limit: number): Promise<DeletedAccidents>;
+  deleteOldHealthRecords(
+    accidentsBefore: LocalDate,
+    sickPayBefore: LocalDate,
+    today: LocalDate,
+    limit: number,
+  ): Promise<{ accidentLog: DeletedAccidents; sickPayClaims: DeletedSickPayClaims }>;
   /** Deletes lines closed before `beforeDay`, oldest first, also while the log is switched off. */
   deleteOldPrivacyLog(beforeDay: LocalDate, limit: number): Promise<DeletedPrivacyLog>;
   /** Deletes devices installed, or without a day recorded, before `beforeDay`, oldest first. */

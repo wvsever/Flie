@@ -23,6 +23,8 @@ export interface ProductFields {
   readonly sheetOn: LocalDate | null;
   readonly sheetLanguage: SheetLanguage | null;
   readonly diisocyanates: Diisocyanates;
+  /** What section 14 of the sheet says about transport, as a person copied it (BC78, ADR 0140). */
+  readonly transportLine: string | null;
 }
 
 export interface HazardousProduct extends ProductFields {
@@ -70,16 +72,26 @@ export function readProduct(
   if (language !== null && sheetLanguage === null) return bad('sheetLanguage', 'unknown');
   const diisocyanates = DIISOCYANATES.find((known) => known === body['diisocyanates']);
   if (diisocyanates === undefined) return bad('diisocyanates', 'unknown');
+  const transportLine = textLine(body['transportLine'], 160);
+  if (transportLine === undefined) return bad('transportLine', 'length');
   return {
     ok: true,
-    fields: { name, supplier, sheetUrl, sheetOn, sheetLanguage, diisocyanates },
+    fields: { name, supplier, sheetUrl, sheetOn, sheetLanguage, diisocyanates, transportLine },
   };
 }
 
 export const sameProductFields = (a: ProductFields, b: ProductFields): boolean =>
-  (['name', 'supplier', 'sheetUrl', 'sheetOn', 'sheetLanguage', 'diisocyanates'] as const).every(
-    (key) => a[key] === b[key],
-  );
+  (
+    [
+      'name',
+      'supplier',
+      'sheetUrl',
+      'sheetOn',
+      'sheetLanguage',
+      'diisocyanates',
+      'transportLine',
+    ] as const
+  ).every((key) => a[key] === b[key]);
 
 /** Whether the bytes start as a PDF does; the declared type alone is never trusted. */
 export const isPdf = (bytes: Uint8Array): boolean =>

@@ -21,7 +21,7 @@ The project owner asked on 24 December 2026 for more BC tickets. This page recor
 | [BC82](belgian-construction/bc82.md) | P2 | A bailiff or the tax office claims money you owe to a subcontractor or worker | Rare, but one missed letter makes you liable for someone else's debt. |
 | [BC83](belgian-construction/bc83.md) | P2 | A customer who pays with a renovation loan: do not sign, invoice or start too early | New Walloon loans start in January 2027; concerns renovation firms with private customers. |
 | [BC84](belgian-construction/bc84.md) | P2 | Pollution on site: a fuel or oil spill, or bad soil found while digging | Rare, stressful and costly; the addressee differs per region. |
-| [BC85](belgian-construction/bc85.md) | P2 | A self-employed person in your crew: the nine points on one sheet | Useful if you plan self-employed people. Needs a labour lawyer first, because the sheet can be used against you. |
+| [BC85](belgian-construction/bc85.md) | P2 | A self-employed person in your crew: the nine points on one sheet | Useful if you plan self-employed people. The texts were read again the same day; the first slice only prints, because an inspector may ask for the sheet. |
 | [BC86](belgian-construction/bc86.md) | P2 | A subcontractor or supplier who does not deliver: formal notice, term and replacement | Protects the money you hold back; overlaps the proposed dispute file. |
 | [BC87](belgian-construction/bc87.md) | P2 | Road signs around our work: who answers, the round and the training proof | Cheap proof for companies that work along the street; close to BC16. |
 | [BC88](belgian-construction/bc88.md) | P2 | Pumping groundwater during works in Flanders: meter readings, consent and the yearly return | Only groundwork, basement and utility firms; close to BC39. |
@@ -35,7 +35,7 @@ All of them advise and never block, file or pay, and none changes a worker's scr
 
 **Decisions only the owner can take**
 
-These keep new personal data and need the owner's yes before they are built, each as a company setting that is off by default:
+The owner accepted all tickets except BC85 on 24 December 2026, with personal data only encrypted and deletable ([D-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4](decisions/d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4.md#d-fe4c4a45-76a7-4255-9b3f-46cf0e9ccdf4)). These keep new personal data, each as a company setting that is off by default:
 
 - **BC82:** a debt of a sole trader. The part about workers' wages comes later and separately.
 - **BC83:** that a named customer applies for a loan.
@@ -47,7 +47,7 @@ These keep new personal data and need the owner's yes before they are built, eac
 ## Before building
 
 - **Write and review propositions first** for the site facilities (BC80), seizure (BC82), the Walloon loans (BC83), Brussels and Walloon soil reports (BC84), the Flemish levy (BC88) and the answer dates (BC91).
-- **Ask a specialist first** about the nine points (BC85), the wording of the request (BC79), agreement no. 109 for site workers (BC91) and the sector's limit on flexi-jobs (BC89).
+- **Ask a specialist first** about the wording of the request (BC79), agreement no. 109 for site workers (BC91) and the sector's limit on flexi-jobs (BC89).
 - **Can be built inside an older ticket** if the owner wants fewer: BC79 in BC24, BC87 in BC16, BC88 in BC39, BC90 in BC75 and BC92 in BC37.
 
 ## Ideas that fit an existing ticket

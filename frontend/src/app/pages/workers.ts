@@ -42,6 +42,9 @@ import { localToday } from '../shared/today';
       <header class="page-header">
         <h1>{{ i18n.t('workers.title') }}</h1>
         <p class="muted">{{ i18n.t('workers.hint') }}</p>
+        <p>
+          <a routerLink="/worker-items">{{ i18n.t('workerItems.title') }}</a>
+        </p>
       </header>
 
       @if (error(); as error) {
