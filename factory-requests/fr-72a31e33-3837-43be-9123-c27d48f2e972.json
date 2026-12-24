@@ -1,0 +1,1609 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-72a31e33-3837-43be-9123-c27d48f2e972",
+  "sessionId": "claude-20261224-lr7-dates-69",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1625,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-3a62fa45627859f92df0a108",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-69"
+      },
+      "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+      "startedAt": "2026-12-24T07:33:11Z",
+      "completedAt": "2026-12-24T07:46:07Z",
+      "assigned": [
+        "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9",
+        "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+        "lk-65b5430b-4e89-4e46-8d54-4f5f31c3b21e",
+        "lk-678e7b46-9efc-469b-b386-46c0a45e02f1",
+        "lk-6cd79abb-d0d2-4f2f-9c11-513202d83914",
+        "lk-7016b71a-2f4a-42a2-af92-000000000001",
+        "lk-7016b71a-2f4a-42a2-af92-000000000004",
+        "lk-7016b71a-2f4a-42a2-af92-000000000005",
+        "lk-7016b71a-2f4a-42a2-af92-000000000097",
+        "lk-7016b71a-2f4a-42a2-af92-000000000098",
+        "lk-7016b71a-2f4a-42a2-af92-000000000101",
+        "lk-7016b71a-2f4a-42a2-af92-000000000103",
+        "lk-7016b71a-2f4a-42a2-af92-000000000104",
+        "lk-7016b71a-2f4a-42a2-af92-000000000106",
+        "lk-7016b71a-2f4a-42a2-af92-000000000107",
+        "lk-7016b71a-2f4a-42a2-af92-000000000108",
+        "lk-7016b71a-2f4a-42a2-af92-000000000113",
+        "lk-7016b71a-2f4a-42a2-af92-000000000114",
+        "lk-7016b71a-2f4a-42a2-af92-000000000115",
+        "lk-7016b71a-2f4a-42a2-af92-000000000116"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-5c3eb7bc-d2bb-42f8-ba4f-0ec6f216e7a9",
+          "inputSha256": "eb2ec077a3e3a863b9e53f8e0d30d9627255fc563201d93f387a502f4dc9294f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-987cf6eaa684f45738283d65",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f80ce151c8ea2359416d4352",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Art. 152/1: the 1 April 2019 version dropped the registered letter; the decree of 21 September 2018, art. 80, sets 1 April 2019. The date matches the quoted wording. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "eb2ec077a3e3a863b9e53f8e0d30d9627255fc563201d93f387a502f4dc9294f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it is the operator of a site under a soil remediation duty and asks for the exemption.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-601b8290-78dd-4edf-91fb-dfe2d60a2214",
+          "inputSha256": "7f6a8e6570d6e615c0ad95010c3182434de6b9ddaa26717ebcf0cb1ca62a8144",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date is later than necessary. The Soil Decree art. 162 version of 1 April 2026 changed only a cross-reference in § 8 (decree of 26 April 2024, art. 48). The quoted §§ 6 and 9 did not change then; § 9 was last amended on 9 January 2021. The date does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use the start of the latest quoted wording, after checking each quoted passage, or say in the note that the 2026 version changed only § 8.",
+              "rootCause": "OTHER"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationUntil/note",
+              "explanation": "The note says that the source shows no end date, but the cited art. 162 passages carry the placeholder end date 2999-12-31. OPEN_ENDED itself is fair, because that is not a real end date.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Say that the source shows only the placeholder 2999-12-31, which is not an end date.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-f56504f89fa4a7c0178a75ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5e366d033f4e95ed8afe9695",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-398fdce5bacd1ea7fa1c0560",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dc1ff5df2407e0062af16ab4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6258a608658a1f10d51cb863",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b8fefd182c78887cd67abab8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7923a086af1165197c53afde",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ee9eca6a4e3e0c6d34032f2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-914542e12ac3518b63b9c837",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cee1ee24391133d50df32770",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-91fca202adce2e4604458146",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5bc464a427ef2b2ed9074390",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "OVAM hourly rates (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Checked VLAREBO and Soil Decree arts. 162 and 218 and their amendment history. The start is not too early. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "7f6a8e6570d6e615c0ad95010c3182434de6b9ddaa26717ebcf0cb1ca62a8144",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it applies to OVAM for a deviation under the soil rules.",
+            "blind": false
+          },
+          "dependencyDigests": {
+            "lk-0b160003-b110-4e16-8016-000000004aa5": "22d1c5e032c6ed7874df397f5cc6f110b1affe4a34a9cc6475001b8995f48cfb"
+          }
+        },
+        {
+          "propositionId": "lk-65b5430b-4e89-4e46-8d54-4f5f31c3b21e",
+          "inputSha256": "b91d8e9fea9f88f6fb2d032de49494a88799d8f9b62fc0d85ce76af8d25c0775",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7a276ead2114cd59b656df1a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6fb322968c4e242d4c43e1da",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-48c01337e07fd6fc22e13b6d",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Code of good practice for cadastral work zones (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Art. 172 was replaced from 1 April 2019 (decree of 21 September 2018, art. 80). The date matches the quoted wording.",
+          "attestation": {
+            "propositionSha256": "b91d8e9fea9f88f6fb2d032de49494a88799d8f9b62fc0d85ce76af8d25c0775",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it uses excavated soil as construction material inside a cadastral work zone.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-678e7b46-9efc-469b-b386-46c0a45e02f1",
+          "inputSha256": "9d4f659ff1cee9cbc0834f81e466540dcc9c816dd7f5d611a974ba7c9ec9bcb2",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-0dc5d2da1117dc2417ab58b6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e729a6f21542d3d075ada050",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff3a727b860c52aa3e5e2868",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0dfbed23beb1fdb6b44613b8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-86a906bcc3f21110dbc27e79",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-de52515231a2a62347fb428d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d25cd3f70b4dbbe9a3fa3f21",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-605f52c690e20ff3f4afd825",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4de573814a56ce9efcf7845b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-bac0e4e466d375c884de81f3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Standard procedure for soil remediation projects (not read)",
+            "DABM arts. 4.3.3 and 4.4.5 (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Art. 78: the 1 December 2025 version changed the references in 6° b) and c), which the record quotes. The date matches. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "9d4f659ff1cee9cbc0834f81e466540dcc9c816dd7f5d611a974ba7c9ec9bcb2",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it is the party that has a soil remediation project drawn up for a site.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-6cd79abb-d0d2-4f2f-9c11-513202d83914",
+          "inputSha256": "ba60fd1b7af31025fcd5b3ce2bc3aa618f3128ce1fdad3f61fa845e293be0e16",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-987cf6eaa684f45738283d65",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a37bd0d900424041353bf417",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e033ae280449003aa490cc21",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-00f837685556155237967b0f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-aeb9447882a808f53b660a05",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4fdadd023277946bea214c77",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d02055c93e3680c213b808b5",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "Ministerial model form for the closure notice (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Art. 151: the 1 April 2019 version dropped the registered letter; the decree of 21 September 2018, art. 80, sets that date. The date matches.",
+          "attestation": {
+            "propositionSha256": "ba60fd1b7af31025fcd5b3ce2bc3aa618f3128ce1fdad3f61fa845e293be0e16",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it closes a risk installation of its own.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000001",
+          "inputSha256": "c3f9c12187a1159f355953f0ec170eb0e21025d3c545cd598a7a2593b7f5ae83",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-38c41a327578e6313432f5fb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e0a8606ebdbefee60f316030",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5344f5a063f5d258635c2b95",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "Decree of 22 December 2023 on the Vastgoedinformatieplatform (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Art. 17 was replaced from 1 January 2026 (decree of 28 November 2025, art. 13). The date matches.",
+          "attestation": {
+            "propositionSha256": "c3f9c12187a1159f355953f0ec170eb0e21025d3c545cd598a7a2593b7f5ae83",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it requests soil certificates professionally.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000004",
+          "inputSha256": "159a259d807491954fbc0aab571f14ee9f5f084502c29616622667a15e622cde",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date is later than necessary. 1 April 2019 is the marker of the rubric 29 fragment, where only the category letter in 29.1.1, 2°, b) changed. The same legend wording stands in Annex I fragments that start on 4 October 2014. The date does not hide the legend today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use 2014-10-04, citing a fragment with the same legend and that start.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-173acca20b88f796baccbcc9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b2f2d146a4f31e42005d325c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c5b42a6464c57174be2f1e1a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f004aeb39bfb58c61f35c55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0630d709cc90f4b2dcd70c12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c34d266a7e5381b38b2e41d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-92db4e3b25536d257e3fc1bf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-99e973e7180e48e80a4900cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-366465094661da4f7f0ee603",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e9f1b78f2384d2661ac935a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-375d342eac61bc2b67b183df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0487c96fb04a101414e9eba5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9581318fe12441d83273fc80",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Compared the legend in the Annex I fragments of 2014, 2016 and 2019.",
+          "attestation": {
+            "propositionSha256": "159a259d807491954fbc0aab571f14ee9f5f084502c29616622667a15e622cde",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a risk establishment with this category letter in the old Annex I.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000005",
+          "inputSha256": "c01211cad6656974f155d94aa340ed307e21483156fc7bebc11ff0b8b7747a37",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date is later than necessary. 1 April 2019 is the marker of the rubric 29 fragment, where only the category letter in 29.1.1, 2°, b) changed. The same legend wording stands in Annex I fragments that start on 4 October 2014. The date does not hide the legend today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use 2014-10-04, citing a fragment with the same legend and that start.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-173acca20b88f796baccbcc9",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b2f2d146a4f31e42005d325c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c5b42a6464c57174be2f1e1a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3f004aeb39bfb58c61f35c55",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0630d709cc90f4b2dcd70c12",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c34d266a7e5381b38b2e41d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-92db4e3b25536d257e3fc1bf",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-99e973e7180e48e80a4900cf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-366465094661da4f7f0ee603",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7e9f1b78f2384d2661ac935a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-375d342eac61bc2b67b183df",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0487c96fb04a101414e9eba5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9581318fe12441d83273fc80",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Compared the legend in the Annex I fragments of 2014, 2016 and 2019.",
+          "attestation": {
+            "propositionSha256": "c01211cad6656974f155d94aa340ed307e21483156fc7bebc11ff0b8b7747a37",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a risk establishment with this category letter in the old Annex I.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+          "inputSha256": "e2ddff9358bfba0bb56cbd64ad019d45ca4417899c269589b12e5c2891f85182",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date is later than necessary. The art. 21 version of 12 February 2024 only added point 3° (firefighting exercises with PFAS foam) to the first paragraph. The quoted parts of art. 21 already applied from 23 February 2017. The date does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use 2017-02-23, or say in the note that the 2024 version changed an unquoted point.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2a96ffdefbe9e7699cec3bda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b64933fbc3944967935420ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88fa5f212359d51c074da825",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c26cbbf4b8071721c8ef43e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e4eade3c2e83b957d11b808d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0b564fa0820959decd886341",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-403138232dbe0e5bd7f90790",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a697b216c87cb46fc87513c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Read art. 21 in its versions of 2014, 2016, 2017 and 2024 and compared the quoted Annex I text with the 2014 and consolidated 2019 text. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "e2ddff9358bfba0bb56cbd64ad019d45ca4417899c269589b12e5c2891f85182",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+          "inputSha256": "a75048e955497fdf8be6495972acd16352c97bacfc51c213460ef486f5252ecd",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date is later than necessary. The art. 21 version of 12 February 2024 only added point 3° (firefighting exercises with PFAS foam) to the first paragraph. The quoted parts of art. 21 already applied from 23 February 2017. The date does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use 2017-02-23, or say in the note that the 2024 version changed an unquoted point.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2a96ffdefbe9e7699cec3bda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b64933fbc3944967935420ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88fa5f212359d51c074da825",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c26cbbf4b8071721c8ef43e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e4eade3c2e83b957d11b808d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0b564fa0820959decd886341",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e6a6b51961651870335f8bc3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-403138232dbe0e5bd7f90790",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a697b216c87cb46fc87513c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Read art. 21 in its versions of 2014, 2016, 2017 and 2024 and compared the quoted Annex I text with the 2014 and consolidated 2019 text. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "a75048e955497fdf8be6495972acd16352c97bacfc51c213460ef486f5252ecd",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000101",
+          "inputSha256": "7166f2597ede5b484a2cd5df8bb2e8a22607816d30abb1d26a177a3567624b2d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-2a96ffdefbe9e7699cec3bda",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b64933fbc3944967935420ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-88fa5f212359d51c074da825",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e4eade3c2e83b957d11b808d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b564fa0820959decd886341",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e6a6b51961651870335f8bc3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b294012d1bf4cfa391bfff1b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3cd2049d10a34e66593de49b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c728a530bf1d49eef8e78a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-670f7b4066f693413d7e9a50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30d19601cf2c99135f1bf068",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c3e48a5bca3b385c4cebe29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-403138232dbe0e5bd7f90790",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a697b216c87cb46fc87513c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. The 6 December 2026 version of art. 62 (decree of 16 October 2026, gazette of 26 November 2026, ordinary ten-day rule) replaced the VLAREM I column reference that the record states. The date matches this wording; the examination schedule itself was the same before. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "7166f2597ede5b484a2cd5df8bb2e8a22607816d30abb1d26a177a3567624b2d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000103",
+          "inputSha256": "2db870de882c7416587690a1a7bdb2b04bac8fb947854565f5c5df3a9562ac1f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date is later than necessary. The art. 21 version of 12 February 2024 only added point 3° (firefighting exercises with PFAS foam) to the first paragraph. The quoted parts of art. 21 already applied from 23 February 2017. The date does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use 2017-02-23, or say in the note that the 2024 version changed an unquoted point.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b64933fbc3944967935420ba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-88fa5f212359d51c074da825",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-93534e04d61af0f79f95de41",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-403138232dbe0e5bd7f90790",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5a697b216c87cb46fc87513c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Read art. 21 in its versions of 2014, 2016, 2017 and 2024 and compared the quoted Annex I text with the 2014 and consolidated 2019 text. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "2db870de882c7416587690a1a7bdb2b04bac8fb947854565f5c5df3a9562ac1f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a listed risk establishment begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+          "inputSha256": "f942ff08cf96d54f3a0fc2040e5db4b1e1b60700c49e1c3f5ad2f9fd50722f45",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The date is later than necessary. The art. 21 version of 12 February 2024 only added point 3° (firefighting exercises with PFAS foam) to the first paragraph. The quoted parts of art. 21 already applied from 23 February 2017. The date does not hide the rule today.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Use 2017-02-23, or say in the note that the 2024 version changed an unquoted point.",
+              "rootCause": "OTHER"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-9c74c985c71f1b74d2a1adf7",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a3cdf867b23d11a83f77919",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-69d966f71da0e8828495b495",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9ba3dfeb6fe246350645f440",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-403138232dbe0e5bd7f90790",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5a697b216c87cb46fc87513c",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. Read art. 21 in its versions of 2014, 2016, 2017 and 2024 and compared the quoted Annex I text with the 2014 and consolidated 2019 text. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "f942ff08cf96d54f3a0fc2040e5db4b1e1b60700c49e1c3f5ad2f9fd50722f45",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a site filled with excavated soil under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000106",
+          "inputSha256": "75833a5cded9bb893c8e4c19c01c641f21953ba015658b2cdab1b0fb18db638e",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3a3cdf867b23d11a83f77919",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-69d966f71da0e8828495b495",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a3db7343f2b9138aa331d20",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ed03268162a6e284f069ec81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b62adab5e717eb82d53e244",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3cd2049d10a34e66593de49b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c728a530bf1d49eef8e78a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. The 6 December 2026 version of art. 62 (decree of 16 October 2026, gazette of 26 November 2026, ordinary ten-day rule) replaced the VLAREM I column reference that the record states. The date matches this wording; the examination schedule itself was the same before. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "75833a5cded9bb893c8e4c19c01c641f21953ba015658b2cdab1b0fb18db638e",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000107",
+          "inputSha256": "c597aa060d4042885fca4d723d213b15e8ae64ee9ac7d652bce04d2933600470",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-3a3cdf867b23d11a83f77919",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-69d966f71da0e8828495b495",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a3db7343f2b9138aa331d20",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ed03268162a6e284f069ec81",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b62adab5e717eb82d53e244",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3cd2049d10a34e66593de49b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7c728a530bf1d49eef8e78a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. The 6 December 2026 version of art. 62 (decree of 16 October 2026, gazette of 26 November 2026, ordinary ten-day rule) replaced the VLAREM I column reference that the record states. The date matches this wording; the examination schedule itself was the same before. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "c597aa060d4042885fca4d723d213b15e8ae64ee9ac7d652bce04d2933600470",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+          "inputSha256": "bcc7567e79d0cdc8be9f99d4f84fda4a7f3afd2fd77dbe0aee419c3aefba05e7",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-864ee21f1c7656767cdd93b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ed03268162a6e284f069ec81",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b62adab5e717eb82d53e244",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a3cdf867b23d11a83f77919",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-69d966f71da0e8828495b495",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2a3db7343f2b9138aa331d20",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-670f7b4066f693413d7e9a50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30d19601cf2c99135f1bf068",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c3e48a5bca3b385c4cebe29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-5cade6f85b76336e5eb0d9e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7070783f5b21753df632941f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3f2d99b657b6a45f74ca1c09",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-65bea184d5d14c0141525a99",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6c42be50ae432ae1e943743f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-068d7820ee369a04e469000a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cb728d0ab4e198c709a5925f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-d23f48e03108987045f06718",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b1f580e7776e7b703968adb6",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. The 23 January 2025 version of art. 64 added § 1, second paragraph, 4°, which the record states. The date matches. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "bcc7567e79d0cdc8be9f99d4f84fda4a7f3afd2fd77dbe0aee419c3aefba05e7",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000113",
+          "inputSha256": "eafa28762bb3c2c8ff046cd9789617e5e70e1be65478cd95bd261eb3852df91c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-0487c96fb04a101414e9eba5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9581318fe12441d83273fc80",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce427f07557b031792203344",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-241032ecd55b56e1cd20f96f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3cd2049d10a34e66593de49b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c728a530bf1d49eef8e78a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. The 6 December 2026 version of art. 62 (decree of 16 October 2026, gazette of 26 November 2026, ordinary ten-day rule) replaced the VLAREM I column reference that the record states. The date matches this wording; the examination schedule itself was the same before. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "eafa28762bb3c2c8ff046cd9789617e5e70e1be65478cd95bd261eb3852df91c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000114",
+          "inputSha256": "00d03dd7f98eb46df5ee4516a11fc63a08739854dc2b96dfd2a4b6166f9b2d41",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9581318fe12441d83273fc80",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce427f07557b031792203344",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-241032ecd55b56e1cd20f96f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0487c96fb04a101414e9eba5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3cd2049d10a34e66593de49b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c728a530bf1d49eef8e78a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-670f7b4066f693413d7e9a50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30d19601cf2c99135f1bf068",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c3e48a5bca3b385c4cebe29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. The 6 December 2026 version of art. 62 (decree of 16 October 2026, gazette of 26 November 2026, ordinary ten-day rule) replaced the VLAREM I column reference that the record states. The date matches this wording; the examination schedule itself was the same before. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "00d03dd7f98eb46df5ee4516a11fc63a08739854dc2b96dfd2a4b6166f9b2d41",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000115",
+          "inputSha256": "f33bcdb9d361f956e91106ef6504940ad7bba1429748a14f869e8b8a2a66324c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9581318fe12441d83273fc80",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce427f07557b031792203344",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-241032ecd55b56e1cd20f96f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0487c96fb04a101414e9eba5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3cd2049d10a34e66593de49b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c728a530bf1d49eef8e78a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-670f7b4066f693413d7e9a50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30d19601cf2c99135f1bf068",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c3e48a5bca3b385c4cebe29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. The 6 December 2026 version of art. 62 (decree of 16 October 2026, gazette of 26 November 2026, ordinary ten-day rule) replaced the VLAREM I column reference that the record states. The date matches this wording; the examination schedule itself was the same before. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "f33bcdb9d361f956e91106ef6504940ad7bba1429748a14f869e8b8a2a66324c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000116",
+          "inputSha256": "6f375484d9b7501665edc0bad178ca7b8e8cb25c1939f357551d99cf359d8b47",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-9581318fe12441d83273fc80",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ce427f07557b031792203344",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-241032ecd55b56e1cd20f96f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3cd2049d10a34e66593de49b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fb88e9b70b7dcae07a2b9cdb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0487c96fb04a101414e9eba5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-7c728a530bf1d49eef8e78a9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2627fa28e7bc94282fd9996d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b564b7b32e629bfb1133cd69",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-670f7b4066f693413d7e9a50",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-30d19601cf2c99135f1bf068",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-5c3e48a5bca3b385c4cebe29",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-045fe57661a60ca50b4c3485",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "VLAREM I Annex 1 classification list as in force on 31 May 2015 (not read)",
+            "DABM art. 5.1.1 and the column 8 list of the current classification annex (not read)"
+          ],
+          "notes": "Amendment history compared in the official Codex Vlaanderen API. The 6 December 2026 version of art. 62 (decree of 16 October 2026, gazette of 26 November 2026, ordinary ten-day rule) replaced the VLAREM I column reference that the record states. The date matches this wording; the examination schedule itself was the same before. Not blind: the record's limitations recount earlier reviewers' findings.",
+          "attestation": {
+            "propositionSha256": "6f375484d9b7501665edc0bad178ca7b8e8cb25c1939f357551d99cf359d8b47",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Relevant to a Flemish construction company only if it runs or ran a permanent establishment under this rubric, begun before 1 June 2015.",
+            "blind": false
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 14.2,
+          "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 7.3,
+          "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-environment-clp-technical-update-decree-2014-05-16",
+          "sourceSha256": "10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1"
+        },
+        {
+          "sourceId": "flemish-soil-decree-2006",
+          "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+        },
+        {
+          "sourceId": "flemish-vlarebo-2007",
+          "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+        }
+      ]
+    }
+  },
+  "baseCommit": "7de7ec7f20181b67ac0567fa2059c383dc02f5fe",
+  "createdAt": "2026-12-24T07:46:19Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
