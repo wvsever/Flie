@@ -1,0 +1,1253 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-9c15fef6-c3a0-4af1-9f64-9eb3d029eb87",
+  "sessionId": "claude-20261224-lr7-dates-49",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 1520,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-153628201be73d3407de1edf",
+      "phase": "FINAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-20261224-lr7-dates-49"
+      },
+      "baseCommit": "0d72445ec9309e56d77350f30ae9a7ed4b09ed03",
+      "startedAt": "2026-12-24T06:14:06Z",
+      "completedAt": "2026-12-24T06:20:47Z",
+      "assigned": [
+        "lk-04df1663-0249-4eb2-82e1-7fe0f1dbad36",
+        "lk-08ae4a2a-71f4-408e-ab23-19e8bc70fd9c",
+        "lk-244cdb32-86ef-4e82-9ea9-ab0ee7ccec02",
+        "lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c",
+        "lk-413fa5a9-1c88-419b-98a7-c18a45d41197",
+        "lk-566aefbf-3005-44e3-954e-547b9c1c64f6",
+        "lk-5810ea80-dd8b-4706-9f5c-aefabad0bcca",
+        "lk-5c6717c2-2d8b-43bd-b718-02fd799f6f03",
+        "lk-5cb29e42-124c-4ef4-899c-b6c470d6435c",
+        "lk-5e88b252-3e1f-437a-9957-8d23cd37c313",
+        "lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a",
+        "lk-6e378f58-8b08-4eb0-9333-39297a10ca43",
+        "lk-9a1f8d1e-6507-4be7-8660-15b6f56ec75b",
+        "lk-b2cc912c-8cf7-4afd-bdc9-3a1344094f0c",
+        "lk-b65b87f3-1a92-4099-9191-f7e6df2c5020",
+        "lk-b98fd70f-b0bb-47ee-beab-49e468d8cebf",
+        "lk-c4b6dacc-6651-4e26-862d-7fed9a767213",
+        "lk-e0c1cb6c-38c6-49f7-a7e4-17c634d7bfe9",
+        "lk-ff296563-b15a-468c-93a0-5ddc0f158072"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-04df1663-0249-4eb2-82e1-7fe0f1dbad36",
+          "inputSha256": "90577acdbb1a0ff79aaf73acfe7de399b2c57dc378128fc27fc230ecc6f640ea",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "Art. 2.3.7.9.1 (vanaf 2008-05-15), a bathing-water article, is quoted as the version marker for annex 2.2.2; the annex 2.2.2 table has its own heading, \"BIJLAGE 2.2.2. (vanaf )\", without a date. The note repeats this wrong article. The date value 2022-11-26 comes from art. 4.5.1.1 and is not affected.",
+              "proposedCorrection": "Quote the heading of the annex instead of the unrelated article, and name the annex in the note.",
+              "rootCause": "EXTRACTION",
+              "evidenceIds": [
+                "e8"
+              ]
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The amendment behind the 26 November 2022 version of art. 4.5.1.1 (Flemish Government decree of 24 June 2022, art. 10, read in the live Codex Vlaanderen) only adds section 4.5.5 to the list in § 2; the reference to the sections this record relies on stood there already, in the version from 23 February 2017. The rule is therefore dated later than necessary. This does not hide the rule today, and the note already says that an earlier version may have applied.",
+              "proposedCorrection": "Either keep the version date and say in the note that the latest amendment did not touch this rule, or use the start of the earlier version that first contained the quoted text, after checking it in the Codex history.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e6"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4f413e0598b86dc694f12ed4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-89adb266b24b90d8eaf084f0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-344d2acc6424eb3f1c86cf79",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-36f3df8fa4033bb7f3af6812",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0852d0c945efa0be7ca642f6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-dbf8cc3216ae0602702e5d5b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63760dffdb558c0babdaa1c1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ff4b6a4e009c3c82c3d3037f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-be6e023e597e4fd96d7edcff",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b061f507b0a41faca9eaf0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d9444f521eefa692a5278f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45297ed4abecc1046b30513c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8b7ae6217e86f24e31c9bb9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22a96af34aa7779253a26a02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-09caff0e076eecc56ebe028c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-789cb4cd0ac94ee33d23d38e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2022-11-26 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026.",
+          "attestation": {
+            "propositionSha256": "90577acdbb1a0ff79aaf73acfe7de399b2c57dc378128fc27fc230ecc6f640ea",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-08ae4a2a-71f4-408e-ab23-19e8bc70fd9c",
+          "inputSha256": "3db3a8dd280b1aa4eeed494ca001d1e4c4ca36e21cd444553047910c113b129f",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e2c17a683d18253824b0bf2e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0e10f44d8d991926264bdb4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9ec46674464ef73449fedb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e592a5d08a38b4a0855c069",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c26d8e280186c83daef79937",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-345a438ed7400b87dc66780e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04a9d01737665d6610f8ed43",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2025-04-08 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. The scope wording of art. 4.2.1.1 comes from art. 3 of the decree of 21 June 2024, whose start on 8 April 2025 follows from the ministerial decree of 30 September 2024.",
+          "attestation": {
+            "propositionSha256": "3db3a8dd280b1aa4eeed494ca001d1e4c4ca36e21cd444553047910c113b129f",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-244cdb32-86ef-4e82-9ea9-ab0ee7ccec02",
+          "inputSha256": "3e1d909d42711900d19e5579658f94b056b48221eafa57bcda12145a3694f227",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom/note",
+              "explanation": "Art. 6.7.4 (vanaf 2014-10-04), an article on music activities, is quoted as the version marker for annex 2.2.1; the annex 2.2.1 table has its own heading, \"BIJLAGE 2.2.1. (vanaf 2014-10-04)\", in passage p-65acd787428e85290efed60b. The note repeats this wrong article. The date value 2022-11-26 comes from art. 4.5.1.1 and is not affected.",
+              "proposedCorrection": "Quote the heading of the annex instead of the unrelated article, and name the annex in the note.",
+              "rootCause": "EXTRACTION",
+              "evidenceIds": [
+                "e18"
+              ]
+            },
+            {
+              "id": "f2",
+              "resolution": "OPEN",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The amendment behind the 26 November 2022 version of art. 4.5.1.1 (Flemish Government decree of 24 June 2022, art. 10, read in the live Codex Vlaanderen) only adds section 4.5.5 to the list in § 2; the reference to the sections this record relies on stood there already, in the version from 23 February 2017. The rule is therefore dated later than necessary. This does not hide the rule today, and the note already says that an earlier version may have applied.",
+              "proposedCorrection": "Either keep the version date and say in the note that the latest amendment did not touch this rule, or use the start of the earlier version that first contained the quoted text, after checking it in the Codex history.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e16"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-89adb266b24b90d8eaf084f0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-344d2acc6424eb3f1c86cf79",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ae2463e9880941c278caabf4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-36f3df8fa4033bb7f3af6812",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0852d0c945efa0be7ca642f6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4f413e0598b86dc694f12ed4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b95b1a92e573493492d2bc08",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-65acd787428e85290efed60b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-80dd5837db061cfd140ad471",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dbf8cc3216ae0602702e5d5b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0c0d1f93bc57422230b0fa66",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b061f507b0a41faca9eaf0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d9444f521eefa692a5278f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45297ed4abecc1046b30513c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8b7ae6217e86f24e31c9bb9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22a96af34aa7779253a26a02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e1c7c451cb3456bed9fd2224",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-63a7a4c586d057e5e793efe4",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ca5678f782911ac29213b8c8",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2022-11-26 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026.",
+          "attestation": {
+            "propositionSha256": "3e1d909d42711900d19e5579658f94b056b48221eafa57bcda12145a3694f227",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c",
+          "inputSha256": "5b445bc9277a7e8e8c75c8a08efdb4ae4a974b3695f923f10223b47fb057a565",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The amendment behind the 1 January 2026 version (Flemish Government decree of 12 December 2025, art. 3, read in the live Codex Vlaanderen) only changes art. 5.16.3.3 § 3, 4° (threshold for airconditioning inspections from 12 kW to 70 kW); the paragraphs this record states were not changed. The heat-pump wording of this article dates from 26 November 2022. The rule is therefore dated later than necessary. This does not hide the rule today, and the note already says that an earlier version may have applied.",
+              "proposedCorrection": "Either keep the version date and say in the note that the latest amendment did not touch this rule, or use the start of the earlier version that first contained the quoted text, after checking it in the Codex history.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e7"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-5ad147a377f2db4c0ea67b11",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af0b0f3ae797ef9bb50013eb",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-da4e59eb4615ddfcd60b4639",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-407d00c046de4acd9048f66a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4a8094789e5e467549ffc86",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47b41c6dcc4cef7f7b796aea",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-36e238dc91ad289c98f8ff58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2f1af8e59357e6c27df43349",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2026-01-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026.",
+          "attestation": {
+            "propositionSha256": "5b445bc9277a7e8e8c75c8a08efdb4ae4a974b3695f923f10223b47fb057a565",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-413fa5a9-1c88-419b-98a7-c18a45d41197",
+          "inputSha256": "ba03e59851effaf1852e56716aec7a93eaf1edc1aa794c013d545a48c056a9ef",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-35bf070b6c2e1ac38e76325c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-654eebffec521060ae1db62e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8337f0e2d46dbcbea100eb05",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ecd21f57e0dd3937a4ce88d3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e592a5d08a38b4a0855c069",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c26d8e280186c83daef79937",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-345a438ed7400b87dc66780e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-baa251c29bf32bf69ca9f8ee",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2025-04-08 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. The scope wording of art. 4.2.1.1 comes from art. 3 of the decree of 21 June 2024, whose start on 8 April 2025 follows from the ministerial decree of 30 September 2024. Not blind: the record text itself mentions an earlier review.",
+          "attestation": {
+            "propositionSha256": "ba03e59851effaf1852e56716aec7a93eaf1edc1aa794c013d545a48c056a9ef",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-566aefbf-3005-44e3-954e-547b9c1c64f6",
+          "inputSha256": "51b4c4f59ac5e5f3ffc5974f682fb1e81c21764725cfda24b48d35255a767256",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-655f9e4187b12cf00e90ed9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bb327aec715441cf601a052",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a5a5b5dbfdcc3a8ba1672779",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-182a5fd6c5e42c4f3084c097",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f52c88b09aee988bdd03b33b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b9ff6bea8141a2cec9e1897e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25899327a8da70b915a15994",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ac84703a9f7f2fadcf00d22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70eaa2407e47feb032302ce0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03cd36195be82a15be08adba",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2019-10-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. Not blind: the record text itself mentions an earlier review.",
+          "attestation": {
+            "propositionSha256": "51b4c4f59ac5e5f3ffc5974f682fb1e81c21764725cfda24b48d35255a767256",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-5810ea80-dd8b-4706-9f5c-aefabad0bcca",
+          "inputSha256": "5b9be2f40790cea6c5a0120be0b3a7f110b8fec54999b545032ed2740b2a55e4",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-b9ec46674464ef73449fedb3",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-2d5ecdb1b1193f4e9643fb90",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1a4c4b4a236960aa177e98a8",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e592a5d08a38b4a0855c069",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c26d8e280186c83daef79937",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-345a438ed7400b87dc66780e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04a9d01737665d6610f8ed43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e2c17a683d18253824b0bf2e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e0e10f44d8d991926264bdb4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2025-04-08 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. The scope wording of art. 4.2.1.1 comes from art. 3 of the decree of 21 June 2024, whose start on 8 April 2025 follows from the ministerial decree of 30 September 2024.",
+          "attestation": {
+            "propositionSha256": "5b9be2f40790cea6c5a0120be0b3a7f110b8fec54999b545032ed2740b2a55e4",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5c6717c2-2d8b-43bd-b718-02fd799f6f03",
+          "inputSha256": "c1edc465fdebc0aca990e85bfdfa311f80063832ba9d906a020aacb73d263b26",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-e0e10f44d8d991926264bdb4",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9ec46674464ef73449fedb3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2d5ecdb1b1193f4e9643fb90",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1e592a5d08a38b4a0855c069",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c26d8e280186c83daef79937",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-345a438ed7400b87dc66780e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-04a9d01737665d6610f8ed43",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e2c17a683d18253824b0bf2e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2025-04-08 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. The scope wording of art. 4.2.1.1 comes from art. 3 of the decree of 21 June 2024, whose start on 8 April 2025 follows from the ministerial decree of 30 September 2024.",
+          "attestation": {
+            "propositionSha256": "c1edc465fdebc0aca990e85bfdfa311f80063832ba9d906a020aacb73d263b26",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5cb29e42-124c-4ef4-899c-b6c470d6435c",
+          "inputSha256": "b1c05c2873c4e8ba69b100bd40c55ba0596a247899ed1cc048a397848b16e26a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-03cd36195be82a15be08adba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9ff6bea8141a2cec9e1897e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25899327a8da70b915a15994",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8b54299f3a1384df8e298e0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3a4f36a89da3dc27650bd2b3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-385c504f999146238ee2d67e",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ac84703a9f7f2fadcf00d22",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2015-06-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026.",
+          "attestation": {
+            "propositionSha256": "b1c05c2873c4e8ba69b100bd40c55ba0596a247899ed1cc048a397848b16e26a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-5e88b252-3e1f-437a-9957-8d23cd37c313",
+          "inputSha256": "2bc20bde505d2a058fa91663486f0cd39a6f0efec068fff9a68a827df7be9aad",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-6062f4fe35b8a4bbcd18f141",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8fd9bf1f5938e6455e0a5c59",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eaa4555c75b276f1ba6e29dc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f5d820cbdf247c4823fea65f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4844d8152bb0904ece1d735b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2017-02-23 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. Not blind: the record text itself mentions an earlier review.",
+          "attestation": {
+            "propositionSha256": "2bc20bde505d2a058fa91663486f0cd39a6f0efec068fff9a68a827df7be9aad",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-69b5cdc1-de6f-4fa3-94e9-b7c312cec20a",
+          "inputSha256": "61acfd0bc4cdf14aba5671ddd0933bc2838692450eca8292e53ec1171b364d87",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "The amendment behind the 26 November 2022 version of art. 4.5.1.1 (Flemish Government decree of 24 June 2022, art. 10, read in the live Codex Vlaanderen) only adds section 4.5.5 to the list in § 2; the reference to the sections this record relies on stood there already, in the version from 23 February 2017. The rule is therefore dated later than necessary. This does not hide the rule today, and the note already says that an earlier version may have applied.",
+              "proposedCorrection": "Either keep the version date and say in the note that the latest amendment did not touch this rule, or use the start of the earlier version that first contained the quoted text, after checking it in the Codex history.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8ebfced2e761c6e9bc7b8a58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8448aba6c102db380061212",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6944328d13c8ad2c885655ad",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0b061f507b0a41faca9eaf0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-6d9444f521eefa692a5278f7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-45297ed4abecc1046b30513c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8b7ae6217e86f24e31c9bb9a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-22a96af34aa7779253a26a02",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-43a2c3799b69fe5f7930a825",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9394f3dcd2d465bc22b58fdc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4ce6a96f227813279c4c5d42",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2022-11-26 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026.",
+          "attestation": {
+            "propositionSha256": "61acfd0bc4cdf14aba5671ddd0933bc2838692450eca8292e53ec1171b364d87",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-6e378f58-8b08-4eb0-9333-39297a10ca43",
+          "inputSha256": "0756c2350b8e366f2957f7bc4ef060bbc5615f2788dbc370b7088e73f9c2e3ab",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-d58a594455155148f6d5b568",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-56417f8f310120af8fbf91e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-38c4d7d955ea90bba258eeb4",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2019-10-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. Art. 10 of the decree of 3 May 2019 replaced this article entirely from 1 October 2019. Not blind: the record text itself mentions an earlier review.",
+          "attestation": {
+            "propositionSha256": "0756c2350b8e366f2957f7bc4ef060bbc5615f2788dbc370b7088e73f9c2e3ab",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-9a1f8d1e-6507-4be7-8660-15b6f56ec75b",
+          "inputSha256": "222443981770dee924cd72172655b4f73e95d4b6287eb3e7b860e52cf6bf7f75",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-03cd36195be82a15be08adba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9ff6bea8141a2cec9e1897e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25899327a8da70b915a15994",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ac84703a9f7f2fadcf00d22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8b54299f3a1384df8e298e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a4f36a89da3dc27650bd2b3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2015-06-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026.",
+          "attestation": {
+            "propositionSha256": "222443981770dee924cd72172655b4f73e95d4b6287eb3e7b860e52cf6bf7f75",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-b2cc912c-8cf7-4afd-bdc9-3a1344094f0c",
+          "inputSha256": "d4c47fae2b7c0865c9201b19334a28f09add9ac568585b71137622fa024451ad",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-dee5b1d0e8aca36fd2252012",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0a8e787ee861544417c3f013",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6062f4fe35b8a4bbcd18f141",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8fd9bf1f5938e6455e0a5c59",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-daba1ad11a1c421daa62aa5a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f5d820cbdf247c4823fea65f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-529b6aa4abc469f1e8bb6584",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4844d8152bb0904ece1d735b",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2017-02-23 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. Not blind: the record text itself mentions an earlier review.",
+          "attestation": {
+            "propositionSha256": "d4c47fae2b7c0865c9201b19334a28f09add9ac568585b71137622fa024451ad",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b65b87f3-1a92-4099-9191-f7e6df2c5020",
+          "inputSha256": "378fbc51ec9d6c3f590fd36f709ff2b86ff9f281ae018883779135420e39c068",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-0f02981ace067895cca82fc6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d83463bfcd1bb8bad820c6d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-eb88769fff4a1e5d194881d9",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2019-10-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. Art. 36 of the decree of 3 May 2019 replaced points 1° and 2° from 1 October 2019. Not blind: the record text itself mentions an earlier review.",
+          "attestation": {
+            "propositionSha256": "378fbc51ec9d6c3f590fd36f709ff2b86ff9f281ae018883779135420e39c068",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-b98fd70f-b0bb-47ee-beab-49e468d8cebf",
+          "inputSha256": "49732c18b4e4bb145f6851cc5323e9f772d82580e063f6007cf9f2b7d6f96e07",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-7bbafd93063866bf37a58586",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dc719c6bfb40c75903eb283e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9736552cc34ff0af1e12946b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8e012a4dc4b62d959ec8faaf",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9f8abc3ddf83b9fa326fb8a3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-46e991e972327ae414f5c237",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2022-12-12 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. Art. 21 of the decree of 24 June 2022 replaced art. 5.12.0.4 from 12 December 2022 (read in the live Codex).",
+          "attestation": {
+            "propositionSha256": "49732c18b4e4bb145f6851cc5323e9f772d82580e063f6007cf9f2b7d6f96e07",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-c4b6dacc-6651-4e26-862d-7fed9a767213",
+          "inputSha256": "280983be8d4ef568f7fac44d12a4a318f2566a238d019cb247753ae16500123d",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-03cd36195be82a15be08adba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9ff6bea8141a2cec9e1897e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25899327a8da70b915a15994",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ac84703a9f7f2fadcf00d22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e8b54299f3a1384df8e298e0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a4f36a89da3dc27650bd2b3",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2015-06-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026.",
+          "attestation": {
+            "propositionSha256": "280983be8d4ef568f7fac44d12a4a318f2566a238d019cb247753ae16500123d",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-e0c1cb6c-38c6-49f7-a7e4-17c634d7bfe9",
+          "inputSha256": "7038109f91f1cf1f857fc423e002be057434c7dd5a6b58bac8adca7b2a07a32a",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "resolution": "OPEN",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity/applicationFrom",
+              "explanation": "Art. 113 of the decree of 3 May 2019, which made the 1 October 2019 version of art. 5.16.1.2, only changes § 3, 4° (vehicles to motor vehicles); this record states § 3, 5° and 6° and § 4. The rule is therefore dated later than necessary. This does not hide the rule today, and the note already says that an earlier version may have applied.",
+              "proposedCorrection": "Either keep the version date and say in the note that the latest amendment did not touch this rule, or use the start of the earlier version that first contained the quoted text, after checking it in the Codex history.",
+              "rootCause": "OTHER",
+              "evidenceIds": [
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-655f9e4187b12cf00e90ed9d",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1bb327aec715441cf601a052",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a5a5b5dbfdcc3a8ba1672779",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8ef096daac5f15fe046efd78",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9ff6bea8141a2cec9e1897e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25899327a8da70b915a15994",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ac84703a9f7f2fadcf00d22",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-70eaa2407e47feb032302ce0",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-182a5fd6c5e42c4f3084c097",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f52c88b09aee988bdd03b33b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-03cd36195be82a15be08adba",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2019-10-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026. Not blind: the record text itself mentions an earlier review.",
+          "attestation": {
+            "propositionSha256": "7038109f91f1cf1f857fc423e002be057434c7dd5a6b58bac8adca7b2a07a32a",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": false
+          }
+        },
+        {
+          "propositionId": "lk-ff296563-b15a-468c-93a0-5ddc0f158072",
+          "inputSha256": "8b422c79c9d09bff5617401af33a76cdfe9b5fc61ac6f30299d2a6dd0600784c",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [],
+          "passages": [
+            {
+              "passageId": "p-03cd36195be82a15be08adba",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b9ff6bea8141a2cec9e1897e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25899327a8da70b915a15994",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0ac84703a9f7f2fadcf00d22",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e8b54299f3a1384df8e298e0",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "unreadSources": [
+            "The Belgian Official Gazette publications of the amending decrees behind the quoted version dates; dates were checked against Codex Vlaanderen copies."
+          ],
+          "notes": "The date 2015-06-01 is the latest start marker among the quoted articles, matches the archived and live Codex Vlaanderen version data, and is not earlier than the quoted wording. The quoted articles have no end date in the live Codex on 24 December 2026.",
+          "attestation": {
+            "propositionSha256": "8b422c79c9d09bff5617401af33a76cdfe9b5fc61ac6f30299d2a6dd0600784c",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "Applies to a construction company only if it operates, or works in, an installation within the scope the record states (for example a classified yard, workshop, depot or fuel, gas or cooling installation). Whether a given site is classified was not checked.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "seconds": 9.7,
+          "detail": "run by the remote factory executor at 0d72445ec9309e56d77350f30ae9a7ed4b09ed03"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "seconds": 4.7,
+          "detail": "run by the remote factory executor at 0d72445ec9309e56d77350f30ae9a7ed4b09ed03"
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+          "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-10",
+          "sourceSha256": "2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+          "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30",
+          "sourceSha256": "74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f"
+        },
+        {
+          "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+          "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+        }
+      ]
+    }
+  },
+  "baseCommit": "02fa84e47afcd2aeccb26926ee1fac1c020ee8d6",
+  "createdAt": "2026-12-24T06:20:51Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
