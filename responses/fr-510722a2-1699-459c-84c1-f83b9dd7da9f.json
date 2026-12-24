@@ -1,0 +1,75 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T04:25:18Z",
+  "executorCommit": "93144df364f6a36e607574c63f2a08f2025e53d6",
+  "requestCommit": "8fa971e5dc6f52d42528a3042de74ab0ef94dfe8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 222017251,
+   "processPeakRssBytes": 88264704,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 222016780,
+   "waitedChildCpuNanoseconds": 624699000,
+   "waitedChildPeakRssBytes": 88264704
+  },
+  "runAttempt": "1",
+  "runId": "51508732068",
+  "startedAt": "2026-12-24T04:25:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-510722a2-1699-459c-84c1-f83b9dd7da9f",
+ "requestSha256": "dcce3db04fc8dea8830d66908138d84f4491604206f47ac5f550a05939fc0751",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-24T08:25:15Z",
+   "fence": 1442,
+   "members": [
+    {
+     "digest": "0fad82db6c6018ae0f9ee2481fac9edd34b0a0ef6f6b3910f708aef48b4f240b",
+     "id": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3"
+    },
+    {
+     "digest": "08aa7f6d776c3992cb55814886e4a9b4d90ccbf80b8d13d4b574a37e3ab967d6",
+     "id": "lk-fd571624-b450-4939-9b82-6c8aed44d77b"
+    }
+   ],
+   "packageId": "lp-1396713f3867d0255b150b94",
+   "role": "REVIEWER",
+   "session": "claude-20261224-rv1371a",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e2",
+    "passageId": "p-a1cd1869105c230f328b28dd",
+    "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e8",
+    "passageId": "p-b730bd2b45adf17a70dba392",
+    "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01"
+   },
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e2",
+    "passageId": "p-9b67d9dca12ccd6c16614325",
+    "propositionId": "lk-fd571624-b450-4939-9b82-6c8aed44d77b",
+    "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01"
+   }
+  ],
+  "fence": 1442,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 2542
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-rv1371a",
+ "status": "OK"
+}
