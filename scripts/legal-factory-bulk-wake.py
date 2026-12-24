@@ -66,8 +66,15 @@ def accepted_candidate(receipt, raw, sid):
 
 
 def current_candidates(candidates, results, state):
-    """Leave out reviews of records that changed, or that depend on a changed record: the planner refuses them, so they must not fill the hint."""
-    return [c for c in candidates if state(json.loads(results[c[1]])) == "MATCH"]
+    """Leave out reviews without any current item: the planner refuses them, so they must not fill the hint.
+
+    A partly outdated review is still published, unless quality assessments (more than one file) come with it."""
+    kept = []
+    for candidate in candidates:
+        found = state(json.loads(results[candidate[1]]))
+        if found == "MATCH" or (found == "PARTIAL" and candidate[3] == 1):
+            kept.append(candidate)
+    return kept
 
 
 def hint_plan(candidates, target, maximum, max_files=280, max_submissions=50, now=None, max_age_seconds=None):

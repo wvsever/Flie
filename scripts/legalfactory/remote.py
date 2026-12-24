@@ -1683,6 +1683,10 @@ def op_claim(ex, request, given):
     view = ex.claim_view(led, package["packageId"], request["sessionId"], led.last_fence)
     result = {"revision": revision, "fence": led.last_fence, "claim": view,
               "leaseUsable": view is not None, "replayed": False, "evidenceBindingBlockers": evidence_blockers}
+    if p["role"] == "IMPROVER":
+        # Early notice only: submit.result decides, because the severity of the findings is not known yet.
+        result["waitingReviews"] = waiting_reviews(ex, {m["id"]: results_mod.member_digest(m)
+                                                        for m in package["members"]})
     if preparation is not None:
         result["preparedReview"] = preparation
     return result, {}
@@ -2657,6 +2661,55 @@ def op_validate_history(ex, request, given):
 
 # ---- operations: submission ---------------------------------------------------------------------------------------
 
+REVIEW_HOLD = datetime.timedelta(hours=24)
+
+
+def waiting_reviews(ex, digests, known=None, raw=None, exempt=()):
+    """Reviews that a correction of the records in `digests` would waste: {id: {"resultFiles", "reviewers"}}.
+
+    A record waits while an accepted PASS of its current digest is not on main yet, while such a PASS of a record that
+    depends on it is not on main yet (only with `raw`, main's records), or while a reviewer holds a live claim on it.
+    It never waits once a review of that digest objects: the digest cannot be accepted, so a correction is due. An
+    accepted review holds a record for at most 24 hours, so a review that is never published cannot block corrections.
+    """
+    staged, now = ex.staged_results(), ex.now()
+    known = known if known is not None else [r for _, r in staged]
+    objected = {i["propositionId"] for r in known if r["phase"] in REVIEW_PHASES for i in r["items"]
+                if i["inputSha256"] == digests.get(i["propositionId"]) and protocol.is_objection(i)}
+    free = set(exempt) | objected
+    held = {}
+
+    def hold(pid, field, value):
+        if pid in digests and pid not in free:
+            row = held.setdefault(pid, {"resultFiles": [], "reviewers": []})
+            if value not in row[field]:
+                row[field].append(value)
+
+    for name, result in staged:
+        if (result["phase"] not in REVIEW_PHASES or now - claims._parse(result["completedAt"]) > REVIEW_HOLD
+                or (ex.root / queue.RESULTS / name).exists()):
+            continue
+        for item in result["items"]:
+            pid = item["propositionId"]
+            if protocol.is_objection(item):
+                continue
+            if item["inputSha256"] == digests.get(pid):
+                hold(pid, "resultFiles", name)
+            record = (raw or {}).get(pid)
+            bound = {t: d for t, d in item.get("dependencyDigests", {}).items() if d == digests.get(t)}
+            if record and bound and ex.digest_fn(record) == item["inputSha256"]:
+                for edge in record.get("relationships", []):
+                    if edge["type"] in protocol.DEPENDENCY_TYPES and edge["target"] in bound:
+                        hold(edge["target"], "resultFiles", name)
+    for claim in ex.ledger_factory().load()["claims"]:
+        if (claim["role"] == "REVIEWER" and claim["state"] in claims.ACTIVE
+                and claims._parse(claim["expiresAt"]) > now):
+            for member in claim["members"]:
+                if results_mod.member_digest(member) == digests.get(member["id"]):
+                    hold(member["id"], "reviewers", claim["session"])
+    return held
+
+
 def op_submit_result(ex, request, given):
     """Validate and stage one review or improvement result (and, for an improvement, the corrected propositions).
     Staging does not change main; publish.prepare turns staged submissions into a pull-request branch."""
@@ -2773,6 +2826,15 @@ def op_submit_result(ex, request, given):
         created = {s for i in result["items"] for s in i.get("successorIds", []) if s not in snap["raw"]}
         # The digest leaves lifecycle out, so a replaced parent can change without changing its digest.
         replaced = {i["propositionId"] for i in result["items"] if created & set(i.get("successorIds", []))}
+        serious = {i["propositionId"] for i in result["items"]
+                   if any(f["severity"] in protocol.BLOCKING for f in i["findings"])}
+        held = waiting_reviews(ex, {pid: current[pid] for pid in changed | replaced}, known, snap["raw"], serious)
+        if held:
+            raise Refusal("CONFLICT", "REVIEW_WAITING",
+                          f"{len(held)} record(s) have a passing review that is not on main yet, or a reviewer at work; "
+                          "changing them now would waste it. Correct them after that review is on main, or list them as "
+                          "blocked and submit the others. A CRITICAL or MAJOR finding is never held",
+                          {"held": held})
         if set(corrections) != changed | created | replaced:
             raise invalid("propositions must hold exactly the records whose outputSha256 differs from inputSha256, "
                           "the successorIds that are not in main and the records they replace")
@@ -3680,9 +3742,7 @@ def check_fresh_publication(root, paths, stage):
 def live_objections(result, digests):
     """Propositions whose current digest this review objects to or could not review; readiness must keep seeing them."""
     found = {i["propositionId"] for i in result.get("items", [])
-             if i["inputSha256"] == digests.get(i["propositionId"])
-             and (i["disposition"] != "PASS" or any(f["severity"] in protocol.BLOCKING and f["resolution"] == "OPEN"
-                                                    for f in i["findings"]))}
+             if i["inputSha256"] == digests.get(i["propositionId"]) and protocol.is_objection(i)}
     for b in result.get("blocked", []):
         current = digests.get(b["propositionId"])
         if b.get("inputSha256", current) == current:
@@ -4067,17 +4127,34 @@ def op_publish_prepare(ex, request, given):
     ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, base_ref)
     with Worktree(ex, base_ref) as wt:
         main_commit = ex.git("rev-parse", "HEAD", cwd=wt)
-        digest = ex.digest_fn
-        written = []
+        digests = {}
+
+        def main_digest(pid):
+            if pid not in digests:
+                path = wt / queue.PROP_DIR / f"{pid}.json"
+                digests[pid] = ex.digest_fn(json.loads(path.read_bytes())) if path.is_file() else None
+            return digests[pid]
+
+        written, outdated = [], []
         for rid, name, raw, props in staged:
             result = json.loads(raw)
             target = wt / queue.RESULTS / name
             if target.exists():
                 raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{name} is already in main")
+            # The gate reads a review per record, so one changed record does not hold back the others. The accepted
+            # file is published unchanged; for the changed records it is history only.
+            for item in result["items"]:
+                for pid in (item["propositionId"], *item.get("dependencyDigests", {})):
+                    main_digest(pid)
+            usable = (protocol.current_items(result, digests)
+                      if result["phase"] in REVIEW_PHASES and result.get("reviewPurpose") != "ADVERSARIAL"
+                      and not ex.stored_response(rid)["result"].get("assessments") else set())
+            left = sorted({item["propositionId"] for item in result["items"]} - usable)
+            if usable and left:
+                outdated.append({"resultFile": name, "propositionIds": left})
             for item in result["items"]:  # stale-session protection against the latest main
-                path = wt / queue.PROP_DIR / f"{item['propositionId']}.json"
-                now = digest(json.loads(path.read_bytes())) if path.is_file() else None
-                if now != item["inputSha256"]:
+                now = main_digest(item["propositionId"])
+                if now != item["inputSha256"] and not usable:
                     raise Refusal("STALE", "DIGEST_CHANGED", f"{item['propositionId']} changed in main after the "
                                                              f"submission {rid}; review the new revision",
                                   {"id": item["propositionId"], "current": now, "read": item["inputSha256"]})
@@ -4091,6 +4168,7 @@ def op_publish_prepare(ex, request, given):
                     raise Refusal("CONFLICT", "SUCCESSOR_EXISTS", f"successor {pid} of submission {rid} already exists",
                                   {"id": pid})
                 path.write_bytes(blob)
+                digests.pop(pid, None)  # a later submission of this publication is checked against the new text
                 written.append(str(path.relative_to(wt)))
         for rel, blob in assessments:  # append-only history; content-addressed names
             path = wt / rel
@@ -4147,7 +4225,7 @@ def op_publish_prepare(ex, request, given):
         changed = status_paths(ex, wt)
         ok = all(c["exitCode"] == 0 for c in steps + checks)
         summary = {"branch": branch, "baseCommit": main_commit, "checks": checks, "steps": steps,
-                   "changedFiles": sorted(changed)}
+                   "changedFiles": sorted(changed), **({"outdated": outdated} if outdated else {})}
         if not ok:
             raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "deterministic checks failed; nothing was pushed",
                           summary)
@@ -4169,6 +4247,9 @@ def op_publish_prepare(ex, request, given):
             + "\n" + "\n".join(f"- `{ident}` (temporal submission {rid})" for rid, ident, _ in temporal)
             + "\n" + "\n".join(f"- `{ident}` (reconciliation submission {rid})" for rid, ident, _ in reconciliations)
             + "\n" + "\n".join(f"- `{ident}` (repair submission {rid})" for rid, ident, _ in repairs)
+            + "".join(f"\n\n`{row['resultFile']}` no longer counts for {len(row['propositionIds'])} record(s) that "
+                      "changed, or whose dependency changed, after the review; they need a new review."
+                      for row in outdated)
             + "\n\nDeterministic checks run by the executor: "
             + ", ".join(f"{c['name']} exit {c['exitCode']}" for c in checks)
             + ".\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.")
