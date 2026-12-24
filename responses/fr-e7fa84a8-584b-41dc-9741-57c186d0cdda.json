@@ -1,0 +1,85 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T10:51:45Z",
+  "executorCommit": "05e6cdea1bf5909acefb873465a51d2dcbe07985",
+  "requestCommit": "71ddf8c4a14891eda2439d474ac1018c6b304586",
+  "resourceUsage": {
+   "processCpuNanoseconds": 31058076,
+   "processPeakRssBytes": 955928576,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 31057696,
+   "waitedChildCpuNanoseconds": 145379000,
+   "waitedChildPeakRssBytes": 955928576
+  },
+  "runAttempt": "1",
+  "runId": "51569272243",
+  "startedAt": "2026-12-24T10:51:44Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1509,
+   "path": "responses/fr-e7fa84a8-584b-41dc-9741-57c186d0cdda/plan.json",
+   "sha256": "e95ed54a4bfe27f18dfe72a927a6177305e6a66f5b19b122796d1430b8e07851"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-e7fa84a8-584b-41dc-9741-57c186d0cdda",
+ "requestSha256": "eb1c0dd949de2a8a0596f9997eed18206fd393904fcc82a3aca9d5603c9241bd",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+    "id": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "pinnedDigest": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+    "readinessReasons": [
+     "Opus claude-w25-rev-b: CORRECT with 1 open material finding(s)",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-42d225515237f9023a90d40c-INITIAL_REVIEW-claude-w25-rev-a.json"
+     },
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-42d225515237f9023a90d40c-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "e318e888bb62aca4e233be1f47ac3ee403c5b0157607868826a290ddeeee0bab",
+      "id": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa"
+     }
+    ],
+    "packageId": "lp-590b2ce65a67d8d4afc8e32e",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-42d225515237f9023a90d40c"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
