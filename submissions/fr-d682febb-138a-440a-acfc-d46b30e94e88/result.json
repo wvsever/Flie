@@ -1,0 +1,527 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a82fac0b4acc4985a3493335",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "c0fdfd88025fbf577b9762dabbe8a20a20ae39e8",
+  "startedAt": "2026-12-24T09:06:42Z",
+  "completedAt": "2026-12-24T09:11:26Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000123",
+    "lk-7016b71a-2f4a-42a2-af92-000000000124",
+    "lk-7016b71a-2f4a-42a2-af92-000000000125",
+    "lk-7016b71a-2f4a-42a2-af92-000000000126",
+    "lk-7016b71a-2f4a-42a2-af92-000000000131",
+    "lk-7016b71a-2f4a-42a2-af92-000000000132",
+    "lk-7016b71a-2f4a-42a2-af92-000000000133",
+    "lk-7016b71a-2f4a-42a2-af92-000000000134",
+    "lk-7016b71a-2f4a-42a2-af92-000000000135",
+    "lk-7016b71a-2f4a-42a2-af92-000000000136"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000123",
+      "inputSha256": "9768799b2d0aed02cf6d7df5a3c81569a71a1a70cb2e43e23996e93fac3d6d17",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same rule (VLAREBO Annex I historical rubric 15.2, category A, for operations begun before 1 June 2015) from the same instrument, citing the whole-annex Codex version 1356683 whose rubric 15.2 wording is identical to version 1540305 cited here.",
+          "proposedCorrection": "MERGE into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3); carry over this record's art. 21 applicability guard and legalValidity if missing there, and record the merge edge.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c84475edb48ed67ae4e308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "9768799b2d0aed02cf6d7df5a3c81569a71a1a70cb2e43e23996e93fac3d6d17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Quote, actor and category A match Annex I rubric 15.2 (versions 1540305 and 1356683 identical; art. 21 current version 1494946). Rule duplicated by ACTIVE lk-3ddbbc43."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000124",
+      "inputSha256": "7de6379b8db9a0734b3bec002b410baf9527b56c15e141906f14aa203d2c9562",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c84475edb48ed67ae4e308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "7de6379b8db9a0734b3bec002b410baf9527b56c15e141906f14aa203d2c9562",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Quote, thresholds (strictly more than 10 / more than 4 pits or lifts) and category A match rubric 15.3; art. 21 guard correct; no future version of Annex I or art. 21 archived."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+      "inputSha256": "0ef468078b5c2c95bc8bdcd2e1e72164e3bd78b6ca43d9bfae0711b21facb823",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": [
+            "e1"
+          ],
+          "explanation": "True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same rule (VLAREBO Annex I historical rubric 15.5, category A, for operations begun before 1 June 2015) from the same instrument, citing the whole-annex Codex version 1356683 whose rubric 15.5 wording is identical to version 1540305 cited here.",
+          "proposedCorrection": "MERGE into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe); carry over this record's art. 21 applicability guard and legalValidity if missing there, and record the merge edge.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c84475edb48ed67ae4e308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "0ef468078b5c2c95bc8bdcd2e1e72164e3bd78b6ca43d9bfae0711b21facb823",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Quote and category A match rubric 15.5. Rule duplicated by ACTIVE lk-1241ac74."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000126",
+      "inputSha256": "0f5940ef669be6fe34abacbdb33f146bccf877db6abd178999c00cfe63502841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c84475edb48ed67ae4e308",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d986d75fe995ccf0ddf52a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "0f5940ef669be6fe34abacbdb33f146bccf877db6abd178999c00cfe63502841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Quote, boundary (maximum 25 inclusive A, more than 25 B) and categories match rubric 15.6."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000131",
+      "inputSha256": "4e112f3f3e9cfdd4476f3dfbf851cf8bb96868d88a267d6c3bb60daca6ee589e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "4e112f3f3e9cfdd4476f3dfbf851cf8bb96868d88a267d6c3bb60daca6ee589e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Rubric 19.1 lists only 2° and 3° power bands, all category O; quantities and exclusion of 19.2 correct."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000132",
+      "inputSha256": "da30d6b62e7464fa0a1bf0a772385b5e638425e671b084aba0ff326bef11d145",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "da30d6b62e7464fa0a1bf0a772385b5e638425e671b084aba0ff326bef11d145",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Rubric 19.2 lists only 2° and 3° power bands, all category O; quantities correct."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000133",
+      "inputSha256": "e524c20aefa92759b4a9809d0c905c389df13362b126443b3540e741a7e64815",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "e524c20aefa92759b4a9809d0c905c389df13362b126443b3540e741a7e64815",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Rubric 19.4 1° (O, cumulative conditions) and 2° (A) correctly stated; 19.8 exclusion refers to the unarchived VLAREM I list; split from 19.4 3°/4° (lk-7016b71a-2f4a-42a2-af92-000000000134) is a justified atomic split."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000134",
+      "inputSha256": "d6f008a11c85b37524f3b1dbc7a5e5c5e6b6236cabc67248f1042904d2db15cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8512dfdf7493305c2d91025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ad69e8b5ac60c04ea82547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdab7fe1d0a8f2a5433d34c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af332bf2c15d3a4bfe324ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "d6f008a11c85b37524f3b1dbc7a5e5c5e6b6236cabc67248f1042904d2db15cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Rubric 19.4 3° (50 m3/day or more, A) and 4° (more than 75 m3/day, B, sapstain exception) correctly stated with inclusive/exclusive boundaries and overlap caveat."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000135",
+      "inputSha256": "7b39ac7f1baa028001b88ee5d1f68a49c4bb5256b65ecd111ff6cf8b85da5a5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-df6411187ab56f696a4bb066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af332bf2c15d3a4bfe324ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222e74ba630a2f892c30e9cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "7b39ac7f1baa028001b88ee5d1f68a49c4bb5256b65ecd111ff6cf8b85da5a5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Rubric 23.1 1° b)/c) power bands (A/B) and 2° mineral fibres (100,000 t/year or more, B) correctly stated; no 1° a) band in Annex I."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000136",
+      "inputSha256": "5bd9cd7150efc1159fe0dd65b55bece91e937430b1950a8c1949c2503eaaa391",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-df6411187ab56f696a4bb066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af332bf2c15d3a4bfe324ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222e74ba630a2f892c30e9cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole-annex Codex version 1356683 (2019-04-01, open-ended): read in full; wording of this rubric identical to the cited per-rubric version."
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 21 version 1494946 (2024-02-12, open-ended): scope of Annex I (operation begun before 1 June 2015) and exclusions."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (not archived): Annex I notes (1)-(4) incorporate its rubric descriptions, notes, exceptions and definitions (e.g. industriegebied, cross-referenced rubrics); their content stays unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "5bd9cd7150efc1159fe0dd65b55bece91e937430b1950a8c1949c2503eaaa391",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "VLAREBO art. 21 and Annex I apply in the Flemish Region to risk installations whose operation began before 1 June 2015, which can include a construction company's own establishment; temporary and mobile activities are excluded.",
+        "blind": true
+      },
+      "notes": "Rubric 23.2 2° and 3° power bands all category O; exclusion of rubric 41 correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.6,
+      "detail": "run by the remote factory executor at c0fdfd88025fbf577b9762dabbe8a20a20ae39e8"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
