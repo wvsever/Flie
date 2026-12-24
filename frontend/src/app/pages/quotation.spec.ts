@@ -141,6 +141,59 @@ describe('QuotationPage (B1)', () => {
     await settle(fixture);
   });
 
+  it('keeps the actions off after a save until the new version number is read', async () => {
+    const line = {
+      id: '99999999-9999-4999-8999-999999999999',
+      revisionId: DRAFT,
+      position: 1,
+      sourceLineId: null,
+      kind: 'machine',
+      description: 'Crane',
+      quantityThousandths: 1000,
+      unit: 'day',
+      unitPriceCents: 10000,
+      unitCostCents: 7000,
+      taxCodeId: CODE,
+    };
+    await open([revision({ lines: [line] })]);
+    const review = (): HTMLButtonElement | undefined =>
+      [...root().querySelectorAll<HTMLButtonElement>('button')].find(
+        (button) => button.textContent.trim() === 'Send for review',
+      );
+    expect(review()?.disabled).toBe(false);
+
+    root().querySelector<HTMLFormElement>('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+    http.expectOne(`/api/v1/quotation-revisions/${DRAFT}`).flush(revision({ version: 2 }));
+    await settle(fixture);
+    expect(root().textContent).toContain('Draft saved.');
+    expect(review()?.disabled).toBe(true);
+
+    http.expectOne(`/api/v1/quotations/${QUOTATION}`).flush({
+      quotation: { id: QUOTATION, projectId: PROJECT },
+      budgetRevisionId: null,
+      revisions: [revision({ version: 2, lines: [line] })],
+    });
+    http.expectOne('/api/v1/tax-codes').flush({ taxCodes: [code] });
+    http.expectOne('/api/v1/projects').flush({ projects: [] });
+    await settle(fixture);
+    expect(review()?.disabled).toBe(false);
+    review()?.click();
+    await settle(fixture);
+    const sent = http.expectOne(`/api/v1/quotation-revisions/${DRAFT}/state`);
+    expect(sent.request.body).toEqual({ version: 2, state: 'in-review' });
+    sent.flush(revision({ version: 3, state: 'in-review' }));
+    await settle(fixture);
+    http.expectOne(`/api/v1/quotations/${QUOTATION}`).flush({
+      quotation: { id: QUOTATION, projectId: PROJECT },
+      budgetRevisionId: null,
+      revisions: [revision({ version: 3, state: 'in-review', lines: [line] })],
+    });
+    http.expectOne('/api/v1/tax-codes').flush({ taxCodes: [code] });
+    http.expectOne('/api/v1/projects').flush({ projects: [] });
+    await settle(fixture);
+  });
+
   it('shows an accepted version read only, with a customer copy that has no costs', async () => {
     const line = {
       id: '99999999-9999-4999-8999-999999999999',
