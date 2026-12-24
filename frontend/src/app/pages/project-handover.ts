@@ -16,7 +16,10 @@ import { downloadCsv, HandoverText } from '../shared/handover-text';
 import type { Snag } from '../shared/snags';
 import { localToday } from '../shared/today';
 import type { EnergyEvidence } from './energy-rules';
+import { ProjectDocumentList } from './project-documents';
+import { isDocumentId, type ProjectDocuments } from './project-document-rules';
 import {
+  documentLines,
   dossierChanges,
   dossierCsv,
   dossierLines,
@@ -47,7 +50,7 @@ const AT_ONCE = 6;
  */
 @Component({
   selector: 'flie-project-handover',
-  imports: [HandoverSharing, RouterLink],
+  imports: [HandoverSharing, ProjectDocumentList, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -123,9 +126,19 @@ const AT_ONCE = 6;
                   </div>
                 </li>
               } @empty {
-                <li class="muted">{{ i18n.t('handover.none') }}</li>
+                @if (group.section !== 'documents') {
+                  <li class="muted">{{ i18n.t('handover.none') }}</li>
+                }
               }
             </ul>
+            @if (group.section === 'documents') {
+              <p class="small muted">{{ i18n.t('documents.hint') }}</p>
+              <flie-project-documents
+                [projectId]="id()"
+                [stored]="documents()"
+                (changed)="readDocuments()"
+              />
+            }
             @if (group.section === 'energy') {
               <p>
                 <a [routerLink]="['/projects', id(), 'energy']">{{ i18n.t('energy.open') }}</a>
@@ -152,6 +165,7 @@ export class ProjectHandover implements OnInit {
   protected readonly lines = signal<readonly DossierLine[] | null>(null);
   /** Whether the company keeps energy evidence; the dossier leaves it out otherwise. */
   protected readonly energy = signal(false);
+  protected readonly documents = signal<ProjectDocuments>({ documents: [], ready: false });
   protected readonly cut = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly compareError = signal<string | null>(null);
@@ -160,7 +174,10 @@ export class ProjectHandover implements OnInit {
   protected readonly groups = computed(() =>
     SECTIONS.filter((section) => section !== 'energy' || this.energy()).map((section) => ({
       section,
-      lines: (this.lines() ?? []).filter((line) => line.section === section),
+      // The list of documents below has the stored ones, each with its file.
+      lines: (this.lines() ?? []).filter(
+        (line) => line.section === section && !(section === 'documents' && isDocumentId(line.key)),
+      ),
     })),
   );
 
@@ -200,13 +217,14 @@ export class ProjectHandover implements OnInit {
   private async load(): Promise<void> {
     const project = `/projects/${this.id()}`;
     try {
-      const [projects, sites, stored, billable, snags, energy] = await Promise.all([
+      const [projects, sites, stored, billable, snags, energy, documents] = await Promise.all([
         this.api.get<{ projects: Project[] }>('/projects'),
         this.api.get<{ worksites: Worksite[] }>('/worksites'),
         this.api.get<{ certificates: ProjectCertificate[] }>(`${project}/certificates`),
         this.api.get<Billable>(`${project}/billable`),
         this.api.get<{ snags: Snag[] }>(`${project}/snags`),
         this.api.get<EnergyEvidence>(`${project}/energy-evidence`),
+        this.api.get<ProjectDocuments>(`${project}/documents`),
       ]);
       this.label.set(projects.projects.find((one) => one.id === this.id())?.label ?? '');
       const lists = await Promise.all(
@@ -220,6 +238,7 @@ export class ProjectHandover implements OnInit {
         billable.materials.length >= MOST_BOOKINGS || billable.workOrders.length >= MOST_ORDERS,
       );
       this.energy.set(energy.enabled);
+      this.documents.set(documents);
       this.lines.set(
         dossierLines({
           certificates: stored.certificates,
@@ -233,11 +252,29 @@ export class ProjectHandover implements OnInit {
           photos,
           materials: billable.materials,
           energy: energy.enabled ? (energy.file?.parts ?? []) : [],
+          documents: documents.documents,
           snags: snags.snags,
         }),
       );
     } catch (error: unknown) {
       // A dossier with a list missing would look complete, so none is shown.
+      this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
+    }
+  }
+
+  /** After a document was added or removed: only its part of the dossier changes. */
+  protected async readDocuments(): Promise<void> {
+    try {
+      const stored = await this.api.get<ProjectDocuments>(`/projects/${this.id()}/documents`);
+      this.documents.set(stored);
+      this.lines.update((lines) => {
+        if (lines === null) return null;
+        const others = lines.filter(({ section }) => section !== 'documents');
+        const at = others.findIndex(({ section }) => section === 'snags');
+        const before = at === -1 ? others : others.slice(0, at);
+        return [...before, ...documentLines(stored.documents), ...others.slice(before.length)];
+      });
+    } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }
   }

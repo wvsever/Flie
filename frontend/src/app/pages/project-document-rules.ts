@@ -1,0 +1,29 @@
+/** A project's documents as the server gives them (BC40, BC62, ADR 0188). */
+import type { EnergyPart } from './energy-rules';
+
+export const DOCUMENT_KINDS = ['product', 'as-built', 'manual', 'other'] as const;
+export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
+export const DOCUMENT_TITLE_MAX = 120;
+/** 5 MiB; the server decides. */
+export const DOCUMENT_MAX_BYTES = 5 * 1024 * 1024;
+
+export interface ProjectDocument {
+  readonly id: string;
+  readonly kind: DocumentKind;
+  readonly title: string;
+  /** The part of the energy evidence a product document shows. */
+  readonly part: EnergyPart | null;
+  readonly contentType: string;
+  readonly sizeBytes: number;
+  readonly addedAt: string;
+}
+export interface ProjectDocuments {
+  readonly documents: readonly ProjectDocument[];
+  /** Whether the installation has the key files are sealed with. */
+  readonly ready: boolean;
+}
+
+/** The kinds a dossier names as not recorded while there is none (ADR 0188). */
+export const EXPECTED_KINDS = ['product', 'as-built'] as const satisfies readonly DocumentKind[];
+/** A line of the dossier about a stored document has its id as the key. */
+export const isDocumentId = (key: string): boolean => /^[0-9a-f]{8}-/.test(key);

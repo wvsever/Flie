@@ -103,6 +103,9 @@ describe('Vehicles', () => {
       category: 'n1',
       euroStandard: 'euro-6d-temp',
       n1Class: 'ii',
+      n2Mass: null,
+      mobileCrane: false,
+      hybridCo2: null,
       firstRegisteredOn: '2020-10-01',
       version: 1,
     });

@@ -39,7 +39,12 @@ describe('ProjectHandover (BC40)', () => {
   afterEach(() => {
     http.verify();
   });
-  const finish = async (energy: object = { enabled: false, file: null }): Promise<void> => {
+  const DOCUMENTS = '/api/v1/projects/p1/documents';
+  const finish = async (
+    energy: object = { enabled: false, file: null },
+    documents: object = { documents: [], ready: true },
+  ): Promise<void> => {
+    http.expectOne(DOCUMENTS).flush(documents);
     http.expectOne('/api/v1/projects/p1/energy-evidence').flush(energy);
     http.expectOne('/api/v1/projects/p1/snags').flush({ snags: [] });
     await settle(fixture);
@@ -88,6 +93,71 @@ describe('ProjectHandover (BC40)', () => {
     expect(root().querySelector('a[href="/projects/p1/energy"]')).not.toBeNull();
   });
 
+  it('names missing documents, and reads them again after one was added (ADR 0188)', async () => {
+    await finish();
+    const section = '[aria-label="Product, as-built and maintenance documents"]';
+    expect(text(section)).toContain('Product documentNot recorded');
+    expect(text(section)).toContain('As-built documentNot recorded');
+    const file = new File(['%PDF-1.7'], 'Roof boards.pdf', { type: 'application/pdf' });
+    const chooser = must(root().querySelector<HTMLInputElement>('#document-file'));
+    Object.defineProperty(chooser, 'files', { configurable: true, value: [file] });
+    chooser.dispatchEvent(new Event('change'));
+    await settle(fixture);
+    const add = (): void => {
+      must(root().querySelector(`${section} form`)).dispatchEvent(new Event('submit'));
+    };
+    add();
+    await settle(fixture);
+    const announced = http.expectOne({ method: 'POST', url: DOCUMENTS });
+    const { id } = announced.request.body as { id: string };
+    expect(announced.request.body).toEqual({
+      id,
+      kind: 'product',
+      title: 'Roof boards',
+      part: null,
+    });
+    announced.flush({ id, replayed: false });
+    await settle(fixture);
+    const url = `/api/v1/project-documents/${id}/file`;
+    // The connection goes; the next try is the same document.
+    http.expectOne({ method: 'PUT', url }).error(new ProgressEvent('error'));
+    await settle(fixture);
+    http.expectOne(DOCUMENTS).flush({ documents: [], ready: true });
+    await settle(fixture);
+    add();
+    await settle(fixture);
+    const again = http.expectOne({ method: 'POST', url: DOCUMENTS });
+    expect(again.request.body).toEqual(announced.request.body);
+    again.flush({ id, replayed: true });
+    await settle(fixture);
+    const sent = http.expectOne({ method: 'PUT', url });
+    expect(sent.request.body).toBe(file);
+    sent.flush({});
+    await settle(fixture);
+    const stored = {
+      id: '0f0e0d0c-0b0a-4908-8706-050403020100',
+      kind: 'product',
+      title: 'Roof boards',
+      part: null,
+      contentType: 'application/pdf',
+      sizeBytes: 2048,
+      addedAt: '2026-12-03T10:00:00Z',
+    };
+    http.expectOne(DOCUMENTS).flush({ documents: [stored], ready: true });
+    await settle(fixture);
+    expect(text(section)).not.toContain('Product documentNot recorded');
+    expect(text(section)).toContain('Product document · PDF, 2 kB · 3 Dec 2026');
+    expect(must(root().querySelector('[data-document] a')).getAttribute('href')).toBe(
+      `/api/v1/project-documents/${stored.id}/file`,
+    );
+  });
+
+  it('offers no upload while the installation has no key', async () => {
+    await finish(undefined, { documents: [], ready: false });
+    expect(root().querySelector('#document-file')).toBeNull();
+    expect(root().textContent).toContain('first set the key that encrypts files');
+  });
+
   it('compares an earlier file on the device', async () => {
     await finish();
     const choose = async (csv: string): Promise<void> => {
@@ -114,6 +184,7 @@ describe('ProjectHandover (BC40)', () => {
   });
 
   it('shows no dossier when a list cannot be read', async () => {
+    http.expectOne(DOCUMENTS).flush({ documents: [], ready: true });
     http.expectOne('/api/v1/projects/p1/energy-evidence').flush({ enabled: false, file: null });
     http
       .expectOne('/api/v1/projects/p1/snags')

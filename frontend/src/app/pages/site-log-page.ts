@@ -14,6 +14,7 @@ import type { MessageKey } from '../i18n/messages';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox, type OutboxAction } from '../offline/outbox';
 import { PhotoQueue } from '../offline/photo-queue';
+import { sendOwnedPhotos } from '../offline/send-owned-photos';
 import { Session } from '../session/session.service';
 import type { FieldOption } from '../shared/form-field';
 import { PageRun, reasonKey } from '../shared/page-run';
@@ -185,7 +186,7 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
     this.offline.set(false);
     this.outbox.clearConfirmed(included);
     await this.cache.put(name, this.kept(page));
-    const photos = await this.sendPhotos(page);
+    const photos = await sendOwnedPhotos(this.queue, new Set(this.photoOwners(page)));
     if (photos === 'sent') await this.load(attempts);
     else if (photos === 'retry' && attempts > 0) {
       clearTimeout(this.retryTimer);
@@ -194,18 +195,5 @@ export abstract class SiteLogPage<P extends LogPage> implements OnInit, OnDestro
         (4 - attempts) * 3000,
       );
     }
-  }
-
-  /** `retry` when a photo got no answer or was asked to wait; a refused one stays, to remove. */
-  private async sendPhotos(page: P): Promise<'sent' | 'retry' | 'none'> {
-    const owners = new Set(this.photoOwners(page));
-    let sent = false;
-    for (const item of this.queue.mine()) {
-      if (item.owner === undefined || item.state !== 'waiting' || !owners.has(item.owner)) continue;
-      if (await this.queue.upload(item.id)) sent = true;
-      else if (this.queue.mine().some(({ id, state }) => id === item.id && state === 'waiting'))
-        return 'retry';
-    }
-    return sent ? 'sent' : 'none';
   }
 }

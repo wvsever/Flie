@@ -87,7 +87,9 @@ import { resizeForUpload } from '../shared/photo-resize';
     @if (problem(); as problem) {
       <p class="notice notice-error small" role="alert">{{ i18n.t(problem) }}</p>
     }
-    @if (photos().length + waiting().length < most()) {
+    @if (!ready()) {
+      <p class="small muted">{{ i18n.t('attached.noKey') }}</p>
+    } @else if (photos().length + waiting().length < most()) {
       <label class="btn btn-secondary file-button">
         {{ i18n.t('photos.add') }}
         <input
@@ -113,6 +115,8 @@ export class SiteLogPhotos {
   /** How many the record may have; the server decides. */
   readonly most = input(5);
   readonly removable = input(true);
+  /** False when the installation cannot store them, because it has no key. */
+  readonly ready = input(true);
   readonly changed = output();
   protected readonly problem = signal<MessageKey | null>(null);
   protected readonly waiting = computed(() =>

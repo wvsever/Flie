@@ -107,6 +107,16 @@ describe('GroundWorksPage', () => {
     expect(root.textContent).toContain('Record whom we told');
   });
 
+  it("names the plan requester's registration to the office on a Flemish site only", async () => {
+    const order = PAGE().workOrder;
+    await render(PAGE({ canEdit: true, workOrder: { ...order, region: 'flanders' } }));
+    expect(root.querySelector('[data-klip-registration]')?.textContent).toContain('KLIP');
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render(PAGE({ canEdit: true, workOrder: { ...order, region: 'wallonia' } }));
+    expect(root.querySelector('[data-klip-registration]')).toBeNull();
+  });
+
   it('records a finding offline in the outbox and shows it as waiting', async () => {
     await render('offline');
     expect(root.textContent).toContain('No connection');

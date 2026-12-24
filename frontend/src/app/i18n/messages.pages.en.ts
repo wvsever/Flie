@@ -1329,7 +1329,7 @@ export const pagesEn = {
   'copy.error.unavailable': 'The mail service could not be reached; try again later.',
   'catena.title': 'Compare with Catena (RSZ)',
   'catena.hint':
-    'Reads your company’s declarations from RSZ and compares them with the chain above. Nothing is stored, and nothing is declared or changed at RSZ.',
+    'Fetches your company’s declarations from RSZ and compares them with the chain above. Fetching stores nothing and changes nothing at RSZ.',
   'catena.mock': 'Test data: nothing comes from RSZ',
   'catena.simulation': 'RSZ simulation',
   'catena.fetch': 'Fetch from Catena',
@@ -1366,6 +1366,62 @@ export const pagesEn = {
   'catena.differs.amount':
     '{flie} without VAT in Flie, {catena} in Catena, which does not say whether VAT is included.',
   'catena.differs.hiredBy': 'Hired by {flie} in Flie, by company number {catena} in Catena.',
+  'catenaDeclare.sent': 'Sent to Catena',
+  'catenaDeclare.title': 'Declare as a subcontractor in Catena',
+  'catenaDeclare.start': 'Declare in Catena',
+  'catenaDeclare.startFor': 'Declare {name} in Catena',
+  'catenaDeclare.hirerFirst':
+    'the company that hired it is not in this declaration, so declare that one first.',
+  'catenaDeclare.notContractor':
+    'Only the contractor that declared these works can add subcontractors. Tell that contractor about yours before they start.',
+  'catenaDeclare.under': 'Hired by {hirer} under',
+  'catenaDeclare.startsOn': 'First day of its work',
+  'catenaDeclare.endsOn': 'Last day of its work (required when the works have an end)',
+  'catenaDeclare.activities': 'What it does (at least one, from RSZ’s list)',
+  'catenaDeclare.risks': 'Risks of its work (from RSZ’s list)',
+  'catenaDeclare.check': 'Check before sending',
+  'catenaDeclare.period': 'from {from} to {to}',
+  'catenaDeclare.confirm':
+    'Tell RSZ that {hirer} hired {name} ({number}) for the works declared as {reference}?',
+  'catenaDeclare.noUndo':
+    'Flie sends this once and cannot take it back. You change or delete it in RSZ’s own service.',
+  'catenaDeclare.yes': 'Yes, declare it',
+  'catenaDeclare.change': 'Change something',
+  'catenaDeclare.state.declared': 'declared, contract {reference}.',
+  'catenaDeclare.state.unconfirmed':
+    'no clear answer from RSZ, so it may or may not be declared. Look it up before you do anything else.',
+  'catenaDeclare.state.refused': 'RSZ refused it ({code}). Nothing was declared.',
+  'catenaDeclare.state.noToken': 'RSZ gave no access, so nothing was sent.',
+  'catenaDeclare.state.absent': 'you looked it up and Catena did not have it.',
+  'catenaDeclare.lookUp': 'Look it up',
+  'catenaDeclare.lookUpFor': 'Look up {name} in Catena',
+  'catenaDeclare.foundLine': 'Catena has this company, {period}.',
+  'catenaDeclare.thisOne': 'That is this one',
+  'catenaDeclare.notFound':
+    'Catena does not show it now. A request can arrive late, so confirm this only after ten minutes.',
+  'catenaDeclare.absent': 'It is not there',
+  'catenaDeclare.error.notInCatena': 'Catena does not show this any more. Fetch it again.',
+  'catenaDeclare.error.hirer':
+    'In Catena another company stands where this one’s hirer should be. Fetch the declaration again and correct the chain first.',
+  'catenaDeclare.error.alreadyThere':
+    'Catena already has this company here. Fetch the declaration again.',
+  'catenaDeclare.error.alreadySent': 'This company was sent before. Look that one up first.',
+  'catenaDeclare.error.otherReference':
+    'The chain says this company is declared under another reference. Correct that first.',
+  'catenaDeclare.error.delivery':
+    'Flie does not declare for deliveries of concrete. Use RSZ’s own service.',
+  'catenaDeclare.error.tooSoon': 'It was sent less than ten minutes ago. Look again later.',
+  'catenaDeclare.error.outside':
+    'These days fall outside the period that Catena has for the company that hired it.',
+  'catenaDeclare.error.start': 'Fill in the first day.',
+  'catenaDeclare.error.end': 'These works have an end, so RSZ asks for the last day.',
+  'catenaDeclare.error.order': 'The last day is before the first.',
+  'catenaDeclare.error.activity': 'Choose at least one activity.',
+  'catenaDeclare.error.refused': 'RSZ refused the request ({code}). Nothing was sent.',
+  'catenaDeclare.error.unavailable':
+    'Catena could not be read, so nothing was sent. You can try again.',
+  'catenaDeclare.error.unread':
+    'What was sent to Catena before could not be read. Reload the page.',
   'handover.back': 'Projects & sites',
   'handover.title': 'Handover dossier',
   'handover.loading': 'Reading the project’s lists…',
@@ -1384,7 +1440,7 @@ export const pagesEn = {
   'handover.changed': 'Before: {before}. Now: {now}',
   'handover.none': 'Nothing recorded.',
   'handover.notHeld':
-    'Not held in Flie: plans and as-built drawings, product documents of the materials, and the coordinator’s post-intervention file. Add those yourself.',
+    'Not held in Flie: the coordinator’s post-intervention file, plans nobody added above, and whatever has no file here. Add those yourself.',
   'handover.open': 'Open the handover dossier',
   'handover.photos': 'Photos: {count}',
   'handover.proofs': 'Deliveries, material and photos linked: {count}',
@@ -1396,6 +1452,7 @@ export const pagesEn = {
   'handover.section.photos': 'Photos of the work',
   'handover.section.materials': 'Materials used',
   'handover.section.energy': 'Evidence for the energy performance declaration',
+  'handover.section.documents': 'Product, as-built and maintenance documents',
   'handover.section.snags': 'Snags',
   'handover.state.present': 'Present',
   'handover.state.not-applicable': 'Not applicable',
@@ -2361,6 +2418,30 @@ export const pagesEn = {
     'Everywhere in Belgium, a contractor can also be called on for wages that its direct subcontractor owes, unless that subcontractor confirmed in writing that it employs no illegally staying third-country nationals and will not. That is another statement than this one, and it no longer protects you once you know that it is not true (same Act, arts. 35/9 to 35/11). Ask your adviser how this applies to your chain.',
   'chainWages.source':
     'Act of 12 April 1965 on the protection of wages, arts. 35/6/1 to 35/6/3. Not validated by a specialist.',
+  'chainClauses.title':
+    'Clauses in subcontractors’ contracts: {count} of {total} contracts with a clause not recorded',
+  'chainClauses.intro':
+    'The law asks for these clauses in the contract with each subcontractor. Tick what you found in the signed contract. Flie does not read or keep the contract.',
+  'chainClauses.none': 'no clause recorded',
+  'chainClauses.all': 'all four clauses recorded',
+  'chainClauses.some': 'not recorded: {clauses}',
+  'chainClauses.record': 'Record clauses',
+  'chainClauses.recordFor': 'Record clauses of the contract with {name}',
+  'chainClauses.safety-duties':
+    'The subcontractor undertakes to keep its safety and health duties on the site',
+  'chainClauses.safety-own-measures':
+    'If it does not, the other party may take the safety measures at its cost, in the cases the contract names',
+  'chainClauses.attendance-duty':
+    'Attendance must be registered correctly and sent to the government’s database, with GDPR articles 28 and 32 named, and the hiring company undertakes the same',
+  'chainClauses.attendance-means': 'Which means of registration can be used on the site',
+  'chainClauses.short.safety-duties': 'safety duties',
+  'chainClauses.short.safety-own-measures': 'measures at its cost',
+  'chainClauses.short.attendance-duty': 'registering attendance',
+  'chainClauses.short.attendance-means': 'means of registration',
+  'chainClauses.threshold':
+    'The two attendance clauses are only required when the site is large enough for attendance registration.',
+  'chainClauses.source':
+    'Act of 4 August 1996 on well-being at work, art. 29, 2°; royal decree of 11 February 2014, arts. 12 and 16. An AI reading; no lawyer checked it.',
   'chain.request.open': 'Letter to ask for them',
   'chain.request.openFor': 'Letter to ask {name} for the statement and documents',
   'chain.request.language': 'Language of the letter',
@@ -3693,7 +3774,7 @@ export const pagesEn = {
   'emissions.summary': 'Emissions: {facts}',
   'emissions.notRecorded': 'not recorded',
   'emissions.hint':
-    'From the registration papers. Record a hybrid by its combustion fuel, as Flanders and Brussels judge it. The Walloon decree admits a hybrid of at most 50 g CO2 per km whatever its engine; Flie does not record CO2, so check that yourself.',
+    'From the registration papers. Record a hybrid by its combustion fuel, as Flanders and Brussels judge it. The Walloon decree admits a hybrid of at most 50 g CO2 per km whatever its engine; type the CO₂ for that.',
   'emissions.fuel': 'Fuel',
   'emissions.category': 'Category',
   'emissions.euro': 'Euro standard',
@@ -3836,6 +3917,28 @@ export const pagesEn = {
   'planZones.dayPassDone': 'Day pass recorded.',
   'planZones.why.n1-class':
     'the rule of {zone} splits vans by weight class and the vehicle’s class is not recorded',
+  'planZones.why.n2-mass':
+    'the rule of {zone} splits N2 lorries at 2,610 kg and the vehicle’s reference mass is not recorded',
+  'planZones.why.derogation':
+    'The rule from {date} lets a mobile crane in only with a derogation, and none is recorded for this day.',
+  'emissions.n2Mass': 'Reference mass (N2 lorry)',
+  'emissions.n2Mass.light': 'up to 2,610 kg',
+  'emissions.n2Mass.heavy': 'above 2,610 kg',
+  'emissions.crane': 'Mobile crane',
+  'emissions.craneHint':
+    'Only a category N3 vehicle that is not equipped to carry goods and has a crane with a lifting moment of at least 400 kNm. A lorry with a loading crane is not one.',
+  'emissions.lettersHint':
+    'On the certificate of conformity, field 47, a lorry’s Euro VI has a letter. Choose Euro VI-D or VI-E when it shows D or E, and Euro 6 for A, B or C.',
+  'emissions.hybridCo2': 'CO₂ in g/km (hybrids only)',
+  'emissions.hybridShort': 'hybrid, {co2} g CO₂/km',
+  'zones.hybridUpTo': 'hybrids up to {co2} g CO₂/km',
+  'zones.hybridMaxCo2': 'Only hybrids up to this CO₂ in g/km (leave empty for every vehicle)',
+  'zones.onlyCranes': 'Only mobile cranes',
+  'zones.access.derogation': 'Only with a derogation',
+  'zones.rule.derogation': '{fuel} — {categories}: only with a derogation',
+  'zones.error.accessForKind':
+    'A mobile crane may enter, may not enter, or only with a derogation.',
+  'zones.error.hybrid': 'Type the CO₂ as a whole number from 0 to 999.',
   'planZones.why.no-estimate':
     'the Euro standard is not recorded and cannot be estimated from the first registration date for {zone}; read it from the registration certificate',
   'planZones.why.estimated':
@@ -4207,6 +4310,8 @@ export const pagesEn = {
     'Flie received this finding on {date}. The 24 hours run from the discovery, which Flie does not know.',
   'groundWorks.early':
     'Requested more than 40 working days before the planned day; the KLIP decree asks for the request at the earliest 40 working days before (art. 8). Not validated by a specialist.',
+  'groundWorks.registration':
+    'Not requesting plans, or requesting them late, can also lead to the suspension or withdrawal of a professional requester’s KLIP registration (government decree of 20 March 2009, art. 4, § 2). An AI reading; no lawyer checked it.',
   'snags.title': 'Snag list',
   'snags.titleFor': 'Snags at {site}',
   'snags.cardTitle': 'Snag list',
@@ -6287,7 +6392,6 @@ export const pagesEn = {
   'accidents.formOnly.employer': 'the company’s numbers, address and bank account',
   'accidents.formOnly.person':
     'the worker’s national number, address, language, occupation and contract',
-  'accidents.formOnly.hours': 'that day’s working hours',
   'accidents.formOnly.injury': 'the injury, the care and the consequences',
   'accidents.formOnly.witnesses': 'names and addresses of witnesses and of a liable third party',
   'accidents.formOnly.pay': 'pay',
@@ -6303,6 +6407,67 @@ export const pagesEn = {
   'accidents.future': 'Choose today or an earlier day.',
   'accidents.before': 'This day cannot be before the accident.',
   'accidents.stale': 'Somebody changed this line in the meantime. Open it again.',
+  'accidentNext.look': 'Look up that day’s hours',
+  'accidentNext.planned': 'Planned hours that day',
+  'accidentNext.recorded': 'Recorded time that day',
+  'accidentNext.committee': 'Joint committee',
+  'accidentNext.time.start': 'start',
+  'accidentNext.time.break': 'break',
+  'accidentNext.time.resume': 'back at work',
+  'accidentNext.time.stop': 'end',
+  'accidentNext.title': 'What else does the law ask?',
+  'accidentNext.hint': 'Your answers stay on this screen. Flie does not save or send them.',
+  'accidentNext.outcome': 'What the accident led to',
+  'accidentNext.outcome.unknown': 'Not known yet',
+  'accidentNext.outcome.death': 'The worker died',
+  'accidentNext.outcome.permanent': 'A permanent injury',
+  'accidentNext.outcome.listed': 'A temporary injury from the list below',
+  'accidentNext.outcome.other': 'Another temporary injury, or none',
+  'accidentNext.injuries': 'Temporary injuries on the list',
+  'accidentNext.injury.wound': 'a wound with loss of tissue and several days off work',
+  'accidentNext.injury.fracture': 'a broken bone',
+  'accidentNext.injury.amputation': 'an amputation',
+  'accidentNext.injury.internal':
+    'concussion or internal injury that can threaten life without treatment',
+  'accidentNext.injury.electricity': 'harm from electricity and several days off work',
+  'accidentNext.injury.burn':
+    'a burn with several days off work, a chemical or internal burn, or frostbite',
+  'accidentNext.injury.poisoning': 'acute poisoning',
+  'accidentNext.injury.suffocation': 'suffocation or drowning',
+  'accidentNext.injury.radiation': 'radiation, other than heat, and several days off work',
+  'accidentNext.onList': 'Is what happened, or an object involved, on the list?',
+  'accidentNext.lists': 'The events and objects on the list',
+  'accidentNext.event.electric': 'an electrical fault, explosion or fire',
+  'accidentNext.event.spill': 'something that overflowed, tipped over, leaked or escaped',
+  'accidentNext.event.collapse': 'something that broke, slid, fell or collapsed',
+  'accidentNext.event.control': 'loss of control over a machine, vehicle, hand tool or object',
+  'accidentNext.event.height': 'a fall from height',
+  'accidentNext.event.caught': 'being caught or dragged along by an object',
+  'accidentNext.object.scaffold': 'scaffolding or a structure above ground',
+  'accidentNext.object.trench': 'an excavation, trench, pit or tunnel',
+  'accidentNext.object.installation': 'an installation',
+  'accidentNext.object.machine': 'a machine or appliance',
+  'accidentNext.object.conveyor': 'a system for transport and storage',
+  'accidentNext.object.vehicle': 'a vehicle for transport on land',
+  'accidentNext.object.substance': 'a chemical, explosive, radioactive or biological substance',
+  'accidentNext.object.safety': 'safety systems or equipment',
+  'accidentNext.object.weapon': 'a weapon',
+  'accidentNext.object.animal': 'an animal, micro-organism or virus',
+  'accidentNext.fourDays': 'The worker is or was unfit for work for four days or more',
+  'accidentNext.step.inspection-now':
+    'Report it to the labour inspectorate for well-being at work now: the company’s name and enterprise number, the worker’s name, the day and place, the likely consequences and, briefly, what happened (Code, art. I.6-3).',
+  'accidentNext.step.report-ten-days':
+    'Have your prevention service investigate it at once. The detailed report must reach the inspectorate by {date} (Welfare Act, art. 94ter). That goes for every serious accident.',
+  'accidentNext.step.inspection-maybe':
+    'Not clear yet. Call your prevention service today: a death, or a permanent injury with an event or object on the list, must be reported to the inspectorate at once.',
+  'accidentNext.step.sheet':
+    'Four days or more: the prevention service draws up an accident sheet. A fully completed insurer’s form may replace it. Keep it at least ten years at the place of business it concerns (Code, art. I.6-12).',
+  'accidentNext.step.not-serious':
+    'With these answers it is not a serious accident as the Code defines it (art. I.6-2). Your prevention service can confirm this.',
+  'accidentNext.step.commuting':
+    'The rules for serious accidents cover the workplace itself, not the way to or from work (Welfare Act, art. 94bis). The declaration to the insurer stays.',
+  'accidentNext.source':
+    'Code of well-being at work, arts. I.6-2, I.6-3 and I.6-12 and annexes I.6-1 to I.6-3. Fedris’ page, which is guidance, says to report every serious accident at once. An AI reading; no lawyer checked it.',
   'choices.workerFields.title': 'Receipts: supplier and invoice number from workers',
   'choices.workerFields.question':
     'Does the receipt form on a worker’s phone ask for the supplier and the invoice number?',
@@ -7037,6 +7202,8 @@ export const pagesEn = {
   'inspection.time.partly': 'A working time that was not stopped',
   'inspection.exempt': 'exemption recorded',
   'inspection.item.declaration': 'Declaration of works',
+  'inspection.copyOnSite':
+    'Check that a copy is on the site for everyone to read (joint committee 124 agreement of 4 December 2014, art. 4). Flie does not record it.',
   'inspection.item.engagement': 'Employer',
   'inspection.item.posting': 'Whether posted to Belgium',
   'inspection.item.time': 'Working time',
@@ -7578,6 +7745,26 @@ export const pagesEn = {
     'Earlier invoices for the same work, if there are any: Flie finds only earlier progress claims',
   'invoices.particular.other-statements':
     'Statements that other VAT rules ask for, such as for reverse charge on construction work and the 6% rate for renovation',
+  'inbox.title': 'From your Peppol provider',
+  'inbox.hint':
+    'Flie asks your provider when you press the button and keeps no copy. Open an invoice to read it into the form below; nothing is recorded until you save.',
+  'inbox.mock': 'This is a test provider with invented invoices.',
+  'inbox.look': 'Look for new invoices',
+  'inbox.none': 'No new invoices at your provider.',
+  'inbox.more': 'These are the first {count}. Record them or set them aside to see the rest.',
+  'inbox.from': 'From company {number}',
+  'inbox.unknownSender': 'Sender unknown',
+  'inbox.open': 'Open',
+  'inbox.openNamed': 'Open {reference}',
+  'inbox.aside': 'Set aside',
+  'inbox.asideNamed': 'Set {reference} aside',
+  'inbox.confirm':
+    'Set {reference} aside? Flie will not show it again. Your provider keeps it, and the supplier is not told.',
+  'inbox.error.unauthorized':
+    'Your provider did not accept this installation’s access. Check the settings with whoever manages it.',
+  'inbox.error.rate-limited': 'Your provider asks to wait a moment.',
+  'inbox.error.unavailable': 'Your provider did not answer. New invoices may be waiting there.',
+  'inbox.error.switched-off': 'This installation has no provider any more.',
   'eInvoice.title': 'Structured e-invoice',
   'eInvoice.noVatNumber':
     'This customer has no VAT number on the invoice, so Flie offers no structured file. A business customer’s VAT number goes in the customer’s details before you issue the invoice.',
@@ -8286,6 +8473,8 @@ export const pagesEn = {
     'First-aiders take a refresher every year, or every two years if your risk assessment and your prevention service allow it (Code of well-being at work, art. I.5-9). Fill in the day the next one is due.',
   'safety.basicSafetyWhere':
     'On sites where a safety coordinator is required, basic safety means a VCA diploma or an equal training at a centre recognised by Constructiv. Elsewhere at least eight hours of training in the company may do (agreement of 12 May 2022 of joint committee 124, arts. 4 and 5; exemptions in art. 6).',
+  'safety.mayCount':
+    'Before you plan the eight-hour training: does this worker have a valid VCA certificate, five years’ experience in construction in the last ten years, or a comparable training from another EU country? One of these may count instead (PC 124 agreement, arts. 6 and 7). Then tick the exemption and keep the proof.',
   'ready.code.diisocyanate-training':
     '{products} on {site} contains diisocyanates and no valid diisocyanate training is recorded. Whoever works with it or supervises that work needs the training: check before the work, or give the task to someone trained. Flie’s reading of the rule, not checked by a specialist.',
   'ready.code.diisocyanates-unknown':
@@ -8769,7 +8958,7 @@ export const pagesEn = {
   'energy.notRecorded': 'not recorded',
   'energy.noProduct': 'Product not recorded',
   'energy.sheetNote':
-    'This sheet lists what the company recorded. It calculates no energy performance and does not prove that a requirement is met. Technical data sheets of the products are added separately.',
+    'This sheet lists what the company recorded. It calculates no energy performance and does not prove that a requirement is met. The data sheets named here are files in Flie; send them along separately.',
   'energy.photoAlt': 'Photo of {name}, {date}',
   'energy.photoTip':
     'Tip: photograph insulation and its label before it is covered. No rule in Flie asks for it, but afterwards nobody can see it.',
@@ -9169,7 +9358,7 @@ export const pagesEn = {
   'customerPayments.disputedSince': 'Disputed since',
   'customerPayments.letter': 'Text of the reminder',
   'customerPayments.letterHint':
-    'Check the text and send it yourself. The term assumes a letter posted today. Then record above that the reminder was sent.',
+    'Check the text and send it yourself. The term assumes a letter posted today. Then record above that the reminder was sent. One you e-mail from Flie is recorded for you.',
   'customerPayments.clause': 'Penalty clause in your terms: amount and interest (optional)',
   'customerPayments.clauseHint':
     'If your terms have a penalty clause, the first reminder to a private person is complete only with the amount you will claim if they do not pay in time. It also names the work and the due day: add what is missing (art. XIX.2, § 3). Art. XIX.4 limits the amount; when in doubt, ask your adviser. Flie does not keep what you type here.',
@@ -9241,7 +9430,7 @@ export const pagesEn = {
   'followUps.save': 'Save',
   'followUps.saved': 'Saved.',
   'followUps.message': 'Question to the customer',
-  'followUps.messageHint': 'Copy the text into an email or message. Flie sends nothing.',
+  'followUps.messageHint': 'Copy the text into an email or message. Flie sends nothing by itself.',
   'followUps.none': 'No quotations waiting for an answer.',
   'followUps.stale': 'Somebody else changed this meanwhile. Open it again.',
   'followUps.failed': 'That did not work. Try again.',
@@ -10224,7 +10413,7 @@ export const pagesEn = {
   'choices.officeMail.off': 'No: the Overview shows them',
   'choices.officeMail.on': 'Yes: at most one e-mail a week',
   'choices.officeMail.what':
-    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, letters about vehicle fines and inspection visits. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
+    'How many company papers, yearly tasks, tools and damage files need a look, and how many dossier documents, equipment inspections and recognitions end soon or have passed. Also waste removals without a receipt, privacy requests and incidents to answer, whether settings changed since the draft privacy papers, passed terms given to a subcontractor or supplier, hazardous products and diisocyanate trainings to look at, dates of public tenders, dates in contracts with private customers, letters about vehicle fines and inspection visits. Numbers only, no names. It goes to the company’s own mailbox, and only when this installation can send e-mail.',
   'choices.officeMail.law': 'No law asks for this e-mail. The days are the ones the office typed.',
   'choices.officeMail.link': 'Open company papers',
   'officeRecords.save': 'Save',
@@ -10489,6 +10678,20 @@ export const pagesEn = {
   'choices.workerCatchUp.law':
     'A day’s rest within six days after Sunday work, and within six weeks after work on a public holiday; half a day for four hours or less (Labour Act, art. 16; Public Holidays Act, art. 11). An AI reading; no lawyer checked it.',
   'choices.workerCatchUp.link': 'Open the catch-up rest list',
+  'choices.weatherReturn.title': 'Control card on the worker’s Today',
+  'choices.weatherReturn.question':
+    'After a day not worked because of the weather, may workers read once on Today to fill in their control card?',
+  'choices.weatherReturn.on': 'Yes, once after each such period',
+  'choices.weatherReturn.what':
+    'Nothing. The note uses the days not worked that the company records on the site’s weather page; without that choice nothing shows. That a worker read it stays on their device.',
+  'choices.weatherReturn.law':
+    'Construction workers keep a control card every month, also without temporary unemployment, and only electronically since 1 January 2025 (royal decree of 25 November 1991, arts. 71 and 71ter). The RVA says to mark each working day before the work starts. An AI reading; no lawyer checked it.',
+  'choices.weatherReturn.link': 'Open the weather list',
+  'weatherReturn.title': 'Your control card',
+  'weatherReturn.text':
+    'You last did not work because of the weather on {date}. When you work again, mark “Work” for that day on your electronic control card (eC3.2) before you start. Checking in with Flie does not do this.',
+  'weatherReturn.link': 'The RVA’s page on the control card (in Dutch)',
+  'weatherReturn.read': 'Got it',
   'myCatchUp.planned': 'Rest day planned on {date}.',
   'myCatchUp.hint': 'Worked out from your recorded hours. Is something wrong? Ask the office.',
   'choices.trainingRecords.title': 'Trainings',
@@ -10883,6 +11086,31 @@ export const pagesEn = {
   'shortcoming.source':
     'Rules read in the Civil Code, book 5 (in force since 1 January 2023); older contracts can follow the old Code. Not checked by a specialist. Flie sends nothing and does not say who is at fault.',
   'stop.title': 'Job stopped',
+  'costs.title': 'Estimate and cost',
+  'costs.back': 'Back to the sites',
+  'costs.noEstimate':
+    'No quotation of this project is accepted, so there is no estimate to compare with.',
+  'costs.bought': 'Goods and work bought',
+  'costs.planned.material': 'Estimated: material',
+  'costs.planned.machine': 'Estimated: machines',
+  'costs.planned.other': 'Estimated: other',
+  'costs.plannedTotal': 'Estimated without labour',
+  'costs.invoices': 'Suppliers’ invoices, without VAT ({count})',
+  'costs.receipts': 'Approved receipts, with VAT ({count})',
+  'costs.recordedTotal': 'Recorded so far',
+  'costs.over': '{amount} more than estimated',
+  'costs.left': '{amount} of the estimate is left',
+  'costs.withoutCost': 'Quotation lines without a cost, left out of the estimate: {count}',
+  'costs.orders':
+    'Orders at the project’s sites without a matched invoice, not in these figures: {count}',
+  'costs.boughtHint':
+    'The estimate is the cost per unit on the accepted quotations. Only invoices linked to this project count, a subcontractor’s too, also when the quotation has that work as labour.',
+  'costs.hours': 'Hours',
+  'costs.plannedHours': 'Estimated labour in hours',
+  'costs.approvedHours': 'Approved hours at the project’s sites',
+  'costs.hoursPart': 'The job is long: only hours from {date} count here.',
+  'costs.hoursHint':
+    'Labour lines counted in days or as a lump sum are not in the estimated hours. Flie holds no wage cost, so hours are not turned into euros.',
   'stop.hint':
     'When a customer stops the job: what was done and bought, what is still planned, and one sheet for the settlement.',
   'stop.stopped': 'The job was stopped on {date}.',
@@ -11702,6 +11930,8 @@ export const pagesEn = {
   'officeReminder.privacyPapers': 'Settings changed since your draft privacy papers',
   'officeReminder.term': '{count} terms you gave a subcontractor or supplier have passed',
   'officeReminder.term.one': '1 term you gave a subcontractor or supplier has passed',
+  'officeReminder.contract': '{count} contracts with private customers have a last day to meet',
+  'officeReminder.contract.one': '1 contract with a private customer has a last day to meet',
   'officeReminder.receipts': '{site}: {count} waste removals without a receipt recorded',
   'officeReminder.training': '{count} workers whose diisocyanate training ends soon or has ended',
   'officeReminder.training.one': '1 worker whose diisocyanate training ends soon or has ended',
@@ -11892,6 +12122,48 @@ export const pagesEn = {
     'Nothing. The checklist is text to read; there is nothing to tick.',
   'choices.signalChecklist.law':
     'The Road Code lets the works supervisor stop traffic with a disc. New regional rules start on 1 June 2027, and the checklist follows the site’s region and the date. An AI reading; no lawyer checked it.',
+  'attached.noKey':
+    'Your administrator must first set the key that encrypts files. Until then nothing can be added here.',
+  'documents.none': 'No documents yet.',
+  'documents.hint':
+    'Data sheets of products, plans as built and maintenance manuals. Only administrators see them, and a customer only the ones you share.',
+  'documents.kind': 'What it is',
+  'documents.kind.product': 'Product document',
+  'documents.kind.as-built': 'As-built document',
+  'documents.kind.manual': 'Maintenance document',
+  'documents.kind.other': 'Other document',
+  'documents.part': 'For which part',
+  'documents.noPart': 'No particular part',
+  'documents.name': 'Name of the document',
+  'documents.nameHint': 'For example the product, or what the plan shows.',
+  'documents.file': 'File',
+  'documents.fileHint': 'A PDF or a photo, at most 5 MB. It is stored encrypted.',
+  'documents.photo': 'Photo',
+  'documents.add': 'Add document',
+  'documents.added': 'Document added.',
+  'documents.wrongType': 'Choose a PDF or a photo.',
+  'documents.confirmRemove':
+    'Remove “{name}”? The file is deleted for good, also for a customer you shared it with.',
+  'documents.choose': 'Documents to share',
+  'documents.shareHint':
+    'The customer can open these files. Check them first for prices and names of people.',
+  'documents.gone': 'No longer available. Ask the company for it.',
+  'energy.documents': 'Data sheets of the products',
+  'energy.documentsHint':
+    'Keep the technical data sheet of what was used. They are in the handover dossier too.',
+  'energy.dataSheet': 'Data sheet: {name}',
+  'fire.copy.title': 'Photo of the signed paper',
+  'fire.copy.hint':
+    'For the office and the site’s supervisor. It is stored encrypted and deleted later with the company’s old records, or after five years.',
+  'fire.copy.saveFirst': 'Save the fire permission first. Then you can add a photo.',
+  'choices.signedPaperPhotos.title': 'Photos of a signed fire permission',
+  'choices.signedPaperPhotos.question': 'Do you keep a photo of the signed paper in Flie?',
+  'choices.signedPaperPhotos.on':
+    'Yes, up to four per work order, for the office and the site’s supervisor.',
+  'choices.signedPaperPhotos.what':
+    'The photos, with the name and signature on the paper. They are stored encrypted, and deleted with your old records or after five years. If you switch this off, nobody can open them any more and they go only after that time. Remove them first if they must go sooner.',
+  'choices.signedPaperPhotos.law':
+    'The Code on well-being at work asks for a written fire permission, not for a photo of it. Keep the paper as well. An AI reading; no lawyer checked it.',
   'choices.publicSiteEvents.title': 'Events on public works, recorded on site',
   'choices.publicSiteEvents.question':
     'May supervisors record on site what may cost time or money on public works?',
@@ -12044,4 +12316,58 @@ export const pagesEn = {
   'worksheet.unreadable': 'Fill in every field with a number of hours, such as 12:30 or 12,5.',
   'worksheet.source':
     'Advice only: nothing is refused, filed or paid from this. An AI reading of the official texts as saved up to 1 June 2026; no lawyer checked it.',
+  'letterMail.title': 'Send by e-mail',
+  'letterMail.notConfigured':
+    'This installation has no e-mail service, so Flie cannot send this letter.',
+  'letterMail.write': 'Send by e-mail',
+  'letterMail.from': 'Goes out from {address}.',
+  'letterMail.to': 'E-mail address',
+  'letterMail.subject': 'Subject',
+  'letterMail.text': 'Text',
+  'letterMail.openPlaces': 'Fill in or remove the dotted places first.',
+  'letterMail.send': 'Send…',
+  'letterMail.confirm': 'Send this letter to {address}? An e-mail cannot be taken back.',
+  'letterMail.yes': 'Yes, send it',
+  'letterMail.back': 'Not yet',
+  'letterMail.close': 'Close',
+  'letterMail.earlier': 'E-mailed before',
+  'letterMail.retry': 'Try again',
+  'letterMail.remove': 'Remove',
+  'letterMail.removeNamed': 'Remove the e-mail: {mail}',
+  'letterMail.confirmRemove':
+    'Remove this e-mail from Flie? It stays in the mailbox of whoever received it: {mail}',
+  'letterMail.removed': 'Removed from Flie.',
+  'letterMail.state.unconfirmed':
+    'No answer from the e-mail service. The letter may or may not have been sent.',
+  'letterMail.state.sent': 'Sent.',
+  'letterMail.failed.unauthorized':
+    'Not sent: the e-mail service does not accept this installation’s key.',
+  'letterMail.failed.rejected': 'Not sent: the e-mail service refused it. Check the address.',
+  'letterMail.failed.rate-limited': 'Not sent: the e-mail service asks to wait. Try later.',
+  'letterMail.failed.unavailable': 'Not sent: the e-mail service did not answer.',
+  'letterMail.error.unread': 'Flie could not read which e-mails were sent.',
+  'letterMail.error.general': 'This did not work. Try again.',
+  'letterMail.error.recipient': 'Fill in one valid e-mail address.',
+  'letterMail.error.switched-off': 'The company switched this off under Company choices.',
+  'letterMail.error.mail-not-configured': 'This installation has no e-mail service.',
+  'letterMail.error.site-archived': 'This site is archived.',
+  'letterMail.error.not-waiting': 'This version of the quotation no longer waits for an answer.',
+  'letterMail.error.disputed': 'The customer disputes this invoice, so no reminder goes out.',
+  'letterMail.error.nothing-open': 'Nothing is open on this invoice.',
+  'letterMail.error.too-many-records': 'This invoice has no room for another entry.',
+  'letterMail.error.too-many-mails': 'The limit of 50 letters in 24 hours is reached.',
+  'letterMail.error.other-day':
+    'This letter was written on another day. Reload the page and write it again, with today’s date.',
+  'letterMail.error.other-provider':
+    'The installation now uses another e-mail service. Write the letter again.',
+  'choices.letterMails.title': 'Letters by e-mail',
+  'choices.letterMails.question': 'Can administrators e-mail letters from Flie?',
+  'choices.letterMails.off': 'No: the office prints or copies them',
+  'choices.letterMails.on': 'Yes: an administrator checks each letter and presses send',
+  'choices.letterMails.what':
+    'The invitation to look at the street, the papers about a complaint, the reminder of an invoice and the question about a quotation. Per letter Flie keeps the address, the text, the day and whether it was sent. Only administrators see it. It goes with the record it is about, and reminders and invitations also after the years chosen for payments and for photos of the street. Nothing goes out by itself, and only when this installation can send e-mail. If you choose No later, the letters are hidden, not deleted.',
+  'choices.letterMails.law':
+    'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
+  'choices.letterMails.link': 'Open quotations without an answer',
+  'followUps.mailSubject': 'Our quotation: {title}',
 } as const;

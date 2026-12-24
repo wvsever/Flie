@@ -69,6 +69,7 @@ describe('reading Catena', () => {
             reference: REFERENCE,
             status: 'active',
             sector: 'real_estate',
+            purpose: 'specific',
             place: 'Harbour Lane 12, 9000 Gent',
             client: {
               name: 'Synthetic Client',
@@ -195,6 +196,7 @@ describe('reading Catena', () => {
       reference: REFERENCE,
       status: null,
       sector: null,
+      purpose: null,
       place: null,
       client: null,
       startsOn: null,

@@ -113,6 +113,27 @@ describe('SitePublicEvents (BC43)', () => {
     expect(text('[data-event]')).toContain('Period over');
   });
 
+  it('shows an event’s photos, to add but not to remove (ADR 0189)', async () => {
+    await render(SitePublicEvents, 'supervisor');
+    const event = {
+      id: 'e1',
+      kind: 'circumstance',
+      occurredOn: TODAY,
+      occurredAt: null,
+      description: 'Old foundation (demo)',
+      effect: null,
+      answerBy: null,
+      sentOn: null,
+      photos: ['f1'],
+    };
+    await answer(path, { ...page, events: [event], photosReady: true });
+    expect(root.querySelector('[data-event] img')?.getAttribute('src')).toBe(
+      '/api/v1/public-events/e1/photos/f1',
+    );
+    expect(root.querySelector('[data-event] input[type=file]')).not.toBeNull();
+    expect(root.querySelector('[data-event] .link-button')).toBeNull();
+  });
+
   it('sends only what belongs to the kind', async () => {
     await render(SitePublicEvents, 'supervisor');
     await answer(path, page);
