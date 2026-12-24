@@ -1,0 +1,193 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T07:12:51Z",
+  "executorCommit": "a95a266ebeb95016a4f9130b57e66e77037aa56d",
+  "requestCommit": "96922e2a3437172bd9646797776c98ebb3cf06c2",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1159367512,
+   "processPeakRssBytes": 759492608,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1159367362,
+   "waitedChildCpuNanoseconds": 1197279000,
+   "waitedChildPeakRssBytes": 759492608
+  },
+  "runAttempt": "1",
+  "runId": "51533378775",
+  "startedAt": "2026-12-24T07:12:47Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-7f3393be-d59f-44af-a930-d3b7dbf08b1b",
+ "requestSha256": "2e60570cb63a8f7052bf8e02f892b971f2c5b9d90f09154c4761fccfca711c93",
+ "result": {
+  "allValid": false,
+  "binding": {
+   "bindingSha256": "3eeed7778d00ec29501370f079f25b370e0669a74a1184caabef971ad94de340",
+   "digestVersion": "2",
+   "executorCommit": "a95a266ebeb95016a4f9130b57e66e77037aa56d",
+   "mainCommit": "a95a266ebeb95016a4f9130b57e66e77037aa56d",
+   "propositionDigests": {
+    "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a": "98e462c760f02ced09654c77a0042bdb9b5121a6377c4bc8edd39d4f816cd404",
+    "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e": "3653c998615b1c559d373906974a837edb53d13bf1bfdd37c93f476d5675efba"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "284e0e22b893f844199924377b1bc067c0102f7a1b8d0c139b2f2277e6d92f78",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "e92812142b10a932e4f15e7b7c17f15524dfa16b48ed02f4a3d7ed2cfd291273"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f8900ff3fb655b65f8d809e27aeb0a7c9e882bd8c63febb6bf690175eae89300",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f8900ff3fb65; this record has 98e462c760f0",
+      "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "98e462c760f02ced09654c77a0042bdb9b5121a6377c4bc8edd39d4f816cd404",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-eb69082d36445aea0e4ce2b4",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eb69082d36445aea0e4ce2b4",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b2a0d728185997bdc4c7849b",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f22e114e9d0406cf288d5889",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-01b786b1c69432d4d73ed5ca",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e8d59d5776f7ae5a0ed74da0",
+      "sourceId": "limosa-royal-decree-2007-03-20",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e4ead5edf3c99c17471ce635",
+      "sourceId": "programme-act-2006-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d5daa6f2190e0069043f05e0",
+      "sourceId": "limosa-trainees-act-2013-11-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-bbd8cffdf2a533225d752d53",
+      "sourceId": "limosa-trainees-act-2013-11-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5f11f32e-5436-4bbc-98ec-420ad6e4d19a",
+    "valid": true
+   },
+   {
+    "currentDigest": "a36c50693864f40859b961391c9194bc3299f651663400baa4442c4629be2394",
+    "diagnostics": [
+     {
+      "action": "correct the relationship, lifecycle or dependency; see validate.graph",
+      "check": "graph",
+      "code": "GRAPH_LIFECYCLE_MISMATCH",
+      "message": "successor lk-5ecbc2c1-e122-4669-ac15-610ec208a24b lacks the MERGED_FROM back-edge to this record",
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "severity": "ERROR"
+     },
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a36c50693864; this record has 3653c998615b",
+      "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3653c998615b1c559d373906974a837edb53d13bf1bfdd37c93f476d5675efba",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2c5f937d295b9ef02b8dfd34",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2d116f1cb6561a70e0193a9f",
+      "sourceId": "subcontracting-act-2024-05-15",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e77c778a-4a46-495b-9a25-6b4567d86d1e",
+    "valid": false
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2,
+    "GRAPH_LIFECYCLE_MISMATCH": 1
+   },
+   "bySeverity": {
+    "ERROR": 1,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 1,
+   "records": 2,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
