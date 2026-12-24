@@ -3165,3 +3165,21 @@ Original acquisition: [Actions run 51603958281](https://github.com/wvsever/Flie/
 | `flemish-materials-decree-2011-codex-2026-12-24` | [Flemish decree of 23 December 2011 on sustainable management of material cycles and waste (Materials Decree), version valid on 24 December 2026, Codex document 1021295, NUMAC 2012035118](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1021295&datum=2026-12-24) | browser | LEGISLATION | VERIFIED | 281428 | `7a434fcc4d3b783d0548d8f72646bc6c9de4c78d1bdad568dcef939bbba3a752` |
 | `flemish-soil-decree-2006-codex-2027-01-01` | [Flemish decree of 27 October 2006 on soil remediation and soil protection (Soil Decree), version valid on 1 January 2027 as shown on 24 December 2026, Codex document 1015384, NUMAC 2006037062](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1015384&datum=2027-01-01) | browser | LEGISLATION | VERIFIED | 377884 | `ef96b332e6d973e920156cb388a95cef9809289ae65fea1f40c0305f94869fe2` |
 | `recovery-act-social-provisions-1985-01-22` | [Recovery Act of 22 January 1985 on social provisions (Herstelwet houdende sociale bepalingen), Gazette of 24 January 1985, consolidated Codex version of 24 December 2026, Codex document 1012108, NUMAC 1985021271](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1012108) | browser | LEGISLATION | VERIFIED | 414953 | `23a7c9fdc26d3f9132b4077659c66bb58b3d1051ec4b0bceed1ab7c59b693da7` |
+
+## Reviewed acquisition batch 2026-12-23 (run 51357050238)
+
+Original acquisition: [Actions run 51357050238](https://github.com/wvsever/Flie/actions/runs/51357050238). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `royal-decree-1974-04-18-recopy-2026-12` | [Royal decree of 18 April 1974 executing the Act of 4 January 1974 on public holidays (art. 1: the ten holidays), new copy with readable characters](https://www.ejustice.just.fgov.be/eli/besluit/1974/04/18/1974041801/justel) | browser | LEGISLATION | VERIFIED | 30324 | `2558cf8476e0f90a74a0e55433a0134021b7842e9a88e16061d3e3f51a3971b6` |
+| `royal-decree-2025-01-07-recopy-2026-12` | [Royal decree of 7 January 2025: sections 2 to 4 of chapter 11 and art. 178 of the Act of 15 May 2024 in force on 1 January 2025, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/besluit/2025/01/07/2024206073/justel) | browser | LEGISLATION | VERIFIED | 13623 | `96dfd42772e413ab73462fd61bafec87420215df829d5719601f78e288dc6a33` |
+
+## Reviewed acquisition batch 2026-12-24 (run 51607541663)
+
+Original acquisition: [Actions run 51607541663](https://github.com/wvsever/Flie/actions/runs/51607541663). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `subsistence-funds-act-1958-01-07` | [Act of 7 January 1958 on subsistence funds, NUMAC 1958010703, Dutch Justel consolidated text: arts. 1 to 25, updated to 10 November 2022](https://www.ejustice.just.fgov.be/eli/wet/1958/01/07/1958010703/justel) | browser | LEGISLATION | VERIFIED | 44255 | `789308e62ddcc8e464c4f56cad7f618a6c7e02d5983e9e07888216f1303ef536` |
+| `flemish-language-decree-1973-07-19` | [Flemish decree of 19 July 1973 on the use of languages between employers and employees and in company documents required by law, Codex document 1000236, annotated: arts. 1 to 16](https://codex.vlaanderen.be/PrintDocument.ashx?id=1000236&geannoteerd=true&print=false) | browser | LEGISLATION | VERIFIED | 65465 | `1ab038afe28f51967d3880bb4f9d60a347e0f0c40e0f358f15cc9d083718ac21` |
