@@ -1,0 +1,729 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0c29be10be05371cfed3d8b1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T20:13:53Z",
+  "completedAt": "2026-12-23T20:21:02Z",
+  "assigned": [
+    "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+    "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+    "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+    "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+    "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+    "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+    "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+    "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+    "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4018dec9-f071-4e15-bf37-1a3b89e1edb3",
+      "inputSha256": "c360ebf99377f739f49d0b9f28624ac49a0416a61a15e759387e35b2c9d37df5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation names lk-db306c74-cdbd-4750-8bbd-c4eb36f7c7b2 (art. 2.1) and lk-fb7f3634-2929-4dc1-a733-20ca35877d34 (art. 3.1) as related records; both now have lifecycle state SPLIT at the base commit, so the cross-reference points to inactive records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point to the active successors stating points 2° and 4° with the architect sentence: lk-53059fa2-d9bf-4db3-a4c9-8b69fcd1ab2f and lk-8e29eb7f-a420-4926-a5f2-91e3ee2e9d7f (art. 2.1), lk-6f6cc798-6c20-4bd8-87f9-605aef8accb8 and lk-7f10f981-62d8-40ce-877c-52dce033e7fd (art. 3.1).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdd3ceba6c2aa7471c5fa5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96fa612104af220317177dd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00e2a788c2e6ac134a12140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1ceaf5104b91dd7644a623a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2dda6a8509d14dfed9e7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9385cba007452095d9522776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0642fcdaf89b6abda839df3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e07906a3f54ffa68effa23da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9577bc8fee6fbbd1487ca55a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a0260a992b8ec440126864a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cace99cd11983f6afba920a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4855c3f73881fb555dd4389d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e692e8f95ca8cde8928c88f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dc524ad72e237ef25b30b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be6b9043b17948e01a76cc64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87223fdbb060612463d5769a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ad178910dd10b6d4d08324b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb6328e58f4f655ae2c666b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5b9988c96211d03e3368f6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9187d9a8f45d342ee9151c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f048d38230661e950fb4317b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20189abb0d64b824fc009c78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of 26 August 2026 of the Flemish government decree of 10 July 2026 (not archived; Codex Vlaanderen copy read instead)",
+        "Council of State legislation section advice 79.481/1 and any report to the government on the decree of 10 July 2026 (not archived)",
+        "General rule on the default entry into force of Flemish government decrees (not archived; the 5 September 2026 date rests on Codex Vlaanderen dating, as the record states)",
+        "Council of State annulment proceedings G/A 249.568 and G/A 249.573 (outcome not available)"
+      ],
+      "attestation": {
+        "propositionSha256": "c360ebf99377f739f49d0b9f28624ac49a0416a61a15e759387e35b2c9d37df5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish renovation work on façades, roofs and interiors of permitted buildings is core construction-company activity, and the architect condition for stability works affects whether such work is permit-free.",
+        "blind": false
+      },
+      "notes": "Verified arts. 14, 15 and 19 of the decree of 10 July 2026 (all article versions in the Codex copy), arts. 2.1 and 3.1 of the permit-free acts decree (versions from 5 September 2026), arts. 2 and 4 and the commencement article of the decree of 6 February 2026, art. 4 of the 1939 Act and art. 1/1 of the 2003 architect-exemption decree. Timeline, absence of retroactive effect for arts. 14-15, and labelling of the Codex note and reports as non-binding are correct. No active duplicate found; the successor records state the current rule, this record the amendment timeline."
+    },
+    {
+      "propositionId": "lk-409a84c2-8771-48a0-abe4-1012f1839c5d",
+      "inputSha256": "af72d8adcb9762732e5cf11ab202edf01681abe6afcead4b4f87a28715c61452",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-69895b3f44ba44374f4103b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c4c9293170448c0da47777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ee1fc6d2c7fc15b63a0f65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b447d78815d982366734fd74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a39630564231c3c48a68b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce3621ff4b2c0a36eec7c686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20818f5d529b7a4d6e4fe6bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d404a2c2e05d2279ac855364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c38e20ce50ebd8c9651c9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8671cdd393691dcf5bedd2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b305f72801aa9e877a501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953d71056089535ed79a5b0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-03196a07-9781-4d3d-aa8d-6c8b854a20e4": "053d6a7539136851901eeb7dd61c7a1d4d20f5d31a99cdb612654aff12109331",
+        "lk-f3d8d795-30e2-4864-9cbd-37810a49e1e6": "7cb5a9976b5ea76405f127c48737f9fcc21e808accda6bae05753c9291bba51f"
+      },
+      "unreadSources": [
+        "VCRO articles referred to in art. 13, 1°, b), 9) (not read, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "af72d8adcb9762732e5cf11ab202edf01681abe6afcead4b4f87a28715c61452",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Urban-planning permit applications for building works in Flanders are routinely filed for construction projects, and whether the simplified procedure applies sets the procedure and its decision period.",
+        "blind": false
+      },
+      "notes": "Verified art. 13 (only version 1406271, no future version in the archive), art. 11 (1406270), art. 14 condition 2° and art. 17, §§ 2-4, of the decree of 25 April 2014 (version 1382418; the future version 1513336 concerns competent authorities). Thresholds, alternatives a)/b), industrial-area limitation and exclusions match the text. No duplicate found."
+    },
+    {
+      "propositionId": "lk-6645c996-0e5a-4644-8094-ac2d6e36945d",
+      "inputSha256": "a7a67da3a551c13cd71dcb63e3a16b6edeb60f365e037f5701f917bbf87a0a02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-15669fa538a338555791d202",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d6a793a0a30eb1b8fd9f09b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3969f3eee05d7e7949b87027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a7a67da3a551c13cd71dcb63e3a16b6edeb60f365e037f5701f917bbf87a0a02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies acting as applicants for environmental permits in Flanders must plan around the thirty-day public inquiry and its site poster.",
+        "blind": false
+      },
+      "notes": "Verified art. 16 (version 1283631, no later version in the archive) and checked arts. 15, 17 and 24 (versions from 1 December 2025): art. 17 adds website notices by other municipalities for unapproved OVR alternatives, which is a separate rule, not a derogation from art. 16. No duplicate found (art. 20 and art. 23 are separate records)."
+    },
+    {
+      "propositionId": "lk-78d679ee-5d26-4dcc-a22a-b043401cb703",
+      "inputSha256": "e25d541e624cc41c07f140fba90e2aa7dff176c0b8085441db9b48a2799745ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b033d1d21b53676655cc739a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66cd6e0167741ef6015116b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e39d50677352962150c226ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8349a9db556a545c61a388ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5701eba84a2f7c2c8cbd1188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-432c1e8ea46fc1ea03c6928a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-210d1e485da16de9934cc604",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e3c6766e6d8eddb339fbed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaaf6ce63de61d159d3d2665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2f9df86f592152890c7f7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd9b40a36d01bb02e624818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3f44cc1262a6736cc25673b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc73f0c32978fcf91bbbb400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a1942f94bed31313618495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-825fd0b2601c75e4fd8f2f5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6677041dea1428e79672609",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-16f9c461-c017-4f9c-95de-f48eee389a6e": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78"
+      },
+      "attestation": {
+        "propositionSha256": "e25d541e624cc41c07f140fba90e2aa7dff176c0b8085441db9b48a2799745ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company taking over a site or business with a classified installation (e.g. a depot or workshop) must notify the permit transfer in Flanders.",
+        "blind": false
+      },
+      "notes": "Verified art. 97, § 1 (version 1406298), arts. 98, 152, 153 and 153/1, and art. 79 of the decree of 25 April 2014 (version from 20 August 2026 and the future placeholder). Form text is labelled as form text. The target lk-16f9c461 states art. 79 itself, so no duplicate."
+    },
+    {
+      "propositionId": "lk-8dbbfd3e-71cb-4330-a390-60f34ddc052d",
+      "inputSha256": "993e8f8ba090aecbe2c24770086f225218bee995202cd191f455e78a5f7c67d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 48, § 1, 3°/1, requires the installation number and, where applicable, the operator's enterprise number only 'met betrekking tot de ingedeelde inrichting of activiteit'; the title's parenthesis attaches them to every applicant's name and address without that qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write 'and, for a classified installation or activity, its installation number and where applicable the operator's enterprise number'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05ade4ed7b0d7b82fbaef4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4438a8473343096bd3cbd7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a11852eb9cc7740cdedcb95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5895503adb930932c41a466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ae9971ef48fb225f0c9888",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 99 to 103 of the decree of 25 April 2014 (not read for this record, as it states)"
+      ],
+      "attestation": {
+        "propositionSha256": "993e8f8ba090aecbe2c24770086f225218bee995202cd191f455e78a5f7c67d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies receive environmental permit decisions for their projects and need to know what the decision must state, including lapse references and conditions.",
+        "blind": false
+      },
+      "notes": "Verified art. 48 (version 1533856, no later version in the archive) and art. 49 (BKG installations). All listed items match §§ 1-2. No duplicate found."
+    },
+    {
+      "propositionId": "lk-9a679cc0-65bd-4581-98f5-96e2351f7695",
+      "inputSha256": "9e7c1dff3ff8e04ae3ab2d9a26cfb22a4f5960665646d815317d75e536b16f7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Immovable Heritage Decree art. 5.4.3, third paragraph (version 1349467, from 1 April 2019; in the bundle as context passage p-c346ea6f00868d0223edb87c), states the applicant's own duty: where a notified archaeology note was added, the applicant delivers the acknowledged note to the permit authority before the expiry of the periods of arts. 32, §§ 1-3, 46, § 1, and 66, §§ 1-2/1 and 3. The record names the applicant only through art. 5.4.4, third paragraph; no active record states art. 5.4.3, third paragraph.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 5.4.3, third paragraph, as evidence for who delivers the acknowledged note and by when, or create a separate record for that applicant duty and link it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9856e452169670efc4733eea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72c994614513dcb9b281b3f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76e4c6d4c5ae51654ebc23b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9c0d4eed013ddfb5ec081b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a77a479231826045aa2c6cc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e48f4ba13b6778a0ebb9ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c370962acb60aab9b1f43be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa12f6fa730a830228e15f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d6194507b1bd2ca50552488",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0046b67956f7b92789e26e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dd1060a16d434ee26a4d8d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c200269f70319e1d1e85938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1588154ee4060d3068365af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3188a82876cc4636881d9417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9274dbbcf961708418b994e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ed72058c13c007c47c4b1c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2390d1505751b65120a93aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa6f21db0e855a01bb7fcdb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f77dcbe07519063462cf1d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c346ea6f00868d0223edb87c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-807c5b5f940d34543805490c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78768a8689465dd99a200a69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Immovable Heritage Decree arts. 5.4.1 and 5.4.2 thresholds (not read for this record; stated in other records)"
+      ],
+      "attestation": {
+        "propositionSha256": "9e7c1dff3ff8e04ae3ab2d9a26cfb22a4f5960665646d815317d75e536b16f7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction projects in Flanders involving ground works often need an archaeology note, and a missing acknowledged note forces refusal of the permit.",
+        "blind": false
+      },
+      "notes": "Verified arts. 32, 46 and 66 (versions from 23 February 2024 and the 3000-01-01 placeholders) and Immovable Heritage Decree arts. 5.4.3 and 5.4.4 (current and placeholder versions). Rule, actor and timing are correct; one rule applied in three procedures, so atomic. No duplicate found."
+    },
+    {
+      "propositionId": "lk-9a75d1f6-4fa2-49d1-b5ff-1a7ad16ab321",
+      "inputSha256": "d74cfd37e4bf15b4e81782efa1d6294301738a5b92aa466345044199a6120084",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c6f958634064c866f7ee5033",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18764b6c74793145d89df5de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c67ca6956ccf0d47ef6f4fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56635c8b4898ed410d004b82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a19a08ff843ac755c309566",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 classification list, rubrics 3.8, 53 and 55 (not read, as the record states)",
+        "Permit-application form routing table for addenda R53B/R55 (not read, as the record states)"
+      ],
+      "attestation": {
+        "propositionSha256": "d74cfd37e4bf15b4e81782efa1d6294301738a5b92aa466345044199a6120084",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building-pit dewatering and boreholes are common on Flemish construction sites, and a class 3 dewatering notification uses form OV-07 with addendum R53B.",
+        "blind": true
+      },
+      "notes": "Verified the OV-07 point 3.5 routing table (version 1534556) and addendum R53B instructions for questions 1 and 3 (version 1552759) in the archived consolidation; the record labels the text as form text and limits itself to routing. lk-3459d0d1 and other R53B records state different parts of the addendum, so no duplicate."
+    },
+    {
+      "propositionId": "lk-d00297ce-8b00-49bd-b636-0989a40a2161",
+      "inputSha256": "76e500aac517dfe7dc1b67f19509958e9b64cec04032c59c374b9aa3858b1f45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 111, first paragraph, reads 'meldingsplichtig zijn of niet verboden zijn' (or); the title renders this as 'subject to notification and not prohibited', while the condition correctly keeps 'or'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the title, write 'checks whether notified acts or an operation are subject to notification or are not prohibited'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91bef2037fdc781c4c7f8a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaf7a43a8c67347255d1795a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6013a581d810fb30d3308212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46771a9dc3f2b05ce4723aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486431e605800772d58b67e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61b929ef99b3b85b3066adb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fee2248ac7d0e19526ef05a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1540ffdd-bf51-4d78-8f1a-af465ebbf1c7": "26686aadb2663bf7e931e81725af4bc5585df2a9b75e9e21321df5c3eb710c61",
+        "lk-90cdd325-093e-4b7a-8cfa-1b8933cbe28c": "d15ed66d63c9bf7ea6e93cdf5323278487a9d8334ef2aec0812860506b1414b1"
+      },
+      "attestation": {
+        "propositionSha256": "76e500aac517dfe7dc1b67f19509958e9b64cec04032c59c374b9aa3858b1f45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies in Flanders notify certain works and classified activities (e.g. class 3 site installations or dewatering) and may start only after acknowledgement or the deemed acknowledgement.",
+        "blind": false
+      },
+      "notes": "Verified arts. 110, 111 and 112 (current versions and the 3000-01-01 placeholders for arts. 110 and 111). Periods, start day, deemed acknowledgement, start of execution and the art. 110 derogation match the text. Dependency targets lk-90cdd325 and lk-1540ffdd read and digests bound. No duplicate found."
+    },
+    {
+      "propositionId": "lk-f25f2a8b-9b57-4754-989c-35c95b09a9ad",
+      "inputSha256": "27927879b39ac371d271b06b6ca0889bd6f5f50f792ab43502305e1723af6fa4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-988dc4c72408495f3856d134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e94f33cee78e11eff55837ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09737c60d8985ff9d9cdce5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b61ad2b39abea164f53e6f87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07e8b00b06f43ccf494c63df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d23a5c972c481915d0e78b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "27927879b39ac371d271b06b6ca0889bd6f5f50f792ab43502305e1723af6fa4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding or relying on a Flemish environmental permit cannot execute it while an administrative appeal suspends it.",
+        "blind": false
+      },
+      "notes": "Verified art. 55 (version 1254580 and placeholder 1513497) and art. 69 (version 1254595 and placeholder). The suspensive effect, its end and the three non-suspensive cases match; the prohibition framing is stated as a consequence, not text. No duplicate found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "notes": "Final review of nine changed revisions against the archived Codex Vlaanderen consolidations at the base commit; all PASS, four MINOR findings. Members in knownReviewExposure attested blind false."
+}
