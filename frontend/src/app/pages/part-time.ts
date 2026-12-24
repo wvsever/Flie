@@ -362,6 +362,12 @@ const CONDITIONS = ['times', 'moment', 'consult', 'kept', 'union'] as const;
                 <a routerLink="/settings">{{ i18n.t('partTime.keepLink') }}</a>
               </p>
             }
+            @if (planYears() !== null && !plansLongEnough()) {
+              <p class="notice small" role="note" data-plan-retention>
+                {{ i18n.t('partTime.keepPlans', { years: planYears() ?? 0 }) }}
+                <a routerLink="/settings">{{ i18n.t('partTime.keepLink') }}</a>
+              </p>
+            }
             <button type="button" class="btn btn-secondary" (click)="print('blank')">
               {{ i18n.t('partTime.printBlank') }}
             </button>
@@ -489,6 +495,8 @@ export class PartTimePage implements OnInit, OnDestroy {
   protected readonly to = signal('');
   /** Undefined until read; null when the company keeps time records without an end. */
   protected readonly years = signal<number | null | undefined>(undefined);
+  /** Null while unread, or when the company keeps old plans without an end. */
+  protected readonly planYears = signal<number | null>(null);
   protected readonly printing = signal<Print | null>(null);
 
   protected readonly engagementId = signal('');
@@ -540,6 +548,7 @@ export class PartTimePage implements OnInit, OnDestroy {
     const answer = this.data()?.appNotice ?? 'unknown';
     return `partTime.app.${answer}`;
   });
+  protected readonly plansLongEnough = computed(() => keepsLongEnough(this.planYears()));
   protected readonly longEnough = computed(() => keepsLongEnough(this.years() ?? null));
 
   ngOnInit(): void {
@@ -549,9 +558,10 @@ export class PartTimePage implements OnInit, OnDestroy {
     this.to.set(shiftDays(mondayOf(today), 13));
     void this.load();
     void this.api
-      .get<{ timeRecordYears: number | null }>('/retention-policy')
-      .then(({ timeRecordYears }) => {
+      .get<{ timeRecordYears: number | null; planYears: number | null }>('/retention-policy')
+      .then(({ timeRecordYears, planYears }) => {
         this.years.set(timeRecordYears);
+        this.planYears.set(planYears);
       })
       .catch(() => undefined);
   }

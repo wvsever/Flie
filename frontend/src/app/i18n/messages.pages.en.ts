@@ -1866,11 +1866,13 @@ export const pagesEn = {
   'vehicleLetters.why.wallonia':
     'Name the driver, or the person responsible for the vehicle, within 15 days of receiving the letter (Walloon decree of 4 April 2019, art. 38).',
   'vehicleLetters.why.flemish-zone':
-    'Pay or send a written defence within 30 days of the notification; a company names the driver (Flemish decree of 27 November 2015, arts. 8/1 and 10).',
+    'Pay or send a written defence within 30 days of the notification; a company names the driver (Flemish decree of 27 November 2015, arts. 8/1 and 10). Send the defence by registered letter or hand it over against a receipt: an ordinary letter is not enough (art. 10, § 3).',
   'vehicleLetters.why.brussels-zone':
-    'Object in writing, with reasons, within 30 days from the seventh day after sending (Brussels Code of 2 May 2013, art. 3.2.23). Flie counts the seventh day itself, which is the safe reading.',
+    'Object in writing, with reasons, within 30 days from the seventh day after sending (Brussels Code of 2 May 2013, art. 3.2.23). Flie counts the seventh day itself, which is the safe reading. A company that contests must name the driver, or the person responsible for the vehicle if it does not know (art. 3.2.18, § 3). An unpaid fine rises by 20% plus interest, and the plate holder then stays liable too (arts. 3.2.18 and 3.2.22).',
   'vehicleLetters.why.flemish-municipal':
-    'Pay or send a written defence within 30 days of the notification (Road Traffic Act, art. 29quater). This fine is for a natural person, so a company normally gets a request to name the driver first.',
+    'Pay or send a written defence within 30 days of the notification (Road Traffic Act, art. 29quater).',
+  'vehicleLetters.why.flemish-municipal-company':
+    'A company gets the question who drove: name the driver, or the person responsible for the vehicle, within 15 days counted from the day the letter was sent (Road Traffic Act, art. 67ter). Answer a day earlier to be safe. The fine itself goes to that person, who has 30 days from the notification (art. 29quater).',
   'vehicleLetters.why.municipal-parking':
     'Pay or send a written defence within 30 days of the notification. We read this in a judgment and in one municipality’s rules, not in the Act of 24 June 2013 itself. Follow the letter if it says otherwise.',
   'vehicleLetters.why.parking-charge':
@@ -1883,7 +1885,9 @@ export const pagesEn = {
     'Fill in the day you received the letter to see the last day.',
   'vehicleLetters.missing.notifiedOn': 'Fill in the day of the notification to see the last day.',
   'vehicleLetters.lessor':
-    'The leasing company gets the first letter. For a letter it passed on, use the day the original was sent. If a usual driver is registered for the vehicle, that person answers instead.',
+    'The leasing company gets the first letter. For a letter it passed on, use the day the original was sent.',
+  'vehicleLetters.usualDriver':
+    'If a usual driver is registered for the vehicle in the Crossroads Bank for Vehicles, that person answers instead (Road Traffic Act, art. 67ter).',
   'vehicleLetters.zoneLink': 'Vehicle facts and day passes for low-emission zones',
   'vehicleLetters.justonweb':
     'Naming the driver online: go to justonweb.be/fines, sign in for the company with eID or itsme, enter the reference of the letter and name the driver. Do it for every fine, also a paid one. The driver then gets a separate letter.',
@@ -2611,7 +2615,7 @@ export const pagesEn = {
   'settings.recordUnsetHint':
     'Apart from expense receipts and a site coordinator’s link to a person, nothing is deleted until you choose a period. Choose each from your legal duties and your own needs; records are deleted each night once their whole period has passed.',
   'settings.recordHint':
-    'Approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted. Choose this from your legal duty to keep working-time records.',
+    'Approved weeks that ended more than this long ago are deleted with their corrections and approvals. A week that is not approved is never deleted. Choose this from your legal duty to keep working-time records. Social documents are kept five years (royal decree of 8 August 1980, art. 25), and part-time deviations five years and up to four months (Act of 22 December 1989, art. 167): six years covers both. Ask your social secretariat which records count.',
   'settings.planYears': 'Keep past plans for',
   'settings.planHint':
     'Shifts and absences dated longer ago, and older published schedules. The two newest schedules are always kept.',
@@ -2620,7 +2624,7 @@ export const pagesEn = {
     'Accepted work orders last changed longer ago, with their photos and history. Open work is never deleted.',
   'settings.endedRecordYears': 'Keep ended assignments, archived sites and former workers for',
   'settings.endedRecordHint':
-    'Counted from when an engagement or assignment ended, a site or project was archived, or a worker without a login or a customer was deactivated. Each goes only once no kept hours, plan or work order refers to it. Customer visits go with their archived site.',
+    'Counted from when an engagement or assignment ended, a site or project was archived, or a worker without a login or a customer was deactivated. Each goes only once no kept hours, plan or work order refers to it. Customer visits go with their archived site. If workers were trained for dangerous goods on the road, keep that training history at least five years (royal decree of 28 June 2009, art. 16).',
   'settings.auditYears': 'Keep audit history for',
   'settings.auditHint':
     'Older sign-ins, and history about records that no longer exist. History about records that are still kept stays.',
@@ -5064,7 +5068,7 @@ export const pagesEn = {
     'As the authorisation states it. Flie works out no validity from the category: type the end date printed on the authorisation.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
-    'In Wallonia the authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one (Walloon decree of 4 April 2019, art. 8, § 2). Flie does not check this. Not checked by a specialist.',
+    'The authorisation and any annexes must be on board the exceptional vehicle, or in the traffic coordinator’s escort vehicle when there is one. In Flanders it must be the original (royal decree of 2 June 2010, art. 36); in Wallonia the decree of 4 April 2019 applies (art. 8, § 2). For Brussels, ask the authority that gave the authorisation. Flie does not check this. Not checked by a specialist.',
   'vehiclePapers.regionalPages': 'The regions’ official pages on this paper:',
   'vehiclePapers.item': '{name}, until {date}',
   'vehiclePapers.itemRef': '{name} {reference}, until {date}',
@@ -8453,6 +8457,8 @@ export const pagesEn = {
     'No keeping period is set for time records in Flie. Set at least six years to stay above what the law asks.',
   'partTime.keepShort':
     'Flie deletes time records after {years} years. Set at least six years to stay above what the law asks.',
+  'partTime.keepPlans':
+    'Flie deletes old plans after {years} years, and then it can no longer show the deviations from them. Set at least six years for plans too, or print the file in time.',
   'partTime.keepLink': 'Open Settings',
   'partTime.printBlank': 'Print an empty control form',
   'partTime.source':

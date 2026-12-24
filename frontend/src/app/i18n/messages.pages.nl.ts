@@ -1900,11 +1900,13 @@ export const pagesNl: PageMessages = {
   'vehicleLetters.why.wallonia':
     'Noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen na ontvangst van de brief (Waals decreet van 4 april 2019, art. 38).',
   'vehicleLetters.why.flemish-zone':
-    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving; een bedrijf noemt de bestuurder (Vlaams decreet van 27 november 2015, art. 8/1 en 10).',
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving; een bedrijf noemt de bestuurder (Vlaams decreet van 27 november 2015, art. 8/1 en 10). Verstuur het verweer aangetekend of geef het af tegen ontvangstbewijs: een gewone brief volstaat niet (art. 10, § 3).',
   'vehicleLetters.why.brussels-zone':
-    'Dien een gemotiveerd schriftelijk bezwaar in binnen 30 dagen vanaf de zevende dag na de verzending (Brussels Wetboek van 2 mei 2013, art. 3.2.23). Flie telt de zevende dag zelf mee: dat is de veilige lezing.',
+    'Dien een gemotiveerd schriftelijk bezwaar in binnen 30 dagen vanaf de zevende dag na de verzending (Brussels Wetboek van 2 mei 2013, art. 3.2.23). Flie telt de zevende dag zelf mee: dat is de veilige lezing. Een bedrijf dat betwist, moet de bestuurder noemen, of de verantwoordelijke voor het voertuig als het die niet kent (art. 3.2.18, § 3). Een onbetaalde boete stijgt met 20 % plus interest, en de houder van de nummerplaat blijft dan mee aansprakelijk (art. 3.2.18 en 3.2.22).',
   'vehicleLetters.why.flemish-municipal':
-    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving (Wegverkeerswet, art. 29quater). Deze boete is voor een natuurlijke persoon: een bedrijf krijgt normaal eerst de vraag wie reed.',
+    'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving (Wegverkeerswet, art. 29quater).',
+  'vehicleLetters.why.flemish-municipal-company':
+    'Een bedrijf krijgt de vraag wie reed: noem de bestuurder, of de persoon die verantwoordelijk is voor het voertuig, binnen 15 dagen vanaf de dag van verzending (Wegverkeerswet, art. 67ter). Antwoord voor de zekerheid een dag vroeger. De boete zelf gaat naar die persoon, die 30 dagen heeft na de kennisgeving (art. 29quater).',
   'vehicleLetters.why.municipal-parking':
     'Betaal of stuur een schriftelijk verweer binnen 30 dagen na de kennisgeving. We lazen dit in een arrest en in de regels van één gemeente, niet in de wet van 24 juni 2013 zelf. Volg de brief als die iets anders zegt.',
   'vehicleLetters.why.parking-charge':
@@ -1919,7 +1921,9 @@ export const pagesNl: PageMessages = {
   'vehicleLetters.missing.notifiedOn':
     'Vul de dag van de kennisgeving in om de laatste dag te zien.',
   'vehicleLetters.lessor':
-    'De leasingmaatschappij krijgt de eerste brief. Neem voor een doorgestuurde brief de dag waarop het origineel verstuurd werd. Is er een gebruikelijke bestuurder geregistreerd voor het voertuig, dan antwoordt die persoon.',
+    'De leasingmaatschappij krijgt de eerste brief. Neem voor een doorgestuurde brief de dag waarop het origineel verstuurd werd.',
+  'vehicleLetters.usualDriver':
+    'Is er een gebruikelijke bestuurder geregistreerd voor het voertuig in de Kruispuntbank van de voertuigen, dan antwoordt die persoon (Wegverkeerswet, art. 67ter).',
   'vehicleLetters.zoneLink': 'Voertuiggegevens en dagpassen voor lage-emissiezones',
   'vehicleLetters.justonweb':
     'De bestuurder online noemen: ga naar justonweb.be/fines, meld u aan voor het bedrijf met eID of itsme, vul de referentie van de brief in en noem de bestuurder. Doe dat voor elke boete, ook een betaalde. De bestuurder krijgt dan een aparte brief.',
@@ -2660,7 +2664,7 @@ export const pagesNl: PageMessages = {
   'settings.recordUnsetHint':
     'Behalve onkostenbonnen en de koppeling van een werfcoördinator aan een persoon wordt er niets verwijderd tot je een termijn kiest. Kies elke termijn op basis van je wettelijke plichten en eigen noden; gegevens worden elke nacht verwijderd zodra hun hele termijn voorbij is.',
   'settings.recordHint':
-    'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren.',
+    'Goedgekeurde weken die langer geleden eindigden, worden verwijderd met hun correcties en goedkeuringen. Een week die niet is goedgekeurd, wordt nooit verwijderd. Kies dit op basis van je wettelijke plicht om arbeidstijd te bewaren. Sociale documenten bewaar je vijf jaar (koninklijk besluit van 8 augustus 1980, art. 25), afwijkingen van deeltijdse roosters vijf jaar en tot vier maanden (wet van 22 december 1989, art. 167): zes jaar dekt beide. Vraag je sociaal secretariaat welke gegevens meetellen.',
   'settings.planYears': 'Vroegere planning bewaren',
   'settings.planHint':
     'Diensten en afwezigheden van langer geleden, en oudere gepubliceerde planningen. De twee nieuwste planningen blijven altijd bewaard.',
@@ -2670,7 +2674,7 @@ export const pagesNl: PageMessages = {
   'settings.endedRecordYears':
     'Beëindigde toewijzingen, gearchiveerde werven en vroegere werkers bewaren',
   'settings.endedRecordHint':
-    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding of een klant. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen. Klantbezoeken verdwijnen met hun gearchiveerde werf.',
+    'Gerekend vanaf het einde van een tewerkstelling of toewijzing, het archiveren van een werf of project, of het deactiveren van een werker zonder aanmelding of een klant. Elk verdwijnt pas als geen bewaarde uren, planning of werkopdracht er nog naar verwijzen. Klantbezoeken verdwijnen met hun gearchiveerde werf. Zijn er werkers opgeleid voor gevaarlijke goederen op de weg, bewaar die opleidingsgeschiedenis dan minstens vijf jaar (koninklijk besluit van 28 juni 2009, art. 16).',
   'settings.auditYears': 'Auditgeschiedenis bewaren',
   'settings.auditHint':
     'Oudere aanmeldingen en geschiedenis over gegevens die niet meer bestaan. Geschiedenis over gegevens die nog bewaard worden, blijft.',
@@ -5152,7 +5156,7 @@ export const pagesNl: PageMessages = {
     'Zoals de vergunning ze vermeldt. Flie leidt uit de categorie geen geldigheid af: typ de einddatum die op de vergunning staat.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
-    'In Wallonië moeten de vergunning en de eventuele bijlagen aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is (Waals decreet van 4 april 2019, art. 8, § 2). Flie controleert dit niet. Niet nagekeken door een specialist.',
+    'De vergunning en de eventuele bijlagen moeten aan boord van het uitzonderlijke voertuig zijn, of in het begeleidende voertuig van de verkeerscoördinator als die er is. In Vlaanderen moet het de originele zijn (koninklijk besluit van 2 juni 2010, art. 36); in Wallonië geldt het decreet van 4 april 2019 (art. 8, § 2). Vraag het voor Brussel aan de overheid die de vergunning gaf. Flie controleert dit niet. Niet nagekeken door een specialist.',
   'vehiclePapers.regionalPages': 'Officiële pagina’s van de gewesten over dit document:',
   'vehiclePapers.item': '{name}, tot {date}',
   'vehiclePapers.itemRef': '{name} {reference}, tot {date}',
@@ -8597,6 +8601,8 @@ export const pagesNl: PageMessages = {
     'Voor tijdregistraties is in Flie geen bewaartermijn ingesteld. Stel minstens zes jaar in om boven de wettelijke termijn te blijven.',
   'partTime.keepShort':
     'Flie verwijdert tijdregistraties na {years} jaar. Stel minstens zes jaar in om boven de wettelijke termijn te blijven.',
+  'partTime.keepPlans':
+    'Flie verwijdert oude planningen na {years} jaar en kan de afwijkingen ervan dan niet meer tonen. Stel ook voor planningen minstens zes jaar in, of druk het dossier op tijd af.',
   'partTime.keepLink': 'Open Instellingen',
   'partTime.printBlank': 'Druk een leeg controledocument af',
   'partTime.source':

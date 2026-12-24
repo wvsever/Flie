@@ -1920,11 +1920,13 @@ export const pagesFr: PageMessages = {
   'vehicleLetters.why.wallonia':
     'Désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours de la réception de la lettre (décret wallon du 4 avril 2019, art. 38).',
   'vehicleLetters.why.flemish-zone':
-    'Payez ou envoyez une défense écrite dans les 30 jours de la notification ; une entreprise désigne le conducteur (décret flamand du 27 novembre 2015, art. 8/1 et 10).',
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification ; une entreprise désigne le conducteur (décret flamand du 27 novembre 2015, art. 8/1 et 10). Envoyez la défense par recommandé ou remettez-la contre récépissé : une lettre ordinaire ne suffit pas (art. 10, § 3).',
   'vehicleLetters.why.brussels-zone':
-    'Introduisez une réclamation écrite et motivée dans les 30 jours à compter du septième jour après l’envoi (Code bruxellois du 2 mai 2013, art. 3.2.23). Flie compte le septième jour lui-même : c’est la lecture prudente.',
+    'Introduisez une réclamation écrite et motivée dans les 30 jours à compter du septième jour après l’envoi (Code bruxellois du 2 mai 2013, art. 3.2.23). Flie compte le septième jour lui-même : c’est la lecture prudente. Une entreprise qui conteste doit désigner le conducteur, ou la personne responsable du véhicule si elle ne le connaît pas (art. 3.2.18, § 3). Une amende impayée augmente de 20 % plus intérêts, et le titulaire de la plaque reste alors aussi redevable (art. 3.2.18 et 3.2.22).',
   'vehicleLetters.why.flemish-municipal':
-    'Payez ou envoyez une défense écrite dans les 30 jours de la notification (loi sur la circulation routière, art. 29quater). Cette amende vise une personne physique : une entreprise reçoit normalement d’abord la demande de désigner le conducteur.',
+    'Payez ou envoyez une défense écrite dans les 30 jours de la notification (loi sur la circulation routière, art. 29quater).',
+  'vehicleLetters.why.flemish-municipal-company':
+    'Une entreprise reçoit la question de savoir qui conduisait : désignez le conducteur, ou la personne responsable du véhicule, dans les 15 jours à compter de l’envoi de la lettre (loi sur la circulation routière, art. 67ter). Répondez un jour plus tôt par sécurité. L’amende elle-même va à cette personne, qui a 30 jours à partir de la notification (art. 29quater).',
   'vehicleLetters.why.municipal-parking':
     'Payez ou envoyez une défense écrite dans les 30 jours de la notification. Nous l’avons lu dans un arrêt et dans le règlement d’une commune, pas dans la loi du 24 juin 2013 elle-même. Suivez la lettre si elle dit autre chose.',
   'vehicleLetters.why.parking-charge':
@@ -1939,7 +1941,9 @@ export const pagesFr: PageMessages = {
   'vehicleLetters.missing.notifiedOn':
     'Indiquez le jour de la notification pour voir le dernier jour.',
   'vehicleLetters.lessor':
-    'La société de leasing reçoit la première lettre. Pour une lettre transmise, prenez le jour d’envoi de l’original. Si un conducteur habituel est enregistré pour le véhicule, c’est lui qui répond.',
+    'La société de leasing reçoit la première lettre. Pour une lettre transmise, prenez le jour d’envoi de l’original.',
+  'vehicleLetters.usualDriver':
+    'Si un conducteur habituel est enregistré pour le véhicule dans la Banque-Carrefour des véhicules, c’est lui qui répond (loi sur la circulation routière, art. 67ter).',
   'vehicleLetters.zoneLink':
     'Données du véhicule et pass d’un jour pour les zones de basses émissions',
   'vehicleLetters.justonweb':
@@ -2687,7 +2691,7 @@ export const pagesFr: PageMessages = {
   'settings.recordUnsetHint':
     "Hormis les notes de frais et le lien du coordinateur d'un chantier vers une personne, rien n'est supprimé tant que vous n'avez pas choisi de durée. Choisissez chacune selon vos obligations légales et vos besoins ; les données sont supprimées chaque nuit dès que toute leur durée est écoulée.",
   'settings.recordHint':
-    "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail.",
+    "Les semaines approuvées terminées depuis plus longtemps sont supprimées avec leurs corrections et approbations. Une semaine non approuvée n'est jamais supprimée. Choisissez cette durée selon votre obligation légale de conserver le temps de travail. Les documents sociaux se conservent cinq ans (arrêté royal du 8 août 1980, art. 25), les écarts des horaires à temps partiel cinq ans et jusqu’à quatre mois (loi du 22 décembre 1989, art. 167) : six ans couvrent les deux. Demandez à votre secrétariat social quelles données comptent.",
   'settings.planYears': 'Conserver les plannings passés',
   'settings.planHint':
     'Services et absences plus anciens, et plannings publiés plus anciens. Les deux plannings les plus récents sont toujours conservés.',
@@ -2697,7 +2701,7 @@ export const pagesFr: PageMessages = {
   'settings.endedRecordYears':
     'Conserver les affectations terminées, chantiers archivés et anciens travailleurs',
   'settings.endedRecordHint':
-    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion ou d’un client. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence. Les passages chez le client partent avec leur chantier archivé.',
+    'Compté depuis la fin d’un engagement ou d’une affectation, l’archivage d’un chantier ou d’un projet, ou la désactivation d’un travailleur sans connexion ou d’un client. Chacun n’est supprimé que lorsque plus aucune heure, planification ou ordre de travail conservé n’y fait référence. Les passages chez le client partent avec leur chantier archivé. Si des travailleurs ont été formés pour les marchandises dangereuses sur la route, conservez cet historique de formation au moins cinq ans (arrêté royal du 28 juin 2009, art. 16).',
   'settings.auditYears': "Conserver l'historique d'audit",
   'settings.auditHint':
     "Connexions plus anciennes et historique de données qui n'existent plus. L'historique des données encore conservées reste.",
@@ -5198,7 +5202,7 @@ export const pagesFr: PageMessages = {
     'Telle que l’autorisation l’indique. Flie ne déduit aucune validité de la catégorie : saisissez la date de fin imprimée sur l’autorisation.',
   // The Walloon on-board line (ADR 0049 amendment of 7 December 2026).
   'vehiclePapers.onBoardHint':
-    'En Wallonie, l’autorisation et ses annexes éventuelles sont conservées à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un (décret wallon du 4 avril 2019, art. 8, § 2). Flie ne le vérifie pas. Non vérifié par un spécialiste.',
+    'L’autorisation et ses annexes éventuelles doivent être à bord du véhicule exceptionnel, ou à bord du véhicule accompagnateur du coordinateur de la circulation s’il y en a un. En Flandre, ce doit être l’original (arrêté royal du 2 juin 2010, art. 36) ; en Wallonie, le décret du 4 avril 2019 s’applique (art. 8, § 2). Pour Bruxelles, demandez à l’autorité qui a délivré l’autorisation. Flie ne le vérifie pas. Non vérifié par un spécialiste.',
   'vehiclePapers.regionalPages': 'Pages officielles des Régions sur ce document :',
   'vehiclePapers.item': '{name}, jusqu’au {date}',
   'vehiclePapers.itemRef': '{name} {reference}, jusqu’au {date}',
@@ -8682,6 +8686,8 @@ export const pagesFr: PageMessages = {
     'Aucune durée de conservation n’est fixée pour les heures dans Flie. Fixez au moins six ans pour dépasser la durée légale.',
   'partTime.keepShort':
     'Flie supprime les heures après {years} ans. Fixez au moins six ans pour dépasser la durée légale.',
+  'partTime.keepPlans':
+    'Flie supprime les anciens plannings après {years} ans et ne peut alors plus montrer les écarts. Fixez aussi au moins six ans pour les plannings, ou imprimez le dossier à temps.',
   'partTime.keepLink': 'Ouvrir Paramètres',
   'partTime.printBlank': 'Imprimer un document de contrôle vierge',
   'partTime.source':
