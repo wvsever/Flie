@@ -1,0 +1,434 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8b9b85c8578b877be85a27a7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "36b21772d12eaa3366cce7544989ebccf3afe7d4",
+  "startedAt": "2026-12-24T15:10:19Z",
+  "completedAt": "2026-12-24T15:14:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "road-works-signalling-ministerial-decree-1999",
+      "sourceSha256": "3647b4b08a1b6cc422d790a02ef18998294a70a1b9cab656bfe6cfa687dfe78c"
+    },
+    {
+      "sourceId": "gazette-1999-05-21-works-signalling-annexes",
+      "sourceSha256": "eaaf5ffff2eb3e0864d2acf80ec4080957dd1f973c9d9ec72ef97cf39b12cbac"
+    },
+    {
+      "sourceId": "road-code-1975",
+      "sourceSha256": "3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d"
+    },
+    {
+      "sourceId": "walloon-worksite-signalling-decree-2020",
+      "sourceSha256": "7ea9704f392d8a1f4e7cbe8f5e8c17f7df0a484ce3e017d182fdc82a2040ae71"
+    },
+    {
+      "sourceId": "flemish-traffic-regulation-government-decree-2024-07-19",
+      "sourceSha256": "2edd9dd46aead4554b0f15c27fc7eef13d36b2964ca2d4d0b869e63164403d45"
+    },
+    {
+      "sourceId": "brussels-public-road-code-2024",
+      "sourceSha256": "064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7"
+    }
+  ],
+  "assigned": [
+    "lk-645ec2d9-fde0-45a9-9c5f-f007107a0af3",
+    "lk-8d2cff6c-b322-4317-a016-32592ce4700f",
+    "lk-d22dd017-de8a-4e51-ab53-33ee3842a95f",
+    "lk-ed05f988-6610-4600-a177-0b3589728e80",
+    "lk-f2c2d730-422b-4198-b29c-6b09e32a826c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-645ec2d9-fde0-45a9-9c5f-f007107a0af3",
+      "inputSha256": "80e2a380b59c4575e4522b38d04ffbf31920dbf724c34baacdbf83012e1f1a09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "Art. 3.1.2 d) also requires the C3 sign's lower edge to be at least 1.50 m above the ground (as for C1 in c)); the condition states the C3 sign and the amber light but omits that height.",
+          "evidenceIds": ["e25", "e26"],
+          "proposedCorrection": "Add 'whose lower edge is at least 1.50 m above the ground' to the C3 condition.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5f38303d781b1e33c4870de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-799b0716c296a5594799a738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6de9f5236a44d627fa66a190",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83a9a8b91f280c6dce20e0ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c39dca13f7374ce97830588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb153a2790d0335b2c51943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings defining the panel, beacon, device and barrier types) are images not captured by the text extraction; not read.",
+        "Any repeal or amendment of the ministerial decree of 7 May 1999 for Flanders or Brussels after the Justel update of 11 February 2021 is not archived; force there on the review date not verified beyond the saved texts."
+      ],
+      "attestation": {
+        "propositionSha256": "80e2a380b59c4575e4522b38d04ffbf31920dbf724c34baacdbf83012e1f1a09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the public road (signalling of road works and containers) are routine for Belgian construction contractors; the record is limited to Flanders and Brussels, the decree being repealed for the Walloon Region from 1 March 2021 save the art. 73 transitional rule.",
+        "blind": true
+      },
+      "notes": "Checked every claim against art. 3.1 (3.1.1 a-f, 3.1.2 a-e, 3.1.3, 3.1.4 a) in the Justel Dutch text and the Gazette French/Dutch passages; art. 1.11 category definition, art. 6.2 (category 5 reference), art. 13 (arts. 3-7 enter into force on the first day of the fifth month), art. 12 transitional rule (obsolete) and Walloon decree arts. 72-73 also read. Distances, sign heights, light counts and the C43 exception are correct. The conditional sub-rules (lane reduction, cones, C1, C3, annex 3 alternatives) share the single trigger of strongly hindering category 2 works and the improver's non-split is justified; art. 3.1.4 b is in lk-5f1676d3. No other active record states art. 3.1."
+    },
+    {
+      "propositionId": "lk-8d2cff6c-b322-4317-a016-32592ce4700f",
+      "inputSha256": "ac22ab2b29cd93512c7a32dfb658a1f263ce432698c3aff4dc136ed8671dd293",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3f415516615927788474732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b1dedac0bcd49515cca219d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51edaa91f897d024451bb8b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings defining the panel, beacon, device and barrier types) are images not captured by the text extraction; not read.",
+        "Any repeal or amendment of the ministerial decree of 7 May 1999 for Flanders or Brussels after the Justel update of 11 February 2021 is not archived; force there on the review date not verified beyond the saved texts."
+      ],
+      "attestation": {
+        "propositionSha256": "ac22ab2b29cd93512c7a32dfb658a1f263ce432698c3aff4dc136ed8671dd293",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the public road (signalling of road works and containers) are routine for Belgian construction contractors; the record is limited to Flanders and Brussels, the decree being repealed for the Walloon Region from 1 March 2021 save the art. 73 transitional rule.",
+        "blind": true
+      },
+      "notes": "Checked against art. 1.1, 1.2.1 first paragraph and 1.2.2 of the decree (Justel and Gazette) and Road Code art. 78.1.1; the actor inference from art. 78.1.1 is marked as such; art. 1.2.1 first paragraph correctly framed as a power of the authorising authority. Currency (Walloon repeal by decree of 16 December 2020 art. 72, art. 73 transition; Flemish traffic regulation arts. 55, 61-62 and the 26 June 2026 start-date amendment to 1 June 2027; Brussels code) checked against the saved texts. No duplicate active 1999-decree record found."
+    },
+    {
+      "propositionId": "lk-d22dd017-de8a-4e51-ab53-33ee3842a95f",
+      "inputSha256": "0844d0d8144a16d1fba57cca300bf84138a5b1c1add8823e99c282b52c7d14f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3f415516615927788474732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b1dedac0bcd49515cca219d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51edaa91f897d024451bb8b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f01a8b093aaf17488b7d8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95eacb4181f3c5b0b762b9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce1bf5a282d87e020e7b698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ed813351-ad08-463d-a170-5de3754575eb": "03f9963991034999e0cb1a5f4b0e29bac6a631a6e0f114c5703ee713a31fde59"
+      },
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings defining the panel, beacon, device and barrier types) are images not captured by the text extraction; not read.",
+        "Any repeal or amendment of the ministerial decree of 7 May 1999 for Flanders or Brussels after the Justel update of 11 February 2021 is not archived; force there on the review date not verified beyond the saved texts."
+      ],
+      "attestation": {
+        "propositionSha256": "0844d0d8144a16d1fba57cca300bf84138a5b1c1add8823e99c282b52c7d14f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the public road (signalling of road works and containers) are routine for Belgian construction contractors; the record is limited to Flanders and Brussels, the decree being repealed for the Walloon Region from 1 March 2021 save the art. 73 transitional rule.",
+        "blind": true
+      },
+      "notes": "Checked against art. 1.2.1 second paragraph (FR/NL) and Road Code art. 78.1.1 second paragraph (authorising Minister for motorways or mayor). The DEPENDS_ON target lk-ed813351-ad08-463d-a170-5de3754575eb was read and its current digest bound. Actor inference marked. No duplicate active record for the 1999 decree; the Walloon art. 2 record lk-4e35447f is a different instrument."
+    },
+    {
+      "propositionId": "lk-ed05f988-6610-4600-a177-0b3589728e80",
+      "inputSha256": "7ed0d3c0ecccef00b64e707ce2c4298bd930b8e1f227f457467f9fc1b85ca35c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e0535d7bea36be3f5554f05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b74f3016156e42ccc442db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings defining the panel, beacon, device and barrier types) are images not captured by the text extraction; not read.",
+        "Any repeal or amendment of the ministerial decree of 7 May 1999 for Flanders or Brussels after the Justel update of 11 February 2021 is not archived; force there on the review date not verified beyond the saved texts."
+      ],
+      "attestation": {
+        "propositionSha256": "7ed0d3c0ecccef00b64e707ce2c4298bd930b8e1f227f457467f9fc1b85ca35c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the public road (signalling of road works and containers) are routine for Belgian construction contractors; the record is limited to Flanders and Brussels, the decree being repealed for the Walloon Region from 1 March 2021 save the art. 73 transitional rule.",
+        "blind": true
+      },
+      "notes": "Checked against arts. 8.1-8.6 (Justel and Gazette) and art. 1.3.1 second paragraph (retroreflective stripes). The 8.6 exception is correctly limited to arts. 8.1 to 8.3, leaving the name panel of 8.5 always applicable. Actor inferred and marked. Walloon art. 71 records are a different instrument, not duplicates."
+    },
+    {
+      "propositionId": "lk-f2c2d730-422b-4198-b29c-6b09e32a826c",
+      "inputSha256": "918d402d08eb55778375eb8d71eed1c398e62294656895e938e3712588d76c17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2370dc931f62dac1d304ba39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee49b85d050e6f92a2c3c96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014272819fa285710ce01f69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63e386793d173c824a48ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-892c0176aadac9ec6fd7e0b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 1 to 4 of the ministerial decree of 7 May 1999 (drawings defining the panel, beacon, device and barrier types) are images not captured by the text extraction; not read.",
+        "Any repeal or amendment of the ministerial decree of 7 May 1999 for Flanders or Brussels after the Justel update of 11 February 2021 is not archived; force there on the review date not verified beyond the saved texts."
+      ],
+      "attestation": {
+        "propositionSha256": "918d402d08eb55778375eb8d71eed1c398e62294656895e938e3712588d76c17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on the public road (signalling of road works and containers) are routine for Belgian construction contractors; the record is limited to Flanders and Brussels, the decree being repealed for the Walloon Region from 1 March 2021 save the art. 73 transitional rule.",
+        "blind": false
+      },
+      "notes": "Not blind: the package preparation lists this member under knownReviewExposure. Independently checked art. 1.11 (six categories, highest speed limit), arts. 2.1, 2.2, 3.1, 3.2, 4 and 6 (strongly/hardly hindering split, category 5 by reference) in the Justel text and Gazette passages. Category 5 wording 'between sunrise and nightfall' renders 'aanbreken van de dag'/'lever du jour' (daybreak) acceptably. No duplicate active 1999-decree category record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.4
+    }
+  ],
+  "notes": "Final review of improved and split-successor revisions; sources read locally at the stated base commit (record digests and sources identical to the prepared snapshot fdf9e3f8660f6f86edfd4d01502936e77aa1efbe)."
+}
