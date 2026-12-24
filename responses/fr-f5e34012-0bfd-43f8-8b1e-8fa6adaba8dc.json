@@ -1,0 +1,578 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T19:19:09Z",
+  "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+  "requestCommit": "3727e92f352930ba359f821fb4c04ac2d0197d5f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 144039004,
+   "processPeakRssBytes": 999301120,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 144039108,
+   "waitedChildCpuNanoseconds": 3290000,
+   "waitedChildPeakRssBytes": 999301120
+  },
+  "runAttempt": "1",
+  "runId": "51651211673",
+  "startedAt": "2026-12-24T19:19:09Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-f5e34012-0bfd-43f8-8b1e-8fa6adaba8dc",
+ "requestSha256": "2a0ce3c00c44579d4cab3b2cab59241276c6ce51994265fcd9e2e1ce18bfbc47",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "5856eae47e27627950476b7d3dadf606c71df8cb4343c52099744af7f6e434b9",
+   "digestVersion": "2",
+   "executorCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+   "mainCommit": "cd1e933ff9225575738248fa909cc163b6e20127",
+   "propositionDigests": {
+    "lk-c0ad2a63-0e07-4d10-b514-83e92916007a": "7d5c47bd1716ec8f90ef0456d52e6db2facd4c1152db0cc8ed13583a85922deb",
+    "lk-c10cd665-85bb-40c7-8577-7a3355503ccb": "b5f4e122475ac544520c13f74735de24c8c4f14f1c312a8dadcd9aba272f60aa",
+    "lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1": "be717374a19792f578710cc85c29b2904173aec77b25028b4e3329e72001deb8",
+    "lk-cfe13ecb-4795-44fc-a120-93a797746c54": "f5199a2c70793afb5dfe71391a4cb59421235c9d29234fb5671000f7913922e1",
+    "lk-d42f0e75-7eeb-4517-a618-a14f23ef4638": "fe97fef6ca0fd24baca4828e4eb0c21634b21017c7207106d26e6be07ee412fa",
+    "lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6": "a558abb2d749bb47a7afc3558a1c29c44201579fd6785aaf6dad4b06480a8304",
+    "lk-e7c3362b-ee90-41d7-8cca-b728ee97d106": "91f1fa7db363a3366ea5fcc6558e794fbeccb56adf0a745c5c996128572cb495"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "202e02c6df874ead7ba3a66d1dc1730bdb7b7b9ee931c24e33b4030ce9945250",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f077b31112d234b09660174dc211c063135272c11bd4a777b1b10379e857ad31",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f077b31112d2; this record has 7d5c47bd1716",
+      "propositionId": "lk-c0ad2a63-0e07-4d10-b514-83e92916007a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7d5c47bd1716ec8f90ef0456d52e6db2facd4c1152db0cc8ed13583a85922deb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-05ef94cff7628ce3e4929b6c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-05ef94cff7628ce3e4929b6c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-05ef94cff7628ce3e4929b6c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-05ef94cff7628ce3e4929b6c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-05ef94cff7628ce3e4929b6c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-05ef94cff7628ce3e4929b6c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-05ef94cff7628ce3e4929b6c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c0ad2a63-0e07-4d10-b514-83e92916007a",
+    "valid": true
+   },
+   {
+    "currentDigest": "8e6ab376c2ad2d8b1b871b4968f34ba782590511e9fd408d9bdfafa3d98137dd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8e6ab376c2ad; this record has b5f4e122475a",
+      "propositionId": "lk-c10cd665-85bb-40c7-8577-7a3355503ccb",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b5f4e122475ac544520c13f74735de24c8c4f14f1c312a8dadcd9aba272f60aa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c10cd665-85bb-40c7-8577-7a3355503ccb",
+    "valid": true
+   },
+   {
+    "currentDigest": "2cfda2b473edacd74d6616331e302df2e4f06a0f65691275885118265be83d6d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 2cfda2b473ed; this record has be717374a197",
+      "propositionId": "lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "be717374a19792f578710cc85c29b2904173aec77b25028b4e3329e72001deb8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fdbf943c15acaf6f12a06d14",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fdbf943c15acaf6f12a06d14",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ce6e8f40-8cd4-4c22-a3ab-ee2a791f45f1",
+    "valid": true
+   },
+   {
+    "currentDigest": "bcaa7086b501129653ec8f4b7b04346923f5c1068edaa27210c3bb7634dbaf9f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bcaa7086b501; this record has f5199a2c7079",
+      "propositionId": "lk-cfe13ecb-4795-44fc-a120-93a797746c54",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "f5199a2c70793afb5dfe71391a4cb59421235c9d29234fb5671000f7913922e1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-75748280eabcb4e3eda54b3e",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-75748280eabcb4e3eda54b3e",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-75748280eabcb4e3eda54b3e",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3972b3298fbdd37a7f9a9578",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3972b3298fbdd37a7f9a9578",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3972b3298fbdd37a7f9a9578",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3972b3298fbdd37a7f9a9578",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-ab1ce82580ea37f1e329c8c8",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-75748280eabcb4e3eda54b3e",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b4e6d6f301ab76dd56e99048",
+      "sourceId": "public-procurement-placement-special-royal-decree-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cfe13ecb-4795-44fc-a120-93a797746c54",
+    "valid": true
+   },
+   {
+    "currentDigest": "8ca227255c03ae2e047612d0e8c78dbcdb6dc9503aefa667164bc80a007f8b7e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8ca227255c03; this record has fe97fef6ca0f",
+      "propositionId": "lk-d42f0e75-7eeb-4517-a618-a14f23ef4638",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fe97fef6ca0fd24baca4828e4eb0c21634b21017c7207106d26e6be07ee412fa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-085f416429408b468a5cda2c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-085f416429408b468a5cda2c",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c96226db47a06e49498ca210",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c96226db47a06e49498ca210",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-b4e6d6f301ab76dd56e99048",
+      "sourceId": "public-procurement-placement-special-royal-decree-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d42f0e75-7eeb-4517-a618-a14f23ef4638",
+    "valid": true
+   },
+   {
+    "currentDigest": "c8738d532a8ed450496f897486bd7589f997a62f4e7c9a1d6525b5be2f407324",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c8738d532a8e; this record has a558abb2d749",
+      "propositionId": "lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a558abb2d749bb47a7afc3558a1c29c44201579fd6785aaf6dad4b06480a8304",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-783b4a8e8adaef0e499da8c6",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-c96226db47a06e49498ca210",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c96226db47a06e49498ca210",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-b4e6d6f301ab76dd56e99048",
+      "sourceId": "public-procurement-placement-special-royal-decree-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e3772934-8cbf-4b26-bbe1-31f868ed78f6",
+    "valid": true
+   },
+   {
+    "currentDigest": "8e70e42572258b26f411c9d5a0d1b06377d29aef5034e2f1b98347d6e6bde3f7",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 8e70e4257225; this record has 91f1fa7db363",
+      "propositionId": "lk-e7c3362b-ee90-41d7-8cca-b728ee97d106",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "91f1fa7db363a3366ea5fcc6558e794fbeccb56adf0a745c5c996128572cb495",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-63f3009fddbc73d3d81c1b37",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-63f3009fddbc73d3d81c1b37",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-63f3009fddbc73d3d81c1b37",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-63f3009fddbc73d3d81c1b37",
+      "sourceId": "public-procurement-act-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-75ea3212956a9ed9aa0a7e9b",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b4e6d6f301ab76dd56e99048",
+      "sourceId": "public-procurement-placement-special-royal-decree-2017",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e7c3362b-ee90-41d7-8cca-b728ee97d106",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 7
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 7,
+   "valid": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
