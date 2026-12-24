@@ -5672,6 +5672,7 @@ export const pagesFr: PageMessages = {
     'Ce véhicule a déjà 50 documents enregistrés. Supprimez d’abord les anciens.',
   'vehiclePapers.reminder': 'Documents de véhicules qui expirent dans les {days} jours : {count}.',
   'vehiclePapers.reminderItem': '{name} de {vehicle} expire le {date}.',
+  'vehiclePapers.derogation': 'Dérogation ou autorisation pour la zone de basses émissions {zone}',
   'vehiclePapers.openVehicles': 'Ouvrir Véhicules',
   'vehiclePapers.notesTitle':
     'Véhicules planifiés après l’expiration de leur certificat de contrôle',

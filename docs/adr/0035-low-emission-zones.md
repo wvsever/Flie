@@ -158,3 +158,7 @@ Accepted by the agent within [BC21](../belgian-construction/bc21.md); migration 
 - **Euro VI D and E** are kept as Euro 6 with a stage, so older records keep their meaning.
 
 A reminder before a derogation ends is not built. This is an AI reading; no lawyer checked the regional rules.
+
+## Implementation note: a reminder before a derogation ends, 24 December 2026
+
+Accepted by the agent within [BC21](../belgian-construction/bc21.md). The Overview names, for administrators, a derogation or permit of an active vehicle whose last day comes within the company's reminder period, beside the vehicle papers that end soon ([ADR 0049](0049-vehicle-papers.md)). One that another continues without a day between is left out, and so is one that lasts no longer than the reminder period. It is not in the vehicle papers' e-mail. Flie does not ask for a new derogation or say that one is needed.

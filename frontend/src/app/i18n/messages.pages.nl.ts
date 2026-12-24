@@ -5624,6 +5624,7 @@ export const pagesNl: PageMessages = {
     'Voor dit voertuig zijn al 50 documenten geregistreerd. Verwijder eerst oude.',
   'vehiclePapers.reminder': 'Voertuigdocumenten die binnen {days} dagen verlopen: {count}.',
   'vehiclePapers.reminderItem': '{name} van {vehicle} verloopt op {date}.',
+  'vehiclePapers.derogation': 'Afwijking of vergunning voor de lage-emissiezone {zone}',
   'vehiclePapers.openVehicles': 'Voertuigen openen',
   'vehiclePapers.notesTitle': 'Voertuigen gepland na het einde van hun keuringsbewijs',
   'vehiclePapers.note':

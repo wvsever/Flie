@@ -5524,6 +5524,7 @@ export const pagesEn = {
   'vehiclePapers.tooMany': 'This vehicle already has 50 papers recorded. Remove old ones first.',
   'vehiclePapers.reminder': 'Vehicle papers ending within {days} days: {count}.',
   'vehiclePapers.reminderItem': '{name} of {vehicle} ends on {date}.',
+  'vehiclePapers.derogation': 'Derogation or permit for the low-emission zone {zone}',
   'vehiclePapers.openVehicles': 'Open Vehicles',
   'vehiclePapers.notesTitle': 'Vehicles planned after their inspection certificate ended',
   'vehiclePapers.note':
