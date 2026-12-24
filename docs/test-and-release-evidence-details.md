@@ -107,3 +107,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e"></a>[Facts for the RVA's monthly bad-weather notice, and catch-up rest owed first (BC6)](evidence/ev-e8c85b3a-8710-4f75-8b2f-4f11d7c0b66e.md)
 - <a id="ev-4b1f965f-95e6-4eef-8a29-83b806f5f626"></a>[Joint liability down a project's chain, and the two-driver rule (BC2, BC5)](evidence/ev-4b1f965f-95e6-4eef-8a29-83b806f5f626.md)
 - <a id="ev-460daf7a-89f3-457a-831c-5d265df4135c"></a>[Bad-weather days since 1 October, and a check suggested in the chain (BC6, BC3)](evidence/ev-460daf7a-89f3-457a-831c-5d265df4135c.md)
+- <a id="ev-52968a2a-a254-474a-afaf-addbc8507390"></a>[Dates and loose ends when a worker leaves (BC53)](evidence/ev-52968a2a-a254-474a-afaf-addbc8507390.md)

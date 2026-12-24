@@ -6,6 +6,7 @@ import {
   signal,
   type OnInit,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Api, ApiError } from '../api/api';
 import type { Employer, Engagement, Member, Worker, WorkerCategory } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
@@ -20,7 +21,7 @@ import { localToday } from '../shared/today';
 
 @Component({
   selector: 'flie-workers',
-  imports: [EndDate, EraseWorker, WorkerWelcome],
+  imports: [EndDate, EraseWorker, RouterLink, WorkerWelcome],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     /* On a phone a worker's actions no longer fit beside each other: one column of equal
@@ -211,6 +212,14 @@ import { localToday } from '../shared/today';
                     }
                   </div>
                 }
+                @if (!worker.erased && leavingEngagement(worker); as engagement) {
+                  <!-- Dates and loose ends when a worker leaves (BC53, ADR 0095). -->
+                  <a
+                    [routerLink]="['/workers/leaving', engagement.id]"
+                    [attr.aria-label]="i18n.t('leaving.linkFor', { name: worker.displayName })"
+                    >{{ i18n.t('leaving.link') }}</a
+                  >
+                }
                 @if (!worker.erased && welcomeEngagementOf(worker); as engagement) {
                   <!-- A newcomer's welcome and workstation sheet (BC44, ADR 0065). -->
                   <flie-worker-welcome
@@ -357,6 +366,13 @@ export class Workers implements OnInit {
 
   protected openEngagement(worker: Worker): Engagement | null {
     return worker.engagements.find((engagement) => engagement.endsOn === null) ?? null;
+  }
+
+  /** The latest engagement with the own company, once it has a last day. */
+  protected leavingEngagement(worker: Worker): Engagement | null {
+    const latest = worker.engagements.at(-1);
+    const own = this.employers().some((one) => one.ownCompany && one.id === latest?.employerId);
+    return own && latest !== undefined && latest.endsOn !== null ? latest : null;
   }
 
   protected welcomeEngagementOf(worker: Worker): Engagement | null {
