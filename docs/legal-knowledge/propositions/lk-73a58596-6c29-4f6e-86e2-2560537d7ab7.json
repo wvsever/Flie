@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-73a58596-6c29-4f6e-86e2-2560537d7ab7",
   "kind": "threshold",
   "title": "Tariff bureau application after three insurer refusals",
@@ -25,6 +25,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Koning kan bijkomende voorwaarden vastleggen voor aanvaarding van de verzekeringsaanvraag en deze moduleren voor bepaalde risicocategorieën die Hij bepaalt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "construction-liability-insurance-act-2019",
+      "sourceSha256": "d91585db2cfbe0d296f59f8080d6fd6bb85593e4cf0569ac2469f1383b3fc829",
+      "passageId": "p-0009584c04967a8b5aef8a0b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "treedt deze wet in werking op 1 juli 2019."
     }
   ],
   "actor": {
@@ -55,5 +65,18 @@
     "LR5 improvement 2026-12-16: the record now distinguishes the statutory eligibility to apply (article 10, section 2, first paragraph) from the admissibility and acceptance of the application. A GPT-6.2 review (chatgpt-p1002-20261214-ten, finding f1) reports that article 15 of the Royal Decree of 4 February 2020, as replaced by the Royal Decree of 12 February 2021, limits admissible professional liability applications to individual annual policies; those decrees are not archived, so that restriction is neither confirmed nor stated here and the admissibility conditions stay unknown. The premium setting and the reasoned refusal by the bureau (article 10, section 2, third and fourth paragraphs) are separate rules.",
     "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from construction-liability-insurance-act-2019 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2019-07-01",
+      "evidenceIds": ["e3"],
+      "note": "Art. 33 of the Act of 9 May 2019 on compulsory professional liability insurance in construction puts the Act into force on 1 July 2019. Under art. 32 it covers policies concluded from then on, and existing policies for service contracts concluded after that date. The implementing decrees on the tariff bureau are not archived, so its actual operation from that day is not shown."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }
