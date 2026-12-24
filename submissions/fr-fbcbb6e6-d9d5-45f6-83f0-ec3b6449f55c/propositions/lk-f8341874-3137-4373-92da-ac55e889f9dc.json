@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f8341874-3137-4373-92da-ac55e889f9dc",
+  "kind": "obligation",
+  "title": "Energiebesluit art. 3/1.5.1, § 4, fourth paragraph: in apartment and multifunctional buildings with a central heating source (or heat network supply) without individual heating consumption meters, the variable share of the heating energy costs is divided by the readings of the heat cost allocators, taking account of each radiator's output",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-a102b19557759d714702e491",
+      "versionId": "1407443",
+      "versionStart": "2020-11-07",
+      "versionEnd": "",
+      "quote": "Indien er geen individuele verbruiksmeters voor verwarming zijn geïnstalleerd, wordt het gedeelte van de energiekosten voor verwarming dat als variabele kost beschouwd wordt, verdeeld volgens de aangegeven waarden op de warmtekostenverdelers. De eindgebruiker draagt bij in het variabele deel van de energiekosten in verhouding tot de som van de afgelezen waarden van de warmtekostenverdelers in zijn eigendom, rekening houdend met het afgiftevermogen van iedere radiator, in vergelijking met de som van de metingen van alle warmtekostenverdelers in het gebouw. Het afgiftevermogen van de radiator kan in rekening gebracht worden door een aangepaste schaal per warmtekostenverdeler, of via een evenredigheidsfactor in functie van het afgiftevermogen van de radiator."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c6644f6b45226971b393eb41",
+      "versionId": "1407443",
+      "versionStart": "2020-11-07",
+      "versionEnd": "",
+      "quote": "§ 1. De verdeling van de kosten van het thermische of warmwaterverbruik bij appartementengebouwen en multifunctionele gebouwen met een centrale bron voor verwarming, koeling of warmwatervoorziening die verschillende verbruikers binnen één gebouw bedient of met levering vanuit een warmte- of koudenet of een centrale bron die verschillende gebouwen bedient, gebeurt op basis van de in dit artikel bepaalde wijze."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-020248adadf2388664566010",
+      "versionId": "1512708",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van dit artikel wordt een beheerder van een centrale bron, die een natuurlijke of rechtspersoon kan zijn, en die warmte, koude of warm water binnen een appartementengebouw of multifunctioneel gebouw verder verdeelt bij verschillende eindgebruikers van thermische energie, beschouwd als een warmte- of koudeleverancier, vermeld in artikel 1.1.3, 133° /1 van het Energiedecreet van 8 mei 2009."
+    }
+  ],
+  "actor": {
+    "text": "Not named in the article: § 4 is impersonal. Whoever carries out the cost allocation (for example the manager of the central source or the building's syndic) is an inference. Art. 3/1.4.1 treats a manager of a central source who redistributes heat, cold or hot water to several end users within an apartment or multifunctional building as a heat or cold supplier for that article's billing duties.",
+    "evidenceIds": [
+      "e1",
+      "e3"
+    ]
+  },
+  "action": {
+    "text": "Divide the variable share of the heating energy costs according to the values shown on the heat cost allocators: each end user contributes in proportion to the sum of the readings of the allocators in his property, taking account of each radiator's output, compared with the sum of all allocator readings in the building; radiator output may be reflected by an adjusted scale per allocator or by a proportionality factor",
+    "evidenceIds": [
+      "e1"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Scope of the whole article (art. 3/1.5.1, § 1): cost allocation of thermal or hot-water consumption in apartment buildings and multifunctional buildings with a central source for heating, cooling or hot water serving several consumers within one building, or supplied from a heating or cooling network or a central source serving several buildings. Other buildings are not covered.",
+      "evidenceIds": [
+        "e2"
+      ]
+    },
+    {
+      "text": "No individual consumption meters for heating are installed.",
+      "evidenceIds": [
+        "e1"
+      ]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived article 3/1.5.1., publisher version 1407443; start metadata 2020-11-07T00:00:00, end metadata unknown, no future version archived and not amended by the government decree of 29 May 2026. Dates are not a current applicability conclusion.",
+    "Heating only. The text does not say how the variable share is divided where neither individual meters nor heat cost allocators are installed; that stays unknown. When heat cost allocators may replace individual meters is set by art. 3/1.1.1, § 2 (not restated).",
+    "LR5 improvement 2026-12-17: split from the compound record lk-a102b195-5775-4d71-a702-e491c3d4e5f6 after package lp-1b65025d4d4b5c09c97f4087, blind Opus initial reviews run-lr5-opus-w23-1b65-a and -b (MAJOR SCOPE: § 1 scope missing; MAJOR ATOMICITY: five rules of § 4 in one record); this record states only the heating fallback to heat cost allocators (§ 4, fourth paragraph). Quotations re-checked against the archived text.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-a102b195-5775-4d71-a702-e491c3d4e5f6",
+      "evidenceIds": [
+        "e1"
+      ],
+      "note": "Atomic successor: art. 3/1.5.1, § 4, heating fallback to heat cost allocators (§ 4, fourth paragraph)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2020-11-07",
+      "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+      ],
+      "note": "Start of the archived version of art. 3/1.5.1, which holds the allocation rule. Art. 3/1.4.1, quoted only as context for the actor, is quoted from the version of 1 January 2025. The Codex Vlaanderen open data, read on 24 December 2026, show the same sentence in its version from 7 November 2020; that version is not archived. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived Codex version shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}
