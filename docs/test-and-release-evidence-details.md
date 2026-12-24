@@ -149,3 +149,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156"></a>[Interest on late payment, bank files and payment files (BC66, BC68, BC70)](evidence/ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156.md)
 - <a id="ev-407a92f2-e62a-4ccc-8429-87ca700998d6"></a>[Handing an invoice to a Peppol provider, mock only (BC38)](evidence/ev-407a92f2-e62a-4ccc-8429-87ca700998d6.md)
 - <a id="ev-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44"></a>[Receiving invoices from a Peppol provider, mock only (BC38)](evidence/ev-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44.md)
+- <a id="ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03"></a>[Declaring a subcontractor in Catena, mock only (BC33)](evidence/ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03.md)

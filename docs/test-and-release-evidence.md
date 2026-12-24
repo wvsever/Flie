@@ -143,3 +143,4 @@
 | [EV-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156](evidence/ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156.md#ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156) | Interest on late payment, bank files and payment files (BC66, BC68, BC70) |
 | [EV-407a92f2-e62a-4ccc-8429-87ca700998d6](evidence/ev-407a92f2-e62a-4ccc-8429-87ca700998d6.md#ev-407a92f2-e62a-4ccc-8429-87ca700998d6) | Handing an invoice to a Peppol provider, mock only (BC38) |
 | [EV-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44](evidence/ev-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44.md#ev-d3c4506d-36f3-4d5e-9d90-fb4f1a384b44) | Receiving invoices from a Peppol provider, mock only (BC38) |
+| [EV-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03](evidence/ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03.md#ev-b84d2f16-0e5a-47c9-a3d8-19f7e6c25b03) | Declaring a subcontractor in Catena, mock only (BC33) |

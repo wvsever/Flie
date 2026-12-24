@@ -1329,7 +1329,7 @@ export const pagesEn = {
   'copy.error.unavailable': 'The mail service could not be reached; try again later.',
   'catena.title': 'Compare with Catena (RSZ)',
   'catena.hint':
-    'Reads your company’s declarations from RSZ and compares them with the chain above. Nothing is stored, and nothing is declared or changed at RSZ.',
+    'Fetches your company’s declarations from RSZ and compares them with the chain above. Fetching stores nothing and changes nothing at RSZ.',
   'catena.mock': 'Test data: nothing comes from RSZ',
   'catena.simulation': 'RSZ simulation',
   'catena.fetch': 'Fetch from Catena',
@@ -1366,6 +1366,62 @@ export const pagesEn = {
   'catena.differs.amount':
     '{flie} without VAT in Flie, {catena} in Catena, which does not say whether VAT is included.',
   'catena.differs.hiredBy': 'Hired by {flie} in Flie, by company number {catena} in Catena.',
+  'catenaDeclare.sent': 'Sent to Catena',
+  'catenaDeclare.title': 'Declare as a subcontractor in Catena',
+  'catenaDeclare.start': 'Declare in Catena',
+  'catenaDeclare.startFor': 'Declare {name} in Catena',
+  'catenaDeclare.hirerFirst':
+    'the company that hired it is not in this declaration, so declare that one first.',
+  'catenaDeclare.notContractor':
+    'Only the contractor that declared these works can add subcontractors. Tell that contractor about yours before they start.',
+  'catenaDeclare.under': 'Hired by {hirer} under',
+  'catenaDeclare.startsOn': 'First day of its work',
+  'catenaDeclare.endsOn': 'Last day of its work (required when the works have an end)',
+  'catenaDeclare.activities': 'What it does (at least one, from RSZ’s list)',
+  'catenaDeclare.risks': 'Risks of its work (from RSZ’s list)',
+  'catenaDeclare.check': 'Check before sending',
+  'catenaDeclare.period': 'from {from} to {to}',
+  'catenaDeclare.confirm':
+    'Tell RSZ that {hirer} hired {name} ({number}) for the works declared as {reference}?',
+  'catenaDeclare.noUndo':
+    'Flie sends this once and cannot take it back. You change or delete it in RSZ’s own service.',
+  'catenaDeclare.yes': 'Yes, declare it',
+  'catenaDeclare.change': 'Change something',
+  'catenaDeclare.state.declared': 'declared, contract {reference}.',
+  'catenaDeclare.state.unconfirmed':
+    'no clear answer from RSZ, so it may or may not be declared. Look it up before you do anything else.',
+  'catenaDeclare.state.refused': 'RSZ refused it ({code}). Nothing was declared.',
+  'catenaDeclare.state.noToken': 'RSZ gave no access, so nothing was sent.',
+  'catenaDeclare.state.absent': 'you looked it up and Catena did not have it.',
+  'catenaDeclare.lookUp': 'Look it up',
+  'catenaDeclare.lookUpFor': 'Look up {name} in Catena',
+  'catenaDeclare.foundLine': 'Catena has this company, {period}.',
+  'catenaDeclare.thisOne': 'That is this one',
+  'catenaDeclare.notFound':
+    'Catena does not show it now. A request can arrive late, so confirm this only after ten minutes.',
+  'catenaDeclare.absent': 'It is not there',
+  'catenaDeclare.error.notInCatena': 'Catena does not show this any more. Fetch it again.',
+  'catenaDeclare.error.hirer':
+    'In Catena another company stands where this one’s hirer should be. Fetch the declaration again and correct the chain first.',
+  'catenaDeclare.error.alreadyThere':
+    'Catena already has this company here. Fetch the declaration again.',
+  'catenaDeclare.error.alreadySent': 'This company was sent before. Look that one up first.',
+  'catenaDeclare.error.otherReference':
+    'The chain says this company is declared under another reference. Correct that first.',
+  'catenaDeclare.error.delivery':
+    'Flie does not declare for deliveries of concrete. Use RSZ’s own service.',
+  'catenaDeclare.error.tooSoon': 'It was sent less than ten minutes ago. Look again later.',
+  'catenaDeclare.error.outside':
+    'These days fall outside the period that Catena has for the company that hired it.',
+  'catenaDeclare.error.start': 'Fill in the first day.',
+  'catenaDeclare.error.end': 'These works have an end, so RSZ asks for the last day.',
+  'catenaDeclare.error.order': 'The last day is before the first.',
+  'catenaDeclare.error.activity': 'Choose at least one activity.',
+  'catenaDeclare.error.refused': 'RSZ refused the request ({code}). Nothing was sent.',
+  'catenaDeclare.error.unavailable':
+    'Catena could not be read, so nothing was sent. You can try again.',
+  'catenaDeclare.error.unread':
+    'What was sent to Catena before could not be read. Reload the page.',
   'handover.back': 'Projects & sites',
   'handover.title': 'Handover dossier',
   'handover.loading': 'Reading the project’s lists…',

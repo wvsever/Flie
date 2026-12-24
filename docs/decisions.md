@@ -170,3 +170,4 @@
 | [D-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35](decisions/d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35.md#d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35) | BC10: reduced VAT rates for special buildings and a suggestion on quotations |
 | [D-a8086d01-26c6-4a5c-886e-acf18828a798](decisions/d-a8086d01-26c6-4a5c-886e-acf18828a798.md#d-a8086d01-26c6-4a5c-886e-acf18828a798) | BC38: handing invoices to a Peppol provider |
 | [D-76311b23-aab6-42de-ab14-4987713e4b9f](decisions/d-76311b23-aab6-42de-ab14-4987713e4b9f.md#d-76311b23-aab6-42de-ab14-4987713e4b9f) | BC38: invoices waiting at the Peppol provider |
+| [D-7c1e4b52-93af-4d06-8e2b-5af0c69d1e47](decisions/d-7c1e4b52-93af-4d06-8e2b-5af0c69d1e47.md#d-7c1e4b52-93af-4d06-8e2b-5af0c69d1e47) | BC33: declaring subcontractors in Catena |

@@ -2012,6 +2012,128 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         '409': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /projects/{id}/catena-submissions:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      operationId: listCatenaSubmissions
+      summary: The subcontractors of a project's chain that were declared in Catena from Flie (BC33, ADR 0187).
+      description: Administrators only. `canDeclare` is false where this installation cannot declare.
+      responses:
+        '200':
+          description: Newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [canDeclare, submissions]
+                properties:
+                  canDeclare: { type: boolean }
+                  submissions:
+                    type: array
+                    items: { $ref: '#/components/schemas/CatenaSubmission' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: declareInCatena
+      summary: Declares one subcontractor of the chain under a declaration Catena already has (BC33, ADR 0187).
+      description: >-
+        Administrators only, and only against the local mock: 409 catena-off anywhere else. Catena is read first;
+        what does not fit is a 409 or 422 and nothing is sent. The attempt is stored before it is sent, and sent
+        once: the same id gives back what is recorded, and another one for the same company is a 409 already-sent
+        while the first is declared or unconfirmed. An unconfirmed one was sent, and nobody knows what came of it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, partyId, reference, parentId, startsOn, activities]
+              properties:
+                id: { type: string, format: uuid }
+                partyId: { type: string, format: uuid }
+                reference: { type: string, description: The declaration's 13 digits or capitals. }
+                parentId:
+                  {
+                    type: string,
+                    maxLength: 200,
+                    description: Catena's id of the company that hires.,
+                  }
+                startsOn: { $ref: '#/components/schemas/LocalDate' }
+                endsOn:
+                  oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }]
+                  description: Required where the declared works have an end.
+                activities:
+                  type: array
+                  description: Codes of RSZ's reference data.
+                  minItems: 1
+                  maxItems: 50
+                  items: { type: string, maxLength: 50 }
+                risks: { type: array, maxItems: 50, items: { type: string, maxLength: 50 } }
+      responses:
+        '200':
+          description: What is recorded, or why Catena could not be read and nothing was sent.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CatenaOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /catena-submissions/{id}/look-up:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    post:
+      operationId: lookUpInCatena
+      summary: Looks up in Catena what came of an unconfirmed declaration (BC33, ADR 0187).
+      description: >-
+        Administrators only. Without a field it shows what Catena has and changes nothing. A person then says which
+        line it is, or that it is not there; the server reads Catena again and accepts only what that shows.
+        409 too-soon for "not there" within ten minutes of sending.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                relationshipId: { type: string, maxLength: 200 }
+                absent: { type: boolean }
+      responses:
+        '200':
+          description: What Catena has, what is recorded now, or why Catena could not be read.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CatenaOutcome' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /catena-codes:
+    get:
+      operationId: readCatenaCodes
+      summary: The activities and risks to choose from, as RSZ lists them now (BC33, ADR 0187).
+      description: Administrators only. 409 catena-off where this installation cannot declare.
+      responses:
+        '200':
+          description: The lists, or why they could not be read.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [outcome]
+                properties:
+                  outcome: { type: string, enum: [codes, failed] }
+                  codes:
+                    type: object
+                    required: [activities, risks]
+                    properties:
+                      activities:
+                        { type: array, items: { $ref: '#/components/schemas/CatenaCode' } }
+                      risks: { type: array, items: { $ref: '#/components/schemas/CatenaCode' } }
+                  failure: { $ref: '#/components/schemas/CatenaFailure' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
   /chain-parties/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -22129,11 +22251,15 @@ components:
         foreignNumber: { type: [string, 'null'] }
     CatenaDeclaration:
       type: object
-      required: [reference, status, sector, place, client, startsOn, endsOn]
+      required: [reference, status, sector, purpose, place, client, startsOn, endsOn]
       properties:
         reference: { type: string }
         status: { type: [string, 'null'], description: RSZ's own code. }
         sector: { type: [string, 'null'], description: RSZ's own code. }
+        purpose:
+          type: [string, 'null']
+          enum: [specific, continuous, null]
+          description: For works with an end, or without one; null when Catena does not say.
         place: { type: [string, 'null'] }
         client: { oneOf: [{ $ref: '#/components/schemas/CatenaCompany' }, { type: 'null' }] }
         startsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
@@ -22180,6 +22306,73 @@ components:
       properties:
         items: { type: array, items: { $ref: '#/components/schemas/CatenaRelationship' } }
         total: { type: [integer, 'null'], description: Can be more than the items read. }
+    CatenaSubmission:
+      type: object
+      required:
+        [
+          id,
+          projectId,
+          partyId,
+          contractReference,
+          parentId,
+          companyNumber,
+          startsOn,
+          endsOn,
+          activities,
+          risks,
+          state,
+          failure,
+          relationshipId,
+          createdAt,
+          updatedAt,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        partyId: { type: string, format: uuid }
+        contractReference: { type: string }
+        parentId: { type: string }
+        companyNumber: { type: string }
+        startsOn: { $ref: '#/components/schemas/LocalDate' }
+        endsOn: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        activities: { type: array, items: { type: string } }
+        risks: { type: array, items: { type: string } }
+        state:
+          type: string
+          enum: [unconfirmed, declared, refused, absent]
+          description: >-
+            unconfirmed: sent, or about to be, and nobody knows what came of it. absent: a person looked and
+            Catena does not have it.
+        failure: { type: [string, 'null'], description: A code, never RSZ's own words. }
+        relationshipId:
+          { type: [string, 'null'], description: Catena's id; set only when declared. }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    CatenaOutcome:
+      type: object
+      required: [outcome]
+      properties:
+        outcome: { type: string, enum: [recorded, found, failed] }
+        submission: { $ref: '#/components/schemas/CatenaSubmission' }
+        found:
+          type: array
+          description: Empty when Catena has no line for this company under this hirer.
+          items: { $ref: '#/components/schemas/CatenaRelationship' }
+        failure: { $ref: '#/components/schemas/CatenaFailure' }
+    CatenaCode:
+      type: object
+      required: [code, labels]
+      properties:
+        code: { type: string }
+        labels:
+          type: object
+          description: RSZ's own words, null where it gives none.
+          required: [nl, fr, de, en]
+          properties:
+            nl: { type: [string, 'null'] }
+            fr: { type: [string, 'null'] }
+            de: { type: [string, 'null'] }
+            en: { type: [string, 'null'] }
     ChainParty:
       type: object
       required:

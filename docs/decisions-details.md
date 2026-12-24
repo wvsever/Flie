@@ -185,3 +185,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35"></a>[BC10: reduced VAT rates for special buildings and a suggestion on quotations](decisions/d-e2c1cc9c-6dbf-4a9c-9455-94cc176e2a35.md)
 - <a id="d-a8086d01-26c6-4a5c-886e-acf18828a798"></a>[BC38: handing invoices to a Peppol provider](decisions/d-a8086d01-26c6-4a5c-886e-acf18828a798.md)
 - <a id="d-76311b23-aab6-42de-ab14-4987713e4b9f"></a>[BC38: invoices waiting at the Peppol provider](decisions/d-76311b23-aab6-42de-ab14-4987713e4b9f.md)
+- <a id="d-7c1e4b52-93af-4d06-8e2b-5af0c69d1e47"></a>[BC33: declaring subcontractors in Catena](decisions/d-7c1e4b52-93af-4d06-8e2b-5af0c69d1e47.md)

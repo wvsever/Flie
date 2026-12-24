@@ -86,7 +86,7 @@ export interface Env {
   /** Secret. */
   readonly CIAO_PRIVATE_KEY?: string;
   /**
-   * RSZ's Catena, reading only (ADR 0043): off unless "enabled", with the same kind of settings as
+   * RSZ's Catena, reading only (ADR 0043, ADR 0187): off unless "enabled", with the same kind of settings as
    * CIaO: CATENA_ENVIRONMENT, CATENA_CLIENT_ID, CATENA_KEY_ALGORITHM and the secret
    * CATENA_PRIVATE_KEY. No configuration in the repository sets any of them.
    */

@@ -1349,7 +1349,7 @@ export const pagesNl: PageMessages = {
   'copy.error.unavailable': 'De maildienst was niet bereikbaar; probeer later opnieuw.',
   'catena.title': 'Vergelijken met Catena (RSZ)',
   'catena.hint':
-    'Leest de aangiften van je bedrijf bij de RSZ en vergelijkt ze met de keten hierboven. Er wordt niets bewaard, en bij de RSZ wordt niets aangegeven of gewijzigd.',
+    'Haalt de aangiften van je bedrijf op bij de RSZ en vergelijkt ze met de keten hierboven. Ophalen bewaart niets en wijzigt niets bij de RSZ.',
   'catena.mock': 'Testgegevens: niets komt van de RSZ',
   'catena.simulation': 'Simulatie van de RSZ',
   'catena.fetch': 'Ophalen uit Catena',
@@ -1388,6 +1388,63 @@ export const pagesNl: PageMessages = {
     '{flie} zonder btw in Flie, {catena} in Catena, dat niet zegt of de btw inbegrepen is.',
   'catena.differs.hiredBy':
     'Ingeschakeld door {flie} in Flie, door ondernemingsnummer {catena} in Catena.',
+  'catenaDeclare.sent': 'Naar Catena gestuurd',
+  'catenaDeclare.title': 'Als onderaannemer aangeven in Catena',
+  'catenaDeclare.start': 'Aangeven in Catena',
+  'catenaDeclare.startFor': '{name} aangeven in Catena',
+  'catenaDeclare.hirerFirst':
+    'het bedrijf dat het inschakelde staat niet in deze aangifte; geef dat eerst aan.',
+  'catenaDeclare.notContractor':
+    'Alleen de aannemer die deze werken aangaf, kan onderaannemers toevoegen. Meld de jouwe aan die aannemer voordat ze beginnen.',
+  'catenaDeclare.under': 'Ingeschakeld door {hirer} onder',
+  'catenaDeclare.startsOn': 'Eerste dag van het werk',
+  'catenaDeclare.endsOn': 'Laatste dag van het werk (verplicht als de werken een einde hebben)',
+  'catenaDeclare.activities': 'Wat het doet (minstens één, uit de lijst van de RSZ)',
+  'catenaDeclare.risks': 'Risico’s van het werk (uit de lijst van de RSZ)',
+  'catenaDeclare.check': 'Nakijken voor het versturen',
+  'catenaDeclare.period': 'van {from} tot en met {to}',
+  'catenaDeclare.confirm':
+    'De RSZ melden dat {hirer} {name} ({number}) inschakelde voor de werken met aangifte {reference}?',
+  'catenaDeclare.noUndo':
+    'Flie verstuurt dit één keer en kan het niet terugnemen. Wijzigen of schrappen doe je in de dienst van de RSZ zelf.',
+  'catenaDeclare.yes': 'Ja, aangeven',
+  'catenaDeclare.change': 'Iets wijzigen',
+  'catenaDeclare.state.declared': 'aangegeven, contract {reference}.',
+  'catenaDeclare.state.unconfirmed':
+    'geen duidelijk antwoord van de RSZ, dus misschien aangegeven en misschien niet. Zoek het op voordat je iets anders doet.',
+  'catenaDeclare.state.refused': 'de RSZ weigerde het ({code}). Er is niets aangegeven.',
+  'catenaDeclare.state.noToken': 'de RSZ gaf geen toegang, dus er is niets verstuurd.',
+  'catenaDeclare.state.absent': 'je zocht het op en Catena had het niet.',
+  'catenaDeclare.lookUp': 'Opzoeken',
+  'catenaDeclare.lookUpFor': '{name} opzoeken in Catena',
+  'catenaDeclare.foundLine': 'Catena heeft dit bedrijf, {period}.',
+  'catenaDeclare.thisOne': 'Dat is deze',
+  'catenaDeclare.notFound':
+    'Catena toont het nu niet. Een melding kan later aankomen, dus bevestig dit pas na tien minuten.',
+  'catenaDeclare.absent': 'Het staat er niet',
+  'catenaDeclare.error.notInCatena': 'Catena toont dit niet meer. Haal het opnieuw op.',
+  'catenaDeclare.error.hirer':
+    'In Catena staat een ander bedrijf op de plaats van wie dit bedrijf inschakelde. Haal de aangifte opnieuw op en verbeter eerst de keten.',
+  'catenaDeclare.error.alreadyThere':
+    'Catena heeft dit bedrijf hier al. Haal de aangifte opnieuw op.',
+  'catenaDeclare.error.alreadySent': 'Dit bedrijf is al eens verstuurd. Zoek dat eerst op.',
+  'catenaDeclare.error.otherReference':
+    'Volgens de keten is dit bedrijf onder een andere referentie aangegeven. Verbeter dat eerst.',
+  'catenaDeclare.error.delivery':
+    'Flie doet geen aangifte voor leveringen van beton. Gebruik de dienst van de RSZ zelf.',
+  'catenaDeclare.error.tooSoon':
+    'Het is minder dan tien minuten geleden verstuurd. Kijk later opnieuw.',
+  'catenaDeclare.error.outside':
+    'Deze dagen vallen buiten de periode die Catena heeft voor het bedrijf dat het inschakelde.',
+  'catenaDeclare.error.start': 'Vul de eerste dag in.',
+  'catenaDeclare.error.end': 'Deze werken hebben een einde, dus de RSZ vraagt de laatste dag.',
+  'catenaDeclare.error.order': 'De laatste dag valt voor de eerste.',
+  'catenaDeclare.error.activity': 'Kies minstens één activiteit.',
+  'catenaDeclare.error.refused': 'De RSZ weigerde de vraag ({code}). Er is niets verstuurd.',
+  'catenaDeclare.error.unavailable':
+    'Catena kon niet worden gelezen, dus er is niets verstuurd. Je kunt opnieuw proberen.',
+  'catenaDeclare.error.unread':
+    'Wat eerder naar Catena ging, kon niet worden gelezen. Laad de pagina opnieuw.',
   'handover.back': 'Projecten & werven',
   'handover.title': 'Opleverdossier',
   'handover.loading': 'De lijsten van het project worden gelezen…',
