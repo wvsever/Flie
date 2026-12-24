@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2d8cc420-cf7a-487d-b880-c3fef7f466ef",
   "kind": "threshold",
   "title": "Royal decree 30 March 1967 art. 35: legal holiday length of manual workers from the total of normal actual work days and assimilated days in the holiday service year (231 or more gives 20 days in a five-day week, down to 0 for 0 to 9 days), converted per employment situation with A x 5/R x Q/S, rounded once, at most four weeks except carry-over",
@@ -185,6 +185,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de dagen inhaalrust in de sector bouwbedrijf en de dagen inhaalrust in het kader van arbeidsduurvermindering"
+    },
+    {
+      "id": "e19",
+      "sourceId": "holiday-royal-decree-2023-02-08",
+      "sourceSha256": "6a5c058041acb3b54ebd2c1201e4b84b74983e0466cc6590486a0327b3a8ac08",
+      "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023."
     }
   ],
   "actor": {
@@ -242,14 +252,18 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#follow-up-check-of-9-december-2026-the-13-new-propositions"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "8d077b838d04d80cc9b94f9ce0dd4840107dde1a1965f5a5a6e7a289e4e76355",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 35 and 36 of the royal decree of 30 March 1967 were read in full, with the title and chapter headings; the table, the A x 5/R x Q/S conversion, the rounding and the four-week cap match the text and apply to a company's manual workers. Not legal advice."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e17", "e19"],
+      "note": "First day of holiday year 2024. The exception for carried-over holiday in art. 35 § 2 was added by the royal decree of 8 February 2023, which has effect from 1 January 2023 but applies for the first time to holiday year 2024, holiday service year 2023 (art. 9). The table and the conversion rule are older: Justel notes that the table applies from holiday service year 2012, holiday year 2013."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

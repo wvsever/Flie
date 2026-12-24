@@ -1,15 +1,15 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f",
   "kind": "deadline",
-  "title": "Monthly transmission of wage and performance data to RSZ by the fourteenth calendar day: optional from 1 January 2027, mandatory from 1 January 2028 (Programme Act 2026, arts. 115 and 119)",
+  "title": "Future rule: monthly transmission of wage and performance data to RSZ by the fourteenth calendar day: optional from 1 January 2027, mandatory from 1 January 2028 (Programme Act 2026, arts. 115 and 119)",
   "actor": {
     "text": "Every employer subject to the Act of 27 June 1969.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e4"]
   },
   "action": {
-    "text": "May from 1 January 2027, and must from 1 January 2028, transmit, without prejudice to the quarterly declaration under art. 21, the wage and performance data required by law for social security at least monthly to RSZ by an electronic technique approved by RSZ (new art. 21/2).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Until 31 December 2026 this rule does not apply yet. From 1 January 2027 the employer may, and from 1 January 2028 it must, transmit, without prejudice to the quarterly declaration under art. 21, the wage and performance data required by law for social security at least monthly to RSZ by an electronic technique approved by RSZ (new art. 21/2).",
+    "evidenceIds": ["e1", "e2", "e4", "e5", "e3"]
   },
   "conditions": [
     {
@@ -21,7 +21,7 @@
   "timing": [
     {
       "text": "At the latest on the fourteenth calendar day following the month to which the data relate; possible from 1 January 2027 and mandatory for all employers from 1 January 2028. Chapter 5 enters into force on 1 January 2027, except art. 116 (tenth day after publication) and art. 117 (1 January 2028).",
-      "evidenceIds": ["e1", "e2", "e3"]
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
     }
   ],
   "quantities": [],
@@ -67,6 +67,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 119. Dit hoofdstuk treedt in werking op 1 januari 2027, met uitzondering van:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-cee52ea1793b1cc34be5cfd7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met ingang van 1 januari 2027 kan iedere werkgever, onverminderd de kwartaalaangifte in uitvoering van artikel 21"
+    },
+    {
+      "id": "e5",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-cee52ea1793b1cc34be5cfd7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de door de wet voorgeschreven loon- en prestatiegegevens die nodig zijn voor de toepassing van de sociale zekerheid overmaken aan de Rijksdienst voor Sociale Zekerheid door middel van een door deze Rijksdienst goedgekeurde elektronische techniek."
     }
   ],
   "secondOpinions": [
@@ -89,14 +109,42 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "53b7588c0713ffc743fd4583b0b81fe0e313a381b95b06992012907480301af2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 115 to 119 of the Programme Act of 30 May 2026 (new art. 21/2 of the Act of 27 June 1969) support the monthly transmission by the fourteenth day, optional ('kan') from 1 January 2027 and mandatory from 1 January 2028; the action now says so. It concerns every employer and the payroll data its social secretariat sends to RSZ."
+  "review": null,
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e3"],
+      "note": "Art. 119 of the Programme Act of 30 May 2026: the chapter with art. 115 enters into force on 1 January 2027."
+    },
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e4", "e3"],
+      "note": "First day on which an employer may use the monthly transmission. It is optional until 31 December 2027 and mandatory for all employers from 1 January 2028; see the intervals."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The text sets no end date."
+    },
+    "intervals": [
+      {
+        "from": "2027-01-01",
+        "until": "2028-01-01",
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "COMMENCEMENT",
+        "evidenceIds": ["e4", "e3"]
+      },
+      {
+        "from": "2028-01-01",
+        "until": null,
+        "legalForce": "IN_FORCE",
+        "application": "APPLICABLE",
+        "boundaryKind": "APPLICATION",
+        "evidenceIds": ["e2"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
   }
 }

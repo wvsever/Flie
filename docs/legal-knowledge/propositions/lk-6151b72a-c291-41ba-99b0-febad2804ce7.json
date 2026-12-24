@@ -115,6 +115,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "§ 6. In afwijking van paragraaf 1, 2, 3 en 4 wordt de premie niet verleend aan een afnemer die behoort tot een doelgroep waarvoor de Vlaamse Regering een energiebeleidsovereenkomst definitief heeft goedgekeurd, die de afnemer niet heeft ondertekend of niet naleeft."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2a1acc49ff737f3dd350cc60",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "De premies, vermeld in artikel 6.4.1/1 tot en met 6.4.1/5/2, § 1, kunnen pas worden aangevraagd nadat de eindfactuur voor de uitgevoerde werkzaamheden is opgemaakt."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-6ce5dd2390983c235d4ca200",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De ouderdom van het gebouw wordt gecontroleerd aan de hand van de aansluitingsdatum op het elektriciteitsdistributienet of op basis van de meest recente gegevens van de Federale Overheidsdienst Financiën. Bij betwisting geldt de oudste van de twee data."
     }
   ],
   "actor": {
@@ -127,8 +147,8 @@
   },
   "conditions": [
     {
-      "text": "The building is connected to the electricity distribution grid and at least 15 years old on the application date.",
-      "evidenceIds": ["e3"]
+      "text": "The building is connected to the electricity distribution grid and at least 15 years old on the application date. Its age is checked against the date of connection to that grid or the most recent data of the FPS Finance; in a dispute the older of the two dates counts.",
+      "evidenceIds": ["e3", "e13"]
     },
     {
       "text": "The minister sets the amount of the premium from the technical performance and the installed power.",
@@ -137,6 +157,10 @@
     {
       "text": "The premium is paid only for invoices dated in the 24 months before the application was filed.",
       "evidenceIds": ["e10"]
+    },
+    {
+      "text": "The premium can be applied for only after the final invoice for the works has been drawn up (art. 6.4.1/6, § 5, of the Energy Decision, version of 1 July 2025 to 31 December 2026).",
+      "evidenceIds": ["e12"]
     }
   ],
   "exceptions": [
@@ -147,8 +171,8 @@
   ],
   "timing": [
     {
-      "text": "In the archived Energy Decision § 1 still reads this way in the version from 1 January to 31 December 2026. It is repealed from 1 January 2027 (decree of 29 May 2026, art. 17); applications made before that date keep the earlier text (art. 66).",
-      "evidenceIds": ["e5", "e6", "e7", "e8"]
+      "text": "In the archived Energy Decision § 1 still reads this way in the version from 1 January to 31 December 2026. It is repealed from 1 January 2027 (decree of 29 May 2026, art. 17); applications made before that date keep the earlier text (art. 66). An application before 1 January 2027 therefore also needs a final invoice drawn up before it is made.",
+      "evidenceIds": ["e5", "e6", "e7", "e8", "e12"]
     }
   ],
   "quantities": [
