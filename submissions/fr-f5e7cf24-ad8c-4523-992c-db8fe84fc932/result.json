@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-194c3daca0deba204846101e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "aaad9489cb23323323a0edfc5d46c90da4b4a775",
+  "startedAt": "2026-12-24T08:10:09Z",
+  "completedAt": "2026-12-24T08:10:09Z",
+  "assigned": [
+    "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+    "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+    "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+    "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+    "lk-e8be9cca-d83c-4476-98b8-65ad54e11fde",
+    "lk-ffd0e074-058b-4a32-af04-7b59c8050628"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+      "inputSha256": "2caef5fbe962f0889f1c8919985a915cbac0ea132d615df29e42c612249efc2a",
+      "outputSha256": "0af69d1f7d9fcd37366473db50684d50e407e3bc4d12f0558f341b0df8c920a8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "2019-04-01 comes from footnote (11), which marks other paragraphs than § 4. The quoted § 4 has no amendment mark, so the start shown is that of the replaced article.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start set to 2008-01-01 with the article heading as evidence; the note explains the difference from amendment (11).",
+          "resolutionEvidence": [
+            "p-e912ae67d2080c9e4ec2ce1c",
+            "p-424476065e5497d5fae724d0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+      "inputSha256": "7f0e0520db6d6f2aaea2e2dfbb6010cd08c9a2f82f707ba890e516828a10ebb6",
+      "outputSha256": "519aa0704316309fddef0f1e5f9c4edba27c5c8ca49fd7cb3d6f7331bb46388e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The releasing withholding was described as a flat 35%, without the limit of § 5, third paragraph, to the debts at the time of payment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limit added with a quote.",
+          "resolutionEvidence": [
+            "p-3474fdf43876c74eaf8a053b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "The record gave 1 January 2027 without the RSZ notice of 23 October 2026 that execution of the withholding and joint liability is suspended.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing item added that shows the notice as guidance beside the statutory default, which is unchanged.",
+          "resolutionEvidence": [
+            "p-d1e19cd9b3e9dc0a6018bc3e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+      "inputSha256": "65ddc970ea566453a4d38b75e8c8efe8390da1647ab06ab2dbed515b70ef0c25",
+      "outputSha256": "24b3405ef4f8dc0c8382c587d42f64a416962a78bf248eaf9d7f0894d93f61c9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The base of the art. 23 cap left out the deductions under agreements on supplementary social-security benefits.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Base completed in the condition and in the matching limitation.",
+          "resolutionEvidence": [
+            "p-3f69170cd77c1eb8dee69627"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1/text",
+          "explanation": "The quantity used 'net cash wage', the same incomplete base.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Full base stated.",
+          "resolutionEvidence": [
+            "p-3f69170cd77c1eb8dee69627"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+      "inputSha256": "8279c7e569ab8184314040cd147e9260498486fcb6817619b770cdcb9130e312",
+      "outputSha256": "bf6ebbfc868f1157cb5f86a8e84eb9fdc3eb17e755663881c9c5c0a606b66e8d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. I.4-25, § 1, 2° has two alternatives joined by 'of'. The record kept only 'for the first time' and left out a worker moving between two such functions or activities.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both alternatives stated, with the full sentence quoted.",
+          "resolutionEvidence": [
+            "p-3d60d2d9bd035017904681f4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title had the same narrowing ('moved for the first time into').",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now says 'moved to one in which they were not previously employed'.",
+          "resolutionEvidence": [
+            "p-3d60d2d9bd035017904681f4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d60d2d9bd035017904681f4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8be9cca-d83c-4476-98b8-65ad54e11fde",
+      "inputSha256": "a0f9b59579e95cfe0b0731329f889d3810a1e4c258386d48f7743a10f5f1e561",
+      "outputSha256": "ff6f2c67c1733a1e20a7eb84cf5fbed08ede648d1c75cd988594e3fd43006e25",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The family-undertaking exclusion said 'only relatives'; the text says 'usually' and covers relatives by marriage and foster children.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Wording completed; the existing quote supports it.",
+          "resolutionEvidence": [
+            "p-86bb215dad2be0dd37caae26"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ffd0e074-058b-4a32-af04-7b59c8050628",
+      "inputSha256": "54a7ec84ff144495b3b1ad94bf5ffc72bc51e3c92d5d0bbe7b5d4fecbf335e8c",
+      "outputSha256": "a5415315c1b968aa91ad6fffc6331b223d85a79f0ad8efac384dd832ed722be9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The CAO's own procedure (art. 12ter, § 4) was tied to the § 3 requirement of clearly set working time; § 4 requires only a joint-body CAO that does not meet § 1.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "§ 4 is now a separate exception with its own conditions.",
+          "resolutionEvidence": [
+            "p-b02893c9d9d5bcbbfb842842"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-78242070-dc70-44ea-9eed-c3db6a5446b3 and validate.history fr-b91ca2e4-b4a2-49d1-9a68-2e1e8fac53fa",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}
