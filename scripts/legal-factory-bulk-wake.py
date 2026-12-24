@@ -115,8 +115,11 @@ def read_hint():
     return report
 
 
-def dispatch_allowed(runs, now):
-    """Coalesce exact named bulk dispatches; schedule is the durable fallback."""
+def dispatch_allowed(runs, now, current=None):
+    """Coalesce exact named bulk dispatches; schedule is the durable fallback.
+
+    The run that asks for its own follow-up is not a competing dispatch.
+    """
     if not isinstance(runs, list):
         raise ValueError("invalid run inventory")
     for run in runs:
@@ -125,6 +128,8 @@ def dispatch_allowed(runs, now):
         if run.get("display_title") != RUN_TITLE:
             continue
         if run.get("event") != "workflow_dispatch" or run.get("head_branch") != "main":
+            continue
+        if current is not None and str(run.get("id")) == current:
             continue
         status = run.get("status")
         if status != "completed":
@@ -152,7 +157,8 @@ def dispatch():
     query = urllib.parse.urlencode({"branch": "main", "event": "workflow_dispatch", "per_page": 50})
     rows = api("GET", f"{workflow}/runs?{query}")
     if not isinstance(rows, dict) or not dispatch_allowed(rows.get("workflow_runs"),
-                                                            datetime.datetime.now(datetime.timezone.utc)):
+                                                            datetime.datetime.now(datetime.timezone.utc),
+                                                            os.environ.get("GITHUB_RUN_ID")):
         print(json.dumps({"dispatched": False, "reason": "BULK_RUN_ACTIVE_OR_COOLDOWN"}))
         return 0
     api("POST", f"{workflow}/dispatches", {"ref": "main", "inputs": {"mode": "bulk"}})
