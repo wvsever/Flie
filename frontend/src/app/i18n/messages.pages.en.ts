@@ -6075,7 +6075,7 @@ export const pagesEn = {
   'equipment.nextOn': 'Next inspection by (optional)',
   'equipment.nextHint': 'The day the report names. Flie works out none.',
   'equipment.liftingHint':
-    'Lifting equipment: a complete check by a recognised body at least every 12 months. Cables, chains, hooks and similar gear at least every three months, unless that body agrees to a longer period for goods equipment that is rarely used (ARAB, arts. 280 and 281).',
+    'Equipment that lifts people, or loads above or near people: a check by a recognised body before first use and after a change that matters for safety, and a complete check at least every 12 months. Cables, chains, hooks and similar gear at least every three months. That body may agree to a longer period, 12 months at most, for goods equipment that is rarely used (ARAB, arts. 280 and 281).',
   'equipment.inspectedBy': 'Inspected by',
   'equipment.inspectedByHint': 'The company or service, not a person’s name.',
   'equipment.result': 'What the report says',
@@ -8322,7 +8322,7 @@ export const pagesEn = {
   'maintenance.service.no-rule':
     'Flie does not hold a rule for boilers at this site: it counts days only when the site’s region is recorded as Flanders. If the region is missing, record it with the site.',
   'maintenance.service.brussels':
-    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. The certificate goes to Brussels Environment within 30 days. Read in the version of November 2024; Flie counts no dates for Brussels, and later changes were not checked.',
+    'Brussels asks a periodic check at least every two years for gas boilers and gas water heaters, and every year for oil or solid fuel, whatever the power (decree of 21 June 2018, art. 2.2.1). Also a check when a gas water heater is placed or replaced and after each work on the combustion part. A gas or oil boiler that is placed or replaced also needs an EPB acceptance check within a month of first use (art. 2.1.1). The certificate goes to Brussels Environment within 30 days. Read in the version of November 2024; Flie counts no dates for Brussels, and later changes were not checked.',
   'maintenance.service.unknown':
     'The interval depends on the fuel and the power, and one of them is not recorded.',
   'maintenance.service.no-interval':
@@ -8347,7 +8347,7 @@ export const pagesEn = {
   'maintenance.leak.flanders':
     'Flanders asks more (VLAREM II, arts. 5.16.3.3 and 6.8.1.2) from 5 tonnes CO₂ equivalent of fluorinated gas, or 10 when the unit is labelled hermetically sealed. Measures to find and close a leak within 14 days; no top-up before the repair and a leak check; another check within a month, but not on the day of the repair. Leak loss at most 5% per calendar year. Above 10% two years in a row: out of service within 12 months, and written notice to the environmental enforcement division within 14 days. The cooling company warns the owner in writing when the loss is too high (VLAREL, art. 53/7). Air conditioning above 70 kW: an inspection every five years. These Flemish texts still cite the former EU regulation 517/2014.',
   'maintenance.leak.brussels':
-    'Brussels has its own checks for installations that need an environmental permit or declaration, also with propane, ammonia or CO₂ as refrigerant. They can be stricter: the guide of Brussels Environment (February 2025) names a visual check every month, maintenance every year and leak checks from 3 kg. That guide explains the rules; it is not the law itself. Look in the permit and ask Brussels Environment.',
+    'Brussels asks more (decree of 29 November 2018) from 5 tonnes CO₂ equivalent of fluorinated gas, from 3 kg of a refrigerant in safety group A2L, A2, B2L, B2, A3 or B3, such as R-32, propane or ammonia, or with more than 10 kW of compressor power on one circuit. A visual check every month, and a leak check and maintenance every year (art. 5). Repair a leak as soon as possible, with HFCs within 14 days; check right after the repair and, with HFCs, again within a month, but not on the day of the repair (art. 6). HFC loss at most 5% per calendar year. Above 10% two years in a row: out of service and dismantled within 12 months, unless Brussels Environment grants an exception (art. 4). The permit may set more. A new heat pump in a heating system also needs an EPB acceptance check within a month of first use (decree of 21 June 2018, art. 2.1.1). Air conditioning above 12 kW needs an EPB inspection at least every 15 years, above 100 kW every 5 (art. 3.1.1). These thresholds are those of 2018; later changes were not checked.',
   'maintenance.leak.wallonia':
     'Wallonia may ask more than this EU regulation. Flie does not hold the Walloon rules for cooling: ask the Walloon administration.',
   'maintenance.leak.source':
@@ -9983,7 +9983,7 @@ export const pagesEn = {
   'choices.sickPayList.what':
     'The first sick day, the kind of certificate, when it was sent and confirmed, and how it ended. No illness, length, doctor or amount. Only administrators see it and each reading is recorded.',
   'choices.sickPayList.law':
-    'That somebody was ill is health data (GDPR, art. 9). First settle the legal ground, the access and the keeping period with your adviser.',
+    'That somebody was ill is health data (GDPR, art. 9). First settle the legal ground, the access and the keeping period with your adviser. We found no law that sets a period for your company. Claims on the sector fund lapse after three years (Act of 7 January 1958, art. 21): ask whether that covers this refund.',
   'choices.sickPayList.link': 'Open the sick notes',
   'choices.leaveBalance.title': 'Holiday days per worker',
   'choices.leaveBalance.question': 'Do you want to see in Flie who has holiday days left?',

@@ -6241,7 +6241,7 @@ export const pagesFr: PageMessages = {
   'equipment.nextOn': 'Prochain contrôle au plus tard le (facultatif)',
   'equipment.nextHint': 'Le jour indiqué par le rapport. Flie n’en calcule aucun.',
   'equipment.liftingHint':
-    'Engins de levage : un examen complet par un organisme agréé au moins tous les 12 mois. Câbles, chaînes, crochets et accessoires semblables au moins tous les trois mois, sauf si cet organisme accepte une période plus longue pour des engins pour marchandises peu utilisés (RGPT, art. 280 et 281).',
+    'Engins qui lèvent des personnes, ou des charges au-dessus ou près de personnes : un contrôle par un organisme agréé avant la première utilisation et après une modification qui compte pour la sécurité, et un examen complet au moins tous les 12 mois. Câbles, chaînes, crochets et accessoires semblables au moins tous les trois mois. Cet organisme peut accepter une période plus longue, de 12 mois au plus, pour des engins pour marchandises peu utilisés (RGPT, art. 280 et 281).',
   'equipment.inspectedBy': 'Contrôlé par',
   'equipment.inspectedByHint': 'L’entreprise ou le service, pas le nom d’une personne.',
   'equipment.result': 'Ce que dit le rapport',
@@ -8540,7 +8540,7 @@ export const pagesFr: PageMessages = {
   'maintenance.service.no-rule':
     'Flie ne contient pas de règle pour les chaudières de ce chantier : il ne compte des jours que si la région du chantier est notée comme Flandre. Si la région manque, notez-la sur le chantier.',
   'maintenance.service.brussels':
-    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. L’attestation va à Bruxelles Environnement dans les 30 jours. Lu dans la version de novembre 2024 ; Flie ne compte pas de dates pour Bruxelles, et les modifications ultérieures n’ont pas été vérifiées.',
+    'Bruxelles demande un contrôle périodique au moins tous les deux ans pour les chaudières et chauffe-eau au gaz, et chaque année pour le mazout ou un combustible solide, quelle que soit la puissance (arrêté du 21 juin 2018, art. 2.2.1). Aussi un contrôle quand un chauffe-eau au gaz est placé ou remplacé et après chaque intervention sur la partie combustion. Une chaudière au gaz ou au mazout placée ou remplacée demande aussi une réception PEB dans le mois de la mise en service (art. 2.1.1). L’attestation va à Bruxelles Environnement dans les 30 jours. Lu dans la version de novembre 2024 ; Flie ne compte pas de dates pour Bruxelles, et les modifications ultérieures n’ont pas été vérifiées.',
   'maintenance.service.unknown':
     'Le délai dépend du combustible et de la puissance, et l’un des deux n’est pas noté.',
   'maintenance.service.no-interval':
@@ -8566,7 +8566,7 @@ export const pagesFr: PageMessages = {
   'maintenance.leak.flanders':
     'La Flandre demande davantage (VLAREM II, art. 5.16.3.3 et 6.8.1.2) à partir de 5 tonnes d’équivalent CO₂ de gaz fluoré, ou 10 si l’appareil est étiqueté hermétiquement scellé. Mesures pour trouver et colmater une fuite dans les 14 jours ; pas d’appoint avant la réparation et un contrôle d’étanchéité ; un nouveau contrôle dans le mois, mais pas le jour de la réparation. Perte de 5 % au plus par année civile. Plus de 10 % deux années de suite : mise hors service dans les 12 mois, et avis écrit au service flamand de contrôle de l’environnement dans les 14 jours. L’entreprise de froid avertit le propriétaire par écrit si la perte est trop élevée (VLAREL, art. 53/7). Climatisation de plus de 70 kW : un contrôle tous les cinq ans. Ces textes flamands citent encore l’ancien règlement européen 517/2014.',
   'maintenance.leak.brussels':
-    'Bruxelles a ses propres contrôles pour les installations soumises à permis d’environnement ou à déclaration, aussi avec du propane, de l’ammoniac ou du CO₂ comme fluide. Ils peuvent être plus stricts : le guide de Bruxelles Environnement (février 2025) cite un contrôle visuel chaque mois, un entretien chaque année et des contrôles d’étanchéité à partir de 3 kg. Ce guide explique les règles ; il n’est pas la loi elle-même. Regardez dans le permis et demandez à Bruxelles Environnement.',
+    'Bruxelles demande davantage (arrêté du 29 novembre 2018) à partir de 5 tonnes d’équivalent CO₂ de gaz fluoré, à partir de 3 kg d’un fluide du groupe de sécurité A2L, A2, B2L, B2, A3 ou B3, comme le R-32, le propane ou l’ammoniac, ou avec plus de 10 kW de puissance de compresseur sur un même circuit. Un contrôle visuel chaque mois, un contrôle d’étanchéité et un entretien chaque année (art. 5). Réparez une fuite dès que possible, avec des HFC dans les 14 jours ; contrôlez juste après la réparation et, avec des HFC, encore une fois dans le mois, mais pas le jour de la réparation (art. 6). Perte de HFC de 5 % au plus par année civile. Plus de 10 % deux années de suite : mise hors service et démantèlement dans les 12 mois, sauf dérogation de Bruxelles Environnement (art. 4). Le permis peut exiger plus. Une nouvelle pompe à chaleur dans un système de chauffage demande aussi une réception PEB dans le mois de la mise en service (arrêté du 21 juin 2018, art. 2.1.1). Une climatisation de plus de 12 kW demande un diagnostic PEB au moins tous les 15 ans, au-delà de 100 kW tous les 5 ans (art. 3.1.1). Ces seuils sont ceux de 2018 ; les modifications ultérieures n’ont pas été vérifiées.',
   'maintenance.leak.wallonia':
     'La Wallonie peut demander plus que ce règlement européen. Flie ne contient pas les règles wallonnes sur le froid : demandez à l’administration wallonne.',
   'maintenance.leak.source':
@@ -10238,7 +10238,7 @@ export const pagesFr: PageMessages = {
   'choices.sickPayList.what':
     'Le premier jour de maladie, le type de certificat, les dates d’envoi et de confirmation, et l’issue. Ni maladie, ni durée, ni médecin, ni montant. Seuls les administrateurs y ont accès et chaque lecture est enregistrée.',
   'choices.sickPayList.law':
-    'Le fait qu’une personne a été malade est une donnée de santé (RGPD, art. 9). Fixez d’abord avec votre conseiller la base légale, l’accès et la durée de conservation.',
+    'Le fait qu’une personne a été malade est une donnée de santé (RGPD, art. 9). Fixez d’abord avec votre conseiller la base légale, l’accès et la durée de conservation. Nous n’avons trouvé aucune loi qui fixe une durée pour votre entreprise. Les demandes contre le fonds sectoriel se prescrivent par trois ans (loi du 7 janvier 1958, art. 21) : demandez si cela vaut aussi pour ce remboursement.',
   'choices.sickPayList.link': 'Ouvrir les certificats de maladie',
   'choices.leaveBalance.title': 'Jours de congé par travailleur',
   'choices.leaveBalance.question': 'Voulez-vous voir dans Flie qui a encore des jours de congé ?',
