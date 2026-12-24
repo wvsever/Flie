@@ -1,7 +1,8 @@
 /**
  * What is open on an invoice and how late it is, worked out in the browser (BC66, ADR 0133), and
  * the term a first reminder gives a consumer: art. XIX.2 of the Economic Law Code, with working
- * days as art. I.1, 9° counts them. Flie adds no interest and no costs. Pure functions.
+ * days as art. I.1, 9° counts them. Interest and costs are in
+ * `late-claim-rules.ts` and never part of what is open. Pure functions.
  */
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import { shiftDays } from '../shared/today';

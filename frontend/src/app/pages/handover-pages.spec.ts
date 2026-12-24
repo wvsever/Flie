@@ -152,6 +152,7 @@ describe('HeldAmounts (BC68)', () => {
         },
       ],
     });
+    http.expectOne('/api/v1/interest-rates').flush({ rates: [] });
     await settle(fixture);
     http.expectOne('/api/v1/held-amounts').flush({ amounts: [HELD] });
     await settle(fixture);

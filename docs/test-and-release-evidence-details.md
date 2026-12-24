@@ -145,3 +145,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="ev-25e511ff-737e-4410-8156-34159c6ad825"></a>[VAT rates for special buildings, the suggestion on quotations, and deposits without an invoice (BC10, BC83)](evidence/ev-25e511ff-737e-4410-8156-34159c6ad825.md)
 - <a id="ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346"></a>[Site diary, waste and safety sheets without a signal, and the technician's page (BC7, BC49, BC52, BC57, BC64)](evidence/ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346.md)
 - <a id="ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3"></a>[Reminders for safety, tenders, vehicle fines and inspections (BC49, BC58, BC60, BC92)](evidence/ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3.md)
+- <a id="ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156"></a>[Interest on late payment, bank files and payment files (BC66, BC68, BC70)](evidence/ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156.md)

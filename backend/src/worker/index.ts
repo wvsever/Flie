@@ -318,6 +318,8 @@ import * as supplierSettlements from '../application/supplier-settlements';
 import { D1SettlementStore } from './adapters/d1-settlement-store';
 import * as customerPayments from '../application/customer-payments';
 import { D1CustomerPaymentStore } from './adapters/d1-customer-payment-store';
+import * as interestRates from '../application/interest-rates';
+import { D1InterestRateStore } from './adapters/d1-interest-rate-store';
 import * as quotationFollowUps from '../application/quotation-follow-ups';
 import { D1FollowUpStore } from './adapters/d1-follow-up-store';
 import * as paymentHolds from '../application/payment-holds';
@@ -3699,6 +3701,11 @@ function customerPaymentDeps(c: Context): customerPayments.CustomerPaymentDeps {
   return { ...c.sites, customerPayments: new D1CustomerPaymentStore(c.env.DB) };
 }
 
+const interestRateDeps = (c: Context): interestRates.InterestRateDeps => ({
+  interestRates: new D1InterestRateStore(c.env.DB),
+  clock: c.sites.clock,
+});
+
 function followUpDeps(c: Context): quotationFollowUps.FollowUpDeps {
   return {
     followUps: new D1FollowUpStore(c.env.DB),
@@ -3809,6 +3816,13 @@ const OFFICE_MONEY_HANDLERS = {
     (c) => customerPayments.removePaymentEntry(customerPaymentDeps(c), c.actor, id(c)),
     (value) => value,
   ),
+  'interestRates.list': siteRead(
+    (c) => interestRates.listInterestRates(interestRateDeps(c), c.actor),
+    (value) => value,
+  ),
+  'interestRates.save': siteMutation((c, b) =>
+    interestRates.saveInterestRate(interestRateDeps(c), c.actor, b),
+  ),
   'quotationFollowUps.list': siteRead(
     (c) => quotationFollowUps.listFollowUps(followUpDeps(c), c.actor),
     (value) => value,
@@ -3832,6 +3846,13 @@ const OFFICE_MONEY_HANDLERS = {
     }),
   'supplierInvoiceSettlement.remove': siteRead(
     (c) => supplierSettlements.removeSettlement(settlementDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'supplierPaymentFiles.add': added((c, b) =>
+    supplierSettlements.addPaymentFile(settlementDeps(c), c.actor, b),
+  ),
+  'supplierPaymentFile.remove': siteRead(
+    (c) => supplierSettlements.removePaymentFile(settlementDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'paymentHolds.list': siteRead(

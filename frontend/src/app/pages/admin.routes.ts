@@ -169,6 +169,11 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/supplier-invoices/to-pay',
     loadComponent: () => import('./supplier-to-pay').then((m) => m.SupplierToPay),
   },
+  // A payment file for the bank (BC70, ADR 0179).
+  {
+    path: 'withholding-checks/supplier-invoices/payment-file',
+    loadComponent: () => import('./payment-file').then((m) => m.PaymentFilePage),
+  },
   // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
   {
     path: 'withholding-checks/supplier-invoices/:id/order',

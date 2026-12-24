@@ -9292,7 +9292,7 @@ export const pagesFr: PageMessages = {
   'choices.customerPayments.what':
     'Par facture envoyée, le jour et le montant de chaque paiement, les rappels, le type de client et une éventuelle contestation. Les paiements d’un particulier sont des données personnelles. Ils sont conservés aussi longtemps que les paiements aux sous-traitants. Le désactiver masque tout et ne supprime rien.',
   'choices.customerPayments.law':
-    'Un consommateur dispose, après un premier rappel gratuit, d’au moins quatorze jours calendrier avant que des frais puissent être réclamés (art. XIX.2 CDE). Flie montre ce délai et ne calcule jamais d’intérêts ni de frais. Aucun spécialiste n’a relu ceci.',
+    'Un consommateur dispose, après un premier rappel gratuit, d’au moins quatorze jours calendrier avant que des frais puissent être réclamés (art. XIX.2 CDE). Flie montre ce délai et ne calcule intérêts et frais que si vous le demandez. Aucun spécialiste n’a relu ceci.',
   'choices.customerPayments.link': 'Ouvrir les factures payées et en retard',
   'choices.bankruptcy.title': 'Dossiers en cas de faillite',
   'choices.bankruptcy.question':
@@ -9323,7 +9323,7 @@ export const pagesFr: PageMessages = {
   'customerPayments.off':
     'Cette entreprise ne suit pas les paiements des clients dans Flie. Un administrateur peut l’activer dans',
   'customerPayments.never':
-    'Vous notez vous-même ce qui est arrivé. Flie ne lit aucun compte bancaire, n’envoie aucun rappel et ne calcule ni intérêts ni frais.',
+    'Vous notez vous-même ce qui est arrivé, ou vous le confirmez à partir d’un fichier bancaire. Flie ne lit aucun compte bancaire et n’envoie aucun rappel. Il ne calcule intérêts et frais que si vous le demandez.',
   'customerPayments.truncated': 'Seules les 1 000 factures les plus récentes figurent ici.',
   'customerPayments.group.late-more': 'Plus de 60 jours de retard',
   'customerPayments.group.late-60': '31 à 60 jours de retard',
@@ -9467,7 +9467,7 @@ export const pagesFr: PageMessages = {
   'toPay.title': 'Factures fournisseurs à payer',
   'toPay.hint': 'Ce qui reste à payer, par échéance, avec le dernier contrôle à côté.',
   'toPay.never':
-    'Flie ne paie rien, ne prépare aucun virement et ne dit jamais qu’un paiement est permis. Payez via votre banque et notez ici la facture payée.',
+    'Flie ne paie rien et ne dit jamais qu’un paiement est permis. Il peut créer un fichier de virements que vous signez auprès de votre banque. Notez ici quelle facture vous avez payée.',
   'toPay.group.overdue': 'Échues',
   'toPay.group.week': 'Cette semaine',
   'toPay.group.later': 'Plus tard',
@@ -9509,6 +9509,156 @@ export const pagesFr: PageMessages = {
   'toPay.error.already-settled': 'Quelqu’un d’autre l’a lié entre-temps. Rechargez la page.',
   'toPay.error.other-company': 'Cela concerne une autre entreprise.',
   'toPay.error.future': 'Le jour ne peut pas être après aujourd’hui.',
+  'interest.missing.commercial':
+    'Flie ne connaît pas encore le taux pour les paiements en retard entre entreprises à partir du {day}. Saisissez le taux officiel ; toute l’entreprise l’utilisera.',
+  'interest.missing.legal':
+    'Flie ne connaît pas encore le taux d’intérêt légal à partir du {day}. Saisissez le taux officiel ; toute l’entreprise l’utilisera.',
+  'interest.official': 'Le chercher auprès du SPF Finances',
+  'interest.rate': 'Taux à partir du {day}, en % par an',
+  'interest.save': 'Enregistrer le taux',
+  'interest.failed': 'Cela n’a pas fonctionné. Réessayez.',
+  'lateClaim.title': 'Intérêts et frais',
+  'lateClaim.open': 'Calculer les intérêts et les frais',
+  'lateClaim.lastDay': 'Dernier jour pour payer',
+  'lateClaim.lastDayHint':
+    'Cette facture n’a pas d’échéance. Sans accord, une entreprise ou une autorité publique paie dans les 30 jours de la réception de la facture, ou des travaux s’ils sont venus après. Flie ne conserve pas ce jour.',
+  'lateClaim.rate': 'Intérêts prévus par vos conditions, en % par an (facultatif)',
+  'lateClaim.rateHint.business': 'Laissez vide pour utiliser le taux officiel.',
+  'lateClaim.rateHint.consumer':
+    'Un particulier ne doit que ce que prévoient vos conditions, au plus le taux officiel entre entreprises.',
+  'lateClaim.compensation':
+    'Indemnité forfaitaire prévue par vos conditions, en euros (facultatif)',
+  'lateClaim.compensationHint':
+    'Au plus 20 € pour un solde jusqu’à 150 € ; 30 € plus 10 % de la partie entre 150 € et 500 € ; 65 € plus 5 % de la partie au-delà de 500 €, et jamais plus de 2 000 €. Flie réduit ce qui dépasse.',
+  'lateClaim.fromReminder':
+    'Notre entreprise est une PME et fait courir les intérêts dès le lendemain du rappel',
+  'lateClaim.wrong': 'Saisissez un montant ou un pourcentage, par exemple 100 ou 8,5.',
+  'lateClaim.failed': 'Les taux n’ont pas pu être chargés. Rechargez la page.',
+  'lateClaim.line': 'Intérêts de {rate} % sur {amount}, du {from} au {until} inclus ({days} jours)',
+  'lateClaim.line.one': 'Intérêts de {rate} % sur {amount}, le {from} (1 jour)',
+  'lateClaim.costs.business': 'Montant forfaitaire pour frais de recouvrement',
+  'lateClaim.costs.consumer': 'Indemnité forfaitaire selon nos conditions',
+  'lateClaim.total': '{extra} en plus, {total} au total aujourd’hui',
+  'lateClaim.rateLowered':
+    'Les intérêts prévus par vos conditions dépassent le maximum pour un particulier. Flie a utilisé le taux officiel.',
+  'lateClaim.costsLowered':
+    'L’indemnité prévue par vos conditions dépasse le maximum pour ce montant. Flie a utilisé le maximum.',
+  'lateClaim.check.business':
+    'Vérifiez d’abord que vous avez fait ce que demande le contrat et que le client n’a pas de raison valable pour ce retard. Une indemnité prévue par vos conditions et des frais plus élevés, comme ceux d’un avocat, ne sont pas comptés ici.',
+  'lateClaim.check.consumer':
+    'Vous ne pouvez le demander que si vos conditions le prévoient, si elles donnent au client un droit équivalent envers vous et si le premier rappel était complet. En cas de doute, demandez à votre conseiller.',
+  'lateClaim.check.authority':
+    'Pour les marchés publics, le délai de vérification de votre déclaration précède le délai de paiement. Le dernier jour pour payer peut donc être plus tardif que sur la facture.',
+  'lateClaim.counted':
+    'Intérêts simples, 365 jours par an, à partir du lendemain du dernier jour pour payer. Le jour d’un paiement compte encore. Un paiement réduit d’abord la facture ; l’argent retenu et les notes de crédit ne portent pas d’intérêts. La facture elle-même ne change pas et Flie n’en conserve rien.',
+  'lateClaim.source':
+    'Loi du 2 août 2002, art. 5 et 6 ; Code de droit économique, art. XIX.2 et XIX.4 ; taux publiés par le SPF Finances. Une lecture des textes officiels par une IA ; aucun juriste ne l’a vérifiée.',
+  'lateClaim.state.unknown-customer':
+    'Choisissez ci-dessus le type de client. Les règles diffèrent, Flie ne calcule donc encore rien.',
+  'lateClaim.state.disputed': 'Le client conteste cette facture. Réglez d’abord cela.',
+  'lateClaim.state.no-day': 'Saisissez le dernier jour pour payer.',
+  'lateClaim.state.not-late': 'Rien n’a été payé en retard ; il n’y a donc ni intérêts ni frais.',
+  'lateClaim.state.no-reminder':
+    'Envoyez après l’échéance un premier rappel gratuit et notez-le ci-dessus. Ce n’est qu’après son délai que vous pouvez demander des intérêts ou des frais à un particulier.',
+  'lateClaim.state.term-runs':
+    'Le délai du premier rappel court jusqu’au {day} inclus. D’ici là, vous ne pouvez demander ni intérêts ni frais.',
+  'lateClaim.state.no-terms':
+    'Saisissez ce que vos conditions prévoient en cas de retard. Si elles n’en disent rien, demandez à votre conseiller ce que vous pouvez réclamer.',
+  'lateClaim.letter': 'Texte de la lettre',
+  'lateClaim.doc.subject': 'Paiement tardif de la facture {number}',
+  'lateClaim.doc.open':
+    'La facture {number} devait être payée au plus tard le {day}. Il reste {amount} à payer.',
+  'lateClaim.doc.late':
+    'La facture {number} devait être payée au plus tard le {day}. Elle a été payée après ce jour.',
+  'lateClaim.doc.reminded':
+    'Nous vous avons envoyé un premier rappel le {day}, et son délai est écoulé.',
+  'lateClaim.doc.basis.business':
+    'Nous demandons donc des intérêts et un montant forfaitaire pour frais de recouvrement (loi du 2 août 2002, art. 5 et 6).',
+  'lateClaim.doc.basis.consumer':
+    'Nous demandons donc ce que nos conditions prévoient en cas de retard, dans les limites de l’art. XIX.4 du Code de droit économique.',
+  'lateClaim.doc.total': 'À payer le {day} : {amount}',
+  'lateClaim.doc.runs': 'Les intérêts continuent jusqu’au jour de votre paiement.',
+  'held.interest': '{amount} d’intérêts à {rate} %, du {from} au {until} inclus',
+  'held.doc.interest':
+    'Les quinze jours sont écoulés. Jusqu’au {day} inclus, {amount} d’intérêts au taux légal sont aussi dus, et ils continuent jusqu’à la libération.',
+  'bankFile.title': 'Paiements d’un fichier bancaire',
+  'bankFile.hint':
+    'Ouvrez le fichier d’extraits de votre banque et voyez à quelle facture correspond chaque paiement.',
+  'bankFile.choose': 'Fichier d’extraits de votre banque',
+  'bankFile.chooseHint':
+    'Un fichier CODA ou camt.053 (XML). Votre banque en ligne peut le créer, ou demandez-le à votre banque.',
+  'bankFile.private':
+    'Le fichier reste sur cet appareil et disparaît quand vous quittez la page. Flie ne montre et ne conserve aucun numéro de compte. Seul un paiement que vous notez est conservé, avec son jour et son montant.',
+  'bankFile.payments': 'Argent reçu',
+  'bankFile.found': 'Paiements dans le fichier : {count}. Entièrement notés : {done}.',
+  'bankFile.skipped':
+    'Laissés de côté, car la banque ne les avait pas encore comptabilisés ou annulait un paiement : {count}.',
+  'bankFile.none': 'Selon ce fichier, aucun argent n’a été reçu.',
+  'bankFile.noName': 'sans nom',
+  'bankFile.noText': 'Sans communication',
+  'bankFile.invoice': 'Pour la facture',
+  'bankFile.pick': 'Pas pour une facture, ou choisissez-en une',
+  'bankFile.option': '{number} · {name} · {amount} à payer',
+  'bankFile.match.number': 'La communication mentionne cette facture.',
+  'bankFile.match.amount-and-name': 'Même montant et même nom. Vérifiez.',
+  'bankFile.match.amount': 'Seul le montant est le même. Vérifiez.',
+  'bankFile.match.name': 'Seul le nom est le même. Vérifiez.',
+  'bankFile.amount': 'Montant pour cette facture, en euros',
+  'bankFile.rest': '{amount} de ce paiement ne sont pas encore notés.',
+  'bankFile.record': 'Noter',
+  'bankFile.recordNamed': 'Noter le paiement {payment}',
+  'bankFile.recorded': '{amount} notés sur {number}',
+  'bankFile.typed': 'Quelqu’un a peut-être déjà saisi ce paiement : voir {number}.',
+  'bankFile.reused': 'Quelqu’un a noté ce paiement entre-temps. La liste est de nouveau à jour.',
+  'bankFile.problem.not-a-statement':
+    'Ce n’est pas un fichier CODA ou camt.053. Demandez l’un des deux à votre banque.',
+  'bankFile.problem.damaged':
+    'Le fichier est incomplet ou ses totaux sont faux. Téléchargez-le à nouveau auprès de votre banque.',
+  'bankFile.problem.not-euro': 'Le compte de ce fichier n’est pas en euros.',
+  'bankFile.problem.too-large': 'Le fichier dépasse 10 Mo. Téléchargez une période plus courte.',
+  'paymentFile.title': 'Fichier de paiement pour la banque',
+  'paymentFile.hint':
+    'Cochez les factures à payer et créez un seul fichier avec tous les virements.',
+  'paymentFile.never':
+    'Flie ne paie rien et n’envoie rien. Vous chargez le fichier auprès de votre banque, vous le vérifiez et vous le signez. Flie ne dit pas qu’un paiement est permis.',
+  'paymentFile.from': 'Payé depuis',
+  'paymentFile.payerName': 'Nom de votre compte',
+  'paymentFile.payerIban': 'Votre numéro de compte (IBAN)',
+  'paymentFile.payOn': 'Payer le',
+  'paymentFile.invoices': 'Factures',
+  'paymentFile.read': 'Lire les numéros de compte dans les fichiers de facture des fournisseurs',
+  'paymentFile.readHint':
+    'Les fichiers XML reçus, par exemple via Peppol. Ils restent sur cet appareil. Vous pouvez aussi saisir les numéros.',
+  'paymentFile.readDone': 'Numéros de compte lus dans {found} fichiers sur {count}.',
+  'paymentFile.fraud':
+    'Flie ne conserve aucun numéro de compte. Un numéro est nouveau ou a changé ? Appelez le fournisseur à un numéro que vous connaissez déjà. Des escrocs envoient des factures avec leur propre compte.',
+  'paymentFile.iban': 'Numéro de compte du fournisseur (IBAN)',
+  'paymentFile.amount': 'Montant en euros',
+  'paymentFile.withhold':
+    'Le dernier contrôle signalait une obligation de retenue. Saisissez seulement ce qui va au fournisseur ; vous versez le reste vous-même à l’ONSS ou au fisc.',
+  'paymentFile.message': 'Communication',
+  'paymentFile.messageHint':
+    'Une communication structurée comme +++090/9337/55493+++, ou le numéro de la facture.',
+  'paymentFile.problem.name': 'Le fournisseur n’a pas de nom lisible par la banque.',
+  'paymentFile.problem.iban': 'Ce numéro de compte est incomplet ou incorrect.',
+  'paymentFile.problem.amount': 'Saisissez un montant supérieur à zéro et au plus le solde ouvert.',
+  'paymentFile.problem.message':
+    'Saisissez une communication. Une communication structurée doit être exactement celle de la facture.',
+  'paymentFile.none': 'Aucune facture fournisseur à payer.',
+  'paymentFile.total': 'Factures : {count}, total {amount}',
+  'paymentFile.make': 'Créer le fichier',
+  'paymentFile.after':
+    'Le fichier va dans vos téléchargements et contient des numéros de compte : supprimez-le dès que la banque l’a reçu. Quand la banque a payé, notez le paiement comme d’habitude. D’ici là, les factures restent ouvertes.',
+  'paymentFile.made':
+    'Fichier créé avec {count} virements. Chargez-le auprès de votre banque et signez-le là-bas.',
+  'paymentFile.failed': 'Le fichier n’a pas été créé. Vérifiez votre connexion et réessayez.',
+  'paymentFile.filed': 'Déjà dans un fichier de paiement pour le {day} : {amount}',
+  'paymentFile.forget': 'Ce fichier n’a pas été utilisé',
+  'paymentFile.confirmForget':
+    'Personne n’a remis ce fichier à la banque ? Flie l’oublie alors pour toutes les factures qu’il contient.',
+  'paymentFile.forgotten': 'Oublié. Les factures peuvent aller dans un nouveau fichier.',
+  'paymentFile.confirmTwice':
+    'Déjà dans un fichier précédent : {numbers}. Si la banque a ce fichier, vous payez deux fois. Créer quand même un nouveau fichier ?',
   'bankruptcy.title': 'Faillite d’un client ou d’un sous-traitant',
   'bankruptcy.hint': 'Ce qui reste dû et le dernier jour pour déclarer votre créance.',
   'bankruptcy.off':
@@ -9831,7 +9981,7 @@ export const pagesFr: PageMessages = {
   'held.left': 'Encore retenu : {left} sur {total}',
   'held.canAsk': 'Vous pouvez demander {amount} ({part}, notée le {date}).',
   'held.breyneHint':
-    'AR du 21 octobre 1971, art. 3 : l’acquéreur libère chaque moitié dans les quinze jours de la demande. Ensuite, des intérêts sont dus ; Flie ne les calcule pas. Non vérifié par un spécialiste.',
+    'AR du 21 octobre 1971, art. 3 : l’acquéreur libère chaque moitié dans les quinze jours de la demande. Ensuite, des intérêts sont dus ; le taux légal compte, et Flie les montre sous chaque demande en retard. Non vérifié par un spécialiste.',
   'held.releases': 'Demandes de libération',
   'held.releases.none': 'Aucune demande notée.',
   'held.part': 'Pour',

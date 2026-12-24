@@ -139,3 +139,4 @@
 | [EV-25e511ff-737e-4410-8156-34159c6ad825](evidence/ev-25e511ff-737e-4410-8156-34159c6ad825.md#ev-25e511ff-737e-4410-8156-34159c6ad825) | VAT rates for special buildings, the suggestion on quotations, and deposits without an invoice (BC10, BC83) |
 | [EV-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346](evidence/ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346.md#ev-b27c4a90-3f5e-4d18-9c61-7a0e52d8f346) | Site diary, waste and safety sheets without a signal, and the technician's page (BC7, BC49, BC52, BC57, BC64) |
 | [EV-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3](evidence/ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3.md#ev-3c9e5d17-62ab-4f08-9b71-d54e8a20c6f3) | Reminders for safety, tenders, vehicle fines and inspections (BC49, BC58, BC60, BC92) |
+| [EV-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156](evidence/ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156.md#ev-5e2b9a47-6c1d-4f38-9b72-e0d4a8c3f156) | Interest on late payment, bank files and payment files (BC66, BC68, BC70) |

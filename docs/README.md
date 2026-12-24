@@ -174,6 +174,9 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Reminders for open paperwork decision | [docs/adr/0171-open-paperwork-reminders.md](adr/0171-open-paperwork-reminders.md) |
 | Links between papers decision | [docs/adr/0172-links-between-papers.md](adr/0172-links-between-papers.md) |
 | Invoices started from a contract period or a stop sheet decision | [docs/adr/0173-invoices-started-from-a-paper.md](adr/0173-invoices-started-from-a-paper.md) |
+| Interest and costs on a late payment decision | [docs/adr/0177-interest-and-costs-on-late-payment.md](adr/0177-interest-and-costs-on-late-payment.md) |
+| Matching a bank file decision | [docs/adr/0178-matching-a-bank-file.md](adr/0178-matching-a-bank-file.md) |
+| Payment file for the bank decision | [docs/adr/0179-payment-file-for-the-bank.md](adr/0179-payment-file-for-the-bank.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |
