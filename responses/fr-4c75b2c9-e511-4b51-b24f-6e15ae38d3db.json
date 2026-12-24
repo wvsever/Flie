@@ -1,0 +1,635 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T05:55:18Z",
+  "executorCommit": "eeaacb431c8367a5c20e0528c542e84d1bfc8951",
+  "requestCommit": "0cd9f5b9ac73042d4c8eb145b2a49c5b488777ab",
+  "resourceUsage": {
+   "processCpuNanoseconds": 28948976,
+   "processPeakRssBytes": 842039296,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 28948260,
+   "waitedChildCpuNanoseconds": 134310000,
+   "waitedChildPeakRssBytes": 842039296
+  },
+  "runAttempt": "1",
+  "runId": "51521682975",
+  "startedAt": "2026-12-24T05:55:17Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 23951,
+   "path": "responses/fr-4c75b2c9-e511-4b51-b24f-6e15ae38d3db/plan.json",
+   "sha256": "95f60f6fafc6ac3bc7791c3cf16cad75be71e2cc91602919baecaef2600ee279"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-4c75b2c9-e511-4b51-b24f-6e15ae38d3db",
+ "requestSha256": "08a89904e47eac155dc3166322c016514f36b6ccaa5d5eaad3ce1349f5452e05",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 25,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "08f098d80f9cc8ef15266c2a16daa2be6a477a5421c41ca38f312a7e9c077c15",
+    "id": "lk-00b63d79-caa6-485a-a2cf-d518d1bc842d",
+    "pinnedDigest": "08f098d80f9cc8ef15266c2a16daa2be6a477a5421c41ca38f312a7e9c077c15",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "443df1e42a023aad7677b0e59d61ae86283cc2745de10d38306e51d6666ca2d3",
+    "id": "lk-030d6808-eb3e-4e6d-b681-86201c0065db",
+    "pinnedDigest": "443df1e42a023aad7677b0e59d61ae86283cc2745de10d38306e51d6666ca2d3",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "e15a78294752b5065014db747ca0a12f2de852e805afe041ac9ff9c0148af954",
+    "id": "lk-07072692-523a-4e06-b749-a34be7e14a85",
+    "pinnedDigest": "e15a78294752b5065014db747ca0a12f2de852e805afe041ac9ff9c0148af954",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "8e69aed012ddbba4f5704f43ac82f9df694a95d702317d0965f849cc0fdc27c2",
+    "id": "lk-073e3662-5a0c-4a3f-bedb-9573e382c1ed",
+    "pinnedDigest": "8e69aed012ddbba4f5704f43ac82f9df694a95d702317d0965f849cc0fdc27c2",
+    "readinessReasons": [
+     "Opus claude-20261224-lr7-dates-33: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-95393651d390e3c2a774c9ef-FINAL_REVIEW-claude-20261224-lr7-dates-33.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "4b6d22b93c326726c33d4b2649b55bf9523f1947bf87013cf47329aab42b3de0",
+    "id": "lk-0b854c15-4ac4-4ebc-976f-31588df5be0b",
+    "pinnedDigest": "4b6d22b93c326726c33d4b2649b55bf9523f1947bf87013cf47329aab42b3de0",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-abe99774de79d122d7d52896-INITIAL_REVIEW-run-lr5-opus-w5-abe9-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-abe99774de79d122d7d52896-INITIAL_REVIEW-run-lr5-opus-w5-abe9-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "0e3d1be3fdc437989d632670586d286e1d7d1b85e61b0d79aee9e8c024111c5c",
+    "id": "lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f",
+    "pinnedDigest": "0e3d1be3fdc437989d632670586d286e1d7d1b85e61b0d79aee9e8c024111c5c",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-5c0783494a45dbf6129ef579-INITIAL_REVIEW-chatgpt-p1-011-20261214-review.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "39449d6f6e942a06d9555450be13674a7bc4b463055ec1d72cf417acaf31729f",
+    "id": "lk-17409cbc-bcd5-4593-9c52-12a12ea69016",
+    "pinnedDigest": "39449d6f6e942a06d9555450be13674a7bc4b463055ec1d72cf417acaf31729f",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-5c0783494a45dbf6129ef579-INITIAL_REVIEW-chatgpt-p1-011-20261214-review.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "adfa2c92ee0cade5ddbd7e54af794792e42a767d92ac4a2436238978d4411e63",
+    "id": "lk-1c626cd1-b5af-4e84-9b5b-1c7927a6db01",
+    "pinnedDigest": "adfa2c92ee0cade5ddbd7e54af794792e42a767d92ac4a2436238978d4411e63",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-5c0783494a45dbf6129ef579-INITIAL_REVIEW-chatgpt-p1-011-20261214-review.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "dfe4aede5612cddf8138723819e6ec9db77e063068aa63c32dc77695dafb01ea",
+    "id": "lk-1f3599a1-759a-4db5-8c58-3f92d3387bbe",
+    "pinnedDigest": "dfe4aede5612cddf8138723819e6ec9db77e063068aa63c32dc77695dafb01ea",
+    "readinessReasons": [
+     "Opus claude-20261224-lr7-dates-30: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-c5a75f830b8737055b6c0afa-FINAL_REVIEW-claude-20261224-lr7-dates-30.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "592151d761fbbd4184a1d7478d6c3224b8c8131c443fc3e6be57e6fa8f0d9dc1",
+    "id": "lk-2183b719-5e3f-4007-911a-286df4e5f530",
+    "pinnedDigest": "592151d761fbbd4184a1d7478d6c3224b8c8131c443fc3e6be57e6fa8f0d9dc1",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "28348dedc252b8859e6ddfeb887d3c46361f330243e7ac7c76251a029c1908fa",
+    "id": "lk-2c2378f8-00f6-4637-89a5-c1a8f64fde06",
+    "pinnedDigest": "28348dedc252b8859e6ddfeb887d3c46361f330243e7ac7c76251a029c1908fa",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-4a0c0e7c61b174a51e51d88a-FINAL_REVIEW-run-lr5-opus-p117-fin-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "e92321ca2df8198624f3b587913046b96bb30600fe4edf7af3e5c54a420791e4",
+    "id": "lk-32225c9f-2db2-48a1-b677-5d8d2dccafc0",
+    "pinnedDigest": "e92321ca2df8198624f3b587913046b96bb30600fe4edf7af3e5c54a420791e4",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-71c71bdfd0c63c1323161106-INITIAL_REVIEW-run-lr5-opus-w1-71c7-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2",
+       "f3"
+      ],
+      "result": "lp-71c71bdfd0c63c1323161106-INITIAL_REVIEW-run-lr5-opus-w1-71c7-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "4ae2681168ed3da5b48835de634cb7e379cb432a24af9e88cc6979e8189832ef",
+    "id": "lk-331b0af5-e153-4feb-981b-27a79009c904",
+    "pinnedDigest": "4ae2681168ed3da5b48835de634cb7e379cb432a24af9e88cc6979e8189832ef",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1",
+       "f2"
+      ],
+      "result": "lp-ecb0c8136429e4282cfe82fa-INITIAL_REVIEW-run-lr5-opus-w22-ecb0-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-ecb0c8136429e4282cfe82fa-INITIAL_REVIEW-run-lr5-opus-w22-ecb0-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "435eda8af64bdc6d95d44c96965f98531563fbd533941c0ff1eae61b4399b173",
+    "id": "lk-5c660fc9-e689-480d-b878-5a2caaebc3eb",
+    "pinnedDigest": "435eda8af64bdc6d95d44c96965f98531563fbd533941c0ff1eae61b4399b173",
+    "readinessReasons": [
+     "Opus claude-20261224-lr7-dates-30: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-c5a75f830b8737055b6c0afa-FINAL_REVIEW-claude-20261224-lr7-dates-30.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "b2e9c1c5fe700430a441a6cf2ccfe80d20400a2115b1284f04d94dcae7c57909",
+    "id": "lk-69ee58be-74b0-4427-bb6b-d565d62f5f0f",
+    "pinnedDigest": "b2e9c1c5fe700430a441a6cf2ccfe80d20400a2115b1284f04d94dcae7c57909",
+    "readinessReasons": [
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "fd6e796ee08b3c1c3f8335205b71a882d227f475409b416d6a9c3eb1a0fd25b2",
+    "id": "lk-82be730d-22cb-4c07-b5a9-6385be482921",
+    "pinnedDigest": "fd6e796ee08b3c1c3f8335205b71a882d227f475409b416d6a9c3eb1a0fd25b2",
+    "readinessReasons": [
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "d953dea3573b494f28cf92adc919160e6b6b15e5e0fd73c78830ec45be483042",
+    "id": "lk-a1f126e9-79ea-44f1-a16f-e4ea36ab2ff6",
+    "pinnedDigest": "d953dea3573b494f28cf92adc919160e6b6b15e5e0fd73c78830ec45be483042",
+    "readinessReasons": [
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "fa3632db167383a873e6dbc18ac41e361ef69a08f3d1e9fdaa762e80fbdfd3c9",
+    "id": "lk-a75d3fb0-0fbe-41b0-925a-de231cae1166",
+    "pinnedDigest": "fa3632db167383a873e6dbc18ac41e361ef69a08f3d1e9fdaa762e80fbdfd3c9",
+    "readinessReasons": [
+     "Opus claude-20261224-lr7-dates-30: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-c5a75f830b8737055b6c0afa-FINAL_REVIEW-claude-20261224-lr7-dates-30.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "869de6692e8d70e0ea7692cf2cfb4b06baaf2aceca77507dcb68434439ea6400",
+    "id": "lk-a9c68ca8-c641-49b3-bb71-e86c80a19e24",
+    "pinnedDigest": "869de6692e8d70e0ea7692cf2cfb4b06baaf2aceca77507dcb68434439ea6400",
+    "readinessReasons": [
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "564e1e86b963d0fb228099b4fe34da8f4aea8e81abc45e54893fae74e89eb437",
+    "id": "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+    "pinnedDigest": "564e1e86b963d0fb228099b4fe34da8f4aea8e81abc45e54893fae74e89eb437",
+    "readinessReasons": [
+     "Opus claude-20261224-lr7-dates-30: CORRECT with 1 open material finding(s)",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "CORRECT",
+      "findingIds": [
+       "f1"
+      ],
+      "result": "lp-493a15e20ca7f7ec208ca2e0-FINAL_REVIEW-claude-20261224-lr7-dates-30.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "4ba41efd9aec7f71672cc126d3384dbc24d85b6ee489f205626b5808764c3d53",
+    "id": "lk-b0e1cca2-ab3e-45d3-8946-54669694b528",
+    "pinnedDigest": "4ba41efd9aec7f71672cc126d3384dbc24d85b6ee489f205626b5808764c3d53",
+    "readinessReasons": [
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "1eb6e9b63a4cd57ea439b9b43c54e81e4cc66859f82317bdecdefa7c34fd4e24",
+    "id": "lk-c1df48ca-80fa-46c9-be58-5094d1a54bfd",
+    "pinnedDigest": "1eb6e9b63a4cd57ea439b9b43c54e81e4cc66859f82317bdecdefa7c34fd4e24",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-abe99774de79d122d7d52896-INITIAL_REVIEW-run-lr5-opus-w5-abe9-a.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-abe99774de79d122d7d52896-INITIAL_REVIEW-run-lr5-opus-w5-abe9-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "d912746f03b09fffe736d90bd818bb5cfd6b66314160ab520fcbcf0d54d10359",
+    "id": "lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1",
+    "pinnedDigest": "d912746f03b09fffe736d90bd818bb5cfd6b66314160ab520fcbcf0d54d10359",
+    "readinessReasons": [
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]",
+     "only a start date was added to a revision that met the full gate: one separate Opus review of the dated revision is enough"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "835a47e2336bf8f79f68c71c40cca6be23c05f33d5e0d01dae60309ed2500364",
+    "id": "lk-daa0e76b-514b-46f0-b462-984821d3cbda",
+    "pinnedDigest": "835a47e2336bf8f79f68c71c40cca6be23c05f33d5e0d01dae60309ed2500364",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-89623d3c4c77ccba9578efd4-FINAL_REVIEW-run-lr5-opus-w22-ecb01-fa.json"
+     },
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-89623d3c4c77ccba9578efd4-FINAL_REVIEW-run-lr5-opus-w22-ecb01-fb.json"
+     }
+    ],
+    "route": "IMPROVE"
+   },
+   {
+    "currentDigest": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba",
+    "id": "lk-f4973d45-4205-449f-89b7-24f68ba81717",
+    "pinnedDigest": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba",
+    "readinessReasons": [],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [
+     {
+      "disposition": "PASS",
+      "findingIds": [],
+      "result": "lp-a3653340a4cdb6e8ecf91cb3-INITIAL_REVIEW-claude-w25-rev-b.json"
+     }
+    ],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "08f098d80f9cc8ef15266c2a16daa2be6a477a5421c41ca38f312a7e9c077c15",
+      "id": "lk-00b63d79-caa6-485a-a2cf-d518d1bc842d"
+     },
+     {
+      "digest": "443df1e42a023aad7677b0e59d61ae86283cc2745de10d38306e51d6666ca2d3",
+      "id": "lk-030d6808-eb3e-4e6d-b681-86201c0065db"
+     },
+     {
+      "digest": "e15a78294752b5065014db747ca0a12f2de852e805afe041ac9ff9c0148af954",
+      "id": "lk-07072692-523a-4e06-b749-a34be7e14a85"
+     },
+     {
+      "digest": "8e69aed012ddbba4f5704f43ac82f9df694a95d702317d0965f849cc0fdc27c2",
+      "id": "lk-073e3662-5a0c-4a3f-bedb-9573e382c1ed"
+     },
+     {
+      "digest": "4b6d22b93c326726c33d4b2649b55bf9523f1947bf87013cf47329aab42b3de0",
+      "id": "lk-0b854c15-4ac4-4ebc-976f-31588df5be0b"
+     },
+     {
+      "digest": "0e3d1be3fdc437989d632670586d286e1d7d1b85e61b0d79aee9e8c024111c5c",
+      "id": "lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f"
+     },
+     {
+      "digest": "39449d6f6e942a06d9555450be13674a7bc4b463055ec1d72cf417acaf31729f",
+      "id": "lk-17409cbc-bcd5-4593-9c52-12a12ea69016"
+     },
+     {
+      "digest": "adfa2c92ee0cade5ddbd7e54af794792e42a767d92ac4a2436238978d4411e63",
+      "id": "lk-1c626cd1-b5af-4e84-9b5b-1c7927a6db01"
+     },
+     {
+      "digest": "dfe4aede5612cddf8138723819e6ec9db77e063068aa63c32dc77695dafb01ea",
+      "id": "lk-1f3599a1-759a-4db5-8c58-3f92d3387bbe"
+     },
+     {
+      "digest": "592151d761fbbd4184a1d7478d6c3224b8c8131c443fc3e6be57e6fa8f0d9dc1",
+      "id": "lk-2183b719-5e3f-4007-911a-286df4e5f530"
+     },
+     {
+      "digest": "28348dedc252b8859e6ddfeb887d3c46361f330243e7ac7c76251a029c1908fa",
+      "id": "lk-2c2378f8-00f6-4637-89a5-c1a8f64fde06"
+     },
+     {
+      "digest": "e92321ca2df8198624f3b587913046b96bb30600fe4edf7af3e5c54a420791e4",
+      "id": "lk-32225c9f-2db2-48a1-b677-5d8d2dccafc0"
+     },
+     {
+      "digest": "4ae2681168ed3da5b48835de634cb7e379cb432a24af9e88cc6979e8189832ef",
+      "id": "lk-331b0af5-e153-4feb-981b-27a79009c904"
+     },
+     {
+      "digest": "435eda8af64bdc6d95d44c96965f98531563fbd533941c0ff1eae61b4399b173",
+      "id": "lk-5c660fc9-e689-480d-b878-5a2caaebc3eb"
+     },
+     {
+      "digest": "b2e9c1c5fe700430a441a6cf2ccfe80d20400a2115b1284f04d94dcae7c57909",
+      "id": "lk-69ee58be-74b0-4427-bb6b-d565d62f5f0f"
+     },
+     {
+      "digest": "fd6e796ee08b3c1c3f8335205b71a882d227f475409b416d6a9c3eb1a0fd25b2",
+      "id": "lk-82be730d-22cb-4c07-b5a9-6385be482921"
+     },
+     {
+      "digest": "d953dea3573b494f28cf92adc919160e6b6b15e5e0fd73c78830ec45be483042",
+      "id": "lk-a1f126e9-79ea-44f1-a16f-e4ea36ab2ff6"
+     },
+     {
+      "digest": "fa3632db167383a873e6dbc18ac41e361ef69a08f3d1e9fdaa762e80fbdfd3c9",
+      "id": "lk-a75d3fb0-0fbe-41b0-925a-de231cae1166"
+     },
+     {
+      "digest": "869de6692e8d70e0ea7692cf2cfb4b06baaf2aceca77507dcb68434439ea6400",
+      "id": "lk-a9c68ca8-c641-49b3-bb71-e86c80a19e24"
+     },
+     {
+      "digest": "564e1e86b963d0fb228099b4fe34da8f4aea8e81abc45e54893fae74e89eb437",
+      "id": "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22"
+     },
+     {
+      "digest": "4ba41efd9aec7f71672cc126d3384dbc24d85b6ee489f205626b5808764c3d53",
+      "id": "lk-b0e1cca2-ab3e-45d3-8946-54669694b528"
+     },
+     {
+      "digest": "1eb6e9b63a4cd57ea439b9b43c54e81e4cc66859f82317bdecdefa7c34fd4e24",
+      "id": "lk-c1df48ca-80fa-46c9-be58-5094d1a54bfd"
+     },
+     {
+      "digest": "d912746f03b09fffe736d90bd818bb5cfd6b66314160ab520fcbcf0d54d10359",
+      "id": "lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1"
+     },
+     {
+      "digest": "835a47e2336bf8f79f68c71c40cca6be23c05f33d5e0d01dae60309ed2500364",
+      "id": "lk-daa0e76b-514b-46f0-b462-984821d3cbda"
+     },
+     {
+      "digest": "67cf5e2f5dead58b05efaef536a6541cb64934d2354b1a7e4267d8ef5ffd46ba",
+      "id": "lk-f4973d45-4205-449f-89b7-24f68ba81717"
+     }
+    ],
+    "packageId": "lp-a17abc2dcfa8a7e45a107136",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-a2ef1df214e1091576a4a126"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
