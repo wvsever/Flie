@@ -27,6 +27,9 @@ MERGE_REFUSAL_LIMIT = 3
 MERGE_REFUSALS = {}
 MERGE_REFUSAL_MARKER = "<!-- flie-merge-queue:required-check-refusal:v1 -->"
 SYNC_REFUSAL_MARKER = "<!-- flie-merge-queue:branch-sync-refusal:v1 -->"
+SYNC_CONFLICT_MARKER = "<!-- flie-merge-queue:factory-sync-conflict:v1 -->"
+# Regenerated on nearly every legal merge, so a change here says nothing about a real conflict.
+GENERATED_NAVIGATION = ("docs/legal-knowledge/propositions/README.md", "docs/legal-knowledge/review/navigation/")
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
 # Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
 # state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
@@ -1497,6 +1500,46 @@ def factory_recently_started():
     return bool(runs) and now() - parse_time(runs[0]["created_at"]) < datetime.timedelta(minutes=FACTORY_RETRY_MINUTES)
 
 
+def recorded_sync_conflict(pr):
+    """Main's digest of each file in which the Factory found a merge conflict for this exact head, or None."""
+    prefix = SYNC_CONFLICT_MARKER + "\n"
+    for comment in pages(f"/issues/{pr['number']}/comments"):
+        raw = comment.get("body") or ""
+        if (comment.get("user") or {}).get("login") != "github-actions[bot]" or not raw.startswith(prefix):
+            continue
+        try:
+            recorded = json.loads(raw[len(prefix):])
+            if recorded["head"] == pr["head"]["sha"]:
+                return dict(recorded["files"])
+        except (ValueError, TypeError, KeyError):
+            continue
+    return None
+
+
+def main_digest(path, base):
+    content = read_file(path, base)
+    return None if content is None else hashlib.sha256(content).hexdigest()
+
+
+def record_sync_conflict(pr, base, response):
+    """Remember a content conflict, so that the same merge is not tried again after every change of main."""
+    conflicts = (response.get("result") or {}).get("conflicts")
+    if response.get("status") != "CONFLICT" or not isinstance(conflicts, list):
+        return
+    files = [path for path in conflicts if isinstance(path, str) and not path.startswith(GENERATED_NAVIGATION)]
+    if files and recorded_sync_conflict(pr) is None:
+        digests = {path: main_digest(path, base) for path in files[:20]}
+        api("POST", f"/issues/{pr['number']}/comments", {
+            "body": SYNC_CONFLICT_MARKER + "\n" + json.dumps({"head": pr["head"]["sha"], "files": digests},
+                                                             sort_keys=True)})
+
+
+def unchanged_sync_conflict(pr, base):
+    """A file that still conflicts: the head and main's version of the file are those of the refused merge."""
+    return next((path for path, digest in (recorded_sync_conflict(pr) or {}).items()
+                 if digest is not None and main_digest(path, base) == digest), None)
+
+
 def factory_sync(pr, publication, base, enabled):
     """File or follow one publish.sync request through the existing Factory request workflow.
     Returns True while the sync is in flight, False once the Factory refused it."""
@@ -1505,13 +1548,21 @@ def factory_sync(pr, publication, base, enabled):
     trace("factory_sync_observed", pr=pr["number"], head=head, base=base, requestId=rid)
     stored = read_file(f"responses/{rid}.json", FACTORY_RESPONSES)
     if stored is not None:
-        state, reason = factory_outcome(json.loads(stored))
+        response = json.loads(stored)
+        state, reason = factory_outcome(response)
+        if enabled:
+            record_sync_conflict(pr, base, response)
         trace("factory_sync_answered", pr=pr["number"], head=head, base=base, requestId=rid, state=state)
         mark(pr, state, reason, enabled)
         return state != "queue:blocked"
     path = f"factory-requests/{rid}.json"
     filed = read_file(path, FACTORY_BRANCH)
     if filed is None:
+        conflict = unchanged_sync_conflict(pr, base)
+        if conflict:
+            mark(pr, "queue:blocked", f"Factory sync refused earlier and {conflict} still conflicts with main: it "
+                 "needs a new Factory improvement and independent review", enabled)
+            return False
         mark(pr, "queue:stale", f"Filing Factory publish.sync {rid} to merge main into the publication", enabled)
         if not enabled:
             return True
