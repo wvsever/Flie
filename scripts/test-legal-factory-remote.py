@@ -1666,9 +1666,9 @@ class PublicationCheckpointTest(unittest.TestCase):
             mixed = health.review_publication_plan(dict(staged, rows=staged["rows"] + fresh), now)
             self.assertEqual(mixed["trigger"], trigger)
             self.assertEqual(bool(set(mixed["submissionRequestIds"]) & set(ids[:4])), trigger == "SPLIT_RETRY")
-            # The group that waits is deferred, so the workflow asks for the next run.
-            self.assertEqual(set(mixed["submissionRequestIds"]) | set(mixed["deferredSubmissions"]),
-                             set(ids[:4]) | set(ids[20:31]))
+            # Every waiting review is named, so the workflow asks for the next run.
+            self.assertEqual({rid for key in ("submissionRequestIds", "deferredSubmissions", "overlappingSubmissions")
+                              for rid in mixed[key]}, set(ids[:4]) | set(ids[20:31]))
         for row in staged["rows"]:
             row["preparations"][0]["submissionCount"] = 1
         self.assertEqual(health.review_publication_plan(staged, now)["trigger"], "WAIT")
