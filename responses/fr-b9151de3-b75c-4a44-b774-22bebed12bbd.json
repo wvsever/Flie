@@ -1,0 +1,467 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T13:01:20Z",
+  "executorCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "requestCommit": "002ec94c5b710eeab85fc3f3a534d417c7405ff8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 615205754,
+   "processPeakRssBytes": 860811264,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 615205474,
+   "waitedChildCpuNanoseconds": 4234000,
+   "waitedChildPeakRssBytes": 860811264
+  },
+  "runAttempt": "1",
+  "runId": "51590108005",
+  "startedAt": "2026-12-24T13:01:19Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-b9151de3-b75c-4a44-b774-22bebed12bbd",
+ "requestSha256": "02edf227480df3993f6b029054e6370ec2b1c4e9ac44bfac372152eac86b27de",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "4f4a6828a5cf6ed842261178cda5a24f8a183ebd371ab4c01f5b78fa0ff49eba",
+   "digestVersion": "2",
+   "executorCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+   "mainCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+   "propositionDigests": {
+    "lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7": "2a0ab13a1ce7f014cfff86a4637f4a4c4b77edb2fb2195532cbfbec91d069ad1",
+    "lk-7444bf85-ee22-4fc8-bee0-4b09f7f8772b": "3c4bb4e28b4f665604846a16f843c56cf1e37dd5b5443d724592cc27a9420fdf",
+    "lk-edc3a459-8300-48cb-84e9-ea87eebfb303": "2cd6dd89aaaa43a64e63d119eb645908ad492b4ec31e3b8725bfb75da33a6b62",
+    "lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5": "c46a8a5083805ca907e1fd2f10820748d5005daa590f93874af3ee8f64e48501"
+   },
+   "sourcesDigest": "2cbe1d199cee2587b857408c68d2c884404a48c280d9b9b72f46470d9b2f5916",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "b9dcca066c38e4861e303a4a6704f7eafe2d3af42aa7346edc5ec8c51cf82546",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f078c041a2f2d598ec1a4bbf7c012b1b0f672346a136effa1d8020afc7f10702"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "97ded2edfb068ae8b114d1a51f3803c8429ccb26519d19406073e4b9679708e7",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 97ded2edfb06; this record has 3c4bb4e28b4f",
+      "propositionId": "lk-7444bf85-ee22-4fc8-bee0-4b09f7f8772b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3c4bb4e28b4f665604846a16f843c56cf1e37dd5b5443d724592cc27a9420fdf",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-56c93f79c554b915537ef928",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-79996dc48743b4ef480cbd57",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7fcaf31f04180a26cedb3ea0",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-826fa182177189b5be79d432",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7444bf85-ee22-4fc8-bee0-4b09f7f8772b",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "2a0ab13a1ce7f014cfff86a4637f4a4c4b77edb2fb2195532cbfbec91d069ad1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-826fa182177189b5be79d432",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-56c93f79c554b915537ef928",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-79996dc48743b4ef480cbd57",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7fcaf31f04180a26cedb3ea0",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c46a8a5083805ca907e1fd2f10820748d5005daa590f93874af3ee8f64e48501",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-826fa182177189b5be79d432",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-56c93f79c554b915537ef928",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-79996dc48743b4ef480cbd57",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7fcaf31f04180a26cedb3ea0",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "2cd6dd89aaaa43a64e63d119eb645908ad492b4ec31e3b8725bfb75da33a6b62",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7dadd6773e21a31e2d23a387",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-826fa182177189b5be79d432",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-56c93f79c554b915537ef928",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-79996dc48743b4ef480cbd57",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e7b68433930361105849a232",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7fcaf31f04180a26cedb3ea0",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-8bd8bf993a47b99be8c73b6c",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-edc3a459-8300-48cb-84e9-ea87eebfb303",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-b29-im7",
+ "status": "OK"
+}
