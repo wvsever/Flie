@@ -1,0 +1,69 @@
+{
+ "errors": [
+  {
+   "code": "PUBLICATION_EVIDENCE_BINDING_INVALID",
+   "message": "publish.prepare: 4 evidence binding blocker(s); nothing was pushed"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-24T10:06:16Z",
+  "executorCommit": "f5af9ba66ef7230dfdb56b6ba01922c63c2b36ed",
+  "requestCommit": "8038ce723deeb07deda39681ce008c07fd1ae352",
+  "resourceUsage": {
+   "processCpuNanoseconds": 5705836146,
+   "processPeakRssBytes": 518242304,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 5705835662,
+   "waitedChildCpuNanoseconds": 7428783000,
+   "waitedChildPeakRssBytes": 628998144
+  },
+  "runAttempt": "1",
+  "runId": "51561418022",
+  "startedAt": "2026-12-24T10:05:53Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "publish.prepare",
+ "requestId": "fr-591af7a3-3bd8-4c48-9590-c2563c4a4668",
+ "requestSha256": "85f78e9fdf13f3005a3889c3ff3729144e32915efa5f38e272fd2024406bf7bb",
+ "result": {
+  "blockers": [
+   {
+    "actualDigest": null,
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-00da8b81-5828-41d2-98c8-86870c5d83a1",
+    "expectedDigest": "9ba6591a95b3264c28dd3da09ca4d779972e155765e584b6e8b0cb5739697731",
+    "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "resultPath": "docs/legal-knowledge/review/results/lp-3caf681d23b4cf947486fb4b-FINAL_REVIEW-claude-20261224-lr7-dates-60.json"
+   },
+   {
+    "actualDigest": null,
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-4926dc1c-3bdd-4522-be54-adc1f86d9737",
+    "expectedDigest": "eb6ecafe0651d87a4caf78dd0779b007e60108cf3f08f5d056ddbbf044955d92",
+    "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "resultPath": "docs/legal-knowledge/review/results/lp-3caf681d23b4cf947486fb4b-FINAL_REVIEW-claude-20261224-lr7-dates-60.json"
+   },
+   {
+    "actualDigest": null,
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-95b1a331-8136-49c8-bca6-7b067a928bc8",
+    "expectedDigest": "07280f666d35feb3041436b16f724e961b3d42edf75ae67c644a126803954475",
+    "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "resultPath": "docs/legal-knowledge/review/results/lp-3caf681d23b4cf947486fb4b-FINAL_REVIEW-claude-20261224-lr7-dates-60.json"
+   },
+   {
+    "actualDigest": null,
+    "code": "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED",
+    "dependencyId": "lk-a3bae6f3-d246-46a5-873f-639baf252f37",
+    "expectedDigest": "64a4d9b56f636f2a5c09a2243203e19648668d10607abee07c64b05227f4b8e5",
+    "propositionId": "lk-6c913af8-41d8-4e6f-826b-94f135a7cd20",
+    "resultPath": "docs/legal-knowledge/review/results/lp-3caf681d23b4cf947486fb4b-FINAL_REVIEW-claude-20261224-lr7-dates-60.json"
+   }
+  ],
+  "stage": "publish.prepare"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-rb5a",
+ "status": "STALE"
+}
