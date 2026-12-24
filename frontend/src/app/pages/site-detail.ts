@@ -106,6 +106,14 @@ import { localToday } from '../shared/today';
             <a class="btn" [routerLink]="['/sites', site.id, 'weather-stop']">{{
               i18n.t('sites.weatherStop')
             }}</a>
+            <a class="btn" routerLink="/shortcomings" [queryParams]="{ site: site.id }">{{
+              i18n.t('shortcoming.title')
+            }}</a>
+            @if (site.projectId !== null) {
+              <a class="btn" [routerLink]="['/projects', site.projectId, 'stop']">{{
+                i18n.t('stop.title')
+              }}</a>
+            }
           </p>
           <nav class="jump-links" [attr.aria-label]="i18n.t('sites.jumpTo')">
             @for (jump of jumps(); track jump.id) {

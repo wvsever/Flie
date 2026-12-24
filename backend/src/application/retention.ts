@@ -10,6 +10,7 @@ import {
   TIME_RECORD_YEARS_RANGE,
 } from '../domain/retention';
 import { isReceiptYears } from '../domain/expense-receipts';
+import { RENOVATION_LOAN_YEARS } from '../domain/renovation-loans';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import { lendingNoteCutoff } from '../domain/lending-notes';
 import { hasPermission } from '../domain/roles';
@@ -395,9 +396,11 @@ export async function sweepOldRecords(
     checkCutoffDay(today, privacyLogYears),
     ACCIDENTS_PER_SWEEP,
   );
-  // Installed devices with a customer's contact facts, likewise (BC56, ADR 0122).
+  // Installed devices with a customer's contact facts, likewise (BC56, ADR 0122), and customers'
+  // renovation loans by their last change, also while that choice is off (BC83, ADR 0148).
   const installedDevices = await deps.retention.deleteOldInstalledDevices(
     checkCutoffDay(today, installedDeviceYears),
+    checkCutoffDay(today, RENOVATION_LOAN_YEARS),
     INSTALLED_DEVICES_PER_SWEEP,
   );
   if (noPeriods) {
@@ -407,11 +410,13 @@ export async function sweepOldRecords(
       supplierInvoices.invoices === 0 &&
       supplierInvoices.customerPaymentEntries === 0 &&
       supplierInvoices.bankruptcyFiles === 0 &&
+      supplierInvoices.shortcomings === 0 &&
       lendingNotes.notes === 0 &&
       accidentLog.accidents === 0 &&
       sickPayClaims.claims === 0 &&
       privacyLog.entries === 0 &&
-      installedDevices.devices === 0
+      installedDevices.devices === 0 &&
+      installedDevices.renovationLoans === 0
     )
       return null;
     const record: RecordsSweepRecord = {

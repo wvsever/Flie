@@ -423,6 +423,8 @@ export interface DemoText {
     readonly nextStep: string;
     readonly contract: string;
   };
+  /** A party who did not deliver (BC86, ADR 0146). */
+  readonly shortcoming: { readonly agreed: string; readonly missing: string };
   /** Lines in the office's registers (ADRs 0137 to 0140); every company named is invented. */
   readonly office: {
     readonly policy: string;
@@ -763,6 +765,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       nextStep: 'Dakwerker laten kijken',
       contract: 'Jaarlijks onderhoud gasketel (demo)',
     },
+    shortcoming: {
+      agreed: 'Dakwerken klaar tegen het einde van vorige week (demo)',
+      missing: 'De dakrand is niet afgewerkt en niemand kwam terug (demo)',
+    },
     office: {
       policy: 'Polis materiaal op de werf (demo)',
       insurer: 'Voorbeeld Verzekeringen (demo)',
@@ -1095,6 +1101,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       leak: 'Infiltration au châssis de toit après de fortes pluies (démo)',
       nextStep: 'Faire venir le couvreur',
       contract: 'Entretien annuel de la chaudière gaz (démo)',
+    },
+    shortcoming: {
+      agreed: 'Toiture terminée pour la fin de la semaine passée (démo)',
+      missing: 'La rive de toit n’est pas finie et personne n’est revenu (démo)',
     },
     office: {
       policy: 'Police matériel de chantier (demo)',

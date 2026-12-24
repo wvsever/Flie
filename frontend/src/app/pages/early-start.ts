@@ -8,6 +8,7 @@ import {
   withdrawalApplies,
   withdrawalEnd,
   type ContractRecord,
+  type NoAmount,
 } from './contract-check-rules';
 
 /** Left open on paper, to write by hand. */
@@ -117,7 +118,7 @@ export class EarlyStartCard {
     return formatEuro(cents, this.i18n.locale());
   }
 
-  protected withoutKey(why: 'request' | 'information' | 'share') {
-    return `early.sheet.without.${why}` as const;
+  protected withoutKey(why: NoAmount): `early.sheet.without.${NoAmount}` {
+    return `early.sheet.without.${why}`;
   }
 }

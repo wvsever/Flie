@@ -129,6 +129,15 @@ export type RouteId =
   | 'project.acceptance.get'
   | 'project.acceptance.save'
   | 'project.acceptance.remove'
+  | 'project.stop.get'
+  | 'project.stop.save'
+  | 'project.stop.remove'
+  | 'project.stopHours.get'
+  | 'shortcomings.list'
+  | 'shortcomings.add'
+  | 'shortcoming.update'
+  | 'shortcoming.remove'
+  | 'shortcomingParties.list'
   | 'afterSales.list'
   | 'afterSales.add'
   | 'afterSalesFile.update'
@@ -513,6 +522,9 @@ export type RouteId =
   | 'quotation.tender.get'
   | 'quotation.tender.save'
   | 'quotation.tender.remove'
+  | 'quotation.renovationLoan.get'
+  | 'quotation.renovationLoan.save'
+  | 'quotation.renovationLoan.remove'
   | 'quotation.contractChecks.get'
   | 'quotation.contractChecks.save'
   // Contracts a customer may still withdraw from (BC79, ADR 0145).
@@ -818,6 +830,23 @@ const ROUTES: readonly RouteDefinition[] = [
       DELETE: 'project.acceptance.remove',
     },
   },
+  // A job that stops before it is done (BC93, ADR 0147).
+  {
+    path: '/projects/:id/stop',
+    methods: {
+      GET: 'project.stop.get',
+      PUT: 'project.stop.save',
+      DELETE: 'project.stop.remove',
+    },
+  },
+  { path: '/projects/:id/stop-hours', methods: { GET: 'project.stopHours.get' } },
+  // A subcontractor or supplier who does not deliver (BC86, ADR 0146).
+  { path: '/shortcomings', methods: { GET: 'shortcomings.list', POST: 'shortcomings.add' } },
+  {
+    path: '/shortcomings/:id',
+    methods: { PUT: 'shortcoming.update', DELETE: 'shortcoming.remove' },
+  },
+  { path: '/worksites/:id/shortcoming-parties', methods: { GET: 'shortcomingParties.list' } },
   { path: '/after-sales', methods: { GET: 'afterSales.list', POST: 'afterSales.add' } },
   {
     path: '/after-sales/:id',
@@ -1200,6 +1229,14 @@ const ROUTES: readonly RouteDefinition[] = [
       GET: 'quotation.tender.get',
       PUT: 'quotation.tender.save',
       DELETE: 'quotation.tender.remove',
+    },
+  },
+  {
+    path: '/quotations/:id/renovation-loan',
+    methods: {
+      GET: 'quotation.renovationLoan.get',
+      PUT: 'quotation.renovationLoan.save',
+      DELETE: 'quotation.renovationLoan.remove',
     },
   },
   { path: '/open-withdrawals', methods: { GET: 'openWithdrawals.list' } },

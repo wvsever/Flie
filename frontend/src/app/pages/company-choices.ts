@@ -62,6 +62,7 @@ export type ChoiceCard =
   | 'energyEvidence'
   | 'customerPayments'
   | 'bankruptcyFiles'
+  | 'renovationLoans'
   | 'afterSales'
   | 'workerItems'
   | 'officeMail'
@@ -210,6 +211,7 @@ export interface CompanyChoices extends Partial<PayrollChoices>, Partial<PeopleC
   /** Customers' payments and reminders (BC66), and bankruptcy files (BC77); both off by default. */
   readonly customerPayments?: boolean;
   readonly bankruptcyFiles?: boolean;
+  readonly renovationLoans?: boolean;
   /** Complaints and repairs after handover (BC64), and the years a closed file is kept. */
   readonly afterSales?: boolean;
   readonly afterSalesYears?: number;
@@ -299,6 +301,7 @@ const REGISTERS = [
   { field: 'energyEvidence', key: 'energy', link: '/sites' },
   { field: 'customerPayments', key: 'customerPayments', link: '/invoices/payments' },
   { field: 'bankruptcyFiles', key: 'bankruptcy', link: '/invoices/bankruptcies' },
+  { field: 'renovationLoans', key: 'renovationLoans', link: '/quotations' },
   { field: 'afterSales', key: 'afterSales', link: '/after-sales' },
   { field: 'workerItems', key: 'workerItems', link: '/worker-items' },
   { field: 'officeMail', key: 'officeMail', link: '/company-papers' },
@@ -1645,6 +1648,7 @@ export class CompanyChoicesPage implements OnInit {
     energyEvidence: false,
     customerPayments: false,
     bankruptcyFiles: false,
+    renovationLoans: false,
     afterSales: false,
     workerItems: false,
     officeMail: false,
@@ -1842,6 +1846,7 @@ export class CompanyChoicesPage implements OnInit {
       energyEvidence: choices.energyEvidence ?? false,
       customerPayments: choices.customerPayments ?? false,
       bankruptcyFiles: choices.bankruptcyFiles ?? false,
+      renovationLoans: choices.renovationLoans ?? false,
       afterSales: choices.afterSales ?? false,
       workerItems: choices.workerItems ?? false,
       officeMail: choices.officeMail ?? false,

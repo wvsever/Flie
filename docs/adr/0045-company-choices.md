@@ -188,3 +188,7 @@ After the project owner accepted BC64 ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](
 ## Amendment: things handed to workers, and the weekly office e-mail (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with [ADR 0138](0138-tools-and-items.md) and [ADR 0137](0137-office-registers.md). Two more cards, off by default: whether administrators record what each worker received and returned (`workerItems`), which the server refuses while it is off, and whether Flie e-mails the company once a week how many office dates need a look (`officeMail`). A body without the fields keeps the stored values.
+
+## Amendment: renovation loans of customers (24 December 2026)
+
+After the project owner accepted BC83, one more card, off by default, asks whether administrators mark on a quotation that a private customer applies for a renovation loan (`renovationLoans`, a row of `company_choice_values`; [ADR 0148](0148-renovation-loans.md)). The record is encrypted, the server refuses it while the choice is off, and switching off deletes nothing. A body without the field keeps the stored value.

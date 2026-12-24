@@ -248,6 +248,12 @@ export interface CompanyChoiceValues {
    */
   readonly bankruptcyFiles: boolean;
   /**
+   * Whether administrators may mark that a private customer applies for a renovation loan (BC83,
+   * ADR 0148). Off by default; the mark is stored encrypted and goes three years after its last
+   * change.
+   */
+  readonly renovationLoans: boolean;
+  /**
    * The sick-pay refund page's own facts about the company (BC50, ADR 0123): the size class and
    * the day it is known from, the compensation office and who sends the certificates. Null is not
    * known. Nothing about a worker or an absence is stored.
@@ -382,6 +388,7 @@ export type ChoiceCard =
   | 'energyEvidence'
   | 'customerPayments'
   | 'bankruptcyFiles'
+  | 'renovationLoans'
   | 'workerItems'
   | 'officeMail'
   | 'sickPay'
@@ -422,6 +429,7 @@ export const CHOICE_CARDS: readonly ChoiceCard[] = [
   'energyEvidence',
   'customerPayments',
   'bankruptcyFiles',
+  'renovationLoans',
   'workerItems',
   'officeMail',
   'sickPay',
@@ -513,6 +521,7 @@ export const DEFAULT_CHOICES: CompanyChoiceValues = {
   energyEvidence: false,
   customerPayments: false,
   bankruptcyFiles: false,
+  renovationLoans: false,
   workerItems: false,
   officeMail: false,
   sickPaySize: null,
@@ -565,6 +574,7 @@ export const DEFAULT_COMPANY_CHOICES: CompanyChoices = {
     energyEvidence: null,
     customerPayments: null,
     bankruptcyFiles: null,
+    renovationLoans: null,
     workerItems: null,
     officeMail: null,
     sickPay: null,
@@ -879,6 +889,8 @@ export function readChoiceValues(
   if (typeof customerPayments !== 'boolean') return { ok: false, field: 'customerPayments' };
   const bankruptcyFiles = body['bankruptcyFiles'] ?? current.bankruptcyFiles;
   if (typeof bankruptcyFiles !== 'boolean') return { ok: false, field: 'bankruptcyFiles' };
+  const renovationLoans = body['renovationLoans'] ?? current.renovationLoans;
+  if (typeof renovationLoans !== 'boolean') return { ok: false, field: 'renovationLoans' };
   const workerItems = body['workerItems'] ?? current.workerItems;
   if (typeof workerItems !== 'boolean') return { ok: false, field: 'workerItems' };
   const officeMail = body['officeMail'] ?? current.officeMail;
@@ -952,6 +964,7 @@ export function readChoiceValues(
       energyEvidence,
       customerPayments,
       bankruptcyFiles,
+      renovationLoans,
       workerItems,
       officeMail,
       ...added.values,
@@ -1029,6 +1042,7 @@ export function changedCards(
   if (before.energyEvidence !== after.energyEvidence) changed.push('energyEvidence');
   if (before.customerPayments !== after.customerPayments) changed.push('customerPayments');
   if (before.bankruptcyFiles !== after.bankruptcyFiles) changed.push('bankruptcyFiles');
+  if (before.renovationLoans !== after.renovationLoans) changed.push('renovationLoans');
   if (before.workerItems !== after.workerItems) changed.push('workerItems');
   if (before.officeMail !== after.officeMail) changed.push('officeMail');
   const differs = (...fields: readonly Field[]): boolean =>

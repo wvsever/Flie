@@ -126,6 +126,8 @@ import * as retention from '../application/retention';
 import type { RetentionDeps } from '../application/retention';
 import { D1RetentionStore } from './adapters/d1-retention-store';
 import { D1PrivacyStore } from './adapters/d1-privacy-store';
+import { D1RenovationLoanStore } from './adapters/d1-renovation-loan-store';
+import { recordSealer } from './adapters/record-cipher';
 import { D1CustomerPrivacyStore } from './adapters/d1-customer-privacy-store';
 import type { PlanningDeps } from '../application/planning';
 import { D1PlanningStore } from './adapters/d1-planning-store';
@@ -228,6 +230,11 @@ import { D1DamagePhotoStore } from './adapters/d1-damage-photo-store';
 import { D1OfficeMailLog } from './adapters/d1-office-mail-log';
 import { D1OfficeRegisterStore } from './adapters/d1-office-register-store';
 import { D1EquipmentInspectionStore } from './adapters/d1-equipment-inspection-store';
+import * as renovationLoans from '../application/renovation-loans';
+import * as projectStops from '../application/project-stops';
+import { D1ProjectStopStore } from './adapters/d1-project-stop-store';
+import * as shortcomings from '../application/shortcomings';
+import { D1ShortcomingStore } from './adapters/d1-shortcoming-store';
 import * as afterSales from '../application/after-sales';
 import { D1AfterSalesStore } from './adapters/d1-after-sales-store';
 import { handoverReminders } from '../application/handover-reminders';
@@ -1927,6 +1934,14 @@ function tenderDeps(c: Context): tenders.TenderDeps {
   };
 }
 
+/** A customer's renovation loan, stored encrypted (BC83, ADR 0148); administrators only. */
+const loanDeps = async (c: Context): Promise<renovationLoans.RenovationLoanDeps> => ({
+  ...c.sites,
+  loans: new D1RenovationLoanStore(c.env.DB),
+  quotations: new D1QuotationStore(c.env.DB),
+  sealer: await recordSealer(c.env),
+});
+
 /** Private-customer contract checks (BC24, ADR 0087); administrators only. */
 function contractCheckDeps(c: Context): contractChecks.ContractCheckDeps {
   return {
@@ -1973,6 +1988,17 @@ const QUOTATION_HANDLERS = {
   ),
   'quotation.tender.remove': siteRead(
     (c) => tenders.removeTender(tenderDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.renovationLoan.get': siteRead(
+    async (c) => renovationLoans.getRenovationLoan(await loanDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'quotation.renovationLoan.save': siteMutation(async (c, b) =>
+    renovationLoans.saveRenovationLoan(await loanDeps(c), c.actor, id(c), b),
+  ),
+  'quotation.renovationLoan.remove': siteRead(
+    async (c) => renovationLoans.removeRenovationLoan(await loanDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'quotation.contractChecks.get': siteRead(
@@ -2614,6 +2640,14 @@ const afterSalesDeps = (c: Context): afterSales.AfterSalesDeps => ({
   ...c.sites,
   afterSales: new D1AfterSalesStore(c.env.DB),
 });
+const stopDeps = (c: Context): projectStops.ProjectStopDeps => ({
+  ...c.sites,
+  stops: new D1ProjectStopStore(c.env.DB),
+});
+const shortcomingDeps = (c: Context): shortcomings.ShortcomingDeps => ({
+  ...c.sites,
+  shortcomings: new D1ShortcomingStore(c.env.DB),
+});
 const heldDeps = (c: Context): heldAmounts.HeldAmountDeps => ({
   ...c.sites,
   held: new D1HeldAmountStore(c.env.DB),
@@ -2645,6 +2679,37 @@ const HANDED_OVER_HANDLERS = {
   ),
   'project.acceptance.remove': siteRead(
     (c) => projectAcceptances.removeAcceptance(acceptanceDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.stop.get': siteRead(
+    (c) => projectStops.getProjectStop(stopDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.stopHours.get': siteRead(
+    (c) => projectStops.projectStopHours(stopDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'project.stop.save': siteMutation((c, b) =>
+    projectStops.saveProjectStop(stopDeps(c), c.actor, id(c), b),
+  ),
+  'project.stop.remove': siteRead(
+    (c) => projectStops.removeProjectStop(stopDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'shortcomings.list': siteRead(
+    (c) => shortcomings.listShortcomings(shortcomingDeps(c), c.actor),
+    (value) => value,
+  ),
+  'shortcomings.add': added((c, b) => shortcomings.addShortcoming(shortcomingDeps(c), c.actor, b)),
+  'shortcoming.update': siteMutation((c, b) =>
+    shortcomings.updateShortcoming(shortcomingDeps(c), c.actor, id(c), b),
+  ),
+  'shortcoming.remove': siteRead(
+    (c) => shortcomings.removeShortcoming(shortcomingDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'shortcomingParties.list': siteRead(
+    (c) => shortcomings.shortcomingParties(shortcomingDeps(c), c.actor, id(c)),
     (value) => value,
   ),
   'afterSales.list': siteRead(
@@ -4355,7 +4420,10 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     ),
   'customers.export': async (c) => {
     const result = await exportCustomerData(
-      { customerPrivacy: new D1CustomerPrivacyStore(c.env.DB), clock: c.deps.clock },
+      {
+        customerPrivacy: new D1CustomerPrivacyStore(c.env.DB, await recordSealer(c.env)),
+        clock: c.deps.clock,
+      },
       c.actor,
       id(c),
     );
@@ -4369,7 +4437,10 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       respond(
         c,
         await eraseCustomer(
-          { customerPrivacy: new D1CustomerPrivacyStore(c.env.DB), clock: c.deps.clock },
+          {
+            customerPrivacy: new D1CustomerPrivacyStore(c.env.DB, await recordSealer(c.env)),
+            clock: c.deps.clock,
+          },
           c.actor,
           id(c),
           body,

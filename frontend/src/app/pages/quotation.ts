@@ -40,6 +40,7 @@ import { EarlyStartCard } from './early-start';
 import { parseQuantity } from './materials';
 import { QuotationAsbestos } from './quotation-asbestos';
 import { SafetyPlanForm, SafetyPlanPapers } from './quotation-safety-plan';
+import { RenovationLoanCard } from './renovation-loan';
 import { TenderCard } from './tender';
 
 /** A line as typed: text fields stay text until saved. */
@@ -80,6 +81,7 @@ type Parsed = TotalsLine & {
     ContractCopy,
     SafetyPlanForm,
     SafetyPlanPapers,
+    RenovationLoanCard,
     TenderCard,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -506,6 +508,7 @@ type Parsed = TotalsLine & {
             [subject]="subject()"
           />
         }
+        <flie-renovation-loan [quotationId]="id()" [state]="shown.id + shown.state" />
         <flie-tender [quotationId]="id()" [subject]="subject()" [lines]="shown.lines" />
         @if (shown.state !== 'draft') {
           <article class="card quote-copy" [attr.aria-label]="i18n.t('quotes.copyTitle')">

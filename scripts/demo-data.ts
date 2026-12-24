@@ -2837,6 +2837,9 @@ async function quotation(): Promise<{
       breyne: 'adviser',
       offPremises: 'yes',
       newOrConverted: 'no',
+      // Signed days ago without a request to start, so the plan says so (BC79, ADR 0145).
+      signedOn: addDays(today, -4),
+      withdrawalInfoOn: addDays(today, -4),
     },
   );
   return {
@@ -4530,6 +4533,35 @@ async function appliances(): Promise<number> {
 }
 
 /**
+ * A subcontractor in Mechelen who did not finish the roof (BC86, ADR 0146), with the notice sent and
+ * a term that still runs. All invented. True once the list holds it.
+ */
+async function undelivered(): Promise<boolean> {
+  const { parties } = await api<{
+    parties: { kind: string; id: string; days: { date: string }[]; snags: { id: string }[] }[];
+  }>('admin', 'GET', `/worksites/${siteIds.mechelen}/shortcoming-parties`);
+  const party = parties.find((one) => one.kind === 'employer') ?? parties[0];
+  if (party === undefined) return false;
+  const id = randomUUID();
+  await api('admin', 'POST', '/shortcomings', {
+    id,
+    worksiteId: siteIds.mechelen,
+    employerId: party.kind === 'employer' ? party.id : null,
+    orderId: party.kind === 'order' ? party.id : null,
+    agreed: text.shortcoming.agreed,
+    missing: text.shortcoming.missing,
+    since: addDays(today, -6),
+    days: party.days.slice(0, 2).map((day) => day.date),
+    snagIds: party.snags.map((snag) => snag.id),
+    sentOn: addDays(today, -2),
+    sentHow: 'registered',
+    termOn: addDays(today, 8),
+  });
+  const { files } = await api<{ files: { id: string }[] }>('admin', 'GET', '/shortcomings');
+  return files.some((file) => file.id === id);
+}
+
+/**
  * Work that was handed over (BC64, BC65, BC68, BC76): the house accepted with a reservation under a
  * Breyne deposit whose first half was asked eighteen days ago, a leak on the archived site of a
  * finished project with a step that is late, and a consumer's maintenance contract that renews.
@@ -6048,6 +6080,7 @@ async function main(): Promise<void> {
     const accidents = await accidentLog();
     const maintained = await appliances();
     const handedOver = await afterHandover();
+    const noticed = await undelivered();
     const energyKept = await energyEvidence();
     const condition = await siteCondition();
     const letters = await vehicleLetters(papers.van1.vehicleId);
@@ -6421,6 +6454,7 @@ async function main(): Promise<void> {
         'a guarantee ending, an open complaint, a deposit and a contract that renews',
         handedOver === 4,
       ],
+      ['a file about a subcontractor who did not finish, with its term', noticed],
       ['energy evidence of the flats, linked to a delivery', energyKept],
       ['two hazardous products in Mechelen, one with diisocyanates', products === 2],
       ['two waste removals in Mechelen, one without its receipt', receiptsMissing === 1],

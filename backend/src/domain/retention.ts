@@ -250,6 +250,8 @@ export const AUDIT_RECORD_TYPES = [
   'vehicle-letter',
   // Files for a claim in a bankruptcy (BC77, ADR 0136).
   'bankruptcy-file',
+  // Files about a party who does not deliver (BC86, ADR 0146).
+  'shortcoming',
   // Complaints after handover (BC64), money held back (BC68) and maintenance contracts (BC76).
   'after-sales-file',
   'held-amount',
