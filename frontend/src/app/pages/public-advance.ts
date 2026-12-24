@@ -5,6 +5,7 @@ import {
   inject,
   input,
   signal,
+  type Signal,
   type OnInit,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -322,7 +323,7 @@ export class PublicAdvancePage implements OnInit {
     void this.run.do(() => Promise.resolve());
   }
 
-  private choices(rows: readonly (readonly [string, MessageKey])[]) {
+  private choices(rows: readonly (readonly [string, MessageKey])[]): Signal<FieldOption[]> {
     return computed((): FieldOption[] =>
       rows.map(([value, key]) => ({ value, label: this.i18n.t(key) })),
     );
