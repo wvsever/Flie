@@ -1241,6 +1241,8 @@ export const pagesEn = {
     'The customer can withdraw within 14 days. Give the withdrawal information and the model form before signing; without them the customer has 12 months more. Urgent repairs the customer called you for are an exception.',
   'contract.note.withdrawal-until':
     'Signed: the customer can withdraw up to and including {date}, for a contract for services.',
+  'contract.note.withdrawal-moved':
+    'Signed: the customer can withdraw up to and including {date}, for a contract for services. The 14 days end on {counted}, a weekend day or public holiday, so the period runs to the next working day (Regulation 1182/71, art. 3).',
   'contract.copy.insurance':
     'Ten-year liability insurance: {insurer}, enterprise number {number}, policy number {policy}.',
   'contract.copy.dutchOnly':
@@ -3002,7 +3004,7 @@ export const pagesEn = {
     'Totals that differ from the approved figures: {count}. The file cannot be downloaded yet. Reload the page; if a total still differs, open the week in Hours and check the rows in bold.',
   'payroll.download': 'Download payroll file',
   'payroll.downloadHint':
-    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line.',
+    'One line per person, day and kind of hours, in exact hours and minutes, with the mapping version on every line. For worked hours the last columns give the minutes above 8 and 9 hours a day, the minutes after 40 hours in the week, and whether the day is a Saturday, a Sunday or a public holiday in your calendar. They are facts: whether they are overtime is for your payroll office.',
   'payroll.daysOffHint':
     'A day of an approved holiday that the company calendar marks as a public holiday gets a public-holiday line, and a collective rest day gets a rest-day line for a worker marked as a PC 124 blue-collar worker, with the same minutes; the day_off column names the day. A building-holiday day stays a holiday line. The minutes are the time asked for, not counted holiday days.',
   'payroll.restDaysKept':

@@ -1278,6 +1278,8 @@ export const pagesFr: PageMessages = {
     'Le client peut se rétracter dans les 14 jours. Remettez l’information sur la rétractation et le formulaire type avant la signature ; sans eux, le client a 12 mois de plus. Les réparations urgentes pour lesquelles le client vous a appelé sont une exception.',
   'contract.note.withdrawal-until':
     'Signé : le client peut se rétracter jusqu’au {date} inclus, pour un contrat de services.',
+  'contract.note.withdrawal-moved':
+    'Signé : le client peut se rétracter jusqu’au {date} inclus, pour un contrat de services. Les 14 jours se terminent le {counted}, un jour de week-end ou férié, donc le délai court jusqu’au jour ouvrable suivant (règlement 1182/71, art. 3).',
   'contract.copy.insurance':
     'Assurance de la responsabilité décennale : {insurer}, numéro d’entreprise {number}, numéro de police {policy}.',
   'contract.copy.dutchOnly':
@@ -3091,7 +3093,7 @@ export const pagesFr: PageMessages = {
     'Totaux différents des chiffres approuvés : {count}. Le fichier ne peut pas encore être téléchargé. Rechargez la page ; si un total diffère encore, ouvrez la semaine dans Heures et vérifiez les lignes en gras.',
   'payroll.download': 'Télécharger le fichier de paie',
   'payroll.downloadHint':
-    'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne.',
+    'Une ligne par personne, jour et type d’heures, en heures et minutes exactes, avec la version de la correspondance sur chaque ligne. Pour les heures travaillées, les dernières colonnes donnent les minutes au-delà de 8 et de 9 heures par jour, les minutes après 40 heures dans la semaine, et si le jour est un samedi, un dimanche ou un jour férié de votre calendrier. Ce sont des faits : votre service de paie décide s’il s’agit d’heures supplémentaires.',
   'payroll.daysOffHint':
     'Un jour de vacances approuvées que le calendrier de l’entreprise indique comme jour férié reçoit une ligne jour férié, et un jour de repos collectif une ligne jour de repos pour un travailleur indiqué comme ouvrier d’un employeur de la CP 124, avec les mêmes minutes ; la colonne day_off nomme le jour. Un jour des congés du bâtiment reste une ligne de vacances. Les minutes sont le temps demandé, pas des jours de vacances comptés.',
   'payroll.restDaysKept':
