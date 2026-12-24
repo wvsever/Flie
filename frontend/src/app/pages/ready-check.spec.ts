@@ -134,6 +134,20 @@ describe('ReadyCheckSection', () => {
     http.verify();
   });
 
+  it('keeps today when the answer for tomorrow arrives last', async () => {
+    const { fixture, http, root, text, answer, open } = await render();
+    await open();
+    [...root.querySelectorAll<HTMLButtonElement>('.days button')][0]?.click();
+    await settle(fixture);
+    answer(TODAY, [a1, document({ workerId: 'w2', kind: 'limosa', reference: 'SYNTH-L-1' })]);
+    await settle(fixture);
+    answer(TOMORROW, [a1]);
+    await settle(fixture);
+    expect(root.querySelector('[aria-pressed="true"]')?.textContent.trim()).toBe('Today');
+    expect(text()).toContain('1 gaps and 0 open questions.');
+    http.verify();
+  });
+
   it('asks for the report without delay when the Limosa item is for today (ADR 0032, 6 December 2026)', async () => {
     const { fixture, http, text, answer, open } = await render();
     await open();

@@ -291,6 +291,8 @@ export class ReadyCheckSection {
     return check === null ? [] : this.welcome().filter((entry) => isNewcomer(entry, check.date));
   });
   private open = false;
+  /** Counts the reads, so an answer that arrives after a later one's request is dropped. */
+  private reads = 0;
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -312,10 +314,12 @@ export class ReadyCheckSection {
   }
 
   async load(): Promise<void> {
+    const read = ++this.reads;
     const today = localToday(this.company.timeZone());
     const date = this.tomorrow() ? shiftDays(today, 1) : today;
     try {
       const loaded = await loadReadyCheck(this.api, date);
+      if (read !== this.reads) return;
       this.check.set(loaded.check);
       this.welcome.set(loaded.welcome);
       this.planned.set(loaded.planned);
@@ -324,6 +328,7 @@ export class ReadyCheckSection {
       this.published.set(loaded.plan === 'published');
       this.error.set(null);
     } catch (error: unknown) {
+      if (read !== this.reads) return;
       this.check.set(null);
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }

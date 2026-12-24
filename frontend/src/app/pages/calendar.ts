@@ -14,6 +14,7 @@ import { Api, ApiError } from '../api/api';
 import type { Worksite } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
+import { AgreementLinks } from './agreement-links';
 import { I18n } from '../i18n/i18n.service';
 import {
   CALENDAR_KINDS,
@@ -44,7 +45,7 @@ type RestDaySource = 'decree' | 'agreement';
  */
 @Component({
   selector: 'flie-calendar',
-  imports: [RouterLink, CalendarIcal, CalendarReplacements, CalendarScopeField],
+  imports: [RouterLink, CalendarIcal, CalendarReplacements, CalendarScopeField, AgreementLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .year-head {
@@ -225,6 +226,9 @@ type RestDaySource = 'decree' | 'agreement';
               }}
             </p>
             <p class="small muted">{{ i18n.t(restKey(offer.source, 'hint')) }}</p>
+            @if (offer.source === 'agreement') {
+              <flie-agreement-links [numbers]="['200903']" />
+            }
             <button
               type="button"
               class="btn btn-secondary"

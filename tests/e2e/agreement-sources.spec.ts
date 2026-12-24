@@ -60,3 +60,30 @@ test('supervisors and workers are refused', async ({ browser }) => {
     await context.close();
   }
 });
+
+// ADR 0074 amendment of 24 December 2026: the company's own agreements, and links from figures.
+test('an administrator adds and removes an agreement of the company', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  const title = `Tools ${test.info().project.name} ${String(Date.now())} (synthetic)`;
+  await page.goto('/settings/agreements');
+  const own = page.getByRole('region', { name: 'Added by your company' });
+  await own.getByText('Add an agreement').click();
+  await own.getByLabel('What it is about').fill(title);
+  await own.getByLabel('Concluded on').fill('2026-07-02');
+  await own.getByLabel('In force from').fill('2026-07-02');
+  await own.getByLabel('Notice in the Belgian Gazette').fill('2026-09-01');
+  await own.getByRole('button', { name: 'Add agreement' }).click();
+  const row = own.locator('[data-own-agreement]').filter({ hasText: title });
+  await expect(row).toContainText('from 16 September 2026');
+  await expectNoAxeViolations(page);
+  await row.getByRole('button', { name: `Remove ${title}` }).click();
+  await expect(row).toHaveCount(0);
+});
+
+test('a page with figures links to the agreement behind them', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/payroll/travel-days');
+  await page.locator('[data-agreement-links]').getByRole('link', { name: '198496/CO/124' }).click();
+  await expect(page).toHaveURL(/\/settings\/agreements#agreement-198496$/);
+  await expect(page.locator('#agreement-198496')).toBeInViewport();
+});

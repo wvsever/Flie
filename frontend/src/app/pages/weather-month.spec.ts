@@ -75,9 +75,20 @@ it('adds up a month per worker and kind of weather (BC6)', async () => {
   };
   http.expectOne('/api/v1/weather-stops?from=2027-02-01&to=2027-02-28').flush({ stops: [absence] });
   await settle(fixture);
-  expect(root.querySelector('section p')).toBeNull();
+  expect(root.querySelector('[aria-labelledby="weather-w1"] p')).toBeNull();
   expect(root.querySelector('section li')?.textContent).toContain(
     'Frost, told not to come, planned 07:30–16:00',
   );
+  // The facts for the RVA's monthly notice: the site's address is read, the rest could not be.
+  http
+    .expectOne('/api/v1/worksites')
+    .flush({ worksites: [{ id: 's1', address: 'Harbour Lane 12, Exampletown' }] });
+  for (const request of http.match(() => true))
+    request.flush({ status: 503 }, { status: 503, statusText: 'Service Unavailable' });
+  await settle(fixture);
+  const facts = must(root.querySelector('[data-weather-notice="w1"]'), 'facts').textContent;
+  expect(facts).toContain('Harbour Lane 12, Harbour Lane 12, Exampletown');
+  expect(facts).toContain('by 4 Feb 2027 at the latest');
+  expect(root.textContent).toContain('not everything could be checked');
   http.verify();
 });

@@ -200,6 +200,7 @@ export interface DemoText {
   /** The town hall's authority and the companies below the roofer (BC25, BC31). */
   readonly town: string;
   readonly preventionService: string;
+  readonly companyAgreement: string;
   readonly gutters: string;
   /** The lines of the town hall's claims (BC25). */
   readonly claimLines: {
@@ -530,6 +531,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     schoolBuilder: 'Bouwbedrijf Voorbeeld nv (demo, hoofdaannemer)',
     town: 'Gemeente Voorbeeld (demo)',
     preventionService: 'Externe preventiedienst Voorbeeld (demo)',
+    companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
     claimLines: {
       gutter: 'Zinken dakgoot plaatsen',
       scaffold: 'Steiger plaatsen en verwijderen',
@@ -780,6 +782,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     schoolBuilder: 'Construction Exemple sa (démo, entrepreneur principal)',
     town: 'Commune d’Exemple (démo)',
     preventionService: 'Service externe de prévention Exemple (démo)',
+    companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
     claimLines: {
       gutter: 'Pose de gouttières en zinc',
       scaffold: 'Montage et démontage de l’échafaudage',
