@@ -1,0 +1,548 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-24T00:44:32Z",
+  "executorCommit": "2681ca07945b0ad918760b3317b74e3e023800fd",
+  "requestCommit": "1ea9ba789666e2cb544232a2212441142dfd9766",
+  "resourceUsage": {
+   "processCpuNanoseconds": 7206961768,
+   "processPeakRssBytes": 727506944,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 7206961338,
+   "waitedChildCpuNanoseconds": 1881959000,
+   "waitedChildPeakRssBytes": 727506944
+  },
+  "runAttempt": "1",
+  "runId": "51475643939",
+  "startedAt": "2026-12-24T00:44:23Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-caf8501f-0f31-4f15-a96a-58c198913f26",
+ "requestSha256": "7f66b0084c2fa6173170cf087ea77b633b55465316ecc28aa1a62b8e506ddd1a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "be7c1ea88c363f7885975b1ea9846b56907b70f7ba8a66e46f8bbf2d8fc9d371",
+   "digestVersion": "2",
+   "executorCommit": "2681ca07945b0ad918760b3317b74e3e023800fd",
+   "mainCommit": "2681ca07945b0ad918760b3317b74e3e023800fd",
+   "propositionDigests": {
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3": "e1c629d5756be9de6e0176311df92f846f256eed0ab5364da5a555b8357e944f",
+    "lk-3564fd64-75b1-475a-93a3-6018870a2914": "2e428515b7b2c3c4d0cfb146cd8695bb29a10e9d4595cd1491febf1499e80a49",
+    "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27",
+    "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e": "80e3e502e1bcb939ffad97e9776f4afe94fcb67517b17e25eaa37c79fb0b94d2"
+   },
+   "sourcesDigest": "79a89db2b57ce15161ae51354c9ad0ea02f710b41ca3c770e5bc3b04db757498",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "cd80c1d7a49f923d359e3edab49aabbdbb448263d6dc76de1c59a35f4303e1a9",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "eb21d9218592ef9d657f3eaadfce8a978950d6869b15e5c9fce10fec9a198d53"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "0d65477220583c12f83307bc0c22663062044b8a41c954611faa8f585100dfdb",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0d6547722058; this record has 80e3e502e1bc",
+      "propositionId": "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "80e3e502e1bcb939ffad97e9776f4afe94fcb67517b17e25eaa37c79fb0b94d2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2db110df700d325e4fb1baaf",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5079bb0cadb4fd9f822eac65",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2db110df700d325e4fb1baaf",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2db110df700d325e4fb1baaf",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a0f3233b674a809c4c41f155",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-74913edd4f1b085fd443c19c",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-39b3509103fe2b07922847f1",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-a7402626a7aa1de16f546537",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-059d551a609cfba46cab18a3",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-668a9bec97d7aebe5889a1f3",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+    "valid": true
+   },
+   {
+    "currentDigest": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 626b6ba20e6a; this record has 2e428515b7b2",
+      "propositionId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2e428515b7b2c3c4d0cfb146cd8695bb29a10e9d4595cd1491febf1499e80a49",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-80c633dee1a7ecf29befe8e8",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-86c4344940f90e0ee1569bc0",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8688991247104a5562272cc3",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0fa28c2cdbeb5b1f24cb8afb",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a8714923eeb7fe3e8235e738",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-e2743edb3471169a60331f4c",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-14ae60a0b577b62eb0310830",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-27f851ca13b2bdae66479ac0",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-74913edd4f1b085fd443c19c",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-05639a93bbf67c18e4862ed5",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-a7b785308fd11902e4caabb0",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-995414996e8594a7807fa888",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-a7402626a7aa1de16f546537",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-12b10edbf746057a4d6472de",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-34ca8e0c16f6ae8db955bd0b",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2244b1b20a8e54bf0e4d66b2",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-c6ad7c5599df4f7128ac5a9b",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-dd182b63ae6ebadb33831636",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-b754e23c0388be142d2d57e9",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f84b118090f826187c80666f",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-8ff2ec654909d3dc6ca2c029",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-d3c53c6dfcc1507550003e08",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-e2743edb3471169a60331f4c",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "valid": true
+   },
+   {
+    "currentDigest": "a0db3f19b039a1e822655e13eb9ea227992c93f80cbd8be8db1200f2b2672221",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a0db3f19b039; this record has e1c629d5756b",
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e1c629d5756be9de6e0176311df92f846f256eed0ab5364da5a555b8357e944f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2fb4899c868f6f723f0ec967",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a1cd1869105c230f328b28dd",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-80c633dee1a7ecf29befe8e8",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-74913edd4f1b085fd443c19c",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cb29e0697dc669c84c7fa919",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b730bd2b45adf17a70dba392",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-27faa47ca825737e6586d874",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-594b11149fd19a4bbf2dc666",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-12b10edbf746057a4d6472de",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-e6b01b04d8242a70966e60da",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d3c53c6dfcc1507550003e08",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-70e10bf337516a175e86fbe6",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "valid": true
+   },
+   {
+    "currentDigest": "616dfc11e9b117838488e5f200100d6b3c8555ababf80bdf09e3f13f345cca61",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 616dfc11e9b1; this record has 5759fafb8f47",
+      "propositionId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2db110df700d325e4fb1baaf",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-5079bb0cadb4fd9f822eac65",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-17d2836c3b9426565496717f",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1b89c597002ad74e646eaa96",
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-74913edd4f1b085fd443c19c",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-39b3509103fe2b07922847f1",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a7402626a7aa1de16f546537",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-059d551a609cfba46cab18a3",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-668a9bec97d7aebe5889a1f3",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-491d0a61edc1aa56c616d441",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b0cfc72c09579b04eb5fc045",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-758583baa56148ed99e9b32d",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f5669cfa28896a5375251861",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-36d8d4ecfcf449e5011831da",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-7af11e3bf430f7667f239dc4",
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-837960fe770916d51f5345b4",
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-im15",
+ "status": "OK"
+}
