@@ -1,0 +1,152 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T17:44:12Z",
+  "executorCommit": "4bb927f0b883167f5f43c50a235cf6aae01ecbda",
+  "requestCommit": "b7498d9bad49d5ade563e94b58f9ebd5762490db",
+  "resourceUsage": {
+   "processCpuNanoseconds": 173660599,
+   "processPeakRssBytes": 1060085760,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 173660378,
+   "waitedChildCpuNanoseconds": 3957000,
+   "waitedChildPeakRssBytes": 1060085760
+  },
+  "runAttempt": "1",
+  "runId": "51823622502",
+  "startedAt": "2026-12-25T17:44:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-fcb4a409-8907-4b7c-82d7-0ee33fcd002d",
+ "requestSha256": "fc4a16c9ab925e7410652f4a40115d3791885d19c8588c25f0c975153941767b",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "360a3f219e62abab01dc44f6ad5316152adb273a6734936f0c4f2c93a3b8911b",
+   "digestVersion": "2",
+   "executorCommit": "4bb927f0b883167f5f43c50a235cf6aae01ecbda",
+   "mainCommit": "4bb927f0b883167f5f43c50a235cf6aae01ecbda",
+   "propositionDigests": {
+    "lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd": "6f6c4a55f4dab1b3b2ffde76c9873d9a92cf92766506b67bb67fe547d0e854ac"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "2afc39568793e1a7bde19cc782c0a9d264f33a13591e7c6bec0ab76a74d00dc3",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "77c63929cb8fb3e436ea29211b1030654ef2158d74ac38ecb7cd09857b8a87c1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 77c63929cb8f; this record has 6f6c4a55f4da",
+      "propositionId": "lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6f6c4a55f4dab1b3b2ffde76c9873d9a92cf92766506b67bb67fe547d0e854ac",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2d3453c245856b65012f9482",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ec7d9c56113851331edd2d20",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8a3063657d44c3313626995d",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-87a3fb60fe89dd5c6e405aab",
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ad42f094a977d869041f4ce8",
+      "sourceId": "flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-9594fc4aefe84d6c98cbbaec",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ab5c9999bcfb83604d2c17bd",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-070110455d009df6ac93da7e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-0b1044a25c32b00e726f689d",
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-ad42f094a977d869041f4ce8",
+      "sourceId": "flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5967124b1d41b550b774c5f4",
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5a71b8f4-b8bd-408e-88fa-99f7f7b729dd",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
