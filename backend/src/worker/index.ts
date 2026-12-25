@@ -4095,6 +4095,7 @@ const OFFICE_MONEY_HANDLERS = {
       readOfficeReminders(
         {
           ...(await inspectionVisitDeps(c)),
+          ...(await paymentHoldDeps(c)),
           officeReminders: new D1OfficeReminderStore(c.env.DB),
           paperworkSources: {
             retention: c.sites.retention,
