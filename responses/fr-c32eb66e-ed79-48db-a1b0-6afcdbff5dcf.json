@@ -1,0 +1,91 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T06:45:33Z",
+  "executorCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+  "requestCommit": "767139b2a10cc30c4c66400d10aee9e88448b590",
+  "resourceUsage": {
+   "processCpuNanoseconds": 25140474,
+   "processPeakRssBytes": 952025088,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 25140735,
+   "waitedChildCpuNanoseconds": 4355000,
+   "waitedChildPeakRssBytes": 952025088
+  },
+  "runAttempt": "1",
+  "runId": "51741716660",
+  "startedAt": "2026-12-25T06:45:33Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-c32eb66e-ed79-48db-a1b0-6afcdbff5dcf",
+ "requestSha256": "72304c0a842c43c41015abb23c3c256fddff45e499a6789dc89fcb665c2ea2b4",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "aed3ad41246149f16b9b5b42f48842b02fdc3c212e331c453c77dffca5b24edc",
+   "digestVersion": "2",
+   "executorCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+   "mainCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+   "propositionDigests": {
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "3504312bb20f65b7b5eba15bff89f6b395759acc603932d6bc4b3d25813c88c0",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 908d450c673e; main is d0d5e2a87802",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "c137efdb01235c476e74834c02feabcb8bd5ef18a0ce05e9787e862e4b8ce8b9",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is c137efdb01235c476e74834c02feabcb8bd5ef18a0ce05e9787e862e4b8ce8b9 and outputSha256 is 205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes c137efdb0123 -> 205ad3db21df",
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+    "evidence": [],
+    "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "IMPROVEMENT_CHAIN_REQUIRED": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 1
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
