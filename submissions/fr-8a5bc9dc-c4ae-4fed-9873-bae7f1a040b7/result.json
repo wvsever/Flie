@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ac1c53dd4eb7afeea2169ed",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0e399c6dbbf4d0dd43285f8e9e052b08b8194650",
+  "startedAt": "2026-12-25T22:17:02Z",
+  "completedAt": "2026-12-25T22:29:10Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-f53da3fd-2497-4226-a29f-aaa6a7c49b14",
+    "lk-f8974110-ec62-46e8-80b9-dbe599716ce6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f53da3fd-2497-4226-a29f-aaa6a7c49b14",
+      "inputSha256": "d36410790fbe005ffd611319a0b98f028175f82285193189710ff88933357026",
+      "outputSha256": "e615537f99fb52d85bb211d0e9cf1f2da42ca0acafa0d8b976ce5ba84d3aa0b6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f1] The §2 material and simple-handling criteria are operative conditions, not merely a reference. Other applications require specialised companies under the environmental text.",
+          "proposedCorrection": "Add exact §2 evidence, distinguish its alternatives and cumulative conditions, qualify classified-establishment scope, and keep the distinct federal occupational requirements as dependencies; no authorization inferred.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4.7.0.1 § 2 (p-a7cb7e8966a0b862be6a544d) now gives the trigger: the three material categories 1° to 3°, each removable by simple handling, with the outdoor/no-third-parties and no-change-of-condition qualifiers quoted in full (e13, e14), and a separate condition that other applications may only be removed by specialised companies (e15). The Part 4 classified-installation scope is stated from the Part 4 heading and art. 3.1.1 § 1 (e9, e10, e11). The federal well-being rules are named as separate records (lk-2dc94770, lk-68e530d1) without a typed edge, since art. 4.7.0.1 does not refer to them; no authorisation is inferred.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e9",
+            "e10",
+            "e11",
+            "p-a7cb7e8966a0b862be6a544d"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 gpt-p1019-sync2-20261213 f2] The five material-handling requirements, restriction on minors and respiratory protection are independently testable. The combined action does not enumerate the five requirements explicitly.",
+          "proposedCorrection": "Split or model separately with shared scope, original ID and history preserved; do not imply sufficiency for workplace safety.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ],
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in substance, not by splitting. The action now enumerates each of the five measures with its own quotation (e2 to e6), and the ban on minors (e7) and the P3 mask (e8) are separate conditions with their own evidence, so each is testable on its own. The record is not split because § 3 has one trigger for all of them ('Bij de sloop en verwijdering van asbesthoudend materiaal als vermeld in § 2, 1°, 2° en 3°, moet ... verhinderd worden door de volgende maatregelen te nemen', e1) and the minors and mask subparagraphs sit in the same paragraph; the Part 6 counterpart lk-771179e8 states art. 6.4.0.1 § 3 the same way. No sufficiency for workplace safety is implied (limitations 2 and 4).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-f53da3fd24974226d29faaa6"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record never names its provision or its scope. The quoted text is VLAREM II art. 4.7.0.1 § 3 (version from 1 March 2009), in chapter 4.7 of Part 4 'Algemene milieuvoorwaarden voor ingedeelde inrichtingen', so it binds classified installations. The actor 'party undertaking removal' and the condition 'only the scope explicitly referred to in §2 items 1-3' do not say what § 2 covers. § 2 covers undamaged bonded asbestos, damaged bonded asbestos in an outdoor application without third parties present, and asbestos cords, seals, gaskets, brake linings and similar materials, each removable by simple handling, with other applications reserved to specialised companies. Art. 6.4.0.1 § 3 (Part 6, non-classified installations, from 5 September 2016) has the same wording and is a separate ACTIVE record (lk-771179e8-347f-4706-88ff-8105fa664222). Without the article and the Part 4 scope, a user cannot tell which of the two applies.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Title the record 'VLAREM II art. 4.7.0.1 § 3 (Part 4, general environmental conditions for classified installations; version from 1 March 2009)'. State in /actor the operator of a classified installation who demolishes or removes the listed materials. Add a condition with the § 2, 1°-3° categories, quoting p-a7cb7e8966a0b862be6a544d, and the Part 4 scope. Add a limitation pointing to lk-771179e8 for non-classified installations (art. 6.4.0.1 § 3).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in flemish-vlarem-ii-1995: the quoted text is art. 4.7.0.1 § 3 ('ART. 4.7.0.1. (vanaf 2009-03-01)', e12) under Part 4 'ALGEMENE MILIEUVOORWAARDEN VOOR INGEDEELDE INRICHTINGEN' (e9); art. 3.1.1 § 1 applies Parts 3 to 5 to classified installations or activities (e10). Title, actor and a scope condition now state this; a trigger condition quotes § 2, 1° to 3° (e13, e14); limitation 1 points to lk-771179e8 for art. 6.4.0.1 § 3 (non-classified installations).",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-a7cb7e8966a0b862be6a544d",
+            "p-ba284db22b1bb861fb42f38d"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The record has no legalValidity and leaves currency open. The archived Codex copy of 13 December 2026 lists art. 4.7.0.1 with one version '01/03/2009 - ...' and the same § 3 wording.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add legalValidity applicationFrom 2009-03-01 (version start) and OPEN_ENDED until, citing the 13 December 2026 Codex copy. Replace the generic 'draft reading' limitation.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The Codex copy of 13 December 2026 lists '4.7.0.1. (01/03/2009 - ...)' in its table of contents (e16) and has the same § 3 wording (e17). legalValidity added (from 2017-02-23, the latest start among the quoted parts, because art. 3.1.1 § 1 is archived from that date; OPEN_ENDED); the 'draft reading' limitation is replaced.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e10",
+            "p-4d38640b17427e9fd6422636",
+            "p-8996307ce7db0cae8f6acaeb"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The quoted § 3 is art. 4.7.0.1 § 3 in Part 4 of VLAREM II (general environmental conditions for classified installations); Part 4 applies to classified installations or activities (art. 3.1.1 § 1). The record names neither the article nor this scope, and its actor ('party undertaking removal') reads as anyone removing asbestos. Demolition or removal outside a classified installation is governed by the identically worded art. 6.4.0.1 § 3 (Part 6, non-classified installations), already stated in ACTIVE record lk-771179e8-347f-4706-88ff-8105fa664222. As written, the record is unscoped and overlaps that record.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Retitle as 'VLAREM II art. 4.7.0.1 § 3 (Part 4, classified installations; version from 1 March 2009): ...'; state as condition that Part 4 applies to classified installations or activities (art. 3.1.1 § 1, version from 23 Feb 2017) and that the materials are those of § 2, 1° to 3°; make the actor the operator of a classified installation in which the demolition or removal takes place; point to lk-771179e8 for non-classified installations (art. 6.4.0.1 § 3); add legalValidity (art. 4.7.0.1 listed 01/03/2009 - ... in the codex copy of 13 Dec 2026).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Title now names art. 4.7.0.1 § 3 (Part 4, version from 1 March 2009); the scope condition cites art. 3.1.1 § 1 (version from 23 February 2017, e10, e11) and the trigger condition the § 2, 1° to 3° materials (e13, e14); the actor is anyone demolishing or removing those materials within a classified installation or activity (the paragraph is impersonal, so no operator is named as sole addressee); limitation 1 points to lk-771179e8 (art. 6.4.0.1 § 3) for non-classified installations. The record no longer overlaps lk-771179e8: the two differ in scope (Part 4 vs Part 6).",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-25e249f711443a97e0447717",
+            "p-0a8ec35d3877c3b7909ff38d"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] The record has no legalValidity and says currency was not verified; the codex copy of 13 Dec 2026 lists art. 4.7.0.1 in its version from 1 March 2009 with no end date and the same wording ('gesloten verpakkingen').",
+          "evidenceIds": [
+            "e1",
+            "e6"
+          ],
+          "proposedCorrection": "Add legalValidity applicationFrom 2009-03-01 (version start) and OPEN_ENDED until, and replace the 'draft reading' limitation with the verified version.",
+          "rootCause": "STALE_NOTE",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Codex copy of 13 December 2026: art. 4.7.0.1 listed as (01/03/2009 - ...) with the same wording including 'gesloten verpakkingen' (e16, e17). legalValidity added and the draft-reading limitation replaced.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "p-4d38640b17427e9fd6422636",
+            "p-8996307ce7db0cae8f6acaeb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f53da3fd24974226d29faaa6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.7.0.1 § 3"
+        },
+        {
+          "passageId": "p-a7cb7e8966a0b862be6a544d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.7.0.1 § 2 trigger"
+        },
+        {
+          "passageId": "p-ba284db22b1bb861fb42f38d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "article header"
+        },
+        {
+          "passageId": "p-c4674998e6944cee176d40a0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4, not stated"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Part 4 heading"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3.1.1 § 1"
+        },
+        {
+          "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 3.1.1 header"
+        },
+        {
+          "passageId": "p-4d38640b17427e9fd6422636",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 13 Dec 2026 table of contents"
+        },
+        {
+          "passageId": "p-8996307ce7db0cae8f6acaeb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "codex 13 Dec 2026 § 3"
+        },
+        {
+          "passageId": "p-0a8ec35d3877c3b7909ff38d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "codex 13 Dec 2026 § 2, same wording"
+        },
+        {
+          "passageId": "p-85cdfed268a1e836b8e40f53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.4.0.1 § 3 counterpart"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text of VLAREM II: not archived; Codex consolidations read",
+        "Directive 87/217/EEC referred to in art. 4.7.0.1 § 1: not read (not needed for § 3)"
+      ],
+      "notes": "Corrected, not split: § 3 has one trigger; each measure, the minors ban and the P3 mask are stated separately with their own quotation. Scope, trigger and currency added."
+    },
+    {
+      "propositionId": "lk-f8974110-ec62-46e8-80b9-dbe599716ce6",
+      "inputSha256": "514108e17d5d0c0df43201523d23276a6d1f096f3451634896b1396b5302156e",
+      "outputSha256": "2a64ae8cfe6bf9a02dc15625fdea4cb77ea0f5e18b8ed6985b2093b87c994653",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f1] Subsection 5.53.6.1 applies to the activities of subrubric 53.2 (art. 5.53.6.1.1). The record does not state that scope and says the rubric text 'is in VLAREM I and was not checked'. The classification list is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03, version from 3 November 2026; the rubric 53.2 wording is unchanged in the archived version from 26 September 2027). Subrubric 53.2 covers dewatering technically necessary for works or for laying utilities, including returning the water and useful use up to 5000 m³ a year. Its classes run from class 3 up to 30,000 m³ net, through class 3 or 2 depending on daily volume and a drawdown of 4 m, to class 1 above 180,000 m³. Exception d of rubric 53 leaves dewatering outside protection zone type III unclassified when it pumps less than 1000 m³ a day and 10,000 m³ a year, with a drawdown of at most 4 m, for at most 14 days after start. Such dewatering falls outside subsection 5.53.6.1. This is the decisive applicability condition for construction companies, and it is available but left out.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "missingSource": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03 (rubric 53, exception d, and subrubric 53.2)",
+          "proposedCorrection": "Add a condition quoting subrubric 53.2 and the rubric 53 exception d from annex 1 (version from 3 November 2026), stating that unclassified short dewatering falls outside subsection 5.53.6.1. Replace the 'VLAREM I, not checked' limitation, and add legalValidity based on the latest quoted part.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Annex 1 of VLAREM II (flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03, p-616080d736b9a0de54f47319) is archived: subrubric 53.2 (e8) and the rubric 53 exception d with its introduction (e9, e10) and the environmental-technical-unit sentence (e11) are now quoted. A scope condition states the subrubric 53.2 activities, an exception states that dewatering under exception d is unclassified and outside subsection 5.53.6.1, and a DEPENDS_ON edge points to lk-46f3dd8f (subrubric 53.2 classes). The 'VLAREM I, not checked' limitation is replaced; the 26 September 2027 version repeats the quoted wording (p-2401220003f4a1da2fe91e35). legalValidity added.",
+          "resolutionEvidence": [
+            "e1",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-616080d736b9a0de54f47319",
+            "p-2401220003f4a1da2fe91e35"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says it was not verified whether the version from 8 April 2025 is still in force on 9 December 2026. The archived Codex copy of 13 December 2026 lists art. 5.53.6.1.3 as '08/04/2025 - ...', with the same § 2 wording. The record also has no legalValidity.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Cite the 13 December 2026 Codex copy, drop the stale 'not verified' sentence and add legalValidity.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The Codex copy of 13 December 2026 lists 5.53.6.1.1 and 5.53.6.1.3 as (08/04/2025 - ...) (p-d67951eff2b1a61459ede122) and contains art. 5.53.6.1.1 and § 2, first to fourth subparagraphs, unchanged (p-ef5c9085d6c0f7b828af3185, p-a89e4be656c84cdff0289b4f). Limitation 0 updated and legalValidity added.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "p-d67951eff2b1a61459ede122",
+            "p-a89e4be656c84cdff0289b4f",
+            "p-ef5c9085d6c0f7b828af3185"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.53.6.1.3 applies only to activities of subrubric 53.2 (art. 5.53.6.1.1). The record does not state what 53.2 covers or its exclusions, and its limitation wrongly says the rubric is in VLAREM I and was not checked: the classification list is annex 1 of VLAREM II and is archived (version from 3 Nov 2026; the version from 26 Sept 2027 leaves 53.2 and the rubric 53 exceptions unchanged). Under the rubric 53 exception d, outside protection zone type III a dewatering technically necessary for works or utilities with less than 1000 m³ a day and less than 10,000 m³ a year and a lowering of at most four metres for at most fourteen days is not classified, so this Part 5 article does not apply directly to it. Many construction dewaterings fall there; the record's actor ('operator of a construction dewatering') overstates the scope.",
+          "evidenceIds": [
+            "e1"
+          ],
+          "proposedCorrection": "Add a condition quoting subrubric 53.2 (dewatering technically necessary for works or utilities, including return and useful use up to 5000 m³ a year) and an exception quoting rubric 53 exception d; replace the VLAREM I limitation; note that for non-classified dewatering art. 6.2.2.1.2 § 5 allows discharge only as the cascade of art. 5.53.6.1.3 permits, without stating that § 2 applies directly.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Scope condition quotes subrubric 53.2 (dewatering technically necessary for works or utilities, including return and useful use up to 5000 m³ a year, e8); exception quotes rubric 53 exception d (e9, e10) and states that such dewatering is not an activity of subrubric 53.2; the VLAREM I limitation is replaced. Limitation 2 states that non-classified dewatering falls under art. 6.9.1.4, which sets the cascade order in § 3 but does not repeat these quality rules (read in p-f401d51052aba3bdf5c5faac and following), and that art. 6.2.2.1.2 § 5 ties discharge to the cascade (lk-7b940a3b), without stating that § 2 applies directly.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-616080d736b9a0de54f47319"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-b f2] No legalValidity and the currency limitation is stale: the codex copy of 13 Dec 2026 lists art. 5.53.6.1.3 in its version from 8 April 2025 with no end date and the same § 2 wording.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Add legalValidity applicationFrom 2025-04-08, OPEN_ENDED, and update the limitation.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. legalValidity added (from 2026-11-03, the start of the archived annex 1 version whose quotations the record now relies on; the article itself is archived from 8 April 2025; OPEN_ENDED) and limitation 0 updated with the Codex copy of 13 December 2026.",
+          "resolutionEvidence": [
+            "e2",
+            "p-d67951eff2b1a61459ede122",
+            "p-a89e4be656c84cdff0289b4f"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f1] The 18-month transition is limited to a new stricter value under the second subparagraph. The record omits the expressly defined existing-installation category, including notification made or permit application submitted before publication, not just already permitted operations.",
+          "proposedCorrection": "Include the defined existing category, restrict the transition to the second-subparagraph values, and cite the publication event rather than an assumed universal date.",
+          "evidenceIds": [
+            "e6"
+          ],
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The fourth subparagraph reads 'Voor bestaande ingedeelde inrichtingen of activiteiten geldt een nieuwe, strengere waarde als vermeld in het tweede lid, na achttien maanden ... vanaf de datum van de publicatie van de nieuwe waarden', and defines existing installations as those permitted, acknowledged, notified or with a permit application filed before publication of the new value (e6). The timing item now limits the transition to new stricter values of the second subparagraph, counts from publication and states the defined category; it states that the conductivity and chloride rule of the third subparagraph is not concerned.",
+          "resolutionEvidence": [
+            "e6",
+            "p-fb9904cf6cac8210dfd71c00"
+          ]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[GPT-6.2 chatgpt-p1020-20261214-2105 f2] Conductivity and chloride are independent restrictions: when both thresholds are exceeded, both receiving-water comparisons must be satisfied unless the permit specifies otherwise. The shorthand OR can hide the independent requirements.",
+          "proposedCorrection": "Express the two conditions independently, retain the temperature and units, strict greater-than thresholds and permit proviso; link the current groundwater quality hierarchy (art. 2.4.1.1 §2 and Annex 2.4.1, and VLAREBO Annex II fallback).",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e7"
+          ],
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The third subparagraph has two separate points, '1° bemalingswater met een geleidbaarheid bij 20 °C hoger dan 1600 μS/cm ...' and '2° bemalingswater met een chlorideconcentratie hoger dan 250 mg/l ...' (e5), each under the permit proviso (e7). Quantities now hold two independent items with temperature, units, strict 'above' thresholds and the proviso, and the title says the same. The quality hierarchy of the second subparagraph (art. 2.4.1.1 § 2, first subparagraph, then VLAREBO annex II, then the reporting limit) is kept as quoted in e4; art. 2.4.1.1 and VLAREBO annex II themselves were not read for this record, so no numerical value or link is added (limitation 4).",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e7",
+            "p-fb9904cf6cac8210dfd71c00"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 2 subparagraphs 1-4"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.53.6.1.1 scope"
+        },
+        {
+          "passageId": "p-1c2759759b4315dd5594c710",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "article header"
+        },
+        {
+          "passageId": "p-2cafc00278df0126aa3c5101",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 1 cascade"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "annex 1 rubric 53, 53.2 and exception d, version 3 Nov 2026"
+        },
+        {
+          "passageId": "p-2401220003f4a1da2fe91e35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex 1 version 26 Sept 2027: quoted wording unchanged"
+        },
+        {
+          "passageId": "p-d67951eff2b1a61459ede122",
+          "outcome": "CONTEXT_ONLY",
+          "note": "codex 13 Dec 2026 table of contents"
+        },
+        {
+          "passageId": "p-ef5c9085d6c0f7b828af3185",
+          "outcome": "CONTEXT_ONLY",
+          "note": "codex 13 Dec 2026 art. 5.53.6.1.1"
+        },
+        {
+          "passageId": "p-a89e4be656c84cdff0289b4f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "codex 13 Dec 2026 § 2, same wording"
+        },
+        {
+          "passageId": "p-f401d51052aba3bdf5c5faac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.9.1.4 (non-classified dewatering)"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46f3dd8f-b598-4fd2-b3b3-5a151f870de9": "7e11820edcdba2b7b78c91b19b5355b5d769bf91486316c1e23ebf582cc47f8e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of VLAREM II: not archived; Codex consolidations read",
+        "VLAREM II art. 2.4.1.1 § 2 and VLAREBO annex II groundwater guide values referred to in § 2, second subparagraph: not read for this record"
+      ],
+      "notes": "Corrected: subrubric 53.2 scope and exception d quoted from annex 1, conductivity and chloride stated independently, transition limited to second-subparagraph values with the defined existing category, currency and legalValidity added; review set to null, secondOpinions kept; schema 1.2.0."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10320 propositions valid in a worktree at main 0e399c6dbbf4 with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10320 records, 4718 edges, 0 errors, 0 dependency cycles, 71 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-e22f850d-3c28-4308-b906-91afcd74cde5 and validate.history fr-aa51ddcc-bb7b-4d7d-afd9-da05349b81c7",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main babb8865b7ee, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1ac1c53dd4eb7afeea2169ed, fence 3108 (scope improvement:lp-787d3c87155e45448c20a9a3), routed by improvement.plan fr-89d92442-06b2-40a8-9394-20d8bc7c848a. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-787d3c87155e45448c20a9a3 and the GPT-6.2 results gpt-p1019-sync2-20261213 and chatgpt-p1020-20261214-2105; all MAJOR and MINOR findings resolved, none dismissed. The GPT SPLIT disposition on lk-f53da3fd is met by stating each measure separately rather than splitting, as the two Opus reviews and the binding text (one trigger for § 3) support. No split, so no typed edges to report. lk-f53da3fd is the Part 4 twin of ACTIVE lk-771179e8 (art. 6.4.0.1 § 3), not a duplicate."
+}
