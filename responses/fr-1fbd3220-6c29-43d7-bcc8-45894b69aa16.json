@@ -1,0 +1,109 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T22:29:21Z",
+  "executorCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+  "requestCommit": "06cf20f921f40b87bc8da4063ef2b7b45813efc8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 56095557,
+   "processPeakRssBytes": 1043755008,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 56095403,
+   "waitedChildCpuNanoseconds": 3200000,
+   "waitedChildPeakRssBytes": 1043755008
+  },
+  "runAttempt": "1",
+  "runId": "51857422141",
+  "startedAt": "2026-12-25T22:29:21Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-1fbd3220-6c29-43d7-bcc8-45894b69aa16",
+ "requestSha256": "4cd9e36a7541a8d9dae04b62d91ab88dc8bcf0c77404dc55cab1bfc569809238",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "fde77aa48c0df39a1509573e35551cf8fa06ffa2ac9904c23bc1849b261a2aa6",
+   "digestVersion": "2",
+   "executorCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+   "mainCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+   "propositionDigests": {
+    "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+    "lk-290a6499-51fa-4200-9775-9b45211ccaf0": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "327141e20fd6025f785612d57278de68f65b006c8e78d8c78cd6c2dbf489c911",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 0e399c6dbbf4; main is babb8865b7ee",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "d315996b60b4ebf7dcc90b6cf0c503aa887344df8a8bba198d8338abbe2939c0",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is d315996b60b4ebf7dcc90b6cf0c503aa887344df8a8bba198d8338abbe2939c0 and outputSha256 is d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes d315996b60b4 -> d8a8bde9b47e",
+      "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+    "evidence": [],
+    "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+    "valid": true
+   },
+   {
+    "currentDigest": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+    "diagnostics": [
+     {
+      "action": "publish it with an IMPROVEMENT result item whose inputSha256 is c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23 and outputSha256 is 3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514 (submit.result does this)",
+      "check": "history",
+      "code": "IMPROVEMENT_CHAIN_REQUIRED",
+      "message": "the record has factory results and its digest changes c848cd01179b -> 3b923f73dbcd",
+      "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+      "severity": "WARNING"
+     }
+    ],
+    "digest": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514",
+    "evidence": [],
+    "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "IMPROVEMENT_CHAIN_REQUIRED": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 2
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
