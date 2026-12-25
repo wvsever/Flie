@@ -1,0 +1,2883 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-305862ccb33a13b6aca90787",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+  "startedAt": "2026-12-25T01:16:30Z",
+  "completedAt": "2026-12-25T01:16:30Z",
+  "assigned": [
+    "lk-39007810-0ec8-49e0-8d74-79bdc1754754",
+    "lk-5596f916-b0d7-4e74-a871-537807035b73",
+    "lk-5eceb366-1c86-4584-b193-6185e497f7e6",
+    "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+    "lk-93cd9fdc-3c88-4194-94a9-49968c8e5098",
+    "lk-b9e71d3a-e5a1-4bd7-9c32-a9c7d1b20003",
+    "lk-bc1a73e9-e5a1-4bd7-9c32-a9c7d1b2000a",
+    "lk-c18b7e32-73d2-48b6-9fa1-fc7ab2e1000a",
+    "lk-c4a1f8d7-e5a1-4bd7-9c32-a9c7d1b20004",
+    "lk-c6e71a24-0c9d-4ad2-91b5-ade8b4e1000e",
+    "lk-c78e0d19-e16a-4db8-9ac3-d0a3b7c1000b",
+    "lk-d1c7a8e3-a6c2-48f1-9bd3-d1e7a3b20007",
+    "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+    "lk-d4c197ef-a8d1-42b7-9c3e-ace8f13b000a",
+    "lk-d4dce6c7-ad85-4fc7-aafc-02c61f10ab89",
+    "lk-d72b6c09-a16b-46c8-8d3f-7c9e24b1000a",
+    "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+    "lk-dfe819c2-73d2-48b6-9fa1-fc7ab2e1000c",
+    "lk-e9a1f2c8-e16a-4db8-9ac3-d0a3b7c10008",
+    "lk-ed8b2a1c-e5a1-4bd7-9c32-a9c7d1b2000b",
+    "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+    "lk-f03b241a-e25a-4b13-8c40-8df9b31c0010",
+    "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+    "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009",
+    "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-39007810-0ec8-49e0-8d74-79bdc1754754",
+      "inputSha256": "9a3b400422c846a5e5c0099ba4111fc8063a2b671c04386d3658119142d980d0",
+      "outputSha256": "99b3c77329bace0e40115783727c8c15b76f44f1d770018cc8043c1c5010f3d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not mention that the marking duty belongs to a derogation with a fixed term.",
+          "resolutionNote": "The start of point 15 and the end of the point 18 derogation were added; the end of the marking duty itself stays UNKNOWN because the text does not state it.",
+          "resolutionEvidence": ["p-6de48dc9d3b098cf20105cfc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6de48dc9d3b098cf20105cfc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5596f916-b0d7-4e74-a871-537807035b73",
+      "inputSha256": "1dd3c3a6e19b57348f5610136d0208fefd3e0fc9b8faea6b002ea59ffd6a946c",
+      "outputSha256": "e3c1694c618bc169c40a0111756a4bfc8947c3128a8c9189bbddf497cc7bc90e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The derogation has a fixed end, and the ban from which it derogates starts only on 23 October 2030; the record read as a current permission without dates.",
+          "resolutionNote": "Start 23 October 2030 and end 31 December 2030 (exclusive date 1 January 2031) recorded; title, action and timing say so.",
+          "resolutionEvidence": ["p-b196152b124e0262551535e7", "p-f4427e67485e037aa0792851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "Title did not state the period in which the derogation applies.",
+          "resolutionNote": "Title now states the start and the last day, in line with the recorded dates.",
+          "resolutionEvidence": ["p-b196152b124e0262551535e7", "p-f4427e67485e037aa0792851"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Action did not state the period in which the derogation applies.",
+          "resolutionNote": "Action now states the start and the last day, in line with the recorded dates.",
+          "resolutionEvidence": ["p-b196152b124e0262551535e7", "p-f4427e67485e037aa0792851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "Timing did not state the period in which the derogation applies.",
+          "resolutionNote": "Timing now states the start and the last day, in line with the recorded dates.",
+          "resolutionEvidence": ["p-b196152b124e0262551535e7", "p-f4427e67485e037aa0792851"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b196152b124e0262551535e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4427e67485e037aa0792851",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5eceb366-1c86-4584-b193-6185e497f7e6",
+      "inputSha256": "719971fe2069945783e729182eb1a50f8a2ad95c20f40bdb034dca585d775404",
+      "outputSha256": "c21bf4c55a139ebcb3544c5a9a6848441ea3bf0275dd9e82fcf4e362e905a911",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The solid-matrix exception was stated in a wording that ends on 21 June 2028, before the ban starts; from 22 June 2028 it requires incorporation for one year or longer.",
+          "resolutionNote": "The exception now has the wording that applies when the ban starts; the older wording is named only in the timing.",
+          "resolutionEvidence": [
+            "p-e33c728e8a70ef1a66119cc8",
+            "p-8564e6cb72a7fa62f1c9ee6a",
+            "p-41c79b2172204e1ffe58a86a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no recorded start date and its action said only \"from the transition date\".",
+          "resolutionNote": "Start 17 October 2031 recorded and named in title and action.",
+          "resolutionEvidence": ["p-e33c728e8a70ef1a66119cc8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e33c728e8a70ef1a66119cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8564e6cb72a7fa62f1c9ee6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c79b2172204e1ffe58a86a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c5759b1-38da-4ea6-81af-7102d452b20e",
+      "inputSha256": "34bce75b196c66640f3b49540200857df004e1bde7ef026e8b657af27feefb62",
+      "outputSha256": "02a9020a2fcae5647ecec5f07c479fc031b0107d7845b92a1297bbdec6e66e65",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record named points 1 and 2 without their dates, although point 2 starts only on 10 October 2027.",
+          "resolutionNote": "Both dates were added to title, timing and note; the start is the date of the first restriction.",
+          "resolutionEvidence": ["p-0e4b6e673b317d4aebb66fb7"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor (\"suppliers and users assessing ...\") did not follow the text.",
+          "resolutionNote": "The actor now is whoever places on the market or uses, as in points 1 and 2.",
+          "resolutionEvidence": ["p-0e4b6e673b317d4aebb66fb7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e4b6e673b317d4aebb66fb7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-93cd9fdc-3c88-4194-94a9-49968c8e5098",
+      "inputSha256": "033476e147e439e4fda8958d062260a4f5e5a911b6bfc3f8669033e4d33cf288",
+      "outputSha256": "a1578ea48d7eb2e4e1ac78c6b026a177047fb601882b0c93eeea9a360222f1e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The derogation has a fixed term, but the record gave no start and no structured end date.",
+          "resolutionNote": "Start 29 November 2024 and end 28 May 2033 (exclusive date 29 May 2033) recorded; title and timing give both.",
+          "resolutionEvidence": ["p-6de48dc9d3b098cf20105cfc"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "Title did not state the period in which the derogation applies.",
+          "resolutionNote": "Title now states the start and the last day, in line with the recorded dates.",
+          "resolutionEvidence": ["p-6de48dc9d3b098cf20105cfc"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "Timing did not state the period in which the derogation applies.",
+          "resolutionNote": "Timing now states the start and the last day, in line with the recorded dates.",
+          "resolutionEvidence": ["p-6de48dc9d3b098cf20105cfc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6de48dc9d3b098cf20105cfc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b9e71d3a-e5a1-4bd7-9c32-a9c7d1b20003",
+      "inputSha256": "0aa30866948d7455fd9c7396e107b6405f7a5c04228d7d5ee27795777a014e48",
+      "outputSha256": "f492008ae4849ce84bff88cff25e10fb0cc2def7c084f1900f829578d3810335",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date.",
+          "resolutionNote": "Action states the last day.",
+          "resolutionEvidence": ["p-cea84b88bd5c12f44172a338", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing gives the repeal date but not which provision takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4925c4bee0b782875a8f1d3",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4925c4bee0b782875a8f1d3",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cea84b88bd5c12f44172a338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4925c4bee0b782875a8f1d3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bc1a73e9-e5a1-4bd7-9c32-a9c7d1b2000a",
+      "inputSha256": "e899e3675c3cd893a74cc65089a567de5f39945b29012d50be495b50b72248d5",
+      "outputSha256": "fda2119e22f0ef2b05732e2d93d96f7af12de71a31bd5d62c20d7226b3207255",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2026-05-30 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-17ee87b7c08941e625916232",
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule ends on 19 January 2027 or which rule takes over.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-881ea47ad6e5f0df438c12d7",
+            "p-a366e3d1a9eae9d15beb8f15"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date and does not name the Directive.",
+          "resolutionNote": "Added the end date and the exact provision.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was \"Manufacturer or authorised representative\"; the quoted requirement itself names no addressee.",
+          "resolutionNote": "Named the manufacturer or authorised representative of the machinery, with Article 5(1)(a) as evidence.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action was a shortened paraphrase of the quoted text.",
+          "resolutionNote": "Restated the action in full, following the quoted text.",
+          "resolutionEvidence": ["p-3b7f77a2ad009a379beb969b"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no conditions, although general principle 4 limits the environmental requirements to section 2.4.",
+          "resolutionNote": "Added them with quotations.",
+          "resolutionEvidence": ["p-3b7f77a2ad009a379beb969b"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations told the reader to check the transition to the Regulation, which the archive answers, and held generic draft remarks.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": [
+            "p-881ea47ad6e5f0df438c12d7",
+            "p-a366e3d1a9eae9d15beb8f15",
+            "p-26ead602469a1923ba8f064a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17ee87b7c08941e625916232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881ea47ad6e5f0df438c12d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a366e3d1a9eae9d15beb8f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b7f77a2ad009a379beb969b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c18b7e32-73d2-48b6-9fa1-fc7ab2e1000a",
+      "inputSha256": "8ba3fa5685246eb13e813602674f15529ff50ea1c018472ee96bebfd9bfc1632",
+      "outputSha256": "10480f5099aa28c1f44c69258e41651fbddc41b794c0ecc616ae0967cdbb4d95",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027, the legal place and the full rule.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date and only paraphrases the provision.",
+          "resolutionNote": "Action states the last day and follows the wording of the provision.",
+          "resolutionEvidence": ["p-4fea486ad3a55f0cdc6cd8c8", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not give the end date or the provision that takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-c94b12455d63895e3c5dcb9d",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The addressee was not supported by the cited passage.",
+          "resolutionNote": "Addressee taken from the text and quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-ce9350e7bf822f5194d77b1c"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the general principles of Annex I or other limits that decide when the requirement applies.",
+          "resolutionNote": "Conditions added from the quoted text.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-c94b12455d63895e3c5dcb9d",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fea486ad3a55f0cdc6cd8c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c94b12455d63895e3c5dcb9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c4a1f8d7-e5a1-4bd7-9c32-a9c7d1b20004",
+      "inputSha256": "cec3c852bf1b951016c121498320ef0160df5567d2571ec1a1695570ce85d325",
+      "outputSha256": "1ffa4fde0061e677d66517965a6d49705a96dbbfe7c56c89e19c5bd02a9cd252",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule ends on 19 January 2027 or which rule takes over.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-5cfd5955a831fa874906bf0e",
+            "p-ca75f58fe122a5869e3a4a0d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date and does not name the Directive.",
+          "resolutionNote": "Added the end date and the exact provision.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was \"Manufacturer or authorised representative\"; the machinery was not named.",
+          "resolutionNote": "Named the manufacturer or authorised representative of the machinery.",
+          "resolutionEvidence": ["p-438178ace560d7657e1cf38e"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action was a shortened paraphrase of the quoted text.",
+          "resolutionNote": "Restated the action in full, following the quoted text.",
+          "resolutionEvidence": ["p-438178ace560d7657e1cf38e"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations told the reader to check the transition to the Regulation, which the archive answers, and held generic draft remarks.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": [
+            "p-5cfd5955a831fa874906bf0e",
+            "p-ca75f58fe122a5869e3a4a0d",
+            "p-26ead602469a1923ba8f064a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cfd5955a831fa874906bf0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca75f58fe122a5869e3a4a0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438178ace560d7657e1cf38e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c6e71a24-0c9d-4ad2-91b5-ade8b4e1000e",
+      "inputSha256": "68943a66ae69e957c7adf77aff1914d385d3e4d34feae9b404288840456d5af1",
+      "outputSha256": "239717279a70935e962aca74767b0e2fb1c6c4f0bcd926df4248cb0945ad6d45",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027, the legal place and the full rule.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date and only paraphrases the provision.",
+          "resolutionNote": "Action states the last day and follows the wording of the provision.",
+          "resolutionEvidence": ["p-05c46cf3ffe33895b5a4a6fe", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not give the end date or the provision that takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-2447fa01fa269b432e343afd",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The addressee was not supported by the cited passage.",
+          "resolutionNote": "Addressee taken from the text and quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-ce9350e7bf822f5194d77b1c"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the general principles of Annex I or other limits that decide when the requirement applies.",
+          "resolutionNote": "Conditions added from the quoted text.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-2447fa01fa269b432e343afd",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c46cf3ffe33895b5a4a6fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2447fa01fa269b432e343afd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c78e0d19-e16a-4db8-9ac3-d0a3b7c1000b",
+      "inputSha256": "37fd42d45f6be1fe4f01eb7f7ecb8a0525fd6fe98a42468e72904514e6278171",
+      "outputSha256": "4301241c11438662c41f8a5cbc6243ae91e244574a5016c9342e06a8c45d033b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule ends on 19 January 2027 or which rule takes over.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-568d707fac43f00eb3ea2fca",
+            "p-f30b86420c322dc46e54e22c",
+            "p-a4104fadc3a499dfbb656716"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date and does not name the Directive.",
+          "resolutionNote": "Added the end date and the exact provision.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was \"Machinery designer/manufacturer\"; the quoted requirement itself names no addressee.",
+          "resolutionNote": "Named the manufacturer or authorised representative of the machinery, with Article 5(1)(a) as evidence.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action was a shortened paraphrase of the quoted text; it left out the recommendation for frequent access and read as a duty to guard rather than a rule on the type of guard.",
+          "resolutionNote": "Restated the action in full, following the quoted text.",
+          "resolutionEvidence": ["p-4c0a365b109f5faf60889055"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no conditions, although the general principles of Annex I decide when and how far the requirement applies.",
+          "resolutionNote": "Added them with quotations.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations told the reader to check the transition to the Regulation, which the archive answers, and held generic draft remarks.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": [
+            "p-568d707fac43f00eb3ea2fca",
+            "p-f30b86420c322dc46e54e22c",
+            "p-a4104fadc3a499dfbb656716"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-568d707fac43f00eb3ea2fca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b86420c322dc46e54e22c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c0a365b109f5faf60889055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d1c7a8e3-a6c2-48f1-9bd3-d1e7a3b20007",
+      "inputSha256": "581f3658831795d7e12be88aec97ead7b1c34c1d5c715d2d6a6c1198050fd590",
+      "outputSha256": "64c5dc9e082ddd81493ba45f8dc32a2a7a7f846ce49eb946e46fd9d9e30be7f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027, the legal place and the full rule.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date and only paraphrases the provision.",
+          "resolutionNote": "Action states the last day and follows the wording of the provision.",
+          "resolutionEvidence": ["p-aaf5961641093c7dc6fe1966", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not give the end date or the provision that takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-39e0b7597e182e4ff0923847",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The addressee was not supported by the cited passage.",
+          "resolutionNote": "Addressee taken from the text and quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-ce9350e7bf822f5194d77b1c"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the general principles of Annex I or other limits that decide when the requirement applies.",
+          "resolutionNote": "Conditions added from the quoted text.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-39e0b7597e182e4ff0923847",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aaf5961641093c7dc6fe1966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e0b7597e182e4ff0923847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d3a9c8b1-e5a1-4bd7-9c32-a9c7d1b20000",
+      "inputSha256": "acc4bdddb8f4c6a0f1c8fe7416f41f66e6a766e301fd5e2f829c73c0ff7ea14c",
+      "outputSha256": "31cc9d0aed8dc362c2a0b2276c601cbc450e826ada5c5fc63a549eaa5d925a3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say which rule takes over when the Directive ends.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-d0ec898dd83f2c6b195b09ca",
+            "p-47ed16b58016e1935d9aa305",
+            "p-9ce3f2b0446b7c790d61ba52"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations held a remark about an earlier improvement or review.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": [
+            "p-d0ec898dd83f2c6b195b09ca",
+            "p-47ed16b58016e1935d9aa305",
+            "p-9ce3f2b0446b7c790d61ba52",
+            "p-26ead602469a1923ba8f064a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0ec898dd83f2c6b195b09ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ed16b58016e1935d9aa305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ce3f2b0446b7c790d61ba52",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d4c197ef-a8d1-42b7-9c3e-ace8f13b000a",
+      "inputSha256": "bb444c8b969c72606a2cb670a88eba8fda491b5f8a3229dd980be8f97f455717",
+      "outputSha256": "97b7742917a4bd9acdba966ac82a59fc69318393532b87841e7c141068067eef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027, the legal place and the full rule.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date and only paraphrases the provision.",
+          "resolutionNote": "Action states the last day and follows the wording of the provision.",
+          "resolutionEvidence": ["p-43266a902fd890552970d989", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not give the end date or the provision that takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-43e3ec30a5b3d1ae82176111",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The addressee was not supported by the cited passage.",
+          "resolutionNote": "Addressee taken from the text and quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-ce9350e7bf822f5194d77b1c"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the general principles of Annex I or other limits that decide when the requirement applies.",
+          "resolutionNote": "Conditions added from the quoted text.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-43e3ec30a5b3d1ae82176111",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43266a902fd890552970d989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43e3ec30a5b3d1ae82176111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d4dce6c7-ad85-4fc7-aafc-02c61f10ab89",
+      "inputSha256": "780a7213cacfaf3772021c54dad435c00bcd30415e8d387a86903420b882abb2",
+      "outputSha256": "0246c1026e6f672888a15286d32d16501ad6997a462c262ef0d939570bb14714",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The derogation ended on 4 July 2025, but the record had no end date that a search can use.",
+          "resolutionNote": "Start 25 February 2023 and end 4 July 2025 (exclusive date 5 July 2025) recorded; title and action mark the record as historical.",
+          "resolutionEvidence": ["p-764b50121dafc3ed5ad913f1", "p-593c7573af2755d518f22e1a"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "Title did not state the period in which the derogation applies.",
+          "resolutionNote": "Title now states the start and the last day, in line with the recorded dates.",
+          "resolutionEvidence": ["p-764b50121dafc3ed5ad913f1", "p-593c7573af2755d518f22e1a"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Action did not state the period in which the derogation applies.",
+          "resolutionNote": "Action now states the start and the last day, in line with the recorded dates.",
+          "resolutionEvidence": ["p-764b50121dafc3ed5ad913f1", "p-593c7573af2755d518f22e1a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "Timing did not state the period in which the derogation applies.",
+          "resolutionNote": "Timing now states the start and the last day, in line with the recorded dates.",
+          "resolutionEvidence": ["p-764b50121dafc3ed5ad913f1", "p-593c7573af2755d518f22e1a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-764b50121dafc3ed5ad913f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-593c7573af2755d518f22e1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d72b6c09-a16b-46c8-8d3f-7c9e24b1000a",
+      "inputSha256": "802e402699e8d03c9d6b7dcaa02490edca7e9a8d6c9f2a0d4fcce57cd33e0933",
+      "outputSha256": "85971f8928d7140bc157cf87a0e0c7d45a1240cf4c2e5dfe2f385dc521dbb26d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule ends on 19 January 2027 or which rule takes over.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-946f9927cb84d95cde968eca",
+            "p-a4104fadc3a499dfbb656716"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date and does not name the Directive.",
+          "resolutionNote": "Added the end date and the exact provision.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was \"Machinery designer/manufacturer\"; the quoted requirement itself names no addressee.",
+          "resolutionNote": "Named the manufacturer or authorised representative of the machinery, with Article 5(1)(a) as evidence.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action was a shortened paraphrase of the quoted text; the safe-work measures for technical reasons are an exception, not an alternative.",
+          "resolutionNote": "Restated the action in full, following the quoted text.",
+          "resolutionEvidence": ["p-06b60c2787da4c26788d3313"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no conditions, although the general principles of Annex I decide when and how far the requirement applies.",
+          "resolutionNote": "Added them with quotations.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The exception was part of the action.",
+          "resolutionNote": "Stated it as a separate, complete exception.",
+          "resolutionEvidence": ["p-06b60c2787da4c26788d3313"]
+        },
+        {
+          "id": "f8",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations told the reader to check the transition to the Regulation, which the archive answers, and held generic draft remarks.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": ["p-946f9927cb84d95cde968eca", "p-a4104fadc3a499dfbb656716"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946f9927cb84d95cde968eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06b60c2787da4c26788d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d9a1f00d-8424-4aa6-a6f4-6ad82b24ba5c",
+      "inputSha256": "f5c6676277935622a11e74465881cbb8b987e677bb921035b6231a3419220528",
+      "outputSha256": "3ee8a9230969623f997f2828d96ca5f68499448918f790646f519f28144c0e5c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date.",
+          "resolutionNote": "Action states the last day.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing gives the repeal date but not which provision takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-a0b6022b364b868c51102e32",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-d5072c7a6acb91fca4925def",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-a0b6022b364b868c51102e32",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-d5072c7a6acb91fca4925def",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5072c7a6acb91fca4925def",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dfe819c2-73d2-48b6-9fa1-fc7ab2e1000c",
+      "inputSha256": "73bbd74c51665c13a43a514343fc68493c0bbd4ed5418f302b7a371fdc93e1dc",
+      "outputSha256": "d8edc8d0df3c4b0e0d87089b82ccccc3a69b23526a025c5d22f34dacefe81db6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule ends on 19 January 2027 or which rule takes over.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-dc53fb9d1039870063b36657",
+            "p-a4104fadc3a499dfbb656716"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date and does not name the Directive.",
+          "resolutionNote": "Added the end date and the exact provision.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was \"Machinery designer/manufacturer\"; the quoted requirement itself names no addressee.",
+          "resolutionNote": "Named the manufacturer or authorised representative of the machinery, with Article 5(1)(a) as evidence.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action was a shortened paraphrase of the quoted text.",
+          "resolutionNote": "Restated the action in full, following the quoted text.",
+          "resolutionEvidence": ["p-20520b6d24ae42a35cadf1e0"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no conditions, although the general principles of Annex I decide when and how far the requirement applies.",
+          "resolutionNote": "Added them with quotations.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations told the reader to check the transition to the Regulation, which the archive answers, and held generic draft remarks.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": ["p-dc53fb9d1039870063b36657", "p-a4104fadc3a499dfbb656716"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20520b6d24ae42a35cadf1e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e9a1f2c8-e16a-4db8-9ac3-d0a3b7c10008",
+      "inputSha256": "d4edea9b0a4829a1ee7f70dbd76f3382bae4ede23512edb619e1934fa0d98b98",
+      "outputSha256": "5cb267885ba7b05a0bd40819ec22531655b8b74cf8cc04f8f0f800bfbe42f9db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027, the legal place and the full rule.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date and only paraphrases the provision.",
+          "resolutionNote": "Action states the last day and follows the wording of the provision.",
+          "resolutionEvidence": ["p-16a28afd3f696c8d86e21d8f", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing does not give the end date or the provision that takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-dc53fb9d1039870063b36657",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The addressee was not supported by the cited passage.",
+          "resolutionNote": "Addressee taken from the text and quoted.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-ce9350e7bf822f5194d77b1c"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record left out the general principles of Annex I or other limits that decide when the requirement applies.",
+          "resolutionNote": "Conditions added from the quoted text.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-dc53fb9d1039870063b36657",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a28afd3f696c8d86e21d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc53fb9d1039870063b36657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9350e7bf822f5194d77b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ed8b2a1c-e5a1-4bd7-9c32-a9c7d1b2000b",
+      "inputSha256": "007574c5012b299e8ad75d113bb7b31e5ca9452cb41c99216a5c49f80464d169",
+      "outputSha256": "3a34a05baaac045c1b6d7534e96daa41cce1fbd6e401e72d856a01432633c4c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule ends on 19 January 2027 or which rule takes over.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-d6a1a4ba6c326a940f10c3fb",
+            "p-a4104fadc3a499dfbb656716",
+            "p-a366e3d1a9eae9d15beb8f15"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date and does not name the Directive.",
+          "resolutionNote": "Added the end date and the exact provision.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action was a shortened paraphrase of the quoted text.",
+          "resolutionNote": "Restated the action in full, following the quoted text.",
+          "resolutionEvidence": ["p-518fcac5968479a321e51743"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no conditions, although the general principles of Annex I decide when and how far the requirement applies.",
+          "resolutionNote": "Added them with quotations.",
+          "resolutionEvidence": ["p-b8f648b0edf8a653a62b4d25"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations told the reader to check the transition to the Regulation, which the archive answers, and held generic draft remarks.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": [
+            "p-d6a1a4ba6c326a940f10c3fb",
+            "p-a4104fadc3a499dfbb656716",
+            "p-a366e3d1a9eae9d15beb8f15",
+            "p-26ead602469a1923ba8f064a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6a1a4ba6c326a940f10c3fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a366e3d1a9eae9d15beb8f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-518fcac5968479a321e51743",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f648b0edf8a653a62b4d25",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ee9f29a5-20e5-4c1d-b48f-a6203a57c9bf",
+      "inputSha256": "85e977ceb48e4929ead4734d77f2702ee4b017c2677ca149ad707316099b8579",
+      "outputSha256": "b86061abfb77d765fb841bac2c1a08f108075650649fe940893453dc5a9daace",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date.",
+          "resolutionNote": "Action states the last day.",
+          "resolutionEvidence": ["p-a0b6022b364b868c51102e32", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing gives the repeal date but not which provision takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-a0b6022b364b868c51102e32",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-d5072c7a6acb91fca4925def",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-a0b6022b364b868c51102e32",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-d5072c7a6acb91fca4925def",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0b6022b364b868c51102e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5072c7a6acb91fca4925def",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f03b241a-e25a-4b13-8c40-8df9b31c0010",
+      "inputSha256": "41a7d47b150824d8ff0261573c08be62020414378800bf3fb50dfabc58c410ad",
+      "outputSha256": "23197f3bede6a30701c73cd0a77856d8f606fcc1652dbf05ae416acd5c16bfd1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say that the rule ends on 19 January 2027 or which rule takes over.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-fbbc015e0d06366fa4049bf4",
+            "p-90a03020e0cae2d720518f54",
+            "p-49d355b8954d53e9adcf0165"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date and does not name the Directive.",
+          "resolutionNote": "Added the end date and the exact provision.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action was a shortened paraphrase of the quoted text.",
+          "resolutionNote": "Restated the action in full, following the quoted text.",
+          "resolutionEvidence": ["p-375855448035a9765232865d"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no conditions, although Article 17(1) defines non-conforming marking.",
+          "resolutionNote": "Added them with quotations.",
+          "resolutionEvidence": ["p-375855448035a9765232865d"]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations told the reader to check the transition to the Regulation, which the archive answers, and held generic draft remarks.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": [
+            "p-fbbc015e0d06366fa4049bf4",
+            "p-90a03020e0cae2d720518f54",
+            "p-49d355b8954d53e9adcf0165",
+            "p-26ead602469a1923ba8f064a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbbc015e0d06366fa4049bf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a03020e0cae2d720518f54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49d355b8954d53e9adcf0165",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-375855448035a9765232865d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f187c2e6-0c9d-4ad2-91b5-ade8b4e1000d",
+      "inputSha256": "3f1a14a5e5ac82eae31b5346e92839565a2dc0a0e80153bacb82550a73e45eca",
+      "outputSha256": "ed74073fec7d82deced3117106daa60a7a2c8b8bf43cd2daa572a3700e8c834a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date.",
+          "resolutionNote": "Action states the last day.",
+          "resolutionEvidence": ["p-0fa5409a5c27eec422a932dc", "p-26ead602469a1923ba8f064a"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing gives the repeal date but not which provision takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-fc53959bd4cf97f1a57c02f1",
+            "p-8c2baed394c540d0c3698fd5",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-a4104fadc3a499dfbb656716",
+            "p-fc53959bd4cf97f1a57c02f1",
+            "p-8c2baed394c540d0c3698fd5",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fa5409a5c27eec422a932dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc53959bd4cf97f1a57c02f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c2baed394c540d0c3698fd5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f8e23c19-a6c2-48f1-9bd3-d1e7a3b20009",
+      "inputSha256": "c31604e99ab2b224cd5c6fa51a61a786781edd5c3e3e54ab06d6bb5a51b3a8d0",
+      "outputSha256": "ad03afb4e03f32a037c13f69d9e0cdabdf3a70156b793c45603081e9f857968b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed from 20 January 2027.",
+          "resolutionNote": "Added applicationFrom 2009-12-29 and applicationUntil 2027-01-20 (exclusive), each with its passage.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record does not say which rule takes over when the Directive ends.",
+          "resolutionNote": "Stated the last day, the rule for products already placed on the market and the corresponding provision of Regulation (EU) 2023/1230.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-bd60525390b43d8906f5cfe8",
+            "p-9e139bcc71681255357b6a11",
+            "p-a4104fadc3a499dfbb656716"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Added the end date.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-a06daab11490f2b92f419673",
+            "p-134b4650c569fd5d76d35979"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations held a remark about an earlier improvement or review.",
+          "resolutionNote": "Replaced or removed these remarks and kept the limits that are still true.",
+          "resolutionEvidence": ["p-9e139bcc71681255357b6a11", "p-a4104fadc3a499dfbb656716"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e139bcc71681255357b6a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4104fadc3a499dfbb656716",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f8e71a9c-e5a1-4bd7-9c32-a9c7d1b20001",
+      "inputSha256": "ef27df4765ea9527dc0803826fa703e18048e03313cbbb0d089477231fdb462a",
+      "outputSha256": "2c7ebb15448fb3397cae0fae499b15234b678381652d3f1f0b42eb3cb375505e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no structured start or end date, although the Directive is repealed with effect from 20 January 2027.",
+          "resolutionNote": "Start 29 December 2009 (Directive, Article 26(1)) and end 20 January 2027, exclusive (Regulation, Article 51(2)), with the transitional rule of Article 52.",
+          "resolutionEvidence": [
+            "p-1cca5de0d8dd87bf6fa9d5bb",
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title reads as a rule without an end date.",
+          "resolutionNote": "Title states the last day, 19 January 2027.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action reads as a rule without an end date.",
+          "resolutionNote": "Action states the last day.",
+          "resolutionEvidence": [
+            "p-3a09de13039dee41d7ffe552",
+            "p-d5f0a35611b6aad363fac146",
+            "p-26ead602469a1923ba8f064a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing gives the repeal date but not which provision takes over.",
+          "resolutionNote": "Last day, successor provision of the Regulation and transitional rule added with quotations.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-d0ec898dd83f2c6b195b09ca",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations contained outdated remarks (open transition check, earlier review remarks, successor not compared) or left out a limit of the transitional rule.",
+          "resolutionNote": "Outdated remarks removed; source limits, scope and related record stated.",
+          "resolutionEvidence": ["p-26ead602469a1923ba8f064a", "p-134b4650c569fd5d76d35979"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Quotations for the dates and the successor provision were missing.",
+          "resolutionNote": "Quotations added; existing evidence kept.",
+          "resolutionEvidence": [
+            "p-26ead602469a1923ba8f064a",
+            "p-134b4650c569fd5d76d35979",
+            "p-a06daab11490f2b92f419673",
+            "p-d0ec898dd83f2c6b195b09ca",
+            "p-bd60525390b43d8906f5cfe8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cca5de0d8dd87bf6fa9d5bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26ead602469a1923ba8f064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-134b4650c569fd5d76d35979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd60525390b43d8906f5cfe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a09de13039dee41d7ffe552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5f0a35611b6aad363fac146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06daab11490f2b92f419673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0ec898dd83f2c6b195b09ca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-15008db7-8af4-4957-ab1c-df5ee3ec3672 and validate.history fr-6482a3fe-9711-4626-8c0a-e721d831d378",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds sourced start and end dates to records of rules with a fixed term, a known repeal or a known change, and corrects wording that could mislead about the period. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

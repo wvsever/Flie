@@ -2,16 +2,16 @@
 
 [Back to the proposition index](../../propositions/README.md)
 
-## UNKNOWN (206)
+## UNKNOWN (216)
 
-### No register link (206)
+### No register link (216)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
 | [lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7](../../propositions/lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7.json) | 1978 Act repealed the earlier employment-contract, employee, representative… | PROPOSED | ACTIVE |
 | [lk-dd622376-ff6d-4f26-9bfd-058d765434db](../../propositions/lk-dd622376-ff6d-4f26-9bfd-058d765434db.json) | Accessibility requirements for services (Book VIII Title 5, from 28 June 2025) cover… | PROPOSED | ACTIVE |
 | [lk-c18485ea-b514-499d-a2e3-f6f1db5676ea](../../propositions/lk-c18485ea-b514-499d-a2e3-f6f1db5676ea.json) | Accessibility requirements for services do not apply where they would fundamentally alter… | PROPOSED | ACTIVE |
-| [lk-a99add41-c04a-4106-b282-ef247833f08b](../../propositions/lk-a99add41-c04a-4106-b282-ef247833f08b.json) | Act of 15 May 2024 art. 182: electronic presence registration at removals workplaces | PROPOSED | ACTIVE |
+| [lk-a99add41-c04a-4106-b282-ef247833f08b](../../propositions/lk-a99add41-c04a-4106-b282-ef247833f08b.json) | Act of 15 May 2024 art. 182: electronic presence registration at removals workplaces… | PROPOSED | ACTIVE |
 | [lk-f2675dda-baf9-4612-a238-8fd0d2d118bc](../../propositions/lk-f2675dda-baf9-4612-a238-8fd0d2d118bc.json) | Act of 15 May 2024 art. 183: data recorded by removals presence registration | PROPOSED | ACTIVE |
 | [lk-2d92d993-d419-43b2-9f92-53cc9d051e5f](../../propositions/lk-2d92d993-d419-43b2-9f92-53cc9d051e5f.json) | Act of 15 May 2024 art. 189 § 2: removals time registration at start, correction within 8… | PROPOSED | ACTIVE |
 | [lk-b376fa89-d726-4be2-8c0c-f0529ad3a5e0](../../propositions/lk-b376fa89-d726-4be2-8c0c-f0529ad3a5e0.json) | Act of 15 May 2024 art. 192: contractor provides and every chain party uses the removals… | PROPOSED | ACTIVE |
@@ -31,7 +31,7 @@
 | [lk-bbe3a2c2-0a85-42e5-a910-55b051aa5d37](../../propositions/lk-bbe3a2c2-0a85-42e5-a910-55b051aa5d37.json) | Besluit Vlaamse Codex Wonen van 2021, art. 3.18 (unfit and uninhabitable dwellings… | PROPOSED | ACTIVE |
 | [lk-92f774dc-840a-4f73-a57e-b7df2c66069e](../../propositions/lk-92f774dc-840a-4f73-a57e-b7df2c66069e.json) | Besluit Vlaamse Codex Wonen van 2021, art. 5.223, second subparagraph (version from 25… | PROPOSED | ACTIVE |
 | [lk-c6131cee-2f87-427a-a4c2-ec3e2164d4d3](../../propositions/lk-c6131cee-2f87-427a-a4c2-ec3e2164d4d3.json) | C4 unemployment certificate handed by the employer at contract end serves as a benefit… | PROPOSED | ACTIVE |
-| [lk-8f265af6-6cb0-4886-81ef-917736f32785](../../propositions/lk-8f265af6-6cb0-4886-81ef-917736f32785.json) | Cars bought, leased or hired before 1 January 2026 keep a transitional deductibility rate… | PROPOSED | ACTIVE |
+| [lk-8f265af6-6cb0-4886-81ef-917736f32785](../../propositions/lk-8f265af6-6cb0-4886-81ef-917736f32785.json) | Cars bought, leased or hired before 1 January 2026 keep a transitional deductibility rate… | PROPOSED | SPLIT |
 | [lk-e70fd8e3-1f72-4a5f-8508-878574acdf2f](../../propositions/lk-e70fd8e3-1f72-4a5f-8508-878574acdf2f.json) | Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 2, 34.… | PROPOSED | ACTIVE |
 | [lk-0eb2d1f2-3bc9-4192-bf8f-5d5755b8e8a9](../../propositions/lk-0eb2d1f2-3bc9-4192-bf8f-5d5755b8e8a9.json) | Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 40, §… | PROPOSED | ACTIVE |
 | [lk-7b7d082d-fbab-44af-8479-800fb6efc718](../../propositions/lk-7b7d082d-fbab-44af-8479-800fb6efc718.json) | Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 7, § 3… | PROPOSED | ACTIVE |
@@ -66,7 +66,6 @@
 | [lk-def20d5d-a469-4ad2-bf0d-3bf8b7baa1f5](../../propositions/lk-def20d5d-a469-4ad2-bf0d-3bf8b7baa1f5.json) | Flemish code of conduct for temporary work agencies: clear distinction of activities… | PROPOSED | ACTIVE |
 | [lk-6142f52c-9acf-487e-9a35-3f3a34b086ee](../../propositions/lk-6142f52c-9acf-487e-9a35-3f3a34b086ee.json) | Flemish enforcement decree art. 103: persons who obtain information through their powers… | PROPOSED | ACTIVE |
 | [lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18](../../propositions/lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18.json) | Flemish enforcement decree art. 104, first paragraph: preventing supervisors from… | PROPOSED | ACTIVE |
-| [lk-2c646927-3d97-4588-bb72-4c4d832e8508](../../propositions/lk-2c646927-3d97-4588-bb72-4c4d832e8508.json) | Flemish enforcement decree art. 28 (version before 8 September 2026): range of the… | PROPOSED | ACTIVE |
 | [lk-19c45514-4f95-44f9-9623-12566348beed](../../propositions/lk-19c45514-4f95-44f9-9623-12566348beed.json) | Flemish enforcement decree art. 51: administratively imposed public restoration measures… | PROPOSED | ACTIVE |
 | [lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0](../../propositions/lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0.json) | Flemish enforcement decree art. 59 § 1: where a claim to restore private damage is… | PROPOSED | ACTIVE |
 | [lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12](../../propositions/lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12.json) | Flemish enforcement decree art. 59 § 2: a public restoration measure in a final decision… | PROPOSED | ACTIVE |
@@ -99,9 +98,20 @@
 | [lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb](../../propositions/lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb.json) | Foreign Workers Act of 30 April 1999 arts. 2 and 3, for the regional variants still in… | PROPOSED | ACTIVE |
 | [lk-1c250071-45c3-4ed2-aad2-a0613d62aedb](../../propositions/lk-1c250071-45c3-4ed2-aad2-a0613d62aedb.json) | GDPR data-subject rights may be restricted during a Flemish enforcement investigation… | PROPOSED | ACTIVE |
 | [lk-7a6d1957-32b5-4f95-a53b-7299cb106de2](../../propositions/lk-7a6d1957-32b5-4f95-a53b-7299cb106de2.json) | Guarantee deposit for restoration equal to estimated execution cost or financial… | PROPOSED | ACTIVE |
+| [lk-2c646927-3d97-4588-bb72-4c4d832e8508](../../propositions/lk-2c646927-3d97-4588-bb72-4c4d832e8508.json) | Historical (8 September 2023 to 7 September 2026, replaced from 8 September 2026)… | PROPOSED | ACTIVE |
 | [lk-d98dd94e-8c3a-4991-8b73-efc786f4b246](../../propositions/lk-d98dd94e-8c3a-4991-8b73-efc786f4b246.json) | Homework contract in writing per worker by the start of work, with mandatory particulars… | PROPOSED | ACTIVE |
 | [lk-0ab56994-b2e9-4902-aa2b-036ece46cf95](../../propositions/lk-0ab56994-b2e9-4902-aa2b-036ece46cf95.json) | Homeworkers: bad-weather and technical-cause suspension rules do not apply; wage… | PROPOSED | ACTIVE |
 | [lk-104eab6d-777e-4524-929b-019f3676ff49](../../propositions/lk-104eab6d-777e-4524-929b-019f3676ff49.json) | Incomplete work authorisation application: the authority tells the applicant in writing… | PROPOSED | ACTIVE |
+| [lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b](../../propositions/lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b.json) | ITC 1992 art. 550, fifth paragraph, a): electricity costs of a plug-in hybrid bought… | PROPOSED | ACTIVE |
+| [lk-997fd237-071c-4dd4-b27a-1b3f316551a1](../../propositions/lk-997fd237-071c-4dd4-b27a-1b3f316551a1.json) | ITC 1992 art. 550, fifth paragraph, b), only for taxable periods starting from 1 January… | PROPOSED | ACTIVE |
+| [lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58](../../propositions/lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58.json) | ITC 1992 art. 550, fifth paragraph, c): costs other than electricity, petrol and diesel… | PROPOSED | ACTIVE |
+| [lk-64395198-ff1a-4756-92a3-2a572d84805d](../../propositions/lk-64395198-ff1a-4756-92a3-2a572d84805d.json) | ITC 1992 art. 550, first and fourth paragraphs, only for taxable periods starting from 1… | PROPOSED | ACTIVE |
+| [lk-721a06a2-a02c-4532-875d-0a28bc4ade88](../../propositions/lk-721a06a2-a02c-4532-875d-0a28bc4ade88.json) | ITC 1992 art. 550, first and second paragraphs: car costs for vehicles bought, leased or… | PROPOSED | ACTIVE |
+| [lk-5e1340aa-ccf4-414d-87b2-84c34978b92d](../../propositions/lk-5e1340aa-ccf4-414d-87b2-84c34978b92d.json) | ITC 1992 art. 550, fourth paragraph, only for taxable periods starting from 1 January… | PROPOSED | ACTIVE |
+| [lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3](../../propositions/lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3.json) | ITC 1992 art. 550, fourth paragraph, starting later: only for taxable periods starting… | PROPOSED | ACTIVE |
+| [lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d](../../propositions/lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d.json) | ITC 1992 art. 550, seventh paragraph: petrol or diesel costs of a plug-in hybrid bought… | PROPOSED | ACTIVE |
+| [lk-ce619912-632c-4173-b639-e89a0cecab6e](../../propositions/lk-ce619912-632c-4173-b639-e89a0cecab6e.json) | ITC 1992 art. 550, sixth paragraph: for a plug-in hybrid with a battery below 0.5 kWh per… | PROPOSED | ACTIVE |
+| [lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa](../../propositions/lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa.json) | ITC 1992 art. 550, third paragraph: car costs for vehicles bought, leased or hired before… | PROPOSED | ACTIVE |
 | [lk-38e32c70-9d3e-4614-bd41-9048e7715486](../../propositions/lk-38e32c70-9d3e-4614-bd41-9048e7715486.json) | Kaderdecreet Vlaamse Handhaving applies only to Flemish regulation that a decree declares… | PROPOSED | ACTIVE |
 | [lk-4b6391de-c961-49f9-ae17-10b3b3096fb3](../../propositions/lk-4b6391de-c961-49f9-ae17-10b3b3096fb3.json) | Kaderdecreet Vlaamse Handhaving of 14 July 2023 in force 8 September 2023; repeals the… | PROPOSED | ACTIVE |
 | [lk-e817091c-7afe-4f7b-af6d-6b1fa089c1df](../../propositions/lk-e817091c-7afe-4f7b-af6d-6b1fa089c1df.json) | KB/WIB 92 annex IIIter VIII/1 (RD 20 December 2024 art. 3): nominative list for… | PROPOSED | ACTIVE |

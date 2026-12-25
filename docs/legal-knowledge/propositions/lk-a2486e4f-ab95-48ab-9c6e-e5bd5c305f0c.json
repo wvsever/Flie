@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-a2486e4f-ab95-48ab-9c6e-e5bd5c305f0c",
+  "kind": "financial",
+  "title": "Flemish Energy Decree, art. 8.7.2 §2, fourth paragraph: for support to enterprises only the extra investments needed for the environmental aims count, without the benefits of extra capacity, five years of cost savings and by-products, or stranded costs",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ae08539b4afa946bf68373d8",
+      "versionId": "1278026",
+      "versionStart": "2015-12-10",
+      "versionEnd": "",
+      "quote": "Alleen de extra investeringen die noodzakelijk zijn voor het verwezenlijken van de milieudoeleinden worden in aanmerking genomen, exclusief de voordelen van een eventuele capaciteitsverhoging, de kostenbesparingen gedurende de eerste vijf jaar van de gebruiksduur van de investeringen en de extra bijproducten gedurende diezelfde periode."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ae08539b4afa946bf68373d8",
+      "versionId": "1278026",
+      "versionStart": "2015-12-10",
+      "versionEnd": "",
+      "quote": "§ 2. De tegemoetkomingen die ter uitvoering van deze titel worden toegekend aan kleine of middelgrote ondernemingen, kunnen maximaal 50 % van de in aanmerking komende kosten bedragen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ae08539b4afa946bf68373d8",
+      "versionId": "1278026",
+      "versionStart": "2015-12-10",
+      "versionEnd": "",
+      "quote": "Als de onderneming een grote onderneming is, kunnen die tegemoetkomingen maximaal 40 % van de in aanmerking komende kosten bedragen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ae08539b4afa946bf68373d8",
+      "versionId": "1278026",
+      "versionStart": "2015-12-10",
+      "versionEnd": "",
+      "quote": "Gestrande kosten komen niet in aanmerking."
+    }
+  ],
+  "actor": {
+    "text": "Authority that grants support to an enterprise under title VIII of the Energy Decree",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Count as eligible only the extra investments that are necessary to achieve the environmental aims.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The support is granted to an enterprise under title VIII of the Energy Decree.",
+      "evidenceIds": ["e2", "e3", "e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Leave out the benefits of any increase in capacity. The text sets no period for this.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Leave out the cost savings of the first five years of use of the investment, and the extra by-products of the same five years.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Stranded costs are not eligible.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The five years run over the first five years of use of the investment. They apply to the cost savings and the extra by-products only.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "The Government sets the eligible costs of each scheme in more detail (article 8.7.1). Check the rules of the scheme before using this for a calculation.",
+    "Article 7.1.1 §§2 to 4 of the Energy Decision departs from the first and second paragraphs of article 8.7.2 §2 (the maxima). It does not name the fourth paragraph.",
+    "Stranded costs are costs from past commitments that an enterprise can no longer meet because its sector was liberalised (article 1.1.3, 57°).",
+    "The start date is the version date of the archived Codex Vlaanderen text. The act that set this version was not checked.",
+    "Split on 24 December 2026 from lk-5047a878-bea0-4798-b485-61fed7cef489; this record states only which costs count for support to enterprises.",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2015-12-10",
+      "evidenceIds": ["e1", "e4"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 8.7.2, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: which costs count for support to enterprises."
+    }
+  ],
+  "review": null
+}

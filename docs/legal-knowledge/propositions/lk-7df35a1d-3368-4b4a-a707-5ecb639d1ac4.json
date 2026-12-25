@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
   "kind": "threshold",
-  "title": "Wages can be assigned or seized only in slices: the net monthly amount up to a protected floor not at all, the next slices up to one fifth, 30% and 40%, above the top ceiling without limit; reduced per dependent child, all employment income aggregated, base amounts indexed yearly; maintenance debts are excepted; seizures and assignments are suspended during a collective debt settlement (Judicial Code arts. 1409-1412, 1675/7 and 1675/9)",
+  "title": "Wages can be assigned or seized only in slices: the net monthly amount up to a protected floor not at all, the next slices up to one fifth, 30% and 40%, above the top ceiling without limit; reduced per dependent child, all employment income aggregated, base amounts indexed yearly; maintenance debts are excepted; a minor's pay cannot be assigned or seized at all for a consumer or mortgage credit debt; seizures and assignments are suspended during a collective debt settlement (Judicial Code arts. 1409-1412, 1675/7 and 1675/9; Code of Economic Law arts. VII.89 and VII.147/2)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -484,7 +484,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "De inkomsten of het loon van de minderjarigen, ontvoogd of niet, zijn niet vatbaar voor ov"
+      "quote": "De inkomsten of het loon van de minderjarigen, ontvoogd of niet, zijn niet vatbaar voor overdracht en beslag uit hoofde van kredietovereenkomsten."
     },
     {
       "id": "e49",
@@ -494,7 +494,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "De inkomsten of het loon van de minderjarigen, ontvoogd of niet, zijn niet vatbaar voor ov"
+      "quote": "De inkomsten of het loon van de minderjarigen, ontvoogd of niet, zijn niet vatbaar voor overdracht en beslag uit hoofde van kredietovereenkomsten."
     },
     {
       "id": "e50",
@@ -505,6 +505,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "zijn die bedragen slechts vatbaar voor overdracht of beslag om een andere reden, tot beloop van het bedrag dat is vastgesteld overeenkomstig de bepalingen van dit hoofdstuk, verminderd met de bedragen die zijn overgedragen, in beslag genomen of aan de echtgenoot of de uitkeringsgerechtigde betaald"
+    },
+    {
+      "id": "e51",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-c2d1848bb1cfd535734573e9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in artikel 1280, eerste lid, van dit Wetboek of in een overeenkomst, gesloten krachtens artikel 1288 (...) van dit Wetboek;"
     }
   ],
   "actor": {
@@ -512,8 +522,8 @@
     "evidenceIds": ["e1", "e14"]
   },
   "action": {
-    "text": "Applies the statutory limits, except during a collective debt settlement (see the exceptions): of a worker’s monthly income from work, the part up to the protected floor is neither assignable nor attachable; the next slices are assignable or attachable only up to one fifth, 30% and 40% in total; the part above the top ceiling without limit.",
-    "evidenceIds": ["e1", "e3", "e6", "e4", "e5", "e7", "e46"]
+    "text": "Applies the statutory limits, subject to the exceptions below (maintenance debts, collective debt settlement, credit debts of a minor): of a worker’s monthly income from work, the part up to the protected floor is neither assignable nor attachable; the next slices are assignable or attachable only up to one fifth, 30% and 40% in total; the part above the top ceiling without limit.",
+    "evidenceIds": ["e1", "e3", "e6", "e4", "e5", "e7", "e46", "e18", "e48", "e49"]
   },
   "conditions": [
     {
@@ -535,8 +545,8 @@
   ],
   "exceptions": [
     {
-      "text": "The limits do not apply when the assignment or seizure is made for maintenance obligations under the listed Civil Code articles.",
-      "evidenceIds": ["e18", "e19"]
+      "text": "The limits do not apply when the assignment or seizure is made for the maintenance obligations named in art. 1412, 1°: those under the listed Civil Code articles, under art. 1280, first paragraph, of the Judicial Code, or in an agreement concluded under art. 1288 of that Code.",
+      "evidenceIds": ["e18", "e19", "e51"]
     },
     {
       "text": "The limits also do not apply when the pay must be paid out to the spouse or another beneficiary under the Civil Code articles listed in art. 1412, 2°, or when the court has applied art. 387ter, second paragraph, of the Civil Code (art. 1412, 3°). Where part of the pay is already taken for one of the reasons of art. 1412, the pay can be assigned or seized for another reason only up to the amount set by the slices, less what was assigned, seized or paid to the spouse or beneficiary for that reason (art. 1412, last paragraph).",
@@ -547,7 +557,7 @@
       "evidenceIds": ["e43", "e44", "e45", "e46", "e47"]
     },
     {
-      "text": "The wage of a minor cannot be assigned on the basis of a consumer or mortgage credit agreement, whatever the slice (Code of Economic Law, arts. VII.89 and VII.147/2; lk-e28fad42-2512-4d0b-b508-050150199e3f).",
+      "text": "The income or wage of a minor, emancipated or not, can be neither assigned nor seized on the basis of a consumer or mortgage credit agreement, whatever the slice: the employer withholds nothing for such a debt (Code of Economic Law, arts. VII.89, § 2, and VII.147/2, § 2; lk-e28fad42-2512-4d0b-b508-050150199e3f).",
       "evidenceIds": ["e48", "e49"]
     }
   ],

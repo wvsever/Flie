@@ -1,0 +1,496 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-766ea0bb86b04d54a0aa3ede",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:57:37Z",
+  "completedAt": "2026-12-25T00:02:13Z",
+  "assigned": [
+    "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+    "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+    "lk-4919c629-82fb-4e6e-81f7-7f4e486ff189",
+    "lk-4eb332fc-d483-4440-82ae-7c8608bfbd43",
+    "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+    "lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207",
+    "lk-5b69c512-b07a-432c-91b6-0944c801e52c",
+    "lk-6690c8fa-1994-48f7-abd7-74be22a8134f",
+    "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+      "inputSha256": "8d1381d46eb3008226a544ed2e88998e522480112d4d6811e9985a3d3bf42d98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84186d5fbbb3dd1c8bb9820d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f595df2caef1ad2cdd0abf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03724212f03e227ac65f67d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "8d1381d46eb3008226a544ed2e88998e522480112d4d6811e9985a3d3bf42d98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies applying for or holding Brussels planning permits must compute Code time limits (e.g. appeals, extension requests) under art. 12/1.",
+        "blind": true
+      },
+      "notes": "Art. 12/1 read in full in the archived Dutch consolidation (footnotes ORD 2009-05-14/09 art. 7 in force 1 Jan 2010, ORD 2017-11-30/19 art. 15 in force 1 Sep 2019). No later 2023-2026 amendment marker on art. 12/1; ORD 2026-10-22/01 does not touch it. No active duplicate found in propositions/."
+    },
+    {
+      "propositionId": "lk-20f7ec38-d913-4036-8706-0a565ddbb74e",
+      "inputSha256": "d39773587b48c845a123fbce49b70362a124ca80d076a00023a3d84b5fbbf954",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The title and scope are art. 101 §§ 4-8 (suspension of the lapse period and the § 8 exclusion), but the second exception restates § 3 (ten-year lapse period for green-space and certain heritage management permits). § 3 derogates from the § 1 lapse rule, not from the suspension regime, and lk-794713c5 (art. 101 §§ 1-2) assigns §§ 3-8 to this record, so the content is not wrong but is filed as an exception to the wrong rule. The § 6 duty of the issuing authority to inform a holder who is not a party of the end of the suspension is also not stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Retitle as art. 101 §§ 3-8 or move the § 3 ten-year rule to its own condition/limitation; add the § 6 second sentence (authority informs a non-party holder of the end of the suspension) as a limitation.",
+          "evidenceIds": ["e7"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3663205304eedc3b690c3f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "d39773587b48c845a123fbce49b70362a124ca80d076a00023a3d84b5fbbf954",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and developers holding Brussels urban planning permits need to know when the three-year lapse period of art. 101 is suspended (litigation, soil remediation, mixed projects).",
+        "blind": true
+      },
+      "notes": "Art. 101 §§ 1-8 read in full (ORD 2017-11-30/19 art. 81, in force 1 Sep 2019; no later marker). Quotes e1-e7 match. Suspension grounds and § 8 exclusion correct; the art. 300 exclusion reads 'deze bepaling' = art. 101. Not a duplicate of lk-794713c5 (§§ 1-2). Only a MINOR scope/filing point."
+    },
+    {
+      "propositionId": "lk-4919c629-82fb-4e6e-81f7-7f4e486ff189",
+      "inputSha256": "6477ffa45260f44d85d09df3f6874f1144be42b7f9738c7633336b5510c2ed13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record is classified as kind 'definition', but art. 188/12 defines no term: it grants the designer a right to request a pre-application project meeting and binds the authority to send an invitation within fifteen days. A definition classification could mislead consumers that treat definitions as dependencies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Change kind to 'reference' (procedure) or 'obligation' (authority invites within fifteen days).",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e38310a20cdbab045d85b897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-391cf8f2881063a500fe91ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e48134b79cd93fc236b08a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "6477ffa45260f44d85d09df3f6874f1144be42b7f9738c7633336b5510c2ed13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies or their designers preparing a Brussels permit application may request a project meeting; the minutes are not a decision.",
+        "blind": true
+      },
+      "notes": "Art. 188/12 §§ 1-5 read in full (inserted ORD 2017-11-30/19 art. 164, in force 1 Sep 2019). Claims correct; the Government implementing rules (§§ 3, 5) are not archived and are flagged in the limitations."
+    },
+    {
+      "propositionId": "lk-4eb332fc-d483-4440-82ae-7c8608bfbd43",
+      "inputSha256": "126d3265d5dd4fd9740326ae8363a1757aebe734c14c51b7ae88e2c5f143d3d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d65e4dc74642ced21a53caf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf86615e2fedae7f1819bc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39c2911a4cd6df49c8526ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "126d3265d5dd4fd9740326ae8363a1757aebe734c14c51b7ae88e2c5f143d3d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels construction sites are subject to regional and municipal planning regulations adopted under art. 87, including site nuisance and working-hour bans.",
+        "blind": true
+      },
+      "notes": "Art. 87 read in full (ORD 2017-11-30/19 art. 65 in force 30 Apr 2018; ORD 2022-07-06/12 art. 52 in force 18 Sep 2022 only changes 'openbare wegenis'). The record correctly states it is an empowerment and sets no hours or limits itself. RRU/GSV not read and correctly marked as such."
+    },
+    {
+      "propositionId": "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+      "inputSha256": "b345fa7f4b4d1b6664573d40b4c097d6dd3a2c11de0a94468d4c8af5087f75f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60a3177a619d39426be90fbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f05172a0731e05a25c453ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca5780f08a00942be2ff741f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8724f9e278cf9af9395e316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4afb70eb993354e4196c162",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "b345fa7f4b4d1b6664573d40b4c097d6dd3a2c11de0a94468d4c8af5087f75f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A demolition contractor in Brussels instructed under a mayor's order to demolish a listed or protected property depends on this approval and forty-day enforceability rule.",
+        "blind": true
+      },
+      "notes": "Arts. 215 and 234 read in full (ORD 2017-11-30/19 arts. 187 and 192, in force 1 Sep 2019). The two articles are parallel rules for listed and protected property; the only difference (minister during school summer holiday, art. 234 only) is correctly stated as an exception. Derogation from New Municipal Law arts. 133 and 135 noted. No duplicate found."
+    },
+    {
+      "propositionId": "lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207",
+      "inputSha256": "c7e532ed13c2207924aa2cfeffda34d0b0e26721ad518f2f08a474e917a13780",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5bb04c112b26d30bf3c83ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "c7e532ed13c2207924aa2cfeffda34d0b0e26721ad518f2f08a474e917a13780",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Developers and contractors executing a Brussels permit in phases must track the lapse period per phase.",
+        "blind": true
+      },
+      "notes": "Art. 101/1 read in full (inserted ORD 2017-11-30/19 art. 82, in force 1 Sep 2019). Three-year limit and § 2 extension correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-5b69c512-b07a-432c-91b6-0944c801e52c",
+      "inputSha256": "813c772532eff49665f11df8ad92ed11eff565bdabdabd4332c240b0df78b0a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-001f77f706dfd26db0a86d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cac60fde8069c591ce81f28e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4633469cea5daead80027b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baaa487f193a40c8e69daf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f715a15cb8b4b740e296356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2169fcd629dfc8fcaabb968f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5bad13d84744a72ca1310da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82c11d58acd7db29035f4311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff701c40e7f7740932d2a74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883e9b0bee2d2c977385f9c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df10246e83da3055dafc389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "813c772532eff49665f11df8ad92ed11eff565bdabdabd4332c240b0df78b0a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor instructed to work on a Brussels property under a listing or protection procedure is one of the persons the owner must inform, which signals heritage restrictions on the job.",
+        "blind": true
+      },
+      "notes": "Arts. 210 § 4, 212 § 2, 223 § 2, 229 § 2 and 300, 5°, f) read in full. The four duties are identical in content (fifteen days, same addressees) and differ only in trigger and sanction cross-reference, which the limitations state (art. 223 § 2 'hoofdelijk'; art. 212 § 2 refers to arts. 301 and 310). Art. 300, 5°, f) inserted by ORD 2017-11-30/19 art. 218 (1 Sep 2019). No duplicate: lk-eb9f0748 covers art. 214 upkeep, lk-f817d258 art. 300 1°-4°."
+    },
+    {
+      "propositionId": "lk-6690c8fa-1994-48f7-abd7-74be22a8134f",
+      "inputSha256": "e9f1777707efe0a3dcc38ac7bacfb10a0d5e509239c5843f192511075f5f95d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The timing entry says the person concerned may 'at any time' seek the lifting of the measure in summary proceedings. Art. 302, fifth paragraph, says only 'De betrokkene kan in kortgeding de opheffing van de maatregel vorderen' and sets no time frame; 'at any time' is an addition not in the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete 'at any time' so that the entry reads: the person concerned may seek the lifting of the measure in summary proceedings against the Region or the municipality ...",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4802489ed9797f53ca9bb29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b38a4961eb1cb911c05dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "e9f1777707efe0a3dcc38ac7bacfb10a0d5e509239c5843f192511075f5f95d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies and their clients on Brussels sites are the addressees of an on-site stop order and commit an offence by continuing works in breach of it.",
+        "blind": true
+      },
+      "notes": "Arts. 300 (16°, 17°), 301, 302 and 303 read in full in the archived consolidation; art. 302 footnotes ORD 2009-05-14/09 art. 115 and ORD 2014-04-03/22 art. 13 (copies to officials), no later marker. Stop order, lapse unless confirmed, ten-day service, summary proceedings, offences and sealing are correct. Art. 302 with its enforcement offences and art. 303 is one coherent regime; not compound. DEPENDS_ON lk-ea6567a9 bound at its current digest on origin/main.",
+      "dependencyDigests": {
+        "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf": "1b445bfa16bfc63275e23f05b2cde44c0987baaf44f729c8e37a592527e0e300"
+      }
+    },
+    {
+      "propositionId": "lk-ea6567a9-d93c-44e8-9111-2b61635fc5bf",
+      "inputSha256": "1b445bfa16bfc63275e23f05b2cde44c0987baaf44f729c8e37a592527e0e300",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Equally authentic French text of the Brussels Planning Code (CoBAT): not archived in legal-sources; only the Dutch Justel consolidation (text updated to 27 October 2026, SHA-256 35ad18cc...) was read.",
+        "Transitional provisions of the ordinance of 30 November 2017 (ORD 2017-11-30/19) as a separate instrument: not archived; position of pending files not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "1b445bfa16bfc63275e23f05b2cde44c0987baaf44f729c8e37a592527e0e300",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels construction sites must expect access, information requests and questioning by the designated officials, with the house-search limit.",
+        "blind": true
+      },
+      "notes": "Art. 301 read in full (ORD 2009-05-14/09 art. 114; ORD 2014-04-03/22 art. 12; ORD 2017-11-30/19 art. 220 Government conditions power). Art. 300, 17° (ORD 2014-04-03/22 art. 10). Claims correct; the designation decree is not archived and is correctly left unknown. No duplicate: lk-56d56cdb is the SPLIT predecessor."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.1
+    }
+  ],
+  "notes": "Blind initial review against the archived Dutch Justel consolidation of the Brussels Planning Code (legal-sources/brussels-planning-code-cobat-2004.html, SHA-256 35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9), articles read in full; no 2023-2026 amendment markers on the reviewed articles. Duplicate search over propositions/ on origin/main by shared passages and titles found no active duplicate."
+}
