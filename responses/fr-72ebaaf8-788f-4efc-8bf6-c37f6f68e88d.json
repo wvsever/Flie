@@ -1,0 +1,122 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T16:42:27Z",
+  "executorCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "requestCommit": "f041b427b8f604d341c204a21f7e4171944a366e",
+  "resourceUsage": {
+   "processCpuNanoseconds": 11499383483,
+   "processPeakRssBytes": 967905280,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 11499383783,
+   "waitedChildCpuNanoseconds": 2033209000,
+   "waitedChildPeakRssBytes": 967905280
+  },
+  "runAttempt": "1",
+  "runId": "51815169101",
+  "startedAt": "2026-12-25T16:42:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-72ebaaf8-788f-4efc-8bf6-c37f6f68e88d",
+ "requestSha256": "62dd4a06376e8a3b1e6a3b6d1a4cb1d3a42889a6222a8a43cc626e36fd18d04a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "6f278f2ee3602066fedc071fb970db55ae8e2de99bc28e2a9cc9823ad436a199",
+   "digestVersion": "2",
+   "executorCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+   "mainCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+   "propositionDigests": {
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "0082fcfdc121eac9fb4020eb37c437cced985753826512f20e89587bba1e705a",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "63683778857c2542dcc0ed2b0004e2006ee16856022a20e4b55cff6e11ed31f4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 63683778857c; this record has 7905c4cf165f",
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e7e35217be8bdd125da67a49",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2a6a4f4d9a382749bbaf7847",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ca73309b2420e30882c78401",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
