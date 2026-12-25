@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-562104f017e9007fe614a608",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+  "startedAt": "2026-12-25T18:56:34Z",
+  "completedAt": "2026-12-25T19:04:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-water-amendment-decree-2024-06-21",
+      "sourceSha256": "3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5"
+    }
+  ],
+  "assigned": ["lk-c13acc08-3737-4e12-88ab-5babd6f4b188"],
+  "items": [
+    {
+      "propositionId": "lk-c13acc08-3737-4e12-88ab-5babd6f4b188",
+      "inputSha256": "a1cb9c0f473aa92c969cdc689f731190679bcb97bfd3ebae89de9249c7ce29b6",
+      "outputSha256": "4c5fdc3d8131a06e57af93133aacf048d273b5b3dcec0eb3000a55c8de593ce8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The exception is stated only by reference and its content is declared unknown ('which activities are excluded stays unknown here'), although the linked binding text is archived: VLAREL art. 6, 7°, a) (flemish-vlarel-2010, passage p-adf5222c998169ea3903e6c8, in force on 25 December 2026) excludes from the scope of all drilling-company disciplines borings carried out under the Soil Decree and its implementing decrees, foundation borings, drainages, hand borings and horizontal borings in so far as they need no permit. For a construction company this exclusion (foundation borings, drainages, hand borings) decides whether a recognised drilling company is needed, and an ACTIVE record lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b already states it.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an evidence item quoting VLAREL art. 6, 7°, a), first clause ('waarbij de boringen die uitgevoerd worden in het kader van het Bodemdecreet en de uitvoeringsbesluiten ervan, funderingsboringen, draineringen, handboringen en horizontale boringen voor zover die niet vergunningsplichtig zijn, worden uitgesloten van het toepassingsgebied van deze disciplines'), state these excluded activities in /exceptions/0 (with the 'in so far as no permit is needed' qualifier as worded), add a DEPENDS_ON relationship to lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b, and replace the limitation saying the excluded activities stay unknown.",
+          "resolutionNote": "Accepted (both reviews agree). VLAREL art. 6, first paragraph, 7°, a) is archived (flemish-vlarel-2010) and reads in all three archived versions (from 1 January 2026 to 10 December 2026, from 11 December 2026 to 31 December 2026, from 1 January 2027): 'waarbij de boringen die uitgevoerd worden in het kader van het Bodemdecreet en de uitvoeringsbesluiten ervan, funderingsboringen, draineringen, handboringen en horizontale boringen voor zover die niet vergunningsplichtig zijn, worden uitgesloten van het toepassingsgebied van deze disciplines'. Added this quotation as e4 (p-adf5222c998169ea3903e6c8), e5 (p-ae87c213ab2f86a7df251f40) and e6 (p-14aee1e494f1d917ca142080); /exceptions/0 now states the excluded activities with the 'voor zover die niet vergunningsplichtig zijn' qualifier as worded; title updated; DEPENDS_ON lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b added; the limitation that the exclusions stay unknown is replaced by one bounding the unknowns (versions before 1 January 2026 not archived; scope of the qualifier not stated; terms not defined in the archived VLAREL).",
+          "resolutionEvidence": [
+            "p-adf5222c998169ea3903e6c8",
+            "p-ae87c213ab2f86a7df251f40",
+            "p-14aee1e494f1d917ca142080",
+            "p-a4f719620cb1b8ebb3676a11"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Until 5 October 2024 art. 6.9.1.1 excluded groundwater extractions for hand pumps from this requirement; art. 48, 1° of the decree of 21 June 2024 (from 6 October 2024) removed that exclusion and art. 48, 2° replaced the list of works. 'From 1 January 2015' therefore holds for hand-pump extractions only from 6 October 2024.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to timing or limitations that before 6 October 2024 hand-pump extractions were excluded and the list of works read differently (art. 48 of the decree of 21 June 2024).",
+          "resolutionNote": "Accepted (both reviews agree). Art. 48 of the decree of the Flemish Government of 21 June 2024 (flemish-vlarem-ii-water-amendment-decree-2024-06-21, heading 'ART 48. (vanaf 2024-10-06)') reads '1° de zinsnede “, met uitzondering van grondwaterwinningen voor handpompen,” wordt telkens opgeheven;' and, in 2°, replaces 'Het aanleggen, wijzigen, verbouwen en buiten dienst stellen van een grondwaterwinning en het uitvoeren en buiten dienst stellen van een boring' by the current wording. Added e7 and e8 and a second timing entry: before 6 October 2024 hand-pump extractions were excluded and the works were worded differently, so for hand-pump extractions the requirement applies only from 6 October 2024. Added e9 (third paragraph of art. 6.9.1.1, 'vanaf 1 juli 2025 voor grondwaterwinningen voor handpompen') to state that this date concerns the second paragraph (prior notice), not this sentence.",
+          "resolutionEvidence": ["p-c53f779b0b9e2a8d918c1732", "p-a4f719620cb1b8ebb3676a11"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The exclusion is left unknown although VLAREL is archived (flemish-vlarel-2010). Art. 6, first paragraph, 7°, a), in all three archived versions (from 1 January 2026, from 11 December 2026 and from 1 January 2027), excludes from the drilling-company disciplines the borings carried out under the Soil Decree and its implementing decrees, foundation borings, drainages, hand borings and horizontal borings insofar as they are not subject to a permit. For a construction company this exclusion (foundation borings, drainage, hand borings) decides whether a recognised driller is needed, so the exception is materially incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Quote VLAREL art. 6, first paragraph, 7°, a) (flemish-vlarel-2010, current version from 11 December 2026 and the identical version from 1 January 2027) in the exception: excluded are borings under the Soil Decree and its implementing decrees, foundation borings, drainages, hand borings and horizontal borings, insofar as they are not subject to a permit; list the disciplines 1) to 5) only as context and drop the limitation that VLAREL was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted (both reviews agree). VLAREL art. 6, first paragraph, 7°, a) is archived (flemish-vlarel-2010) and reads in all three archived versions (from 1 January 2026 to 10 December 2026, from 11 December 2026 to 31 December 2026, from 1 January 2027): 'waarbij de boringen die uitgevoerd worden in het kader van het Bodemdecreet en de uitvoeringsbesluiten ervan, funderingsboringen, draineringen, handboringen en horizontale boringen voor zover die niet vergunningsplichtig zijn, worden uitgesloten van het toepassingsgebied van deze disciplines'. Added this quotation as e4 (p-adf5222c998169ea3903e6c8), e5 (p-ae87c213ab2f86a7df251f40) and e6 (p-14aee1e494f1d917ca142080); /exceptions/0 now states the excluded activities with the 'voor zover die niet vergunningsplichtig zijn' qualifier as worded; title updated; DEPENDS_ON lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b added; the limitation that the exclusions stay unknown is replaced by one bounding the unknowns (versions before 1 January 2026 not archived; scope of the qualifier not stated; terms not defined in the archived VLAREL).",
+          "resolutionEvidence": [
+            "p-adf5222c998169ea3903e6c8",
+            "p-ae87c213ab2f86a7df251f40",
+            "p-14aee1e494f1d917ca142080",
+            "p-a4f719620cb1b8ebb3676a11"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] Until 5 October 2024 the sentence read '..., met uitzondering van grondwaterwinningen voor handpompen, mag vanaf 1 januari 2015 ...'; BVR 21 June 2024 art. 48, 1° and 2° removed the hand-pump exclusion and reworded the activities from 6 October 2024. 'From 1 January 2015' therefore does not hold for hand-pump extractions or for the reworded activities before 6 October 2024.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that hand-pump groundwater extractions are covered only from 6 October 2024 and that the activity wording dates from that version (BVR 21 June 2024, art. 48).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted (both reviews agree). Art. 48 of the decree of the Flemish Government of 21 June 2024 (flemish-vlarem-ii-water-amendment-decree-2024-06-21, heading 'ART 48. (vanaf 2024-10-06)') reads '1° de zinsnede “, met uitzondering van grondwaterwinningen voor handpompen,” wordt telkens opgeheven;' and, in 2°, replaces 'Het aanleggen, wijzigen, verbouwen en buiten dienst stellen van een grondwaterwinning en het uitvoeren en buiten dienst stellen van een boring' by the current wording. Added e7 and e8 and a second timing entry: before 6 October 2024 hand-pump extractions were excluded and the works were worded differently, so for hand-pump extractions the requirement applies only from 6 October 2024. Added e9 (third paragraph of art. 6.9.1.1, 'vanaf 1 juli 2025 voor grondwaterwinningen voor handpompen') to state that this date concerns the second paragraph (prior notice), not this sentence.",
+          "resolutionEvidence": ["p-c53f779b0b9e2a8d918c1732", "p-a4f719620cb1b8ebb3676a11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae87c213ab2f86a7df251f40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53f779b0b9e2a8d918c1732",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b": "54d1bdf10703a9626803fcbdda66a12286f371e31bb80510330a3b2938b7b230"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of VLAREM II, VLAREL and the decree of 21 June 2024: not read; the archived Codex consolidations were used.",
+        "VLAREL versions before 1 January 2026: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: VLAREL art. 6, 7°, a) exclusions stated in the exception with DEPENDS_ON the VLAREL discipline record; wording before 6 October 2024 (hand-pump exclusion) added to timing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10257 propositions, worktree at main bbe91f609843 with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10257 records, 4641 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-72502037-346b-4dea-99cd-69df5dbae74a and validate.history fr-b7a21005-fc60-42f5-a72c-5ea3f00824fe",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 1 record at main d40f0f8dfa18, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain a1cb9c0f473a -> 4c5fdc3d8131"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-562104f017e9007fe614a608, fence 3041 (scope improvement:lp-19017f3d13762de64c83bc64), routed by improvement.plan fr-04cd856a-5ead-4003-98a8-e57aa5e6c805. Findings handled: the FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-19017f3d13762de64c83bc64 for the single IMPROVE record; both MAJOR and both MINOR findings resolved, none dismissed. Twin with the same defect (unassigned, not edited): lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80 (VLAREM II art. 5.53.1.2) states the VLAREL art. 6, 7°, a) exclusion only by reference."
+}
