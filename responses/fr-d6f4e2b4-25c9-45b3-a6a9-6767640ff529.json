@@ -1,0 +1,416 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T03:08:02Z",
+  "executorCommit": "0a134e19173cd49e3bf483114763eb6cc993b9a7",
+  "requestCommit": "d2cb7b20811c11eac7586c4efec74882954ae312",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1390882980,
+   "processPeakRssBytes": 902283264,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1390882740,
+   "waitedChildCpuNanoseconds": 1998627000,
+   "waitedChildPeakRssBytes": 902283264
+  },
+  "runAttempt": "1",
+  "runId": "51714301928",
+  "startedAt": "2026-12-25T03:07:58Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-d6f4e2b4-25c9-45b3-a6a9-6767640ff529",
+ "requestSha256": "8bd8a5fbaf42656ead96a0de16819f8838e06cc33940d7db549521b69f71546a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "c01e0bb3e5c16b63575fc99996c628cbb2287783d8107387e2c04a0d57d2188b",
+   "digestVersion": "2",
+   "executorCommit": "0a134e19173cd49e3bf483114763eb6cc993b9a7",
+   "mainCommit": "0a134e19173cd49e3bf483114763eb6cc993b9a7",
+   "propositionDigests": {
+    "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d": "e8785b3a1bc2417b79193d67e4a9d486ce48356da2565aef310b922e7af1f2fc",
+    "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3": "d9356f5bc4ead481419c1a7389158dbf9b23dd911813e62eb2af908b8b8db04a",
+    "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae": "d52724c875a2aa1f45e56273fa958305dbdd0432c4d4a16346e1ec87ffe461ed",
+    "lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127": "9e2dfbd7d66deb22c09131f3cedcb83c29e317e817addff61935dd515714f8f2"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "ccf2b31ad1dfa389cad711faac007a4bac5c9928e4882dbdd9d9365d0c42feaf",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "6481de0f1b0a266147364ae7334d11bf89058d77c28ab3cb43d6118da38d1db4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6481de0f1b0a; this record has d52724c875a2",
+      "propositionId": "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d52724c875a2aa1f45e56273fa958305dbdd0432c4d4a16346e1ec87ffe461ed",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-05c4f8219beb25e4e766c489",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-bdeef1367d5a51839c3aade9",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-05c4f8219beb25e4e766c489",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-b082dc361adc270efaf212cf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-656e652d721d92eb40fd8512",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-eec69d00-0933-4633-a142-a1ddb95bf4ae",
+    "valid": true
+   },
+   {
+    "currentDigest": "1589cec8a240b1013baf10e7163751c888f79ea2f130364d678fa943aaab71a1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1589cec8a240; this record has 9e2dfbd7d66d",
+      "propositionId": "lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9e2dfbd7d66deb22c09131f3cedcb83c29e317e817addff61935dd515714f8f2",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-a541e76706b7ad19b0997f8e",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a541e76706b7ad19b0997f8e",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a541e76706b7ad19b0997f8e",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7e5599173ccdfa0a72c39cdf",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127",
+    "valid": true
+   },
+   {
+    "currentDigest": "c0e7e6bb3c2c57e069caca39f8c2acd524b281924d17b19e69af0bb58e742a11",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c0e7e6bb3c2c; this record has e8785b3a1bc2",
+      "propositionId": "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e8785b3a1bc2417b79193d67e4a9d486ce48356da2565aef310b922e7af1f2fc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0e24ddbdf2027d887a039dff",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d290849426d5773018517fa4",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d",
+    "valid": true
+   },
+   {
+    "currentDigest": "7ed82b65634f81e4fb698287fd8a527a3f587bdca43f2f9eb44ae95b9b53ee9f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7ed82b65634f; this record has d9356f5bc4ea",
+      "propositionId": "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d9356f5bc4ead481419c1a7389158dbf9b23dd911813e62eb2af908b8b8db04a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0e24ddbdf2027d887a039dff",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d290849426d5773018517fa4",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
