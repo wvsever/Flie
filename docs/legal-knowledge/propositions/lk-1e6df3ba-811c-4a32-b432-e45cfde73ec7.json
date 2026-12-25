@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1e6df3ba-811c-4a32-b432-e45cfde73ec7",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.53.6.1/2.2 and 5.53.6.1/2.3 (drainage, subrubric 53.3, version from 6 October 2024): unless the permit states otherwise, a drainage built from 1 July 2025, or whose underground construction is completely renewed from that date, is built so that the discharge of soil and groundwater can be controlled according to the use of the land and completely stopped, and no more and no longer than necessary is drained; this applies only in areas designated by the Flemish minister on slope, permeability and groundwater supply; drainages of subrubric 53.3 need no flow meter",
@@ -93,6 +93,7 @@
   ],
   "quantities": [],
   "limitations": [
+    "LR5 improvement 2026-12-25: split into lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c (art. 5.53.6.1/2.2: controllable drainage design) and lk-440f909f-6cb9-4470-8f39-052bc6265508 (art. 5.53.6.1/2.3: no measuring device, a derogation from art. 5.53.3.1). The binding text addresses the operator; it names no installer. The original text is kept for history.",
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); art. 5.53.6.1/2.2 and 5.53.6.1/2.3 is shown in its version 'vanaf 2024-10-06'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Whether the minister has designated any areas, and where, was not checked; without a designation the first subparagraph does not apply. The rubric 53.3 text is in VLAREM I and was not checked.",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
@@ -105,14 +106,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "d2d6495c06ca9a332b53a2546d92280f893e46d0f1bbc3d6c579c9f127df430d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 5.53.6.1/2.2 and 5.53.6.1/2.3 of VLAREM II (version from 6 October 2024) were read in full; the controllable drainage rule for drainages built or fully renewed from 1 July 2025 matches the quotes. It bears on a contractor that builds drainage."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two separate rules of VLAREM II subsection 5.53.6.1/2: the controllable drainage design duty of art. 5.53.6.1/2.2 and the exemption from the art. 5.53.3.1 measuring device in art. 5.53.6.1/2.3, which does not qualify the design duty. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+      "lk-440f909f-6cb9-4470-8f39-052bc6265508"
+    ]
   }
 }

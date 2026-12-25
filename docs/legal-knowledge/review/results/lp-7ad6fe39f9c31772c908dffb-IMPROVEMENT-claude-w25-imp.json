@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7ad6fe39f9c31772c908dffb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "633ef812752dcac2d394d817dcdcd943e0278e5d",
+  "startedAt": "2026-12-25T15:17:36Z",
+  "completedAt": "2026-12-25T15:28:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060"
+    }
+  ],
+  "assigned": [
+    "lk-075e9aba-b73a-4a72-9173-63ff4c25c9a2",
+    "lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe",
+    "lk-177535e9-511c-4845-8301-6906772d0081",
+    "lk-2f13166b-45b8-43ee-9d52-a518c56edefe",
+    "lk-65ee9c0f-be0c-494f-b3ff-5a2e35012c30"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10178 propositions, worktree at main 633ef812752d with the five SPLIT originals and 16 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10178 records, 4541 edges, 0 errors, 0 dependency cycles, 70 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-8a4c87e4-35e9-45f3-9340-112239d49a8e and validate.history fr-e949e8b7-5794-4110-899d-4041d0cc3d3b",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 21 records at main 633ef812752d, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests for the five originals, 16 new records need none"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-7ad6fe39f9c31772c908dffb, fence 2946 (scope improvement:lp-8a364598ec5494718f751c1f), routed by improvement.plan fr-54d0bb18-abd6-4499-9eab-5e4a61c99df7. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. Five compound records split into 16 successors (review null, no secondOpinions). No typed edge in the corpus points to any of the five originals. Cross-reference only to unassigned lk-e2677e02-7bf0-48e3-92d2-237e10295b5e (art. 18), not edited.",
+  "items": [
+    {
+      "propositionId": "lk-075e9aba-b73a-4a72-9173-63ff4c25c9a2",
+      "inputSha256": "dac4985dcb4f8cd3ac11283fd9f276bee7ecab9647828e2ea7d8dd7fbc510f56",
+      "outputSha256": "65ad000d5e2226334ed6f2ba2be7917c92041de8fa5b9c0e76c8d50e6c4e6d2a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently amendable rules with different triggers: art. 22 § 2 (shell/finished width of every access or door opening, with the reduced width for art. 5 unit and room doors) and art. 23 (an alternative non-revolving access for every revolving door, unless it has mechanisms guaranteeing use by persons with a disability). Each article was separately replaced by the decree of 18 February 2011 (arts. 17 and 18).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one record for art. 22 § 2 (105/90 cm; 100/85 cm for the art. 5, first to third subparagraph access doors) and one for art. 23 (revolving-door alternative and its exception), with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e4"],
+          "resolutionNote": "Accepted; the text supports it: art. 22 § 2 (p-6d217b58…, shell/finished widths) and art. 23 (p-7ff963a3…, alternative at revolving doors) are separate articles, separately amended by arts. 17 and 18 of the decree of 18 February 2011 per the Codex relations (p-7f7a1f92…, p-7ff963a3…). Split into lk-ce6c3a68-2f1b-40ce-88b0-e5d1ac5c95e7 (art. 22 § 2 with the art. 5 door widths 100/85 cm) and lk-04b4727e-a975-4b7d-9d5c-2df31cc67d24 (art. 23 with its exception); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "p-6d217b58a290960f84f697ce",
+            "p-7ff963a30fc70ab59fab7c1d",
+            "p-7f7a1f926ff3dc7c40f21ce6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record combines two independently amendable rules with different triggers: art. 22 § 2 (minimum shell/finished width of every access or door opening within scope) and art. 23 (an alternative non-revolving door next to every revolving door, unless the revolving door has mechanisms guaranteeing use by persons with a disability). They are separate articles, each amended separately by the decree of 18 February 2011 (arts. 17 and 18).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split into one record for art. 22 § 2 (105/90 cm; 100/85 cm for the art. 5 first-to-third-subparagraph access doors) and one for art. 23 (revolving-door alternative and its exception); keep this record as SPLIT with successor edges. All quoted wording matches the consolidated text in force (Codex 'geldt op 07/12/2026').",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; the text supports it: art. 22 § 2 (p-6d217b58…, shell/finished widths) and art. 23 (p-7ff963a3…, alternative at revolving doors) are separate articles, separately amended by arts. 17 and 18 of the decree of 18 February 2011 per the Codex relations (p-7f7a1f92…, p-7ff963a3…). Split into lk-ce6c3a68-2f1b-40ce-88b0-e5d1ac5c95e7 (art. 22 § 2 with the art. 5 door widths 100/85 cm) and lk-04b4727e-a975-4b7d-9d5c-2df31cc67d24 (art. 23 with its exception); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "p-6d217b58a290960f84f697ce",
+            "p-7ff963a30fc70ab59fab7c1d",
+            "p-7f7a1f926ff3dc7c40f21ce6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e6a34cf6ec23c2011c86144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7a1f926ff3dc7c40f21ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef0e44ff55c68c369ffa050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d217b58a290960f84f697ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ff963a30fc70ab59fab7c1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab437231a97020fc246df20d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not archived/not read; scope bounded in the records' limitations.",
+        "Belgian Official Gazette texts of the decree of 5 June 2009 and its amending decrees: not read; the archived Codex Vlaanderen consolidation 'geldt op 07/12/2026' was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-ce6c3a68-2f1b-40ce-88b0-e5d1ac5c95e7, lk-04b4727e-a975-4b7d-9d5c-2df31cc67d24; original marked SPLIT with review set to null (the formal review bound the starting digest).",
+      "successorIds": [
+        "lk-ce6c3a68-2f1b-40ce-88b0-e5d1ac5c95e7",
+        "lk-04b4727e-a975-4b7d-9d5c-2df31cc67d24"
+      ]
+    },
+    {
+      "propositionId": "lk-1503c4ad-a35c-4e42-a1d5-88ba1ab8cdbe",
+      "inputSha256": "55e97a050020b06d8aecd2224ccdb6b109f1cd556b87da4002eb7cca0fbcf52f",
+      "outputSha256": "0898441a6d0209f91d6849ad1b49559b40f64d9a0c1c087980bbe4f862f6b095",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] One record holds six separate art. 1 definitions (13° multi-family dwelling, 10° rebuilding, 15° publicly accessible, 20° technical room, 22° total publicly accessible area, 25° renovating, 27° free and level turning space). Each term is independently amendable (art. 1 was amended in 2011 and 2023) and is the DEFINES target of different rules (e.g. 22° for art. 3 thresholds, 27° for arts. 12, 19, 24), so a change to one definition invalidates unrelated dependants.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one definition record per term (at least 15° with 20°, 22°, 10°/25°, 27°, 13°), each with SPLIT_FROM edges, and link them by DEFINES to the records using them.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e4", "e5", "e6", "e7", "e8"],
+          "resolutionNote": "Accepted; art. 1 (p-40e10803…, p-c654d071…) lists separately numbered definitions and was amended in 2011 and 2023 per the Codex relations. Split one term per successor, keeping 20° (technical room) with 15° because the 15° exclusion uses it: lk-4e5dfa1d-4c29-4abf-b4c6-3c3d384695c7 (15° with 20°), lk-f03e23be-e943-42f5-9b06-5845831dcaaf (22°), lk-46125036-5810-48d5-8deb-1a20b7c81d0f (10°), lk-7c7bdbeb-10ac-41cd-80de-25aa0446e109 (25°), lk-c3e90adb-0162-4c09-b9f2-2f4b88af90bc (27°), lk-8c2908b5-cf76-44a0-81fc-b87386cf5494 (13°); original marked SPLIT. DEFINES edges to operative records outside this package were not added (those records were not assigned).",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-40e10803913d8acf2bec4341",
+            "p-c654d07146d207e486a0db04"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record bundles six distinct art. 1 definitions (15° publicly accessible with its exclusions, 20° technical room, 22° total publicly accessible area, 10° rebuilding, 25° renovating, 27° free and level turning space, plus 13° multi-family dwelling). Each point is independently amendable (art. 1 itself was amended in 2011 and 2023, point 3° now repealed) and serves different operative rules (scope thresholds vs dimensional norms), so one record does not state one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into separate definition records (at least: publicly accessible incl. technical room exclusion; total publicly accessible area; rebuilding/renovating; free and level turning space; multi-family dwelling) and link them from the operative records that use them; retain this record as SPLIT with successor edges. All quoted definitions match art. 1 as in force from 1 January 2024.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; art. 1 (p-40e10803…, p-c654d071…) lists separately numbered definitions and was amended in 2011 and 2023 per the Codex relations. Split one term per successor, keeping 20° (technical room) with 15° because the 15° exclusion uses it: lk-4e5dfa1d-4c29-4abf-b4c6-3c3d384695c7 (15° with 20°), lk-f03e23be-e943-42f5-9b06-5845831dcaaf (22°), lk-46125036-5810-48d5-8deb-1a20b7c81d0f (10°), lk-7c7bdbeb-10ac-41cd-80de-25aa0446e109 (25°), lk-c3e90adb-0162-4c09-b9f2-2f4b88af90bc (27°), lk-8c2908b5-cf76-44a0-81fc-b87386cf5494 (13°); original marked SPLIT. DEFINES edges to operative records outside this package were not added (those records were not assigned).",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-40e10803913d8acf2bec4341",
+            "p-c654d07146d207e486a0db04"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7c4c50f28a807d814224a87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not archived/not read; scope bounded in the records' limitations.",
+        "Belgian Official Gazette texts of the decree of 5 June 2009 and its amending decrees: not read; the archived Codex Vlaanderen consolidation 'geldt op 07/12/2026' was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-4e5dfa1d-4c29-4abf-b4c6-3c3d384695c7, lk-f03e23be-e943-42f5-9b06-5845831dcaaf, lk-46125036-5810-48d5-8deb-1a20b7c81d0f, lk-7c7bdbeb-10ac-41cd-80de-25aa0446e109, lk-c3e90adb-0162-4c09-b9f2-2f4b88af90bc, lk-8c2908b5-cf76-44a0-81fc-b87386cf5494; original marked SPLIT with review set to null (the formal review bound the starting digest).",
+      "successorIds": [
+        "lk-4e5dfa1d-4c29-4abf-b4c6-3c3d384695c7",
+        "lk-f03e23be-e943-42f5-9b06-5845831dcaaf",
+        "lk-46125036-5810-48d5-8deb-1a20b7c81d0f",
+        "lk-7c7bdbeb-10ac-41cd-80de-25aa0446e109",
+        "lk-c3e90adb-0162-4c09-b9f2-2f4b88af90bc",
+        "lk-8c2908b5-cf76-44a0-81fc-b87386cf5494"
+      ]
+    },
+    {
+      "propositionId": "lk-177535e9-511c-4845-8301-6906772d0081",
+      "inputSha256": "c790b43f684b5f48db571a1f4d2b8c2746c88075189bf9fb262f7d38f2055900",
+      "outputSha256": "d46710ad24f0ba306afef0c2e05a58e5f52cfca4fcd12ba7c51368fa3ed12142",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 9 (duty to guarantee a compliant access during extension or renovation when the existing non-compliant access is not worked on, with its deviation route) and art. 10 (extension of the regulation to at least one access path from the public domain and, where there is own parking, from that parking) are separate rules with different triggers: art. 10 § 1 also applies whenever works are done on the existing access, independently of art. 9, and § 2 depends on own parking.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into an art. 9 record and an art. 10 §§ 1-2 record (the latter may reference art. 9 as one of its triggers), with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "resolutionNote": "Accepted; art. 9 (p-a3fdeaa6…) applies where the existing access does not comply and is not worked on, while art. 10 § 1 (p-4c73fd46…) also applies to works on the existing access, and § 2 (p-fd18d83a…) depends on own parking. Split into lk-b975175c-0947-4605-a972-0fb8f089dc99 (art. 9 with the arts. 33/34 § 1 deviation) and lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60 (art. 10 §§ 1-2 with the 1997 pedestrian-ways exclusion), the latter with a DEPENDS_ON edge to the art. 9 record because § 1 names 'de gevallen, waarin artikel 9 van toepassing is'; original marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-a3fdeaa6fc535c96101b8f9c",
+            "p-4c73fd46a998767f32527b15",
+            "p-fd18d83ac8d215753e56ce20"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-a f2] The hotel example from the 2009 explanatory report is listed as a condition; it is guidance explaining a former wording (art. 12 § 2), not an operative condition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move the example to limitations, labelled as explanatory-report illustration.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "evidenceIds": ["e6"],
+          "resolutionNote": "Accepted; p-517bff10… is the 2009 explanatory report on art. 9 ('Voorbeeld 1'), not operative text. In the art. 9 successor lk-b975175c-0947-4605-a972-0fb8f089dc99 the hotel example is no longer a condition; it is a limitation labelled as an explanatory-report illustration of the 2009 wording (art. 12 § 2). The original keeps its text as the SPLIT record.",
+          "resolutionEvidence": ["e6", "p-517bff10f93c16423852002a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Arts. 9 and 10 are separate rules with different triggers and consequences: art. 9 requires a compliant access (arts. 12, 22-25) during extension/renovation where the existing access does not comply and is not worked on (with an art. 33/34 § 1 deviation route); art. 10 extends the regulation to at least one access path from the public domain and, where there is own parking, from that parking, triggered by works on the existing access or by art. 9 cases. Art. 10 also applies independently of art. 9, so the combination is not a rule plus its exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Split into an art. 9 record (compliant access during extension/renovation, deviation possibilities) and an art. 10 record (access paths from public domain and own parking, exclusion of paths under the 29 April 1997 pedestrian-way regulation), with art. 10 linked to art. 9; keep this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; art. 9 (p-a3fdeaa6…) applies where the existing access does not comply and is not worked on, while art. 10 § 1 (p-4c73fd46…) also applies to works on the existing access, and § 2 (p-fd18d83a…) depends on own parking. Split into lk-b975175c-0947-4605-a972-0fb8f089dc99 (art. 9 with the arts. 33/34 § 1 deviation) and lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60 (art. 10 §§ 1-2 with the 1997 pedestrian-ways exclusion), the latter with a DEPENDS_ON edge to the art. 9 record because § 1 names 'de gevallen, waarin artikel 9 van toepassing is'; original marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "p-a3fdeaa6fc535c96101b8f9c",
+            "p-4c73fd46a998767f32527b15",
+            "p-fd18d83ac8d215753e56ce20"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus claude-w25-rev-b f2] The hotel example from the 2009 explanatory report is placed in the conditions array; it is illustrative commentary on the 2009 wording (art. 12 § 2), not a legal condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the example to limitations or notes, labelled as explanatory-report illustration.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Accepted; p-517bff10… is the 2009 explanatory report on art. 9 ('Voorbeeld 1'), not operative text. In the art. 9 successor lk-b975175c-0947-4605-a972-0fb8f089dc99 the hotel example is no longer a condition; it is a limitation labelled as an explanatory-report illustration of the 2009 wording (art. 12 § 2). The original keeps its text as the SPLIT record.",
+          "resolutionEvidence": ["e6", "p-517bff10f93c16423852002a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2444e9624e1a0c87e4110dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3fdeaa6fc535c96101b8f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90f8705c877880c34acf2e13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c73fd46a998767f32527b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd18d83ac8d215753e56ce20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2044f0c61efd9cf1de57ad8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c923d2bd9794f11c6fff6787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-517bff10f93c16423852002a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b699fd74a56cb3538681a80a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not archived/not read; scope bounded in the records' limitations.",
+        "Belgian Official Gazette texts of the decree of 5 June 2009 and its amending decrees: not read; the archived Codex Vlaanderen consolidation 'geldt op 07/12/2026' was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-b975175c-0947-4605-a972-0fb8f089dc99, lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60; original marked SPLIT with review set to null (the formal review bound the starting digest).",
+      "successorIds": [
+        "lk-b975175c-0947-4605-a972-0fb8f089dc99",
+        "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60"
+      ]
+    },
+    {
+      "propositionId": "lk-2f13166b-45b8-43ee-9d52-a518c56edefe",
+      "inputSha256": "ad73a9f8f8a7c44831d3859fac11316843872cf2d1a4e8a1689004acaf702bb2",
+      "outputSha256": "491f67d21623d6b6432b692e6110469095efd2750ed898d31c7f05262c697a9f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record combines art. 4 §§ 1 and 3 (more than ten accommodations: common parts and the 4% share of each accommodation form), art. 4 § 2 (at most ten accommodations: consumption spaces over 150 m² with their sanitary facilities and route) and art. 32 (sanitary fittings of an adapted accommodation and the adapted parking space at a holiday home). These are distinct triggers and independently amendable consequences in two articles.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into at least: art. 4 §§ 1 and 3 (>10 accommodations), art. 4 § 2 (<=10 accommodations), and art. 32 (adapted accommodation sanitary facilities and holiday-home parking), with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e3", "e4", "e6"],
+          "resolutionNote": "Accepted. The two proposals group art. 4 differently (§§ 1 and 3 together, or §§ 1-2 together); the text has three paragraphs with different triggers or consequences: § 1 (p-3184c503…, common parts, more than ten), § 2 (p-44e2d38f…, consumption spaces over 150 m², at most ten), § 3 (p-e8e12dbf…, 4% quota, more than ten), plus art. 32 (p-07fe64a6…). One rule per successor satisfies both: lk-112b7dcf-75cc-4a1b-a262-d2dfc206dcae (§ 1), lk-4488faed-6ddf-419f-8640-2fe9a905bd79 (§ 2), lk-a514d3fa-6242-49b9-b932-9462eef38539 (§ 3 with its below-4% limitation), lk-9cf7ce52-8790-449f-9351-044013058f72 (art. 32, DEPENDS_ON the § 3 record because it applies to 'een aangepaste accommodatie, als vermeld in artikel 4'); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-3184c503b3c59c8b09e0be15",
+            "p-44e2d38f245e10de83fc363a",
+            "p-e8e12dbf0bda2ff645617d8f",
+            "p-07fe64a6637a6adf5c32b65a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 18, fourth subparagraph, allows (via arts. 33 and 34 § 1) a deviation from the lift obligation for tourist accommodation buildings with at most two storeys and at most ten accommodations after the works; this linked derogation is relevant to the art. 4 § 2 tier but is not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation or EXCEPTION_TO link to the art. 18 lift derogation for small tourist accommodation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 18, fourth subparagraph (p-2fc6d698…) allows, under arts. 33 and 34 § 1, a deviation from the lift obligation for a building intended for tourist accommodation with two or fewer building layers and at most ten accommodations after the works. The art. 4 § 2 successor lk-4488faed-6ddf-419f-8640-2fe9a905bd79 now names this linked derogation in a limitation and cross-refers to the existing art. 18 record lk-e2677e02-7bf0-48e3-92d2-237e10295b5e (not edited; no EXCEPTION_TO edge, since it derogates from art. 18, not from art. 4 § 2).",
+          "resolutionEvidence": ["p-2fc6d698147274b9ffa259d4"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins the art. 4 §§ 1-2 scope rules for tourist accommodation (which parts are covered above and at or below ten accommodations) with two independently amendable consequences: the art. 4 § 3 quota (4% per accommodation form, minimum one, meeting arts. 22-26 and 30-32, limited to units worked on below 4%) and art. 32 (sanitary of an adapted accommodation must meet chapter III; adapted holiday home needs an art. 27 parking space by its entrance). Different triggers and consequences belong in separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into (a) art. 4 §§ 1-2 scope for tourist accommodation, (b) art. 4 § 3 adapted-accommodation quota with its below-4% limitation, (c) art. 32 sanitary and holiday-home parking for adapted accommodations, linked to (b); retain this record as SPLIT. Quoted wording matches the consolidation in force.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted. The two proposals group art. 4 differently (§§ 1 and 3 together, or §§ 1-2 together); the text has three paragraphs with different triggers or consequences: § 1 (p-3184c503…, common parts, more than ten), § 2 (p-44e2d38f…, consumption spaces over 150 m², at most ten), § 3 (p-e8e12dbf…, 4% quota, more than ten), plus art. 32 (p-07fe64a6…). One rule per successor satisfies both: lk-112b7dcf-75cc-4a1b-a262-d2dfc206dcae (§ 1), lk-4488faed-6ddf-419f-8640-2fe9a905bd79 (§ 2), lk-a514d3fa-6242-49b9-b932-9462eef38539 (§ 3 with its below-4% limitation), lk-9cf7ce52-8790-449f-9351-044013058f72 (art. 32, DEPENDS_ON the § 3 record because it applies to 'een aangepaste accommodatie, als vermeld in artikel 4'); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-3184c503b3c59c8b09e0be15",
+            "p-44e2d38f245e10de83fc363a",
+            "p-e8e12dbf0bda2ff645617d8f",
+            "p-07fe64a6637a6adf5c32b65a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfb4534860a7539f4c902a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07fe64a6637a6adf5c32b65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed61e8530f5bd640a702a7b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fc6d698147274b9ffa259d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d162b7ed3ce5e1a00d48a89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not archived/not read; scope bounded in the records' limitations.",
+        "Belgian Official Gazette texts of the decree of 5 June 2009 and its amending decrees: not read; the archived Codex Vlaanderen consolidation 'geldt op 07/12/2026' was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-112b7dcf-75cc-4a1b-a262-d2dfc206dcae, lk-4488faed-6ddf-419f-8640-2fe9a905bd79, lk-a514d3fa-6242-49b9-b932-9462eef38539, lk-9cf7ce52-8790-449f-9351-044013058f72; original marked SPLIT with review set to null (the formal review bound the starting digest).",
+      "successorIds": [
+        "lk-112b7dcf-75cc-4a1b-a262-d2dfc206dcae",
+        "lk-4488faed-6ddf-419f-8640-2fe9a905bd79",
+        "lk-a514d3fa-6242-49b9-b932-9462eef38539",
+        "lk-9cf7ce52-8790-449f-9351-044013058f72"
+      ]
+    },
+    {
+      "propositionId": "lk-65ee9c0f-be0c-494f-b3ff-5a2e35012c30",
+      "inputSha256": "8414484639cc3c2f93021526167745d06374ce0dd00dcb74628f287021c06b02",
+      "outputSha256": "76cd720bb52877ab12ca7d31b0b55fbc3235c7bbac9baeedb8128de919581e02",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 28 (fixed reception elements: turning space and lowered part with knee space) and art. 29 (reserved wheelchair spaces in rooms with fixed seating for performances) have different triggers, actors' tasks and consequences and are separately amendable articles (amended by arts. 22 and 23 of the 2011 decree).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into one art. 28 record and one art. 29 record, with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e4"],
+          "resolutionNote": "Accepted; art. 28 (p-810cfa1f…, fixed reception elements) and art. 29 (p-f561bdab…, reserved spaces in rooms with fixed seating) have different triggers and consequences and were amended by arts. 22 and 23 of the decree of 18 February 2011 per the Codex relations. Split into lk-423d6b5b-467b-4378-9b87-5bdb2f73fc94 (art. 28) and lk-9dcc3186-d579-43aa-b2e5-99e8648be050 (art. 29); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "p-810cfa1fc32597900b8093c2",
+            "p-f561bdab6903847be5c6061d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 28 (fixed reception elements: turning space in front, lowered part at most 80 cm with 70 x 90 x 60 cm knee space) and art. 29 (reserved wheelchair spaces in rooms with fixed seating for performances) have different triggers, objects and consequences and are independently amendable articles; one record states two unrelated rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split into an art. 28 reception-counter record and an art. 29 fixed-seating record (2 spaces of 90 x 140 cm below 50 seats, one more from 50 and per extra 50, limitation to new seats); retain this record as SPLIT. All quoted figures match the consolidated text.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; art. 28 (p-810cfa1f…, fixed reception elements) and art. 29 (p-f561bdab…, reserved spaces in rooms with fixed seating) have different triggers and consequences and were amended by arts. 22 and 23 of the decree of 18 February 2011 per the Codex relations. Split into lk-423d6b5b-467b-4378-9b87-5bdb2f73fc94 (art. 28) and lk-9dcc3186-d579-43aa-b2e5-99e8648be050 (art. 29); original marked SPLIT.",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "p-810cfa1fc32597900b8093c2",
+            "p-f561bdab6903847be5c6061d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec8aba7c02d88314b89a6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810cfa1fc32597900b8093c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f561bdab6903847be5c6061d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Spatial Planning Code and Environmental Permit Decree provisions that replace the regulation's references to the 1999 planning decree and the urban-planning permit: not archived/not read; scope bounded in the records' limitations.",
+        "Belgian Official Gazette texts of the decree of 5 June 2009 and its amending decrees: not read; the archived Codex Vlaanderen consolidation 'geldt op 07/12/2026' was used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-423d6b5b-467b-4378-9b87-5bdb2f73fc94, lk-9dcc3186-d579-43aa-b2e5-99e8648be050; original marked SPLIT with review set to null (the formal review bound the starting digest).",
+      "successorIds": [
+        "lk-423d6b5b-467b-4378-9b87-5bdb2f73fc94",
+        "lk-9dcc3186-d579-43aa-b2e5-99e8648be050"
+      ]
+    }
+  ]
+}
