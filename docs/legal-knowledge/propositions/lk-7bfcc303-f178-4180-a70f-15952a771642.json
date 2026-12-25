@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-7bfcc303-f178-4180-a70f-15952a771642",
   "kind": "amendment",
-  "title": "Flemish single-desk premiums decree of 4 February 2022, art. 15 (in force from 1 July 2022): inserted in Energiebesluit art. 6.4.1/1/5 the rule that the premium for a control device can only be paid for invoices dated in the 24 months before the application date; the article (version from 10 September 2022) keeps the rule, for a premium limited to investments executed and invoiced from 1 January 2021 to 31 December 2024",
+  "title": "Flemish single-desk premiums decree of 4 February 2022, art. 15 (in force from 1 July 2022): under art. 6.4.1/1/5 of the Energiebesluit the premium for a control device can only be paid for invoices dated in the 24 months before the application date; because the premium covers only investments executed and invoiced from 1 January 2021 to 31 December 2024, an application can in practice succeed only until about 31 December 2026",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -74,13 +74,16 @@
     {
       "text": "Invoices dated within the 24 months before the application date.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Consequence of both limits read together: an invoice of 31 December 2024, the last possible day, is more than 24 months old for applications made in January 2027. The text prints no last application day and does not say how the 24 months are counted.",
+      "evidenceIds": ["e2", "e3"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Source: Flemish Government decree of 4 February 2022 establishing a single desk for certain housing and energy premiums (flemish-single-desk-premiums-decree-2022-02-04, Justel consolidated text, LEGISLATION; SHA-256 45e5fcbe…); the passages carry no version dates. Under its art. 50, 2° the decree entered into force on 1 July 2022 except arts. 11, 21, 37 to 42 and 49, which do not include this article. The current Energiebesluit text was read in flemish-energy-decree-2010 (Codex Vlaanderen) and the Codex text valid on 7 January 2027.",
     "The premium itself, its amount and the last application date that follows from the window are stated in lk-c8c22825-c590-4228-a000-13bbc3d4e5f6.",
-    "LR5 improvement 2026-12-24: split from the compound record lk-ebb0a008-8d96-4223-866c-79e67f86cb91 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found four independently amendable rules, two no longer in force, stated as current in one record; this record states the art. 6.4.1/1/5 invoice window inserted by art. 15. Quotations re-checked against the archived text. The original keeps its text and history.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "review": null,
@@ -97,5 +100,18 @@
       "evidenceIds": ["e1", "e2"],
       "note": "Inserted the 24-month invoice window that the target states as part of art. 6.4.1/1/5."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2022-07-01",
+      "evidenceIds": ["e8", "e1"],
+      "note": "Art. 50, 2°, of the decree of 4 February 2022, which does not list art. 15 among the exceptions."
+    },
+    "applicationUntil": {
+      "status": "UNKNOWN",
+      "note": "The article has no end date in the archived text. Its invoice window makes the premium unusable for applications more than 24 months after 31 December 2024, that is from about 1 January 2027; the text does not say how the 24 months are counted, so no exact last day is stated."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }

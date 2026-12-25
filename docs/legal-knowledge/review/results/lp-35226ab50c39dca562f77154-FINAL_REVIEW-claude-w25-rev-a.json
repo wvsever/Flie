@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-35226ab50c39dca562f77154",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "937631fb930fad1edfe3cc6628e459856a8b67a7",
+  "startedAt": "2026-12-24T18:42:15Z",
+  "completedAt": "2026-12-24T18:47:34Z",
+  "assigned": [
+    "lk-097a27f1-de15-4266-88fe-5f80711056b4",
+    "lk-3de436d9-ae59-44c1-addb-1d98f3d1807e",
+    "lk-65119e66-11d6-49bb-9543-b1b63f0428a5",
+    "lk-783d48c6-357c-45fb-88ab-a2201ed648b3",
+    "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b",
+    "lk-92e88f14-941a-4514-87c5-d19bbf6f3e76",
+    "lk-9a38ce33-3804-474f-846a-c886e15eaa5b",
+    "lk-dc05416d-5947-473a-92a6-ab4fcc813803",
+    "lk-ddee66b7-4a51-492c-a506-62c2b523b05f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-097a27f1-de15-4266-88fe-5f80711056b4",
+      "inputSha256": "3135ff065f70dc189dbda5e99924cd2627aa90b477824f7cf97b1785bda2716b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ce2508610037774e3a23e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8025923a30e177d7540711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae4c7b84f4b66858b660471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-dc05416d-5947-473a-92a6-ab4fcc813803": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)"
+      ],
+      "attestation": {
+        "propositionSha256": "3135ff065f70dc189dbda5e99924cd2627aa90b477824f7cf97b1785bda2716b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any operator of a classified installation in Flanders whose legally or permit-imposed measuring equipment is calibrated by a supervisor, which includes a construction company operating such an installation.",
+        "blind": true
+      },
+      "notes": "Omgevingshandhavingsbesluit as archived (flemish-environmental-enforcement-government-decree-2025-05-23): read in full the decree arts. 9, 20 and 25 and annex 2 arts. 1 to 19 (chapter 3, art. 18 §§ 1-3 and art. 19). Annex 2, art. 18 § 3 states the prior invitation exactly as recorded; actor, condition (calibration under § 2) and timing (before the calibration) match; annex 2 applies from 1 April 2026 under art. 25, 3°. No other ACTIVE record states § 3 (predecessors lk-ef8d34e5 and lk-27ec93fb are SPLIT). DEPENDS_ON target lk-dc05416d digest recomputed with legal-review.py proposition_digest at the base commit."
+    },
+    {
+      "propositionId": "lk-3de436d9-ae59-44c1-addb-1d98f3d1807e",
+      "inputSha256": "146949091fc4652280bc6ff4d017681810b5b68dd925766feebdf65ffc46c525",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The art. 6.5.7.1 existing-tank exception is stated here in full while the ACTIVE record lk-48513488-4ec0-419b-862a-f3289e0ec0b7 states the same art. 6.5.7.1 rule; the record has no relationship to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Add a relationship (EXCEPTION_TO from lk-48513488, or a note here) naming lk-48513488 as the record that states art. 6.5.7.1, so the exception is not counted as a second independent rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf6830a23512227aff866b4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)",
+        "VLAREM II annex 5.17.2 was read only in its opening points 1 (general); its content is not restated by the record"
+      ],
+      "attestation": {
+        "propositionSha256": "146949091fc4652280bc6ff4d017681810b5b68dd925766feebdf65ffc46c525",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and renovation contractors in Flanders build, place and connect private heating-oil storage installations under 5,000 kg serving dwellings, so the construction and placement rule reaches their work.",
+        "blind": true
+      },
+      "notes": "VLAREM II as archived (flemish-vlarem-ii-1995) and the Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): article text compared and found identical in both. Art. 6.5.1.1, second paragraph, and art. 6.5.7.1 (existing tanks first filled before 1 August 1995; construction and installation rules do not apply; replacement tank complies except prohibition and distance rules) are stated correctly; only version 01/01/2025 - ... in the 13 December 2026 TOC."
+    },
+    {
+      "propositionId": "lk-65119e66-11d6-49bb-9543-b1b63f0428a5",
+      "inputSha256": "5cce2906c31cbe7f3c224ce90f13407c9f47942af1a4c8e63f11c4921f3964e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2725fe15e6d8116eaf96dcb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)"
+      ],
+      "attestation": {
+        "propositionSha256": "5cce2906c31cbe7f3c224ce90f13407c9f47942af1a4c8e63f11c4921f3964e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and renovation contractors in Flanders equip private heating-oil tanks under 5,000 kg serving dwellings, so the tank equipment rule reaches their work.",
+        "blind": true
+      },
+      "notes": "VLAREM II as archived (flemish-vlarem-ii-1995) and the Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): article text compared and found identical in both. Art. 6.5.1.3 (overfill system under annex 5.17.7 at 95% audible warning or at most 98% shut-off, alarm-whistle tank placed before 1 January 2025 sufficient until 31 December 2035, vent, level measurement) matches. Annex 5.17.7 parallel transition (tanks built before 1 January 2025, private tanks under 5,000 kg until 31 December 2035) confirmed in the archive; the limitation leaves the placed/built relation open as warranted."
+    },
+    {
+      "propositionId": "lk-783d48c6-357c-45fb-88ab-a2201ed648b3",
+      "inputSha256": "92f40a910ab824b61fb0476dd258f5da5487c5c2116734ec18ea38fa44e6bed9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c7d90d00c103fc8f7291b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b005421b0bf524ab8e5bcd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61bf4941f949521bf1d92da1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8650d85109c6ddb841583765",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)",
+        "propane-butane-stores-royal-decree-1968 (archived Justel copy) not read for this review; the record leaves its force and relation open"
+      ],
+      "attestation": {
+        "propositionSha256": "92f40a910ab824b61fb0476dd258f5da5487c5c2116734ec18ea38fa44e6bed9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a store of dangerous gases in fixed tanks of rubric 17.1.2.2 (for example an LPG or propane tank at a yard) in Flanders is the operator addressed.",
+        "blind": true
+      },
+      "notes": "VLAREM II as archived (flemish-vlarem-ii-1995) and the Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): article text compared and found identical in both. Art. 5.17.3.3.9 § 1 matches; scope art. 5.17.3.3.1 §§ 1-2 and art. 5.17.3.3.17 (existing stores also bound by art. 5.17.3.3.9) checked. No other ACTIVE record states § 1 (predecessor lk-e0d29f2e is SPLIT)."
+    },
+    {
+      "propositionId": "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b",
+      "inputSha256": "8c8a4ec2926e6eecb1b9c486414cae6d8c2bbe0a679d02c3b5e0bf9604d13ae0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ada0f334b0bfda3e43f2c72b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d79e3cfab5097dc64ab6660",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39d07117689ee416171611be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b52d584cba3c1f34e5f66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64ef32f62e7ec7914f0fd324",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)"
+      ],
+      "attestation": {
+        "propositionSha256": "8c8a4ec2926e6eecb1b9c486414cae6d8c2bbe0a679d02c3b5e0bf9604d13ae0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if a construction company operates an installation of subrubric 16.4 (LPG refuelling of motor vehicles) in Flanders; the record leaves that classification unchecked.",
+        "blind": true
+      },
+      "notes": "VLAREM II as archived (flemish-vlarem-ii-1995) and the Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): article text compared and found identical in both. Art. 5.16.4.4.7 § 9 is identical in the dated and undated archived copies; scope art. 5.16.4.1.1 checked. Art. 5.6.2.1.3 § 3 has a parallel prohibition for rubric 6.5 installations, correctly not claimed; no ACTIVE record duplicates § 9 (predecessor lk-dd0cf62c is SPLIT)."
+    },
+    {
+      "propositionId": "lk-92e88f14-941a-4514-87c5-d19bbf6f3e76",
+      "inputSha256": "126555f65576c00feb3268adb2861c634fbae1fb3d72670eabc7e3b3f6df997a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37eed3bb264da00dfff1e590",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f983229eba08444a4a6e629f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1309ce0598ea5f664496fa23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8650d85109c6ddb841583765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1c7d90d00c103fc8f7291b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b005421b0bf524ab8e5bcd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)",
+        "propane-butane-stores-royal-decree-1968 (archived Justel copy) not read for this review; the record leaves its force and relation open"
+      ],
+      "attestation": {
+        "propositionSha256": "126555f65576c00feb3268adb2861c634fbae1fb3d72670eabc7e3b3f6df997a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a store of dangerous gases in fixed tanks of rubric 17.1.2.2 in Flanders, or filling such a tank, is bound by the filling prohibition.",
+        "blind": true
+      },
+      "notes": "VLAREM II as archived (flemish-vlarem-ii-1995) and the Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): article text compared and found identical in both. Art. 5.17.3.3.9 § 5 matches word for word; scope and art. 5.17.3.3.17 checked; no ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-9a38ce33-3804-474f-846a-c886e15eaa5b",
+      "inputSha256": "4511ad4316f5fa64927076a0244245e1a95ca5b98d57f0c50992c8918d129f21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bebc1da23844a1b6dccd45b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37eed3bb264da00dfff1e590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f983229eba08444a4a6e629f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8650d85109c6ddb841583765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1c7d90d00c103fc8f7291b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b005421b0bf524ab8e5bcd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)",
+        "propane-butane-stores-royal-decree-1968 (archived Justel copy) not read for this review; the record leaves its force and relation open"
+      ],
+      "attestation": {
+        "propositionSha256": "4511ad4316f5fa64927076a0244245e1a95ca5b98d57f0c50992c8918d129f21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a store of dangerous gases in fixed tanks of rubric 17.1.2.2 in Flanders, or filling such a tank, is bound by the hose rule.",
+        "blind": true
+      },
+      "notes": "VLAREM II as archived (flemish-vlarem-ii-1995) and the Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): article text compared and found identical in both. Art. 5.17.3.3.9 § 4 (permit may provide otherwise; class 3 expert permission recorded in the examination report) matches; scope and art. 5.17.3.3.17 checked; no ACTIVE duplicate."
+    },
+    {
+      "propositionId": "lk-dc05416d-5947-473a-92a6-ab4fcc813803",
+      "inputSha256": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794d3c376e17530093937b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401794256d83afaad3adaaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0e4d2145fc4c2f19e8b3e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0bc733404cb3bcdb975903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bed4bc014c9de1f68493f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce2508610037774e3a23e70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8025923a30e177d7540711",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f2fadb1de3aecef10809ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d0b442baafc410ee58c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec957f8218bf12426b6c4866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719608b09d9c15d0d8e33506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a3b7d9c4ceabaf187d71e15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c9897f575ba170c8670cff4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-754a5c77-51e7-4028-87d3-5102248bdeaa": "ad91285847ffb51902b87843f7a1aaa2aa769f63ab3c7ae29183992b60b0efbd"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)"
+      ],
+      "attestation": {
+        "propositionSha256": "48897716d858be201c6fdd0c88644bfdfa62709a6b1d68e4cbe3c93c9e44f653",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any operator of a classified installation in Flanders with legally or permit-imposed measuring equipment, including a construction company operating such an installation; cost liability falls on the operator.",
+        "blind": true
+      },
+      "notes": "Omgevingshandhavingsbesluit as archived (flemish-environmental-enforcement-government-decree-2025-05-23): read in full the decree arts. 9, 20 and 25 and annex 2 arts. 1 to 19 (chapter 3, art. 18 §§ 1-3 and art. 19). Annex 2, art. 18 § 2 places the calibration costs on the operator as recorded, without reference to the § 3 invitation; conditions and actor match. No other ACTIVE record states the § 2 cost rule. DEPENDS_ON target lk-754a5c77 (art. 9 § 2, ACTIVE) digest recomputed at the base commit and equal to the bundle value."
+    },
+    {
+      "propositionId": "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+      "inputSha256": "d66d2b00730e5ec1aad35f9de080f35b4f68ce157409e1222ec0504be1095964",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The record adds as an exception the § 1, 5° safety-valve rules (three-year check of vacuum-insulated tank valves, ten-year readjustment of other tanks' valves), an independent rule with a different object; for art. 5.17.3.1.8 the ACTIVE record lk-eebadd1d-c24b-4c03-ab25-849e8debb100 already states it from the same passage p-186a4a6b2618825fd93c0fc6, so the rule is stated twice and the ten-year readjustment is not an exception to the five-year examination term.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Remove the safety-valve exception (and its mention in title and timing) from this record; keep at most a limitation that the six-year term does not govern the safety-valve check and point to lk-eebadd1d for art. 5.17.3.1.8; state the art. 5.16.1.8 § 1, 5° safety-valve rule in its own record if needed."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cd7f8a87622a826c1a4ac89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54b1929670da5b80b7ea8d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97a5ee1dde2bda1758a9a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44902fa42b579fdec8c3c1c5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amending acts after the archive date (not archived; only Codex Vlaanderen consolidations read)"
+      ],
+      "notes": "VLAREM II as archived (flemish-vlarem-ii-1995) and the Codex Vlaanderen consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13): article text compared and found identical in both. Arts. 5.16.1.8 and 5.17.3.1.8 compared in full: § 2 five-year term, vacuum-insulated six years, shorter certificate term, LPG rules of § 1, 4°, b) 2)-3) and § 1, 5° safety-valve rules are quoted correctly. Not blind: member listed in knownReviewExposure (the record carries earlier reviewer commentary)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.5,
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.6,
+      "detail": "run by the remote factory executor at 937631fb930fad1edfe3cc6628e459856a8b67a7"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  },
+  "notes": "Final review of changed revisions; binding text read in the archived Codex Vlaanderen texts on the base commit. Only lk-ddee66b7 has a blocking finding."
+}
