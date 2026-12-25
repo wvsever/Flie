@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d6660c743971fe4f726fac6b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round7-20261225-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b1743448f3e9a210f6c81bd8fdb2cb27114d68a7",
+  "startedAt": "2026-12-25T08:35:40Z",
+  "completedAt": "2026-12-25T08:39:19Z",
+  "assigned": [
+    "lk-b90a71b4-c8fe-4ce0-86f2-763f02c89725",
+    "lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80",
+    "lk-d5af63bf-0091-4659-aa09-bda8925bdead",
+    "lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d",
+    "lk-8a116a87-9a88-40e2-8997-d4c5ac4a9c14",
+    "lk-a0aeede0-3e44-43cd-99b8-f90a41631124",
+    "lk-34725717-2d4f-45f5-94cb-e624b4b4c92a",
+    "lk-d6747785-faa9-400f-bf81-33b3b0a427aa",
+    "lk-02d6e8b8-c0f9-4d5b-a19c-4436a7c49b1e",
+    "lk-6e25512e-09a6-47ef-bcbf-6ef2b8d51c0e",
+    "lk-e0d4a4c2-9bd4-485d-b1f5-a785b8d51c22",
+    "lk-445476e6-c7e0-445a-b94c-2e77b8d51c29",
+    "lk-fb07b75d-63ad-4805-b124-b2e7b8d51c19",
+    "lk-0d6b83ab-9b16-4829-a339-d474c9e62d08",
+    "lk-dd581538-131f-4379-b027-87c8b8d51c1b",
+    "lk-7275746f-5db5-4080-bd8b-5c69d900fcef",
+    "lk-5330707d-f3f9-4867-adaf-19901f1f3faf",
+    "lk-5f9540d1-5d9c-4dbb-a9d2-85a4c9e62d15",
+    "lk-ca022fc5-1bd7-45aa-a53b-02b3a7c49b24",
+    "lk-1e20de52-7da9-406b-a457-2687c9e62d0c",
+    "lk-ba284db2-2b1b-4861-ab42-f38da7c49b13"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b90a71b4-c8fe-4ce0-86f2-763f02c89725",
+      "inputSha256": "2ee8ae295324422a0c9190623d4916932f14cea22c5c403bd5bcb76b62eb0095",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The title and action go through points 1 to 6 of art. 4.2.2.3.1 as the full set of discharge conditions but leave out the second sentence of point 4: 'Het geloosde bedrijfsafvalwater veroorzaakt geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven.' It is a separate cumulative condition; e3 stops just before it and no limitation reports the omission. A discharge that meets everything in the record can still breach the article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the title, action and evidence that the discharged wastewater must not cause vapours or fumes to spread that foul the environment (point 4, second sentence, passage p-f3c31035d6bd16f1f0309ea1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca218ef03b41c02d4bdccda2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3c31035d6bd16f1f0309ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babac1b7475ab9c097dcd10e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-200fc8e16e24fda813b5f2de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15128e1911ae8518f0c7f65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29361e8d12a648e6f96c6f0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f7766a88ca0688e33c65514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30714ca56bbea108fc0ca32f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-372b3947e7a60414a5d54bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2ee8ae295324422a0c9190623d4916932f14cea22c5c403bd5bcb76b62eb0095",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wash water from tools, vehicles or a depot yard discharged into a sewer in the zones named is industrial wastewater, so a construction company can be the discharger.",
+        "blind": true
+      },
+      "notes": "Quantities, zones, points 5 to 7, decree art. 36 and rubric 3.4 classes agree with the archived texts; article text identical in the 13 December 2026 consolidation. Not triggered: discharge in the individually to-be-optimised outlying area (art. 4.2.2.3.2). Dewatering water has its own article 4.2.9.1 since 8 April 2025."
+    },
+    {
+      "propositionId": "lk-afa2ca0f-8256-45d2-ae9b-c5b7882a6d80",
+      "inputSha256": "3524fe53e13be30fee84461aafa3e141de7b3cad1eeb6f78db72357f24a5e383",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exclusion is only named by reference and the limitation says it was not checked, although VLAREL is archived (flemish-vlarel-2010). Art. 6, 7°, a) excludes drilling under the Soil Decree, foundation drilling, drainage, hand drilling, and horizontal drilling in so far as it needs no permit, and lists dewatering as discipline 1). These exclusions decide the rule for many construction jobs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "List the excluded activities from VLAREL art. 6, 7°, a) with evidence from flemish-vlarel-2010, name dewatering as discipline 1), and drop the 'not checked' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ea15bffa25c283af4b16141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fbf5a8f1bee3c6137112da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3524fe53e13be30fee84461aafa3e141de7b3cad1eeb6f78db72357f24a5e383",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rubric 53 includes construction dewatering (53.2), and VLAREL art. 6, 7°, a), 1) names dewatering as a drilling discipline, so contractors that lower groundwater are affected.",
+        "blind": true
+      },
+      "notes": "Text and dates agree with art. 5.53.1.2; identical in the 13 December 2026 consolidation. Code of practice and recognised driller are kept together as one article. Not triggered: activities excluded from the VLAREL discipline, such as foundation drilling."
+    },
+    {
+      "propositionId": "lk-d5af63bf-0091-4659-aa09-bda8925bdead",
+      "inputSha256": "a0977ec0cf71f98df178acede1ef9a7878fdbdca55c66bf70f6f42d60097ed20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d0fbf5a8f1bee3c6137112da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e134a9e5c214bd1d237095e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0977ec0cf71f98df178acede1ef9a7878fdbdca55c66bf70f6f42d60097ed20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to classified groundwater extractions under rubric 53, which includes construction dewatering with borehole pumps; vacuum systems fall outside the level-measurement rule.",
+        "blind": true
+      },
+      "notes": "Exception, 600 mm and 18 mm limits, permit derogation and pump condition agree with art. 5.53.2.2; identical in the 13 December 2026 consolidation. Not triggered: tube duty for a borehole pumped by an above-ground pump."
+    },
+    {
+      "propositionId": "lk-42f3425a-bbde-4d8d-8f8b-22b19d60f07d",
+      "inputSha256": "605ff677f7cfb0828ad968e4bb4ab036673099bb02bdf37c208dc9a8e6886328",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record leaves open the rubric 55 text and the excluded activities, but both are archived. Rubric 55.1 (flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03) leaves unclassified, among others, foundation drilling, monitoring-well drilling and geotechnical drilling to 2.5 m; VLAREL art. 6, 7°, a) excludes Soil Decree, foundation, drainage, hand and non-permit horizontal drilling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the rubric 55.1 exceptions and the VLAREL exclusions with evidence and shorten the limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c0d337e1fc8ae4c4aa04e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "605ff677f7cfb0828ad968e4bb4ab036673099bb02bdf37c208dc9a8e6886328",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rubric 55 covers vertical boreholes such as borehole heat exchangers, which construction and installation companies have drilled.",
+        "blind": true
+      },
+      "notes": "All four rules and the dates agree with art. 5.55.1.2; identical in the 13 December 2026 consolidation. Not triggered: foundation drilling, which rubric 55.1 leaves unclassified."
+    },
+    {
+      "propositionId": "lk-8a116a87-9a88-40e2-8997-d4c5ac4a9c14",
+      "inputSha256": "21662550611875567fde06f87193c5f3129f433a2d6bd5cf379f83dc32f8ba90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a2e7fa2aa5f433ebaf1fb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca6741de7b2dc0a7d3051966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c9450ba5ae30e8738b31cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d9e86878415bba510a5fb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "21662550611875567fde06f87193c5f3129f433a2d6bd5cf379f83dc32f8ba90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers and operators of classified borehole heat-exchanger systems (rubric 55.1) are covered; relevant to construction companies that place such systems.",
+        "blind": true
+      },
+      "notes": "Permitted agents, permit derogation, inspection duty and the pre-2012 transition agree with art. 5.55.2.7 §§ 2-3; section scope read in art. 5.55.2.1; identical in the 13 December 2026 consolidation. The limit on the VMM's power to admit agents is not claimed, which does not change the operator's duty. Not triggered: systems filled with water only."
+    },
+    {
+      "propositionId": "lk-a0aeede0-3e44-43cd-99b8-f90a41631124",
+      "inputSha256": "72285fdfb87c7fbce7246dc59766a2a3048a25edb824ace42ef56b7f4823dc38",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record leaves unresolved whether discharge of water from a classified dewatering is a non-classified discharge, and names only domestic wastewater above 600 m³ as going to part 4. The archived texts settle this. Rubric 3.8, in the same source version 1553162 the record cites (passage p-038ce67f10dff6c94c3455a6), classifies the discharge of dewatering water from a dewatering classified under 53.1 1°, 53.2 or 53.5, with its own unclassified cases a) to d). Art. 4.2.1.1 (from 8 April 2025) puts rubric 3.8 discharges under part 4, and art. 4.2.9.1 sets their conditions; division 6.2.2 is headed 'Niet-ingedeelde lozingen'. As written, a contractor may take the lighter section 6.2.2 to cover a classified discharge.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e12"],
+          "proposedCorrection": "Add the exception: discharge of dewatering water classified under rubric 3.8 falls under part 4 (arts. 4.2.1.1 and 4.2.9.1), not section 6.2.2. State the four unclassified cases of rubric 3.8 next to rubric 3 note 2 h), and replace the 'not stated and was not resolved' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'individueel te optimaliseren buitengebied' is rendered as 'individually optimised outlying area' in the title and second condition. The source separates areas already optimised from those still to be optimised.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Write 'individually to-be-optimised outlying area' in both places.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b34b3832274f2c53aba4cbe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd925775a03119aa2c496c7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf77ef008f2f82df17f6226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbea27a63f47bcc5017927a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "72285fdfb87c7fbce7246dc59766a2a3048a25edb824ace42ef56b7f4823dc38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site sanitary discharges, rainwater and dewatering water of construction sites can fall under this section, so its boundary with the classified regime matters directly to contractors.",
+        "blind": true
+      },
+      "notes": "§§ 1 to 3 of art. 6.2.2.1.1 are otherwise reported correctly and the article is identical in the 13 December 2026 consolidation. Not triggered: dewatering discharge classified under rubric 3.8."
+    },
+    {
+      "propositionId": "lk-34725717-2d4f-45f5-94cb-e624b4b4c92a",
+      "inputSha256": "ba9102090812a6fb002adafa4a54d04c96d25ed696279b6520f48afd0b7efcfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1bf77ef008f2f82df17f6226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbea27a63f47bcc5017927a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-039d3ab2eaf3bd103798e7d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ba9102090812a6fb002adafa4a54d04c96d25ed696279b6520f48afd0b7efcfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or field-service company that empties septic tanks, for example during renovation or demolition, handles this material.",
+        "blind": true
+      },
+      "notes": "Prohibition, delivery duty and refusal rule agree with art. 6.2.2.5.1; identical in the 13 December 2026 consolidation. The VLAREMA art. 4.1.2, 29° reference was confirmed. Not triggered: domestic wastewater discharged normally through the installation."
+    },
+    {
+      "propositionId": "lk-d6747785-faa9-400f-bf81-33b3b0a427aa",
+      "inputSha256": "0da8dcb7a5a576d03aa7d269b860b1462a252f718603d36ed57428f6b0eb22b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a15af5fcf4fa4526fc3c950e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d72088ade248a1e6b9a11dad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9adcde209604bcbb0c2bb8b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4119e9fadc417568799206d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1717568c5c18b976e094cc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78b9ad7a954c5872a2832695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf1c83f46003809e659f3c55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0da8dcb7a5a576d03aa7d269b860b1462a252f718603d36ed57428f6b0eb22b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Companies that install or service non-classified borehole heat-exchanger systems must provide the monitoring and shutdown functions.",
+        "blind": true
+      },
+      "notes": "§§ 3 and 4 are reported correctly and the unnamed actor is stated openly; part 6 is headed as conditions for non-classified installations; identical in the 13 December 2026 consolidation. Not triggered: classified systems under rubric 55.1, which follow chapter 5.55."
+    },
+    {
+      "propositionId": "lk-02d6e8b8-c0f9-4d5b-a19c-4436a7c49b1e",
+      "inputSha256": "ac7d5a0a1a3f22d1d2cc51a4fee6add9c05227ea864deab047cfdc8d51c4b6af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ae3701476f7e79e5faa5231a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d6e8b8c0f9bd5b919c4436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a5e9be407513beec617d45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac7d5a0a1a3f22d1d2cc51a4fee6add9c05227ea864deab047cfdc8d51c4b6af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule concerns model aircraft sites of rubric 32.6 and has no link with construction work.",
+        "blind": true
+      },
+      "notes": "Hours, class and the chapter 4.5 reservation agree with art. 5.32.6.2; section scope read in art. 5.32.6.1. Not triggered: class 3 sites with only gliders or electric aircraft."
+    },
+    {
+      "propositionId": "lk-6e25512e-09a6-47ef-bcbf-6ef2b8d51c0e",
+      "inputSha256": "6cdd627f398af2fb9be83cd5712b5cfed261523d068e03bd2b3a603d55952dc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7cbfd33fa9bc79295ae7154c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e25512e09a647ef3cbf6ef2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09caff0e076eecc56ebe028c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6cdd627f398af2fb9be83cd5712b5cfed261523d068e03bd2b3a603d55952dc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on public authorities and the VMM for bathing water, not on companies.",
+        "blind": true
+      },
+      "notes": "Trigger and both duties agree with art. 2.3.7.6.1; section scope read in art. 2.3.7.1.1. Not triggered: a basin situation without cross-border effects on bathing water."
+    },
+    {
+      "propositionId": "lk-e0d4a4c2-9bd4-485d-b1f5-a785b8d51c22",
+      "inputSha256": "9989763f31d1a6d293284027fd72fec9442e0b788932481d22533c8f7e60a19e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 4.1.11.2 is in part 4, which art. 3.1.1 § 1 applies to classified installations and activities. The record does not say so, although the REACH article it points to applies regardless of classification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition that this VLAREM provision applies to classified installations and activities (art. 3.1.1 § 1), and note that REACH art. 56 applies directly in any case.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cae96df4ab86f46dc7c5af2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0d4a4c29bd4285d81f5a785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f62dbafeec4797d47ac46d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9989763f31d1a6d293284027fd72fec9442e0b788932481d22533c8f7e60a19e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company using a substance listed in REACH Annex XIV is a downstream user; the underlying REACH rule applies to it directly.",
+        "blind": true
+      },
+      "notes": "Actor, prohibition and condition agree with art. 4.1.11.2. Article 56 REACH itself also covers placing on the market, which this VLAREM article does not repeat. Not triggered: a substance not listed in Annex XIV."
+    },
+    {
+      "propositionId": "lk-445476e6-c7e0-445a-b94c-2e77b8d51c29",
+      "inputSha256": "1debcbded12bd88696ddebd69ddd84187875b25c6481e14c454901513ecd349c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a5b2d4253c9ab4500d4cfbaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-445476e6c7e0245af94c2e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d7df37108a776b1e2d7b38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1debcbded12bd88696ddebd69ddd84187875b25c6481e14c454901513ecd349c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The register duty rests on the government division for electromagnetic waves, not on a construction company.",
+        "blind": true
+      },
+      "notes": "Content of the register, telecommunications link and the exclusion of temporary antennas agree with art. 2.14.3.2; arts. 2.14.1.1 and 6.10.1.1 read for scope. Not triggered: temporarily installed antennas."
+    },
+    {
+      "propositionId": "lk-fb07b75d-63ad-4805-b124-b2e7b8d51c19",
+      "inputSha256": "d1c4df8a3e702984461bed0efc78d6895503bb2528d578e81632e337413dd252",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title, actor and action speak of closed facilities and waste facilities in general. Section 5.2.6 concerns waste from the extractive industries only, and the definitions for that section define 'afvalvoorziening' as a site designated for collecting or depositing 'winningsafval'. The record also does not say what § 1 requires, so the effect of the exclusion cannot be read from it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say in the title, actor and action that this concerns extractive-waste facilities (section 5.2.6). Add that § 1 required facilities permitted or operating on 1 May 2008 to comply by 1 May 2012, by 1 May 2014 for art. 5.2.6.8.1 § 1, and within its own periods for art. 5.2.6.7.1 § 4.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb07b75d63add8055124b2e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d1c4df8a3e702984461bed0efc78d6895503bb2528d578e81632e337413dd252",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The transitional rule concerns sites for waste from the extractive industries, not the waste of an ordinary construction company.",
+        "blind": true
+      },
+      "notes": "The date and the exclusion of § 1 agree with art. 5.2.6.10.1 § 2. Not triggered: a facility still in operation on 1 May 2008."
+    },
+    {
+      "propositionId": "lk-0d6b83ab-9b16-4829-a339-d474c9e62d08",
+      "inputSha256": "4ac0b8647b2e575ddeee69db06fe2b84044099084fce888641857c4bd3b3c046",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record says without condition that OVAM sends a notice of default. The article sets a trigger: a reasoned request of the supervising authority recording non-compliance with the permit conditions, or OVAM's own findings. It also frames the procedure as the way OVAM may claim on the financial security. Neither is in the record, although the first is in quote e1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition that notice follows a reasoned request of the supervising authority establishing breach of the permit conditions, or OVAM's own findings, and state that the procedure is how OVAM may claim on the security.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b96071522356b4d5a5d6789",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d6b83ab9b1648295339d474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00d2dad59d42dfd1eafaa7dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4ac0b8647b2e575ddeee69db06fe2b84044099084fce888641857c4bd3b3c046",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The procedure concerns landfill operators under rubrics 2.3.6 and 2.4.4 and their guarantee providers; a construction company is not normally one.",
+        "blind": true
+      },
+      "notes": "Notice content, one-month period and notifications agree with art. 5.2.4.7.2; art. 5.2.4.7.1 and section scope read. Not triggered: an operator who commits in writing within the month and keeps to it."
+    },
+    {
+      "propositionId": "lk-dd581538-131f-4379-b027-87c8b8d51c1b",
+      "inputSha256": "fb62f0341619515a6d4aff5154da6fbf44d26a3b373e7ba296c52cb88fbff6b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e36bb5ba682e445a3b4b41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd581538131ff379102787c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-481470b23c2c3003af4328e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb62f0341619515a6d4aff5154da6fbf44d26a3b373e7ba296c52cb88fbff6b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule concerns livestock facilities of rubric 9 and attached manure stores, not construction companies.",
+        "blind": true
+      },
+      "notes": "The prohibition agrees with art. 5.9.8.3 § 1; chapter scope read in art. 5.9.1.1. The operator is implied and the record says actors may be implicit. Not triggered: storage in the designated storage spaces."
+    },
+    {
+      "propositionId": "lk-7275746f-5db5-4080-bd8b-5c69d900fcef",
+      "inputSha256": "2aaa158c93c02c8120435b981959eabca5c2131be7345e0df83a8aa396cd0999",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The sentence limits who may backfill an abandoned well and names only the recognised drilling company. The owner or operator given as actor is an inference that the record does not mark as such, and the title is not a readable sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Give as actor whoever backfills an abandoned groundwater extraction, and retitle, for example: 'VLAREM II annex 5.53.1, chapter 2, 2.3 (amended from 1 October 2019): abandoned groundwater wells may be backfilled only by a VLAREL-recognised drilling company'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2aaa158c93c02c8120435b981959eabca5c2131be7345e0df83a8aa396cd0999",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors who find or close an old groundwater well on a site need a recognised drilling company to backfill it.",
+        "blind": true
+      },
+      "notes": "The amendment note, both dates and the exclusion agree with the passage, which is unchanged in the 13 December 2026 consolidation; the nota to the 21 June 2024 amending decree says that decree does not change annex 5.53.1. Not triggered: an activity excluded under VLAREL art. 6, 7°, a), such as hand drilling."
+    },
+    {
+      "propositionId": "lk-5330707d-f3f9-4867-adaf-19901f1f3faf",
+      "inputSha256": "69c48e0a9176bf8ce3310cc119434e58209054d99b10a2d50f39993d4fc3d077",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b0742966925110d35627a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e134a9e5c214bd1d237095e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee5286c659bd263c4a4e843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0d19b57d60b06f9c4398ba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5829ddef002ea86939b960f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b2349def96e30da584c932b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-380d3c87ca72fe574fc7b03a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e1b946640b58900f7538e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "69c48e0a9176bf8ce3310cc119434e58209054d99b10a2d50f39993d4fc3d077",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5.53.6.1.4 refers to the meter types of art. 5.53.3.2 for construction dewatering, so contractors that dewater need such meters.",
+        "blind": true
+      },
+      "notes": "Meter types, permit derogation, totalising, reading and sealing agree with arts. 5.53.3.2 § 1 and 5.53.3.3 § 2; identical in the 13 December 2026 consolidation. Not triggered: an extraction worked only by a hand, foot or nose pump (art. 5.53.3.1)."
+    },
+    {
+      "propositionId": "lk-5f9540d1-5d9c-4dbb-a9d2-85a4c9e62d15",
+      "inputSha256": "298726a968d18ac5f3f453c5f0c746a26f6f0ac25cbc34951381965639ba4646",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca7f21a152c058004e5ce48e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f9540d15d9cedbbc9d285a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "298726a968d18ac5f3f453c5f0c746a26f6f0ac25cbc34951381965639ba4646",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule concerns facilities of rubric 2.2.3 d) that store mown material from verges and nature areas, not ordinary construction activity.",
+        "blind": true
+      },
+      "notes": "Both operating requirements agree with art. 5.2.2.3bis.4; scope and accepted material read in arts. 5.2.2.3bis.1 and 3. Not triggered: composting facilities under other parts of rubric 2.2.3."
+    },
+    {
+      "propositionId": "lk-ca022fc5-1bd7-45aa-a53b-02b3a7c49b24",
+      "inputSha256": "1d242bf4e4bf5ee5a22d5a56939dc4460a7b5cf3f70d772b9ddda30f165d6a3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title speaks of fuel tanks in general and the record only refers to 'the scope of article 6.5.3.5' without giving it. Chapter 6.5 covers private installations with a heating-oil tank of less than 5,000 kg that heat a property used mainly as a dwelling (art. 6.5.1.1), and division 6.5.3 covers underground tanks only. As written, the values could be applied to a depot diesel tank or an above-ground tank.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle as underground heating-oil tanks of private installations and add the conditions: tank below 5,000 kg, serving to heat a property used mainly as a dwelling (art. 6.5.1.1), underground tank (division 6.5.3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca022fc51bd765aac53b02b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3367e0e06712d3d70eb3fd35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d242bf4e4bf5ee5a22d5a56939dc4460a7b5cf3f70d772b9ddda30f165d6a3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating and construction contractors place buried heating-oil tanks at dwellings, which is the case this article covers.",
+        "blind": true
+      },
+      "notes": "Slope, 3,000 litre threshold and 0.50 m diameter agree with art. 6.5.3.5. Not triggered: a diesel tank at a company depot."
+    },
+    {
+      "propositionId": "lk-1e20de52-7da9-406b-a457-2687c9e62d0c",
+      "inputSha256": "6a49e3cc496d586e9c9bfe92fb68204225d0c312d73548214c41649b77b8d001",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record leaves the annex unidentified and its title covers only the separation from mining, while the action also holds the acceptance ban. The archived text shows the passage is point 1.2.9 of Annex A to Annex 5.2.4.1 (version from 1 August 2006) on underground storage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.2.4.1, Annex A, point 1.2.9 in the record, drop the 'exact annex' limitation and mention the ban on accepting waste with substances harmful to health in the title.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f690caeffafc9e38df7d4dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e20de527da9e06bf4572687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2203a8e7942053626ee5ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6a49e3cc496d586e9c9bfe92fb68204225d0c312d73548214c41649b77b8d001",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The text concerns acceptance of waste at underground storage sites, which construction companies do not run.",
+        "blind": true
+      },
+      "notes": "Both prohibitions agree with point 1.2.9, and point 2.4 repeats the separation rule. Not triggered: above-ground landfills."
+    },
+    {
+      "propositionId": "lk-ba284db2-2b1b-4861-ab42-f38da7c49b13",
+      "inputSha256": "2d18630c545416fbf02d498cd29e3d0334f8163abf21bc68ecc6971dd6f9a07e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is any party working with asbestos products or waste. Art. 4.7.0.1 is in part 4, headed general conditions for classified installations, and art. 3.1.1 § 1 applies part 4 to classified installations and activities. Non-classified work, such as many demolition and removal jobs, follows art. 6.4.0.1 in part 6, which has similar duties and also adds emission limit values. The record sends such a contractor to the wrong article and does not mention the parallel one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor and conditions to classified installations and activities (art. 3.1.1 § 1) and refer to art. 6.4.0.1 for non-classified ones.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says release during work is prevented, but point 3 requires that work causes no appreciable ('geen noemenswaardige') environmental pollution. It also leaves out the best available techniques duty when asbestos is used (e1), and does not say that §§ 2 to 5 of the article (self-removal, removal measures, separate storage, ban on high-speed tools) are not claimed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Use 'no appreciable environmental pollution' for point 3, add the best available techniques duty, and state that §§ 2 to 5 are not covered here.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2b6ca071fde00c9550f4e97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba284db22b1bb861fb42f38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7cb7e8966a0b862be6a544d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2d18630c545416fbf02d498cd29e3d0334f8163abf21bc68ecc6971dd6f9a07e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition, asbestos removal and transport of asbestos waste are construction activities; which article applies depends on whether the activity is classified.",
+        "blind": true
+      },
+      "notes": "Quotes agree with art. 4.7.0.1 § 1; identical in the 13 December 2026 consolidation. Not triggered: non-classified work, which follows art. 6.4.0.1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.2,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 29
+  }
+}
