@@ -1,0 +1,1037 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6d6bffbd8d39b75e0a7b39c9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round7-20261225-d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b1743448f3e9a210f6c81bd8fdb2cb27114d68a7",
+  "startedAt": "2026-12-25T08:35:40Z",
+  "completedAt": "2026-12-25T08:39:43Z",
+  "assigned": [
+    "lk-d657040b-2ecc-48ba-a19f-03ffc9e62d06",
+    "lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16",
+    "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+    "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+    "lk-05b66646-67a3-46df-abce-17d5a7c49b1a",
+    "lk-a494f399-63e0-4718-a997-d67ca7c49b1c",
+    "lk-1e581bf2-6295-4539-b4b0-8be0b8d51c0d",
+    "lk-2120cfb3-6ecb-476a-ba64-ad80b8d51c1d",
+    "lk-77429acd-ab90-4d1a-ae5f-00cda7c49b17",
+    "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+    "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
+    "lk-fa2203a8-e794-4053-a26e-e5adc9e62d0d",
+    "lk-84a2a056-303b-4e3e-a8c6-dadec9e62d18",
+    "lk-424e3239-52cb-479e-a040-67eba7c49b19",
+    "lk-ad4420b8-574e-4971-a757-7416c9e62d11",
+    "lk-27e88419-b2eb-4cd2-adae-86f2c9e62d16",
+    "lk-f1f4d7dd-bbca-46c7-b992-3629b8d51c1e",
+    "lk-6c5e2a5a-45a9-4fd1-ad9c-439fa7c49b0f",
+    "lk-47810989-ee41-4c76-829d-309d24507c3e",
+    "lk-2d1c489e-e4e6-4196-ac7d-95aac9e62d07",
+    "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d657040b-2ecc-48ba-a19f-03ffc9e62d06",
+      "inputSha256": "d8a14183e2c4f78373ae5d8f712b4c0bfd0dd02d777f0714f0e15fe6639dea9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The quote is point 3.4.1 of annex 5.17.5 (corrosion and corrosion protection), which deals with underground storage tanks: the criterion in the same point is the potential of the metal storage tank. Title, actor and action speak of any cathodic protection system, so the record also seems to cover, for example, gas pipelines (chapter 5 of annex 5.53.1). The articles that cite annex 5.17.5 in the archived consolidation (art. 5.6.1.2.4, 5.17.3.1.7 and 5.17.4.2.4) refer to it for the methods of determining corrosivity, so whether point 3.4.1 binds by itself is not shown.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title: \"Correction of inadequate cathodic protection of underground metal storage tanks (annex 5.17.5)\". Add the condition \"underground metal storage tank with cathodic protection\" and a limitation that the citing articles refer to the annex for the corrosivity methods, so the binding force of point 3.4.1 is not established. Replace the limitation \"exact annex ... require verification\": the annex is 5.17.5, point 3.4.1.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a16ab65609c3a35481795600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d657040b2ecca8ba919f03ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc06d362265375889d07314",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d8a14183e2c4f78373ae5d8f712b4c0bfd0dd02d777f0714f0e15fe6639dea9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor or owner with an underground metal storage tank that has cathodic protection; not to cathodic protection of other structures.",
+        "blind": true
+      },
+      "notes": "Annex heading and point read in the archived consolidation; the same text is in the December 2026 consolidation."
+    },
+    {
+      "propositionId": "lk-e2bda0b5-ecc4-4a13-b874-b14bb8d51c16",
+      "inputSha256": "d5388ce3dea99de2fd6791aad7cea33a000e7b70feffa40de52e1864db1f1ff8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says \"the enumerated provisions\" without naming them, so the record cannot be used without the quote. Art. 5.2.6.0.1 § 1 also limits the section to facilities of rubric 2.3.11.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name art. 5.2.6.5.1 § 3, 5.2.6.6.1 § 3 and § 4, 5.2.6.7.1 § 4 and 5.2.6.8.1 in the action and add the rubric 2.3.11 scope.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d5388ce3dea99de2fd6791aad7cea33a000e7b70feffa40de52e1864db1f1ff8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns facilities for extractive waste under rubric 2.3.11 (mines and quarries); an ordinary construction company does not run one.",
+        "blind": true
+      },
+      "notes": "The listed paragraphs still exist in the 2019 versions of the target articles."
+    },
+    {
+      "propositionId": "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+      "inputSha256": "289bcd57b50d0376e1ec219dae6dc61a1f14cb6c3c678ad747d4cf5ebfa9aa01",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The monthly measurement covers the most central production well and the monitoring wells, but the annual measurement after the stop covers the production wells (plural: \"in de productieputten en de peilputten\"). The action puts both under \"the most central production well and the monitoring wells\", so an operator with several production wells would omit the others from the annual measurement.",
+          "resolution": "OPEN",
+          "proposedCorrection": "\"Measure the groundwater level at least monthly in the most central production well and in the monitoring wells; once a year, after stopping abstraction for at least 24 hours, measure it in all production wells and in the monitoring wells.\"",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The second subparagraph adds duties to the automatic recording route: register the abstracted volume per aquifer at the same time, calibrate yearly with a manual measurement, and measure at least yearly every production well without an automatic system. The record does not mention them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add these three conditions to the exception, or name them in a limitation.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f389c90800b415a2062c326b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17ee8dc7a007885350b9db94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ece3137865d15b43b3ee835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c1dd727db59d640acc8adb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b450be85c9d09d3ac9634d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5105981344cd985ee9aa7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add271578a63200e28dfba34",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "289bcd57b50d0376e1ec219dae6dc61a1f14cb6c3c678ad747d4cf5ebfa9aa01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where the company operates a first-class groundwater abstraction of the listed rubrics; construction dewatering under 53.2 is outside the section.",
+        "blind": true
+      },
+      "notes": "Scope of art. 5.53.4.1 § 1 and rubrics 53.2 and 53.5 checked in the archived annex 1."
+    },
+    {
+      "propositionId": "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+      "inputSha256": "1b211531ad890715a928f94e30a2a43d272ce5a42ad2168b30adeeb9267817b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.19.1.1 limits the section to establishments of rubric 19 and art. 5.19.2.2.1 limits subsection 5.19.2.2 to wood impregnation installations that work by immersion at atmospheric pressure. The record addresses any \"party using carbolineum or creosote\", so it also seems to apply this article to somebody outside a classified installation. The title does not say that the ban concerns only these two products.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: \"Operator of a wood impregnation installation of rubric 19 (art. 5.19.1.1 and 5.19.2.2.1)\". Title: \"Ban on atmospheric soaking or dipping of wood with carbolineum or creosote in rubric 19 installations\". Cite the scope articles.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba729b31cbce6eb359a17988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a5cd3ca7099c51655d3138",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1b211531ad890715a928f94e30a2a43d272ce5a42ad2168b30adeeb9267817b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to classified wood impregnation installations; a construction company that buys treated timber does not run one.",
+        "blind": true
+      },
+      "notes": "Other rules on creosote (EU biocides and REACH) are separate and were not assessed.",
+      "unreadSources": [
+        "Annex 1 of VLAREM II, rubric 19: no separate archived rubric file; class thresholds not read",
+        "EU REACH and biocide rules on creosote: not read"
+      ]
+    },
+    {
+      "propositionId": "lk-05b66646-67a3-46df-abce-17d5a7c49b1a",
+      "inputSha256": "15c593c52a7d0670b5e79490cc31277c94e550c70a7b10019e9b77c83c539560",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor refers to \"the scope of article 5.2.2.3bis.3\", but that article sets no scope. Art. 5.2.2.3bis.1 does: facilities of subrubric 2.2.3 d (storage and pre-treatment of clippings awaiting useful application).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: \"Operator of a facility of subrubric 2.2.3 d (art. 5.2.2.3bis.1)\", with a DEPENDS_ON edge to lk-ad4420b8-574e-4971-a757-7416c9e62d11.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05b6664667a3b6df1bce17d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0c07a9560fb3bce05a24d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "15c593c52a7d0670b5e79490cc31277c94e550c70a7b10019e9b77c83c539560",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to facilities that store and pre-treat clippings (rubric 2.2.3 d); a construction company only delivers clippings to them.",
+        "blind": true
+      },
+      "notes": "The exclusive acceptance rule is rendered correctly."
+    },
+    {
+      "propositionId": "lk-a494f399-63e0-4718-a997-d67ca7c49b1c",
+      "inputSha256": "954cb3269ffc0bdb67a32c47d1bd988c4d7b927a320779beb45e2e864cfda98d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The quote is art. 5.2.5.6.3 § 3. Section 5.2.5 applies only to facilities of rubric 2.3.7 a, the monolandfills for dredged material (art. 5.2.5.1.1). The record says \"landfill operator\" and \"monolandfill\" without that limit. Category 1, 2 and 3 landfills have their own rule, art. 5.2.4.5.4 § 3, with a different moment (before the end of the final finishing, not at its end).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title: \"Aftercare plan for dredged-material monolandfills\". Actor: \"Operator of a monolandfill for dredged material (rubric 2.3.7 a)\". Add as limitations that other landfills follow art. 5.2.4.5.4 § 3 and that a permit may deviate within Directive 1999/31/EC (art. 5.2.5.1.1).",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record does not say who approves. Paragraph 4 gives OVAM the groundwater controls and measurements and the supervising authority all other points.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the approving authorities from § 4, or name § 4 in a limitation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-126aea1bd03615119ea944ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a494f39963e0c7188997d67c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22658fa13535e8b810aba256",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "954cb3269ffc0bdb67a32c47d1bd988c4d7b927a320779beb45e2e864cfda98d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duty of the operator of a landfill for dredged material; a construction company is normally only a supplier of waste.",
+        "blind": true
+      },
+      "notes": "Paragraphs 1 to 6 of the article and the parallel art. 5.2.4.5.4 read."
+    },
+    {
+      "propositionId": "lk-1e581bf2-6295-4539-b4b0-8be0b8d51c0d",
+      "inputSha256": "4138163345048c8f06b0463d2eee20f522555d52bf84a911c06365dfa28da1a3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record says that the VMM \"may initiate or propose measures\". The text states a duty: the VMM supervises timely action and, where necessary, itself takes initiatives or makes proposals (\"neemt daartoe zo nodig zelf initiatieven of formuleert voorstellen\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "\"The VMM supervises that the measures are taken in time and, where necessary, takes initiatives itself or makes proposals to the competent authorities.\"",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Two actors with different duties are combined: the competent authorities take the measures, the VMM supervises and steps in where necessary.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record for the competent authorities (measures and the 2015 target) and one for the VMM (supervision, initiatives and proposals).",
+          "evidenceIds": ["e1"],
+          "rootCause": "COMPOUND",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5f6f53b998938b8706f8122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e581bf262950539f4b08be0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aed7b51b6bc0391ee11c99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4138163345048c8f06b0463d2eee20f522555d52bf84a911c06365dfa28da1a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duties of public authorities on bathing water quality; no duty for a construction company.",
+        "blind": true
+      },
+      "notes": "Neighbouring articles 2.3.7.3.1, 2.3.7.3.2 and 2.3.7.4.1 read."
+    },
+    {
+      "propositionId": "lk-2120cfb3-6ecb-476a-ba64-ad80b8d51c1d",
+      "inputSha256": "3587955f85ed27c34e5bf66e7b2eff2b278ff5226e944044eca617855bb6c66d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Section 5.9.11 sets additional conditions for manure treatment or processing at stables (section heading; chapter scope in art. 5.9.1.1). The actor covers every manure processor. Facilities of subrubric 28.3 have their own, more detailed register duty in art. 5.28.3.2.3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Actor: \"Operator of an animal-housing establishment under chapter 5.9 that treats or processes manure\". Name art. 5.28.3.2.3 in a limitation for rubric 28.3 facilities.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d552c45d03d3b6d875316c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2120cfb36ecbd76aaa64ad80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1f4d7ddbbcae6c739923629",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3587955f85ed27c34e5bf66e7b2eff2b278ff5226e944044eca617855bb6c66d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns manure treatment at animal housing; outside construction activity.",
+        "blind": true
+      },
+      "notes": "The register duty itself is rendered correctly."
+    },
+    {
+      "propositionId": "lk-77429acd-ab90-4d1a-ae5f-00cda7c49b17",
+      "inputSha256": "ee2c99bc7a1783630216d13615e512a503e18fafc89c23e5b1ab66a7519b7409",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ee2c99bc7a1783630216d13615e512a503e18fafc89c23e5b1ab66a7519b7409",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to composting facilities of subrubrics 2.2.3 a, b and c; not a construction activity.",
+        "blind": true
+      },
+      "notes": "Scope art. 5.2.2.3.1 read. Diary contents (temperature measurements, turning and harvesting dates) match the text."
+    },
+    {
+      "propositionId": "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+      "inputSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 6.5.3.4 belongs to chapter 6.5. Art. 6.5.1.1 limits that chapter to private storage installations with a heating-oil tank of less than 5,000 kg that heats a building used mainly as a dwelling, and section 6.5.3 to underground tanks. The record gives a rule for any \"fuel tank\".",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title: \"Anchorage of underground private heating-oil tanks (under 5,000 kg) against flotation\". Add the scope of art. 6.5.1.1 and section 6.5.3 as conditions and cite art. 6.5.1.1 (version from 2025-01-01).",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.5.7.1 excludes the construction and installation rules of the chapter for existing tanks, meaning tanks first filled before 1 August 1995. A replacement tank must comply. The record lists no exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exception: \"Construction and installation rules do not apply to tanks first filled before 1 August 1995; a replacement tank must comply (art. 6.5.7.1)\", with a quote from that article.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca022fc51bd765aac53b02b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor that places an underground heating-oil tank at a dwelling.",
+        "blind": true
+      },
+      "notes": "The weight condition and the uplift trigger are rendered correctly."
+    },
+    {
+      "propositionId": "lk-71ca146c-b2fa-4d7f-8918-9f212466083d",
+      "inputSha256": "f6cde13aa18054c589ba9961c6a2cc68f2c05b8ad0b93963a824e1653f0736dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says \"reviewed by Fable against the saved texts\". A review statement belongs in the review record, not in the digest-bearing text: it does not follow later revisions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace by \"Research proposition only; not legal advice and not an executable rule.\"",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "\"Specifying which ones\" rests on the sentence \"In deze bijzondere gevallen wordt gespecificeerd welke boringen moeten worden afgedicht en welke niet\", which is in the passage but not in quote e3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend quote e3 with that sentence.",
+          "evidenceIds": ["e3"],
+          "rootCause": "EXTRACTION",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f6cde13aa18054c589ba9961c6a2cc68f2c05b8ad0b93963a824e1653f0736dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly relevant to drilling companies that carry out geotechnical borings for construction works, and to contractors that order them.",
+        "blind": false
+      },
+      "notes": "The three execution rules concern one actor and one operation, so no split is needed. Unclassified borings also follow the annex through art. 6.9.1.1. The text of chapter 4 is the same in the December 2026 consolidation. Blind is false because the limitation mentions an earlier review; I saw no conclusion or finding of it.",
+      "unreadSources": ["ISO 22475-1, ISO/TS 22475-2 and SB260 chapter 22: not read"]
+    },
+    {
+      "propositionId": "lk-fa2203a8-e794-4053-a26e-e5adc9e62d0d",
+      "inputSha256": "171b9160926fe060b0e2614d31370297ea6ab216ed4f63e5b7bce7c1282609e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation calls the annex unknown. The archived text identifies it: annex 5.2.4.1, Annex A, point 2.3, in the version from 2006-08-01.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace by \"Annex 5.2.4.1, Annex A (safety assessment for acceptance of waste in underground storage), point 2.3\"; point 1.2 describes the content of the assessment.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e20de527da9e06bf4572687",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa2203a8e7942053626ee5ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f771d7c29977bd6ad86e3028",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "171b9160926fe060b0e2614d31370297ea6ab216ed4f63e5b7bce7c1282609e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns acceptance of waste at underground storage sites; a construction company does not operate one.",
+        "blind": true
+      },
+      "notes": "Points 1.2 and 2.1 to 2.4 read; the action is rendered correctly."
+    },
+    {
+      "propositionId": "lk-84a2a056-303b-4e3e-a8c6-dadec9e62d18",
+      "inputSha256": "6ad9efbe2cbf1a0436f1a4ce954215eff157ea813cf7acb0c46dfd9abf548294",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions elsewhere in the decree are missing. Art. 5.9.6.1 § 3 excludes laboratory-animal establishments from the prohibition and distance rules of § 1, which include those for pig housing. Art. 3.2.1.1 and 3.2.2.2 set aside the siting rules (\"inplantingsregels\") for existing establishments and for certain changes to them, under the conditions stated there.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add both exceptions with quotes from art. 5.9.6.1 § 3, 3.2.1.1 and 3.2.2.2, and keep as a limitation that the text does not define \"inplantingsregels\".",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The table starts at 100 pig units, so it states no distance below that number. The record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: \"The table gives distances from 100 pig units; the points are calculated under art. 5.9.4.2.\"",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d15624e2ede4cf25c8f74c11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a2a056303b4e3e08c6dade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17cbebc7a2e3c937c48e784",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6ad9efbe2cbf1a0436f1a4ce954215eff157ea813cf7acb0c46dfd9abf548294",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns siting of pig housing; relevant to a builder only through the permit of the client.",
+        "blind": true
+      },
+      "notes": "The six columns and five rows of the archived table are complete and consistent, and match the quotes."
+    },
+    {
+      "propositionId": "lk-424e3239-52cb-479e-a040-67eba7c49b19",
+      "inputSha256": "56ee458287fbf36b431fd6080e66515a2989033050ac3f0d21d1ff6cdab49deb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05b6664667a3b6df1bce17d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "56ee458287fbf36b431fd6080e66515a2989033050ac3f0d21d1ff6cdab49deb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to class 3 facilities for storage and pre-treatment of clippings; not a normal activity of a construction company.",
+        "blind": true
+      },
+      "notes": "Scope art. 5.2.2.3bis.1 and rubric 2.2.3 d read (class 3: up to 1,000 m³). The derogation covers the general VLAREM II rules for waste facilities; the condition rightly points to other record duties."
+    },
+    {
+      "propositionId": "lk-ad4420b8-574e-4971-a757-7416c9e62d11",
+      "inputSha256": "83bd5cd2ca81b7a3b53981bebb2d306a6fff5b223a186b6a425c967fee9c342a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "83bd5cd2ca81b7a3b53981bebb2d306a6fff5b223a186b6a425c967fee9c342a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Scope rule for facilities of rubric 2.2.3 d; a construction company is normally outside it.",
+        "blind": true
+      },
+      "notes": "Rubric 2.2.3 d still exists in the annex 1 version from 2026-11-03: storage and pre-treatment of clippings awaiting useful application."
+    },
+    {
+      "propositionId": "lk-27e88419-b2eb-4cd2-adae-86f2c9e62d16",
+      "inputSha256": "56ad49064e94b5e4001a61ba7ed27bfe897ee85960076adcb9b4592dcf7eb631",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f9540d15d9cedbbc9d285a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "56ad49064e94b5e4001a61ba7ed27bfe897ee85960076adcb9b4592dcf7eb631",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to dredging contractors that take dredged material to a landfill, since it decides which limits the receiving landfill may apply.",
+        "blind": true
+      },
+      "notes": "Both conditions are cumulative and rendered so. The four excluded parameters, the factor of at most three and the permissive wording match. Section scope is rubric 2.3.7 a (art. 5.2.5.1.1)."
+    },
+    {
+      "propositionId": "lk-f1f4d7dd-bbca-46c7-b992-3629b8d51c1e",
+      "inputSha256": "d5a33c627ba19581f3e179e76194d28601b86c4de993f4fa80930df01f866f17",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The presumption covers only \"de in dit hoofdstuk opgelegde voorschriften\": chapter 5.16, which applies to establishments of rubric 16 (art. 5.16.1.1 § 1). The record presents a general presumption of conformity for pressure equipment and does not name the chapter.",
+          "resolution": "OPEN",
+          "proposedCorrection": "\"Treat the rules of VLAREM II chapter 5.16 on construction, tightness test and safety devices of pressure equipment as met where ...\". Add the rubric 16 scope as a condition.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "The second paragraph is a separate duty: the legal rules on marking and labelling must still be observed after commissioning. It is combined with a presumption in a record of kind \"exception\", and the exception for user inspectorates concerns only the first paragraph.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the presumption (e1) as the exception and move the continuing marking and labelling duty (e2) to its own obligation record.",
+          "evidenceIds": ["e2"],
+          "rootCause": "COMPOUND",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2120cfb36ecbd76aaa64ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1f4d7ddbbcae6c739923629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae3701476f7e79e5faa5231a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d5a33c627ba19581f3e179e76194d28601b86c4de993f4fa80930df01f866f17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a company keeps pressure equipment or gas storage of rubric 16, such as compressors or gas tanks.",
+        "blind": true
+      },
+      "notes": "The user-inspectorate exclusion is rendered correctly."
+    },
+    {
+      "propositionId": "lk-6c5e2a5a-45a9-4fd1-ad9c-439fa7c49b0f",
+      "inputSha256": "9b20a1bc3be2fb43a58777b20d41c3c4e838908bc6def816945419e42e3af49f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Verwijderen\" of waste means disposal, not removal; \"uncontrolled ... removal\" reads as taking waste away. The section also applies only to facilities of rubric 2.3.11 (art. 5.2.6.0.1 § 1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "\"... and to prohibit abandonment and uncontrolled discharge or disposal of extractive waste\"; add the rubric 2.3.11 scope.",
+          "evidenceIds": ["e1"],
+          "rootCause": "TRANSLATION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947e30ebf4b0082cb93a782a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9b20a1bc3be2fb43a58777b20d41c3c4e838908bc6def816945419e42e3af49f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to extractive-waste facilities of rubric 2.3.11; excavated soil from ordinary building works is not covered by this section.",
+        "blind": true
+      },
+      "notes": "The exclusions in art. 5.2.6.0.1 § 2 do not list this article."
+    },
+    {
+      "propositionId": "lk-47810989-ee41-4c76-829d-309d24507c3e",
+      "inputSha256": "7789b85c54441d495050e16ecadc79b39c0eddd02edbc83848ca802f78c8cd5b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Two actors and different duties are combined. Points 1, 2 and 5 are execution rules for the boring (sampling, clay seals, removal of drilling sludge). Point 6 puts the duty to keep the drilling report on the operator (\"de exploitant\"), after the works. As written, all four duties fall on both.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into an execution record for the drilling contractor (e1 to e4) and a record for the operator on keeping the drilling report (e5), including its content and digital delivery in the DOV format from point 6.",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "\"In addition to chapters 1 and 2 of the annex\" is in the passage but not in quote e1, which holds only the chapter heading.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the quote \"Naast de bepalingen die opgenomen zijn in de hoofdstukken 1 en 2 van deze bijlage, zijn ook de volgende bepalingen van toepassing:\".",
+          "evidenceIds": ["e1"],
+          "rootCause": "EXTRACTION",
+          "id": "f2"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says \"reviewed by Fable against the saved texts\". That statement belongs in the review record and does not follow later revisions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace by \"Research proposition only; not legal advice and not an executable rule.\"",
+          "rootCause": "STALE_NOTE",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7789b85c54441d495050e16ecadc79b39c0eddd02edbc83848ca802f78c8cd5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to drilling contractors that make anode borings for the cathodic protection of gas pipelines.",
+        "blind": false
+      },
+      "notes": "Blind is false because the limitation mentions an earlier review; I saw no conclusion or finding of it.",
+      "unreadSources": ["VLAREBO rules on recognised soil storage sites: not read"]
+    },
+    {
+      "propositionId": "lk-2d1c489e-e4e6-4196-ac7d-95aac9e62d07",
+      "inputSha256": "d04f748e5f6385abb96040df51a3d5ecb7eb84f7d095fb1837a49be19c03222d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cd78b4a4489c53a25b36bde0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d1c489ee4e671969c7d95aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db45183dea6a1df78ade146",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d04f748e5f6385abb96040df51a3d5ecb7eb84f7d095fb1837a49be19c03222d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Reporting duty of OVAM towards the European Commission; no duty for a construction company.",
+        "blind": true
+      },
+      "notes": "The three-year interval is linked only to the implementation report, as in the text. Whether Directive 87/217/EEC still requires that report was not verified.",
+      "unreadSources": ["Directive 87/217/EEC and its later amendments: not archived"]
+    },
+    {
+      "propositionId": "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
+      "inputSha256": "77aeaebb8bfa6b0733cc7e1310ed94db9485bd8b346ea3f7babf2a2b8f62417b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "\"De voorwaarden van deze subafdeling\" are those of subsection 4.2.2.3: discharge of industrial waste water without hazardous substances, in a municipality with a finally adopted zoning plan (heading, art. 4.2.2.3.1 and 4.2.2.3.2). Title, actor and action speak of any existing discharge and an unnamed \"subdepartment\", so domestic waste water and discharges with hazardous substances seem covered too.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title: \"Transition for existing discharges of industrial waste water without hazardous substances (VLAREM II subsection 4.2.2.3)\". Add this waste-water type and the adopted zoning plan as conditions and name the subsection in the action.",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The starting point is the final adoption of the municipal zoning plan, which differs by municipality. The text gives no calendar date, so \"historical date ... not a new future compliance deadline\" is not supported by the source.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace by: \"The date depends on the final adoption of the municipal zoning plan; check that date for the municipality.\"",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "77aeaebb8bfa6b0733cc7e1310ed94db9485bd8b346ea3f7babf2a2b8f62417b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a company site with an existing permitted or notified discharge of industrial waste water without hazardous substances.",
+        "blind": true
+      },
+      "notes": "The rule on the first day of the 29th month is rendered correctly.",
+      "unreadSources": ["Adoption dates of the municipal zoning plans: not archived"]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.2,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    }
+  ]
+}

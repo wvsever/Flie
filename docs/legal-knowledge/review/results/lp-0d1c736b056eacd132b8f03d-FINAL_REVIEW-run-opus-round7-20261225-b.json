@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d1c736b056eacd132b8f03d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round7-20261225-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b1743448f3e9a210f6c81bd8fdb2cb27114d68a7",
+  "startedAt": "2026-12-25T08:35:41Z",
+  "completedAt": "2026-12-25T08:38:10Z",
+  "assigned": [
+    "lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0a",
+    "lk-df5211b6-97bf-4147-a795-cc1bc9e62d13",
+    "lk-34606cdb-b111-4e1d-be49-3f07b8d51c09",
+    "lk-a16ab656-09c3-4354-a179-5600c9e62d05",
+    "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+    "lk-71ab2027-9cc1-4dbe-a380-faa6c9e62d03",
+    "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14",
+    "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+    "lk-32476da2-d24a-4789-a56f-3572c9e62d04",
+    "lk-d552c45d-03d3-46d8-b531-6c0ab8d51c1c",
+    "lk-d72ab8a6-af57-4589-a25f-d358a7c49b22",
+    "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+    "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+    "lk-0b8820ae-c7f0-419b-ae77-124bc9e62d0b",
+    "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
+    "lk-943f3f25-8c6c-4956-ba45-85b4b8d51c14",
+    "lk-82289a70-5bd6-40c2-a446-d272a7c49b16",
+    "lk-839439c3-52c2-4865-a907-d9cac9e62d02",
+    "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+    "lk-17b38cdd-ffbc-4f15-b0b4-da57b8d51c23",
+    "lk-947e30eb-f4b0-482c-a93a-782ac9e62d09"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0a",
+      "inputSha256": "d0f101d03c44b6ccda05ace64df50c429296f06c7f5a2da1eec45e2afd0e3b27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation calls the annex identity unverified, but the archived file settles it: the passage stands under \"BIJLAGE 5.17.5\", part 2 (soil corrosivity and soil survey), after point 2.3, which deals with corrosion of underground structures such as buried storage tanks. The record does not name that scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.17.5, part 2, and the soil-corrosivity survey for buried tanks; drop the note that the annex is unidentified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac07e306df4ffd434a0a0d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d0f101d03c44b6ccda05ace64df50c429296f06c7f5a2da1eec45e2afd0e3b27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reaches a construction company only through the corrosion expert who surveys the soil before a buried metal tank is placed.",
+        "blind": true
+      },
+      "notes": "Upkeep, accuracy checks and the verification log match the quoted text; the log is expressly for the competent expert or bureau."
+    },
+    {
+      "propositionId": "lk-df5211b6-97bf-4147-a795-cc1bc9e62d13",
+      "inputSha256": "a228d0737ae34ac885f51c0ced57e7a4858887a74b87034862e058c739d05f76",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The archived article 5.41.1.1 limits chapter 5.41 (TEXTIEL) to installations in heading 41 of the classification list. The record names neither textiles nor heading 41: title and actor point only to an article number whose text holds no scope rule. The list read alone (mineral oils with PAH, cadmium pigments) would seem to bind any user of these substances.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in title, actor and conditions: operator of a textile installation in heading 41 of the VLAREM classification list (articles 5.41.1.1 and 5.41.1.5 §2); cite article 5.41.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48bcf63153999706b79182ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a228d0737ae34ac885f51c0ced57e7a4858887a74b87034862e058c739d05f76",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Chapter 5.41 covers textile installations of heading 41, not construction works.",
+        "blind": true
+      },
+      "notes": "The five groups and the hypochlorite exception match §2; only the scope is missing."
+    },
+    {
+      "propositionId": "lk-34606cdb-b111-4e1d-be49-3f07b8d51c09",
+      "inputSha256": "a935da87c12267d7035e6f1d62a140281eb74c88273504a71062da83a5455986",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2293900996539bbe83f3d79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34606cdbb1116e1d5e493f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a935da87c12267d7035e6f1d62a140281eb74c88273504a71062da83a5455986",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Quality standards and assessment of designated bathing waters are tasks of the Flemish authorities, not of a construction company.",
+        "blind": true
+      },
+      "notes": "Both references match article 2.3.3.1; annex 2.3.3 part II still has articles 1 to 3 in the version from 1 June 2023."
+    },
+    {
+      "propositionId": "lk-a16ab656-09c3-4354-a179-5600c9e62d05",
+      "inputSha256": "c40e99c1ac9056ab6588a2d624f5f5c56bf8a44b06c6a30ec3bcc3e1c705a373",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation calls the annex identity unverified, but the archived file settles it: the passage stands under \"BIJLAGE 5.17.5\", point 3.3.4 (supply cables of a cathodic protection system), which deals with corrosion of underground structures such as buried storage tanks. The record does not name that scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.17.5, point 3.3.4, and limit title and actor to cathodic protection of buried tanks and structures.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b757187bc15609654ca50251",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16ab65609c3a35481795600",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d657040b2ecca8ba919f03ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c40e99c1ac9056ab6588a2d624f5f5c56bf8a44b06c6a30ec3bcc3e1c705a373",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor who lays anode cables for cathodic protection of a buried tank.",
+        "blind": true
+      },
+      "notes": "Special care, the purpose and the reason match the quote."
+    },
+    {
+      "propositionId": "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+      "inputSha256": "b474807e569f15fca77d80e32c119e9108d01ddcfdac5bbd8e85423c22c0fde1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 4.2.2.3.3, in the same subdivision and directly after the cited article, defers the conditions for existing permitted or notified discharges: conditions stricter than the situation before final adoption of the zoning plan apply only from the first day of the 29th month after that adoption. The record states an unconditional duty as soon as the plan is final.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception and timing of article 4.2.2.3.3 for existing permitted or notified discharges and cite passage p-4ade900fb6d850442a939c75.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b474807e569f15fca77d80e32c119e9108d01ddcfdac5bbd8e85423c22c0fde1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with a yard or site that discharges industrial wastewater in an individually optimised outlying area can fall under it.",
+        "blind": true
+      },
+      "notes": "Conditions and the reference to article 4.2.2.1.1 are right; that article expressly covers this area."
+    },
+    {
+      "propositionId": "lk-71ab2027-9cc1-4dbe-a380-faa6c9e62d03",
+      "inputSha256": "4e858454dc36fa38c59b604e04054e66c325bc67b3e3c928656d453fc302cd02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation calls the annex identity unverified, but the archived file settles it: the passage stands under \"BIJLAGE 5.17.5\", point 3.2.2 (electrical isolation), which deals with corrosion of underground structures such as buried storage tanks. The record does not name that scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.17.5, point 3.2.2, and the cathodic protection of buried tanks and pipes as scope.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32476da2d24a6789c56f3572",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e858454dc36fa38c59b604e04054e66c325bc67b3e3c928656d453fc302cd02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor who designs or installs cathodic protection for a buried tank.",
+        "blind": true
+      },
+      "notes": "\"Moet normaliter\" is fairly rendered as normal practice; the examples are in the text."
+    },
+    {
+      "propositionId": "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14",
+      "inputSha256": "6474f5f4630d87af98190a8b285ea8ee301039a167255719fd49fb0e60e57834",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The archived article 5.41.1.1 limits chapter 5.41 (TEXTIEL) to installations in heading 41 of the classification list. The record names neither textiles nor heading 41: title and actor point only to an article number whose text holds no scope rule. The ban on arsenic, pentachlorophenol and organotin for rot-proofing and moth-proofing can then be read as a rule for other sectors, such as timber treatment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in title, actor and conditions: operator of a textile installation in heading 41 (articles 5.41.1.1 and 5.41.1.5 §3); cite article 5.41.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f30ead0ad14996071444017",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6474f5f4630d87af98190a8b285ea8ee301039a167255719fd49fb0e60e57834",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Chapter 5.41 covers textile installations of heading 41; it does not regulate materials used in construction works.",
+        "blind": true
+      },
+      "notes": "The six items match §3. Item 6 has no stated purpose, so \"for the purposes specified\" applies to it as a full ban."
+    },
+    {
+      "propositionId": "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+      "inputSha256": "5439b7901fd391e8ba6ad5628702d1b9aedb2c51035ad22a2329538052adf7f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "The archived text of article 5.4.3.2.3 §4 is the version from 1 October 2019 (a derogation from periodic measuring for spraying with a laboratory report). The text that started to apply on 1 January 2010 is not in this archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "No change needed while the record is marked historical; do not read the 2010 date as the start of the present §4 wording.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3649200ba22cc5b5e8e6d832",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c350a43fa02988eb67a60c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Text of article 5.4.3.2.3 §4 as it stood on 1 January 2010"],
+      "attestation": {
+        "propositionSha256": "5439b7901fd391e8ba6ad5628702d1b9aedb2c51035ad22a2329538052adf7f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns vehicle refinishing installations and a start date that passed in 2010.",
+        "blind": true
+      },
+      "notes": "Activity, article and date match; the scope of article 5.4.3.2.1 does not contradict the record."
+    },
+    {
+      "propositionId": "lk-32476da2-d24a-4789-a56f-3572c9e62d04",
+      "inputSha256": "8b38bdd97b6df5fdfe9dfb5bfa1f1213f46055232ee426acc44cf81b16233494",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation calls the annex identity unverified, but the archived file settles it: the passage stands under \"BIJLAGE 5.17.5\", point 3.2.3 (measuring points and connection of measuring wires), which deals with corrosion of underground structures such as buried storage tanks. The record does not name that scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.17.5, point 3.2.3, and drop the note that the annex is unidentified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32476da2d24a6789c56f3572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b757187bc15609654ca50251",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b38bdd97b6df5fdfe9dfb5bfa1f1213f46055232ee426acc44cf81b16233494",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor who fits measuring wires for cathodic protection of a buried tank.",
+        "blind": true
+      },
+      "notes": "Both sentences, including the double adhesion on coated structures, are correctly rendered."
+    },
+    {
+      "propositionId": "lk-d552c45d-03d3-46d8-b531-6c0ab8d51c1c",
+      "inputSha256": "569b84ae531249a463cee432df44ddfb3a91c91a522ad011ab549e13d84dddd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Article 5.9.1.1 limits chapter 5.9 (DIEREN) to installations in headings 9.1 to 9.9 and attached manure stores in heading 28.2. Title and actor suggest every producer of manure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the operator of a livestock installation in headings 9.1 to 9.9 or an attached manure store as actor and cite article 5.9.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-481470b23c2c3003af4328e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d552c45d03d3b6d875316c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2120cfb36ecbd76aaa64ad80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 22 December 2006 on protection of water against nitrates from agricultural sources and its implementing decrees"
+      ],
+      "attestation": {
+        "propositionSha256": "569b84ae531249a463cee432df44ddfb3a91c91a522ad011ab549e13d84dddd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to livestock installations, not to construction works.",
+        "blind": true
+      },
+      "notes": "The duty and the reference to the decree of 22 December 2006 match §3."
+    },
+    {
+      "propositionId": "lk-d72ab8a6-af57-4589-a25f-d358a7c49b22",
+      "inputSha256": "6fa5d68469771d6e7fce622544a5ece7779d29285a2fc624770af178fd14be84",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 6.5.7.1 says that the distance rules of chapter 6.5 do not apply to existing tanks (first filled before 1 August 1995), and that a tank replacing one need not meet the distance rules either. The record gives the distances without this exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of article 6.5.7.1 for tanks first filled before 1 August 1995 and for their replacements, and cite that article.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 6.5.3.3 is in division 6.5.3, installations with underground tanks, and article 6.5.1.1 limits the chapter to private installations with a heating-oil tank of less than 5,000 kg, serving property used mainly as a dwelling. Title and conditions mention neither, so an above-ground tank or a diesel tank on a construction site seems to be covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in title and conditions: underground heating-oil tank of less than 5,000 kg in a private installation heating property used mainly as a dwelling; cite article 6.5.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6fa5d68469771d6e7fce622544a5ece7779d29285a2fc624770af178fd14be84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to work of heating and earthworks contractors who place underground domestic heating-oil tanks, not to site fuel tanks.",
+        "blind": true
+      },
+      "notes": "The three distances and their boundaries (at least 1 m, more than 0.75 m, at least 0.50 m) are right."
+    },
+    {
+      "propositionId": "lk-39a18eb7-bd0d-47df-bf9e-370cb8d51c17",
+      "inputSha256": "e817906be9b418b9d389964f6afbb9fcfd679cbfa5ea1e33469196fad3ca1d93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "OVAM receives the declaration and does not provide it. Article 5.2.6.6.1 §2 names the bodies: the divisions competent for environmental enforcement and for natural resources.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name these two divisions as actor and OVAM as recipient that may release the operator.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 5.2.6.0.1 §2 excludes article 5.2.6.8.1 for inert waste, peat waste and non-hazardous non-inert waste unless placed in a category A facility. The record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the guarantee and its release concern only facilities to which article 5.2.6.8.1 applies under article 5.2.6.0.1 §2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d7defa094e03fc58186a852",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de2a19ac784b853f319af85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e817906be9b418b9d389964f6afbb9fcfd679cbfa5ea1e33469196fad3ca1d93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns extractive waste facilities of heading 2.3.11, not ordinary construction works.",
+        "blind": true
+      },
+      "notes": "Consent, written declaration and the post-closure reservation match §5."
+    },
+    {
+      "propositionId": "lk-708dcd5c-53bb-4456-a920-9ea1a7c49b1f",
+      "inputSha256": "82e1e1a65b1540dbd9886d18ca4ed8de1aeb0f408286bc9024c7fbc1fe9f71fe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 6.5.7.1 excludes existing tanks (first filled before 1 August 1995) from the construction and installation rules of chapter 6.5. The rule on a fuel-tight channel or pipe for inaccessible pipes is such an installation rule, yet the record states it without exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception of article 6.5.7.1 for existing tanks, limited to construction and installation rules, and cite that article.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 6.5.1.1 limits chapter 6.5 to private installations with a heating-oil tank of less than 5,000 kg, serving property used mainly as a dwelling. The title \"Fuel storage protection\" and the empty conditions suggest all fuel storage, including fuel tanks on a construction site.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State this scope in title and conditions and cite article 6.5.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a1087e678330f8392145bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "82e1e1a65b1540dbd9886d18ca4ed8de1aeb0f408286bc9024c7fbc1fe9f71fe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to work of contractors who install domestic heating-oil installations, not to site fuel tanks.",
+        "blind": true
+      },
+      "notes": "The four duties match article 6.5.1.2; they share one object and actor, so a split is not required."
+    },
+    {
+      "propositionId": "lk-0b8820ae-c7f0-419b-ae77-124bc9e62d0b",
+      "inputSha256": "ededafade28052fc748aa0d575e338341ca8ddb3003ec27eb3cba4051b8efe08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The annex is identifiable in the archive: annex 5.2.4.1, Bijlage A, point 1.2, made binding for acceptance of waste in underground storage by article 5.2.4.1.11. The limitation still calls it unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.2.4.1, Bijlage A, point 1.2, and article 5.2.4.1.11, and update the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8820aec7f0019b8e77124b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f690caeffafc9e38df7d4dfd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ededafade28052fc748aa0d575e338341ca8ddb3003ec27eb3cba4051b8efe08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns the safety assessment of underground waste storage, not construction works.",
+        "blind": true
+      },
+      "notes": "Both phases and the purpose of the assessment match the quote."
+    },
+    {
+      "propositionId": "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
+      "inputSha256": "09ac71eba2d1e458fe52af75a4822c6442c124a9ddf6e310d8c620224ec9b992",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The archived article 5.41.1.1 limits chapter 5.41 (TEXTIEL) to installations in heading 41 of the classification list. The record names neither textiles nor heading 41: title and actor point only to an article number whose text holds no scope rule. The title reads as a discharge ban for every sector.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in title, actor and conditions: operator of a textile installation in heading 41 (articles 5.41.1.1 and 5.41.1.5 §4); cite article 5.41.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f30ead0ad14996071444017",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1087e678330f8392145bde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09ac71eba2d1e458fe52af75a4822c6442c124a9ddf6e310d8c620224ec9b992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Chapter 5.41 covers textile installations of heading 41, not construction works.",
+        "blind": true
+      },
+      "notes": "The prohibition itself matches §4, with the two substances as alternatives."
+    },
+    {
+      "propositionId": "lk-943f3f25-8c6c-4956-ba45-85b4b8d51c14",
+      "inputSha256": "0d20f931cbd3086be528380d5062e0f667219aab947c3b170c9b020fc79997eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Article 2.12.0.2 §1 designates the division competent for natural resources to keep the inventory of closed waste facilities, and §2 has Databank Ondergrond Vlaanderen publish it. §3 itself is in the passive. The record leaves the actor open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the division competent for natural resources as the body designated in §1, and note that §3 does not repeat it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65f639a1b1ec43407f768e65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943f3f258c6c29561a4585b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67fbec7900d5186c672d2cd9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Directive 2006/21/EC, article 21"],
+      "attestation": {
+        "propositionSha256": "0d20f931cbd3086be528380d5062e0f667219aab947c3b170c9b020fc79997eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A task of the Flemish authorities about closed extractive waste facilities.",
+        "blind": true
+      },
+      "notes": "Alternatives, publication, periodic update and the date of 1 May 2012 are right. The use of the Directive 2006/21/EC methods, if available, is left out without changing the duty."
+    },
+    {
+      "propositionId": "lk-82289a70-5bd6-40c2-a446-d272a7c49b16",
+      "inputSha256": "54e7186422e10017848433aee2602927d8bf38344dd1f73c58b6ec4d4b33b1a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The article derogates only from the general provisions for waste-processing installations. It does not set aside the separate register duty for waste processors in VLAREMA article 7.2.1.4, and article 5.2.2.3.4 still requires a compost diary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the exemption is from the general VLAREM II provisions only, and mention the compost diary of article 5.2.2.3.4 and the separate VLAREMA register rules.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54e7186422e10017848433aee2602927d8bf38344dd1f73c58b6ec4d4b33b1a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns small composting installations of heading 2.2.3 a) to c), not ordinary construction works.",
+        "blind": true
+      },
+      "notes": "Class 3 and the three exempted items match; the classification list has class 3 entries up to 25 m³."
+    },
+    {
+      "propositionId": "lk-839439c3-52c2-4865-a907-d9cac9e62d02",
+      "inputSha256": "cbe7b13e8ff5d9d6c8f29001e516806d19cc88a73ef82f40c3735795c2d398b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The third outcome is in the same passage, point 4.1 c): with water only, internal inspection is necessary if conductivity exceeds 300 or pH is below 6. The record merely says it needs verification. The unit conflicts: point 2 of the annex has µS/cm, while point 4.1 c) has mS/cm since the amendment of 28 November 2003. The annex is identifiable as 5.17.4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add outcome c) with pH below 6 and conductivity above 300, record the µS/cm versus mS/cm conflict without choosing silently, and name annex 5.17.4, point 4.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839439c352c2f865e907d9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-861cf63ea76c5741742b0917",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cbe7b13e8ff5d9d6c8f29001e516806d19cc88a73ef82f40c3735795c2d398b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a company with a fuel tank that is subject to periodic inspection, for example at its yard.",
+        "blind": true
+      },
+      "notes": "Outcomes a) and b) are correct, and the record warns that the water-only case is separate."
+    },
+    {
+      "propositionId": "lk-e5f6f53b-9989-48b8-b06f-8122b8d51c0c",
+      "inputSha256": "e450f6bd210baa2b24563d91a59e80bbe4a271640debf3ee95d31b28614d5a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Article 2.3.7.3.1 states that the Vlaamse Milieumaatschappij classifies the bathing water. The record leaves the actor open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the Vlaamse Milieumaatschappij and cite article 2.3.7.3.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f25b060a2ff10d0a28390bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5f6f53b998938b8706f8122",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e581bf262950539f4b08be0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e450f6bd210baa2b24563d91a59e80bbe4a271640debf3ee95d31b28614d5a2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A completed task of the Flemish environment agency.",
+        "blind": true
+      },
+      "notes": "The end of the 2015 bathing season matches and the record is marked historical."
+    },
+    {
+      "propositionId": "lk-17b38cdd-ffbc-4f15-b0b4-da57b8d51c23",
+      "inputSha256": "2040cba14b4bfeab0a4e17cca0d8dbaec7aab795412fad0fd1959f8fcbada5b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b08715ed4bd524d9b88f20f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17b38cddffbcef15d0b4da57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ac177a99e0aaeb7383776e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2040cba14b4bfeab0a4e17cca0d8dbaec7aab795412fad0fd1959f8fcbada5b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to funeral parlours in heading 35, not to construction works; a builder of one meets it only as a design requirement.",
+        "blind": true
+      },
+      "notes": "Exclusive use and the separation from the rooms in §1, 2° and 3° (body care and storage) match §4."
+    },
+    {
+      "propositionId": "lk-947e30eb-f4b0-482c-a93a-782ac9e62d09",
+      "inputSha256": "6ee331dbdfdd18287503a243df03bbfed83d377e9dbd9823bac1f8400f387921",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c5e2a5a45a94fd15d9c439f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947e30ebf4b0082cb93a782a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddf2acf31cd476ccdc04d058",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Cooperation agreement of 21 June 1999 on major accident hazards, as amended on 1 June 2006"
+      ],
+      "attestation": {
+        "propositionSha256": "6ee331dbdfdd18287503a243df03bbfed83d377e9dbd9823bac1f8400f387921",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns category A extractive waste facilities, not ordinary construction works.",
+        "blind": true
+      },
+      "notes": "The category A limit and the exclusion under the cooperation agreement of 21 June 1999 match article 5.2.6.3.1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.2,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

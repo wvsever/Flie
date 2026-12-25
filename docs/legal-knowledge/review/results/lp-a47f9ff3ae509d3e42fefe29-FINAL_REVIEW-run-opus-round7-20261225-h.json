@@ -1,0 +1,1120 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a47f9ff3ae509d3e42fefe29",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round7-20261225-h",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b1743448f3e9a210f6c81bd8fdb2cb27114d68a7",
+  "startedAt": "2026-12-25T08:35:39Z",
+  "completedAt": "2026-12-25T08:39:50Z",
+  "assigned": [
+    "lk-b90a71b4-c8fe-4ce0-86f2-763f02c89725",
+    "lk-ba284db2-2b1b-4861-ab42-f38da7c49b13",
+    "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+    "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14",
+    "lk-d72ab8a6-af57-4589-a25f-d358a7c49b22",
+    "lk-8baa740c-3c35-45d5-ae1c-c54ba7c49b25",
+    "lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20",
+    "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+    "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+    "lk-a494f399-63e0-4718-a997-d67ca7c49b1c",
+    "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+    "lk-47810989-ee41-4c76-829d-309d24507c3e",
+    "lk-9e4b67ca-f379-45c0-adfe-97fb8b864aea",
+    "lk-075e9aba-b73a-4a72-9173-63ff4c25c9a2",
+    "lk-1f159ee0-f26e-41c4-b7f9-672e60b9570d",
+    "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+    "lk-87dcd732-4c20-456a-a0dc-d63b93e96314",
+    "lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2",
+    "lk-5d99b653-7e2e-4689-853a-4a6dd345296f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b90a71b4-c8fe-4ce0-86f2-763f02c89725",
+      "inputSha256": "2ee8ae295324422a0c9190623d4916932f14cea22c5c403bd5bcb76b62eb0095",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Point 4° also has a second sentence: the discharged water causes no spread of fumes that spoil the environment ('geen verspreiding van uitwasemingen waardoor het milieu wordt bedorven'). The title, action and conditions list the other general conditions but leave this one out, and no limitation says so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Extend quote e3 with the second sentence of 4° and add the condition on fumes, or state in the limitations that it is not claimed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4.2.2.3.3 delays the stricter conditions of this subsection for existing permitted or notified discharges to the first day of the 29th month after the zoning plan became final. The record does not mention it, although lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12 holds the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Refer to art. 4.2.2.3.3 and lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12 for existing discharges.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca218ef03b41c02d4bdccda2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f3c31035d6bd16f1f0309ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babac1b7475ab9c097dcd10e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-200fc8e16e24fda813b5f2de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15128e1911ae8518f0c7f65f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29361e8d12a648e6f96c6f0a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3f7766a88ca0688e33c65514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30714ca56bbea108fc0ca32f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-372b3947e7a60414a5d54bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9b2d9d0210027c2d8f09d24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cc766fe0a4334822966952c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgisch Staatsblad texts of the decrees amending art. 4.2.2.3.1"],
+      "attestation": {
+        "propositionSha256": "2ee8ae295324422a0c9190623d4916932f14cea22c5c403bd5bcb76b62eb0095",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A builder's yard or site that discharges wash water or other industrial wastewater into the public sewer in these zones falls under rubric 3.4 and chapter 4.2; a discharge in the individually to-be-optimised area or one with dangerous substances does not trigger the rule.",
+        "blind": true
+      },
+      "notes": "Limits, evaluation criteria (art. 2 of the 2014 decree) and rubric 3.4 classes checked against the passages; article unchanged in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-ba284db2-2b1b-4861-ab42-f38da7c49b13",
+      "inputSha256": "2d18630c545416fbf02d498cd29e3d0334f8163abf21bc68ecc6971dd6f9a07e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 4.7.0.1 is in part 4 of VLAREM II, the general conditions for classified installations. For non-classified situations art. 6.4.0.1 (part 6, version from 5 September 2016) sets its own, similar text and adds the emission limits of annex 4.4.2, 15°. The record names 'party using or working with asbestos-containing products' without that boundary, so it reads as the rule for every demolition or removal site. In addition, 'gebruik van asbest' is defined in art. 1.1.2 as handling more than 100 kg of raw asbestos a year in production or manufacture, and 'werken met asbesthoudende produkten' as other work through which asbestos can enter the environment; the actor text merges the two.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "State in actor and conditions that art. 4.7.0.1 applies to classified installations and that art. 6.4.0.1 governs non-classified ones; give the two art. 1.1.2 definitions, and limit the best-available-techniques sentence to 'use of asbestos'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action merges four different standards into 'prevent release ... as specified'. The text requires no release of fibres to air and no loss of liquid in transport and loading (1°), no particles in the environment at licensed landfill (2°), no significant pollution from work with asbestos products (3°, 'geen noemenswaardige'), and no asbestos in the environment for demolition and removal (4°). The best-available-techniques sentence is quoted but not claimed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "State the four results separately with their own standard, and add the best-available-techniques condition.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2b6ca071fde00c9550f4e97",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ba284db22b1bb861fb42f38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7cb7e8966a0b862be6a544d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Directive 87/217/EEC",
+        "VLAREM II annex 4.4.2, 15° (read only as a cross-reference)"
+      ],
+      "attestation": {
+        "propositionSha256": "2d18630c545416fbf02d498cd29e3d0334f8163abf21bc68ecc6971dd6f9a07e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition and asbestos removal are construction work, but on a non-classified site the matching text is art. 6.4.0.1; art. 4.7.0.1 matters to a contractor for classified installations.",
+        "blind": true
+      },
+      "notes": "Text unchanged in the archived Codex copy of 13 December 2026; scope read in arts. 1.1.2, 4.7.0.2, 4.7.0.3 and 6.4.0.1."
+    },
+    {
+      "propositionId": "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+      "inputSha256": "b474807e569f15fca77d80e32c119e9108d01ddcfdac5bbd8e85423c22c0fde1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'Individueel te optimaliseren buitengebied' is the area still to be optimised individually. 'Individually optimised' in the title and conditions suggests that this has been done.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write 'individually to-be-optimised outlying area', as lk-b90a71b4-c8fe-4ce0-86f2-763f02c89725 does.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The next article, 4.2.2.3.3, delays stricter conditions for existing permitted or notified discharges to the first day of the 29th month after the zoning plan became final. The record does not mention it, although lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12 holds the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to art. 4.2.2.3.3 and lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b474807e569f15fca77d80e32c119e9108d01ddcfdac5bbd8e85423c22c0fde1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A yard or site in an individually to-be-optimised area that discharges industrial wastewater without dangerous substances has to meet the art. 4.2.2.1.1 limits; a discharge in the central or collective area falls under art. 4.2.2.3.1 instead.",
+        "blind": true
+      },
+      "notes": "Art. 4.2.2.1.1 (version from 31 March 2012) was read in the archived Codex copy of 13 December 2026: the reference is valid and its limits (for example pH 6.5 to 9, BOD 25 mg/l, 30 °C) differ from those of art. 4.2.2.3.1."
+    },
+    {
+      "propositionId": "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14",
+      "inputSha256": "6474f5f4630d87af98190a8b285ea8ee301039a167255719fd49fb0e60e57834",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record never says which sector it concerns: the title says 'sector-specific' and the actor 'operator within article 5.41.1.5 scope'. Chapter 5.41 is 'Textiel', and art. 5.41.1.1 limits it to the installations of rubric 41 of the classification list. Without that, a list banning arsenic, organotin and EDTA uses can be read as a general or construction rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: 'VLAREM II art. 5.41.1.5 § 3 (textile installations of rubric 41): substances that may not be used'. Actor: operator of a classified textile installation of rubric 41 (art. 5.41.1.1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action bans the substances 'for the purposes specified in § 3', but only points 3°, 4° and 5° name a purpose. Points 1°, 2° and 6° ban the substances without one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e7"],
+          "proposedCorrection": "Separate the bans without a stated purpose (1°, 2°, 6°) from those tied to a use (3°, 4°, 5°).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f30ead0ad14996071444017",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6474f5f4630d87af98190a8b285ea8ee301039a167255719fd49fb0e60e57834",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The chapter binds classified textile installations (rubric 41), not a construction company's sites or yard.",
+        "blind": true
+      },
+      "notes": "Article unchanged in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-d72ab8a6-af57-4589-a25f-d358a7c49b22",
+      "inputSha256": "6fa5d68469771d6e7fce622544a5ece7779d29285a2fc624770af178fd14be84",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "VLAREM II chapter 6.5 (part 6, non-classified installations) covers only private installations with a heating-oil tank under 5,000 kg that serve the heating of property used mainly as a dwelling (art. 6.5.1.1, version from 1 January 2025). Art. 6.5.3.3 is moreover in section 6.5.3, on underground tanks. The title 'Fuel tank separation distances' and the actor 'within the scope of article 6.5.3.3' give none of these limits. The distances for classified tanks differ: arts. 5.17.4.2.1 § 3 and 5.6.1.2.1 § 2 require at least 3 m to third-party plot boundaries (1 m for certain tanks that are not part of a dispensing installation) and 2 m to cellars. A company applying this record to its depot tank could use the wrong distance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: underground tanks of private heating-oil installations under 5,000 kg serving mainly residential property (arts. 6.5.1.1 and 6.5.3.3). Add that classified tanks follow chapters 5.6 and 5.17.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The second paragraph of the same article sets further clearances that are not claimed or disclosed: for tanks above 2,000 litres at least 0.50 m free space between tank and pit walls, or 0.30 m if the pit is filled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add these clearances or say in the limitations that they are not claimed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6fa5d68469771d6e7fce622544a5ece7779d29285a2fc624770af178fd14be84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor that places an underground heating-oil tank at a home; a company's own classified fuel tank is outside the rule.",
+        "blind": true
+      },
+      "notes": "Article unchanged in the archived Codex copy of 13 December 2026; the three distances themselves are quoted correctly."
+    },
+    {
+      "propositionId": "lk-8baa740c-3c35-45d5-ae1c-c54ba7c49b25",
+      "inputSha256": "21e14a7daf43596cfb34366c6c9a206db755d29a7b47713d0f570472db63af46",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Section 5.7.3 applies only to rubric 7 installations that produce sulphur dioxide, sulphur trioxide, sulphuric acid or oleum (art. 5.7.3.1 § 1). The title and the actor ('installation covered by article 5.7.3.3') do not say so, and the record reads as a duty for any process that emits sulphur dioxide.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the installations of art. 5.7.3.1 § 1 in title and actor and add that scope as a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad30a20f6025448d136739c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8baa740c3c3505d5fe1cc54b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18d02a4e9fe22d487735f4f0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "21e14a7daf43596cfb34366c6c9a206db755d29a7b47713d0f570472db63af46",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds chemical plants that produce sulphur oxides, sulphuric acid or oleum, not construction activity.",
+        "blind": true
+      },
+      "notes": "Monitoring, cost, three-year retention and availability to the supervising authority match the text; article unchanged in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20",
+      "inputSha256": "983737ef4ed65127403d14108aaff1a71ca498a1cd822477c663ada805d82a15",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "VLAREM II chapter 6.5 (part 6, non-classified installations) covers only private installations with a heating-oil tank under 5,000 kg that serve the heating of property used mainly as a dwelling (art. 6.5.1.1, version from 1 January 2025). The title 'Fuel tank openings above maximum fuel level' names no limit and the actor only points to 'chapter 6.5'. Annex 5.17.2 (version from 1 January 2025) repeats this rule expressly for private heating-oil tanks under 5,000 kg and, for other tanks, allows guarded connections below the liquid level in some cases. Read alone, the record overstates the rule for a company's diesel or depot tank.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: private heating-oil installations under 5,000 kg serving mainly residential property (art. 6.5.1.1). Add that classified tanks follow chapters 5.6 and 5.17 and annex 5.17.2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "983737ef4ed65127403d14108aaff1a71ca498a1cd822477c663ada805d82a15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor that installs a home heating-oil tank; a company's own classified fuel tank is outside the rule.",
+        "blind": true
+      },
+      "notes": "The rule and its exception are correct; article unchanged in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+      "inputSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record gives the choice of quality system but leaves out the next sentence: the work in any case conforms to ISO 22475-1:2006, ISO/TS 22475-2:2006 and chapter 22 of the SB260 specification. It also leaves out the duty to employ enough trained and qualified staff.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e3"],
+          "proposedCorrection": "Add both requirements to the action with their quotes.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "One limitation says that the VLAREL recognition rules were not read, while the last one describes art. 6, 7° of VLAREL in its wording from 1 January 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Delete the outdated statement and keep the last limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ISO 22475-1:2006", "ISO/TS 22475-2:2006", "SB260 chapter 22"],
+      "attestation": {
+        "propositionSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Geotechnical borings for soil stability precede construction work; VLAREL art. 6, 7°, a) excludes foundation and hand borings, among others, from the recognition disciplines.",
+        "blind": true
+      },
+      "notes": "Chapter 4 of annex 5.53.1 is identical in the archived Codex copy of 13 December 2026. The outdated reference to art. 6, 7°, c) is disclosed; VLAREL art. 6 was checked."
+    },
+    {
+      "propositionId": "lk-71a5cd3c-a709-4c51-a55d-3138a7c49b26",
+      "inputSha256": "1b211531ad890715a928f94e30a2a43d272ce5a42ad2168b30adeeb9267817b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 5.19.2.2.3 is a sectoral condition for classified installations: chapter 5.19 concerns rubric 19 (art. 5.19.1.1) and subsection 5.19.2.2 wood-impregnation installations that dip in liquids at atmospheric pressure (art. 5.19.2.2.1). Rubric 19 states that processing wood as part of actual building or demolition works is not classified in it. The record binds any 'party using carbolineum or creosote', which includes a builder on site.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: operator of a classified wood-impregnation installation of rubric 19. Add the scope of arts. 5.19.1.1 and 5.19.2.2.1 and the rubric 19 exclusion for building and demolition works; note that other rules on creosote (such as REACH annex XVII) were not assessed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba729b31cbce6eb359a17988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a5cd3ca7099c51655d3138",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["REACH annex XVII entry on creosote (archived, not read for this record)"],
+      "attestation": {
+        "propositionSha256": "1b211531ad890715a928f94e30a2a43d272ce5a42ad2168b30adeeb9267817b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only if a company runs a classified wood-treatment installation, for example in a carpentry yard; wood processing tied to building works is outside rubric 19.",
+        "blind": true
+      },
+      "notes": "The ban itself is quoted correctly; article unchanged in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-a494f399-63e0-4718-a997-d67ca7c49b1c",
+      "inputSha256": "954cb3269ffc0bdb67a32c47d1bd988c4d7b927a320779beb45e2e864cfda98d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 5.2.5.6.3 is in section 5.2.5, on single-waste landfills for dredging spoil from surface waters of the public hydrographic network (rubric 2.3.7, a), art. 5.2.5.1.1). The title says only 'monolandfill' and the actor 'landfill operator'. Other landfills have their own rule, art. 5.2.4.5.4, which asks for the plan before ('voor') the final finishing ends rather than on its completion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a single-waste landfill for dredging spoil (VLAREM II section 5.2.5, rubric 2.3.7, a)). Point to art. 5.2.4.5.4 for other landfills.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Paragraph 4 names who approves: OVAM for groundwater controls and measurements, the supervising authority for all other points. The title is about approval, but the record does not say by whom.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two approving authorities with a quote from p-22658fa13535e8b810aba256.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-126aea1bd03615119ea944ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a494f39963e0c7188997d67c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22658fa13535e8b810aba256",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "954cb3269ffc0bdb67a32c47d1bd988c4d7b927a320779beb45e2e864cfda98d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds the operator of a dredging-spoil landfill; an ordinary construction company does not operate one.",
+        "blind": true
+      },
+      "notes": "Plan content matches the text; article unchanged in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+      "inputSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "VLAREM II chapter 6.5 (part 6, non-classified installations) covers only private installations with a heating-oil tank under 5,000 kg that serve the heating of property used mainly as a dwelling (art. 6.5.1.1, version from 1 January 2025). Art. 6.5.3.4 is moreover in section 6.5.3, on underground tanks. Neither title, actor nor conditions give any of these limits, so the record reads as a rule for every fuel tank.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: underground tanks of private heating-oil installations under 5,000 kg serving mainly residential property (arts. 6.5.1.1 and 6.5.3.4). Keep the uplift risk as the trigger.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca022fc51bd765aac53b02b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor that places an underground heating-oil tank at a home where water could lift it; without that uplift risk the duty does not arise.",
+        "blind": true
+      },
+      "notes": "Anchorage duty and trigger match the text; article unchanged in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-47810989-ee41-4c76-829d-309d24507c3e",
+      "inputSha256": "7789b85c54441d495050e16ecadc79b39c0eddd02edbc83848ca802f78c8cd5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor joins 'drilling contractor and operator' and the action gives all four duties to both. Point 6 separates them: the operator ('de exploitant') keeps the drilling report, which the party carrying out the work draws up. A drilling contractor would read the record as its own duty to keep the report. The sampling, sealing and spoil removal are steps of the work itself, for which the text names no one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e2", "e3", "e4"],
+          "proposedCorrection": "Say who does what: the operator keeps the drilling report drawn up by the party carrying out the work; the technical steps are written in the passive, so naming the drilling contractor is an inference. Preferably move the report duty to its own record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Point 6 also requires the drilling report to be supplied digitally in the format of Databank Ondergrond Vlaanderen, and only validated data satisfies this. The record neither claims nor discloses it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the digital delivery duty or list it among the points not analysed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition 'in addition to chapters 1 and 2 of the annex' cites e1, which quotes only the chapter title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the sentence 'Naast de bepalingen die opgenomen zijn in de hoofdstukken 1 en 2 van deze bijlage, zijn ook de volgende bepalingen van toepassing' from the same passage.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5af81093c30c63f5356ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650ac53b0a3540498512d5d5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREBO rules on recognised storage sites for soil"],
+      "attestation": {
+        "propositionSha256": "7789b85c54441d495050e16ecadc79b39c0eddd02edbc83848ca802f78c8cd5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns a contractor that drills anode holes for the cathodic protection of gas pipelines; other borings fall under the other chapters of the annex.",
+        "blind": true
+      },
+      "notes": "Chapter 5 of annex 5.53.1 is identical in the archived Codex copy of 13 December 2026."
+    },
+    {
+      "propositionId": "lk-9e4b67ca-f379-45c0-adfe-97fb8b864aea",
+      "inputSha256": "55e3a9b905b5d0ab2ae7b1dcee060c3adc16ca2a82c4f536e8087f93262cb870",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-57e01124d1daf884e9b36514",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a7f85be27beaafdecef4ff23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e007ed13630cd6201a5834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a9c7eaa35062c51bf5597aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54842744d8de91a5d7ad57ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daa8aa418e718cb4f2529b84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13acc4fa0b9a3af231293971",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0135774c09fffb40faac79c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55e3a9b905b5d0ab2ae7b1dcee060c3adc16ca2a82c4f536e8087f93262cb870",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a contractor that builds stairs in publicly accessible parts of a Flemish project within arts. 2 to 10; a multi-family or student building of art. 5 with a lift meeting art. 21 is excluded.",
+        "blind": true
+      },
+      "notes": "All dimensions, the art. 20 § 5 exemption and the art. 5 scope were checked in the archived consolidation valid on 7 December 2026. The title leaves out 'or a multiple thereof', which the quantities state."
+    },
+    {
+      "propositionId": "lk-075e9aba-b73a-4a72-9173-63ff4c25c9a2",
+      "inputSha256": "dac4985dcb4f8cd3ac11283fd9f276bee7ecab9647828e2ea7d8dd7fbc510f56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4e6a34cf6ec23c2011c86144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7a1f926ff3dc7c40f21ce6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef0e44ff55c68c369ffa050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d217b58a290960f84f697ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ff963a30fc70ab59fab7c1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dac4985dcb4f8cd3ac11283fd9f276bee7ecab9647828e2ea7d8dd7fbc510f56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a contractor that makes door openings in publicly accessible parts of a Flemish project within arts. 2 to 10; a purely private dwelling outside art. 5 is not covered.",
+        "blind": true
+      },
+      "notes": "Dimensions, the reduced sizes for art. 5 unit and room doors and the revolving-door exception were checked in the archived consolidation valid on 7 December 2026. The free height of art. 22 § 1 (2.09 m) is outside the title, which covers § 2 only."
+    },
+    {
+      "propositionId": "lk-1f159ee0-f26e-41c4-b7f9-672e60b9570d",
+      "inputSha256": "6360548a292a012e294c6194e753a69536de5e849701539c1a5c9acd89a922ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1509816b02c0e7639468ea47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd7c30be8f72a9d94e4aa726",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08186b5a012c972b2b1c3f04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 6 to the ordinance (not reproduced in the archived Justel text; Gazette of 12 May 2021, p. 47674)"
+      ],
+      "attestation": {
+        "propositionSha256": "6360548a292a012e294c6194e753a69536de5e849701539c1a5c9acd89a922ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The target concerns construction and demolition waste in Brussels, but as a regional result; it sets no quota for a single company or site, as the record says.",
+        "blind": true
+      },
+      "notes": "Percentage, year, soil exclusion and Government mandate match art. 22 § 2; the archived amendment list shows no change to art. 22 after the ordinance of 6 May 2021."
+    },
+    {
+      "propositionId": "lk-2584fe2e-9903-42fb-af36-060dfa8471bd",
+      "inputSha256": "45e3fead67c37f250fe64902a6292fe272af1e7ec71c79b7738d85283ce9e702",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e199ba0cca80be565c94a34a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc6d8401fffea3a3e8403ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8234eed821a693d85d069db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad8fdc20788c08cbbaef6367",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Local Government Decree of 22 December 2017, art. 177"],
+      "attestation": {
+        "propositionSha256": "45e3fead67c37f250fe64902a6292fe272af1e7ec71c79b7738d85283ce9e702",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company van or truck that needs a paid Ghent LEZ admission (or a late registration, art. 4 e) triggers the fee, with the plate holder and driver liable too; a vehicle that needs neither owes nothing under this regulation.",
+        "blind": true
+      },
+      "notes": "Arts. 6 to 8 were checked in the archived PDF as amended on 17 December 2025; that amendment concerns art. 4."
+    },
+    {
+      "propositionId": "lk-87dcd732-4c20-456a-a0dc-d63b93e96314",
+      "inputSha256": "1866a24690a816fca481befd57217677ca761a1ae89f455963046ea4f513996d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no start date, although the archive has one: art. 8 gives art. 7 no special date, the archived header states 5 April 2024, and the consolidated LEZ decree marks annex 1 as amended by art. 7 with effect from 05-04-2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add timing: in force on 5 April 2024 according to Justel, with a quote from p-e503f007db3deec9a824c91f.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record does not say what the table does. Annex 1 gives the emission standard to assume from the date of first registration when the standard is unknown (art. 5 § 4). The archived Gazette annex of 11 July 2022 (brussels-lez-annex-1-gazette-2022) shows the last row of table 5: first registration from 1 September 2021.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add that the corrected cell gives Euro VIe for these vehicles first registered from 1 September 2021 when their standard is unknown, citing the archived annex.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dae1a769b48a1d947ffd58bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c13bde9c0a7aff6b697be2ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1866a24690a816fca481befd57217677ca761a1ae89f455963046ea4f513996d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns heavy trucks, which construction companies use in Brussels, but only when the vehicle's emission standard is unknown; a vehicle with a recorded standard does not need the table.",
+        "blind": true
+      },
+      "notes": "The amendment is stated correctly; the archived 2022 annex shows 'euro Ve' in that cell."
+    },
+    {
+      "propositionId": "lk-cae88e0b-2d18-4523-8ba4-803b7e375bf2",
+      "inputSha256": "8561cae8b94c258a7a714fbd41198090262385817762b5e43fc9c791535536e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80e4e4c9ebcd1f962c981f24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0299c0c237396fbf7972cccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dada938609ad70edf55137ef",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c13bde9c0a7aff6b697be2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ded4343fc036942bf8fe52d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae8186a4b17ef6f709f88d4b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e51683e78c4cf5b158892870",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e503f007db3deec9a824c91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0236988158e4bc22d4716474",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8561cae8b94c258a7a714fbd41198090262385817762b5e43fc9c791535536e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A driver of a company vehicle without LEZ access who enters Brussels on a day pass must buy it first; the fifth-day purchase is open only if buying beforehand was impossible.",
+        "blind": true
+      },
+      "notes": "The wording is unchanged in art. 6 § 3 of the archived LEZ decree as consolidated in November 2026, with 26 March 2024 as start date; the decree of 17 September 2026 amends only arts. 1 and 7 of that decree."
+    },
+    {
+      "propositionId": "lk-5d99b653-7e2e-4689-853a-4a6dd345296f",
+      "inputSha256": "9b922d180bbf91eb254a55c631afc6ad4cdf34301640c241c8c0acadb611828b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The new art. 4 § 1, second paragraph, exempts two groups from registration: vehicles already in the LEZ database whose number plate has not changed, and foreign vehicles whose register data can be obtained through the national contact point. Both are in the cited passage p-f9d7bbacd636fb4df66f7147. The record says that registration 'is mandatory' for foreign M, N and T vehicles, has no exceptions and does not disclose the omission.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Add both exemptions as exceptions with their quote and mention them in the title's summary of art. 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The condition on the new art. 4 lists groups 1° and 3° but not group 2° (vehicles under exemptions e), f) and h) that do not meet the conditions), which the title does name. The rule that municipalities may set extra conditions for late registration (§ 2) is also missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e16"],
+          "proposedCorrection": "Add group 2° with its quote and the late-registration sentence.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9d7bbacd636fb4df66f7147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ed3d947f606081100234e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29015e9c2464068b8e20f4fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-73ecc533f7004dbc81b0469b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Belgisch Staatsblad of 3 October 2019 (original publication)"],
+      "attestation": {
+        "propositionSha256": "9b922d180bbf91eb254a55c631afc6ad4cdf34301640c241c8c0acadb611828b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns foreign vans, trucks and tractors that a company used in Flemish LEZs; art. 4 has since been replaced in the version from 16 May 2024, so the record is history.",
+        "blind": true
+      },
+      "notes": "The art. 2 changes, their numbering and the start dates match the archived Codex text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.2,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 43
+  }
+}
