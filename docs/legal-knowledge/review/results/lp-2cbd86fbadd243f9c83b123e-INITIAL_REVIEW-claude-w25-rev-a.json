@@ -1,0 +1,652 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2cbd86fbadd243f9c83b123e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "7af0f307c027db97ebf94c2d997fabf9b4083058",
+  "startedAt": "2026-12-25T17:24:27Z",
+  "completedAt": "2026-12-25T17:33:11Z",
+  "assigned": [
+    "lk-bdc07ae4-b505-40bd-8822-f8d62d3c04b2",
+    "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+    "lk-c13acc08-3737-4e12-88ab-5babd6f4b188",
+    "lk-c2ca2bb2-b687-4122-ac3b-0499a7c49b0e",
+    "lk-c47525bf-329a-4925-ab9c-4a8bdcc775ca",
+    "lk-c7305b85-b891-4177-aae5-3b60c9e62d0e",
+    "lk-ca022fc5-1bd7-45aa-a53b-02b3a7c49b24",
+    "lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434",
+    "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14",
+    "lk-d15624e2-ede4-4f25-a8f7-4c11c9e62d17"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-bdc07ae4-b505-40bd-8822-f8d62d3c04b2",
+      "inputSha256": "8b30cb92e44d03cca4626394b04ac14d9a135cb35a579543c78e367cd480297b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record bundles four separate definitions (openbare riolering, gescheiden riolering, kunstmatige afvoerweg voor hemelwater, gewone oppervlaktewateren). Each is correctly quoted, but one record per defined term would let rule records bind a DEFINES link to the exact term they use.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally split into one definition record per term, keeping the same evidence.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0b6ffa160c0c2ee06a933d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd04dca2c0b1e71653676c50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1ad2f235ecee5f845fb190",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d3508299b3281f11d303abd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211c61e48fc39e90f116888e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5f1909fafb810eaaf34cf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447ba3d0307c36d2eeb1000f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e3619dafd4acb891319edc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed299257eba36b99343b7ab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55b3df298cf7a2ab5c2b3516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a30d9fa6b37e3d2e557c4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d26ed08da7f0a08e7467395",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "8b30cb92e44d03cca4626394b04ac14d9a135cb35a579543c78e367cd480297b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definitions govern where construction dewatering water and site waste water may be discharged in Flanders (VLAREM II arts. 4.2.1.3, 5.53.6.1.3).",
+        "blind": false
+      },
+      "notes": "Not blind: the record text itself reports an earlier LR7 improvement made after review. Verified independently: the four definitions read identically in art. 1.1.2 versions from 3 Nov-10 Dec 2026, of 11 Dec 2026 and from 12 Dec 2026 (no end date) in the archived JSON and in the Codex copy of 13 Dec 2026. No other ACTIVE record states these definitions."
+    },
+    {
+      "propositionId": "lk-beb49ef9-9d52-4c4c-9ed2-9834f02e29ec",
+      "inputSha256": "289bcd57b50d0376e1ec219dae6dc61a1f14cb6c3c678ad747d4cf5ebfa9aa01",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "A linked derogation in the same decree is missing. VLAREM II art. 5.53.6.2.6 (version from 8 April 2025, still open-ended in the Codex copy of 13 December 2026) provides that, for groundwater extractions of rubric 53.6, 3° and 4° (thermal energy storage in aquifers, first class, which fall within the scope of section 5.53.4 under art. 5.53.4.1 § 1), the production wells in art. 5.53.4.6 also include the injection wells. The record therefore understates the monitoring duty for those operators. Art. 5.53.6.2.5 § 2 (no monitoring wells required for rubric 53.6, 4°) also affects which wells exist to be measured.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception or condition: for rubric 53.6, 3° and 4° the level measurements of art. 5.53.4.6 also cover the injection well(s) (art. 5.53.6.2.6), and note art. 5.53.6.2.5 § 2. Cite the 5.53.6.2.6 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says no end date was verified. The dated Codex copy flemish-vlarem-ii-1995-codex-2026-12-13 shows art. 5.53.4.6 still in its version from 1 October 2019, without an end date, and art. 5.53.4.1 in its version from 8 April 2025.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that both versions are open-ended in the 13 December 2026 Codex copy.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f389c90800b415a2062c326b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17ee8dc7a007885350b9db94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ece3137865d15b43b3ee835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c1dd727db59d640acc8adb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b450be85c9d09d3ac9634d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5105981344cd985ee9aa7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add271578a63200e28dfba34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e82c354fc99b52790dd7b76f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.53.6.2.6: injection wells count as production wells for art. 5.53.4.6 (rubric 53.6, 3° and 4°)"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "289bcd57b50d0376e1ec219dae6dc61a1f14cb6c3c678ad747d4cf5ebfa9aa01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Section 5.53.4 covers first-class permanent dewatering of rubric 53.5, 2°, c) for constructions, which a construction company may install or operate; actual operator role depends on the permit.",
+        "blind": true
+      },
+      "notes": "Quotations e1-e5 verified against the archived text and the 13 Dec 2026 Codex copy. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-c13acc08-3737-4e12-88ab-5babd6f4b188",
+      "inputSha256": "a1cb9c0f473aa92c969cdc689f731190679bcb97bfd3ebae89de9249c7ce29b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the activities excluded from the drilling-company discipline stay unknown, but VLAREL (flemish-vlarel-2010, archived) art. 6, 7°, a) lists them in all archived versions (from 1 Jan 2026, 11 Dec 2026 and 1 Jan 2027): borings under the Soil Decree, foundation borings, drainage, hand borings and horizontal borings not subject to a permit. Foundation borings and drainage are directly relevant to construction sites.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the VLAREL exclusions (or link the VLAREL definition record lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b) instead of calling them unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4f719620cb1b8ebb3676a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98214dd7a96cf00315ddee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3b915f8b49a954309af79ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06e50ffb12389ad913b211ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "a1cb9c0f473aa92c969cdc689f731190679bcb97bfd3ebae89de9249c7ce29b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Non-classified borings and groundwater extractions (chapter 6.9) are carried out on construction sites; the recognised-driller reservation applies to that work.",
+        "blind": false
+      },
+      "notes": "Not blind: the record text reports an earlier LR5 split of a compound predecessor, and the predecessor lifecycle reason was seen. Verified independently: art. 6.9.1.1 (version from 6 Oct 2024) and art. 6.9.0.1 (from 5 Mar 2010) are open-ended in the 13 Dec 2026 Codex copy, wording as quoted. lk-afa2ca0f states the same sentence for classified extractions (art. 5.53.1.2), a different article and scope, so not a duplicate; the predecessor lk-44ed7feb is SPLIT."
+    },
+    {
+      "propositionId": "lk-c2ca2bb2-b687-4122-ac3b-0499a7c49b0e",
+      "inputSha256": "896e6ea78adb9f7f95c099a6d94ea3fbc671c14f25c30c752c3d0ec2e020b300",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 2.3.6.4 sits in section 2.3.6 'Beleidstaken' (policy tasks) of Title II, chapter 2.3; it binds whoever plans and builds public sewers (municipality or sewer manager), not a site operator, and the exception refers to the 'uitvoeringsplan' defined in art. 1.1.2 (plan for the execution and timing of municipal and supra-municipal sanitation projects). The record does not name the article or this context.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name art. 2.3.6.4 in the title, state that it is a policy task for the authority or sewer manager that builds or rebuilds a public sewer (a contractor executes the design), and quote the art. 1.1.2 definition of uitvoeringsplan.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00d2dad59d42dfd1eafaa7dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "896e6ea78adb9f7f95c099a6d94ea3fbc671c14f25c30c752c3d0ec2e020b300",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies build and rebuild public sewers under public contracts; the separate-system requirement shapes the works they execute.",
+        "blind": true
+      },
+      "notes": "Art. 2.3.6.4 version from 1 Aug 2008 is open-ended in the 13 Dec 2026 Codex copy; quotation verified. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-c47525bf-329a-4925-ab9c-4a8bdcc775ca",
+      "inputSha256": "227c7d9e39130e257c8fb8766a351c8c1c393b553eb452e8b2391fe8024fadce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the later annex 1 version from 26 September 2027 is not archived and the thresholds may change. It is archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26); the rubric 53 heading, its exceptions and subrubric 53.1 read identically to the version from 3 November 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation: the version from 26 September 2027 keeps rubric 53 and subrubric 53.1 unchanged.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d162f367b04abe444413af8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "227c7d9e39130e257c8fb8766a351c8c1c393b553eb452e8b2391fe8024fadce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Test dewatering before construction dewatering is a site activity of contractors and dewatering companies in Flanders.",
+        "blind": true
+      },
+      "notes": "Rubric 53 heading and 53.1 verified in the archived annex 1 JSON versions from 3 Nov 2026 and 26 Sep 2027 and in the cited passage. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-c7305b85-b891-4177-aae5-3b60c9e62d0e",
+      "inputSha256": "8595d899d544a0d1a98fc39dc90dab32d6f4e047b53b116392ed1463566e2c08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The passage is annex 5.51.3, part 1, B, 7° (the mechanical label Art. 5.2.6.10.1 is wrong). Art. 5.51.3.1 § 1 makes the user (gebruiker) of contained use carry out the risk analysis following annex 5.51.3, and art. 5.51.1.1 limits chapter 5.51 to installations of rubric 51.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name annex 5.51.3, part 1, B, 7° and the user of contained use in a rubric 51 installation as actor.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c38d5718d72e9ec632f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7305b85b89161777ae53b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf639296fe836e07187147e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "8595d899d544a0d1a98fc39dc90dab32d6f4e047b53b116392ed1463566e2c08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Contained use of GMOs or pathogens (rubric 51) is not a construction activity.",
+        "blind": true
+      },
+      "notes": "Annex 5.51.3 version from 1 Aug 2006 open-ended in the 13 Dec 2026 Codex copy; quote verified. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-ca022fc5-1bd7-45aa-a53b-02b3a7c49b24",
+      "inputSha256": "1d242bf4e4bf5ee5a22d5a56939dc4460a7b5cf3f70d772b9ddda30f165d6a3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title \"Fuel tank slope and manhole requirements\" and the actor do not state the scope. Art. 6.5.3.5 is in chapter 6.5 (private heating-oil installations with a tank under 5,000 kg serving the heating of a building mainly used as housing, art. 6.5.1.1, version from 1 January 2025), section 6.5.3 (underground tanks). As written, the record could be applied to any fuel tank, such as a construction site diesel tank, which falls under other chapters.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the title, actor and a condition: VLAREM II art. 6.5.3.5, chapter 6.5, underground tanks of private heating-oil storage installations under 5,000 kg heating a mainly residential building (art. 6.5.1.1).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The article holds two requirements with different triggers: the slope of at least 1 cm/m (every such tank) and the manhole of at least 0.50 m (water capacity of 3,000 litres or more). Separate records would be cleaner.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider splitting the slope and manhole requirements.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca022fc51bd765aac53b02b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3367e0e06712d3d70eb3fd35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.5.1.1: scope of chapter 6.5"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "1d242bf4e4bf5ee5a22d5a56939dc4460a7b5cf3f70d772b9ddda30f165d6a3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers placing underground heating-oil tanks for dwellings are construction-sector actors.",
+        "blind": true
+      },
+      "notes": "Art. 6.5.3.5 version from 1 Mar 2009 open-ended in the 13 Dec 2026 Codex copy; quote verified. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434",
+      "inputSha256": "b1eff46bce4f384f74554ccbaa5041da1ad4753e5fe367833387edbf41c4f0c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The dated Codex copy of 13 December 2026 shows art. 5.53.6.1.3 and 5.53.6.1.1 still in their version from 8 April 2025, without end date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the version is open-ended in the 13 December 2026 Codex copy.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says rubric 53.2 is in VLAREM I and was not checked. The classification list is annex 1 to VLAREM II (art. 1.1bis/1) and is archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03): subrubric 53.2 is dewatering technically necessary for works or utilities, class 1 above 180,000 m3 net per IIOA.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite annex 1, subrubric 53.2, instead of calling it unchecked VLAREM I text.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins the partial-return rule (fifth and sixth subparagraphs) and the separate 75% return rule for lowering deeper than 6 m (seventh subparagraph). They share the quality condition and the transitional rule, so this is acceptable, but separate records would be cleaner.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d39c921b1966fad187a5c447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052c41a519fa0dac1bcb47a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4159ba1181a172f86de7bf39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c2759759b4315dd5594c710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cafc00278df0126aa3c5101",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-086976b085a6314103af797c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "b1eff46bce4f384f74554ccbaa5041da1ad4753e5fe367833387edbf41c4f0c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering of subrubric 53.2 is a core construction-site activity.",
+        "blind": false
+      },
+      "notes": "Not blind: the Factory lists known review exposure for this member and the record text reports an earlier review. Verified independently: e1-e6 quotations match art. 5.53.6.1.1 and 5.53.6.1.3 § 2 in the archived text and the 13 Dec 2026 Codex copy. lk-a1f28b26 covers §§ 4-5 (different rule), so no duplicate."
+    },
+    {
+      "propositionId": "lk-d0738024-aea3-4d32-a4d4-e5b0c9e62d14",
+      "inputSha256": "6474f5f4630d87af98190a8b285ea8ee301039a167255719fd49fb0e60e57834",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title \"Archived sector-specific prohibited substances\" and the actor \"Operator within article 5.41.1.5 scope\" never state the sector. Art. 5.41.1.5 § 3 is in chapter 5.41 Textile, which applies only to installations of rubric 41 of the classification list (art. 5.41.1.1). Without that, the prohibition (including arsenic, PCP and organotin compounds) could be misread as general.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title and actor: VLAREM II art. 5.41.1.5 § 3 (chapter 5.41 Textile, installations of rubric 41, version from 1 March 2009): the operator may not use the listed substances; keep the purposes stated in items 3° to 5°.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f30ead0ad14996071444017",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.41.1.1: chapter 5.41 applies to rubric 41 installations"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "6474f5f4630d87af98190a8b285ea8ee301039a167255719fd49fb0e60e57834",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Textile installations of rubric 41 are not construction activities.",
+        "blind": true
+      },
+      "notes": "Art. 5.41.1.5 version from 1 Mar 2009 open-ended in the 13 Dec 2026 Codex copy; quotes verified. Sibling records lk-48bcf631 (§ 1), lk-df5211b6 (§ 2) and lk-1f30ead0 (§ 4) state other paragraphs; no duplicate."
+    },
+    {
+      "propositionId": "lk-d15624e2-ede4-4f25-a8f7-4c11c9e62d17",
+      "inputSha256": "fceeb4a0af50605cecc7a7e90b5094a7e6037c4ee8dbdbdad41081738a447552",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record does not name the article: VLAREM II art. 5.9.4.3 (version from 5 March 2010, open-ended in the 13 December 2026 Codex copy), in chapter 5.9 Animals, which applies to installations of subrubrics 9.1 to 9.9 (art. 5.9.1.1, version from 26 November 2022). Arts. 5.9.4.5 and 5.9.4.6 are shown as repealed (...).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name art. 5.9.4.3 and the chapter 5.9 scope in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abe1c419dcdd3e2b1f23129a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d15624e2ede4cf25c8f74c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a2a056303b4e3e08c6dade",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.9.1.1: scope of chapter 5.9"
+        }
+      ],
+      "unreadSources": [
+        "Belgisch Staatsblad authentic publications of the VLAREM II provisions concerned: not archived as such; read only the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13)."
+      ],
+      "attestation": {
+        "propositionSha256": "fceeb4a0af50605cecc7a7e90b5094a7e6037c4ee8dbdbdad41081738a447552",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Operating a pig farm is not a construction activity.",
+        "blind": true
+      },
+      "notes": "Quotations verified. No duplicate ACTIVE record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.8
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW. Read the prepared bundle, the archived Codex VLAREM II texts (flemish-vlarem-ii-1995, flemish-vlarem-ii-1995-codex-2026-12-13), art. 1.1.2 JSON versions of 11 and 12 Dec 2026, annex 1 rubrics 46-56 JSON versions from 3 Nov 2026 and 26 Sep 2027, and VLAREL art. 6, 7°, a). No other review results were opened."
+}

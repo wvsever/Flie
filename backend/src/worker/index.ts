@@ -2435,6 +2435,10 @@ const OFFICE_HANDLERS = {
   'officeTick.remove': officeTicksRoutes.remove,
   'tools.list': toolsRoutes.list,
   'tools.add': toolsRoutes.add,
+  'tool.places': siteRead(
+    (c) => officeRegisters.listToolPlaces(officeDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
   'tool.update': toolsRoutes.update,
   'tool.remove': toolsRoutes.remove,
   'workerItems.list': workerItemsRoutes.list,

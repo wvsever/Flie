@@ -18,6 +18,7 @@ import { PrintButton } from './print-button';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
 import { RegisterPage } from './register-page';
 import { ToolPlaceList } from './tool-place-list';
+import { ToolPlaces } from './tool-places';
 
 const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
 
@@ -28,7 +29,7 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
  */
 @Component({
   selector: 'flie-tools',
-  imports: [RouterLink, RegisterForm, PrintButton, ToolPlaceList],
+  imports: [RouterLink, RegisterForm, PrintButton, ToolPlaceList, ToolPlaces],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
@@ -123,6 +124,7 @@ const HIRE_FIELDS = ['owner', 'hiredOn', 'hireEndsOn', 'dayCostCents'] as const;
                     }
                   </span>
                   <span class="row-meta">{{ details(tool) }}</span>
+                  <flie-tool-places [tool]="tool" [sites]="sites()" [vehicles]="vehicles()" />
                 </div>
                 <div class="row-actions">
                   <button

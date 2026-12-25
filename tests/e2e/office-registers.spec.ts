@@ -73,6 +73,8 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await expect(page.getByRole('article', { name: 'Check what is there' })).toContainText(
     'Mini digger (demo)',
   );
+  await page.getByLabel('Where Mini digger (demo) was').click();
+  await expect(page.locator('[data-tool-places]')).toContainText('no site or vehicle, entered on');
   await expectNoAxeViolations(page);
 
   await page.goto('/worker-items');

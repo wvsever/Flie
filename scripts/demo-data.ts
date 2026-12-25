@@ -1458,6 +1458,7 @@ async function schoolOrder(): Promise<void> {
   await api('admin', 'PUT', `/projects/${projectIds.school}/public-contract`, {
     version: 0,
     authority: text.town,
+    buyer: 'authority',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,
@@ -1547,6 +1548,7 @@ async function publicContract(): Promise<void> {
     version: 0,
     authority: text.town,
     reference: 'SYNTH-PUB-2026-01',
+    buyer: 'authority',
     guaranteeBasisPoints: 500,
     warrantyMonths: 12,
     processingDays: 30,
@@ -5048,7 +5050,19 @@ async function officeRegisters(vehicleId: string): Promise<number> {
     name: words.drill,
     identifier: 'SYNTH-DRILL-1',
     ownership: 'own',
+    worksiteId: siteIds.mechelen,
+    placedOn: addDays(today, -30),
+    conformity: 'unknown',
+  });
+  // It went to the van last week, so the page shows where it was (ADR 0138).
+  await api('admin', 'PUT', `/tools/${toolId}`, {
+    version: 1,
+    kind: 'tool',
+    name: words.drill,
+    identifier: 'SYNTH-DRILL-1',
+    ownership: 'own',
     vehicleId,
+    placedOn: addDays(today, -7),
     conformity: 'unknown',
   });
   const handed = { workerId: workerOf('e3'), quantity: 1, givenOn: addDays(today, -60) };

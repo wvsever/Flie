@@ -1,0 +1,563 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-95f8c3325ca45301fab66d8d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+  "startedAt": "2026-12-25T18:56:34Z",
+  "completedAt": "2026-12-25T19:10:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    }
+  ],
+  "assigned": [
+    "lk-d3f9e0a5-bf0e-40eb-b1ae-f969b8d51c10",
+    "lk-d552c45d-03d3-46d8-b531-6c0ab8d51c1c",
+    "lk-d657040b-2ecc-48ba-a19f-03ffc9e62d06",
+    "lk-d72ab8a6-af57-4589-a25f-d358a7c49b22",
+    "lk-dd581538-131f-4379-b027-87c8b8d51c1b",
+    "lk-ddf2acf3-1cd4-46cc-ac04-d058a7c49b10"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d3f9e0a5-bf0e-40eb-b1ae-f969b8d51c10",
+      "inputSha256": "84d228290455f226547d0be6e935526739267f11c06ffb99d3c531d7f1c592fd",
+      "outputSha256": "96aa4f411da32bfc8d58fc58d3756a4530070ca783f40e9f168b26226eca554d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.2.4.6.1 § 1 only says what the control procedures of subsection 5.2.4.6 must at least check; the person bound is named in § 2 (codex 2026-12-13 line 8093): \"De exploitant van een stortplaats voert in de exploitatie- en nazorgfase een controle- en toezichtprogramma uit\". The record names an undefined \"party responsible for landfill control\", which could equally be read as the supervising authority, and omits the operation and aftercare phases.",
+          "proposedCorrection": "Actor: the operator (exploitant) of a landfill under VLAREM II afdeling 5.2.4; action: carry out a control and monitoring programme in the operation and aftercare phases that at least checks the four listed points; cite § 2 (p-42fce3a18daa7cc78ba40e9f / bundle p-24c934246efdd847667575d5) as evidence for the actor and the phases.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.2.4.6.1, § 2 reads 'De exploitant van een stortplaats voert in de exploitatie- en nazorgfase een controle- en toezichtprogramma uit, als verder bepaald.' The actor is now the landfill operator within section 5.2.4 (art. 5.2.4.0.1: rubrics 2.3.6 and 2.4.4), the action covers the operation and aftercare phases and § 2 is cited as e6.",
+          "resolutionEvidence": [
+            "p-24c934246efdd847667575d5",
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-f5c36cd1fcec142f7ef44543"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 5.2.4.6.1 is shown unchanged \"(21/05/2008 - ...)\" in the Codex consolidation of 13 December 2026, so the generic version caveat can be replaced by that dated check.",
+          "proposedCorrection": "State that the article version from 21 May 2008 is still shown as current in the Codex text of 13 December 2026.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The Codex copy of 13 December 2026 lists '5.2.4.6.1. (21/05/2008 - ...)'; the timing now states that dated check and the generic version caveat was replaced.",
+          "resolutionEvidence": ["p-cd80f0ade0773ec46a574d8a", "p-68ca1dfd2e8d66f27330c037"]
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "rootCause": "MISREAD_TEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.2.4.6.1 § 1 only states what subsection 5.2.4.6 lays down (\"Deze subafdeling bepaalt de controleprocedures die minimaal moeten worden uitgevoerd om na te gaan\"); it is a purpose clause and imposes no duty by itself. The duty is in § 2 (the landfill operator carries out a control and supervision programme in the operation and aftercare phases, as further set out) and in arts. 5.2.4.6.2 ff. The record states § 1 as an obligation of an unnamed party.",
+          "proposedCorrection": "Recast as kind scope/purpose (objectives of the control procedures of subsection 5.2.4.6), or cite § 2 (p-24c934246efdd847667575d5) as the operative obligation of the exploitant van een stortplaats in the exploitation and aftercare phases.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. § 1 ('Deze subafdeling bepaalt de controleprocedures die minimaal moeten worden uitgevoerd om na te gaan') is a statement of the minimum content of the procedures; the operative duty now rests on § 2 (the landfill operator carries out the programme in the operation and aftercare phases), and a limitation says § 1 imposes no duty by itself.",
+          "resolutionEvidence": ["p-24c934246efdd847667575d5", "p-d3f9e0a5bf0e10eb91aef969"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f2] Actor \"Party responsible for landfill control\" and the title name neither the article nor the scope. Section 5.2.4 applies to establishments of rubric 2.3.6 and 2.4.4 (art. 5.2.4.0.1); § 2 names the exploitant of the landfill. Title and actor suggest a broader duty than the text.",
+          "proposedCorrection": "Name VLAREM II art. 5.2.4.6.1, the landfill operator (exploitant van een stortplaats) and the section 5.2.4 scope (rubrics 2.3.6 and 2.4.4).",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Title and actor now name art. 5.2.4.6.1, §§ 1-2, the landfill operator ('exploitant van een stortplaats') and the scope of section 5.2.4 ('De afdeling is van toepassing op de inrichtingen, vermeld in rubriek 2.3.6 en rubriek 2.4.4 van de indelingslijst', art. 5.2.4.0.1).",
+          "resolutionEvidence": [
+            "p-e8b83401d97fa00c81dfe5af",
+            "p-24c934246efdd847667575d5",
+            "p-f5c36cd1fcec142f7ef44543"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3f9e0a5bf0e10eb91aef969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24c934246efdd847667575d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b83401d97fa00c81dfe5af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5c36cd1fcec142f7ef44543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c608d367eeaccc16ad48542e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ca1dfd2e8d66f27330c037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd80f0ade0773ec46a574d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4b39dd5f777c1d214d91bc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Arts. 5.2.4.6.2 and following of VLAREM II (the control procedures): not read for this record.",
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: landfill operator, operation and aftercare phases (§ 2), section 5.2.4 scope and dated version added."
+    },
+    {
+      "propositionId": "lk-d552c45d-03d3-46d8-b531-6c0ab8d51c1c",
+      "inputSha256": "569b84ae531249a463cee432df44ddfb3a91c91a522ad011ab549e13d84dddd4",
+      "outputSha256": "e3a50eac9f940e836f166bdc97be589bcfc97b1466df8339340d86ced575727d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.9.8.3 § 3 sits in VLAREM II chapter 5.9 (animals), which art. 5.9.1.1 limits to installations of sub-rubrics 9.1 to 9.9 and the attached manure stores of sub-rubric 28.2. The record names no article or chapter and states the duty for any \"party responsible for produced animal manure\", which turns a livestock-installation condition into a blanket rule.",
+          "proposedCorrection": "Actor: the operator of an animal installation within the scope of VLAREM II chapter 5.9 (art. 5.9.1.1: sub-rubrics 9.1-9.9 and attached manure stores of sub-rubric 28.2); name art. 5.9.8.3 § 3 in the title and add the scope as a condition, citing art. 5.9.1.1.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.9.1.1 reads 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in de sub-rubrieken 9.1, ... 9.9 van de indelingslijst alsmede op de opslagplaatsen van dierlijke mest bedoeld in subrubriek 28.2 ... die zijn gehecht aan voormelde inrichtingen.' Title names art. 5.9.8.3, § 3, the actor is the operator of an installation within chapter 5.9 and the scope is a condition citing art. 5.9.1.1.",
+          "resolutionEvidence": [
+            "p-e441ea997c66d07e30e989d8",
+            "p-6a66051fed10cef1619dca2e",
+            "p-d552c45d03d3b6d875316c0a"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f1] Title \"Environmentally responsible manure disposal\" and actor \"Party responsible for produced animal manure\" state a general rule. Art. 5.9.8.3 § 3 sits in chapter 5.9 (animals), which applies only to establishments of subrubrics 9.1 to 9.9 and attached manure stores of subrubric 28.2 (art. 5.9.1.1); the duty falls on the operator of such an establishment.",
+          "proposedCorrection": "Name VLAREM II art. 5.9.8.3 § 3, the chapter 5.9 scope (subrubrics 9.1-9.9 and attached 28.2 manure stores) and the operator as actor; state that the substantive disposal rules are those of the manure decree of 22 December 2006 and its implementing acts, which were not read.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.9.1.1 reads 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in de sub-rubrieken 9.1, ... 9.9 van de indelingslijst alsmede op de opslagplaatsen van dierlijke mest bedoeld in subrubriek 28.2 ... die zijn gehecht aan voormelde inrichtingen.' Title and actor now name art. 5.9.8.3, § 3, the chapter 5.9 scope and the operator; a limitation states that the substantive disposal rules are those of the decree of 22 December 2006 and its implementing decrees, which are not archived.",
+          "resolutionEvidence": [
+            "p-e441ea997c66d07e30e989d8",
+            "p-6a66051fed10cef1619dca2e",
+            "p-d552c45d03d3b6d875316c0a"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] The rule is a reference to the decree of 22 December 2006 (protection of water against nitrate pollution from agricultural sources); its content is not archived here and the record should say the substantive conditions remain unknown.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. No archived source holds the decree of 22 December 2006 (source registry checked); limitation 0 now says its substantive conditions remain UNKNOWN.",
+          "resolutionEvidence": ["p-d552c45d03d3b6d875316c0a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d552c45d03d3b6d875316c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a66051fed10cef1619dca2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-782ce479f1ad7ea19f0ab8f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e36bb5ba682e445a3b4b41e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Decree of 22 December 2006 on the protection of water against nitrate pollution from agricultural sources and its implementing decrees: not archived.",
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 5.9.8.3, § 3 and chapter 5.9 scope added; manure decree marked as not archived."
+    },
+    {
+      "propositionId": "lk-d657040b-2ecc-48ba-a19f-03ffc9e62d06",
+      "inputSha256": "d8a14183e2c4f78373ae5d8f712b4c0bfd0dd02d777f0714f0e15fe6639dea9c",
+      "outputSha256": "9da09b0d2cebda65cf21f4e0d8ddc3c82efca5f9d0b86a8629f56611e7216fc0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The quoted sentence is in VLAREM II annex 5.17.5 (Corrosie en corrosiebescherming), section 3.4.1, a technical annex whose text mixes requirements with good-practice advice. The record does not identify the annex, the installations it governs or which article makes section 3.4.1 binding: in the Codex text of 13 December 2026 the articles that cite annex 5.17.5 (5.17.3.1.7, 5.6.1.2.4, 5.17.4.2.4) refer to it for the methods of determining soil corrosivity, while the cathodic-protection requirements themselves (-850 mV/-950 mV, attest of the soil-corrosion expert) are in art. 5.17.3.1.7. The record therefore states an obligation with unknown scope and legal force, and an undefined actor.",
+          "proposedCorrection": "Identify annex 5.17.5, section 3.4.1, and the provisions that apply it; state the actor as the operator of the underground metal storage tank fitted with cathodic protection under chapter 5.17 (or part 6), or keep scope and binding force as UNKNOWN in the limitations until the referring provision is established; link to art. 5.17.3.1.7.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The sentence stands in annex 5.17.5 ('BIJLAGE 5.17.5. Corrosie en corrosiebescherming (verv. BVR 19 januari 1999, art. 299, I: 1 mei 1999)'), under '3.4. FUNCTIONELE CONTROLE EN ONDERHOUD' / '3.4.1. Criteria'. A case-insensitive search of the Codex copy of 13 December 2026 for 'bijlage 5.17.5' finds references only in arts. 5.17.3.1.7, 5.6.1.2.4 and 5.17.4.2.4, each for the soil-corrosivity methods ('volgens de werkwijzen, vermeld in bijlage 5.17.5'); none to point 3.4.1. Title, actor and limitations now identify the annex point, say the actor is not named and depend on the applying provision, keep binding scope UNKNOWN and cite art. 5.17.3.1.7 (gas reservoirs placed after 1 January 2009; -850/-950 mV) as context.",
+          "resolutionEvidence": [
+            "p-2028f61479d1caa06b6fd320",
+            "p-a16ab65609c3a35481795600",
+            "p-d657040b2ecca8ba919f03ff",
+            "p-4bc63fdea77236223e7f850e"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] The sentence is in annex 5.17.5 (corrosion and corrosion protection), point 3.4.1 on functional control of cathodic protection of underground metal storage tanks, not under the inherited label art. 2.3.7.9.1. The record names neither the annex nor its scope: the annex is a technical code to which the operative articles refer (e.g. art. 5.17.3.1.7, 5.6.1.2.4 and 5.17.4.2.4 refer to it for soil-corrosivity methods and themselves set when cathodic protection is required). Actor \"Party responsible for cathodic protection system\" and the title do not say this concerns the operator of an underground metal tank with cathodic protection under those articles, nor whether the annex sentence is binding outside the provisions that incorporate it.",
+          "proposedCorrection": "Identify VLAREM II annex 5.17.5, point 3.4.1; limit the actor to the operator of an underground metal tank (and pipes) fitted with cathodic protection under the referring articles; record as UNKNOWN or link the operative articles that make annex 5.17.5 applicable, and state that how far the annex text binds outside those references was not established.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The sentence stands in annex 5.17.5 ('BIJLAGE 5.17.5. Corrosie en corrosiebescherming (verv. BVR 19 januari 1999, art. 299, I: 1 mei 1999)'), under '3.4. FUNCTIONELE CONTROLE EN ONDERHOUD' / '3.4.1. Criteria'. A case-insensitive search of the Codex copy of 13 December 2026 for 'bijlage 5.17.5' finds references only in arts. 5.17.3.1.7, 5.6.1.2.4 and 5.17.4.2.4, each for the soil-corrosivity methods ('volgens de werkwijzen, vermeld in bijlage 5.17.5'); none to point 3.4.1. Title, actor and limitations now identify the annex point, say the actor is not named and depend on the applying provision, keep binding scope UNKNOWN and cite art. 5.17.3.1.7 (gas reservoirs placed after 1 January 2009; -850/-950 mV) as context.",
+          "resolutionEvidence": [
+            "p-2028f61479d1caa06b6fd320",
+            "p-a16ab65609c3a35481795600",
+            "p-d657040b2ecca8ba919f03ff",
+            "p-4bc63fdea77236223e7f850e"
+          ]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus claude-w25-rev-b f2] No version date: the Codex shows annex 5.17.5 as replaced by BVR of 19 January 1999, art. 299 (in force 1 May 1999), with no start date in its header; the record should say so.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The annex header reads 'verv. BVR 19 januari 1999, art. 299, I: 1 mei 1999' and the annex text heading carries no start date ('BIJLAGE 5.17.5. (vanaf )'); limitation 0 now states both.",
+          "resolutionEvidence": ["p-2028f61479d1caa06b6fd320"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d657040b2ecca8ba919f03ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2028f61479d1caa06b6fd320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16ab65609c3a35481795600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bc63fdea77236223e7f850e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: annex 5.17.5 point 3.4.1 identified, referring provisions checked, binding scope kept UNKNOWN."
+    },
+    {
+      "propositionId": "lk-d72ab8a6-af57-4589-a25f-d358a7c49b22",
+      "inputSha256": "6fa5d68469771d6e7fce622544a5ece7779d29285a2fc624770af178fd14be84",
+      "outputSha256": "0441ad3be334616afde2fc49745ab827c62c09ce0032860a57fd5d2ca2330bcd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.5.3.3 is in VLAREM II chapter 6.5, which art. 6.5.1.1 limits to private storage installations with a heating-oil tank of less than 5,000 kg serving the heating of a building used mainly as a dwelling, and in afdeling 6.5.3 (underground tanks). The record, titled \"Fuel tank separation distances\", states no scope, so it reads as a rule for any fuel tank, including the classified (rubric 17) storage on a contractor's yard, which chapter 5.17 governs instead.",
+          "proposedCorrection": "Title and conditions: VLAREM II art. 6.5.3.3, first paragraph, for underground tanks of private heating-oil storage installations under 5,000 kg serving a mainly residential building (art. 6.5.1.1); cite art. 6.5.1.1 as context.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.5.1.1 limits chapter 6.5 to 'particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg' serving 'de verwarming van een onroerend goed dat hoofdzakelijk als woongelegenheid wordt gebruikt', and art. 6.5.3.3 is in 'Afdeling 6.5.3. Bepalingen voor opslaginstallaties met ondergrondse houders'. Title, actor and conditions now state that scope; a limitation says other fuel tanks fall outside it.",
+          "resolutionEvidence": [
+            "p-0f774482b41e248fe316019b",
+            "p-2017aed61506e6027dc736dd",
+            "p-d72ab8a6af570589a25fd358"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 6.5.7.1 (version from 1 January 2025) provides that the prohibition and distance rules of chapter 6.5 do not apply to existing tanks, i.e. tanks first filled before 1 August 1995, and that a replacement tank need not meet the distance rules either. The record omits this exception.",
+          "proposedCorrection": "Add the exception of art. 6.5.7.1: the distances do not apply to tanks first filled before 1 August 1995, nor to a new tank that replaces such a tank.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.5.7.1: 'Als bestaande houders worden beschouwd de houders die vóór 1 augustus 1995 een eerste maal zijn gevuld.' The distance rules do not apply to them, and a replacement tank must meet the chapter 'behalve voor wat betreft de verbods- en/of afstandsregels'. Added as the exception.",
+          "resolutionEvidence": ["p-ad2057b3fb29f367f1e29850"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f1] Title \"Fuel tank separation distances\" and the circular actor suggest a general rule for fuel tanks. Art. 6.5.3.3 is in chapter 6.5, which applies only to private heating-oil storage installations whose tank holds less than 5,000 kg and which serve to heat a building mainly used as a dwelling (art. 6.5.1.1), and in section 6.5.3, installations with underground tanks. Site fuel or diesel tanks of a construction company fall under other rules (e.g. chapter 5.17/rubric 17), so the record could be misapplied.",
+          "proposedCorrection": "Title and actor: VLAREM II art. 6.5.3.3, first paragraph (chapter 6.5, private heating-oil installations under 5,000 kg for dwelling heating; section 6.5.3, underground tanks): the person installing or keeping the tank places it at least 1 m from third-party plot boundaries, more than 0.75 m from unrelated underground constructions and at least 0.50 m from other tanks.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.5.1.1 limits chapter 6.5 to 'particuliere opslaginstallaties waarvan de stookolietank een inhoud heeft van minder dan 5.000 kg' serving 'de verwarming van een onroerend goed dat hoofdzakelijk als woongelegenheid wordt gebruikt', and art. 6.5.3.3 is in 'Afdeling 6.5.3. Bepalingen voor opslaginstallaties met ondergrondse houders'. Title, actor and conditions now state that scope; a limitation says other fuel tanks fall outside it. The second paragraph of art. 6.5.3.3 is marked as not stated.",
+          "resolutionEvidence": [
+            "p-0f774482b41e248fe316019b",
+            "p-2017aed61506e6027dc736dd",
+            "p-d72ab8a6af570589a25fd358",
+            "p-8c947bf759a4d40ece351b1a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2017aed61506e6027dc736dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad2057b3fb29f367f1e29850",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c947bf759a4d40ece351b1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: chapter 6.5 and section 6.5.3 scope, supervised placement and existing-tank exception (art. 6.5.7.1) added."
+    },
+    {
+      "propositionId": "lk-dd581538-131f-4379-b027-87c8b8d51c1b",
+      "inputSha256": "fb62f0341619515a6d4aff5154da6fbf44d26a3b373e7ba296c52cb88fbff6b0",
+      "outputSha256": "f9fe1d91d64d9eedc2f893ca79ebed43aa5d5db2033e5aa38c5caefbf3a76560",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.9.8.3 has no scope of its own; its scope is that of chapter 5.9 (art. 5.9.1.1: installations of sub-rubrics 9.1 to 9.9 and attached manure stores of sub-rubric 28.2).",
+          "proposedCorrection": "Actor: operator of an animal installation within the scope of chapter 5.9 (art. 5.9.1.1).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.9.1.1 reads 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in de sub-rubrieken 9.1, ... 9.9 van de indelingslijst alsmede op de opslagplaatsen van dierlijke mest bedoeld in subrubriek 28.2 ... die zijn gehecht aan voormelde inrichtingen.' The actor now names that scope.",
+          "resolutionEvidence": ["p-e441ea997c66d07e30e989d8", "p-6a66051fed10cef1619dca2e"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f1] Title \"Manure storage outside designated areas\" and actor \"Operator of facility in article 5.9.8.3 scope\" do not say what the scope is. Chapter 5.9 applies only to establishments of subrubrics 9.1 to 9.9 and attached manure stores of subrubric 28.2 (art. 5.9.1.1); \"binnen de inrichting\" refers to such an establishment.",
+          "proposedCorrection": "Name VLAREM II art. 5.9.8.3 § 1 and the chapter 5.9 scope; actor: operator of an animal-keeping establishment of subrubrics 9.1-9.9.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.9.1.1 reads 'De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in de sub-rubrieken 9.1, ... 9.9 van de indelingslijst alsmede op de opslagplaatsen van dierlijke mest bedoeld in subrubriek 28.2 ... die zijn gehecht aan voormelde inrichtingen.' Title names art. 5.9.8.3, § 1 and the chapter 5.9 scope; the actor is the operator of an installation within that chapter, and a limitation ties 'binnen de inrichting' to such an installation.",
+          "resolutionEvidence": [
+            "p-e441ea997c66d07e30e989d8",
+            "p-6a66051fed10cef1619dca2e",
+            "p-dd581538131ff379102787c8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd581538131ff379102787c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a66051fed10cef1619dca2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-782ce479f1ad7ea19f0ab8f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e36bb5ba682e445a3b4b41e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 5.9.8.3, § 1 and chapter 5.9 scope added."
+    },
+    {
+      "propositionId": "lk-ddf2acf3-1cd4-46cc-ac04-d058a7c49b10",
+      "inputSha256": "cf884d300b146ccea014c4a6e891b20e208eb027f2768edd4a411bf921fe40aa",
+      "outputSha256": "977bc3f5448104c906e5da92d35d7673065e7e2907d4f0c43dc16a6a158b375a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Afdeling 5.2.6 applies only to installations of rubric 2.3.11 (art. 5.2.6.0.1 § 1), and art. 5.2.6.0.1 § 2 disapplies, unless the waste is deposited in a category A facility, art. 5.2.6.6.1 (whole) and 5.2.6.7.1 § 4 for inert waste and waste from peat, and art. 5.2.6.6.1 §§ 3-4 for non-hazardous non-inert waste. Art. 5.2.6.4.1, 3° applies art. 5.2.6.6.1 § 3 mutatis mutandis to monitoring of backfilled excavations; the record states neither the rubric scope nor these exclusions, so it presents the monitoring duty as applying to all extractive waste.",
+          "proposedCorrection": "Add the scope (operators of rubric 2.3.11 installations) and the exclusions of art. 5.2.6.0.1 § 2 as conditions or limitations, and record as UNKNOWN whether those exclusions also limit the mutatis mutandis reference in art. 5.2.6.4.1, 3°.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.2.6.0.1, § 2 disapplies 'artikel 5.2.6.6.1' for inert and peat waste and 'artikel 5.2.6.6.1, § 3 en § 4' for non-hazardous non-inert waste, each 'tenzij deze worden gestort in een afvalvoorziening van categorie A'; art. 5.2.6.4.1 is not listed. Both reviewers agree; the exception now states these exclusions and keeps UNKNOWN whether they remove point 3° (monitoring under art. 5.2.6.6.1, § 3 mutatis mutandis), adopting no reading. Points 1° and 2° refer to paragraphs not listed in § 2 (limitation 0). The rubric 2.3.11 scope is a condition.",
+          "resolutionEvidence": [
+            "p-955c4ae9f76315cbd948e178",
+            "p-e2bda0b5ecc44a133874b14b",
+            "p-16a809f212b3d35a4fe16c72",
+            "p-ddf2acf31cd476ccdc04d058"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 5.2.6.0.1 § 2 disapplies art. 5.2.6.6.1 as a whole for inert waste and peat waste, and art. 5.2.6.6.1 §§ 3-4 for non-hazardous non-inert waste, unless deposited in a category A facility. Point 3 of art. 5.2.6.4.1 applies art. 5.2.6.6.1 § 3 mutatis mutandis; whether the § 2 exclusions also limit that monitoring duty for backfilled inert or non-hazardous non-inert extractive waste is not addressed. The record states the three measures as applying without this possible exception.",
+          "proposedCorrection": "Add the art. 5.2.6.0.1 § 2 exclusions as an exception or state as UNKNOWN whether they limit point 3 (monitoring) for inert and non-hazardous non-inert waste; refer to the company-choice procedure if a conflict of readings remains.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.2.6.0.1, § 2 disapplies 'artikel 5.2.6.6.1' for inert and peat waste and 'artikel 5.2.6.6.1, § 3 en § 4' for non-hazardous non-inert waste, each 'tenzij deze worden gestort in een afvalvoorziening van categorie A'; art. 5.2.6.4.1 is not listed. Both reviewers agree; the exception now states these exclusions and keeps UNKNOWN whether they remove point 3° (monitoring under art. 5.2.6.6.1, § 3 mutatis mutandis), adopting no reading. Points 1° and 2° refer to paragraphs not listed in § 2 (limitation 0).",
+          "resolutionEvidence": [
+            "p-955c4ae9f76315cbd948e178",
+            "p-e2bda0b5ecc44a133874b14b",
+            "p-ddf2acf31cd476ccdc04d058",
+            "p-7d34be821ce8d29350b201c6"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus claude-w25-rev-b f2] Section 5.2.6 applies only to establishments of rubric 2.3.11 (art. 5.2.6.0.1 § 1), i.e. the extractive-waste operator. Actor \"Party replacing extractive waste in excavated spaces\" and the word \"construction\" in the title could be read as covering any backfilling for building purposes, including excavated soil from construction works, which this section does not govern.",
+          "proposedCorrection": "Actor: operator of an extractive-waste establishment of rubric 2.3.11; cite VLAREM II art. 5.2.6.4.1 and state the section scope in the title.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 5.2.6.0.1, § 1: 'De bepalingen van deze afdeling zijn van toepassing op de inrichtingen, vermeld in rubriek 2.3.11 van de indelingslijst.' The actor is now the operator of a rubric 2.3.11 installation, the title cites art. 5.2.6.4.1 and the section scope, and a limitation says backfilling outside such an installation is not governed by this article.",
+          "resolutionEvidence": ["p-16a809f212b3d35a4fe16c72", "p-45d850d575a5309bdf13ea51"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddf2acf31cd476ccdc04d058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2bda0b5ecc44a133874b14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d34be821ce8d29350b201c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45d850d575a5309bdf13ea51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b4f15f6e4e91547a616f526",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Texts of VLAREM II arts. 5.2.6.5.1 and 5.2.6.7.1 applied mutatis mutandis: not read for this record.",
+        "Belgian Official Gazette (Belgisch Staatsblad) authentic texts of the cited VLAREM II provisions and their amending decrees: not read; the archived Codex consolidations were used."
+      ],
+      "notes": "LR5 improvement 2026-12-25: rubric 2.3.11 scope, operator, art. 5.2.6.0.1, § 2 exclusions with open question on point 3°, transitional rule and dated version added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10257 propositions, worktree at main bbe91f609843 with the six corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10257 records, 4640 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-e7a14d27-9cfa-4ca1-a83b-7b781ec86a40 and validate.history fr-2acf52b5-55d5-4430-ab68-e650f054a641",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 6 records at main d40f0f8dfa18, all evidence valid; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-95f8c3325ca45301fab66d8d, fence 3038 (scope improvement:lp-2ca8dbcb8095aae734e44756), routed by improvement.plan fr-ae99d3af-9ded-47eb-9d52-c0b9da569e80. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed, no split or merge. No typed edges point to the six records. lk-d552c45d and lk-dd581538 (art. 5.9.8.3, §§ 3 and 1) shared the missing chapter 5.9 scope and were both corrected; no unassigned twin cites the same passages."
+}

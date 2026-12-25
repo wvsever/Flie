@@ -96,7 +96,15 @@ const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
       }
       @if (loaded()) {
         @if (belowDecree()) {
-          <p class="notice" role="note">{{ i18n.t('publicEvents.belowDecree') }}</p>
+          <p class="notice" role="note">
+            {{
+              i18n.t(
+                contract().buyer === 'exempt'
+                  ? 'publicEvents.exemptBuyer'
+                  : 'publicEvents.belowDecree'
+              )
+            }}
+          </p>
         }
         @for (item of items(); track item.event.id) {
           <article [attr.aria-label]="item.name" data-event>
@@ -293,9 +301,7 @@ export class PublicEvents {
     ];
   });
 
-  protected readonly belowDecree = computed(
-    () => decreeApplies(this.contract().estimatedValueCents) === 'no',
-  );
+  protected readonly belowDecree = computed(() => decreeApplies(this.contract()) === 'no');
 
   protected readonly items = computed(() => {
     const zone = this.company.timeZone();

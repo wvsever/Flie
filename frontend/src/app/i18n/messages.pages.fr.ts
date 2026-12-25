@@ -1725,11 +1725,13 @@ export const pagesFr: PageMessages = {
   'tender.field.authority': 'Autorité',
   'tender.field.reference': 'Sa référence (facultatif)',
   'tender.field.procedure': 'Procédure',
+  'tender.field.specialSectors':
+    'Secteurs spéciaux (eau, énergie, transports, poste) ? Voir l’avis',
   'tender.field.closesOn': 'Dernier jour pour remettre l’offre',
   'tender.field.estimateCents': 'Valeur estimée hors TVA (€)',
   'tender.field.bindingDays': 'Jours pendant lesquels votre prix vous engage',
   'tender.field.priceCheck':
-    'Les documents appliquent-ils l’article 36 sur les questions de prix ?',
+    'Les documents appliquent-ils l’article 36 (secteurs spéciaux : 44) sur les questions de prix ?',
   'tender.field.priceQuestionOn': 'Date de la lettre qui interroge un prix',
   'tender.field.priceAnswerDays': 'Jours que cette lettre vous donne',
   'tender.field.priceAnsweredOn': 'Répondu le',
@@ -1739,7 +1741,8 @@ export const pagesFr: PageMessages = {
   'tender.field.reasonsSentOn': 'Date de la lettre avec les motifs',
   'tender.procedure.open': 'Procédure ouverte',
   'tender.procedure.restricted': 'Procédure restreinte',
-  'tender.procedure.competitive-negotiated': 'Procédure concurrentielle avec négociation',
+  'tender.procedure.competitive-negotiated':
+    'Procédure concurrentielle avec négociation (secteurs spéciaux : négociée avec appel préalable)',
   'tender.procedure.simplified-negotiated': 'Procédure négociée directe avec publication préalable',
   'tender.procedure.negotiated-without-notice': 'Procédure négociée sans publication préalable',
   'tender.procedure.unknown': 'Inconnue',
@@ -1752,11 +1755,11 @@ export const pagesFr: PageMessages = {
   'tender.date.reasons': 'Demandez les motifs au plus tard le',
   'tender.date.suspension': 'Demandez la suspension au juge au plus tard le',
   'tender.source.errors':
-    'Arrêté royal du 18 avril 2017, art. 81. Signalez une erreur dès que vous la trouvez.',
+    'Arrêté royal du 18 avril 2017, art. 81 ; secteurs spéciaux : du 18 juin 2017, art. 79. Signalez une erreur dès que vous la trouvez.',
   'tender.source.bound':
-    'Arrêté royal du 18 avril 2017, art. 58. Le délai peut s’arrêter un temps pendant l’attente avant la conclusion du marché.',
+    'Arrêté royal du 18 avril 2017, art. 58 ; secteurs spéciaux : du 18 juin 2017, art. 64. Le délai peut s’arrêter un temps pendant l’attente avant la conclusion du marché.',
   'tender.source.price':
-    'Arrêté royal du 18 avril 2017, art. 36, § 2, compté à partir de la date de la lettre. Vous devez pouvoir prouver l’envoi de votre réponse.',
+    'Arrêté royal du 18 avril 2017, art. 36, § 2 ; secteurs spéciaux : du 18 juin 2017, art. 44, § 2. Compté à partir de la date de la lettre. Vous devez pouvoir prouver l’envoi de votre réponse.',
   'tender.source.reasons':
     'Loi du 17 juin 2013, art. 29/1, § 1er, compté à partir du jour où l’autorité a envoyé sa lettre.',
   'tender.source.suspension':
@@ -1765,16 +1768,18 @@ export const pagesFr: PageMessages = {
     'Ce jour n’est pas ouvrable ; le dernier jour ouvrable avant lui est le {date}.',
   'tender.other.short': 'Dans certains cas (art. 18) le délai est de dix jours : {date}.',
   'tender.missing.procedure-unknown': 'inconnu ; choisissez la procédure.',
+  'tender.missing.sector-unknown':
+    'inconnu ; indiquez si ce marché relève des secteurs spéciaux, où le montant légal est différent.',
   'tender.missing.negotiated': 'pas de date légale pour cette procédure ; lisez les documents.',
   'tender.missing.documents':
-    'pas de date légale pour cette procédure et cette valeur, sauf si les documents appliquent l’article 36. Répondez dans les jours de la lettre.',
+    'pas de date légale pour cette procédure et cette valeur, sauf si les documents appliquent l’article 36 (secteurs spéciaux : 44). Répondez dans les jours de la lettre.',
   'tender.missing.estimate-unknown': 'inconnu ; indiquez la valeur estimée.',
   'tender.missing.award-unknown': 'inconnu ; indiquez le montant attribué.',
   'tender.missing.amounts-unknown':
     'inconnu ; les montants légaux de cette année ne sont pas dans Flie.',
   'tender.missing.low-value': 'pas de date légale, car l’estimation est inférieure à 30.000 €.',
   'tender.missing.comes-with-letter':
-    'rien à demander. Au-dessus de 140.000 €, l’autorité envoie elle-même ses motifs.',
+    'rien à demander. Au-dessus de 140.000 €, ou de 432.000 € dans les secteurs spéciaux, l’autorité envoie elle-même ses motifs.',
   'tender.missing.no-reasons': 'le délai commence quand l’autorité a donné ses motifs.',
   'tender.contest':
     'Voulez-vous contester la décision ? Appelez un avocat maintenant. Les délais sont courts et Flie ne connaît pas votre dossier.',
@@ -1789,10 +1794,14 @@ export const pagesFr: PageMessages = {
   'tender.before.debtsLink': 'Ouvrir les contrôles des dettes',
   'tender.before.ownDebts':
     'Votre propre entreprise : vérifiez qu’aucune dette de plus de 3 000 € n’est ouverte pour la sécurité sociale, ni pour les impôts, sauf délai de paiement strictement respecté. L’autorité le consulte elle-même ; après son avis, vous avez une seule fois cinq jours ouvrables pour régulariser (loi du 17 juin 2016, art. 68 ; arrêté royal du 18 avril 2017, art. 62 et 63).',
+  'tender.before.special':
+    'Secteurs spéciaux : un pouvoir public doit vous écarter pour de telles dettes ; un autre acheteur le peut, si ses documents le prévoient. Une entreprise privée avec des droits spéciaux ou exclusifs ne relève pas de l’article sur l’agréation (arrêté royal du 18 juin 2017, art. 71, § 5).',
   'tender.before.safety':
     'Plan de sécurité et de santé : regardez si les documents demandent des pièces avec votre prix.',
   'tender.counting':
     'Le jour de la lettre ne compte pas. Un dernier jour qui tombe un samedi, un dimanche ou un jour férié passe au jour ouvrable suivant ; un jour compté à rebours ne bouge pas. Aucun spécialiste n’a vérifié ces dates.',
+  'tender.special.buyer':
+    'Secteurs spéciaux : ces dates valent si l’acheteur est un pouvoir public, ou une entreprise publique qui achète pour son service public. Pour une entreprise privée avec des droits spéciaux ou exclusifs, les autres marchés d’une entreprise publique et la production d’électricité, la loi ne les impose qu’à partir de 5.404.000 €. En dessous, suivez les documents.',
   'tender.letters': 'Lettres à imprimer',
   'tender.letter.errors': 'Erreurs dans les documents du marché',
   'tender.letter.price': 'Justification des prix',
@@ -1805,8 +1814,12 @@ export const pagesFr: PageMessages = {
   'tender.letter.sign': 'Nom et signature :',
   'tender.opening.errors':
     'Dans les documents du marché dont les offres sont attendues pour le {date}, nous avons trouvé les erreurs ou omissions ci-dessous. Elles rendent impossible le calcul d’un prix ou la comparaison des offres (arrêté royal du 18 avril 2017, art. 81).',
+  'tender.opening.errors.special':
+    'Dans les documents du marché dont les offres sont attendues pour le {date}, nous avons trouvé les erreurs ou omissions ci-dessous. Elles rendent impossible le calcul d’un prix ou la comparaison des offres (arrêté royal du 18 juin 2017, art. 79).',
   'tender.opening.price':
     'Par votre lettre du {date}, vous nous avez interrogés sur nos prix. Voici notre justification (arrêté royal du 18 avril 2017, art. 36, § 2).',
+  'tender.opening.price.special':
+    'Par votre lettre du {date}, vous nous avez interrogés sur nos prix. Voici notre justification (arrêté royal du 18 juin 2017, art. 44, § 2).',
   'tender.opening.reasons':
     'Par votre lettre du {date}, vous nous avez dit que notre offre n’était pas choisie. Nous vous demandons la décision motivée ou, si notre offre a été écartée, les motifs de cette décision (loi du 17 juin 2013, art. 29/1, § 1er). La loi vous donne quinze jours à partir de la réception de cette demande.',
   'tender.price.choose': 'Postes sur lesquels l’autorité pose des questions',
@@ -2161,6 +2174,8 @@ export const pagesFr: PageMessages = {
   'publicEvents.intro':
     'Notez ce qui coûte du temps ou de l’argent, ou ce que l’autorité vous reproche. Flie indique jusqu’à quand le signaler et prépare la lettre. Vous la vérifiez et l’envoyez vous-même. Ne nommez personne.',
   'publicEvents.none': 'Rien de noté.',
+  'publicEvents.exemptBuyer':
+    'Pour cet acheteur, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office (art. 6, § 1er, 7°) : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.belowDecree':
     'La valeur estimée est inférieure à 30 000 €. L’arrêté royal du 14 janvier 2013 ne s’applique alors pas d’office : les délais ci-dessous ne valent que si vos documents du marché le prévoient.',
   'publicEvents.add': 'Noter un événement',
@@ -2345,6 +2360,21 @@ export const pagesFr: PageMessages = {
     'L’autorité vérifie la déclaration de créance au plus tard le {day} ; ensuite commencent ses 60 jours de paiement.',
   'publicContract.badCheck':
     'Un délai de vérification distinct n’est possible qu’avec un délai de paiement de 60 jours.',
+  'publicContract.field.buyer': 'Type d’acheteur',
+  'publicContract.buyer.unknown': 'Non enregistré',
+  'publicContract.buyer.authority': 'Autorité publique, comme une commune ou l’État',
+  'publicContract.buyer.undertaking':
+    'Entreprise publique dans l’eau, l’énergie, les transports ou les services postaux',
+  'publicContract.buyer.exempt':
+    'Entreprise avec des droits spéciaux ou exclusifs dans ces secteurs, ou entreprise publique hors de son service public',
+  'publicContract.buyerMissing':
+    'Choisissez le type d’acheteur : pour certains acheteurs de l’eau, de l’énergie, des transports et des services postaux, une partie de l’arrêté royal du 14 janvier 2013 ne s’applique pas (art. 6).',
+  'publicContract.undertaking':
+    'Pour une entreprise publique dans l’eau, l’énergie, les transports ou les services postaux, les règles de l’arrêté royal du 14 janvier 2013 sur les créances, le paiement et les intérêts ne s’appliquent pas (art. 6, § 4). Les jours de paiement ci-dessous ne comptent que si vos documents du marché les prévoient. Sans accord, le paiement est dû dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.exemptBuyer':
+    'Pour cet acheteur, l’arrêté royal du 14 janvier 2013 ne s’applique pas d’office, sauf quelques règles sur les modifications, les sous-traitants et la résiliation du marché (art. 6, § 1er, 7°, et § 2). Les délais ci-dessous ne comptent que si vos documents du marché les prévoient. Sans accord, le paiement est dû dans les 30 jours de la réception de la facture ; ensuite, des intérêts et 40 € sont dus (loi du 2 août 2002, art. 4 à 6).',
+  'publicContract.siteUndertaking':
+    'Pour cet acheteur, les jours de paiement ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
   'publicContract.siteNoDecree':
     'L’arrêté royal du 14 janvier 2013 ne s’applique pas d’office à ce marché. Les délais ici ne comptent que si les documents du marché les prévoient ; demandez au bureau.',
   'publicContract.postBy':
@@ -10906,6 +10936,12 @@ export const pagesFr: PageMessages = {
   'tools.inspectionPassed': 'Jour de contrôle passé',
   'tools.inspectionSoon': 'Contrôle proche',
   'tools.siteClosed': 'Encore sur un chantier clôturé',
+  'tools.places': 'Où il était',
+  'tools.places.one': 'Où était {name}',
+  'tools.places.since': '{place}, depuis le {date}',
+  'tools.places.recorded': '{place}, saisi le {date}',
+  'tools.places.hint':
+    'Le plus récent d’abord, 50 lieux au plus. La liste montre les chantiers et véhicules saisis par le bureau, jamais qui l’a déplacé.',
   'tools.check.title': 'Vérifier ce qui s’y trouve',
   'tools.check.hint':
     'Une liste par chantier ou véhicule à imprimer et à cocher sur place. Corrigez ensuite le registre ; ce que vous cochez sur papier ne change rien dans Flie.',
@@ -11994,6 +12030,7 @@ export const pagesFr: PageMessages = {
   'publicAdvance.answer.due': 'La loi impose une avance.',
   'publicAdvance.answer.documents': 'Seulement si les documents du marché le prévoient.',
   'publicAdvance.answer.missing': 'Pas encore connu : une donnée manque.',
+  'publicAdvance.answer.higher': 'L’autorité vous a accordé une avance plus élevée.',
   'publicAdvance.notDue.authority':
     'L’obligation vaut pour l’État, les régions, les communautés et les autorités locales, et pour les organismes qu’ils financent principalement et contrôlent (art. 12/1).',
   'publicAdvance.notDue.kind':
@@ -12018,7 +12055,8 @@ export const pagesFr: PageMessages = {
   'publicAdvance.amountWithVat': 'Avec {rate} de TVA : {percentage} de {reference} font {amount}.',
   'publicAdvance.reverse':
     'La loi compte toutes les taxes. On ne sait pas comment cela s’applique quand l’autorité déclare elle-même la TVA ; demandez-le-lui.',
-  'publicAdvance.capped': 'Plafonné à 225 000 € (art. 12/1).',
+  'publicAdvance.capped':
+    'Plafonné à 225 000 € (art. 12/1), sauf si l’autorité accorde une avance plus élevée pour de grands investissements.',
   'publicAdvance.noAmount':
     '{percentage} s’applique. Remplissez la valeur et la durée pour voir le montant.',
   'publicAdvance.documentsNone': 'Aucun pourcentage des documents n’est rempli.',
@@ -12047,7 +12085,8 @@ export const pagesFr: PageMessages = {
   'publicAdvance.durationHint':
     'Une décimale est permise, comme 1,5. Sans les tranches conditionnelles ni les reconductions.',
   'publicAdvance.documents': 'Pourcentage dans les documents (facultatif)',
-  'publicAdvance.documentsHint': 'Au maximum 20 %. Laissez vide si les documents n’en citent pas.',
+  'publicAdvance.documentsHint':
+    'Au maximum 20 %. Laissez vide si les documents n’en citent pas ; une avance plus élevée s’indique plus bas.',
   'publicAdvance.vat': 'TVA sur le marché',
   'publicAdvance.vat.21': '21 %',
   'publicAdvance.vat.12': '12 %',
@@ -12056,6 +12095,19 @@ export const pagesFr: PageMessages = {
   'publicAdvance.vat.reverse': 'Autoliquidation par l’autorité',
   'publicAdvance.excluded': 'Financement, leasing, location, assurance ou abonnement ?',
   'publicAdvance.ownSetOff': 'Les documents fixent-ils eux-mêmes la récupération de l’avance ?',
+  'publicAdvance.higher':
+    'L’autorité a-t-elle accordé une avance plus élevée pour de grands investissements ?',
+  'publicAdvance.higherHint':
+    'Seulement pour des investissements préalables très importants, destinés uniquement à ce marché (art. 12/4, § 2). L’autorité peut l’accorder mais n’y est pas tenue. Consultez les documents du marché, ou demandez-le avant de remettre votre prix.',
+  'publicAdvance.higherRate': 'Pourcentage de l’avance plus élevée (facultatif)',
+  'publicAdvance.higherRateHint': 'Du montant initial du marché, au maximum 50 %.',
+  'publicAdvance.higher.law':
+    'Elle sert à des investissements préalables très importants, uniquement pour ce marché. La taille de votre entreprise et la durée ne jouent aucun rôle (art. 12/4, § 2, 4°).',
+  'publicAdvance.higher.granted': '{percentage} du montant initial du marché, hors TVA : {amount}.',
+  'publicAdvance.higher.limit':
+    'Au maximum la moitié de ce montant : {amount}. Le plafond de 225 000 € ne s’applique pas. Nous lisons la loi comme un montant hors TVA ; demandez à l’autorité de le confirmer.',
+  'publicAdvance.higher.noValue':
+    'Au maximum la moitié du montant initial du marché. Indiquez la valeur du marché pour voir le montant.',
   'publicAdvance.no': 'Non',
   'publicAdvance.yes': 'Oui',
   'publicAdvance.askedOn': 'Demandée le',
@@ -12063,7 +12115,7 @@ export const pagesFr: PageMessages = {
   'publicAdvance.receivedOn': 'Reçue le',
   'publicAdvance.received': 'Montant reçu (€)',
   'publicAdvance.badValue':
-    'Vérifiez la durée (une décimale au plus), le pourcentage (20 au plus) et le montant.',
+    'Vérifiez la durée (une décimale au plus), les pourcentages (20 au plus, ou 50 pour une avance plus élevée) et le montant.',
   'publicAdvance.confirmRemove': 'Supprimer les données sur cette avance ?',
   'publicAdvance.setOff': 'Quand elle est récupérée',
   'publicAdvance.setOff.hint':
@@ -12079,6 +12131,8 @@ export const pagesFr: PageMessages = {
     'Pour la déclaration de créance {label}, attendez environ {left} au lieu de {amount}, hors TVA : {taken} de l’avance est récupéré.',
   'publicAdvance.setOff.own':
     'Les documents du marché fixent leur propre rythme. Consultez-les avant de réclamer un paiement plus bas.',
+  'publicAdvance.setOff.higher':
+    'Les étapes habituelles à 30 % et 60 % ne sont pas écrites pour une avance plus élevée. Les conditions de l’autorité disent quand elle est récupérée ; si elles se taisent, demandez-le par écrit avant de planifier votre trésorerie.',
   'publicAdvance.setOff.noValue':
     'Remplissez la valeur dans l’étendue du projet pour voir les montants.',
   'publicAdvance.letter': 'La demande',

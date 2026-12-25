@@ -45,11 +45,21 @@
       "versionStart": "2022-11-26",
       "versionEnd": "",
       "quote": "De grondwaterwinning, tenzij deze enkel wordt geëxploiteerd via een hand-, voet- of neuspomp, wordt uitgerust met een meetinrichting, die geplaatst wordt voor het eerste aftappunt van het gewonnen grondwater."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+      "versionId": "",
+      "versionStart": "2024-10-06",
+      "versionEnd": "",
+      "quote": "In afwijking van artikel 5.53.3.1 geldt de opgelegde verplichting om te voorzien in een meetinrichting, niet voor draineringen als vermeld in subrubriek 53.3 van de indelingslijst."
     }
   ],
   "actor": {
     "text": "Operator of a groundwater extraction classified under rubric 53 that must be fitted with a measuring device (art. 5.53.3.1).",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "evidenceIds": ["e2", "e3", "e4", "e5"]
   },
   "action": {
     "text": "Ensures that every meter measures and totalises the volume of water flowing through, that the total volume can easily be read at the place of measurement, and that the meter is placed and connected so that all water flowing through is measured, in particular where the measurement needs electricity.",
@@ -57,14 +67,18 @@
   },
   "conditions": [
     {
-      "text": "Applies to installations of rubric 53 of the classification list (chapter 5.53, art. 5.53.1.1 § 1) that must have a measuring device under art. 5.53.3.1: every groundwater extraction except one operated only by a hand, foot or nose pump.",
-      "evidenceIds": ["e3", "e4"]
+      "text": "Applies to installations of rubric 53 of the classification list (chapter 5.53, art. 5.53.1.1 § 1) that must have a measuring device under art. 5.53.3.1: a groundwater extraction, unless it is operated only by a hand, foot or nose pump; by derogation from art. 5.53.3.1, drainages of subrubric 53.3 need no measuring device (art. 5.53.6.1/2.3).",
+      "evidenceIds": ["e3", "e4", "e5"]
     }
   ],
   "exceptions": [
     {
       "text": "No measuring device is required for a groundwater extraction operated only by a hand, foot or nose pump (art. 5.53.3.1).",
       "evidenceIds": ["e4"]
+    },
+    {
+      "text": "By derogation from art. 5.53.3.1, the obligation to provide a measuring device does not apply to drainages of subrubric 53.3 of the classification list (art. 5.53.6.1/2.3, version from 6 October 2024; that exemption is stated on its own in lk-440f909f-6cb9-4470-8f39-052bc6265508).",
+      "evidenceIds": ["e5"]
     }
   ],
   "timing": [
@@ -75,9 +89,10 @@
   ],
   "quantities": [],
   "limitations": [
-    "Read in the archived Codex plain-text VLAREM II (flemish-vlarem-ii-1995): arts. 5.53.3.2 and 5.53.3.3 in their versions from 6 October 2024 and arts. 5.53.1.1 and 5.53.3.1 in their versions from 26 November 2022, all without end date; the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 lists the same open-ended versions. The authentic Belgian Official Gazette text and permit conditions were not checked. Special rules for particular subrubrics (for example art. 5.53.6.2.4 on extractions pumping in several directions) are not stated.",
+    "Read in the archived Codex plain-text VLAREM II (flemish-vlarem-ii-1995): arts. 5.53.3.2 and 5.53.3.3 in their versions from 6 October 2024 and arts. 5.53.1.1 and 5.53.3.1 in their versions from 26 November 2022 and art. 5.53.6.1/2.3 in its version from 6 October 2024, all without end date; the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 lists the same open-ended versions. The authentic Belgian Official Gazette text and permit conditions were not checked. Special rules for particular subrubrics (for example art. 5.53.6.2.4 on extractions pumping in several directions) are not stated.",
     "The last sentence of § 2 allows the supervising officials to seal the possibility of switching off, resetting or otherwise changing the indicated volume; it is a power of those officials and is not stated as a duty of the operator. Paragraph 2 contains no 'unless the permit states otherwise' clause of its own. The other paragraphs of art. 5.53.3.3 (technical file, safe reading, recalibration, removal and replacement, sealing, register) are not stated. The permitted meter types (art. 5.53.3.2 § 1) are in lk-0c201edd-7150-4234-b63b-2f3b0cd9bb7d.",
     "LR5 improvement 2026-12-25: split from the compound record lk-5330707d-f3f9-4867-adaf-19901f1f3faf; this record states art. 5.53.3.3 § 2 (measurement, totalisation and on-site reading). Quotations re-checked against the archived text.",
+    "LR5 improvement 2026-12-25: added the art. 5.53.6.1/2.3 exemption of subrubric 53.3 drainages from the art. 5.53.3.1 measuring device to the scope condition and the exceptions.",
     "Research proposition, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "relationships": [

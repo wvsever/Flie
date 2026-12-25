@@ -1,0 +1,926 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6db0f1dc74321e2422bd03c0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+  "startedAt": "2026-12-25T18:06:10Z",
+  "completedAt": "2026-12-25T18:11:42Z",
+  "assigned": [
+    "lk-050d8ead-6b38-4bad-b54c-e650ac2e9efd",
+    "lk-08aff406-6eec-4f1f-bf5c-979358ea661a",
+    "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "lk-4c9a7bb6-6600-41a1-b2a4-cfea8322e376",
+    "lk-8a705f70-1398-421c-ada9-9292e6d58b94",
+    "lk-923916d3-1c1d-45a3-8efd-84206f066fb6",
+    "lk-a20daeca-8965-4eaf-9400-b242c1aea9a9",
+    "lk-a900ae0d-4d91-4278-9e7c-d9091ceb5cd1",
+    "lk-b1a79bf0-c812-4947-a35a-66dd0c16a242",
+    "lk-b3170017-b064-48d7-94f1-e17330faafda",
+    "lk-ce1a3fe0-ac98-414a-abb3-9a49f2d7da90",
+    "lk-f5f2c746-fa6a-48d0-97b0-02ea5da6f597"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-050d8ead-6b38-4bad-b54c-e650ac2e9efd",
+      "inputSha256": "ef0104bf0652f1eb26db8e48746f685831b0650af44445bb87b868683bc402e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The end date 24 August 2024 rests only on the Justel amendment note; the decree of 7 June 2024 is not archived, so whether it contains a transitional rule for permit-exempt acts started before 24 August 2024 and still under way is not known. The limitation discloses that the decree is not archived, but the applicationUntil note could say that any transitional rule of that decree stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add to the applicationUntil note: transitional or commencement rules of BVR 2024-06-07/26 are not archived and stay unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dc82e955b7e7db11736821e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8faf2910091eda98ca68b45c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b787a53633803d64dc26bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-965aafa027f24637f6687283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c05ab76186f3e24bedc530ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "c5d9f7e8c962fd8170e41a0d054f583923cef1f6deaf07ae46ce6d61f7d07fe5"
+      },
+      "unreadSources": [
+        "BVR 2024-06-07/26 (Flemish government decree of 7 June 2024 amending the exemption decree): not archived; its replacement dates and any transitional or commencement article were read only as Justel amendment notes."
+      ],
+      "attestation": {
+        "propositionSha256": "ef0104bf0652f1eb26db8e48746f685831b0650af44445bb87b868683bc402e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors lay driveways, garden constructions and outbuildings in Flanders and must know whether such past works were permit-exempt.",
+        "blind": true
+      },
+      "notes": "Read in full the archived Codex consolidation of the rainwater regulation (arts. 13 to 23 and the explanatory report) and the archived Justel exemption decree (chapters 1 to 5 with amendment notes); quotations, chapter headings, arts. 21-22 and the Justel notes match. Art. 14 replaced art. 3.1, 8° as quoted; Justel note (5) gives BVR 2024-06-07/26 art. 5 from 24 August 2024. No other ACTIVE record states this historical wording."
+    },
+    {
+      "propositionId": "lk-08aff406-6eec-4f1f-bf5c-979358ea661a",
+      "inputSha256": "3b3ebafe83a833d39797f6613bd63a7ea7829153911576bd6b6f1605d5d96b42",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The end date 24 August 2024 rests only on the Justel amendment note; the decree of 7 June 2024 is not archived, so whether it contains a transitional rule for permit-exempt acts started before 24 August 2024 and still under way is not known. The limitation discloses that the decree is not archived, but the applicationUntil note could say that any transitional rule of that decree stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add to the applicationUntil note: transitional or commencement rules of BVR 2024-06-07/26 are not archived and stay unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc82e955b7e7db11736821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8faf2910091eda98ca68b45c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ff8501bdb14c9dfb95692c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c8550c557307ad162ee341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f44c126d958a083e01f80bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "c5d9f7e8c962fd8170e41a0d054f583923cef1f6deaf07ae46ce6d61f7d07fe5"
+      },
+      "unreadSources": [
+        "BVR 2024-06-07/26 (Flemish government decree of 7 June 2024 amending the exemption decree): not archived; its replacement dates and any transitional or commencement article were read only as Justel amendment notes."
+      ],
+      "attestation": {
+        "propositionSha256": "3b3ebafe83a833d39797f6613bd63a7ea7829153911576bd6b6f1605d5d96b42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors lay driveways, garden constructions and outbuildings in Flanders and must know whether such past works were permit-exempt.",
+        "blind": true
+      },
+      "notes": "Read in full the archived Codex consolidation of the rainwater regulation (arts. 13 to 23 and the explanatory report) and the archived Justel exemption decree (chapters 1 to 5 with amendment notes); quotations, chapter headings, arts. 21-22 and the Justel notes match. Art. 13, 2°, replaced art. 2.1, 9° as quoted; Justel note (6) gives BVR 2024-06-07/26 art. 3 from 24 August 2024. lk-47bf749a holds the current wording, not a duplicate."
+    },
+    {
+      "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+      "inputSha256": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "This ACTIVE record joins three separate exemptions (art. 4.1 constructions, art. 4.2 pavements, art. 4.3 buildings, each read with art. 4.4) and its own limitation states that the same rules are stated in the ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), which also carry the seaport values. It is a compound true duplicate of those records. The substance matches the archived Justel text of arts. 4.1 to 4.4 (current versions from 1 March 2026 and, for art. 4.4, 24 August 2024).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "proposedCorrection": "Merge into and keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb; mark this record SUPERSEDED or SPLIT with those successors, keeping its text as history.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c05ab76186f3e24bedc530ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236bb62c07b42eac8ea5d508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d9f5c361efa5e4b5b131b6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d51ed3810aca06b209473a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e586142a503bf3c9bab36661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-999d1597d3f5001aec0d828a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8480e827bb4a07e1d8e9a372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea61b9b53b4a54371e22903",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor yard or workshop in an industrial area may place constructions, paving or small buildings without a permit under these articles.",
+        "blind": false
+      },
+      "notes": "Record text contains an LR5 improvement note describing earlier corrections, so not blind. Read the archived Justel arts. 4.1 to 4.4 with notes and the Codex version list; quantities, setbacks and conditions are correct, but the record duplicates three ACTIVE atomic records."
+    },
+    {
+      "propositionId": "lk-4c9a7bb6-6600-41a1-b2a4-cfea8322e376",
+      "inputSha256": "4fbda5705def70a5848f970872aa957558e3ea1494dcf422ed958ffcebfaf9fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The end date 24 August 2024 rests only on the Justel amendment note; the decree of 7 June 2024 is not archived, so whether it contains a transitional rule for permit-exempt acts started before 24 August 2024 and still under way is not known. The limitation discloses that the decree is not archived, but the applicationUntil note could say that any transitional rule of that decree stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add to the applicationUntil note: transitional or commencement rules of BVR 2024-06-07/26 are not archived and stay unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b787a53633803d64dc26bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed6c05103523fcca6b93f65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-857b0d04ecf6d4978f69fcaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ea61b9b53b4a54371e22903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9395120f0315534306b1017",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6594a863b1e57cb3f7822bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efbc60f7dbbe2ee54ad7eb1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "c5d9f7e8c962fd8170e41a0d054f583923cef1f6deaf07ae46ce6d61f7d07fe5"
+      },
+      "unreadSources": [
+        "BVR 2024-06-07/26 (Flemish government decree of 7 June 2024 amending the exemption decree): not archived; its replacement dates and any transitional or commencement article were read only as Justel amendment notes."
+      ],
+      "attestation": {
+        "propositionSha256": "4fbda5705def70a5848f970872aa957558e3ea1494dcf422ed958ffcebfaf9fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors build accesses and driveways to agricultural business buildings in Flanders and must know whether such past works were permit-exempt.",
+        "blind": true
+      },
+      "notes": "Read in full the archived Codex consolidation of the rainwater regulation (arts. 13 to 23 and the explanatory report) and the archived Justel exemption decree (chapters 1 to 5 with amendment notes); quotations, chapter headings, arts. 21-22 and the Justel notes match. Art. 16 replaced art. 5.2, 3° as quoted; Justel note (7) gives BVR 2024-06-07/26 art. 10 from 24 August 2024."
+    },
+    {
+      "propositionId": "lk-8a705f70-1398-421c-ada9-9292e6d58b94",
+      "inputSha256": "34bdad1b8fb6c60774f78658a4cd689f117e4433ed898c3dbfd1564f031bbbf6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5f2060e7ac81a3ca9b12ce35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0974d73ba79a90f7f55ed581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-086a1962ebaf67669092cecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cba86a900beab8310240b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7154da6bcfd9ef254918fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-995d07fe8c498d9efe13207e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-a20daeca-8965-4eaf-9400-b242c1aea9a9": "f079c70e01f15eb041a20700eec1b5842b5d6d29bdfa3a1e77f5efd650f013a5",
+        "lk-a900ae0d-4d91-4278-9e7c-d9091ceb5cd1": "45007d6553d018321a1386306fe5935241b552dc21ca5e53152538ad5755f508"
+      },
+      "unreadSources": [
+        "Flemish government decree of 2 April 2004 introducing the integrated annual environmental report: not archived; reporting date unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "34bdad1b8fb6c60774f78658a4cd689f117e4433ed898c3dbfd1564f031bbbf6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company producing business waste in Flanders keeps the waste register and may be selected by OVAM to report.",
+        "blind": true
+      },
+      "notes": "Read the archived Codex open-data VLAREMA JSON for chapter 7 (all current and future article versions); no future version or end date exists for arts. 7.2.1.1, 7.2.3.1, 7.3.1.1, 7.3.1.2 or 7.3.1.3, and the archived 2024 and 2026 amending decrees do not amend them. Art. 7.3.1.2 §§ 1 first paragraph and 2 and art. 7.3.1.3 first paragraph quoted correctly; the integrated annual environmental report route is optional (kan verlopen) and its date is correctly left unknown."
+    },
+    {
+      "propositionId": "lk-923916d3-1c1d-45a3-8efd-84206f066fb6",
+      "inputSha256": "01929468f44e09dbb84a1436d25e8399a6f80dc290526defa557d97cc46671d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The end date 24 August 2024 rests only on the Justel amendment note; the decree of 7 June 2024 is not archived, so whether it contains a transitional rule for permit-exempt acts started before 24 August 2024 and still under way is not known. The limitation discloses that the decree is not archived, but the applicationUntil note could say that any transitional rule of that decree stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add to the applicationUntil note: transitional or commencement rules of BVR 2024-06-07/26 are not archived and stay unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc82e955b7e7db11736821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8faf2910091eda98ca68b45c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ff8501bdb14c9dfb95692c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c8550c557307ad162ee341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f44c126d958a083e01f80bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "c5d9f7e8c962fd8170e41a0d054f583923cef1f6deaf07ae46ce6d61f7d07fe5"
+      },
+      "unreadSources": [
+        "BVR 2024-06-07/26 (Flemish government decree of 7 June 2024 amending the exemption decree): not archived; its replacement dates and any transitional or commencement article were read only as Justel amendment notes."
+      ],
+      "attestation": {
+        "propositionSha256": "01929468f44e09dbb84a1436d25e8399a6f80dc290526defa557d97cc46671d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors lay driveways, garden constructions and outbuildings in Flanders and must know whether such past works were permit-exempt.",
+        "blind": true
+      },
+      "notes": "Read in full the archived Codex consolidation of the rainwater regulation (arts. 13 to 23 and the explanatory report) and the archived Justel exemption decree (chapters 1 to 5 with amendment notes); quotations, chapter headings, arts. 21-22 and the Justel notes match. Art. 13, 3°, added the sentence to art. 2.1, 11° as quoted; Justel shows it bracketed [5 ...[6 ...]6]5. lk-6de3eaea holds the current wording."
+    },
+    {
+      "propositionId": "lk-a20daeca-8965-4eaf-9400-b242c1aea9a9",
+      "inputSha256": "f079c70e01f15eb041a20700eec1b5842b5d6d29bdfa3a1e77f5efd650f013a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-58e91ad5c575d1fc24e59769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bcebd656296a752d99ffe6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf6ceb645f934537805c78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3210c81cd6a015be411c7422",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f2263cf8b0863d7091434ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-887ef9ee5f3af76f8174bb5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f079c70e01f15eb041a20700eec1b5842b5d6d29bdfa3a1e77f5efd650f013a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company producing business waste in Flanders keeps the waste register and may be selected by OVAM to report.",
+        "blind": true
+      },
+      "notes": "Read the archived Codex open-data VLAREMA JSON for chapter 7 (all current and future article versions); no future version or end date exists for arts. 7.2.1.1, 7.2.3.1, 7.3.1.1, 7.3.1.2 or 7.3.1.3, and the archived 2024 and 2026 amending decrees do not amend them. Quotations of art. 7.2.1.1 (version from 1 April 2024) and art. 7.2.3.1 match; the processor register duty is correctly left out."
+    },
+    {
+      "propositionId": "lk-a900ae0d-4d91-4278-9e7c-d9091ceb5cd1",
+      "inputSha256": "45007d6553d018321a1386306fe5935241b552dc21ca5e53152538ad5755f508",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f2263cf8b0863d7091434ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-887ef9ee5f3af76f8174bb5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ce9bb5596f7135d25bb54a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "45007d6553d018321a1386306fe5935241b552dc21ca5e53152538ad5755f508",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company producing business waste in Flanders keeps the waste register and may be selected by OVAM to report.",
+        "blind": true
+      },
+      "notes": "Read the archived Codex open-data VLAREMA JSON for chapter 7 (all current and future article versions); no future version or end date exists for arts. 7.2.1.1, 7.2.3.1, 7.3.1.1, 7.3.1.2 or 7.3.1.3, and the archived 2024 and 2026 amending decrees do not amend them. Art. 7.3.1.1 (version from 1 June 2012) quoted correctly; the duty lies on OVAM."
+    },
+    {
+      "propositionId": "lk-b1a79bf0-c812-4947-a35a-66dd0c16a242",
+      "inputSha256": "792bd48953ff8909eb715697c07ea4cf329fd23b71953fe83efdfbf59d132728",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The end date 24 August 2024 rests only on the Justel amendment note; the decree of 7 June 2024 is not archived, so whether it contains a transitional rule for permit-exempt acts started before 24 August 2024 and still under way is not known. The limitation discloses that the decree is not archived, but the applicationUntil note could say that any transitional rule of that decree stays unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add to the applicationUntil note: transitional or commencement rules of BVR 2024-06-07/26 are not archived and stay unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc82e955b7e7db11736821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8faf2910091eda98ca68b45c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75ff8501bdb14c9dfb95692c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c8550c557307ad162ee341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f44c126d958a083e01f80bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "c5d9f7e8c962fd8170e41a0d054f583923cef1f6deaf07ae46ce6d61f7d07fe5"
+      },
+      "unreadSources": [
+        "BVR 2024-06-07/26 (Flemish government decree of 7 June 2024 amending the exemption decree): not archived; its replacement dates and any transitional or commencement article were read only as Justel amendment notes."
+      ],
+      "attestation": {
+        "propositionSha256": "792bd48953ff8909eb715697c07ea4cf329fd23b71953fe83efdfbf59d132728",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors lay driveways, garden constructions and outbuildings in Flanders and must know whether such past works were permit-exempt.",
+        "blind": true
+      },
+      "notes": "Read in full the archived Codex consolidation of the rainwater regulation (arts. 13 to 23 and the explanatory report) and the archived Justel exemption decree (chapters 1 to 5 with amendment notes); quotations, chapter headings, arts. 21-22 and the Justel notes match. Art. 13, 1°, added the phrase to art. 2.1, 8° as quoted; Justel shows it bracketed [5 ...[6 ...]6]5. lk-066c797f holds the current wording."
+    },
+    {
+      "propositionId": "lk-b3170017-b064-48d7-94f1-e17330faafda",
+      "inputSha256": "574ed0ba20587e9cf8af003ac92d65f3391aed7d7538d6835aefa4af18d41293",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation and applicationUntil note point to lk-44311a43-16ed-4519-bd6e-ccdd6460d09f and lk-fb7f3634-2929-4dc1-a733-20ca35877d34 for the current wording; both are now SPLIT records, so the pointers lead to history rather than to the ACTIVE atomic records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point to the ACTIVE successors (for example lk-066c797f, lk-47bf749a, lk-6de3eaea for art. 2.1, 8°, 9° and 11°) or say the named records were split.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b10f6680b331fa6ea4ad361",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dc82e955b7e7db11736821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8faf2910091eda98ca68b45c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b787a53633803d64dc26bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed6c05103523fcca6b93f65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-857b0d04ecf6d4978f69fcaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-965aafa027f24637f6687283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c05ab76186f3e24bedc530ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ea61b9b53b4a54371e22903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9395120f0315534306b1017",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6594a863b1e57cb3f7822bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efbc60f7dbbe2ee54ad7eb1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "BVR 2024-06-07/26 (Flemish government decree of 7 June 2024 amending the exemption decree): not archived; its replacement dates and any transitional or commencement article were read only as Justel amendment notes."
+      ],
+      "attestation": {
+        "propositionSha256": "574ed0ba20587e9cf8af003ac92d65f3391aed7d7538d6835aefa4af18d41293",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors lay driveways, garden constructions and outbuildings in Flanders and must know whether such past works were permit-exempt.",
+        "blind": false
+      },
+      "notes": "Record shows lifecycle SPLIT with an LR5 improvement note describing an earlier split decision, so not blind. Read in full the archived Codex consolidation of the rainwater regulation (arts. 13 to 23 and the explanatory report) and the archived Justel exemption decree (chapters 1 to 5 with amendment notes); quotations, chapter headings, arts. 21-22 and the Justel notes match. The historical claims are correct; the five successors cover each amended point."
+    },
+    {
+      "propositionId": "lk-ce1a3fe0-ac98-414a-abb3-9a49f2d7da90",
+      "inputSha256": "28b0f99b69e7fcf5f47a97132e76f20a52d9e32c11765a58ac091674678eb862",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Weirs in classified watercourses lie in the bedding, where art. 1.6, first paragraph, 1°, excludes the decree, unless the second paragraph applies (acts by, on behalf of or with approval or authorisation of the watercourse manager; that wording is also Justel-dated 1 January 2025 by BVR 2024-06-07/26 art. 2). The record refers to arts. 1.2 to 1.6 generally but does not say that item 14° depends on that derogation for classified watercourses.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that for classified watercourses item 14° applies only through the derogation of art. 1.6, second paragraph, and that the Justel note dates that derogation, like item 14°, to 1 January 2025.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "BVR 2024-06-07/26 (Flemish government decree of 7 June 2024 amending the exemption decree): not archived; its replacement dates and any transitional or commencement article were read only as Justel amendment notes."
+      ],
+      "attestation": {
+        "propositionSha256": "28b0f99b69e7fcf5f47a97132e76f20a52d9e32c11765a58ac091674678eb862",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carry out weirs or run-off measures in ditches and watercourses on behalf of watercourse managers.",
+        "blind": false
+      },
+      "notes": "Record text contains LR5 improvement notes describing earlier corrections, so not blind. Read the archived Justel art. 10 with notes (5) and (6) and art. 1.6; the quotation is correct and keeping the start date UNKNOWN is justified because the 2024 decree is not archived (the Codex version list, read as navigation metadata, also dates art. 1.6 from 1 January 2025 and art. 10 from 1 March 2026)."
+    },
+    {
+      "propositionId": "lk-f5f2c746-fa6a-48d0-97b0-02ea5da6f597",
+      "inputSha256": "00aeb6beb337e94d82fe2a7e30ffd481f853569f2c902c7eff0533c14e0cbbf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f2263cf8b0863d7091434ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-887ef9ee5f3af76f8174bb5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ce9bb5596f7135d25bb54a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0974d73ba79a90f7f55ed581",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086a1962ebaf67669092cecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cba86a900beab8310240b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58e91ad5c575d1fc24e59769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bcebd656296a752d99ffe6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf6ceb645f934537805c78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7154da6bcfd9ef254918fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 2 April 2004 introducing the integrated annual environmental report: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "00aeb6beb337e94d82fe2a7e30ffd481f853569f2c902c7eff0533c14e0cbbf1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company producing business waste in Flanders keeps the waste register and may be selected by OVAM to report.",
+        "blind": false
+      },
+      "notes": "Record shows lifecycle SPLIT with a stated compound-record decision, so not blind. Read the archived Codex open-data VLAREMA JSON for chapter 7 (all current and future article versions); no future version or end date exists for arts. 7.2.1.1, 7.2.3.1, 7.3.1.1, 7.3.1.2 or 7.3.1.3, and the archived 2024 and 2026 amending decrees do not amend them. The historical claims are correct; the four successors cover each article."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 9.5,
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc"
+    }
+  ],
+  "notes": "Blind final review of revised and split records; sources read locally on origin/main 376927c8 (no source, script or member change since base 757ddfd4)."
+}

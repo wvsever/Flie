@@ -1,0 +1,963 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d6f1f89e0372300363399a8f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "7af0f307c027db97ebf94c2d997fabf9b4083058",
+  "startedAt": "2026-12-25T17:24:32Z",
+  "completedAt": "2026-12-25T17:33:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26",
+      "sourceSha256": "d2ce204830db6c30b638ba103436b8a9201d4a8b958864c1bb125f3665033a9b"
+    }
+  ],
+  "assigned": [
+    "lk-864c8646-c0df-43cf-a00f-48977a8401b6",
+    "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+    "lk-8880ed40-780a-4e85-a44f-5efc8dbb895c",
+    "lk-8a116a87-9a88-40e2-8997-d4c5ac4a9c14",
+    "lk-8a43afdf-d5d4-459a-b13d-1fb56916d123",
+    "lk-8b00bccb-39a7-4b45-816d-f2e9812c481e",
+    "lk-8baa740c-3c35-45d5-ae1c-c54ba7c49b25",
+    "lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20",
+    "lk-8e8f155e-d451-4942-ad8e-1d1913385c4b",
+    "lk-93f6a434-e3a8-41cc-b4f8-290cb8d51c0a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-864c8646-c0df-43cf-a00f-48977a8401b6",
+      "inputSha256": "952b756b08f8d1287b41b8a2ef6739cec07849db39063e5875f29cf19cc56d7a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins several separately amendable rules of art. 5.53.6.1/1.3 §§ 3-5 and art. 5.53.6.1/1.4: (a) return underground with the § 3 quality requirements, (b) useful use with the 20 m polluted-parcel restriction, signage, tanker tapping hours and display of hours (§ 4), (c) the discharge order with the public sewer as last resort and the 10 m³/h treatment-plant consent (§ 5), and (d) the metering per aquifer (art. 5.53.6.1/1.4). They have different objects and different timing: the 1 July 2026 transition applies only to § 5 first and second subparagraphs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e8", "e10"],
+          "proposedCorrection": "Split into atomic records: § 3 return underground and quality; § 4 useful-use restriction (with signage, tanker hours and display as separate records or clearly separated duties); § 5 discharge order and sewer consent with its own transition; art. 5.53.6.1/1.4 metering (with its venting-system derogation).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the 8 April 2025 version was not verified as still in force. The archived Codex consolidation of 13 December 2026 lists art. 5.53.6.1/1.1 to 1/1.4 only in the version 08/04/2025 - ..., with the same wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation to cite flemish-vlarem-ii-1995-codex-2026-12-13 (table of contents and article text).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The 5000 m³ sentence of § 4 is a reservation (it does not affect the art. 6 permit duties), not an exception; and the \"unless the permit states otherwise\" qualifiers of §§ 3-4 and art. 1/1.4 are not stated. The title mentions signage, which no evidence item quotes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "State the permit reservation as a condition, the 5000 m³ sentence as a without-prejudice note, and quote the signage sentence if it is kept.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f054f2a5d17fb7103ac511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f3ef1699b4485562e99b58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c6a1be363269fae2242a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee05c09a86dcdb09e92a84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79924a1a50601d346c0838ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c803daf108b0f0d465b8aa8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bdcc50dda005d462ea79c6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d0ef12bc95e0a21d0a32a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88329a30b7cdfc6c9bd56e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726cf1a7afb0579acacec5e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5baf80bfc9517cc43e399651",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7899fa5b791946a4a4b1a89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2db23bb4785fd5dde8d4ea7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76c3b0b33a256db3a1c8a0e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8823fd5a1a3d83806dde15be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ccd1947735b42f8e6bc1c51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73d703103a355fb4ae3727bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the amending decree introducing subsection 5.53.6.1/1 (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "952b756b08f8d1287b41b8a2ef6739cec07849db39063e5875f29cf19cc56d7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction company operating a permanent dewatering of an existing construction (subrubric 53.5) is the operator addressed; the facts decide whether it is."
+      },
+      "notes": "Quotations match art. 5.53.6.1/1.3 and 1/1.4 in flemish-vlarem-ii-1995 and in the 13 December 2026 Codex copy. No ACTIVE duplicate found for subrubric 53.5. Attested non-blind: the record text itself reports an earlier review or LR5 improvement, and the prepared bundle lists it in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-878ac20b-a193-446b-bf32-7089b8d51c11",
+      "inputSha256": "b474807e569f15fca77d80e32c119e9108d01ddcfdac5bbd8e85423c22c0fde1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Chapter 4.2 applies only to the discharges listed in art. 4.2.1.1 (company wastewater, dewatering water and cooling water of rubrics 3.4, 3.5, 3.7 and 3.8, effluent of rubric 3.6 and domestic wastewater of rubric 3.2), i.e. classified discharges. The record states the rule for any \"party discharging industrial wastewater\"; non-classified discharges fall under Part 6 instead.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the chapter 4.2 scope (art. 4.2.1.1) as a condition and name the actor as the operator of a classified discharge of company wastewater without dangerous substances (subsection 4.2.2.3).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 4.2.2.3.3 (same subsection) delays stricter conditions for existing permitted or notified discharges until the first day of the 29th month after the final zoning plan; the record does not mention or link it (it is stated in lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a timing note or relationship to lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record does not say what \"no dangerous substances\" means (art. 4.2.2.1 with annex 2C and annex 2.3.1 classification criteria) nor summarise the art. 4.2.2.1.1 conditions it imports (pH 6.5-9, BOD5 25 mg/l, 30 °C, suspended solids 60 mg/l and others).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 4.2.2.1 definition and a reference to a record stating art. 4.2.2.1.1, or quote it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2ca2bb2b687b1228c3b0499",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-878ac20ba193d46bbf327089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-574094be5bd0d90e089ca242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e569d284d1434c6ff3697b48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb72572d2febd486e7fb797",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d54ccb41932e8720245aef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-226e475c9d2e59e44c261eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f4973c4c515cbeca71bb1be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Municipal zoning plans (gemeentelijke zoneringsplannen) are not archived; whether a site lies in an individually optimised outlying area is a fact"
+      ],
+      "attestation": {
+        "propositionSha256": "b474807e569f15fca77d80e32c119e9108d01ddcfdac5bbd8e85423c22c0fde1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company may operate a classified discharge of company wastewater (for example at a yard or site installation) in an outlying area; it is then the addressee."
+      },
+      "notes": "Quotation matches art. 4.2.2.3.2 (01/08/2008 - ... in the 13 December 2026 Codex copy). No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-8880ed40-780a-4e85-a44f-5efc8dbb895c",
+      "inputSha256": "59a6ff560e983989fb0b36adf45f50dd4dd4de5aeeadd0fb01a77eaf291c1bb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f690caeffafc9e38df7d4dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e20de527da9e06bf4572687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa2203a8e7942053626ee5ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f771d7c29977bd6ad86e3028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf6a7aff8539eb6f486a972",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3213d60add37bf625fed6ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b8820aec7f0019b8e77124b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f0a978c65455df75aa2af3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-188d8e25c16e6961d869ba1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f590c72c314921548115c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-904962200539ed5af468ec60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b649d79bd761e2f084fe9785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9af5e205ff9bcb1591770b4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85f15a1b9dfec46a8858fadb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Directive referred to as 'richtlijn afvalstoffen' in annex 5.2.4.1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "59a6ff560e983989fb0b36adf45f50dd4dd4de5aeeadd0fb01a77eaf291c1bb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": false,
+        "applicabilityBasis": "The rule binds whoever accepts waste in an underground storage under section 5.2.4 (landfills); an ordinary Belgian construction company does not operate such a storage."
+      },
+      "notes": "Points 1.2.9 first sentence and 2.4 of annex 5.2.4.1 appendix A and art. 5.2.4.1.11 verified in the 1995 archive and in the 13 December 2026 Codex copy (annex 01/08/2006 - ..., art. 04/10/2014 - ...). Atomic after the split; predecessor lk-1e20de52 is SPLIT, so no ACTIVE duplicate. Attested non-blind: the record text itself reports an earlier review or LR5 improvement, and the prepared bundle lists it in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-8a116a87-9a88-40e2-8997-d4c5ac4a9c14",
+      "inputSha256": "21662550611875567fde06f87193c5f3129f433a2d6bd5cf379f83dc32f8ba90",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 5.55.2.7 § 2 holds two separately amendable duties: using only permitted antifreeze (unless the permit states otherwise) and keeping the antifreeze composition and mixing ratio available for the supervisors. A use restriction and an inspection-availability duty differ in object and breach (compare the split of art. 5.36.0.2 § 2 into inspection and certificate records).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split into (a) only permitted antifreeze (monopropylene glycol or beet derivative, as supplemented or changed by the VMM) and (b) keep composition and mixing ratio available for inspection; keep the § 3 transition on each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Section 5.55.2 applies to drilling for thermal energy storage in boreholes under subrubric 55.1 (art. 5.55.2.1), not to rubric 55 as a whole.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name subrubric 55.1 and cite art. 5.55.2.1 as scope.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The article is in the passive voice and names no installer; \"(and installer)\" is not supported by the quoted text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the operator of the classified installation and remove the installer, or mark it as an inference.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the 6 October 2024 version was not verified as still in force; the 13 December 2026 Codex copy lists art. 5.55.2.7 only as 06/10/2024 - ... with the same wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0293e28ca101d7915fcc3061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15b510e355fbecf7c011b01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9a2e7fa2aa5f433ebaf1fb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca6741de7b2dc0a7d3051966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c9450ba5ae30e8738b31cb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d9e86878415bba510a5fb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-465fc3f94319821e0c39df42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f127d7f6c9e999dbc22e52d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70eaa6c6d8c354e59b41ac1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2819c4ce7eff9232ccc8b87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-368ae9c38ae5438bbd996fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette notices of any VMM additions or changes to the permitted antifreeze agents (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "21662550611875567fde06f87193c5f3129f433a2d6bd5cf379f83dc32f8ba90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "A construction or drilling company that operates a classified borehole thermal energy storage (subrubric 55.1) is the addressee; installation by others does not shift the duty."
+      },
+      "notes": "Quotations match. The VMM may only admit an agent no worse for groundwater than monopropylene glycol (§ 2, last sentence), which the record does not mention. No ACTIVE duplicate found. Attested non-blind: the record text itself reports an earlier review or LR5 improvement, and the prepared bundle lists it in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-8a43afdf-d5d4-459a-b13d-1fb56916d123",
+      "inputSha256": "a2477c5551341885ac3fdc8d66442097cc8dc9c7c4cf64fb9707bfb0a52962d5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 5.53.6.1.2 § 2 first subparagraph sets a restriction (a dewatering pump may only be placed by a VLAREL-recognised drilling company), and the first and second subparagraphs set reporting duties of that drilling company at placement and dismantling through the Databank Ondergrond Vlaanderen web application. The restriction concerns who may place the pump (it binds the operator who has it placed); the reports are deadlines of the drilling company. They differ in modality, addressee and breach.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Split into (a) placement only by a recognised drilling company (discipline art. 6, 7°, a), 1)) and (b) the two third-working-day reports; keep the 1 July 2025 / 31 December 2026 transition on both and the art. 5.53.3.3 § 6 reference with (b).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the rubric 53.2 text was not checked; the classification list is archived (flemish-vlarem-ii-1995, annex 1 rows, and flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03): 53.2 is dewatering technically necessary for works or utilities, including returning water and useful use up to 5000 m³ a year.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the archived rubric 53.2 row.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The 13 December 2026 Codex copy lists art. 5.53.6.1.2 only as 08/04/2025 - ... with the same wording; the limitation is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d39c921b1966fad187a5c447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052c41a519fa0dac1bcb47a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29bcdbf5c41399bc0d098737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a8abe9eb453e638317e326",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c173523186ba029dda012685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef5c9085d6c0f7b828af3185",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d40e970d104932976fd7d49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d67951eff2b1a61459ede122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a2477c5551341885ac3fdc8d66442097cc8dc9c7c4cf64fb9707bfb0a52962d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": false,
+        "applicabilityBasis": "Construction dewatering (subrubric 53.2) is a core construction-site activity; the construction company as operator must use a recognised drilling company, which files the reports."
+      },
+      "notes": "Quotations match. lk-9bec2a04-1cf7-4f3c-aa98-f9dbea41a722 states the parallel VLAREL art. 53/6, 12° use requirement (different instrument), so it is not a true duplicate, but the reporting successor should link to it. Attested non-blind: the record text itself reports an earlier review or LR5 improvement, and the prepared bundle lists it in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-8b00bccb-39a7-4b45-816d-f2e9812c481e",
+      "inputSha256": "41e4ff033c9c6026dcbb08aebc037ddab20f981482c979e94892857014cf9b83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the version from 26 September 2027 is not archived. It is archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26): subrubric 53.3, 3° is split (historical drainage at least partly in or within 500 m of a habitat-directive area SBZ-H becomes class 2), and 4° becomes \"other drainage\" (no longer only \"new drainage\") near special protection zones, the VEN or valley areas, class 2. The record is correct for its bounded window (versionEnd 2027-09-25).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation with a pointer to the archived 2027-09-26 version and its changes, or add a successor record for that version.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d162f367b04abe444413af8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17031be3c8fba332794300aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f5924e363a60debd39f7491",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole 2027-09-26 annex 1 version (rubrics 46-56.2) read; rubric 53.3 compared."
+        },
+        {
+          "passageId": "p-cabd4d34e4f6447b9aacce00",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole 2027-09-26 annex 1 version (rubrics 46-56.2) read; rubric 53.3 compared."
+        },
+        {
+          "passageId": "p-2401220003f4a1da2fe91e35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole 2027-09-26 annex 1 version (rubrics 46-56.2) read; rubric 53.3 compared."
+        },
+        {
+          "passageId": "p-f912e455fc910fd6a3557208",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole 2027-09-26 annex 1 version (rubrics 46-56.2) read; rubric 53.3 compared."
+        },
+        {
+          "passageId": "p-7c0ce59da7d98a6f83a91191",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole 2027-09-26 annex 1 version (rubrics 46-56.2) read; rubric 53.3 compared."
+        },
+        {
+          "passageId": "p-87f7b308521ef41c52100c60",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole 2027-09-26 annex 1 version (rubrics 46-56.2) read; rubric 53.3 compared."
+        },
+        {
+          "passageId": "p-da74f50b7c8fcc438c1b3427",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Whole 2027-09-26 annex 1 version (rubrics 46-56.2) read; rubric 53.3 compared."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees amending annex 1 (not archived; Codex consolidations read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "41e4ff033c9c6026dcbb08aebc037ddab20f981482c979e94892857014cf9b83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A construction company may install or operate gravity drainage making grounds usable; whether it is the operator and whether an exception applies depend on the facts, as the record says."
+      },
+      "notes": "Rubric 53.3 heading, classes 1°-5° and the rubric 53 drainage exception verified in flemish-vlarem-ii-1995 and in the 2026-11-03 annex 1 version; the exception wording is unchanged in the 2027-09-26 version. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-8baa740c-3c35-45d5-ae1c-c54ba7c49b25",
+      "inputSha256": "21e14a7daf43596cfb34366c6c9a206db755d29a7b47713d0f570472db63af46",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.7.3.3 belongs to section 5.7.3, which applies only to installations of rubric 7 for the production of sulphur dioxide, sulphur trioxide, sulphuric acid or oleum (art. 5.7.3.1 § 1). The title (\"Sulphur dioxide process monitoring\") and the circular actor (\"installation covered by article 5.7.3.3\") read as a general duty for any SO2 emitter.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the scope of art. 5.7.3.1 § 1 in the title, actor and conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The 13 December 2026 Codex copy lists art. 5.7.3.1 and 5.7.3.3 only as 07/09/2009 - ... with the same wording; the record gives no article number or version.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name art. 5.7.3.3 (version from 7 September 2009) and the consolidation checked.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad30a20f6025448d136739c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8baa740c3c3505d5fe1cc54b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18d02a4e9fe22d487735f4f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-147aa42c9f092d7df7f1d544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c6eec29bfa852cbb502c2d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5a86bc0a01ffdc63c2a5582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98968ad25c18a3ec7cec1d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc5b7b1a0227466eda23fbe3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "21e14a7daf43596cfb34366c6c9a206db755d29a7b47713d0f570472db63af46",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "Binds operators of rubric 7 sulphur dioxide, sulphur trioxide, sulphuric acid or oleum production installations, which a construction company does not operate."
+      },
+      "notes": "Quotation matches art. 5.7.3.3. No ACTIVE duplicate found."
+    },
+    {
+      "propositionId": "lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20",
+      "inputSha256": "983737ef4ed65127403d14108aaff1a71ca498a1cd822477c663ada805d82a15",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Chapter 6.5 applies only to private storage installations whose heating-oil tank holds less than 5,000 kg and which serve the heating of a building mainly used as a dwelling (art. 6.5.1.1, version from 1 January 2025). The record (title \"Fuel tank openings\", actor \"party installing a fuel tank in scope of chapter 6.5\") states neither the heating-oil, the residential-heating nor the 5,000 kg condition, so it reads as a rule for any fuel tank.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 6.5.1.1 scope as conditions and name art. 6.5.1.4 (version from 1 March 2009) in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "For tanks built from 1 January 2025 annex 5.17.2 point 1 sets the same rule (lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5); the record neither links it nor notes the overlap.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a relationship or limitation pointing to lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The sentence is passive and names no addressee; \"party installing\" is an inference.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark the actor as inferred (installer or person responsible for the tank).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d33015d5fba66adff4d74f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8337bce55c6b94623ad812de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d947a77fef4f29dffe75fa28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Annex 5.17.2 as it applied before 1 January 2025 (not archived)"],
+      "attestation": {
+        "propositionSha256": "983737ef4ed65127403d14108aaff1a71ca498a1cd822477c663ada805d82a15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Building and installation contractors place private heating-oil tanks for dwellings, so the rule can bind them as installers."
+      },
+      "notes": "Quotation matches art. 6.5.1.4, listed 01/03/2009 - ... in the 13 December 2026 Codex copy. Not a true duplicate of lk-e0d5a197 (different provision and temporal scope)."
+    },
+    {
+      "propositionId": "lk-8e8f155e-d451-4942-ad8e-1d1913385c4b",
+      "inputSha256": "98e2e9145c681b40de722059e3cd25dc54a51c1d4ebf7ce7bd8080380e0dfe78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom has status KNOWN with value 2026-11-03, while the note itself says the article and its scope article have no recorded start date and the rule is older. The start of application is unknown; 2026-11-03 is only the start of the annex 1 version quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Use status UNKNOWN (or the schema equivalent) for applicationFrom and keep the 2026-11-03 annex version in a note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7129ccafae14db76a2b47a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4c6e7add427974e0a8752f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93aa58bf82172f74882bb71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb45cd283eda9c97502b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92279ebd0cde43d48ec0d600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a969a7b615e4aa654c03e17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8f4a37d3cee0bcfccd9a14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b336b16847afda14b7141e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945987c178061e6f5023bffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0b1113b71dffc526d6879c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86a8187c015cec014464a214",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5e15ae5c-27fd-4b32-bf04-beae1d834248": "8043b657ed6362ce505f6cecc133853bae0f5b822b42ac1514978904c4bd23e7"
+      },
+      "unreadSources": ["Belgian Official Gazette text of art. 5.36.0.2 (not archived)"],
+      "attestation": {
+        "propositionSha256": "98e2e9145c681b40de722059e3cd25dc54a51c1d4ebf7ce7bd8080380e0dfe78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": false,
+        "applicabilityBasis": "Binds operators of classified rubric 36 rubber installations; a construction company is addressed only if it operates one, for example a rubber store above the 36.4 thresholds."
+      },
+      "notes": "Art. 5.36.0.1 and 5.36.0.2 § 2 verified in both archived consolidations (listed (... - ...)); rubric 36 verified in the 2026-11-03 annex 1 version. DEPENDS_ON target read and digest recomputed. Attested non-blind: the record text itself reports an earlier review or LR5 improvement, and the prepared bundle lists it in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-93f6a434-e3a8-41cc-b4f8-290cb8d51c0a",
+      "inputSha256": "b4c122e4f08fdaadd0dbee4171c745f3bc28358f7b6da5d0991689e27219ae44",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 2.3.7.2.3 holds three duties with different objects, recipients and timing: publication of the designation decision in the Belgian Official Gazette (no deadline), on-site notice of the designation by the day before the bathing season, and notification of the European Commission without delay, with reasons for list changes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split into three records, one per duty and deadline.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 2.3.7.2.1 names the designating authority (the Flemish ministers for environment and water policy and for health, jointly); art. 2.3.7.2.3 does not name who publishes, posts the notice or notifies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the ministers of art. 2.3.7.2.1 as designating authority and mark the addressee of each duty as not named.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds",
+          "explanation": "A duty of the Flemish government; no duty for a construction company.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mark as context only for construction.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc0c5469cbe9103666b05df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f6a434e3a851ccb4f8290c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f25b060a2ff10d0a28390bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f43c2d14dadefa44cef67db1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30ab0f95ef4a96c49d32d19d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5da73eb1a1935ff563da940c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99437db87c4a215ba9593522",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b4c122e4f08fdaadd0dbee4171c745f3bc28358f7b6da5d0991689e27219ae44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The duties bind the Flemish government authorities that designate bathing waters, not a construction company."
+      },
+      "notes": "Quotation matches art. 2.3.7.2.3 (15/05/2008 - ... in the 13 December 2026 Codex copy). lk-bc0c5469 states art. 2.3.7.2.1 (annual designation), a different rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7af0f307c027db97ebf94c2d997fabf9b4083058",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.2
+    }
+  ],
+  "notes": "Blind initial review against archived VLAREM II consolidations (1995 archive and 13 December 2026 Codex copy) and annex 1 versions. Non-blind attestation for the four records whose own text reports earlier review or improvement (three listed in knownReviewExposure)."
+}

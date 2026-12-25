@@ -27,7 +27,7 @@ A contractor that prices public works must report errors, answer a price questio
 
 ## Not in this slice
 
-Special sectors and defence; a claim for annulment or damages; the ground for an extension of the submission date. The weekly office e-mail counts the dates since [ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections). No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
+Defence, and special sectors until the amendment of 25 December 2026; a claim for annulment or damages; the ground for an extension of the submission date. The weekly office e-mail counts the dates since [ADR 0171](0171-open-paperwork-reminders.md#amendment-24-december-2026-safety-tenders-vehicle-fines-and-inspections). No specialist validated the readings, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
@@ -37,3 +37,16 @@ Special sectors and defence; a claim for annulment or damages; the ground for an
 ## Amendment: the company's own debts (25 December 2026)
 
 Accepted by the agent. **Before you submit** also reminds the company to look at its own social and tax debts. A bidder is kept out above €3,000 of either, unless payment was deferred and is kept up, and may put it right once within five working days after the authority's notice (Act of 17 June 2016, art. 68, § 1; royal decree of 18 April 2017, arts. 62 and 63). It is a reminder only: Flie looks nothing up and records no debt of the company. The exception for claims the company itself has on an authority is not named. An AI reading; no lawyer checked it.
+
+## Amendment: special sectors (25 December 2026)
+
+Accepted by the agent within the ticket. Migration `0272_tender_sector.sql`. A subagent read the saved texts and the quotations were checked again; an AI reading, no lawyer checked it.
+
+- **One more fact:** whether the tender is in the special sectors (water, energy, transport, postal services): yes, no or not known. The office reads it in the notice; Flie never infers it from the authority's name, because the contract decides too. An existing tender is *not known*.
+- **The same days** apply, under other articles of the royal decree of 18 June 2017: errors (art. 79), binding period (art. 64) and price question (art. 44). The Act of 17 June 2013 covers both. Counting is the same (Act of 2016, art. 167).
+- **Two amounts differ:** a price question in a negotiated procedure counts for works from €1,000,000 instead of €500,000 (art. 44, § 6), and the authority sends its reasons itself above €432,000 instead of €140,000 (Act of 2013, art. 29, § 1; amounts for 2026 and 2027). Between the two amounts, a tender whose sector is not known shows *not known; say whether*. The weekly e-mail follows the same rule.
+- **Some buyers have no legal dates.** Below €5,404,000, title 3 of the Act does not cover private companies with special or exclusive rights, a public undertaking's contracts outside its public service, or electricity production (art. 94, 2°). The card says so above the dates, and still shows them: reporting an error or asking for reasons early does no harm.
+- **Own debts and recognition:** outside a public authority the exclusion for debts is a choice of the buyer (art. 151, § 1), and the article on recognition does not cover private companies with special or exclusive rights (decree of 18 June 2017, art. 71, § 5).
+- The letters name the decree that applies.
+
+Not built: defence, whose texts are not saved. The public works contract says since the same day which execution rules do not cover such a buyer ([ADR 0082, amendment](0082-public-works-contracts.md#amendment-25-december-2026-the-kind-of-buyer)). For all sectors: from €5,404,000 the authority sends its reasons whatever the award, but how that works for a small lot is not settled, so Flie still shows a day to ask by.

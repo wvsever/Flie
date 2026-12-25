@@ -31,6 +31,7 @@ const CONTRACT: PublicContract = {
   concludedOn: null,
   guaranteePostedOn: null,
   verificationDays: null,
+  buyer: 'authority',
   version: 1,
 };
 const EVENT: PublicEvent = {

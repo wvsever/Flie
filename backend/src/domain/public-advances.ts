@@ -25,6 +25,9 @@ export interface PublicAdvanceFields {
   readonly documentsBasisPoints: number | null;
   readonly vat: '21' | '12' | '6' | '0' | 'reverse';
   readonly ownSetOff: boolean;
+  /** Given for very large investments beforehand (art. 12/4, § 2, 4°), with its percentage. */
+  readonly higherAdvance: boolean;
+  readonly higherBasisPoints: number | null;
   readonly askedOn: LocalDate | null;
   readonly receivedOn: LocalDate | null;
   readonly receivedCents: number | null;
@@ -39,6 +42,10 @@ export function readPublicAdvance(body: Body, today: LocalDate): Read<PublicAdva
     if (receivedOn !== null && receivedCents === null) return refuse('receivedCents', 'required');
     if (askedOn !== null && receivedOn !== null && receivedOn < askedOn)
       return refuse('receivedOn', 'order');
+    const higherAdvance = answer(body, 'higherAdvance') ?? false;
+    const higherBasisPoints = whole(body, 'higherBasisPoints', 1, 5000);
+    if (higherBasisPoints !== null && !higherAdvance)
+      return refuse('higherBasisPoints', 'not-allowed');
     return {
       authorityKind: oneOf(body, 'authorityKind', ['public', 'other'] as const),
       procedure: oneOf(body, 'procedure', [
@@ -51,6 +58,8 @@ export function readPublicAdvance(body: Body, today: LocalDate): Read<PublicAdva
       documentsBasisPoints: whole(body, 'documentsBasisPoints', 1, 2000),
       vat: required('vat', oneOf(body, 'vat', ['21', '12', '6', '0', 'reverse'] as const)),
       ownSetOff: required('ownSetOff', answer(body, 'ownSetOff')),
+      higherAdvance,
+      higherBasisPoints,
       askedOn,
       receivedOn,
       receivedCents,

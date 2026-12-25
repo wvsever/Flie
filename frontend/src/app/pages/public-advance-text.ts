@@ -31,7 +31,24 @@ export function advanceText(facts: Recorded, i18n: I18n): AdvanceText {
   const lines: string[] = [];
   if (outcome.notDue !== null) lines.push(t(`publicAdvance.notDue.${outcome.notDue}`));
   for (const fact of outcome.missing) lines.push(t(`publicAdvance.missing.${fact}`));
-  if (basisPoints !== null) {
+  if (facts.advance.higherAdvance) {
+    const { higherBasisPoints } = facts.advance;
+    if (outcome.kind === 'higher') {
+      lines.push(t('publicAdvance.higher.law'));
+      if (outcome.higher === null) lines.push(t('publicAdvance.higher.noValue'));
+      else {
+        const { limitCents, grantedCents } = outcome.higher;
+        if (grantedCents !== null && higherBasisPoints !== null)
+          lines.push(
+            t('publicAdvance.higher.granted', {
+              percentage: formatRate(higherBasisPoints, i18n.locale()),
+              amount: euro(grantedCents),
+            }),
+          );
+        lines.push(t('publicAdvance.higher.limit', { amount: euro(limitCents) }));
+      }
+    }
+  } else if (basisPoints !== null) {
     const percentage = formatRate(basisPoints, i18n.locale());
     for (const amount of outcome.amounts) {
       const values = {
@@ -52,7 +69,6 @@ export function advanceText(facts: Recorded, i18n: I18n): AdvanceText {
   return { outcome, answer, lines };
 }
 
-/** When half of the advance is taken back, so a lower payment is not chased as unpaid. */
 /** What to expect for each claim the advance is set off against. */
 export function claimSetOffLines(
   facts: Recorded,
@@ -75,8 +91,10 @@ export function claimSetOffLines(
   );
 }
 
+/** When half of the advance is taken back, so a lower payment is not chased as unpaid. */
 export function setOffLines(facts: Recorded, i18n: I18n): readonly string[] {
   if (facts.advance.ownSetOff) return [i18n.t('publicAdvance.setOff.own')];
+  if (facts.advance.higherAdvance) return [i18n.t('publicAdvance.setOff.higher')];
   const steps = setOffSteps(facts);
   if (steps === null) return [i18n.t('publicAdvance.setOff.noValue')];
   const euro = (cents: number): string => formatEuro(cents, i18n.locale());

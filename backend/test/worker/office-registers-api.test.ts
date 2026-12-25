@@ -529,6 +529,54 @@ describe('tools and things handed to workers', () => {
     expect((await due())['tools']).toBe(0);
   });
 
+  it('keeps where a tool was, and never who moved it', async () => {
+    const digger = await add('/tools', { ...HIRED, worksiteId: HARBOUR, placedOn: null });
+    const path = `/tools/${digger.id}`;
+    const places = async (): Promise<unknown[]> =>
+      (await json<{ places: Record<string, unknown>[] }>(await api('GET', `${path}/places`)))
+        .places;
+    const known = {
+      worksiteId: HARBOUR,
+      vehicleId: null,
+      recordedAt: expect.any(String) as string,
+    };
+    expect(await places()).toEqual([{ ...known, placedOn: null }]);
+    // A corrected day, another name and a refused change add no place.
+    const day = addDays(today, -4);
+    const dated = { ...digger, placedOn: day };
+    expect((await api('PUT', path, dated)).status).toBe(200);
+    expect((await api('PUT', path, { ...dated, version: 2, name: 'Big digger' })).status).toBe(200);
+    const vehicleId = await van();
+    const moved = { ...dated, worksiteId: null, vehicleId, placedOn: today };
+    expect((await api('PUT', path, { ...moved, version: 1 })).status).toBe(409);
+    expect(await places()).toEqual([{ ...known, placedOn: day }]);
+    expect((await api('PUT', path, { ...moved, version: 3 })).status).toBe(200);
+    expect(await places()).toEqual([
+      { worksiteId: null, vehicleId, placedOn: today, recordedAt: expect.any(String) as string },
+      { ...known, placedOn: day },
+    ]);
+    for (const [cookie, status] of [
+      [supervisor, 403],
+      ['', 401],
+    ] as const)
+      expect((await api('GET', `${path}/places`, undefined, cookie)).status).toBe(status);
+    expect((await api('DELETE', path)).status).toBe(200);
+    expect((await api('GET', `${path}/places`)).status).toBe(404);
+    expect(await count('tool_places')).toBe(0);
+  });
+
+  it('keeps the last fifty places of a tool', async () => {
+    const drill = await add('/tools', DRILL);
+    const sites = [HARBOUR, null];
+    for (let version = 1; version <= 52; version += 1)
+      await api('PUT', `/tools/${drill.id}`, {
+        ...DRILL,
+        worksiteId: sites[(version + 1) % 2],
+        version,
+      });
+    expect(await count('tool_places')).toBe(50);
+  });
+
   it('is off until the company chooses it, and hides but keeps what is there', async () => {
     const path = '/worker-items';
     expect(await list(path)).toEqual({ enabled: false, records: [] });

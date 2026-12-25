@@ -246,6 +246,35 @@ describe('office pages', () => {
     });
   });
 
+  it('shows where a tool was, only once it is opened', async () => {
+    const page = await render(Tools, {
+      ...LOOKUPS,
+      '/tools': list(DIGGER),
+      '/tools/t1/places': {
+        places: [
+          { worksiteId: 's1', vehicleId: null, placedOn: '2026-12-01', recordedAt: '' },
+          {
+            worksiteId: null,
+            vehicleId: 'v1',
+            placedOn: null,
+            recordedAt: '2026-11-19T23:30:00.000Z',
+          },
+        ],
+      },
+    });
+    expect(page.root.querySelector('[data-tool-places]')).toBeNull();
+    const details = page.root.querySelector('details');
+    if (details === null) throw new Error('no history');
+    details.open = true;
+    details.dispatchEvent(new Event('toggle'));
+    await page.answer();
+    const lines = [...page.root.querySelectorAll('[data-tool-places] li')].map((line) =>
+      line.textContent.trim(),
+    );
+    // The day it was entered is the day in Belgium.
+    expect(lines).toEqual(['Harbour, since 1 Dec 2026', 'Van 1, entered on 20 Nov 2026']);
+  });
+
   it('lists what is at one place to tick, and warns about a tool left at a closed site', async () => {
     const tool = (id: string, name: string, over: object) => ({
       ...DIGGER,
