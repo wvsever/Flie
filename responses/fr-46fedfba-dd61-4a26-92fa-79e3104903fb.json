@@ -1,0 +1,81 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T04:22:12Z",
+  "executorCommit": "4127be30033aeedfc55090e0999d8b948c425fcb",
+  "requestCommit": "e37e101142d5ba4cdb745e93867ddedbbfb50983",
+  "resourceUsage": {
+   "processCpuNanoseconds": 26776930,
+   "processPeakRssBytes": 912211968,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 26777011,
+   "waitedChildCpuNanoseconds": 2919000,
+   "waitedChildPeakRssBytes": 912211968
+  },
+  "runAttempt": "1",
+  "runId": "51723645884",
+  "startedAt": "2026-12-25T04:22:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-46fedfba-dd61-4a26-92fa-79e3104903fb",
+ "requestSha256": "3b358fdf10447def2707e7a18f8b8d1167ec016304abc6e58957801e19da5954",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "89f2bf09bd9a32472aad2624f751f7106ce1cdc108fb4d1a47a54c73b889e656",
+   "digestVersion": "2",
+   "executorCommit": "4127be30033aeedfc55090e0999d8b948c425fcb",
+   "mainCommit": "4127be30033aeedfc55090e0999d8b948c425fcb",
+   "propositionDigests": {
+    "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3": "f9611e7d7309a45e99cea3c07bff5aa89acfd26c5283581b0912f483d716d884"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "2f7fde1e9f797a2ca7c9238c2c065bd771b8b618be3d950841d64eb05290a84d",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against a96b335ee128; main is 4127be30033a",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f9611e7d7309a45e99cea3c07bff5aa89acfd26c5283581b0912f483d716d884",
+    "diagnostics": [],
+    "digest": "f9611e7d7309a45e99cea3c07bff5aa89acfd26c5283581b0912f483d716d884",
+    "evidence": [],
+    "propositionId": "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
