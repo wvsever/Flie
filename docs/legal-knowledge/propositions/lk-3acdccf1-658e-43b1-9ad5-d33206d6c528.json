@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-3acdccf1-658e-43b1-9ad5-d33206d6c528",
+  "kind": "exception",
+  "title": "Electrical switchgear pre-order derogation from the Article 13(9) ban",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lid 9 is niet van toepassing indien de exploitant kan aantonen dat de bestelling voor de elektrische schakelinrichtingen vóór 11 maart 2024 is geplaatst."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-0544b893f398c4d415cb59fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vanaf 1 januari 2026 middenspanningsschakelaars voor primaire en secundaire verdeling tot en met 24 kV;"
+    }
+  ],
+  "actor": {
+    "text": "Operator of electrical switchgear",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The ban of Art. 13(9) on putting the listed electrical switchgear into operation does not apply if the operator can demonstrate that the order for the switchgear was placed before 11 March 2024 (Art. 13(14)).",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The operator can demonstrate that the order for the switchgear was placed before 11 March 2024; Art. 13(14) sets no other condition.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+      "evidenceIds": ["e1"],
+      "note": "Art. 13(14) derogation part of the compound record; e1 and e2 repeat the original's e1 and e4."
+    }
+  ],
+  "limitations": [
+    "Separate duties that follow when this derogation is relied on, not conditions of it: keeping supporting documentation for at least five years and making it available on request (Art. 13(16), lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008) and notifying the competent authority when the switchgear is put into operation (Art. 13(17), lk-78f7d9bc-d571-4931-b2c1-23a227b6295b). No record of the Art. 13(9) ban itself exists, so no EXCEPTION_TO edge is set.",
+    "Check equipment or foam classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
+    "LR5 improvement 2026-12-25: split from lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007; the Art. 13(16) retention and Art. 13(17) notification duties are no longer stated as conditions of the derogation.",
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e2"],
+      "note": "First date on which the prohibition of Art. 13(9) of Regulation (EU) 2024/573 applies (switchgear up to 24 kV), and so the first date on which this exception matters. The exception itself is in force since 11 March 2024. For other switchgear the prohibition starts in 2028, 2030 or 2032."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}
