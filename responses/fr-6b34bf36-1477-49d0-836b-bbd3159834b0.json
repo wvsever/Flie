@@ -1,0 +1,232 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T08:59:11Z",
+  "executorCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "requestCommit": "81f6d9562f60ac47a3ce98a2197134ca094ae762",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8032110857,
+   "processPeakRssBytes": 953798656,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8032110688,
+   "waitedChildCpuNanoseconds": 1265978000,
+   "waitedChildPeakRssBytes": 953798656
+  },
+  "runAttempt": "1",
+  "runId": "51759038679",
+  "startedAt": "2026-12-25T08:58:59Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-6b34bf36-1477-49d0-836b-bbd3159834b0",
+ "requestSha256": "8b7e333663570f94e5fc7193e779ceb167a1ffa7caaca6aad26e91c1364963de",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "5dbcb1ecd8feb3e319c0054313601de58d25124d0d4dc7dcddf08df2be202786",
+   "digestVersion": "2",
+   "executorCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+   "mainCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+   "propositionDigests": {
+    "lk-8496503d-1101-4a38-9c7b-6dce029309aa": "13f9e5a68661894618a476cdc57488b67cb0eee5df019885ee572f80add50dc4",
+    "lk-c4294ced-f022-4061-a427-399d68f06bed": "62dc98f67d61b11d8c19749ec2cd3f4f11aee109de07cf414bad4d6b1202cc68"
+   },
+   "sourcesDigest": "713440a548002cce45c112d109711b642670550ea3610b070f42dcdf27efb096",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "cd90680d4988472b7940b88ca73dfe91dc5631ec7d071da135f4b7f135b48da0",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "3f58d84627106ea97c043ccd0884d2203661a02f9bcff84c68a6d51e50340806"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "a3ba276d1e548a333c5902919f26b4d9eaea1e8b778d527a7478342b9eca454f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest a3ba276d1e54; this record has 13f9e5a68661",
+      "propositionId": "lk-8496503d-1101-4a38-9c7b-6dce029309aa",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "13f9e5a68661894618a476cdc57488b67cb0eee5df019885ee572f80add50dc4",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-fd6bf2aa795b4c80d94a7264",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-fd6bf2aa795b4c80d94a7264",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-fd6bf2aa795b4c80d94a7264",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a736bdfcb1d95dad4cb74267",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-a736bdfcb1d95dad4cb74267",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-a736bdfcb1d95dad4cb74267",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fddcf9c3f713787d95b6f22f",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-0239bd4a3f5e7803c12a6240",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-9c60ca8940341fc657c1f8f0",
+      "sourceId": "mvp-technical-ministerial-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5e0b6d661ac71f55aced834b",
+      "sourceId": "mvp-technical-ministerial-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-5e0b6d661ac71f55aced834b",
+      "sourceId": "mvp-technical-ministerial-decree-2022",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8570c1348485bbb5715fb9ec",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-fddcf9c3f713787d95b6f22f",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8496503d-1101-4a38-9c7b-6dce029309aa",
+    "valid": true
+   },
+   {
+    "currentDigest": "0aae9c9d83e3e40e484071506cdaded633c94ee27dd669f21d6f85f55beb79d5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0aae9c9d83e3; this record has 62dc98f67d61",
+      "propositionId": "lk-c4294ced-f022-4061-a427-399d68f06bed",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "62dc98f67d61b11d8c19749ec2cd3f4f11aee109de07cf414bad4d6b1202cc68",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dd45628cdc4da693260935df",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8631ffa049d7bd30de2feea5",
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dd45628cdc4da693260935df",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dd45628cdc4da693260935df",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f7f1919a72f37e78fd552c6f",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f7f1919a72f37e78fd552c6f",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c4294ced-f022-4061-a427-399d68f06bed",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
