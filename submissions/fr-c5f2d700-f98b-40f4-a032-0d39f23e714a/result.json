@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-100c418e5e17eec10c6f52a5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "c0dca033f9968bcaa2caf0c89724a58789af317a",
+  "startedAt": "2026-12-25T23:56:49Z",
+  "completedAt": "2026-12-25T23:56:49Z",
+  "assigned": [
+    "lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088",
+    "lk-11846edc-2e71-424b-937b-9bfd65e04f6f",
+    "lk-23dde4ba-fea7-4da0-81b1-dc3c32454ff8",
+    "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+    "lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f",
+    "lk-6e516e57-7e44-4d32-a986-3221bf767623",
+    "lk-7016b71a-2f4a-42a2-af92-000000000015",
+    "lk-7016b71a-2f4a-42a2-af92-000000000016",
+    "lk-bdc07ae4-b505-40bd-8822-f8d62d3c04b2",
+    "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20",
+    "lk-ee1a482c-c1b6-4391-9932-d61462887b58",
+    "lk-f22a4af5-4e14-412a-ac37-ae9cd27ad88e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088",
+      "inputSha256": "4ebc3d7c3bbde405fa90f7a7e867a3a9fdd347558debe5371eeb4eefa0a0b55c",
+      "outputSha256": "769d744cf4d064bd765a810209dfdee5019de66c7a085a72a9a7b884e535507d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was UNKNOWN, so default search cannot tell whether the rule applies today.",
+          "resolutionNote": "Art. 2, 10°, of the Flemish government decree of 24 June 2022 added the definition to VLAREM II art. 1.1.2, word for word as quoted here, from 26 November 2022.",
+          "resolutionEvidence": [
+            "p-a58ddaa99651b5ec841901b7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record said only since when the present version of the article applies.",
+          "resolutionNote": "Start of the definition added.",
+          "resolutionEvidence": [
+            "p-a58ddaa99651b5ec841901b7",
+            "p-1fa3e0a0ec8802f8a57443a8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that the start is not known from the archive; the decree that added the definition is archived.",
+          "resolutionNote": "Replaced.",
+          "resolutionEvidence": [
+            "p-a58ddaa99651b5ec841901b7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The decree that added the definition was not quoted.",
+          "resolutionNote": "Quotes added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-a58ddaa99651b5ec841901b7"
+          ],
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a58ddaa99651b5ec841901b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa3e0a0ec8802f8a57443a8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-11846edc-2e71-424b-937b-9bfd65e04f6f",
+      "inputSha256": "47368874fda05ccb86d575fa4d5cd44345104061e749e0e070ffe8c6ca55875a",
+      "outputSha256": "356341a200c879a54f949fefc3813d4a3a66705ff29df9afe6773bda9f2cfac4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was given as UNKNOWN, so default search cannot tell whether the record applies today.",
+          "resolutionNote": "KNOWN 2026-01-01, the latest start among the quoted versions.",
+          "resolutionEvidence": [
+            "p-4c0e5a6f5f41863bec3dea4a",
+            "p-f6c6164ef053fcbf5348a2cc",
+            "p-249bc6a48b44d16b96006a10"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say from which versions of art. 6 the categories come.",
+          "resolutionNote": "Stated.",
+          "resolutionEvidence": [
+            "p-f6c6164ef053fcbf5348a2cc",
+            "p-249bc6a48b44d16b96006a10"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e13, e14, e15, e16, e17 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-f6c6164ef053fcbf5348a2cc",
+            "p-249bc6a48b44d16b96006a10"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23dde4ba-fea7-4da0-81b1-dc3c32454ff8",
+      "inputSha256": "71415ce5b8ab98b4ed7bfe9bce1fbb6568e29aa6ec155a97479b57c40463ae5d",
+      "outputSha256": "e0b63e005df0ec2c6c9f202d258242459497e786d823d442489ae641e0b998b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record stated the duty for every cleaning job for a third party. The FAQ limits it to contracts for which a declaration of works is needed or that are added to one.",
+          "resolutionNote": "Condition added.",
+          "resolutionEvidence": [
+            "p-4df8753d33f184739255ac32",
+            "p-46534e39e9fd84e2639f95b4"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title showed the same too wide scope and named only cleaning, while the FAQ covers cleaning or maintenance activities.",
+          "resolutionNote": "Title limited to contracts that need a declaration of works; maintenance named.",
+          "resolutionEvidence": [
+            "p-4df8753d33f184739255ac32"
+          ],
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "Only cleaning was named.",
+          "resolutionNote": "Maintenance activities added.",
+          "resolutionEvidence": [
+            "p-4df8753d33f184739255ac32"
+          ],
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The FAQ also says that the user enterprise organises the use of the registration means and follows up the registrations.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-9373eed659b2de95b7ed0bdf"
+          ],
+          "evidenceIds": [
+            "e8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "resolution": "RESOLVED",
+          "explanation": "The thresholds in the FAQ were missing.",
+          "resolutionNote": "Added as the FAQ states them.",
+          "resolutionEvidence": [
+            "p-4df8753d33f184739255ac32"
+          ],
+          "evidenceIds": [
+            "e7"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The FAQ gives start dates, which the record left out.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": [
+            "p-704ad14f90013fc9041292c9"
+          ],
+          "evidenceIds": [
+            "e9"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was given as UNKNOWN, so default search cannot tell whether the record applies today.",
+          "resolutionNote": "KNOWN 2025-10-15, the date shown on the archived page.",
+          "resolutionEvidence": [
+            "p-9373eed659b2de95b7ed0bdf",
+            "p-704ad14f90013fc9041292c9"
+          ],
+          "evidenceIds": [
+            "e4",
+            "e1",
+            "e2"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e5, e6, e7, e8, e9 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-4df8753d33f184739255ac32",
+            "p-46534e39e9fd84e2639f95b4",
+            "p-9373eed659b2de95b7ed0bdf",
+            "p-704ad14f90013fc9041292c9"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f9",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Dated line on the change added.",
+          "resolutionEvidence": [
+            "p-4df8753d33f184739255ac32",
+            "p-46534e39e9fd84e2639f95b4"
+          ],
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4df8753d33f184739255ac32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46534e39e9fd84e2639f95b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9373eed659b2de95b7ed0bdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
+      "inputSha256": "8167941ccc441202bbc6c373c8fc335bb0e446584b45c66cfee1b1f5c6a86f4b",
+      "outputSha256": "e9c8ee4fbe9caac3540a76e350e42ef16825d234f44d00497937259868cf3fe0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, so a transition whose periods have all passed could be taken for a current deadline.",
+          "resolutionNote": "Start 25 August 2008; exclusive end 1 May 2018, when the last step for cyanide ponds took effect.",
+          "resolutionEvidence": [
+            "p-73e99e509109228d03df1c06",
+            "p-3fd39da858d4c052495ee8b5",
+            "p-4ad7574fb2ac926baa9965df"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say that all periods have passed and gave no dates for the cyanide ponds.",
+          "resolutionNote": "The title says that the rule is historical and names the period of each group.",
+          "resolutionEvidence": [
+            "p-3fd39da858d4c052495ee8b5",
+            "p-4ad7574fb2ac926baa9965df"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action told operators to comply \"within the applicable transition period\", as if one were still running.",
+          "resolutionNote": "Past tense, and the section now applies in full.",
+          "resolutionEvidence": [
+            "p-3fd39da858d4c052495ee8b5",
+            "p-4ad7574fb2ac926baa9965df"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the financial-security and cyanide rules, on which two of the periods rest, do not cover inert waste and peat waste outside category A.",
+          "resolutionNote": "Exception of art. 5.2.6.0.1, § 2, added.",
+          "resolutionEvidence": [
+            "p-955c4ae9f76315cbd948e178"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The periods for cyanide ponds were only referred to.",
+          "resolutionNote": "The steps of art. 5.2.6.7.1, § 4, are stated, one entry per group.",
+          "resolutionEvidence": [
+            "p-3fd39da858d4c052495ee8b5",
+            "p-4ad7574fb2ac926baa9965df",
+            "p-06bc6914fb616f546c4d46ce"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that rubric 2.3.11 was not read.",
+          "resolutionNote": "The archived rubric is described with its version; the 2008 text is not archived.",
+          "resolutionEvidence": [
+            "p-16a809f212b3d35a4fe16c72"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The cyanide steps, the financial-security article and the inert-waste exemption were not quoted.",
+          "resolutionNote": "Quotes added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-955c4ae9f76315cbd948e178",
+            "p-4ad7574fb2ac926baa9965df",
+            "p-06bc6914fb616f546c4d46ce"
+          ],
+          "evidenceIds": [
+            "e6",
+            "e7",
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd39da858d4c052495ee8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ad7574fb2ac926baa9965df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-955c4ae9f76315cbd948e178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bc6914fb616f546c4d46ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16a809f212b3d35a4fe16c72",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4b5c7ae1-3f83-46ce-953f-d431c8f1cd1f",
+      "inputSha256": "340a9d7c58ebbf5225ff19d498034acbab827b357e6ec00f66d7c19a602d3616",
+      "outputSha256": "8d0cf97d049c84f9fa186b6e687e53764f8b265da1b130e0ba2e02b5447c87ef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was given as UNKNOWN, so default search cannot tell whether the record applies today.",
+          "resolutionNote": "KNOWN 2016-09-05, the start of the quoted version, with the reservation that §§ 1 and 2 may be older; end date and repeal unchanged.",
+          "resolutionEvidence": [
+            "p-efaba3f47c17a52d8a6294cc",
+            "p-fdac1d6257da55cc3161f15a",
+            "p-04860d613f02cc62d8c15e96"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation did not say what the date of the version proves.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": [
+            "p-efaba3f47c17a52d8a6294cc",
+            "p-602912bee6da37721e2e4b51"
+          ],
+          "evidenceIds": [
+            "e1",
+            "e18"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efaba3f47c17a52d8a6294cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdac1d6257da55cc3161f15a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04860d613f02cc62d8c15e96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-602912bee6da37721e2e4b51",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6e516e57-7e44-4d32-a986-3221bf767623",
+      "inputSha256": "ab6640f4f7349280803c93c66c0cf282183740e6e3c368c072dc788f3959fa94",
+      "outputSha256": "c8c0d2527099697c899948227c663e90d8267bef814a5c217850f1fba04bf959",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was given as UNKNOWN, so default search cannot tell whether the record applies today.",
+          "resolutionNote": "KNOWN 2025-03-02, the latest start among the quoted versions; end date and transitional rule unchanged.",
+          "resolutionEvidence": [
+            "p-4c0e5a6f5f41863bec3dea4a",
+            "p-703c7f8145ff1a2b35f861e6",
+            "p-15816095063903bab7f00bb9"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e7",
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The archived passages that support the correction were not quoted.",
+          "resolutionNote": "Quotes e18 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-15816095063903bab7f00bb9"
+          ],
+          "evidenceIds": [
+            "e18"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not reflect the correction.",
+          "resolutionNote": "Dated line on the change added.",
+          "resolutionEvidence": [
+            "p-4c0e5a6f5f41863bec3dea4a",
+            "p-703c7f8145ff1a2b35f861e6",
+            "p-15816095063903bab7f00bb9"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e7",
+            "e1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-703c7f8145ff1a2b35f861e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15816095063903bab7f00bb9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000015",
+      "inputSha256": "248bd048cd6c7101ce6bb1b99ff95b92e3a0f6623656cc19f59c4bf56eaf5a6a",
+      "outputSha256": "84dc4cd53f55cb17418962af380f5249a4a8449964c541e243a20e3f1ecc78b9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was UNKNOWN, so default search cannot tell whether the rule applies today.",
+          "resolutionNote": "Later than strictly necessary: start of the archived version of VLAREM II art. 5.9.1.1 (scope), the latest start among the quoted parts. Art. 5.9.2.1 has no printed start date and appears to be older; that is an inference, not a recorded date.",
+          "resolutionEvidence": [
+            "p-e441ea997c66d07e30e989d8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The timing said that the start date is unknown.",
+          "resolutionNote": "It now says that the record uses a later, safe date.",
+          "resolutionEvidence": [
+            "p-0d72c7e08c0708f8aa9ff89c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000016",
+      "inputSha256": "9d979f9ef77e8c1b6dd7c057607ee0c0d6e7123b591e9a4dfe2f44ad0da4ab6e",
+      "outputSha256": "2ea8b2a504a920a95e8cc6aa9f581860e33a4bc4d0fa229c946ef12dcd6c5058",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was UNKNOWN, so default search cannot tell whether the rule applies today.",
+          "resolutionNote": "Later than strictly necessary: start of the oldest archived version of VLAREM II art. 1.1.2, which defines manure-tight. The scope article 5.9.1.1 is archived from 26 November 2022. Art. 5.9.2.1 itself has no printed start date and appears to be older; that is an inference, not a recorded date.",
+          "resolutionEvidence": [
+            "p-e032e7321bad36f5c8cb80d8",
+            "p-e441ea997c66d07e30e989d8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The timing said that the start date is unknown.",
+          "resolutionNote": "It now says that the record uses a later, safe date.",
+          "resolutionEvidence": [
+            "p-0d72c7e08c0708f8aa9ff89c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The definition of manure-tight was quoted only from the version from 12 December 2026.",
+          "resolutionNote": "The same definition in the version from 3 November 2026 is quoted.",
+          "resolutionEvidence": [
+            "p-e032e7321bad36f5c8cb80d8"
+          ],
+          "evidenceIds": [
+            "e7"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The condition did not cite the earlier version of the definition.",
+          "resolutionNote": "Evidence added; the text is unchanged.",
+          "resolutionEvidence": [
+            "p-e032e7321bad36f5c8cb80d8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e032e7321bad36f5c8cb80d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bdc07ae4-b505-40bd-8822-f8d62d3c04b2",
+      "inputSha256": "8b30cb92e44d03cca4626394b04ac14d9a135cb35a579543c78e367cd480297b",
+      "outputSha256": "3826d1c9e3a445dcb109dbf0af73f39a83e2221211429965b152a403577e4e73",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was UNKNOWN, so default search cannot tell whether the rule applies today.",
+          "resolutionNote": "Later than strictly necessary: start of the oldest archived version of VLAREM II art. 1.1.2. The decree of 1 October 2026 that produced that version does not touch these definitions, so they are older, but since when is not shown.",
+          "resolutionEvidence": [
+            "p-48da6d7684e6d9148a1ac489",
+            "p-fa5f1909fafb810eaaf34cf6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation did not say which date is used.",
+          "resolutionNote": "Sentence added.",
+          "resolutionEvidence": [
+            "p-48da6d7684e6d9148a1ac489"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5f1909fafb810eaaf34cf6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8e9ccdb-c348-4429-b339-e048b8d51c20",
+      "inputSha256": "2d108c8ad14d8469ec8ce2d543ce837fb895503af392476c1c5ae37cb34912e0",
+      "outputSha256": "cdd3ebed108408229fd7d53dbb054504ff16f524944d070400a3ac7e2bfddb17",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record named the two rubrics without saying what they cover, and read as if both were limited to refinishing outside the factory. That limit applies only to rubric 4.3; rubric 59.3, 2°, is about coating trailers.",
+          "resolutionNote": "Both routes are stated separately.",
+          "resolutionEvidence": [
+            "p-e8e9ccdbc3482429f339e048",
+            "p-37c7ca19bfb27e376a197f9e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "Rubric 4.3 excepts work with a roller, spray can or brush and the coating of buildings; the record did not say so.",
+          "resolutionNote": "Content of both rubrics and the relation to subsection 5.4.3.1 and chapter 5.59 added.",
+          "resolutionEvidence": [
+            "p-37c7ca19bfb27e376a197f9e",
+            "p-e5ca982197ccde158177b23f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 5.4.1.1 takes certain drying installations in spray booths out of the whole chapter; the record did not say so.",
+          "resolutionNote": "Exception added; the existing exception is only reworded.",
+          "resolutionEvidence": [
+            "p-6b41eed069b5a47e27bb2daf"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named no article and called the rule \"archived\".",
+          "resolutionNote": "Article, rubrics and exclusion named.",
+          "resolutionEvidence": [
+            "p-e8e9ccdbc3482429f339e048"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The actor was \"party classifying installation\"; the article sets which installations fall under the subsection.",
+          "resolutionNote": "Operator, stated as inferred.",
+          "resolutionEvidence": [
+            "p-e8e9ccdbc3482429f339e048"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The general draft warning did not say what was read.",
+          "resolutionNote": "Replaced by the versions read and what is not known.",
+          "resolutionEvidence": [
+            "p-e8e9ccdbc3482429f339e048",
+            "p-6b41eed069b5a47e27bb2daf"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The rubrics and the chapter exclusion were not quoted.",
+          "resolutionNote": "Quotes added; the existing quote is unchanged.",
+          "resolutionEvidence": [
+            "p-6b41eed069b5a47e27bb2daf",
+            "p-37c7ca19bfb27e376a197f9e",
+            "p-e5ca982197ccde158177b23f",
+            "p-e8e9ccdbc3482429f339e048"
+          ],
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+          "resolutionNote": "Later than strictly necessary: start of the archived version of the classification list, whose rubrics 4.3 and 59.3 the record describes. The scope article 5.4.3.2.1 itself is archived from 7 September 2009 and applied in these words from then, with an earlier version of the list.",
+          "resolutionEvidence": [
+            "p-37c7ca19bfb27e376a197f9e",
+            "p-e5ca982197ccde158177b23f",
+            "p-e8e9ccdbc3482429f339e048"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37c7ca19bfb27e376a197f9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5ca982197ccde158177b23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b41eed069b5a47e27bb2daf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ee1a482c-c1b6-4391-9932-d61462887b58",
+      "inputSha256": "57e0aef64f298481f5a0c3b7e682df636d6843ccf1e713fe2d62974debd66e54",
+      "outputSha256": "d5766ac2fce2dce37236bb1cc83c272132892f2de59bbf4be5dd5cbda117f34a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was UNKNOWN, so default search cannot tell whether the rule applies today.",
+          "resolutionNote": "Start of the oldest archived version of VLAREL art. 6, the latest start among the parts stated. Arts. 4 and 32 are archived from 2 March 2025, the control rule from 1 July 2024, art. 17 from 26 November 2022 and VLAREM II art. 6.5.6.3 from 3 May 2013. The rule probably applied earlier.",
+          "resolutionEvidence": [
+            "p-249bc6a48b44d16b96006a10",
+            "p-21e809de639142ac5015ab75",
+            "p-dc930ebbf9c2aa058e2e4f90"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 6 was quoted only from 11 December 2026.",
+          "resolutionNote": "The same point in the version from 1 January 2026 is quoted.",
+          "resolutionEvidence": [
+            "p-249bc6a48b44d16b96006a10"
+          ],
+          "evidenceIds": [
+            "e17"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The timing did not cite the version from 1 January 2026.",
+          "resolutionNote": "Evidence added; the text is unchanged.",
+          "resolutionEvidence": [
+            "p-249bc6a48b44d16b96006a10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e809de639142ac5015ab75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f22a4af5-4e14-412a-ac37-ae9cd27ad88e",
+      "inputSha256": "e208d88eaeb9ec3fca5bc4fcb37ab7953e67e52e8f1abda9ad174d3bc37cc23b",
+      "outputSha256": "fcd23e9dfc4c2ad4b8adf7719de5ad2ef17d54079ced5948f0e0a3ece4f3aa6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The start date was UNKNOWN, so default search cannot tell whether the rule applies today.",
+          "resolutionNote": "Start of the oldest archived version of VLAREL art. 6, the latest start among the parts stated. Art. 4 is archived from 2 March 2025, and art. 16 and art. 2 of the heating decree from 1 July 2024. The categories probably applied earlier.",
+          "resolutionEvidence": [
+            "p-249bc6a48b44d16b96006a10",
+            "p-32af783b4909785f1322ab00",
+            "p-e4b98a74258fdbd527757179",
+            "p-e0a0c67c4c5a4da5de35f8ea"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The heating decree was quoted only from 11 December 2026.",
+          "resolutionNote": "The same wording in the version from 1 July 2024 is added.",
+          "resolutionEvidence": [
+            "p-e4b98a74258fdbd527757179",
+            "p-e0a0c67c4c5a4da5de35f8ea"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The earlier version of the heating decree was not quoted.",
+          "resolutionNote": "Quotes added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-e4b98a74258fdbd527757179",
+            "p-e0a0c67c4c5a4da5de35f8ea"
+          ],
+          "evidenceIds": [
+            "e19",
+            "e20",
+            "e21"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32af783b4909785f1322ab00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4b98a74258fdbd527757179",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a0c67c4c5a4da5de35f8ea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-54e6005f-1e52-4262-9f7a-9de6615a3868 and validate.history fr-5da58590-19a7-4188-8117-e8f33a650a38",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
