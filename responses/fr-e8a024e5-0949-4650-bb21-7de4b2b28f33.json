@@ -1,0 +1,1018 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T01:09:30Z",
+  "executorCommit": "14b240e4c81919f5ef41bf28b9d3f241151c1ad0",
+  "requestCommit": "c7234597b62380e321b350b8ad43d7a256155673",
+  "resourceUsage": {
+   "processCpuNanoseconds": 1329911117,
+   "processPeakRssBytes": 905281536,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 1329910692,
+   "waitedChildCpuNanoseconds": 1248251000,
+   "waitedChildPeakRssBytes": 905281536
+  },
+  "runAttempt": "1",
+  "runId": "51699057760",
+  "startedAt": "2026-12-25T01:09:24Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-e8a024e5-0949-4650-bb21-7de4b2b28f33",
+ "requestSha256": "117dbfe5d9c83e25ff91584d17ad72194dd04a571c289071a48caba0d84113b4",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "0ccb4f829086cdaecb3ed4d3ce302599eed93d5f5f55101c798186aa652c2e5f",
+   "digestVersion": "2",
+   "executorCommit": "14b240e4c81919f5ef41bf28b9d3f241151c1ad0",
+   "mainCommit": "14b240e4c81919f5ef41bf28b9d3f241151c1ad0",
+   "propositionDigests": {
+    "lk-2c6ed5b4-f27d-4102-8512-fc59d313b443": "189b2c42c6f4e488ecc2aa28009edaa7287cbb17df1c25ba09913965528281cb",
+    "lk-2e436e67-e4bb-489c-a2c0-205d97b60746": "81c66c6f1561f02d0c0c64d809942817f57e7329bfc8135b08c574e8dbacf0bd",
+    "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d": "c0e7e6bb3c2c57e069caca39f8c2acd524b281924d17b19e69af0bb58e742a11",
+    "lk-64395198-ff1a-4756-92a3-2a572d84805d": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc",
+    "lk-721a06a2-a02c-4532-875d-0a28bc4ade88": "1f3c78463c07b2b6d8c57c26ef2d016490a2a911cc43af9a06f7510c2c18be7c",
+    "lk-76ee7029-b10d-4b0e-99bf-51cf3716b11e": "400ac35a3c3f935b9e0a6af18e546a45190f0a3b67a968614e114fbe72aa96fe",
+    "lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58": "a4e7a6b6a1e8bd51d8017716133cf935b8e4b576020e5c6aa15b599d3dd210ef",
+    "lk-8f265af6-6cb0-4886-81ef-917736f32785": "2e1057a67b754d03c3d72c1d3c953787c1748a52d5eee479cce46b5b29eb3067",
+    "lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b": "53e6e5e0979235922ab86c01346c5210dfce313cf9f86df6e34b440ca908876d",
+    "lk-997fd237-071c-4dd4-b27a-1b3f316551a1": "9e7179c4134bb3a9e4c7ae2dc9c255a2dc31b21e47b9808ec59e0af8847914b3",
+    "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3": "7ed82b65634f81e4fb698287fd8a527a3f587bdca43f2f9eb44ae95b9b53ee9f",
+    "lk-b636b679-6f08-4a16-9a81-e49b400eae3a": "1c1f995f6aa0af2318702f4751c4c2f085030945cb1712bab57d6133f01507ff",
+    "lk-c4113cdd-27a2-46a5-bcfd-9057f5a90a69": "ee6c25d727cb617a7a8824a01068c9836e24a8a82103680131718a42c1f18f53",
+    "lk-ce619912-632c-4173-b639-e89a0cecab6e": "4f46f974a5955014fecd2cd191ec14fc373cc2189f0e338dabfb9b5dbacc1b61",
+    "lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa": "81542512cdcac56eb7466ab26eee1a14098e69e6725e05e2b2394c47159470a9",
+    "lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d": "b726db230ac881a8c9515e388fa56eaf0fcf935b294206065366abd1345c204c",
+    "lk-f25ce7c3-2973-400f-b31a-165310e8423d": "ad390eb9a9f5194cc76fc9bb65bb7dc137fd95bde91c0273f77b70d6caabdf2d"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "f8dc21529ca9510f776fb0cca1cdf0f8cbb85222f4f5c898ab7cd6d791c56488",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "adc0fc75e0fcd54bdb3875f8c659488308d27df218b85775a45e5f6e79a25053",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest adc0fc75e0fc; this record has 2e1057a67b75",
+      "propositionId": "lk-8f265af6-6cb0-4886-81ef-917736f32785",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2e1057a67b754d03c3d72c1d3c953787c1748a52d5eee479cce46b5b29eb3067",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a5748a907d406e4e76efd1b7",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2e2e18f95d7f9ae418e6699b",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-eeb6c92341895861eb7e4c24",
+      "sourceId": "act-2025-12-18-various-tax",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f2442ddfa06dc2013ea551e6",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-e903df95884981c8c569454f",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-cecee296d6ca5514a7d8f976",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-e44961524d97eeeb04d4aceb",
+      "sourceId": "income-tax-code-art-550-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-3969ee234b58fe72aa3d9a72",
+      "sourceId": "income-tax-code-art-550-income-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-0e24ddbdf2027d887a039dff",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-5e40cd9b1b25219759e8b43a",
+      "sourceId": "income-tax-code-art-198bis-income-2026",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8f265af6-6cb0-4886-81ef-917736f32785",
+    "valid": true
+   },
+   {
+    "currentDigest": "6354ffdf6c464344093b642a2db84f86c1c0cfbf3d0f1a6ce8bfabb7a5dd45c8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 6354ffdf6c46; this record has 189b2c42c6f4",
+      "propositionId": "lk-2c6ed5b4-f27d-4102-8512-fc59d313b443",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "189b2c42c6f4e488ecc2aa28009edaa7287cbb17df1c25ba09913965528281cb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e68e9180300eee005e8492eb",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e68e9180300eee005e8492eb",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e68e9180300eee005e8492eb",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2c6ed5b4-f27d-4102-8512-fc59d313b443",
+    "valid": true
+   },
+   {
+    "currentDigest": "00da2d3e29abae3271433ce76f44ac715de828e8318d752ff0a8c1ae4ec84576",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 00da2d3e29ab; this record has 81c66c6f1561",
+      "propositionId": "lk-2e436e67-e4bb-489c-a2c0-205d97b60746",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "81c66c6f1561f02d0c0c64d809942817f57e7329bfc8135b08c574e8dbacf0bd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2e436e67-e4bb-489c-a2c0-205d97b60746",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "1f3c78463c07b2b6d8c57c26ef2d016490a2a911cc43af9a06f7510c2c18be7c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-721a06a2-a02c-4532-875d-0a28bc4ade88",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "81542512cdcac56eb7466ab26eee1a14098e69e6725e05e2b2394c47159470a9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d290849426d5773018517fa4",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "eeda83c9096c059a728e2d41d321f74c5147d94d22fd406a44200d25588aeddc",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0e24ddbdf2027d887a039dff",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-64395198-ff1a-4756-92a3-2a572d84805d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c0e7e6bb3c2c57e069caca39f8c2acd524b281924d17b19e69af0bb58e742a11",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0e24ddbdf2027d887a039dff",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-5e1340aa-ccf4-414d-87b2-84c34978b92d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "7ed82b65634f81e4fb698287fd8a527a3f587bdca43f2f9eb44ae95b9b53ee9f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0e24ddbdf2027d887a039dff",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "53e6e5e0979235922ab86c01346c5210dfce313cf9f86df6e34b440ca908876d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d290849426d5773018517fa4",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "9e7179c4134bb3a9e4c7ae2dc9c255a2dc31b21e47b9808ec59e0af8847914b3",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0e24ddbdf2027d887a039dff",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-d290849426d5773018517fa4",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-997fd237-071c-4dd4-b27a-1b3f316551a1",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a4e7a6b6a1e8bd51d8017716133cf935b8e4b576020e5c6aa15b599d3dd210ef",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-d290849426d5773018517fa4",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "4f46f974a5955014fecd2cd191ec14fc373cc2189f0e338dabfb9b5dbacc1b61",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0a94ea750d7587eab7351c81",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-37c7aa3c12a3d7aa86d4663e",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cb56690c50b409575ef277d4",
+      "sourceId": "mobility-greening-act-2021-11-25",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ce619912-632c-4173-b639-e89a0cecab6e",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b726db230ac881a8c9515e388fa56eaf0fcf935b294206065366abd1345c204c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d82bff811c87c3cfe1073acb",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-11cc97f496b772ab84fd1b2c",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "1c1f995f6aa0af2318702f4751c4c2f085030945cb1712bab57d6133f01507ff",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e68e9180300eee005e8492eb",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eac69ef811439443caf84182",
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b636b679-6f08-4a16-9a81-e49b400eae3a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ad390eb9a9f5194cc76fc9bb65bb7dc137fd95bde91c0273f77b70d6caabdf2d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e68e9180300eee005e8492eb",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-eac69ef811439443caf84182",
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-e68e9180300eee005e8492eb",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f25ce7c3-2973-400f-b31a-165310e8423d",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ee6c25d727cb617a7a8824a01068c9836e24a8a82103680131718a42c1f18f53",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c4113cdd-27a2-46a5-bcfd-9057f5a90a69",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "400ac35a3c3f935b9e0a6af18e546a45190f0a3b67a968614e114fbe72aa96fe",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-9230ea8aaa0ab57b0dd1e4da",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b196152b124e0262551535e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f4427e67485e037aa0792851",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-76ee7029-b10d-4b0e-99bf-51cf3716b11e",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 3
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 17,
+   "valid": 17
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
