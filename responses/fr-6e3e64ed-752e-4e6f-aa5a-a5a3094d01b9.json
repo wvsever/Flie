@@ -1,0 +1,61 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T00:25:16Z",
+  "executorCommit": "05e6c401906bafe7d61bc211098fb1c4582b3c53",
+  "requestCommit": "b85dbc821bd4acc61b32fc2aa5cdcff14be95976",
+  "resourceUsage": {
+   "processCpuNanoseconds": 907327047,
+   "processPeakRssBytes": 1166012416,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 907326735,
+   "waitedChildCpuNanoseconds": 181532000,
+   "waitedChildPeakRssBytes": 1166012416
+  },
+  "runAttempt": "1",
+  "runId": "51693145193",
+  "startedAt": "2026-12-25T00:25:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 39,
+   "path": "staged-names/lp-3374879f3b2450c43a1b5bbd-INITIAL_REVIEW-claude-20261225-rv5f11a.json",
+   "sha256": "d4bbe971bf2bddcb7e0e31c3b6ff88eca74703e68e1b2c1ef901c97c7d1fe426"
+  },
+  {
+   "bytes": 6673,
+   "path": "submissions/fr-6e3e64ed-752e-4e6f-aa5a-a5a3094d01b9/assessments/qa-e42fc0e46ef2076e80a903f256fa7006b9ea5285654bb13d2d9e86d82583fdc6.json",
+   "sha256": "14c414a38ad726b778b1611daa6773af00ea88e97b39f8e234cb2f1e82ea69a8"
+  },
+  {
+   "bytes": 12276,
+   "path": "submissions/fr-6e3e64ed-752e-4e6f-aa5a-a5a3094d01b9/result.json",
+   "sha256": "e94751296a53101ee421e69ca82b11f7426b574a520cbd6044c106b171883c56"
+  }
+ ],
+ "operation": "submit.result",
+ "requestId": "fr-6e3e64ed-752e-4e6f-aa5a-a5a3094d01b9",
+ "requestSha256": "6b08548582cafbcd7fe17f375d389c5dee8d27cde29ba8884c32397b279a5351",
+ "result": {
+  "assessments": [
+   "qa-e42fc0e46ef2076e80a903f256fa7006b9ea5285654bb13d2d9e86d82583fdc6"
+  ],
+  "corrections": [],
+  "fence": 2472,
+  "next": "Complete the claim; leave the accepted result staged for scheduled bulk publication unless bulk is disabled or an urgent explicit publication is needed.",
+  "packageId": "lp-3374879f3b2450c43a1b5bbd",
+  "phase": "INITIAL_REVIEW",
+  "publicationMode": "BULK_CANDIDATE",
+  "resultFile": "lp-3374879f3b2450c43a1b5bbd-INITIAL_REVIEW-claude-20261225-rv5f11a.json",
+  "reviewerSession": "claude-20261225-rv5f11a",
+  "staged": [
+   "staged-names/lp-3374879f3b2450c43a1b5bbd-INITIAL_REVIEW-claude-20261225-rv5f11a.json",
+   "submissions/fr-6e3e64ed-752e-4e6f-aa5a-a5a3094d01b9/assessments/qa-e42fc0e46ef2076e80a903f256fa7006b9ea5285654bb13d2d9e86d82583fdc6.json",
+   "submissions/fr-6e3e64ed-752e-4e6f-aa5a-a5a3094d01b9/result.json"
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261225-rv5f11a",
+ "status": "OK"
+}
