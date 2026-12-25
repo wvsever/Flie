@@ -1,0 +1,730 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T06:50:32Z",
+  "executorCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+  "requestCommit": "6ac8316ef1d89b5c5042600f05a8af4d696ab6d6",
+  "resourceUsage": {
+   "processCpuNanoseconds": 586924812,
+   "processPeakRssBytes": 964325376,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 586924778,
+   "waitedChildCpuNanoseconds": 8832000,
+   "waitedChildPeakRssBytes": 964325376
+  },
+  "runAttempt": "1",
+  "runId": "51742342397",
+  "startedAt": "2026-12-25T06:50:31Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-66465f13-c400-4a44-ab45-982f1e19cf64",
+ "requestSha256": "da5353274e3fe2c960cd3a02c1a9a945e57eb44597e85501e64aaeeb879eb890",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ba266201f0f5f36dd55fc1e3e73fb2168d721a91d7d9c250136afd30e5dbc32f",
+   "digestVersion": "2",
+   "executorCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+   "mainCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+   "propositionDigests": {
+    "lk-248bae32-d392-497a-93cd-dc58f5b93b01": "e1d4aa716518517fd6180bc149cade2b9088dcd9161d01b371420fa07b441b4f",
+    "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c": "a0b84823461ad6b27bc67c2386cc9499911dcbdcf6d0c745ae018b82ef5281f9",
+    "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0",
+    "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06": "602887185a95b0b408d039fc4602fb30492d2187db2f6c14af3003c913fcbd76",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217": "babec8932df15c6f8e5c89375ef4d8186efb63b9810a6f204cc755107d51a465"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "12b3657802b55f6b60eeaa43c461dbe0d68f958675b551eebebd84e3f50abf8a",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "3da17213016af6d9de71d21ef17432e9818eca6f87bd048b72b236b07c7d158f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3da17213016a; this record has e1d4aa716518",
+      "propositionId": "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e1d4aa716518517fd6180bc149cade2b9088dcd9161d01b371420fa07b441b4f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1a9de43adb7ae662175dc82e",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1a9de43adb7ae662175dc82e",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1a9de43adb7ae662175dc82e",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1a9de43adb7ae662175dc82e",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1a9de43adb7ae662175dc82e",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-fd6bf2aa795b4c80d94a7264",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e91",
+      "passageId": "p-fd6bf2aa795b4c80d94a7264",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-8570c1348485bbb5715fb9ec",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-77222a28c81c9cf7420abd61",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-1459c0367d2506cff31218ce",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-f207a6a863ab948fe1dcd86f",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-8570c1348485bbb5715fb9ec",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-9bce90d1d83e76fdcab6ad29",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e9aeaad294d0285faeac63b4",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-da2df13f6fb33d3ddcd407e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-9cfea8d849d31da31e8a450b",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-da2df13f6fb33d3ddcd407e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+    "valid": true
+   },
+   {
+    "currentDigest": "bc66474fe1dcb66421888fee193935d67ac182b1068f942946aeedb12679bb5d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest bc66474fe1dc; this record has a0b84823461a",
+      "propositionId": "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a0b84823461ad6b27bc67c2386cc9499911dcbdcf6d0c745ae018b82ef5281f9",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2357d544a5344ba4f15db658",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2357d544a5344ba4f15db658",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2357d544a5344ba4f15db658",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e90",
+      "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e91",
+      "passageId": "p-fd6bf2aa795b4c80d94a7264",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-77222a28c81c9cf7420abd61",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e35",
+      "passageId": "p-1459c0367d2506cff31218ce",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-f207a6a863ab948fe1dcd86f",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-e9aeaad294d0285faeac63b4",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-da2df13f6fb33d3ddcd407e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-9cfea8d849d31da31e8a450b",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-da2df13f6fb33d3ddcd407e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+    "valid": true
+   },
+   {
+    "currentDigest": "1aa8f2d583e9c6a820eb078d96d755c346dd7ab5c882cb6c156a048631e139ce",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1aa8f2d583e9; this record has 6188d7dbe533",
+      "propositionId": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-63ce7e93b188b2bc53636011",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-63ce7e93b188b2bc53636011",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-97b8ed07513f240381bd16ba",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-0839ea832fcea1d7cb933ae0",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-0839ea832fcea1d7cb933ae0",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-59037c7db77b41b2e0fd59ba",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-63ce7e93b188b2bc53636011",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-63ce7e93b188b2bc53636011",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-8bae090a35dc943258bc7743",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+    "valid": true
+   },
+   {
+    "currentDigest": "d36e640042645d834ecdff4f1c594a9c04d524859051215d623a6e78dd91446a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d36e64004264; this record has 602887185a95",
+      "propositionId": "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "602887185a95b0b408d039fc4602fb30492d2187db2f6c14af3003c913fcbd76",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1dec4f426eea355038b59452",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4392e24cce9dc9abb9732827",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dd23119c211f2b63494b31fe",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4392e24cce9dc9abb9732827",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-30158154461be38e14223f34",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-e8e046a2d64c8cee7989f67d",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c7dbdbb58b2a29136d983994",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c7dbdbb58b2a29136d983994",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-276c9d92dfb5324d130d20cc",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+    "valid": true
+   },
+   {
+    "currentDigest": "378b0c9eb390b0b7dbd02c884ec3f5f46b4c58fc0da74c649ab656f8aeafc2fd",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 378b0c9eb390; this record has babec8932df1",
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "babec8932df15c6f8e5c89375ef4d8186efb63b9810a6f204cc755107d51a465",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3152aadb08aa2a25ed353ea0",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8c948d8513502838dffde146",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8c948d8513502838dffde146",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8c948d8513502838dffde146",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-1a9de43adb7ae662175dc82e",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e91",
+      "passageId": "p-fd6bf2aa795b4c80d94a7264",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-893a202e173824c08b9cbd68",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b8964b8e3f7dc529049cf371",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-77222a28c81c9cf7420abd61",
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-1459c0367d2506cff31218ce",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-f207a6a863ab948fe1dcd86f",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-9bce90d1d83e76fdcab6ad29",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e31",
+      "passageId": "p-e9aeaad294d0285faeac63b4",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e32",
+      "passageId": "p-da2df13f6fb33d3ddcd407e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e33",
+      "passageId": "p-9cfea8d849d31da31e8a450b",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e34",
+      "passageId": "p-da2df13f6fb33d3ddcd407e3",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 5
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 5,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 5,
+   "valid": 5
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
