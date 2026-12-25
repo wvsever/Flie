@@ -123,6 +123,7 @@ describe('ServiceJob', () => {
     setUp();
     await mount(PAGE);
     type('#visit-findings', 'Burner cleaned (demo)');
+    type('#visit-parts', 'Ignition electrode (demo)');
     await submit(0);
     http
       .expectOne({ method: 'POST', url: `${URL}/visits` })
@@ -147,6 +148,7 @@ describe('ServiceJob', () => {
     const visit = http.expectOne({ method: 'POST', url: `${URL}/visits` });
     expect(visit.request.body).toMatchObject({
       findings: 'Burner cleaned (demo)',
+      parts: 'Ignition electrode (demo)',
       workerNumber: 'SYNTH-T-1',
     });
     visit.flush({});

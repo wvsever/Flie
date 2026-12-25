@@ -690,7 +690,7 @@ const SECTIONS: readonly Section[] = [
     name: 'applianceVisits',
     by: 'worker',
     sql: `SELECT id, appliance_id AS applianceId, done_on AS doneOn, kind,
-            worker_number AS workerNumber, reason, findings, created_at AS recordedAt
+            worker_number AS workerNumber, reason, findings, parts, created_at AS recordedAt
           FROM appliance_visits WHERE worker_id = ?1 ORDER BY done_on, id`,
   },
   {

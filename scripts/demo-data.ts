@@ -4723,7 +4723,12 @@ async function appliances(): Promise<number> {
       fuel: 'gas',
       powerWatts: 24_000,
     },
-    { kind: 'full-service', doneOn: addDays(today, -12), reference: 'SYNTH-CERT-0001' },
+    {
+      kind: 'full-service',
+      doneOn: addDays(today, -12),
+      reference: 'SYNTH-CERT-0001',
+      parts: text.maintenance.boilerParts,
+    },
   );
   const heatPump = await add(
     {

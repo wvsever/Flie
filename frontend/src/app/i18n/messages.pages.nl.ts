@@ -9226,6 +9226,7 @@ export const pagesNl: PageMessages = {
   'maintenance.visit.gasSource':
     'Naam, adres en certificaatnummer van wie het recycleerde of regenereerde',
   'maintenance.visit.findings': 'Wat er gecontroleerd, vastgesteld of gedaan is',
+  'maintenance.visit.parts': 'Gebruikte onderdelen',
   'maintenance.visit.reportBy':
     'Wie deze beurt deed, meldt ze uiterlijk op {date} aan het Vlaams Energie- en Klimaatagentschap, in de webtoepassing daarvan. Flie verstuurt ze niet.',
   'maintenance.visit.reportByBrussels':
@@ -10646,6 +10647,8 @@ export const pagesNl: PageMessages = {
   'officeYear.title': 'Het kantoorjaar',
   'officeYear.hint':
     'Wat elk jaar terugkomt. Vink een regel af als die klaar is, met de dag en waar het bewijs ligt.',
+  'officeYear.early': '{count} van je eigen regels voor {year} moeten binnenkort klaar zijn.',
+  'officeYear.early.one': '1 van je eigen regels voor {year} moet binnenkort klaar zijn.',
   'officeYear.list': 'Regels voor {year}',
   'officeYear.before': 'Terug naar {year}',
   'officeYear.after': 'Naar {year}',
@@ -12432,6 +12435,16 @@ export const pagesNl: PageMessages = {
   'officeReminder.contract': '{count} contracten met particuliere klanten hebben een uiterste dag',
   'officeReminder.contract.one': '1 contract met een particuliere klant heeft een uiterste dag',
   'officeReminder.receipts': '{site}: {count} afvalafvoeren zonder geregistreerd ontvangstbewijs',
+  'officeReminder.pollution':
+    '{site}: verontreiniging door ons op {day}, en er is nog geen melding aan de overheid of de klant genoteerd. Meld meteen; deze pagina zegt aan wie.',
+  'officeReminder.notSent':
+    '{count} facturen zijn geweigerd door de Peppol-provider of nog niet bevestigd',
+  'officeReminder.notSent.one':
+    '1 factuur is geweigerd door de Peppol-provider of nog niet bevestigd',
+  'officeReminder.certificate':
+    '{count} andere veiligheidsattesten van werknemers lopen binnenkort af of zijn pas afgelopen',
+  'officeReminder.certificate.one':
+    '1 ander veiligheidsattest van een werknemer loopt binnenkort af of is pas afgelopen',
   'officeReminder.training':
     '{count} werknemers van wie de opleiding diisocyanaten binnenkort afloopt of afgelopen is',
   'officeReminder.training.one':

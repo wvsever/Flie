@@ -32,6 +32,7 @@ const LINES = [
   ['companyNumber', 40],
   ['reference', 60],
   ['findings', 500],
+  ['parts', 500],
 ] as const;
 
 /** One act at an appliance (BC57, ADR 0116). What is not known may stay empty. */
@@ -214,6 +215,7 @@ export class VisitForm {
       gasOrigin: '',
       gasSource: '',
       findings: '',
+      parts: '',
     };
   });
   protected readonly filled = computed(() =>
@@ -267,6 +269,7 @@ export class VisitForm {
       gasOrigin: GAS_ORIGINS.find((origin) => this.filled() && origin === draft.gasOrigin) ?? null,
       gasSource: text(draft.gasSource, this.sourced()),
       findings: text(draft.findings),
+      parts: text(draft.parts),
     });
   }
 }

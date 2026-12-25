@@ -4,6 +4,7 @@ import { localDateIn } from '../../src/domain/dates';
 import { yearsBefore } from '../../src/domain/retention';
 import { addDays } from '../../src/domain/timesheets';
 import { D1OfficeMailLog } from '../../src/worker/adapters/d1-office-mail-log';
+import { OFFICE_DUE } from '../../src/worker/adapters/d1-office-register-store';
 import worker from '../../src/worker/index';
 import {
   call,
@@ -285,6 +286,29 @@ describe('company papers and the office year', () => {
     ).toEqual([409, undefined, 'already-recorded']);
     await api('DELETE', `/office-tasks/${task.id}`);
     expect((await list('/office-ticks')).records).toHaveLength(2);
+  });
+
+  it('asks for a line of early January before the new year', async () => {
+    const on = async (day: string): Promise<unknown> =>
+      (await env.DB.prepare(OFFICE_DUE).bind(day).first<{ tasks: number }>())?.tasks;
+    const january = { firstYear: 2025, dueMonth: 1, dueDay: 10 };
+    const task = await add('/office-tasks', { name: 'Union premium (demo)', ...january });
+    await add('/office-tasks', { name: 'Last year (demo)', ...january, lastYear: 2025 });
+    await add('/office-ticks', {
+      year: 2025,
+      outcome: 'done',
+      doneOn: '2025-01-09',
+      taskId: task.id,
+    });
+    expect(await on('2025-12-10')).toBe(1);
+    expect(await on('2025-12-11')).toBe(2);
+    await add('/office-ticks', {
+      year: 2026,
+      outcome: 'done',
+      doneOn: '2025-12-20',
+      taskId: task.id,
+    });
+    expect(await on('2025-12-20')).toBe(1);
   });
 
   it('e-mails counts once a week, only while the choice is on', async () => {

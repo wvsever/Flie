@@ -14723,6 +14723,9 @@ paths:
                     contractDates,
                     productsToComplete,
                     trainingsEnding,
+                    certificatesEnding,
+                    pollution,
+                    invoicesNotSent,
                     asbestosNotices,
                     asbestosTrainings,
                   ]
@@ -14815,6 +14818,25 @@ paths:
                         title: { type: string }
                         plannedOn: { type: string, format: date }
                         moved: { type: boolean }
+                  certificatesEnding:
+                    type: integer
+                    minimum: 0
+                    description: Other safety qualifications of active workers that end within 30 days or ended less than 90 days ago, one per worker and kind.
+                  pollution:
+                    type: array
+                    maxItems: 20
+                    description: Pollution we caused in the last 90 days without a notice to the authority, or in Wallonia to the client or operator; empty while the pollution log is off.
+                    items:
+                      type: object
+                      required: [worksiteId, worksiteLabel, happenedOn]
+                      properties:
+                        worksiteId: { type: string, format: uuid }
+                        worksiteLabel: { type: string }
+                        happenedOn: { type: string, format: date }
+                  invoicesNotSent:
+                    type: integer
+                    minimum: 0
+                    description: Invoices whose last sending over Peppol was refused or has no answer, in the last 30 days.
                   asbestosTrainings:
                     type: integer
                     minimum: 0
@@ -22438,7 +22460,7 @@ components:
     JobVisit:
       type: object
       description: An earlier visit as the technician reads it; never who did it, nor their number.
-      required: [id, doneOn, kind, refrigerant, quantityGrams, reason, findings]
+      required: [id, doneOn, kind, refrigerant, quantityGrams, reason, findings, parts]
       properties:
         id: { type: string, format: uuid }
         doneOn: { type: string, format: date }
@@ -22447,6 +22469,7 @@ components:
         quantityGrams: { type: [integer, 'null'] }
         reason: { type: [string, 'null'] }
         findings: { type: [string, 'null'] }
+        parts: { type: [string, 'null'] }
     ServiceJob:
       type: object
       required: [enabled, siteLabel, address, region, country, today, title, appliance, complaint]
@@ -22668,6 +22691,7 @@ components:
         gasOrigin: { type: [string, 'null'], enum: [new, recycled, reclaimed, null] }
         gasSource: { type: [string, 'null'], maxLength: 200 }
         findings: { type: [string, 'null'], maxLength: 500 }
+        parts: { type: [string, 'null'], maxLength: 500, description: Parts used. }
     ApplianceVisit:
       allOf:
         - $ref: '#/components/schemas/ApplianceVisitFields'
