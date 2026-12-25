@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6585fa52df0cf8c0e6f8e6c0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "d7ddd82d4f0fda53d2cd937134563adfe86eaa07",
+  "startedAt": "2026-12-24T22:59:28Z",
+  "completedAt": "2026-12-24T22:59:28Z",
+  "assigned": [
+    "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+    "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+      "inputSha256": "d285b5d89dc55ff0ea3ee23cc3620d75f5ca5ec1e8f4fc40fd93988ce1579480",
+      "outputSha256": "952ab37c4a48d499693c520131c68fe8834b095289a8f17507fc03e7c83a71e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The recorded start of 1 November 1991 is too early for the wording that names the Regional Government, which art. 10 has only since 1 January 1994.",
+          "resolutionNote": "Start date set to 1 January 1994 on the amendment marker in the cited art. 10.",
+          "resolutionEvidence": ["p-8de2139ba5a4db14f4cfe70c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8de2139ba5a4db14f4cfe70c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+      "inputSha256": "52a5022356f1be535733a9ae15a608d343dbc899ab21ac55bee3e000aece7a2a",
+      "outputSha256": "86e1dc8febf7b0fdc826773dabe08da7aefc56300d68a8a3e8710eb37a5d7c30",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The recorded start of 15 April 2023 is too early for the art. 8bis period on Saturday students that the record also states; it applies from 1 July 2023.",
+          "resolutionNote": "Start date set to 1 July 2023 on arts. 7 and 8 of the archived agreement of 26 June 2023.",
+          "resolutionEvidence": ["p-5564e5bcf0aaf1a7edf03b8c", "p-19d76d8d6c7e89ed79ec3554"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-f5f19c0e-b487-4a78-a3c0-be789d92d35e and validate.history fr-4e74f8f9-f5af-4b1f-adbf-a7aa3ca2fc8c",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+}

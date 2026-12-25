@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-13cce71a-6438-4fd3-9af7-12e141ab1517",
   "kind": "exception",
-  "title": "Flemish Energiebesluit: Protected customer premium uplift termination for article 6.4.1/1/4",
+  "title": "Flemish Energiebesluit art. 6.4.1/6/2, second paragraph: the 20% increase for protected customers no longer applies to payout applications for the label premium of art. 6.4.1/1/4 submitted from 1 January 2025; that premium itself closed after 30 June 2026, except for label premiums activated before 2025 (payout application by 30 June 2030 at the latest)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
   "evidence": [
@@ -15,6 +15,56 @@
       "versionStart": "2024-03-31",
       "versionEnd": "",
       "quote": "In afwijking van het eerste lid is de verhoging voor beschermde afnemers niet meer van toepassing op aanvragen voor de uitbetaling van de premie, vermeld in artikel 6.4.1/1/4, die worden ingediend vanaf 1 januari 2025."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-405f8d94dd88e368ff31ed07",
+      "versionId": "1508262",
+      "versionStart": "2024-03-31",
+      "versionEnd": "",
+      "quote": "Voor beschermde afnemers worden de premies, vermeld in artikel 6.4.1/1/2 en artikel 6.4.1/1/4 met 20% verhoogd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-dd23119c211f2b63494b31fe",
+      "versionId": "1536094",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "§5. De premies waarop de aanvraagprocedure uit dit artikel, zoals van kracht op 1 januari 2025, van toepassing is, kunnen worden aangevraagd tot en met 30 juni 2026."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c7dbdbb58b2a29136d983994",
+      "versionId": "1536101",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Voor de labelpremies die zijn geactiveerd vóór 1 januari 2025"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c7dbdbb58b2a29136d983994",
+      "versionId": "1536101",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "kan de geactiveerde labelpremie voor uitbetaling worden aangevraagd als de aanvraag tot uitbetaling wordt ingediend binnen de zes maanden nadat de termijn van vijf jaar na de datum van het energieprestatiecertificaat"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-c7dbdbb58b2a29136d983994",
+      "versionId": "1536101",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "is verstreken, en niet later dan 30 juni 2030."
     }
   ],
   "actor": {
@@ -22,16 +72,40 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "The protected-customer uplift no longer applies to payout applications submitted from 1 January 2025",
-    "evidenceIds": ["e1"]
+    "text": "The 20% increase for protected customers no longer applies to payout applications for the premium of art. 6.4.1/1/4 submitted from 1 January 2025.",
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "The premium under the application procedure in force on 1 January 2025 could be applied for up to and including 30 June 2026; no new application under it is possible.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Label premiums activated before 1 January 2025 can still be applied for: within six months after the five-year period from the date of the energy performance certificate has ended, and not later than 30 June 2030 (art. 12.3.39).",
+      "evidenceIds": ["e4", "e5", "e6"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Archived article 6.4.1/6/2., publisher version 1508262, recorded start 2024-03-31T00:00:00, recorded end unknown; these are source metadata, not verified legal applicability.",
     "Only the narrow cited claim is proposed; check surrounding conditions, exceptions, subsequent law and current applicability independently. No executable rule or entitlement."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e1"],
+      "note": "The exception covers payout applications submitted from 1 January 2025. The archived article version itself starts on 31 March 2024."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2030-07-01",
+      "evidenceIds": ["e6", "e3"],
+      "note": "Exclusive. Art. 6.4.1/6/2 has no end date of its own. After 30 June 2030 no payout application for this premium is possible, so the exception has no further use. For the procedure in force on 1 January 2025 this was already so after 30 June 2026."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }
