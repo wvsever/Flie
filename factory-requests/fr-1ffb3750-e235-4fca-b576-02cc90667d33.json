@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-1ffb3750-e235-4fca-b576-02cc90667d33",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3044,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-d2e2487655861d9f59322859",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "4de66f52032e8efbb6de0d4f684f5171cbd37c49",
+      "startedAt": "2026-12-25T19:19:19Z",
+      "completedAt": "2026-12-25T19:19:19Z",
+      "assigned": [
+        "lk-82289a70-5bd6-40c2-a446-d272a7c49b16"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-82289a70-5bd6-40c2-a446-d272a7c49b16",
+          "inputSha256": "54e7186422e10017848433aee2602927d8bf38344dd1f73c58b6ec4d4b33b1a3",
+          "outputSha256": "ec8eebf0164c4c7c0eca3dfe9e55750ebc4fd09ea3a9580cef8838a8e497112a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+              "resolutionNote": "Start of the archived version of the article and of its scope article, 2009-03-01.",
+              "resolutionEvidence": [
+                "p-82289a705bd600c29446d272",
+                "p-0e6d832e1b3f19f7fdf3c6c4"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-82289a705bd600c29446d272",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-dfbd9c28-22a3-4d19-a18e-719481f88690 and validate.history fr-5c547380-5c08-405f-b7c3-ee3fc241f06c",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Adds only a sourced start date to reviewed records (ADR 0058, amendment of 23 December 2026). Agents working for this improver session read each record and the archived start, amendment and transitional clauses; records without an archived proof were left undated. Each date needs one independent review."
+    },
+    "propositions": {
+      "lk-82289a70-5bd6-40c2-a446-d272a7c49b16": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-82289a70-5bd6-40c2-a446-d272a7c49b16",
+        "kind": "exception",
+        "title": "Class 3 composting facility equipment and register exemption",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-82289a705bd600c29446d272",
+            "versionId": "",
+            "versionStart": "2009-03-01",
+            "versionEnd": "",
+            "quote": "In afwijking van de algemeen geldende bepalingen voor inrichtingen voor de verwerking van afvalstoffen is geen weegbrug, groenscherm noch afvalstoffenregister vereist voor inrichtingen ingedeeld in klasse 3."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-82289a705bd600c29446d272",
+            "versionId": "",
+            "versionStart": "2009-03-01",
+            "versionEnd": "",
+            "quote": "ART. 5.2.2.3.2. (vanaf 2009-03-01)"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+            "versionId": "",
+            "versionStart": "2009-03-01",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze subafdeling zijn van toepassing op de inrichtingen, vermeld in de subrubrieken 2.2.3, a), b) en c) van de indelingslijst."
+          }
+        ],
+        "actor": {
+          "text": "Class 3 facility in the scope of subdepartment 5.2.2.3",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "The archived provision exempts the facility from a weighbridge, green screen and waste register.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Class 3; verify facility classification and other record duties.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2009-03-01",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e1"
+            ],
+            "note": "Start of the archived version of VLAREM II art. 5.2.2.3.2. Its scope article, 5.2.2.3.1 (subrubrics 2.2.3, a), b) and c): composting), starts on the same day. An earlier version may have applied before this date. The article sets aside only the general VLAREM II rules for waste treatment facilities; register duties under other legislation and the compost diary of art. 5.2.2.3.4 are not affected."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex text shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      }
+    }
+  },
+  "baseCommit": "4de66f52032e8efbb6de0d4f684f5171cbd37c49",
+  "createdAt": "2026-12-25T19:19:20Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
