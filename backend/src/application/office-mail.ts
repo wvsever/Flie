@@ -20,7 +20,7 @@ import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import type { Clock, Random } from './identity-ports';
 import { openVisitsDue, type OpenVisits } from './inspection-visits';
 import type { MailSender } from './mail-ports';
-import { CLAIM_WITHIN_DAYS } from './office-reminders';
+import { CLAIM_WITHIN_DAYS, pumpingSeason } from './office-reminders';
 import { openPaperwork, type PaperworkFound, type PaperworkSources } from './open-paperwork';
 import { mailReminders, type LoggedReminder, type ReminderMailLog } from './reminder-mail';
 
@@ -81,6 +81,7 @@ export async function sendOfficeMail(deps: OfficeMailDeps): Promise<OfficeMailRu
   const counts: OfficeCounts = {
     ...found.counts,
     ...paperworkCounts(await openPaperwork(found.paperwork, choices, deps.paperworkSources)),
+    pumping: choices.pumpingLog && pumpingSeason(today) ? found.counts.pumping : 0,
     tenders: found.tenders.reduce((sum, tender) => sum + tenderDatesDue(tender, today), 0),
     letters: choices.vehicleLetters
       ? found.letters.filter((letter) => letterWaits(letter, today)).length

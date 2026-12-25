@@ -1,0 +1,595 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-675d4efdef44df92080cf4c1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:08Z",
+  "completedAt": "2026-12-25T06:52:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010-codex-2027-01-07",
+      "sourceSha256": "97562245d6d7e4fb799e6b209411572a46f5499e0eee0edaf2dc71cdf5c26aa7"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0"
+    }
+  ],
+  "assigned": [
+    "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+    "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+    "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+    "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+    "lk-d88df858-7265-44d8-bf92-d9a2af248217"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-248bae32-d392-497a-93cd-dc58f5b93b01",
+      "inputSha256": "3da17213016af6d9de71d21ef17432e9818eca6f87bd048b72b236b07c7d158f",
+      "outputSha256": "e1d4aa716518517fd6180bc149cade2b9088dcd9161d01b371420fa07b441b4f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record repeats the sheet's footnote 5 that an (additional) floor insulation layer below the minimum Rd \"komt wel in aanmerking voor MVL\" without condition and says the legal basis of Mijn VerbouwLening was not read. The binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12 (version 1535839 from 1 January 2026; same text in the Codex version valid on 7 January 2027) grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria) and for 5° \"de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 5°\". An extra layer below the minimum thus counts for the loan only when placed by a contractor and bringing the element to the minimum Rd; the sheet's unconditional reading goes beyond the binding text. The same article's last paragraph also lets related works count for the loan when the applicant shows the element already meets the insulation level, which differs from the sheet's \"only with sufficient new insulation\". Binding text leads; this conflict must be stated, not left as unread guidance.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010, version 1535839 from 1 January 2026; same wording for these parts in the Codex text valid on 7 January 2027, p-77222a28/p-99c7033e): first paragraph, 1° grants the verbouwlening for the categories of art. 5.189, § 2, first paragraph, 1° to 6°; 5° for 'de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°'; the paragraph on investments of 1° and 5° requires connection to the distribution network or first use before 1 January 2006; the last paragraph sets the related-works conditions. Where the reviewers differ, the text supports claude-w25-rev-b's quotation of 5° (all four numerals; rev-a's quotation names only the numeral of this category). Exception 1 now states the sheet's footnote 5 as guidance and the binding MVL rule (contractor-placed additional insulation to reach Rd 2 m²K/W of art. 6.4.1/1, § 1, first paragraph, 5°, building-age condition); condition 0 adds the last paragraph, 4° (foundation works 4°, d) together with 4°, a) or where the 4°, a) works were already done at the level of art. 6.4.1/1, first paragraph, 5°) — the text's alternative is limited to foundation works, not all related floor works; a new condition states the 1° scope; title and limitation 1 changed (other loan rules named as not read).",
+          "evidenceIds": ["e91"],
+          "missingSource": "Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010 p-b8964b8e3f7dc529049cf371 and p-f207a6a863ab948fe1dcd86f; flemish-energy-decree-2010-codex-2027-01-07 p-77222a28c81c9cf7420abd61) is archived but not cited",
+          "proposedCorrection": "Cite art. 7.9.2/0/12, first paragraph, 1° and 5° and its last paragraph; state that for MVL an additional floor layer counts only if placed by a contractor to reach the minimum Rd of art. 6.4.1/1, § 1, first paragraph, 5°, and that related works also count where the element already meets the insulation level; keep the sheet's footnote 5 as guidance that is broader than the binding text and drop the limitation that the MVL basis was not read (or narrow it to any ministerial rules not searched).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e11", "e12", "e13", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states the sheet's footnote 5 ('Komt niet in aanmerking voor MVP, komt wel in aanmerking voor MVL') as the MVL rule and says the legal basis and conditions of MVL were not read, but the binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12, first paragraph (version 1535839 from 1 January 2026, unchanged in the Codex text valid on 7 January 2027), grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria, as art. 5.189, § 2, last paragraph also says) and 5° 'de investering in de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°', and the fourth paragraph limits 1° and 5° to buildings connected to the grid or first used before 1 January 2006. So under the binding text an additional layer counts for MVL only where it brings the element to the minimum Rd of 2 m²K/W (art. 6.4.1/1, § 1, first paragraph, 5°); the sheet's broader wording is guidance that the instrument narrows, and the instrument must lead.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010, version 1535839 from 1 January 2026; same wording for these parts in the Codex text valid on 7 January 2027, p-77222a28/p-99c7033e): first paragraph, 1° grants the verbouwlening for the categories of art. 5.189, § 2, first paragraph, 1° to 6°; 5° for 'de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°'; the paragraph on investments of 1° and 5° requires connection to the distribution network or first use before 1 January 2006; the last paragraph sets the related-works conditions. Where the reviewers differ, the text supports claude-w25-rev-b's quotation of 5° (all four numerals; rev-a's quotation names only the numeral of this category). Exception 1, title and limitation 1 changed as proposed: the additional layer counts for MVL only where a contractor places it to reach Rd 2 m²K/W, for a building connected or first used before 1 January 2006; the sheet's broader wording is kept as guidance.",
+          "evidenceIds": ["e3", "e91"],
+          "missingSource": "flemish-energy-decree-2010 art. 7.9.2/0/12 (p-b8964b8e3f7dc529049cf371)",
+          "proposedCorrection": "State the binding MVL rule from Energiebesluit art. 7.9.2/0/12, first paragraph, 1° and 5° and fourth paragraph (quote 5°), and restate the footnote-5 statement as the sheet's wording, narrowed by the instrument: an additional floor or basement-ceiling layer counts for MVL only where it reaches the minimum Rd 2 m²K/W, for a building connected or first used before 1 January 2006; adjust the title and drop the limitation that the MVL basis was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e12", "e13", "e14", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f2] The sheet itself (pages 1/9 and 2/9, 'Welke informatie moet verplicht op de offerte staan?' / 'Welke informatie moet de factuur verplicht vermelden?') lists the technical and energy properties of the materials 'zoals specifiek vermeld bij elke categorie van werken' and the renovated areas as mandatory quote and invoice content; only the detailed per-category list in the annex is headed 'sterk aangeraden'. 'It does not require' overstates the sheet.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on sheet pages 1/9 and 2/9: 'Welke informatie moet verplicht op de offerte staan?' and 'Welke informatie moet de factuur verplicht vermelden?' list the technical and energy properties 'zoals specifiek vermeld bij elke categorie van werken' and the areas; the annex list is headed 'sterk aangeraden'. Condition 1 and limitation 2 now say both, as guidance.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say that the sheet lists the technical and energy properties and areas as mandatory quote and invoice content (pages 1-2) and calls the detailed per-category items 'sterk aangeraden'; guidance, the binding particulars being in the ministerial decree of 25 February 2026 records.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionEvidence": ["e21", "e22", "e23", "e24", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f3] For MVP the binding related-works rule is Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 4°, b) and c) ('samen met de werkzaamheden, vermeld in punt a)') and § 3, fourth paragraph (4°, d) foundations only together with 4°, a)); the record cites only the sheet.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition 0 now quotes art. 5.189, § 2, first paragraph, 4°, b) and c) ('samen met de werkzaamheden, vermeld in punt a)') and § 3, fourth paragraph (4°, d) only together with 4°, a)) beside the sheet statement.",
+          "proposedCorrection": "Add the art. 5.189, § 2, 4°, b)-c) and § 3, fourth paragraph wording (or link lk-b7e51807 or the relevant record) beside the sheet statement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit art. 7.9.2/0/8 and the other verbouwlening provisions and ministerial loan rules: not read for this record (only art. 7.9.2/0/12 was needed for the findings)"
+      ]
+    },
+    {
+      "propositionId": "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+      "inputSha256": "bc66474fe1dcb66421888fee193935d67ac182b1068f942946aeedb12679bb5d",
+      "outputSha256": "a0b84823461ad6b27bc67c2386cc9499911dcbdcf6d0c745ae018b82ef5281f9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-a f1] The record repeats the sheet's footnote 5 that an (additional) roof or attic-floor insulation layer below the minimum Rd \"komt wel in aanmerking voor MVL\" without condition and says the legal basis of Mijn VerbouwLening was not read. The binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12 (version 1535839 from 1 January 2026; same text in the Codex version valid on 7 January 2027) grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria) and for 5° \"de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°\". An extra layer below the minimum thus counts for the loan only when placed by a contractor and bringing the element to the minimum Rd; the sheet's unconditional reading goes beyond the binding text. The same article's last paragraph also lets related works count for the loan when the applicant shows the element already meets the insulation level, which differs from the sheet's \"only with sufficient new insulation\". Binding text leads; this conflict must be stated, not left as unread guidance.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010, version 1535839 from 1 January 2026; same wording for these parts in the Codex text valid on 7 January 2027, p-77222a28/p-99c7033e): first paragraph, 1° grants the verbouwlening for the categories of art. 5.189, § 2, first paragraph, 1° to 6°; 5° for 'de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°'; the paragraph on investments of 1° and 5° requires connection to the distribution network or first use before 1 January 2006; the last paragraph sets the related-works conditions. Where the reviewers differ, the text supports claude-w25-rev-b's quotation of 5° (all four numerals; rev-a's quotation names only the numeral of this category). Exception 1 now states the sheet's footnote 5 as guidance and the binding MVL rule (contractor-placed additional insulation to reach Rd 4.5 m²K/W of art. 6.4.1/1, § 1, first paragraph, 1°, building-age condition); condition 1 adds the last paragraph, 1° (roof works 1°, b) to g) together with 1°, a) or where the dwelling already meets the insulation level of art. 6.4.1/1, first paragraph, 1°); title and limitation 1 changed.",
+          "evidenceIds": ["e91"],
+          "missingSource": "Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010 p-b8964b8e3f7dc529049cf371 and p-f207a6a863ab948fe1dcd86f; flemish-energy-decree-2010-codex-2027-01-07 p-77222a28c81c9cf7420abd61) is archived but not cited",
+          "proposedCorrection": "Cite art. 7.9.2/0/12, first paragraph, 1° and 5° and its last paragraph; state that for MVL an additional roof or attic-floor layer counts only if placed by a contractor to reach the minimum Rd of art. 6.4.1/1, § 1, first paragraph, 1°, and that related works also count where the element already meets the insulation level; keep the sheet's footnote 5 as guidance that is broader than the binding text and drop the limitation that the MVL basis was not read (or narrow it to any ministerial rules not searched).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e31", "e32", "e33", "e34", "e20"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The title and conditions state that roof windows and domes need Ug ≤ 1.0 W/m²K \"for an MVP application only\", following the sheet's footnote 3, and treat MVL as guidance only. Energiebesluit art. 7.9.2/0/12, first paragraph, 1° grants the verbouwlening for the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6°, and art. 5.189, § 2, 1°, f) lists roof penetrations with \"de lichtkoepels die voorzien zijn van glas met een warmtegeleidingscoëfficiënt (Ug) van maximaal 1,0 W/m2K\"; art. 5.189, § 2 also states that works 1° to 6° qualify for a verbouwlening. On the binding text the dome glass requirement therefore also applies to MVL; the sheet's footnote conflicts with the instrument, which is the default (D-047877e9 / Q-e694eb3e).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. 5.189, § 2, first paragraph, 1°, f) lists 'de lichtkoepels die voorzien zijn van glas met een warmtegeleidingscoëfficiënt (Ug) van maximaal 1,0 W/m2K'; § 2 says works 1° to 6° qualify for the allowance and 'komen in aanmerking voor een verbouwlening'; art. 7.9.2/0/12, first paragraph, 1° applies those categories to the loan. Title, condition 0 and quantity 0 now state the dome Ug condition for MVP and MVL, record footnote 3 as guidance conflicting with the binding text (which leads), and note that the reach of the Ug value to roof windows (dak(vlak)ramen) is not explicit.",
+          "evidenceIds": ["e3", "e90", "e14"],
+          "proposedCorrection": "Drop \"for an MVP application only\" from the title and quantities as a statement of law; state that the binding list of works (art. 5.189, § 2, 1°, f), applied to the loan by art. 7.9.2/0/12, 1°) sets Ug ≤ 1.0 W/m²K for roof domes for both MVP and MVL, record the sheet's footnote 3 as guidance that conflicts with it, and note that the grammatical reach of the Ug condition to roof windows (dak(vlak)ramen) is not explicit in the binding text.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionEvidence": ["e14", "e31", "e35", "e3", "e90"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states the sheet's footnote 5 ('Komt niet in aanmerking voor MVP, komt wel in aanmerking voor MVL') as the MVL rule and says the legal basis and conditions of MVL were not read, but the binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12, first paragraph (version 1535839 from 1 January 2026, unchanged in the Codex text valid on 7 January 2027), grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria, as art. 5.189, § 2, last paragraph also says) and 5° 'de investering in de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°', and the fourth paragraph limits 1° and 5° to buildings connected to the grid or first used before 1 January 2006. So under the binding text an additional layer counts for MVL only where it brings the element to the minimum Rd of 4.5 m²K/W (art. 6.4.1/1, § 1, first paragraph, 1°); the sheet's broader wording is guidance that the instrument narrows, and the instrument must lead. The same art. 7.9.2/0/12, first paragraph, 1° makes the roof category of art. 5.189, § 2, first paragraph, 1°, including f) roof domes 'voorzien van glas met een warmtegeleidingscoëfficiënt (Ug) van maximaal 1,0 W/m2K', the MVL scope, so the title's 'Ug ≤ 1.0 W/m²K for an MVP application only' (from footnote 3) is not supported by the instrument.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010, version 1535839 from 1 January 2026; same wording for these parts in the Codex text valid on 7 January 2027, p-77222a28/p-99c7033e): first paragraph, 1° grants the verbouwlening for the categories of art. 5.189, § 2, first paragraph, 1° to 6°; 5° for 'de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°'; the paragraph on investments of 1° and 5° requires connection to the distribution network or first use before 1 January 2006; the last paragraph sets the related-works conditions. Where the reviewers differ, the text supports claude-w25-rev-b's quotation of 5° (all four numerals; rev-a's quotation names only the numeral of this category). Exception 1, condition 0, quantity 0, title and limitation 1 changed as proposed: the additional layer counts for MVL only where a contractor places it to reach Rd 4.5 m²K/W, for a building connected or first used before 1 January 2006, and the roof category with the dome Ug condition is the same for MVP and MVL; footnotes 3 and 5 are kept as guidance.",
+          "evidenceIds": ["e3", "e5", "e90", "e91", "e14"],
+          "missingSource": "flemish-energy-decree-2010 art. 7.9.2/0/12 (p-b8964b8e3f7dc529049cf371)",
+          "proposedCorrection": "Quote Energiebesluit art. 7.9.2/0/12, first paragraph, 1° and 5° and fourth paragraph; state that for MVL an additional roof or attic-floor layer counts only where it reaches Rd 4.5 m²K/W, and that the binding roof category (with the Ug ≤ 1.0 dome condition) is the same for MVP and MVL; keep the sheet's footnotes 3 and 5 as guidance that the instrument does not support, and adjust the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e32", "e33", "e34", "e11", "e14", "e31"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f2] The sheet (pages 1/9 and 2/9) lists the technical and energy properties of the materials 'zoals specifiek vermeld bij elke categorie van werken' and the areas as mandatory quote and invoice content; only the annex's per-category list is headed 'sterk aangeraden'. 'It does not require' overstates the sheet.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on sheet pages 1/9 and 2/9 (mandatory quote and invoice content lists technical and energy properties per category and areas; annex 'sterk aangeraden'). Condition 3 and limitation 2 now say both, as guidance.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Say that the sheet lists technical and energy properties and areas as mandatory quote/invoice content and calls the detailed items 'sterk aangeraden' (guidance).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionEvidence": ["e21", "e22", "e23", "e24", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit art. 7.9.2/0/8 and the other verbouwlening provisions and ministerial loan rules: not read for this record (only art. 7.9.2/0/12 was needed for the findings)"
+      ]
+    },
+    {
+      "propositionId": "lk-523a2ad6-1731-41e2-948e-f9fa9f3266a9",
+      "inputSha256": "1aa8f2d583e9c6a820eb078d96d755c346dd7ab5c882cb6c156a048631e139ce",
+      "outputSha256": "6188d7dbe533f1b39e479341b59c80c7fbb8f01ff0e77c73d8a3d400f3c225c0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Energiebesluit art. 9.3.7 (version 1546007 from 1 September 2026) sets, 'in afwijking van artikel 9.3.1 en 9.3.4', other minimum levels where the building or unit changes destination within six years of the deed (for example a house converted to an apartment takes the apartment levels of art. 9.3.4 that applied at the deed date, a dwelling converted to non-residential use takes the art. 9.3.1 levels, conversion to an industrial or agricultural building none), and art. 9.3.4, second and third paragraphs, keep the levels for buildings merged or split within six years. The record states the 2028-2045 levels without this derogation in the same chapter; only the art. 9.3.5 exemptions are linked (lk-adc709ec), and no active record states art. 9.3.7.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Energiebesluit art. 9.3.7 (version 1546007 from 1 September 2026, the only archived version; same in the Codex text valid on 7 January 2027) sets, 'in afwijking van artikel 9.3.1 en 9.3.4', other minimum levels on a change of destination within six years of the deed (1° to 11°); art. 9.3.4, second and third paragraphs (version 1546005) cover merger and split within six years. Two exceptions added quoting the opening words, 7°, 8° and 11° of art. 9.3.7 and both art. 9.3.4 paragraphs; title extended.",
+          "missingSource": "flemish-energy-decree-2010 art. 9.3.7 (p-a3e79ad7243c52a2bbc1ad26)",
+          "proposedCorrection": "Add an exception (or a linked EXCEPTION_TO record) for art. 9.3.7: on a change of destination within six years the levels of 9.3.7, 1°-11° apply instead (quote the opening words and the relevant points), and mention the merge/split paragraphs of art. 9.3.4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus claude-w25-rev-b f2] The decree-level exclusions of Energiedecreet art. 11.2/2.1, § 1 (divorce or end of cohabitation between co-owners, transfers between existing co-owners or spouses keeping a main residence, expropriation, split or merger of legal persons) and its § 1, second paragraph, 2° (a later transferee also meets a tightened level) bear on which deeds trigger these levels; a pointer to the records that hold them would help.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation 2 now points to the active records that state Energiedecreet art. 11.2/2.1, § 1 (lk-2a3ab99c, lk-2b4bb183, lk-12614894), described by their titles; no rule from that article is stated in this record.",
+          "proposedCorrection": "Add cross-references to the Energiedecreet art. 11.2/2.1, § 1 records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bae090a35dc943258bc7743",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97b8ed07513f240381bd16ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiedecreet art. 11.2/2.1, § 1 text: not read for this record; only the titles of the records that state it were read to add the pointer"
+      ],
+      "dependencyDigests": {
+        "lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3": "1e9deb0703a6219af6225796d68ea491dcf531cc88de56f18e1083a0320f7388"
+      }
+    },
+    {
+      "propositionId": "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+      "inputSha256": "d36e640042645d834ecdff4f1c594a9c04d524859051215d623a6e78dd91446a",
+      "outputSha256": "602887185a95b0b408d039fc4602fb30492d2187db2f6c14af3003c913fcbd76",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f1] Energiebesluit art. 12.3.39 (version 1536101 from 1 January 2026, same in the Codex text valid on 7 January 2027) is a transitional rule for 'labelpremies die zijn geactiveerd vóór 1 januari 2025' to which the art. 6.4.1/1/4 procedure as in force before 1 January 2025 still applies: their payment can be requested 'binnen de zes maanden nadat de termijn van vijf jaar na de datum van het energieprestatiecertificaat ... is verstreken, en niet later dan 30 juni 2030'. The record states the twelve-month window of § 1 as the current rule and says the interaction with the 30 June 2026 cut-off of § 5 was not established, while the instrument sets a different window and an absolute end date for the pre-2025 premiums.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Energiebesluit art. 12.3.39 (version 1536101 from 1 January 2026; identical in the Codex text valid on 7 January 2027) lets label premiums activated before 1 January 2025, to which the art. 6.4.1/1/4 procedure as in force before 1 January 2025 still applies, be paid on a request filed 'binnen de zes maanden nadat de termijn van vijf jaar ... is verstreken, en niet later dan 30 juni 2030'. Added as timing and exception, title extended; the 'not established' limitation is narrowed to whether § 5 also covers the payment request of § 1, and the unread art. 112 of the 2023 decree and pre-2025 text are named.",
+          "missingSource": "flemish-energy-decree-2010 art. 12.3.39 (p-c7dbdbb58b2a29136d983994)",
+          "proposedCorrection": "Add art. 12.3.39 as a timing exception: for label premiums activated before 1 January 2025 under the pre-2025 procedure the payment request is filed within six months after the five-year term, and not later than 30 June 2030; keep the twelve-month window for the § 1 premium as in force since 1 January 2025 (applications up to 30 June 2026 under § 5), and replace the 'not established' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e9", "e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f2] Energiebesluit art. 6.4.1/6, § 6 excludes housing companies from the art. 6.4.1/1/4 premium for their social-housing dwellings; a cross-reference (lk-886f278a / lk-d33d491d) would complete the actor.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Read art. 6.4.1/6, § 6 in the versions from 1 July 2025 to 31 December 2026 and from 1 January 2027 (no premiums under art. 6.4.1/1/4 to housing companies for dwellings within their art. 4.40 tasks); a limitation now cross-references lk-886f278a and lk-d33d491d. No evidence was added because the two versions do not overlap in time.",
+          "resolutionEvidence": ["p-e330c2f301946885529868c7", "p-e750025e269678049f07e8e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-276c9d92dfb5324d130d20cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 16 June 2023, art. 112, and Energiebesluit art. 6.4.1/1/4 as in force on 31 December 2024: not read (named as unknown in limitation 1)"
+      ]
+    },
+    {
+      "propositionId": "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "inputSha256": "378b0c9eb390b0b7dbd02c884ec3f5f46b4c58fc0da74c649ab656f8aeafc2fd",
+      "outputSha256": "babec8932df15c6f8e5c89375ef4d8186efb63b9810a6f204cc755107d51a465",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record repeats the sheet's footnote 5 that an (additional) outer-wall (inside or outside) insulation layer below the minimum Rd \"komt wel in aanmerking voor MVL\" without condition and says the legal basis of Mijn VerbouwLening was not read. The binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12 (version 1535839 from 1 January 2026; same text in the Codex version valid on 7 January 2027) grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria) and for 5° \"de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 3° and 4° (cavity filling, 2°, is not named)\". An extra layer below the minimum thus counts for the loan only when placed by a contractor and bringing the element to the minimum Rd; the sheet's unconditional reading goes beyond the binding text. The same article's last paragraph also lets related works count for the loan when the applicant shows the element already meets the insulation level, which differs from the sheet's \"only with sufficient new insulation\". Binding text leads; this conflict must be stated, not left as unread guidance.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010, version 1535839 from 1 January 2026; same wording for these parts in the Codex text valid on 7 January 2027, p-77222a28/p-99c7033e): first paragraph, 1° grants the verbouwlening for the categories of art. 5.189, § 2, first paragraph, 1° to 6°; 5° for 'de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°'; the paragraph on investments of 1° and 5° requires connection to the distribution network or first use before 1 January 2006; the last paragraph sets the related-works conditions. Where the reviewers differ, the text supports claude-w25-rev-b's quotation of 5° (all four numerals; rev-a's quotation names only the numeral of this category). Exception 0 now states the sheet's footnote 5 as guidance and the binding MVL rule (contractor-placed additional insulation to reach Rd 3 m²K/W outside or 2 m²K/W inside, art. 6.4.1/1, § 1, first paragraph, 3° and 4°; cavity filling, 2°, not named; building-age condition); condition 1 adds the last paragraph, 2° (works 2°, e) and f) together with a), b) or c) or where the outer wall meets the level of art. 6.4.1/1, first paragraph, 2°, 3° or 4°); a new condition states the 1° scope; title and limitation 1 changed.",
+          "evidenceIds": ["e91", "e6"],
+          "missingSource": "Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010 p-b8964b8e3f7dc529049cf371 and p-f207a6a863ab948fe1dcd86f; flemish-energy-decree-2010-codex-2027-01-07 p-77222a28c81c9cf7420abd61) is archived but not cited",
+          "proposedCorrection": "Cite art. 7.9.2/0/12, first paragraph, 1° and 5° and its last paragraph; state that for MVL an additional outer-wall (inside or outside) layer counts only if placed by a contractor to reach the minimum Rd of art. 6.4.1/1, § 1, first paragraph, 3° and 4° (cavity filling, 2°, is not named), and that related works also count where the element already meets the insulation level; keep the sheet's footnote 5 as guidance that is broader than the binding text and drop the limitation that the MVL basis was not read (or narrow it to any ministerial rules not searched).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e21", "e22", "e23", "e24", "e26"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record states the sheet's footnote 5 ('Komt niet in aanmerking voor MVP, komt wel in aanmerking voor MVL') as the MVL rule and says the legal basis and conditions of MVL were not read, but the binding basis is archived in the same instrument: Energiebesluit art. 7.9.2/0/12, first paragraph (version 1535839 from 1 January 2026, unchanged in the Codex text valid on 7 January 2027), grants the verbouwlening for 1° the categories of works of Besluit Vlaamse Codex Wonen art. 5.189, § 2, first paragraph, 1° to 6° (whose insulation items carry the art. 6.4.1/1 criteria, as art. 5.189, § 2, last paragraph also says) and 5° 'de investering in de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°', and the fourth paragraph limits 1° and 5° to buildings connected to the grid or first used before 1 January 2006. So under the binding text an additional layer counts for MVL only where it brings the element to the minimum Rd of 2 m²K/W inside (art. 6.4.1/1, § 1, first paragraph, 4°) or 3 m²K/W outside (3°); cavity filling (2°) is not in 5°; the sheet's broader wording is guidance that the instrument narrows, and the instrument must lead.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in Energiebesluit art. 7.9.2/0/12 (flemish-energy-decree-2010, version 1535839 from 1 January 2026; same wording for these parts in the Codex text valid on 7 January 2027, p-77222a28/p-99c7033e): first paragraph, 1° grants the verbouwlening for the categories of art. 5.189, § 2, first paragraph, 1° to 6°; 5° for 'de plaatsing door een aannemer van bijkomende isolatie om te komen tot de minimale warmteweerstand Rd, vermeld in artikel 6.4.1/1, §1, eerste lid, 1°, 3°, 4° en 5°'; the paragraph on investments of 1° and 5° requires connection to the distribution network or first use before 1 January 2006; the last paragraph sets the related-works conditions. Where the reviewers differ, the text supports claude-w25-rev-b's quotation of 5° (all four numerals; rev-a's quotation names only the numeral of this category). Exception 0, title and limitation 1 changed as proposed: the additional inside or outside layer counts for MVL only where a contractor places it to reach Rd 2 or 3 m²K/W, for a building connected or first used before 1 January 2006; cavity filling is not in 5°; footnote 5 kept as guidance.",
+          "evidenceIds": ["e6", "e7", "e91"],
+          "missingSource": "flemish-energy-decree-2010 art. 7.9.2/0/12 (p-b8964b8e3f7dc529049cf371)",
+          "proposedCorrection": "Quote Energiebesluit art. 7.9.2/0/12, first paragraph, 1° and 5° and fourth paragraph; state that for MVL an additional inside or outside wall layer counts only where it reaches Rd 2 or 3 m²K/W, and keep footnote 5 as the sheet's broader wording; adjust the title and the 'MVL basis not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e22", "e23", "e24", "e13", "e14"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f2] The sheet (pages 1/9 and 2/9) lists the technical and energy properties of the materials and the areas as mandatory quote and invoice content; only the annex per-category list is 'sterk aangeraden'. 'It does not require' overstates the sheet.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified on sheet pages 1/9 and 2/9 (mandatory quote and invoice content lists technical and energy properties per category and areas; annex 'sterk aangeraden'). Condition 3 and limitation 3 now say both, as guidance.",
+          "evidenceIds": ["e9"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionEvidence": ["e31", "e32", "e33", "e34", "e9"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f3] For MVP art. 5.189, § 3, second paragraph lets e) asbestos cladding removal and f) balcony balustrades count only together with outer-wall insulation a), b) or c); the record cites only the sheet for related works. The STS condition for cavity filling sits in the same pre-1-July-2025 table row as the architect/certificate condition, which the limitation notes only for the latter.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition 1 now quotes art. 5.189, § 2, first paragraph, 2°, d) to g) and § 3, second paragraph (e) and f) only together with a), b) or c)) and the MVL rule of art. 7.9.2/0/12, last paragraph, 2°; limitation 1 notes that the STS condition for cavity filling also stands in the row for applications filed before 1 July 2025 (verified in p-893a202e, art. 6.4.1/1, § 1, 2°).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionEvidence": ["e27", "e28", "e26", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8964b8e3f7dc529049cf371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f207a6a863ab948fe1dcd86f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77222a28c81c9cf7420abd61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c7033e1d61918d21fdaeac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c948d8513502838dffde146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ac06c04c5e6d20a8f4c55e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9de43adb7ae662175dc82e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd6bf2aa795b4c80d94a7264",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit art. 7.9.2/0/8 and the other verbouwlening provisions and ministerial loan rules: not read for this record (only art. 7.9.2/0/12 was needed for the findings)",
+        "STS 71-1 and Energiebesluit art. 8.5.1: not archived or not read (unchanged)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10051 propositions; worktree at main 908d450c673e with the five corrections; no warning on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10051 records, 4373 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-66465f13-c400-4a44-ab45-982f1e19cf64 and validate.history fr-f423919d-f14d-4498-b17b-6ffd8d35f34e",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "OK, allValid true for 5 records at main d0d5e2a87802, expectedDigests matched (only INFO DIFFERS_FROM_MAIN); history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-675d4efdef44df92080cf4c1, fence 2743 (scope improvement:lp-fc4f29ba7078c36847c3f556), routed by improvement.plan fr-1e88d2b5-8236-4dbf-b621-ca430c08673f. Findings handled: the published Opus FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-fc4f29ba7078c36847c3f556 for the five IMPROVE records; all 7 MAJOR and 8 MINOR findings resolved, none dismissed; no split, merge or new record. Where the reviewers differ on the wording of Energiebesluit art. 7.9.2/0/12, 5° the archived text ('1°, 3°, 4° en 5°') supports claude-w25-rev-b. REMARKS and EXCLUDED records of the plan were not edited. No twin found: a corpus search for the footnote-5 MVL wording, 'for an MVP application only' and 'Mijn VerbouwLening were not read' finds only the three corrected sheet records (lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2 quotes footnote 3 only for the contractor certificate, a different statement). No record was split, so no typed edges to split records arise."
+}

@@ -1,0 +1,727 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-af375c32e6d970f65d1cf6ee",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "0ddbb9c469285333a640c3826f9e23bc3b008707",
+  "startedAt": "2026-12-25T02:40:16Z",
+  "completedAt": "2026-12-25T02:44:51Z",
+  "assigned": [
+    "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+    "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+    "lk-1516d83e-492d-4910-a844-fc92dc83624e",
+    "lk-167a27b0-ee65-499e-b636-75a109b403d8",
+    "lk-1d9c0ff7-a72b-4932-bec8-180533e1f376",
+    "lk-1efc675e-3ee1-4f54-b293-d9c977cdf946",
+    "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+    "lk-93375dd9-98cd-4a92-bb03-07c9949b12ba",
+    "lk-c23504bf-1170-45d4-bfeb-f0763415208c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b0de976-a97c-404c-9778-39bce6ef86a8",
+      "inputSha256": "7fcfc697e09aad3f9ccaf349ade516d4151633bd1cd1908ed59e35d9f5b5175c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b294012d1bf4cfa391bfff1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (annex 1 to VLAREM I) as in force on 31 May 2015: not archived; its rubric explanations, notes and exceptions incorporated by Annex I footnotes (2)-(4) could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "7fcfc697e09aad3f9ccaf349ade516d4151633bd1cd1908ed59e35d9f5b5175c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I classifies installations operated in Flanders whose exploitation began before 1 June 2015; it binds any operator or transferor of such an installation, including a construction company that operates it, subject to the art. 21 exclusions.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO Annex I version 1356683 (row, description and category letter, legend), Annex I footnotes (identical in 1356683 and fragment 1540429), art. 21 version 1494946 (current, no future version archived), and arts. 61/62 (62 has a version in force from 6 Dec 2026 that keeps the A schedule). Searched ACTIVE propositions at the base commit for the same row. Row 33.1 (pulp manufacture) category O confirmed; no other ACTIVE record states this row."
+    },
+    {
+      "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+      "inputSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same VLAREBO Annex I row (rubric 15.5, STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN, category A) from Codex fragment version 1540305, whose row text and category are identical to consolidated version 1356683 cited here. Two ACTIVE records state one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe (it states the art. 21 scope, exclusions and footnotes); mark lk-7016b71a-2f4a-42a2-af92-000000000125 MERGED with this record as successor and add a MERGED_FROM relationship here, as done for rubric 30.4.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE",
+          "note": "Cited by duplicate lk-7016b71a-2f4a-42a2-af92-000000000125 (version 1540305); same row 15.5 category A."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (annex 1 to VLAREM I) as in force on 31 May 2015: not archived; its rubric explanations, notes and exceptions incorporated by Annex I footnotes (2)-(4) could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I classifies installations operated in Flanders whose exploitation began before 1 June 2015; it binds any operator or transferor of such an installation, including a construction company that operates it, subject to the art. 21 exclusions.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO Annex I version 1356683 (row, description and category letter, legend), Annex I footnotes (identical in 1356683 and fragment 1540429), art. 21 version 1494946 (current, no future version archived), and arts. 61/62 (62 has a version in force from 6 Dec 2026 that keeps the A schedule). Searched ACTIVE propositions at the base commit for the same row. Content of the record is otherwise correct."
+    },
+    {
+      "propositionId": "lk-12462556-0a51-4887-b581-7eab1a0afa72",
+      "inputSha256": "6b454d3f80eb566669d60bc30249d52fbe8e6b9fff0814a37b0384bef21b6d23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aef641f254c64256eea8db5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c46ec4e4f05399fc1732b2a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (annex 1 to VLAREM I) as in force on 31 May 2015: not archived; its rubric explanations, notes and exceptions incorporated by Annex I footnotes (2)-(4) could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "6b454d3f80eb566669d60bc30249d52fbe8e6b9fff0814a37b0384bef21b6d23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I classifies installations operated in Flanders whose exploitation began before 1 June 2015; it binds any operator or transferor of such an installation, including a construction company that operates it, subject to the art. 21 exclusions.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO Annex I version 1356683 (row, description and category letter, legend), Annex I footnotes (identical in 1356683 and fragment 1540429), art. 21 version 1494946 (current, no future version archived), and arts. 61/62 (62 has a version in force from 6 Dec 2026 that keeps the A schedule). Searched ACTIVE propositions at the base commit for the same row. Row hierarchy 2 > 2.2 > 2.2.1 > a) inerte afvalstoffen, category A, confirmed (identical in fragment 1540429). Other ACTIVE 2.2.1/2.2.2 records cover different sub-rows, not this one."
+    },
+    {
+      "propositionId": "lk-1516d83e-492d-4910-a844-fc92dc83624e",
+      "inputSha256": "e37bae278b13f6c174a998e5842c51f7f52700a26181c6bd1652d57d2de5c2e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e4eade3c2e83b957d11b808d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b564fa0820959decd886341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a6b51961651870335f8bc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (annex 1 to VLAREM I) as in force on 31 May 2015: not archived; its rubric explanations, notes and exceptions incorporated by Annex I footnotes (2)-(4) could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "e37bae278b13f6c174a998e5842c51f7f52700a26181c6bd1652d57d2de5c2e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I classifies installations operated in Flanders whose exploitation began before 1 June 2015; it binds any operator or transferor of such an installation, including a construction company that operates it, subject to the art. 21 exclusions.",
+        "blind": false
+      },
+      "notes": "Verified against archived VLAREBO Annex I version 1356683 (row, description and category letter, legend), Annex I footnotes (identical in 1356683 and fragment 1540429), art. 21 version 1494946 (current, no future version archived), and arts. 61/62 (62 has a version in force from 6 Dec 2026 that keeps the A schedule). Searched ACTIVE propositions at the base commit for the same row. Row 30.4 Asfaltbetoncentrales category A confirmed; the former duplicate lk-7016b71a-2f4a-42a2-af92-000000000099 is MERGED. Attested non-blind because the record's limitations report earlier reviewers' conclusions."
+    },
+    {
+      "propositionId": "lk-167a27b0-ee65-499e-b636-75a109b403d8",
+      "inputSha256": "1b65cf1efc238ba841fbc948e054a206f0f942fbe1c75270d74babd2d5b9fcf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b077a657b0a9a711f186c18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (annex 1 to VLAREM I) as in force on 31 May 2015: not archived; its rubric explanations, notes and exceptions incorporated by Annex I footnotes (2)-(4) could not be checked.",
+        "VLAREM I annex 6, parts 1 and 2 (quantity thresholds referred to by rubric 17.2.2): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "1b65cf1efc238ba841fbc948e054a206f0f942fbe1c75270d74babd2d5b9fcf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I classifies installations operated in Flanders whose exploitation began before 1 June 2015; it binds any operator or transferor of such an installation, including a construction company that operates it, subject to the art. 21 exclusions.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO Annex I version 1356683 (row, description and category letter, legend), Annex I footnotes (identical in 1356683 and fragment 1540429), art. 21 version 1494946 (current, no future version archived), and arts. 61/62 (62 has a version in force from 6 Dec 2026 that keeps the A schedule). Searched ACTIVE propositions at the base commit for the same row. Row 17.2.2 (VR-plichtige inrichting, kolom 3, [...] as in the source) category B under parent 17.2 (major-accident installations) confirmed."
+    },
+    {
+      "propositionId": "lk-1d9c0ff7-a72b-4932-bec8-180533e1f376",
+      "inputSha256": "b30de1e6c3859745d58032e19759d62e90142c3fcb693358f2226fd1bf454c72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5eaf416b0fed71fcbb419473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9992bdfa06642fcc00ad636e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cbfae79298f1016565cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (annex 1 to VLAREM I) as in force on 31 May 2015: not archived; its rubric explanations, notes and exceptions incorporated by Annex I footnotes (2)-(4) could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "b30de1e6c3859745d58032e19759d62e90142c3fcb693358f2226fd1bf454c72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I classifies installations operated in Flanders whose exploitation began before 1 June 2015; it binds any operator or transferor of such an installation, including a construction company that operates it, subject to the art. 21 exclusions.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO Annex I version 1356683 (row, description and category letter, legend), Annex I footnotes (identical in 1356683 and fragment 1540429), art. 21 version 1494946 (current, no future version archived), and arts. 61/62 (62 has a version in force from 6 Dec 2026 that keeps the A schedule). Searched ACTIVE propositions at the base commit for the same row. Row 7.14 (carbon black production, >20 MW) category B confirmed."
+    },
+    {
+      "propositionId": "lk-1efc675e-3ee1-4f54-b293-d9c977cdf946",
+      "inputSha256": "22ebb882c5cab83ba7770982ecb01e3e09726cd542b1ffb84301799eb8f4a413",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-65bea184d5d14c0141525a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c42be50ae432ae1e943743f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d7820ee369a04e469000a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (annex 1 to VLAREM I) as in force on 31 May 2015: not archived; its rubric explanations, notes and exceptions incorporated by Annex I footnotes (2)-(4) could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "22ebb882c5cab83ba7770982ecb01e3e09726cd542b1ffb84301799eb8f4a413",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I classifies installations operated in Flanders whose exploitation began before 1 June 2015; it binds any operator or transferor of such an installation, including a construction company that operates it, subject to the art. 21 exclusions.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO Annex I version 1356683 (row, description and category letter, legend), Annex I footnotes (identical in 1356683 and fragment 1540429), art. 21 version 1494946 (current, no future version archived), and arts. 61/62 (62 has a version in force from 6 Dec 2026 that keeps the A schedule). Searched ACTIVE propositions at the base commit for the same row. Row 2.4.6 (underground storage of hazardous waste >50 t) category B confirmed; identical in fragment 1540429."
+    },
+    {
+      "propositionId": "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+      "inputSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same VLAREBO Annex I row (rubric 4.5, storage of more than 10 t of coating products excluding rubrics 17 and 48, category A) from Codex fragment version 1540435, whose row text and category are identical to consolidated version 1356683 cited here. Two ACTIVE records state one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad (it states the art. 21 scope, exclusions and footnotes); mark lk-7016b71a-2f4a-42a2-af92-000000000151 MERGED with this record as successor and add a MERGED_FROM relationship here.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bebc3d888a9c61ad817d7a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "DUPLICATE",
+          "note": "Cited by duplicate lk-7016b71a-2f4a-42a2-af92-000000000151 (version 1540435); same row 4.5 category A."
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification list (annex 1 to VLAREM I) as in force on 31 May 2015: not archived; its rubric explanations, notes and exceptions incorporated by Annex I footnotes (2)-(4) could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex I classifies installations operated in Flanders whose exploitation began before 1 June 2015; it binds any operator or transferor of such an installation, including a construction company that operates it, subject to the art. 21 exclusions.",
+        "blind": true
+      },
+      "notes": "Verified against archived VLAREBO Annex I version 1356683 (row, description and category letter, legend), Annex I footnotes (identical in 1356683 and fragment 1540429), art. 21 version 1494946 (current, no future version archived), and arts. 61/62 (62 has a version in force from 6 Dec 2026 that keeps the A schedule). Searched ACTIVE propositions at the base commit for the same row. Content of the record is otherwise correct."
+    },
+    {
+      "propositionId": "lk-93375dd9-98cd-4a92-bb03-07c9949b12ba",
+      "inputSha256": "8745845393579c6a3f8616db3c0c2423490f5ccb90c805468e231e23534123e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 30bis requires the investigation for the 'onroerend geheel' under forced co-ownership (the whole complex) where a risk installation stood on the land before the co-ownership or in the common parts; the title's 'for common property' narrows this to the common parts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Title: '... for a building complex in forced co-ownership where a risk installation stood on the land or in the common parts ...'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b82063272e8429464dca946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Soil Decree art. 30bis in its original (pre-18 July 2022) wording and the inserting decree: not archived, so the date from which the duty applied cannot be verified."
+      ],
+      "attestation": {
+        "propositionSha256": "8745845393579c6a3f8616db3c0c2423490f5ccb90c805468e231e23534123e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis binds associations of co-owners (or co-owners) of Flemish forced co-ownership complexes, which includes a construction company only as co-owner or developer-owner; it is binding Flemish law.",
+        "blind": true
+      },
+      "notes": "Verified against Soil Decree art. 30bis version 1451111 (only archived version, from 18 July 2022, no end date, no future version), art. 30 and art. 102 for context, art. 2, 17 b) (association of co-owners as user). Actor, alternative actor, two alternative conditions and the passed deadline are stated correctly; the record leaves the continuing effect of an unperformed investigation and the original start date UNKNOWN, as the archive warrants. No other ACTIVE record states art. 30bis."
+    },
+    {
+      "propositionId": "lk-c23504bf-1170-45d4-bfeb-f0763415208c",
+      "inputSha256": "c70eaecdc3d2fddf9cf7cb00c68ab87976d5177dd5be5288b45c52beee7fac4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d7408b9940fbf65162fbb66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfe0f5404a9f5aea595be73e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d552ec4666873af1e35b3a36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-275a7ab8bc2dc879000dafe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274654b9aaab19d3017fdebb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c70eaecdc3d2fddf9cf7cb00c68ab87976d5177dd5be5288b45c52beee7fac4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 176 § 3 governs how references to the 1995 soil decree in any Flemish legal text are read, which bears on every soil obligation of a construction company in Flanders.",
+        "blind": true
+      },
+      "notes": "Verified against Soil Decree art. 176 (version 1083156, §§ 1-3, no dates in Codex), art. 178 (entry into force on dates set by the Flemish Government) and VLAREBO art. 236 (Soil Decree except art. 176 § 2 in force 1 June 2008). § 3 is a single interpretive rule, correctly stated; applicationFrom 2008-06-01 is supported by binding text. No other ACTIVE record states it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0ddbb9c469285333a640c3826f9e23bc3b008707",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0ddbb9c469285333a640c3826f9e23bc3b008707",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.3
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW from prepared bundle fr-5a602988-3993-4918-bb52-830896387133; legal text verified in the archived Codex JSON of flemish-vlarebo-2007 and flemish-soil-decree-2006."
+}
