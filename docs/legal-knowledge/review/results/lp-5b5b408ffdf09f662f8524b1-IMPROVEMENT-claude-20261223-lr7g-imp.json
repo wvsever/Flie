@@ -1,0 +1,512 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5b5b408ffdf09f662f8524b1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "50c1c711fba127848c9c63296472d5d099a4ad16",
+  "startedAt": "2026-12-24T13:34:35Z",
+  "completedAt": "2026-12-24T13:34:35Z",
+  "assigned": [
+    "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+    "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+    "lk-28388bba-2953-4dc7-b656-8c16251850da",
+    "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9",
+    "lk-3d25d48a-318e-47d3-a89c-49d79960ad74",
+    "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+    "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+    "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+    "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11",
+    "lk-644cebcc-c752-4eec-85fc-0829830115bf",
+    "lk-82927d0a-2ed0-4066-bb89-6bd1e38ea341",
+    "lk-d1c20cca-d45d-4cc8-b033-70ddff1205a8",
+    "lk-f2df1028-b27a-4171-8901-11cc1b9ebbc1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd",
+      "inputSha256": "fba141dee7d836f34b7eb49dccea35709e162af3ebbfccf345306cec5ba30f32",
+      "outputSha256": "95b34e893917bfd3e0a1eaf3e7ea588b1f10286a2c074c3d2b1f6a8b7fbbe184",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 5 of the royal decree of 4 September 2023 applies the new arts. 25 and 33 only to contracts published, or with an invitation to tender, from 1 November 2023. The note does not say so; the start date itself is right.",
+          "resolutionNote": "The note now gives the first-application limit of art. 5 of the amending decree and says that this decree is not archived. No transitional entry, because no archived passage proves it.",
+          "resolutionEvidence": ["p-15d3b25029a75c6db3342d78", "p-9ca93f640e61b6bc56d8c66e"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Art. 5 of the amending royal decree of 4 September 2023 applies it only to contracts announced, or that should have been announced, from its entry into force on 1 November 2023 (read on marchespublics.wallonie.be; not archived). Older contracts that still run keep release of the bond on request.",
+          "resolutionNote": "The note now gives the first-application limit of art. 5 of the amending decree and says that this decree is not archived. No transitional entry, because no archived passage proves it.",
+          "resolutionEvidence": ["p-15d3b25029a75c6db3342d78", "p-9ca93f640e61b6bc56d8c66e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ca93f640e61b6bc56d8c66e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+      "inputSha256": "a499e5405e88d876a8cbca721e27b5f650a03d16180decfd20fceaa732ac05f0",
+      "outputSha256": "dc0d976590d00abf926fe280a29282355753a3a5aa55a9e4b641e167f62751e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. According to published legal commentary (legalnews.be, not the decree itself), the royal decree of 12 August 2024 applies to contracts announced from 1 January 2025, and older contracts keep the earlier 30 + 30 day system. The limitation leaves this transition open.",
+          "resolutionNote": "The note now gives the first-application limit from the Codex Vlaanderen editorial note and marks it as unverified until the amending decree is archived. No transitional entry, because no archived passage proves it.",
+          "resolutionEvidence": ["p-47152112a3d24761f8767186"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "According to published commentary (legalnews.be, cms.law) the payment rules of the royal decree of 12 August 2024 apply only to contracts published from 1 January 2025; older contracts keep the separate verification and payment periods. The transitional article itself was not read. The note does not say so; the start date itself is right.",
+          "resolutionNote": "The note now gives the first-application limit from the Codex Vlaanderen editorial note and marks it as unverified until the amending decree is archived. No transitional entry, because no archived passage proves it.",
+          "resolutionEvidence": ["p-47152112a3d24761f8767186"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47152112a3d24761f8767186",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+      "inputSha256": "775ac72be7a7a28d49a0bbb739b3ccac3369b1df5453b863142c959a4dc63a79",
+      "outputSha256": "2329cc86f6f34b8cf83193f180bd476cd67510007fe8459c59a62b5ee10e08a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9",
+      "inputSha256": "9fbe6b5ad0db55cd275930c1f2aa9df6c9c4a5706202259e3c1b6c7edb590eed",
+      "outputSha256": "f29cf8ffa6ad7ca4e1794963b85ca7fe132264aa3784c0a6492394b5d6abb59c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "Arts. 161 and 161/1 of the archived decree say that some articles also apply to contracts published before 30 June 2017. This suggests that the other articles of the 2017 reform, including this one, apply only to contracts published or invited from that date. The note does not mention that limit.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3d25d48a-318e-47d3-a89c-49d79960ad74",
+      "inputSha256": "cb3f275e84d89eff747a6a5e2bc986ef8ef230d2e5e33d2ff87872955c0c45dc",
+      "outputSha256": "bbb57ddec829d466ea4c4085871b6e17ec0caac9985324a83fb8ae42c9798444",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+      "inputSha256": "a55993e35df3fd6e74c50c24578bfa11556eb258c14ad4cfe5aa71fcf03237b9",
+      "outputSha256": "b13590dfe6619c4d34536e20155f39f1b5f02652cc545cebc912e85986670dd9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+      "inputSha256": "be2e27002f35e541b8ab031cacc40c0794ee42ec03bbeb73205d3777f43b4af5",
+      "outputSha256": "0bca76a224244ceca764cb362f9a301fa917bf7f75b452a5a55765e6c2478a30",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+      "inputSha256": "6ee8fb6e50280a45e5fb1e322aa76bb1eab0ee3505122108eaf2e2038d8f4c53",
+      "outputSha256": "758e22babc2042bac0f091d5ee23d9ea3c58a5b606c219a5d77b8367cfa1bc24",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The report to the King of the royal decree of 15 April 2018 states that the rules as amended by the royal decree of 22 June 2017 apply only to contracts published (or, without prior publication, with an invitation to tender) from 30 June 2017. A contract from before that date keeps the older wording. The note does not say so; the start date itself is right.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The date matches the amendment marker in the consolidation, but application depends on the announcement of the contract. Arts. 161 and 161/1 of the same decree say that only arts. 38/1, 38/2 and 38/19 also apply to contracts announced before 30 June 2017; this implies that the other changes of 2017 do not reach those contracts. The record does not mention this.",
+          "resolutionNote": "The start-date note now says that, on arts. 161 and 161/1, the 2017 wording does not reach contracts published or invited before 30 June 2017, and that the clause of the amending decree itself is not archived. Kept as a note, not a transitional entry, because the archive shows the rule only indirectly.",
+          "resolutionEvidence": ["p-626479b47b613f99a8d9c3cc", "p-c267095f6bf096c5a4676eed"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c267095f6bf096c5a4676eed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11",
+      "inputSha256": "d2e356912c69668495c27aa0361e52c922d59542c4d9c06fcb676ca49fe52686",
+      "outputSha256": "f717160c6353956c064a1fdcbc673978b5b12e85c2fe14f28490191ef935200d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date is later than the quoted wording needs. The only basis for 1 January 2025 is the Justel marker (5) of art. 9 (royal decree of 12 August 2024, art. 3), but that marker brackets only paragraphs 2, 3 and 3/1. The quoted derogation rule is paragraph 4, under marker (3), in force 30 June 2017, with the deletion of exception 2° under marker (4), in force 28 April 2018, which leaves the signed agreement as the only exception, as the record states. Every other quoted part dates from 30 June 2017 or earlier, so the note is wrong that this is the start of the quoted parts of art. 9. The rule is still shown as in force today.",
+          "resolutionNote": "Start date set to 28 April 2018 with the markers of art. 9 § 4 quoted; the note explains why the marker of 1 January 2025 does not count.",
+          "resolutionEvidence": ["p-35bfbb6cc2a21ad20599fa07"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-644cebcc-c752-4eec-85fc-0829830115bf",
+      "inputSha256": "0d717771a91a087a5795a82db5ad331d1f18a52fc16e9bc5a052672433c34643",
+      "outputSha256": "ab213b2155ff083843be494dc07f5fde3ae3c445b090a4a6b30cc24d7c767ec9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 14, § 2, 3° also requires taxable persons with several business seats to keep a centralisation daybook (centralisatiedagboek) with the total receipts per rate at the end of each return period, and requires an electronically kept receipts book or cash register to be electronically accessible at the seat during the same period. The record mentions neither, and its list of parts not summarised does not name them.",
+          "resolutionNote": "Both rules added with quotes: the centralisation daybook as a condition, the electronic access in the timing entry on the business seat. They no longer need a place in the limitation on what is not summarised.",
+          "resolutionEvidence": ["p-399ff3d2e901e953c78d07f0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-399ff3d2e901e953c78d07f0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-82927d0a-2ed0-4066-bb89-6bd1e38ea341",
+      "inputSha256": "6cc9e5ac87dbe5be44370ba4e9262de71bb00fc235ba3bd0999b47699ce83419",
+      "outputSha256": "658e6504c55f1130a64d42dfb98d4f60df3faef6ce08d71f95644e199437d787",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/4/text",
+          "resolution": "RESOLVED",
+          "explanation": "The scope condition first requires that the contract is not one that art. 6 § 1 excludes and then says that arts. 37 to 38/6 also apply to the contracts of art. 6 § 1, 1° to 8°. For this article the exclusion therefore has no effect, and the first half contradicts the second. The correct result can be read from the last clause.",
+          "resolutionNote": "The scope condition no longer requires that the contract is outside the art. 6 § 1 list; it says that art. 6 § 2 applies arts. 37 to 38/6, and so this definition, to those contracts.",
+          "resolutionEvidence": ["p-f883e0991051e43ee029f500"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d1c20cca-d45d-4cc8-b033-70ddff1205a8",
+      "inputSha256": "da4dfdb4b961231ea544d8f022a4b7199e7c70c23a6c6258fe2bc656e5fa1b90",
+      "outputSha256": "29baf4238c05b8477ddc3633cf0f1a0c2f37907dc63c5a6e8b21bbe7f9d7eaac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The second paragraph of point 3.13 allows maintenance with protective measures when shutdown is not possible, but the third and fourth paragraphs forbid cleaning or repairing tools or appliances in motion, and restrict tightening and lubricating. The record neither states nor points to these prohibitions, although separate records hold them.",
+          "resolutionNote": "The limitations now name the prohibitions of point 3.13, third and fourth paragraphs, and the three records that hold them.",
+          "resolutionEvidence": ["p-4159bcd85783cf64eb1cbfc6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4159bcd85783cf64eb1cbfc6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f2df1028-b27a-4171-8901-11cc1b9ebbc1",
+      "inputSha256": "cc309f588f0d8248b9ec0a0268efda6781169f5e8108d09e6e566d97abae3e77",
+      "outputSha256": "0d9dcd301c9432f9a2fa97393133fbf08b0fd4befab3e82f072a9b6bb24f289d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The condition states only a request of the approved occupational physicians. Under art. V.5-23 the medical social inspectors may also impose the exceptional and the continued surveillance. For external workers art. V.5-18, § 2 adds that the physician informs the employer of the external company, who sends a worker who is no longer exposed to the Federal agency for occupational risks. A construction company working in a controlled zone would normally be that employer. Neither point is stated or named as left out. After the worker has left, a doctor designated by the agency decides the duration (§ 1, third paragraph).",
+          "resolutionNote": "Added: the power of the medical social inspectors (art. V.5-23), the outside-worker route (§ 2) and the decision on duration by the doctor designated by the agency.",
+          "resolutionEvidence": ["p-d07409b243a0555fe1fdcd3d", "p-08d89fb84094c2a1c8a8920f"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record cites art. V.5-18 as a whole but states only § 1. For outside workers (externe werkers) § 2 sets a different rule: the approved occupational physician tells the employer of the outside undertaking that continued surveillance is needed and, once the worker is no longer exposed, that employer sends the worker to the Federal agency for occupational risks, which provides the surveillance at its cost. The title and condition say the agency takes over only after the worker leaves the company. A construction company working as an outside undertaking in a controlled zone would thus miss its duty to send a still employed worker to the agency. The limitations do not disclose the omission.",
+          "resolutionNote": "The \"after the worker leaves\" rule is now limited to § 1; § 2 for outside workers is quoted and stated in the title, actor, action and a separate condition.",
+          "resolutionEvidence": ["p-d07409b243a0555fe1fdcd3d"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "Art. V.5-23 is newly quoted, so the date note must cover it (marker of 21 June 2019).",
+          "resolutionNote": "The evidence and note of the start date now include art. V.5-23; the date itself does not change.",
+          "resolutionEvidence": ["p-08d89fb84094c2a1c8a8920f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d07409b243a0555fe1fdcd3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d89fb84094c2a1c8a8920f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-8157e066-3d5e-44a1-a050-72d153e44899 and validate.history fr-b7924ac8-5ad9-4a27-8d44-21db1d3edd0b",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects the mistakes that independent reviewers reported on these records. Agents working for this improver session checked each finding against the archived legal text; findings without archived support were left alone and are not in this package. Changed text needs independent review."
+}

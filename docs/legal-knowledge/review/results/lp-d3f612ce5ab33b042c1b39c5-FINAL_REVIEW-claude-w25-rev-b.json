@@ -1,0 +1,512 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d3f612ce5ab33b042c1b39c5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4a1764bd580912320fbda93404c8085bac642dc1",
+  "startedAt": "2026-12-23T19:56:25Z",
+  "completedAt": "2026-12-23T20:03:09Z",
+  "assigned": [
+    "lk-1605dee7-c12a-4e0d-bc1b-b7da7389de2d",
+    "lk-23148df0-7bd1-44a4-8920-78446336e1f4",
+    "lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b",
+    "lk-47fc96ea-0150-4f88-8cbd-c20a50ea08c0",
+    "lk-4cc88f44-1e63-4c0c-b51a-a86728784161",
+    "lk-4f7cfb1f-13ec-4bc0-82b9-b2f64f9e3c14",
+    "lk-5023e19c-639d-49f0-9051-89ff3c3ce65b",
+    "lk-520fbb18-1918-4184-bf77-6ad9652188d7",
+    "lk-52a2bd62-f1d5-4e81-936a-6d323361d5db",
+    "lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2",
+    "lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1605dee7-c12a-4e0d-bc1b-b7da7389de2d",
+      "inputSha256": "1f8541383296226e9cb7553a2fabaf5acba0f219105463e5d2c477f46f32d336",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f82b7ec03008fe1cb3602f35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c51e0c0605746399fec02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c8daa3ac5f3a6f4ad658112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca4f905921452ab2c51a4dc9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1f8541383296226e9cb7553a2fabaf5acba0f219105463e5d2c477f46f32d336",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies apply for environmental permits for urban-development acts near unnavigable watercourses, so the advice case is relevant to their permit procedures.",
+        "blind": false
+      },
+      "notes": "Art. 35, §§ 1 and 9 of the permit government decree (version 1533853 from 1 December 2025, no end date) and arts. 1, 2, 12, 14 and 19 of the law of 28 December 1967 (Codex copy) read in full; quotes and the scope of § 1 match; the outdated reference to arts. 12 and 14 is correctly kept as a limitation. Not a duplicate of lk-76bd7e3a (art. 12 authorisation duty)."
+    },
+    {
+      "propositionId": "lk-23148df0-7bd1-44a4-8920-78446336e1f4",
+      "inputSha256": "a92804601f0bf60869ec320365fad9b8317f1962e25d3be5691ed5aa506261aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The protection-zone restriction and the expert-study clause of art. 5.28.4.3, § 2, 1° (condition 4 and exception 2) are not base-slab rules and are already stated in lk-c6d9215f-896b-4fa2-8f0d-9fe5d9aabe99 (protection-zone record for annex 5.28, chapter I, and art. 5.28.4.3, § 2, 1°). Repeating them here overlaps that record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e17"],
+          "proposedCorrection": "Keep the base-slab rule here and refer to lk-c6d9215f for the protection-zone restriction and the expert-study clause, or keep them only as a cross-reference.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Annex 5.28, chapter I, § 2 (last paragraph) allows only manure cellars with a bottom and upright walls of reinforced concrete meeting the standards above it inside protection zones, for slurry stores too, and § 4 allows other materials and designs where an expert study shows they are sound. The record names the protection-zone rule only for rubric 28.4 stores and mentions the annex's expert-study clause only in general terms in a limitation, so a reader may think the 'at least lightly reinforced' slab is enough for slurry cellars in protection zones.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add a limitation or cross-reference: inside protection zones the cellar bottom must be reinforced concrete under annex 5.28, chapter I, § 2, last paragraph (see lk-c6d9215f), and chapter I, § 4 allows other materials or designs backed by an expert study.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b67e08f980da06907f2109f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c073a1522e039932ae74d02a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a32f77de84946d0b901a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9046add945185ef6c345ae03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "NBN N 15-001, NBN B 15-103, NBN B 15-104, NBN B 15-001 and ENV 1992 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a92804601f0bf60869ec320365fad9b8317f1962e25d3be5691ed5aa506261aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors build manure cellars to the operator's order, so the slab rules bind their work through the operator.",
+        "blind": false
+      },
+      "notes": "Annex 5.28, chapter I, § 1 and arts. 5.28.2.1, 5.28.2.3 and 5.28.4.3 read in flemish-vlarem-ii-1995 and in the 13 December 2026 Codex copy; all quotes, quantities and the transitions match. Two MINOR points on overlap and the annex's own protection-zone and expert-study clauses."
+    },
+    {
+      "propositionId": "lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b",
+      "inputSha256": "07fd35db964a394f53ca99b41d801971477742c35d17b99ff37a88d939305b89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "07fd35db964a394f53ca99b41d801971477742c35d17b99ff37a88d939305b89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies doing dewatering, geotechnical or geothermal drilling in Flanders need or hire a recognised drilling company, so the discipline list is directly relevant.",
+        "blind": false
+      },
+      "notes": "VLAREL art. 6, 7°, a) and second subparagraph read in the versions from 1 January to 10 December 2026, 11 to 31 December 2026 and from 1 January 2027 (identical wording), and art. 4, § 1, 43°, f) in both versions; the discipline list, exclusions, piezometer rule and the open reading of 'voor zover die niet vergunningsplichtig zijn' are stated correctly."
+    },
+    {
+      "propositionId": "lk-47fc96ea-0150-4f88-8cbd-c20a50ea08c0",
+      "inputSha256": "11233ebdb28925454160ae5e8ab298021579c5529acac2bf079c48004b852d14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "11233ebdb28925454160ae5e8ab298021579c5529acac2bf079c48004b852d14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The chapter applies to all outdoor building, demolition and infrastructure works carried out by a contractor.",
+        "blind": false
+      },
+      "notes": "VLAREM II arts. 6.12.1 to 6.12.8 read in full; scope, general dust duty and the 1 January 2017 start match. Specific measures are separate records; no duplicate found."
+    },
+    {
+      "propositionId": "lk-4cc88f44-1e63-4c0c-b51a-a86728784161",
+      "inputSha256": "731518b5676e82d1f986e6d7e464dd2b892e3b8c00ee47f89c4334f061872d5c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7731d5b223eff5621f830f7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6590ee880f7a94eb9e9b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa3cdc80bb33c92285de2833",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f86736cd593167aa248f475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-499c57cce53305d51c239173",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d112a522461e64f6d17efe1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "731518b5676e82d1f986e6d7e464dd2b892e3b8c00ee47f89c4334f061872d5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental conditions bind construction companies as operators of classified installations at depots or sites (or as their contractors), so the rule is relevant where such an installation exists.",
+        "blind": false
+      },
+      "notes": "Arts. 4.2.1.1, 4.2.2.1, 4.2.3.1 and the annex 2.3.1 legend read; quotes match and the equality question is left open. No duplicate found."
+    },
+    {
+      "propositionId": "lk-4f7cfb1f-13ec-4bc0-82b9-b2f64f9e3c14",
+      "inputSha256": "dad06b9ac6904a1e495284d2bfb7212dd4a6aac3ce82b8cc12775626bab9da96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ab328d4b08fb733dae4bd93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e9973dcf21be4c7b1a2020",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "dad06b9ac6904a1e495284d2bfb7212dd4a6aac3ce82b8cc12775626bab9da96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies store diesel and other flammable liquids in above-ground tanks at depots and sites (rubric 6.4).",
+        "blind": false
+      },
+      "notes": "Arts. 5.6.1.1.1, 5.6.1.3.8, 5.6.1.3.17 and 5.6.1.3.18 read in full; the second-subparagraph exceptions and the transitions are stated with their qualifiers, and open readings are marked as such. Art. 5.17.4.3.8 (lk-ee62cb3a) is a different article, not a duplicate."
+    },
+    {
+      "propositionId": "lk-5023e19c-639d-49f0-9051-89ff3c3ce65b",
+      "inputSha256": "494b09c405039be0e2b535088c8b29148e275b07aa234c18a4ba8ce22f6be1cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7031adb5640329e6c78901f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3891b22d79b716bd4e93370d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71769b721271d454f9ad3a02",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "494b09c405039be0e2b535088c8b29148e275b07aa234c18a4ba8ce22f6be1cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering that is not classified falls under chapter 6.9, so the duty of care towards neighbouring buildings is directly relevant.",
+        "blind": false
+      },
+      "notes": "Arts. 6.9.0.1, 6.9.1.1, 6.9.1.1bis and 6.9.1.1ter and art. 5.53.1.3 read; quote and scope match. Art. 5.53.1.3 is shown without a start date in the archive, as the record says."
+    },
+    {
+      "propositionId": "lk-520fbb18-1918-4184-bf77-6ad9652188d7",
+      "inputSha256": "f33411f0f173f5e508ca1c34bcc9100862ef527befcd344dad08000140699c31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action adds '(waste and soil rules)' to 'the applicable regulations'. Art. 4.1.7.3 names no regulation, and the limitations say the waste and soil rules were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the parenthesis or mark it as an unverified example (for instance 'such as, possibly, the waste and soil rules; not read').",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e40ba8319afc6f0d3790d8be",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["The waste and soil regulations referred to by art. 4.1.7.3 (not read)"],
+      "attestation": {
+        "propositionSha256": "f33411f0f173f5e508ca1c34bcc9100862ef527befcd344dad08000140699c31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental conditions bind construction companies as operators of classified installations at depots or sites (or as their contractors), so the rule is relevant where such an installation exists.",
+        "blind": false
+      },
+      "notes": "Arts. 4.1.0.1, 4.1.7.3, 4.1.7.4 and 4.1.12.1 read; quote and passive wording match and the actor is correctly stated as a reading."
+    },
+    {
+      "propositionId": "lk-52a2bd62-f1d5-4e81-936a-6d323361d5db",
+      "inputSha256": "fa51ab6076d32e26ccc570d02d836ac6cfa3e669bf14c2390995ebfb39d2eba4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e2fb30f90c3006e2632bb96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a70006077381400491dd36a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-654eebffec521060ae1db62e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fa51ab6076d32e26ccc570d02d836ac6cfa3e669bf14c2390995ebfb39d2eba4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish environmental conditions bind construction companies as operators of classified installations at depots or sites (or as their contractors), so the rule is relevant where such an installation exists.",
+        "blind": false
+      },
+      "notes": "Art. 4.2.5.1.1 and annex 4.2.5.1, parts A to C, read in full; the closed-discharge flow-meter, calibration, logbook, 5% error, identification-plate and sampling rules match, and the 1 July 2020 date is correct. No duplicate found."
+    },
+    {
+      "propositionId": "lk-5f0224b1-74cd-40f7-9e91-be89ad6376f2",
+      "inputSha256": "fa081ecbb26af9bc1e8c8374069a65b33c6d2b90b98a48026e2d8a6862e46d27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4d0be9119fdb71d977fa93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa8179b1028bdebef5ca8ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-210680f2eccc32b92194e441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9560cc6c4357d024c490cfce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fa081ecbb26af9bc1e8c8374069a65b33c6d2b90b98a48026e2d8a6862e46d27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies hire recognised noise and vibration experts for acoustic investigations or vibration measurements that permits or conditions require.",
+        "blind": false
+      },
+      "notes": "VLAREL art. 6, 1°, c) (versions from 2026-01-01, 2026-12-11 and 2027-01-01), arts. 11 and 91, and VLAREM II art. 1.3.1.1 read; subdomains, the natural-person condition, the art. 91, § 2 body recognition and its exclusion of annex 4.5.3 plans are correct."
+    },
+    {
+      "propositionId": "lk-6730e5c5-2edd-4a33-a6f4-4cde93fe18f7",
+      "inputSha256": "9f9f0072432e7291057afc818e022a1bcde27bfb14f13f892a5c0a2006ea38e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6a3ffd3cfd288f888e55db54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da66ec27b48244ef0bde6917",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f39022c3539bebdd0f242a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b8549961f39363b14fa27b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-744580074a94b9e2d2a27771",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef7342bb6ef4a67ffe9c3007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e76976572aeebbd8240d5fb6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 3 June 2024 on the Code of the public road (not part of this source)"
+      ],
+      "attestation": {
+        "propositionSha256": "9f9f0072432e7291057afc818e022a1bcde27bfb14f13f892a5c0a2006ea38e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Company vehicles, drivers and works on the public road in Flanders will be governed by this regulation from 1 June 2027.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 2, 61, 62 and the preamble of the decree of 19 July 2024 (Justel copy) and arts. 1 and 2 of the decree of 26 June 2026 read; scope, rail-vehicle exclusion, repeal, the 1 June 2027 start and the outdated header date are correct. The preamble is stated only as context. Its limitations mention earlier reviews of a previous revision; no conclusion on this digest was seen."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4a1764bd580912320fbda93404c8085bac642dc1",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.0
+    }
+  ],
+  "notes": "Records lk-1605dee7 to lk-5f0224b1 attested non-blind because they are listed in knownReviewExposure; the law was verified independently against the archived texts."
+}

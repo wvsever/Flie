@@ -1,0 +1,539 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b2dcfef82d6b0ddb949d8b7d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-y1a"
+  },
+  "baseCommit": "40545daa43e279e1bd5fea770e3e002ad55a5775",
+  "startedAt": "2026-12-24T18:09:35Z",
+  "completedAt": "2026-12-24T18:14:20Z",
+  "assigned": [
+    "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+      "inputSha256": "c77b60d6301ed1ac018c96ba62e429ef27707855c0fa7e0b7193427a58fa7534",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "explanation": "The record says holiday work is 'only' allowed where Sunday work is allowed and states the catch-up rest rule without mentioning the opt-in regime of the Act of 17 March 1987 on new working arrangements. According to the FPS Employment page on new working arrangements (read on the web, official guidance), art. 2, 5° of that Act lets an agreement that expressly provides for it derogate from the ban on holiday work, the compensation by catch-up rest charged against working time and the replacement of holidays; art. 2, 4° concerns construction works. The PC 124 agreement of 22 December 2005 (78810/CO/124), art. 3, § 2, expressly leaves this route open to construction firms. The default duty in the record is right, so this is not a blocking gap.",
+          "missingSource": "Act of 17 March 1987 on the introduction of new working arrangements in undertakings, art. 2, 4° and 5° (not archived)",
+          "proposedCorrection": "Add an exception: \"Under a new working arrangement introduced under the Act of 17 March 1987 (and CLA no. 42), the underlying agreement may expressly derogate from the ban on holiday work and from the catch-up rest rules of this Act (art. 2, 5°, as described by FPS Employment); the PC 124 agreement of 22 December 2005, art. 3, § 2, leaves this route open. The Act of 1987 is not archived, so its conditions were not verified.\""
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e8"],
+          "explanation": "The limitation says accented characters are extracted as a replacement character. The passages of the Public Holidays Act now show them correctly ('vóór', 'categorieën'); only the royal decree of 18 April 1974 still shows replacement characters. No effect on the claims.",
+          "proposedCorrection": "Limit the note to the royal decree of 18 April 1974 and extend quotes e8 and e9 to the full sentence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03868b11f2d0ad2bc16bce7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea43371c55879a264aada94d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4877576935ea42f3aa2402aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-665fdd4a1c52ecb27e4b7de8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66615fc5718399624c7d620f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d8bbdb55762c59632f0a326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67ecaf19a1dc2da45b7c35b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6433420fb6d929eae867e550",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6a6fa9842a591b0eed81f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46e096d631cc5f1c5a58fbb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 17 March 1987 on new working arrangements (not archived; official site refused access; only FPS Employment guidance read)",
+        "Royal decree of 23 May 1972 on Sunday and holiday work of young workers and its amendment of 19 April 2026 (not archived)"
+      ],
+      "notes": "Read Public Holidays Act in full, Act of 6 April 1960 and its decree of 30 May 1960, royal decree of 18 April 1974, Labour Act arts. 1-3, 11-19, 26, 26bis, 31-34, and the two dependency records. All quotes support the claims. Web: FPS Employment page on new working arrangements read; Justel text of the Act of 17 March 1987 could not be opened.",
+      "attestation": {
+        "propositionSha256": "c77b60d6301ed1ac018c96ba62e429ef27707855c0fa7e0b7193427a58fa7534",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers have workers under the Public Holidays Act, and the Act of 6 April 1960 covers construction works, so the rules apply when work is done on a holiday.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd": "1c48926638805a4e713ccade6edaa0830c0420c6469571d483253fe606a1efde",
+        "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb": "d55649844df11215a03bbb97ec1ff7d61b053581e7e5e581ebe53314ebef940e"
+      }
+    },
+    {
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "inputSha256": "1c47b5839a9ce09554983e958faee2fe38e2d59bed4d7533f15b4497deb23d6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e55"],
+          "explanation": "The timing text gives 143 hours as the present internal limit of Labour Act art. 26bis, § 1bis. The second paragraph of § 1bis lets a generally binding agreement raise it, and the archived PC 124 agreement of 30 September 2019 (155213/CO/124, generally binding by royal decree of 6 March 2020) raises it to 280 hours from 1 July 2019 for workers on road works that the authorities require to be done at weekends, on holidays or at night. The record is right for other firms.",
+          "proposedCorrection": "After '143 hours' add: \"(a generally binding agreement may raise it; for road works that the authorities require at weekends, on public holidays or at night, the PC 124 agreement of 30 September 2019, 155213/CO/124, sets 280 hours, see lk-2b2dca7a-afa3-4341-a868-e4bc8458612b)\"."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f3516436078da9655d7fa8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f994aea36f0b3fb7f786498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3dbf7067a2ca7d7b5ae579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f688e26c6ad8890ce8c5ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44440f33bf8ec0b7fe32e8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac06528176c6ee3041c7ed8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8afbcd50ed5009305b0cc396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2f751f43d0143cd8c7a445",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754ec217d2a1f4ba5a2c3ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0d2593af847ed46c9083ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c773676840b4835506e28fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4115ea9d46aa56f7158a392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b329a3d546e3e5d554a6434c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9193ac3896d8796b5a6f5c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13557efdf521117ee6a05f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f4ee4c3eddcd42a66f77c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d3123d63bc90c984f5ded3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b823c28ee12ee5dd86147b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-491c64f5ab751b917871e70c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a20fc9ad7ae77bdaffa6e630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a71aaa840cbd68dfb3dad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b86231c5b42aec4efa9d70cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5361f062f926b56d3ab0dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac96c6fd42bc4b2bc5562810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff4fab2d9dc9040a3b4f4f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7926c6e52eb96b8d735a488d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b699af3c3138ed6b484961c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6c928bee848122efab82903",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9067ba0ac580f4270931905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f38561865cc3f8c9e2292f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c32737637b3f1b2b4519b300",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c90e93e41e1fa77bf18743b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d66ea11cd43200b45c0dd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b705527a45529e9b8f0c366d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d7b8f1f72cfec6d4f68f80c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87feb53f60354fd0b4c92e82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfa653571ac8d1b9138c018e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d624a7b82bc7bb327799d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-901c244c7e09e0ba09998904",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e1d28f638854e61cbfb27a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28031d8c22c31a45f70a32f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c6857f57648896d8929002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7608da496ba98b97c7b804da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46e096d631cc5f1c5a58fbb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba5e042e084085cb3b25d937",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Later PC 124 agreements amending 78810 beyond those archived, if any"],
+      "notes": "Read the Dutch text of CLA 78810 (arts. 1-55) as annexed to the binding royal decree of 24 September 2006, the amending agreements of 2009, 2011, 2014 and 2023, the 2019 agreement on art. 26bis, Labour Act arts. 19, 20bis, 26, 26bis and Act of 5 December 1968 arts. 31-33. None of the amendments changes arts. 14-20 or 36-50. Binding from 1 January 2006 is right (publication 15 December 2006). The open point on the 65 hours is stated as unknown, which is correct.",
+      "attestation": {
+        "propositionSha256": "1c47b5839a9ce09554983e958faee2fe38e2d59bed4d7533f15b4497deb23d6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement is generally binding for PC 124 employers and their full-time blue-collar workers, and applies to a firm that accedes to the sector regime.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run by the remote factory executor at 40545daa43e279e1bd5fea770e3e002ad55a5775"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.2,
+      "detail": "run by the remote factory executor at 40545daa43e279e1bd5fea770e3e002ad55a5775"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "construction-works-act-1960",
+      "sourceSha256": "a2fb4343167ad3b74122f9e34bbc248e4fc626c6095a9f99a35766678b89e41b"
+    },
+    {
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "sourceSha256": "3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae"
+    },
+    {
+      "sourceId": "pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24",
+      "sourceSha256": "a69d3ed34c23816bf9cc9365b7ccc12db537d6e9a6cf50a128f922714a90c8e5"
+    },
+    {
+      "sourceId": "pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10",
+      "sourceSha256": "bb2c0c0b02b2bd189f0f2f6caf5b76ebdb610a45d303ffbc1af329c37c6e848c"
+    },
+    {
+      "sourceId": "pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06",
+      "sourceSha256": "86beed4da9415cbdc6b10a6252256125979009a996d9d5cfcf5df3cc29120b7c"
+    },
+    {
+      "sourceId": "public-holidays-act-1974",
+      "sourceSha256": "cd5a68d6edf05ce2345115c172b276668b5e75e5e69e5b47c3bb937c2b16e0b8"
+    },
+    {
+      "sourceId": "royal-decree-1974-04-18",
+      "sourceSha256": "98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598"
+    }
+  ]
+}

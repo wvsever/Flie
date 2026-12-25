@@ -1,0 +1,657 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-11e38e08391e7b6ed14137f7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7c7a8abfd5e544383a810a129eddbada3b422a9d",
+  "startedAt": "2026-12-24T08:08:11Z",
+  "completedAt": "2026-12-24T08:13:16Z",
+  "assigned": [
+    "lk-2d02afc8-895e-446f-8017-448de87876d9",
+    "lk-34213295-6ece-421d-85d7-f434d2cef4ab",
+    "lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26",
+    "lk-43f2f1b0-24a0-4b20-983a-9f331671229f",
+    "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+    "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+    "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+    "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+    "lk-678f460d-4a87-4236-9834-1980e42b62f7",
+    "lk-78b628dd-8992-4475-9c69-3af805912635",
+    "lk-e55e4392-f3e3-4ac0-9da4-046a446e476c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d02afc8-895e-446f-8017-448de87876d9",
+      "inputSha256": "12fe976e8b8555211d0b78124b1d4ab4862b5041fe00f33d1c0e1a953b435930",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The art. 26 supplementary provision reads 'Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of project, gelden aangepaste regels.' The 'die' clause is set off by a comma, so it can also be read as describing such works rather than restricting them; the record states it only as a restrictive scope condition. The practical result is similar, because works within a wider project fall under the general art. 26/26.2 rules, which also require a site board.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the condition or a limitation that the qualifier is read as restrictive and that the comma allows a descriptive reading.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 26.3 does not name who places the board, as the record says, but art. 26.4 lets the City summon the client (opdrachtgever) to place the information boards along the site and pass on costs, which shows the client is answerable. Arts. 24 and 26 also let the City refuse or stop works if the information duty is not met.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention in a limitation that art. 26.4 addresses the client for placing the boards and gives the City power to postpone or stop works and act at the client's cost.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "12fe976e8b8555211d0b78124b1d4ab4862b5041fe00f33d1c0e1a953b435930",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter II of the NINF regulation binds utility companies, other clients and their contractors carrying out works on Ghent public domain, which includes construction contractors doing such works.",
+        "blind": true
+      },
+      "notes": "Checked word for word against the archived PDF (SHA-256 907f63f1...21d2), art. 26 supplementary provision, art. 26.3, art. 26.4, arts. 50.3, 50.5 and 66, §§ 2-3, and art. 69. One rule (the site board), the right trigger (every category 3 and urgent work), content and timing correct; the annual-authorisation sentence is correctly kept as an exception, and art. 66, § 3 confirms that 26.3 applies under an annual authorisation unless the college decides otherwise. No duplicate: lk-af5874ec states the art. 26.2 board for category 1 and 2 and specific works. Only MINOR points."
+    },
+    {
+      "propositionId": "lk-34213295-6ece-421d-85d7-f434d2cef4ab",
+      "inputSha256": "3e1dc964bfe1f98bf3e5f224d6512a2feae5adc144b74b54c9c38c34c7687e3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5ca61fa3cab9ad6b1f28a2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ced83d5701e6d405f71fa621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd63dec8d8070e34a4cbde92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f15bd5ebbd1be7af7dfe25e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "3e1dc964bfe1f98bf3e5f224d6512a2feae5adc144b74b54c9c38c34c7687e3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III concerns annual authorisations that the college may grant to network operators, utility companies, public services and their contractors (art. 62, § 1); relevant to a construction contractor working for them, subject to the unknown commencement of chapter III.",
+        "blind": true
+      },
+      "notes": "Art. 65, §§ 5-6 checked word for word against the archived PDF, with arts. 62-63 and 69. Calendar-year validity with tacit renewal unless the college decides otherwise, non-transferability and lapse by law on cessation are correct; grouping them in one reference record on the authorisation's validity is acceptable. Chapter III commencement correctly kept unknown. No duplicate (lk-8d2627e4 covers §§ 1-2)."
+    },
+    {
+      "propositionId": "lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26",
+      "inputSha256": "d3c2ccf4fbe16e7ed4b523bfb2477e36276e4b47c1a54bd27be04e46af9f308b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "d3c2ccf4fbe16e7ed4b523bfb2477e36276e4b47c1a54bd27be04e46af9f308b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The commencement and transitional provisions determine from when the NINF rules bind contractors working on Ghent public domain.",
+        "blind": true
+      },
+      "notes": "Arts. 68 and 69 checked word for word against the archived PDF (end of regulation, page 52); art. 49 of the Code is disapplied in Ghent in favour of chapter IV. Entry into force 1 April 2021 except chapter III, college power over chapter III commencement and transition, continued validity of earlier permits, biennial evaluation and repeal of the 2003 regulation are all correct. Unknown chapter III commencement and unverified later amendments are stated as limitations. No duplicate."
+    },
+    {
+      "propositionId": "lk-43f2f1b0-24a0-4b20-983a-9f331671229f",
+      "inputSha256": "9806ea3658f50e16f2b30c318ad90c7b92af167b0eb9e5554b801816a5b3c08e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ecfa17794aec7337e7f871",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "9806ea3658f50e16f2b30c318ad90c7b92af167b0eb9e5554b801816a5b3c08e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III concerns annual authorisations that the college may grant to network operators, utility companies, public services and their contractors (art. 62, § 1); relevant to a construction contractor working for them, subject to the unknown commencement of chapter III.",
+        "blind": true
+      },
+      "notes": "Art. 66, §§ 3-4 checked word for word, with art. 62, § 3 (other provisions remain applicable unless expressly derogated). The college exception is correctly confined to the information duties. The limitation's summary of art. 29 matches the archived art. 29 text (working days 7-18 h incl. deliveries, transport and site set-up; City permission; urgent works and category 3 customer connections excepted; Saturday for the latter). Kept as one reference record on which chapter II rules apply under an annual authorisation. No duplicate."
+    },
+    {
+      "propositionId": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+      "inputSha256": "66ad0a361f81a82cc93a55f061ab9607c7a11bcbe1bbcbce776488f11576e7ee",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 67 contains two separately amendable rules with different triggers: (1) the college may amend an annual authorisation by reasoned decision when it is not or not sufficiently tailored to certain works or signalling (no breach, no notice procedure); (2) repeated breaches of chapter III or other provisions may lead to amendment, suspension or revocation by reasoned decision, with suspension or revocation only after a registered notice of default with e-mail copy and the holder's defence within 30 calendar days. The record joins both, and lists the poor-fit amendment power as a 'condition' of the holder's defence, although that defence exists only before a suspension or revocation for breaches.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep this record for the breach-based measures and the suspension/revocation procedure with the holder's defence (art. 67, paras. 2-4) and move the poor-fit amendment power (art. 67, para. 1) to its own reference record (or to a limitation only), with a SPLIT edge; consider kind 'procedure' or 'entitlement' for the defence, since the holder 'may' file it.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50ecfa17794aec7337e7f871",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "66ad0a361f81a82cc93a55f061ab9607c7a11bcbe1bbcbce776488f11576e7ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter III concerns annual authorisations that the college may grant to network operators, utility companies, public services and their contractors (art. 62, § 1); relevant to a construction contractor working for them, subject to the unknown commencement of chapter III.",
+        "blind": true
+      },
+      "notes": "All quotations match art. 67 of the archived PDF exactly (including the source typo 'burgemeester van schepenen'); actor, 30-calendar-day term counted from the (postal) date, IPR addressee and burden of proof are correct. The only blocking point is atomicity."
+    },
+    {
+      "propositionId": "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+      "inputSha256": "e0a51fed233c55c2d0666b39ab5d2d335a625366445e98e491797e38b5ba99f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "e0a51fed233c55c2d0666b39ab5d2d335a625366445e98e491797e38b5ba99f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original; its rules on art. 26.3 of the Ghent NINF regulation are carried by ACTIVE successors relevant to contractors working on Ghent public domain.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept for history. Quotations of art. 26.3 checked against the archived PDF; lifecycle state SPLIT, reason accurate, and every successor (lk-e55e4392, lk-2d02afc8, lk-de8ffefa, lk-cf8911aa) is present and ACTIVE on main with a matching title. No edit needed; the original must not be used for retrieval."
+    },
+    {
+      "propositionId": "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+      "inputSha256": "e496e114b00771555eb7a6c5e49eaac19850b138d80a0944bbc9edb75463c585",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f15bd5ebbd1be7af7dfe25e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "e496e114b00771555eb7a6c5e49eaac19850b138d80a0944bbc9edb75463c585",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original; its rules on art. 66, §§ 1-2 of the Ghent NINF regulation are carried by ACTIVE successors relevant to contractors working on Ghent public domain.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept for history. Quotations of art. 66, §§ 1-2 checked against the archived PDF; lifecycle state SPLIT, reason accurate, and every successor (lk-7ff0d588, lk-148fdf4b, lk-667bf021, lk-1bb68545) is present and ACTIVE on main with a matching title. No edit needed; the original must not be used for retrieval."
+    },
+    {
+      "propositionId": "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+      "inputSha256": "df9db0d0cf5ce02000bdc75fc90bc5f7824a76b357b5cfb91144306878bc72f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62f487df23fefa1bfcb408c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30c9f7623d98a431c8ad1e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d7c6a72b01f5aaf54291b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "df9db0d0cf5ce02000bdc75fc90bc5f7824a76b357b5cfb91144306878bc72f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original; its rules on arts. 28 and 29 of the Ghent NINF regulation are carried by ACTIVE successors relevant to contractors working on Ghent public domain.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept for history. Quotations of arts. 28 and 29 checked against the archived PDF; lifecycle state SPLIT, reason accurate, and every successor (lk-242db395, lk-0c52b7b3, lk-4f0203c2, lk-306e2eb3, lk-ff8e7068) is present and ACTIVE on main with a matching title. No edit needed; the original must not be used for retrieval."
+    },
+    {
+      "propositionId": "lk-678f460d-4a87-4236-9834-1980e42b62f7",
+      "inputSha256": "75a7da1698c792bc1e38cafff6ba7e1608f2cac1ce3bb8f5af60547896560a66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-171393f550d1f238da220974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1791cc18234c0bde984bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc7c2dcf124da8d3150385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40ebc12a29a94fcbca3a6684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a490f95b10d816b2de4e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "75a7da1698c792bc1e38cafff6ba7e1608f2cac1ce3bb8f5af60547896560a66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original; its rules on arts. 32 and 39.1 of the Ghent NINF regulation are carried by ACTIVE successors relevant to contractors working on Ghent public domain.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept for history. Quotations of arts. 32 and 39.1 checked against the archived PDF; lifecycle state SPLIT, reason accurate, and every successor (lk-6a7495ff, lk-d95602e9, lk-08ca0413, lk-fc5dd063, lk-855b1645) is present and ACTIVE on main with a matching title. No edit needed; the original must not be used for retrieval."
+    },
+    {
+      "propositionId": "lk-78b628dd-8992-4475-9c69-3af805912635",
+      "inputSha256": "15bc583199ee317ffbbf70baf35720bfa0c89461bc35663dee0ce1d221e41f14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-658c9df2648bbe28862d33cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c80f4f87d67fad0f638b61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64a74abaa1357db01a8d1188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8372c142e7e0d48167e6889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95bfec469df38ba967146870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "15bc583199ee317ffbbf70baf35720bfa0c89461bc35663dee0ce1d221e41f14",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical SPLIT original; its rules on art. 17 of the Ghent NINF regulation are carried by ACTIVE successors relevant to contractors working on Ghent public domain.",
+        "blind": true
+      },
+      "notes": "Historical SPLIT original kept for history. Quotations of art. 17 checked against the archived PDF; lifecycle state SPLIT, reason accurate, and every successor (lk-5b269d5c, lk-d838f2d2, lk-e4ef145b, lk-f0d8236f, lk-47ded14e) is present and ACTIVE on main with a matching title. No edit needed; the original must not be used for retrieval."
+    },
+    {
+      "propositionId": "lk-e55e4392-f3e3-4ac0-9da4-046a446e476c",
+      "inputSha256": "81e2f3ce794c467cc5e476e4bcb624b230b770086127a162e4fbbbb53064940d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'not part of a wider project or development' qualifier comes from a comma-set 'die' clause in the art. 26 supplementary provision, which can also be read as descriptive; the record presents only the restrictive reading. For urgent works within a wider project, no other archived Ghent provision gives a different reporting rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note in a limitation that the qualifier is read as restrictive and that a descriptive reading is possible.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The record says it is not stated whether the annual-authorisation sentence reaches the report to the IPR and the police. Art. 66, § 2 registers urgent works under an annual authorisation 'onverminderd de naleving van de deels afwijkende bepaling bij artikelen 26.2 en 26.3', and art. 66, § 3 keeps the information duties of 26.2 and 26.3 unless the college sets other conditions, which points to the report still applying.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Cite art. 66, §§ 2-3 (lk-667bf021, lk-43f2f1b0) in the exception and add the art. 50.5 definition of urgent work (any work, whatever its size, that must be carried out at once for safety, continuity of the utility function or service, or to prevent further damage).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7683de519c08418c654d433f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76a9bcdf6b63d95926d69d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "College of mayor and aldermen decision setting the commencement (and any transitional rules) of chapter III of the Ghent NINF regulation (art. 69): not archived.",
+        "Any amendment of the Ghent NINF regulation after 25 January 2021: none archived under the source ID; currency on 24 December 2026 not verifiable."
+      ],
+      "attestation": {
+        "propositionSha256": "81e2f3ce794c467cc5e476e4bcb624b230b770086127a162e4fbbbb53064940d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter II of the NINF regulation binds utility companies, other clients and their contractors carrying out works on Ghent public domain, which includes construction contractors doing such works.",
+        "blind": true
+      },
+      "notes": "Quotations checked against art. 26 and 26.3 of the archived PDF; the report duty, its addressees (IPR contact person, and the police where traffic hindrance is serious) and timing ('onmiddellijk, vóór de start van de uitvoering') are stated exactly; passive wording correctly leaves the actor unnamed. Art. 24's next-working-day overview list for category 3 works is a different rule; no ACTIVE duplicate found among the 80 Ghent NINF records. Only MINOR points."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 7c7a8abfd5e544383a810a129eddbada3b422a9d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.7
+    }
+  ],
+  "notes": "Blind LR5 final review of 11 records of the Ghent NINF regulation (6 current revisions or successors, 5 historical SPLIT originals) against the archived 56-page PDF read in full for the cited and linked articles (arts. 1-4, 17, 24-26, 28-29, 32, 39, 49-59, 62-69). One MAJOR atomicity finding (lk-56462e53, art. 67); other findings MINOR. Chapter III commencement and later amendments remain unknown.",
+  "effort": {
+    "toolCalls": 40
+  }
+}

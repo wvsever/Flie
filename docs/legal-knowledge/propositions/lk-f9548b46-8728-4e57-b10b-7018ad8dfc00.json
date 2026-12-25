@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00",
+  "kind": "obligation",
+  "title": "VLAREMA art. 6.1.2.2 (version from 5 March 2018): an application for registration as carrier of waste must contain administrative data (name, street and number, postcode and municipality, country, telephone number, fax number, contact person, e-mail address, the enterprise number for Belgian companies and the VAT number for foreign companies) and a declaration that the applicant will transport on behalf of others, that the information it gives is complete and correct and that it takes note of the transport conditions",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-cc71289d54a6887fa5d70a19",
+      "versionId": "1333899",
+      "versionStart": "2018-03-05",
+      "versionEnd": "",
+      "quote": "De aanvraag tot een registratie als vervoerder van afvalstoffen moet de volgende gegevens bevatten :\n1° administratieve gegevens : naam, straat en nummer, postnummer en gemeente, land, telefoonnummer, faxnummer, contactpersoon, e-mailadres, voor Belgische ondernemingen het ondernemingsnummer en voor buitenlandse ondernemingen het btw-nummer;\n2° verklaring: de aanvrager verklaart dat hij in opdracht zal vervoeren, dat de door hem verstrekte inlichtingen volledig en correct zijn, en dat hij kennisneemt van de vervoersvoorwaarden."
+    }
+  ],
+  "actor": {
+    "text": "The applicant for registration as carrier of waste.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Includes the listed administrative data and the declaration in the application.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Administrative data: name, street and number, postcode and municipality, country, telephone number, fax number, contact person, e-mail address, the enterprise number for Belgian companies and the VAT number for foreign companies. Declaration: the applicant will transport on behalf of others (in opdracht), the information given is complete and correct, and it takes note of the transport conditions.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…); art. 6.1.2.2 is shown in a single version (Codex version 1333899, from 5 March 2018) with no end date; the consolidation lists no future version of it, and the archived VLAREMA amending decree of 5 June 2026 does not amend subsection 6.1.2. Amendments after the archive date were not verified.",
+    "The registration to which the application leads is required by art. 6.1.2.1 § 1 (lk-98967093-2fbd-482e-8a41-02c99d9e0050); the electronic procedure and validity are in lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef. The 'transport conditions' the applicant takes note of are not specified in this article.",
+    "Flie may store a carrier's registration number and expiry as the company's own data; it cannot confirm a registration with OVAM.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a, which two Opus initial reviews (claude-w25-rev-a and -b, package lp-5bd9dad0b4a14ad01db49aaa) found joined separate rules of arts. 6.1.2.1 to 6.1.2.3 with different actors and triggers; the registration duty itself, the transit exception, the carrier definition and the proof duty of a deemed-registered carrier are already stated in lk-98967093-2fbd-482e-8a41-02c99d9e0050 and are not restated. Quotations re-checked against the archived text. This record states the content of the application (art. 6.1.2.2).",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 6.1.2.2 (content of the application for carrier registration)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-98967093-2fbd-482e-8a41-02c99d9e0050",
+      "evidenceIds": ["e1"],
+      "note": "The application content applies to the carrier registration required by art. 6.1.2.1 § 1, stated in lk-98967093."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-03-05",
+      "evidenceIds": ["e1"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREMA art. 6.1.2.2. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

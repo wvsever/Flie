@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-52992ebc-e294-4b31-a252-7d25d6976a12",
+  "kind": "obligation",
+  "title": "Ghent NINF regulation, art. 66, § 2, second paragraph, second sentence (chapter III): if a technical problem with the City of Ghent's digital portal prevents timely notification, this is reported without delay to the competent service (IPR)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2",
+      "passageId": "p-a40fdfe94250776da4819ed5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien de tijdige melding verhinderd wordt door een technisch probleem met het\ndigitaal portaal, moet dit onverwijld gemeld worden aan de bevoegde dienst (IPR)."
+    }
+  ],
+  "actor": {
+    "text": "The holder of an annual authorisation (art. 66, § 2 governs the use of the annual authorisation; the sentence is impersonal).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Reports the technical problem with the digital portal to the competent service (IPR).",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "A technical problem with the digital portal prevents timely notification.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Without delay (onverwijld).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: City of Ghent, 'Reglement over nuts- en infrastructuurwerken in Gent (NINF-reglement)' (council 25 January 2021, published 28 January 2021), 56-page PDF archived with SHA-256 907f63f1…21d2, no version IDs. Art. 69: in force 1 April 2021 except chapter III (annual authorisation, arts. 62-67), which enters into force on a date set by the college of mayor and aldermen; that decision is not in the copy, so whether chapter III applies on any given date is unknown.",
+    "Research only, not legal advice. Chapter III concerns network operators, utility companies, public services and their contractors; Flie builds no rule from it.",
+    "The notification whose timeliness is concerned is recorded in lk-2f038ede-36d4-4e02-af32-f5804280a7f0; the sentence does not say whether the report replaces the prior e-mail consent of lk-f774914b-e3d9-47ee-80b4-b9c0360fc9e8, which stays unknown.",
+    "LR5 improvement 2026-12-24: split from lk-667bf021-c292-4914-8aaa-ac74f96982d0, which two Opus final reviews (claude-w25-rev-a and -b, package lp-fe76d1d47e62209137695a57) found joined four separately amendable rules of art. 66, § 2, first and second paragraphs (planned-use notification, urgent-works registration, prior e-mail consent when the terms cannot be met, report of a portal failure) with different triggers or actors; this record states one of them. The original keeps its text and history."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound record, from the same archived text."
+    }
+  ]
+}

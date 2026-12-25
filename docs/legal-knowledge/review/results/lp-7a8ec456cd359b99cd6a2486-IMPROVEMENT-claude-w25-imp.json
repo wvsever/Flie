@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7a8ec456cd359b99cd6a2486",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "6bfa035cf070e822027c5e97fc2ff94e6ff63cf6",
+  "startedAt": "2026-12-24T01:25:12Z",
+  "completedAt": "2026-12-24T01:33:58Z",
+  "assigned": [
+    "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+    "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+    "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+    "lk-e8b5c100-683b-446a-96e5-0cafce1af367"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9140 propositions (worktree at main 6bfa035cf070 with the corrections); no warning names a changed record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9140 records, 3180 edges, 0 errors, 0 dependency cycles, 31 warnings (unresolved references elsewhere)"
+    },
+    {
+      "command": "validate.proposition fr-aace30c3-4190-4b1a-93a9-da435d722c6a and validate.history fr-baec6db9-366e-4d56-a609-4656d5e0b1e9",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for the 4 records at main 7eb661a36e0b (expectedDigests matched); history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06c887cf-b9c5-42a8-a577-8b3863a75cff",
+      "inputSha256": "81696fe54274b38ef99df525b7e1ae380f78e831067d5128e4465db08edf437d",
+      "outputSha256": "d58056e7667b3b0b933ae1de12af3b777c742ff1aa3b01e4203c0556c918d584",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 5.6.1.1.1 § 2 (short-term storage linked to transport, including loading and unloading, is not subject to the decree, while port, quay and rail-yard stores for regular short-term storage are) is part of the section scope article that the record cites as e3, but it is not stated; the sibling lk-c3686199 states it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the art. 5.6.1.1.1 § 2 exclusion (passage p-deeabd71f8da32adc8be24fc) as an exception, as in lk-c3686199.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 5.6.1.1.1 § 2 (both subparagraphs, archived flemish-vlarem-ii-1995, p-deeabd71f8da32adc8be24fc) as evidence e5 and e6 and as an exception: short-term storage linked to transport, including loading, unloading and transfer in ports, on quays or in railway yards, is not subject to the decree, while stores there meant for regular short-term storage are.",
+          "resolutionEvidence": ["p-deeabd71f8da32adc8be24fc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Section scope exclusion added; operative rule unchanged."
+    },
+    {
+      "propositionId": "lk-57e864a3-be7a-4044-aa87-54c59134ef8f",
+      "inputSha256": "25d62e349e8ff335eb5f3d43b8d7b668f54e3aacdf73a3f07dc018011cd1f2b3",
+      "outputSha256": "5c83f0a6484c105e6f8ad9f1a6508718422c7d5fbfc5f50ed9ba3324f35e3ce0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Annex 5.17.7, point 2.6 (version from 1 January 2025) applies the annex only to overfill systems built from 1 January 2025; systems built before then meet annex 5.17.7 as it applied before 1 January 2025, and its alarm-whistle transition is worded for tanks built (gebouwd) before 2025 while art. 5.6.1.1.10, 4°, a) says placed (geplaatst). The record says the annexes were not read and does not link the existing annex record lk-78fc8a2f, which covers point 2.6.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the annex 5.17.7 point 2.6 transition (pre-2025 systems follow the earlier annex) with a reference to lk-78fc8a2f-1e75-4a4d-801e-4c57e563e830, and note the built/placed wording difference without resolving it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added annex 5.17.7 point 2.6 (archived flemish-vlarem-ii-1995, version from 1 January 2025, p-9f032c885f5f4c0eaf3a4c3f) as evidence e6 to e8 and two exceptions: the annex applies to systems built from 1 January 2025 and earlier systems follow the annex as applicable before that date, with a reference to lk-78fc8a2f-1e75-4a4d-801e-4c57e563e830; the whistle transition of the annex ('gebouwd') is set beside 4°, a) ('geplaatst') without resolving the difference.",
+          "resolutionEvidence": ["p-9f032c885f5f4c0eaf3a4c3f", "p-54ff44ac08f26944db24fb6e"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] The art. 5.6.1.1.1 § 2 short-term transport-storage exclusion of the section scope article is not stated (see lk-c3686199).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the art. 5.6.1.1.1 § 2 exclusion (p-deeabd71f8da32adc8be24fc).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 5.6.1.1.1 § 2 (p-deeabd71f8da32adc8be24fc) as evidence e10 and e11 and as an exception.",
+          "resolutionEvidence": ["p-deeabd71f8da32adc8be24fc"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] 4° requires the overfill system 'conform bijlage 5.17.7'. Annex 5.17.7 is archived in the same consolidation (flemish-vlarem-ii-1995-codex-2026-12-13, version from 1 January 2025) and its point 2.6 'Overgangsbepalingen en uitzonderingen' says the annex applies to overfill systems built from 1 January 2025, and that, unless otherwise provided, systems built before 1 January 2025 comply with annex 5.17.7 as it applied before that date. The record omits this transitional rule and says annexes 5.17.2 and 5.17.7 were not read. Read as it stands, a fixed tank with an overfill system built before 2025 would wrongly appear to need a system meeting the 2025 annex. Point 2.6 also restates the alarm-whistle transition (for tanks 'gebouwd' before 1 January 2025, to be replaced by 1 January 2028) and allows private heating-oil tanks under 5,000 kg built before 2025 to keep a whistle until 31 December 2035.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "missingSource": "flemish-vlarem-ii-1995-codex-2026-12-13, annex 5.17.7 point 2.6 (passages p-c3f1a07c38f64ecea03ff888 and p-b105b37823b0d36dd7964b3d)",
+          "proposedCorrection": "Add an exception, quoted from annex 5.17.7 point 2.6: overfill systems built before 1 January 2025 comply with annex 5.17.7 as it applied before that date (unless otherwise provided). Note the annex's whistle wording ('gebouwd' before 1 January 2025, replaced by 1 January 2028). Say whether the 31 December 2035 whistle derogation for private heating-oil tanks under 5,000 kg can reach a section 5.6.1 store at all; such tanks normally fall under chapter 6.5. Replace 'Annexes 5.17.2 and 5.17.7 were not read' with what was read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified annex 5.17.7 point 2.6 in the archived text: 'Behoudens andersluidende bepalingen voldoen systemen om overvulling te voorkomen die vóór 1 januari 2025 gebouwd zijn, aan de bepalingen van bijlage 5.17.7, zoals van toepassing vóór 1 januari 2025.' Added it as an exception (e6, e7), the annex whistle wording with the 1 January 2028 replacement (e8, set beside 4°, a) 'geplaatst' without resolving it) and the 31 December 2035 derogation for private fuel-oil tanks under 5,000 kg (e9, p-9ed01e47fe7b27bb9dc23111), stating that whether such a tank can be a section 5.6.1 store was not checked. The limitation 'Annexes 5.17.2 and 5.17.7 were not read' now says that annex 5.17.7 was read for its heading and point 2.6 and annex 5.17.2 was not read. The annex text as applicable before 1 January 2025 is not archived and stays unknown.",
+          "resolutionEvidence": [
+            "p-9f032c885f5f4c0eaf3a4c3f",
+            "p-9ed01e47fe7b27bb9dc23111",
+            "p-54ff44ac08f26944db24fb6e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f2] 4° (one of two overfill systems at fixed tanks) and 5° (a level-measurement facility at every tank) are separate requirements with different objects and scopes, and annex 5.17.7 point 1 says an overfill system and level measurement are 'twee aparte, van elkaar onafhankelijke systemen'. Keeping them in one record is acceptable but not ideal.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Consider giving 5° (level measurement) its own record when the annex transition is added to 4°.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split not made: 4° and 5° are rules of one list introduced by 'Met betrekking tot het vullen van de vaste houders en tankwagens gelden de volgende regels:' (e1), both equip the tank for filling, and the other blind review (claude-w25-rev-a) found that 'split not required'. The non-split is explained in the new limitation line; the reviewer called the joint record 'acceptable but not ideal'.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f032c885f5f4c0eaf3a4c3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II annex 5.17.7 as applicable before 1 January 2025 (not archived)",
+        "VLAREM II annex 5.17.2"
+      ],
+      "notes": "Annex 5.17.7 point 2.6 transition and the section scope exclusion added; 4° and 5° kept together."
+    },
+    {
+      "propositionId": "lk-afb89ab8-5f1e-4819-9d77-1290569ac0ca",
+      "inputSha256": "b3d5904ce1fb7138f82766d15dcf1ab2ef45ada81eb54ccf64cbcfe57d509ada",
+      "outputSha256": "59ec0863b55b104c019f1e38f0d8fe2ca5d7612a8876a184fd1cdc342cd69b5c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states one exemption and its title says every tank has a permanent leak-detection system, but the same subsection sets separate regimes: existing tanks (art. 5.17.4.2.11 §§ 1-2, including gas-oil or fuel-oil tanks of rubric 17.3.2.1.1, 1°, a) first filled before 1 August 1995) are outside the construction and installation provisions (§ 3), had to be fitted with leak detection by the § 5 dates, and are exempt under § 6; tanks first classified in rubrics 17.2 or 17.3 on 1 June 2015 follow art. 5.17.4.2.12 §§ 1 to 3 with the same kind of exemptions. These are mentioned only in a limitation pointing to an unnamed proposition, so the title overstates the duty for existing and 2015-classified tanks.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Add exceptions for art. 5.17.4.2.11 §§ 3, 5 and 6 and art. 5.17.4.2.12 §§ 1 to 3 with evidence from p-477abe92d5c5e8c01d510586, p-f49ea190a66ab053235f03ab, p-435c3cb5be66d57deba089f5, p-80a4ef91bec1c10aedb66767, p-6c1a2b01b90144ea99275acf and p-58f77494570b7ecff5f758a6, link lk-da869569-47a9-4349-a4ba-d0e85838fd20 and lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a by ID, and bound the title to tanks that are neither existing nor first classified on 1 June 2015.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Bounded the title to tanks other than existing tanks (art. 5.17.4.2.11) and tanks first classified in rubric 17.2 or 17.3 on 1 June 2015 (art. 5.17.4.2.12), and added two exceptions quoted from the archived text: art. 5.17.4.2.11 § 3 (construction and installation provisions do not apply to existing tanks), § 5 (leak-detection system meeting annex 5.17.3 by the table dates) and § 6 (exemptions), and art. 5.17.4.2.12 §§ 1 to 3 (same exclusion, 1 June 2016 and 1 June 2018 deadlines, same exemptions), naming lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5, lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a and lk-da869569-47a9-4349-a4ba-d0e85838fd20 by ID. A limitation says the articles do not state in so many words whether arts. 5.17.4.2.4 § 2 and 5.17.4.2.5 § 2 are construction and installation provisions; the record bounds itself instead of settling that.",
+          "resolutionEvidence": [
+            "p-477abe92d5c5e8c01d510586",
+            "p-f49ea190a66ab053235f03ab",
+            "p-435c3cb5be66d57deba089f5",
+            "p-80a4ef91bec1c10aedb66767",
+            "p-6c1a2b01b90144ea99275acf",
+            "p-58f77494570b7ecff5f758a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation points to 'the proposition on arts. 5.6.1.2.11 § 5, 5.6.1.2.12 § 3, 5.17.4.2.11 § 6 and 5.17.4.2.12 § 3' without naming it. Those paragraphs exempt existing tanks and tanks classified from 1 June 2015 under capacity and location conditions that differ from the § 2 exemption (for example under 5,000 l even inside a water-catchment area).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name lk-da869569-47a9-4349-a4ba-d0e85838fd20 in the limitation, or add an EXCEPTION_TO relationship to it, so that the existing-tank exemptions are not missed.",
+          "resolutionNote": "The limitation now names lk-da869569-47a9-4349-a4ba-d0e85838fd20, and the existing-tank and 2015 exemptions are stated as exceptions.",
+          "resolutionEvidence": ["p-435c3cb5be66d57deba089f5", "p-58f77494570b7ecff5f758a6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477abe92d5c5e8c01d510586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f49ea190a66ab053235f03ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6672cf9ac46a2a5c0f41392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a4ef91bec1c10aedb66767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1a2b01b90144ea99275acf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58f77494570b7ecff5f758a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "delimitations of water-catchment areas and protection zones under the decree of 27 March 1985"
+      ],
+      "notes": "Title bounded to new tanks; existing-tank and 2015-classification leak-detection regimes added as exceptions."
+    },
+    {
+      "propositionId": "lk-e8b5c100-683b-446a-96e5-0cafce1af367",
+      "inputSha256": "b932988b3b2e9eabdaed3bf77395338bce6c9a6492f7a0626ff6054a0e3c2184",
+      "outputSha256": "1a1c672b7f5032ee142eb7e5b666977c7e9b959b823cb9a5f047457d0f841190",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states one exemption and its title says every tank has a permanent leak-detection system, but the same subsection sets separate regimes: existing tanks (art. 5.6.1.2.11 § 1) are outside the construction and installation provisions of the section (§ 2), had to be fitted with leak detection under annex 5.17.3 by the § 4 dates, and need none inside a water-catchment area or protection zone below 5,000 l or outside below 10,000 l whatever the material (§ 5); tanks first classified in rubric 6.4 on 1 June 2015 are likewise outside the construction rules (art. 5.6.1.2.12 § 1) with the dates and the same exemptions of §§ 2-3. These are mentioned only in a limitation pointing to an unnamed proposition, so a steel tank under 10,000 l outside a protection zone that is an existing tank would wrongly read as needing a permanent system.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add exceptions for art. 5.6.1.2.11 §§ 2, 4 and 5 and art. 5.6.1.2.12 §§ 1 to 3 with evidence from p-27cbe38b26c94a6b48b436d4, p-38d0ed5c817b306df9cbf997, p-21b3ce47e643b0f82c0add35, p-f246dbecdaaa85efcb04bbb9, p-f9634dd5049db60a734833dd and p-2cf67269a1f3f87ae385c2d6, link lk-da869569-47a9-4349-a4ba-d0e85838fd20 and lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a by ID (for example as EXCEPTION relationships), and bound the title to tanks that are neither existing tanks nor tanks first classified on 1 June 2015.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Bounded the title to tanks other than existing tanks (art. 5.6.1.2.11) and tanks first classified in rubric 6.4 on 1 June 2015 (art. 5.6.1.2.12), and added two exceptions quoted from the archived text: art. 5.6.1.2.11 § 2 (construction and installation provisions do not apply to existing tanks), § 4 (leak-detection system meeting annex 5.17.3 by the table dates) and § 5 (no system inside a protection zone below 5,000 l or outside below 10,000 l), and art. 5.6.1.2.12 §§ 1 to 3 (same exclusion, 1 June 2016 and 1 June 2018 deadlines, same exemptions), naming lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5, lk-a0b92e34-14c3-43c0-88fd-fa0a19eb2f7a and lk-da869569-47a9-4349-a4ba-d0e85838fd20 by ID. A limitation says the articles do not state in so many words whether arts. 5.6.1.2.4 § 2 and 5.6.1.2.5 § 2 are construction and installation provisions; the record bounds itself instead of settling that.",
+          "resolutionEvidence": [
+            "p-27cbe38b26c94a6b48b436d4",
+            "p-38d0ed5c817b306df9cbf997",
+            "p-21b3ce47e643b0f82c0add35",
+            "p-f246dbecdaaa85efcb04bbb9",
+            "p-f9634dd5049db60a734833dd",
+            "p-2cf67269a1f3f87ae385c2d6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation points to 'the proposition on arts. 5.6.1.2.11 § 5, 5.6.1.2.12 § 3, 5.17.4.2.11 § 6 and 5.17.4.2.12 § 3' without naming it. Those paragraphs exempt existing tanks and tanks classified from 1 June 2015 under capacity and location conditions that differ from the § 2 exemption (for example under 5,000 l even inside a water-catchment area).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name lk-da869569-47a9-4349-a4ba-d0e85838fd20 in the limitation, or add an EXCEPTION_TO relationship to it, so that the existing-tank exemptions are not missed.",
+          "resolutionNote": "The limitation now names lk-da869569-47a9-4349-a4ba-d0e85838fd20, and the existing-tank and 2015 exemptions are stated as exceptions.",
+          "resolutionEvidence": ["p-21b3ce47e643b0f82c0add35", "p-2cf67269a1f3f87ae385c2d6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cbe38b26c94a6b48b436d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38d0ed5c817b306df9cbf997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b411ef5992fafcf2d2afc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f246dbecdaaa85efcb04bbb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9634dd5049db60a734833dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cf67269a1f3f87ae385c2d6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "delimitations of water-catchment areas and protection zones under the decree of 27 March 1985"
+      ],
+      "notes": "Title bounded to new tanks; existing-tank and 2015-classification leak-detection regimes added as exceptions."
+    }
+  ]
+}

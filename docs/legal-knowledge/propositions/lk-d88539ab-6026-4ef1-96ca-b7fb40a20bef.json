@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef",
+  "kind": "obligation",
+  "title": "VLAREMA art. 6.1.2.3 (version from 5 March 2018): a carrier of waste registers electronically with OVAM through OVAM's registration web counter on its website; OVAM notifies correct registration through a notification in that web counter, and as long as the applicant has received no electronic notification the application is deemed not submitted; the registration is valid for ten years",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-867f74acdd7bc689d2ffdc24",
+      "versionId": "1333900",
+      "versionStart": "2018-03-05",
+      "versionEnd": "",
+      "quote": "De vervoerder van afvalstoffen registreert zich elektronisch bij de OVAM. Daarvoor maakt hij gebruik van het webloket registraties van de OVAM, dat ter beschikking wordt gesteld via de website van de OVAM.\nDe OVAM brengt de vervoerder van afvalstoffen op de hoogte van de correcte registratie via een melding in het webloket registraties van de OVAM. Zolang de aanvrager geen elektronische melding ontvangt, moet de aanvraag beschouwd worden als niet ingediend.\nDe registratie geldt voor een periode van tien jaar."
+    }
+  ],
+  "actor": {
+    "text": "The carrier of waste that applies for registration; OVAM, which notifies correct registration.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Registers electronically with OVAM through the registration web counter on its website.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "As long as the applicant receives no electronic notification of correct registration from OVAM, the application is deemed not submitted.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The registration is valid for ten years.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Ten years.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…); art. 6.1.2.3 is shown in a single version (Codex version 1333900, from 5 March 2018) with no end date; the consolidation lists no future version of it, and the archived VLAREMA amending decree of 5 June 2026 does not amend subsection 6.1.2. Amendments after the archive date were not verified.",
+    "The registration duty is in art. 6.1.2.1 § 1 (lk-98967093-2fbd-482e-8a41-02c99d9e0050); the content of the application is in lk-f9548b46-8728-4e57-b10b-7018ad8dfc00. Renewal after ten years is not regulated in this article.",
+    "Flie may store a carrier's registration number and expiry as the company's own data; it cannot confirm a registration with OVAM.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a, which two Opus initial reviews (claude-w25-rev-a and -b, package lp-5bd9dad0b4a14ad01db49aaa) found joined separate rules of arts. 6.1.2.1 to 6.1.2.3 with different actors and triggers; the registration duty itself, the transit exception, the carrier definition and the proof duty of a deemed-registered carrier are already stated in lk-98967093-2fbd-482e-8a41-02c99d9e0050 and are not restated. Quotations re-checked against the archived text. This record states the electronic procedure, the deemed non-submission and the ten-year validity (art. 6.1.2.3).",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: art. 6.1.2.3 (electronic registration, deemed non-submission, ten-year validity)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-98967093-2fbd-482e-8a41-02c99d9e0050",
+      "evidenceIds": ["e1"],
+      "note": "The procedure and validity apply to the carrier registration required by art. 6.1.2.1 § 1, stated in lk-98967093."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-03-05",
+      "evidenceIds": ["e1"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREMA art. 6.1.2.3. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

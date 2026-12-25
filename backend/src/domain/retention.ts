@@ -186,6 +186,8 @@ export const AUDIT_RECORD_TYPES = [
   'project',
   'worksite',
   'assignment',
+  // The mark that weeks were given to payroll (BC53, ADR 0199), while its first week has approvals.
+  'payroll-week',
   'shift',
   'absence',
   'absence-request',
@@ -200,6 +202,7 @@ export const AUDIT_RECORD_TYPES = [
   'trip',
   // Read-only project links (BC18): their events go once the link itself is deleted.
   'project-link',
+  'handover-share',
   // The company's agents (ADR 0071) are kept; their proposals go after the audit period.
   'agent',
   'agent-proposal',
@@ -213,6 +216,7 @@ export const AUDIT_RECORD_TYPES = [
   'low-emission-zone',
   'low-emission-exception',
   'low-emission-day-pass',
+  'low-emission-derogation',
   // Crew messages (BC20): their events go with the message under plan retention.
   'crew-message',
   // Site diary entries (BC7, ADR 0051): their events go with the entry under plan retention.
@@ -230,7 +234,53 @@ export const AUDIT_RECORD_TYPES = [
   'site-permit',
   'site-safety-record',
   'equipment-inspection',
+  'company-paper',
+  'office-task',
+  'office-tick',
+  'tool',
+  'worker-item',
+  'damage-file',
+  'vehicle-load',
+  // Hazardous products (BC49) and waste removals (BC52): their events go once the row is gone.
+  'hazardous-product',
+  'waste-removal',
   'accident',
+  // Appliances in service (BC57, ADR 0116): their events, visits' included, go with them.
+  'maintained-appliance',
+  // The state of the street and neighbours, and access notices (BC54, ADR 0127).
+  'condition-round',
+  'access-notice',
+  // Pollution (BC84), signs (BC87) and pumping (BC88), ADRs 0150 to 0152.
+  'pollution-event',
+  'pollution-notice',
+  'sign-record',
+  'pumping-job',
+  'pumping-reading',
+  // Letters about a vehicle's fines (BC60, ADR 0128).
+  'vehicle-letter',
+  // Files for a claim in a bankruptcy (BC77, ADR 0136).
+  'bankruptcy-file',
+  // Files about a party who does not deliver (BC86, ADR 0146).
+  'shortcoming',
+  // Letters that a creditor claims what the company owes (BC82, ADR 0158).
+  'payment-hold',
+  // Visits by an inspectorate (BC92, ADR 0159).
+  'inspection-visit',
+  // Complaints after handover (BC64), money held back (BC68) and maintenance contracts (BC76).
+  'after-sales-file',
+  'letter-mail',
+  'held-amount',
+  'maintenance-contract',
+  // The office's registers about workers (ADRs 0141 to 0144).
+  'sick-pay-claim',
+  'leave-allowance',
+  'training',
+  'apprentice',
+  // Encrypted records about workers (ADRs 0154 to 0156, and BC6's notice numbers).
+  'flexi-job',
+  'student-contract',
+  'worker-request',
+  'weather-notice-number',
   // Expense receipts (BC14, ADR 0037): their events go with them, and after them once the
   // audit period has passed.
   'expense-receipt',
@@ -250,6 +300,12 @@ export const AUDIT_RECORD_TYPES = [
   // Wage categories (BC35, ADR 0077), likewise.
   'wage-category',
   'travel-day',
+  // Hours with a supplement and own tools (BC35, ADR 0118), likewise.
+  'supplement-hours',
+  // The log of privacy requests and incidents (BC63, ADR 0119).
+  'privacy-log',
+  'own-tools',
+  'team-work-day',
   // The work rules' hours (BC41, ADR 0063): their events go once the value is removed and the
   // audit period has passed.
   'work-rules-hours',

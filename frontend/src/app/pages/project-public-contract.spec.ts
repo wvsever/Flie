@@ -7,6 +7,7 @@ import type { Project } from '../api/models';
 import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { ProjectPublicContract } from './project-public-contract';
+import { PublicAdvanceNote } from './public-advance-note';
 import { ProjectRecognition } from './project-recognition';
 import type { PublicClaim, PublicContract } from './public-contract-rules';
 
@@ -35,6 +36,9 @@ const CONTRACT: PublicContract = {
   provisionalOn: null,
   finalOn: null,
   category: null,
+  concludedOn: null,
+  guaranteePostedOn: null,
+  verificationDays: null,
   version: 3,
 };
 const today = localToday('Europe/Brussels');
@@ -49,6 +53,15 @@ const CLAIM: PublicClaim = {
   suspendedDays: 0,
   paidOn: null,
   version: 2,
+};
+
+/** Fixed days: whether a period ends in a weekend decides what is late. */
+const PAID_LATE: PublicClaim = {
+  ...CLAIM,
+  receivedOn: '2026-03-02',
+  recordOn: '2026-03-20',
+  invoiceOn: '2026-03-27',
+  paidOn: '2026-04-04',
 };
 
 describe('ProjectPublicContract (BC25)', () => {
@@ -74,8 +87,12 @@ describe('ProjectPublicContract (BC25)', () => {
     root().querySelector('form')?.dispatchEvent(new Event('submit'));
     await settle(fixture);
   };
+  let tenders: unknown[] = [];
   const answer = async (contract: PublicContract | null, claims: PublicClaim[]): Promise<void> => {
     http.expectOne({ method: 'GET', url: PATH }).flush({ contract, claims });
+    await settle(fixture);
+    if (contract !== null) return;
+    http.expectOne('/api/v1/tenders').flush({ tenders });
     await settle(fixture);
   };
   async function open(contract: PublicContract | null, claims: PublicClaim[] = []): Promise<void> {
@@ -88,12 +105,13 @@ describe('ProjectPublicContract (BC25)', () => {
   }
 
   beforeEach(() => {
+    tenders = [];
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
-    // The recognition part has its own requests and its own spec.
+    // The recognition part and the advance have their own requests and specs.
     TestBed.overrideComponent(ProjectPublicContract, {
-      remove: { imports: [ProjectRecognition] },
+      remove: { imports: [ProjectRecognition, PublicAdvanceNote] },
       add: { schemas: [CUSTOM_ELEMENTS_SCHEMA] },
     });
     http = TestBed.inject(HttpTestingController);
@@ -104,6 +122,29 @@ describe('ProjectPublicContract (BC25)', () => {
   afterEach(() => {
     http.verify();
     fixture.destroy();
+  });
+
+  it('begins with the project’s own tender when one was recorded (BC58)', async () => {
+    tenders = [
+      {
+        projectId: 'p1',
+        authority: 'Town (synthetic)',
+        reference: 'SYNTH-9',
+        estimateCents: 22_000_000,
+        refusedOn: null,
+      },
+    ];
+    await open(null);
+    button('This is a public works contract').click();
+    await settle(fixture);
+    const value = (name: string) =>
+      root().querySelector<HTMLInputElement>(`[name="${name}"]`)?.value;
+    expect([value('authority'), value('reference'), value('estimatedValue')]).toEqual([
+      'Town (synthetic)',
+      'SYNTH-9',
+      '220000.00',
+    ]);
+    expect(text('[role="status"]')).toContain('come from the tender');
   });
 
   it('says nothing about a project that is not marked, and marks it with the usual terms', async () => {
@@ -132,6 +173,9 @@ describe('ProjectPublicContract (BC25)', () => {
       provisionalOn: null,
       finalOn: null,
       category: null,
+      concludedOn: null,
+      guaranteePostedOn: null,
+      verificationDays: null,
     });
     put.flush({});
     await settle(fixture);
@@ -142,18 +186,73 @@ describe('ProjectPublicContract (BC25)', () => {
   });
 
   it('shows a late payment with its rule, and the days a late invoice added', async () => {
-    await open(CONTRACT, [CLAIM]);
+    await open(CONTRACT, [PAID_LATE]);
     const claim = text('[data-claim]');
-    // Received 33 days ago, and the invoice two days late: due a day ago.
+    // The invoice two days late moves the payment to Friday 3 April; it came a day later.
     expect(claim).toContain('Claim 1 · €50,000.00 Late');
     expect(claim).toContain('Invoice late by (days): 2.');
     expect(claim).toContain('Late by (days): 1. If you met your own obligations, interest and €40');
     expect(text('details')).toContain('no specialist has checked this');
   });
 
+  it('leaves art. 69 out below an estimate of €30,000, and asks for a missing one', async () => {
+    await open({ ...CONTRACT, estimatedValueCents: 2_500_000 }, [PAID_LATE]);
+    expect(text('[data-terms]')).toContain('below €30,000');
+    expect(text('[data-terms]')).not.toContain('(art. 27)');
+    expect(text('[data-claim]')).toContain('Late by (days): 1.');
+    expect(text('[data-claim]')).not.toContain('art. 69');
+  });
+
+  it('names the days to post the guarantee and to release it', async () => {
+    await open({ ...CONTRACT, estimatedValueCents: null });
+    expect(text('[data-terms]')).toContain('Fill in the estimated value: below €30,000');
+    expect(text('[data-terms]')).toContain('within 30 days after the contract is concluded');
+  });
+
+  it('works out the day to post the guarantee until it was posted', async () => {
+    await open({ ...CONTRACT, concludedOn: shiftDays(today, -5) });
+    expect(text('[data-terms]')).toContain('Post the guarantee by ');
+    expect(text('[data-terms]')).toContain('(art. 27)');
+  });
+
+  it('says when those thirty days have passed, and stops once it was posted', async () => {
+    await open({ ...CONTRACT, concludedOn: '2026-02-02' });
+    expect(text('[data-terms]')).toContain('ended on 4 Mar 2026');
+    button('Change the terms').click();
+    await settle(fixture);
+    set('guaranteePostedOn', '2026-02-20');
+    set('verificationDays', '30');
+    await submit();
+    const put = http.expectOne({ method: 'PUT', url: PATH });
+    expect(put.request.body).toMatchObject({
+      concludedOn: '2026-02-02',
+      guaranteePostedOn: '2026-02-20',
+      verificationDays: 30,
+    });
+    put.flush(
+      { status: 422, field: 'verificationDays', reason: 'needs-60' },
+      { status: 422, statusText: 'Unprocessable' },
+    );
+    await settle(fixture);
+    await answer({ ...CONTRACT, guaranteePostedOn: '2026-02-20' }, []);
+    expect(text('[role="alert"]')).toContain('only goes with a payment period of 60 days');
+    expect(text('[data-terms]')).toContain('Guarantee posted on 20 Feb 2026.');
+    expect(text('[data-terms]')).not.toContain('(art. 27)');
+  });
+
+  it('follows a separate checking period of a health-care authority', async () => {
+    await open({ ...CONTRACT, processingDays: 60, verificationDays: 30 }, [
+      { ...PAID_LATE, recordOn: null, invoiceOn: null, paidOn: null },
+    ]);
+    expect(text('[data-terms]')).toContain('period to check a claim, in days: 30.');
+    expect(text('[data-claim]')).toContain('checks the claim by 1 Apr 2026');
+    expect(text('[data-claim]')).toContain('Payment due by 1 Jun 2026.');
+  });
+
   it('shows which half of the guarantee is due back after the provisional acceptance', async () => {
     await open({ ...CONTRACT, provisionalOn: '2026-09-01' });
     expect(text('[data-terms]')).toContain('after the provisional acceptance: €6,250.00');
+    expect(text('[data-terms]')).toContain('by 16 Sept 2026, also if you do not ask');
     expect(text('[data-terms]')).toContain('Warranty ends on 1 Sept 2027');
   });
 

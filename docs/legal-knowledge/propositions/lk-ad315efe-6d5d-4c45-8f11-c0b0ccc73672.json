@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
   "kind": "exception",
-  "title": "Recovery code article 55, § 4: correct withholding releases the principal or contractor from article 54 joint liability",
+  "title": "Recovery code article 55, § 4: correct withholding releases the principal or contractor from the joint liability of article 54, §§ 1 and 2",
   "actor": {
     "text": "Principal or contractor paying a (sub)contractor with fiscal and non-fiscal debts at the moment of payment.",
     "evidenceIds": ["e1"]
@@ -13,11 +13,16 @@
   },
   "conditions": [
     {
-      "text": "Correct withholding and payment at each payment, not only some payments.",
-      "evidenceIds": ["e1"]
+      "text": "Correct withholding and payment at each payment, not only some payments. The amount to withhold and pay over is 15% of the amount owed, excluding VAT, but no more than the debts of the contractor or subcontractor at the moment of payment (art. 55, §§ 1 and 3; duty in lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f).",
+      "evidenceIds": ["e1", "e3", "e6"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Article 55, § 4 names only the joint liability of article 54, §§ 1 and 2. It does not name the separate stepped liability of article 54, § 8, under which the principal, the contractor and every intervening subcontractor are jointly and severally liable when sums claimed from a subcontractor under §§ 1 and 2 are not or not fully paid (lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa). Whether correct withholding on one's own payments also releases from § 8 is not stated in § 4.",
+      "evidenceIds": ["e1", "e4", "e5"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
@@ -56,6 +61,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "is verplicht bij die betaling 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde, in te houden"
+    },
+    {
+      "id": "e4",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-db38d9a6a5ee242177fc6071",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de betaling van de sommen die van een onderaannemer worden gevorderd bij toepassing van de hoofdelijke aansprakelijkheid bedoeld in de paragrafen 1 en 2, niet of niet volledig werd verricht, zullen de opdrachtgever"
+    },
+    {
+      "id": "e5",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-db38d9a6a5ee242177fc6071",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "alsook iedere tussenkomende onderaannemer, hiervoor hoofdelijk aansprakelijk zijn."
+    },
+    {
+      "id": "e6",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-ca666b97bb201a4a20e8cb9b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "inhoudingen en stortingen worden in voorkomend geval beperkt tot het bedrag van de schulden van de aannemer of onderaannemer op het ogenblik van de betaling."
+    },
+    {
+      "id": "e7",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-09cd636441a49a7fcd17daae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 55 treedt in werking op 01.01.2020"
+    },
+    {
+      "id": "e8",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-aa3280b3d544dc879473d44f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 54 treedt in werking op 01.01.2020"
+    },
+    {
+      "id": "e9",
+      "sourceId": "various-fiscal-provisions-act-2026-02-10",
+      "sourceSha256": "5aa080be6cdb28392a4e7d1f0dcdda25f4d5f54a95dfd3d1b8bc80976e739034",
+      "passageId": "p-3a164d50b13e72f8ea9e37b1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 35. In artikel 54, § 3, van hetzelfde Wetboek"
     }
   ],
   "secondOpinions": [
@@ -72,14 +137,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 55 § 4 of the Recovery Code says what is claimed; a quote of § 1 was added for the 15% rate. Current applicability after later amendments is not shown by the saved text."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2020-01-01",
+      "evidenceIds": ["e7", "e8", "e9"],
+      "note": "Arts. 54 and 55 of the Recovery Code entered into force on 1 January 2020 and the archived page shows no amendment of art. 55. The change of art. 54 on 9 March 2026 concerns only § 3 (references to the Civil Code), which the record does not use. The King could set an earlier date for some categories of claims; no such decree was checked."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

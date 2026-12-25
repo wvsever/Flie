@@ -8,6 +8,8 @@
  * the company's access point runs, decides.
  */
 import type { InvoiceDetail, InvoiceLine } from '../api/models';
+import type { Language } from '../i18n/messages';
+import { vatPaybackStatement } from './credit-note-statement';
 import { lineNet, plainAmount, plainQuantity, taxOn } from './invoice-rules';
 import { readCompanyNumber } from './withholding-check-rules';
 
@@ -76,6 +78,10 @@ export const zeroKey = (line: Pick<InvoiceLine, 'taxLabel' | 'taxNote'>): string
 export const isZeroRated = (line: Pick<InvoiceLine, 'taxRateBasisPoints'>): boolean =>
   line.taxRateBasisPoints === 0;
 
+/** A 0% line whose reason the office did not confirm as its VAT treatment (ADR 0165). */
+export const needsZeroReason = (line: Pick<InvoiceLine, 'taxRateBasisPoints' | 'vat'>): boolean =>
+  isZeroRated(line) && line.vat?.treatment !== 'reverse-charge';
+
 /** The units on the invoice that were typed by hand, once each. */
 export const typedUnits = (lines: readonly Pick<InvoiceLine, 'unit'>[]): string[] => [
   ...new Set(lines.map((line) => line.unit).filter((unit) => !Object.hasOwn(UNIT_CODES, unit))),
@@ -131,6 +137,7 @@ interface VatGroup {
 
 const categoryOf = (line: InvoiceLine, choices: EInvoiceChoices): VatGroup['category'] | null => {
   if (!isZeroRated(line)) return 'S';
+  if (line.vat?.treatment === 'reverse-charge') return 'AE';
   const reason = choices.zeroReasons[zeroKey(line)];
   return reason === undefined ? null : reason === 'exempt' ? 'E' : 'AE';
 };
@@ -283,7 +290,11 @@ const reference = (number: string, issuedOn: string | null): string =>
  * The file of an issued invoice or credit note, or null while anything is missing. Credit notes
  * carry positive amounts in this format, while Flie keeps their lines negated.
  */
-export function eInvoiceXml(detail: InvoiceDetail, choices: EInvoiceChoices): string | null {
+export function eInvoiceXml(
+  detail: InvoiceDetail,
+  choices: EInvoiceChoices,
+  language: Language,
+): string | null {
   const { invoice, lines } = detail;
   const seller = readCompanyNumber(invoice.sellerVatNumber ?? '');
   const customer = readCompanyNumber(invoice.billToVatNumber ?? '');
@@ -304,6 +315,7 @@ export function eInvoiceXml(detail: InvoiceDetail, choices: EInvoiceChoices): st
   // The format takes one note, and no statement on a rate above 0% anywhere else (R002, BR-S-10).
   const note = [
     invoice.note ?? '',
+    vatPaybackStatement(detail, language) ?? '',
     ...groups.filter((each) => each.category === 'S').flatMap((each) => each.statements),
   ]
     .map((text) => text.trim())

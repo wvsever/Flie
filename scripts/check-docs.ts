@@ -65,7 +65,7 @@ const tierTwoExemptions: Record<string, { sections: string[]; longLines: number 
   'docs/belgian-construction-plan.md': { sections: ['Delivery queue'], longLines: 3 },
   'docs/agent-guidance.md': { sections: [], longLines: 1 },
   'docs/deployment.md': { sections: ['Local development'], longLines: 6 },
-  'docs/implementation-plan.md': { sections: ['Ordered implementation backlog'], longLines: 15 },
+  'docs/implementation-plan.md': { sections: [], longLines: 3 },
   'docs/merge-queue.md': { sections: ['Acceptance'], longLines: 12 },
   'docs/legal-knowledge/README.md': { sections: [], longLines: 3 },
   'docs/legal-knowledge/review/quality-dimensions.md': { sections: [], longLines: 2 },

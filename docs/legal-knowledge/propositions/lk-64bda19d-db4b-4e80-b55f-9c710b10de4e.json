@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
   "kind": "definition",
-  "title": "Rainwater Regulation 2023 art. 2, 12° and explanatory report (in force from 2 October 2023): works on the drainage (werken aan de afwatering) are works on an existing building or covered construction that substantially change the discharge of both waste water and rainwater; per the report, only adapting the rainwater discharge when a separate street sewer is laid, or only changing internal bathroom and kitchen drains, does not qualify, while all extensions fall under the regulation even without drainage works",
+  "title": "Rainwater Regulation 2023 art. 2, 12° and explanatory report (in force from 2 October 2023): works on the drainage (werken aan de afwatering) are works on an existing building or covered construction that substantially change the discharge of both waste water and rainwater; per the report, only adapting the rainwater discharge when a separate street sewer is laid, or only changing internal bathroom and kitchen drains, does not qualify, while an extension does not need drainage works to fall under the regulation; all of this only where art. 4 does not exclude the act because the rainwater infiltrates on own land",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -65,6 +65,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Alle uitbreidingen van bestaande overdekte constructies vallen voortaan onder het toepassingsgebied van de verordening, ook al wordt het hemelwater- en afvalwatersysteem van de bestaande constructie niet grondig gewijzigd."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tenzij het hemelwater dat erop valt op eigen terrein in de onverharde zone infiltreert zonder dat hiervoor een afvoersysteem moet worden aangelegd, met uitzondering van dakgoten en standpijpen, is dit besluit van toepassing op volgende handelingen op privaat en openbaar domein"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De onverharde zone, vermeld in het eerste lid, heeft een minimale oppervlakte van een vierde van de afwaterende oppervlakte, vermeld in artikel 8, §2."
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0",
+      "passageId": "p-79831a29e6baba146fb84b03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 2 oktober 2023."
     }
   ],
   "actor": {
@@ -72,8 +102,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "A renovation falls under the regulation only if it includes works on the drainage in this sense; extensions fall under it regardless.",
-    "evidenceIds": ["e1", "e4", "e6"]
+    "text": "A conversion of an existing covered construction falls under the regulation only if it includes works on the drainage in this sense. An extension does not need drainage works to fall under it. Like every other act, both stay outside where art. 4 excludes them.",
+    "evidenceIds": ["e1", "e4", "e6", "e7"]
   },
   "conditions": [
     {
@@ -89,6 +119,10 @@
     {
       "text": "Per the report: only rainwater discharge adapted for a new separate street sewer, or only internal bathroom and kitchen drains changed, are not works on the drainage.",
       "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "No act, extensions included, falls under the regulation where the rainwater infiltrates on own land in an unpaved zone of at least a quarter of the draining surface, without a drainage system other than gutters and downpipes (art. 4).",
+      "evidenceIds": ["e7", "e8"]
     }
   ],
   "timing": [],
@@ -96,8 +130,9 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 10 February 2023 establishing a regional urban-development regulation on rainwater (Hemelwaterverordening van 2023), 'Geconsolideerde versie die geldt op 07/12/2026' (SHA-256 c9b2685c…). The articles are shown as '( 02/10/2023 - ... )'; any amendment after the archive date was not verified.",
     "Quotations from the report to the Flemish Government and the Council of State advice reproduced in the same Codex document are explanatory legislative history, not binding text; the operative article governs where they differ.",
-    "Art. 2 (p-74c699d55b97d636f784c199) is assigned to another batch (P2-018) and is cited only for the operative definition; the examples come from the non-binding report. The report says concrete criteria would follow in a technical background document, which was not archived or read.",
+    "Art. 2 (p-74c699d55b97d636f784c199) is assigned to another batch (P2-018) and is cited only for the operative definition; the examples come from the non-binding report. The concrete criteria announced by the report are in the archived technical background document (ciw-rainwater-regulation-2023-technical-background-v1-3), which is not quoted here.",
     "For a renovation company Flie could let the office record whether a job includes works on the drainage, as the company's own assessment; it must not decide applicability.",
+    "LR5 improvement 2026-12-24: the exclusion of art. 4 is added; it also applies to extensions.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -106,16 +141,39 @@
       "reviewedOn": "2026-12-10",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-24",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/flemish-review-round-5-6-2026-12-24.md#run-opus-round6-20261224-d",
+      "propositionSha256": "b6213c512f8f6af99d80ebd12a5f9cc295fe02790154f2cbdebd90f3b7bd5b96",
+      "digestVersion": "2",
+      "sessionId": "run-opus-round6-20261224-d",
+      "reviewedAt": "2026-12-24T19:49:43Z",
+      "result": "docs/legal-knowledge/review/results/lp-4ad3398f3d9724260130bde4-FINAL_REVIEW-run-opus-round6-20261224-d.json"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "1241bce027fc4e78e680d5bbeccead4d6d8e0c1bcd9c25a4e5ba2a2187930cf8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 2, 12° of the Rainwater Regulation 2023 and the report on arts. 2 and 3 were read; the definition of works on the drainage is quoted and the report's examples are marked as not law. It applies to renovation companies; fits the water management entry."
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-278071f6-16fb-4e55-9016-5439013ddf0f",
+      "evidenceIds": ["e7"],
+      "note": "That record holds the scope of the regulation (art. 4)."
+    }
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-10-02",
+      "evidenceIds": ["e9", "e1", "e7"],
+      "note": "Start of the Rainwater Regulation of 10 February 2023 (Art. 22), with the definition in Art. 2, 12° and the scope in Art. 4 unchanged since. The examples come from the report, which is not law. Files lodged and exempt works started before that day are not covered (Art. 21); on public domain the obligations apply only to permit applications from 7 January 2025."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
   }
 }

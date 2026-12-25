@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-11bc60f748e157ffdf4ada4d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-141"
+  },
+  "baseCommit": "e8b29d153c8d24b7bc494eaf4ca3ffea30432a88",
+  "startedAt": "2026-12-24T21:45:13Z",
+  "completedAt": "2026-12-24T21:59:21Z",
+  "assigned": [
+    "lk-0602dc92-17be-460f-8854-f7408f3052c4",
+    "lk-11f7fa4a-050f-4528-a949-15d338adf9cb",
+    "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+    "lk-233411d0-29a2-4580-bfad-992a4c85757c",
+    "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4",
+    "lk-42f42834-9bef-4f37-bbb7-3eda2ac216fe",
+    "lk-58dd5299-9084-49d6-baf4-a9c6faec4a85",
+    "lk-6929ff17-cd80-43ce-8598-e7a619a08e91",
+    "lk-6c9d65b0-0f6d-40f0-b1a0-289ccab06364",
+    "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+    "lk-8693455c-f216-411c-9362-330f6889ca1c",
+    "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+    "lk-95425184-4d2b-400d-8c96-aac83b372335",
+    "lk-9d302ff5-cd6b-4cbb-91a9-64dc2a0e6bbf",
+    "lk-b43b6694-3a1c-41dc-802e-7b80192a3d37",
+    "lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3",
+    "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+    "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+    "lk-f4485451-7633-4a6a-ab4f-86aea44916d0",
+    "lk-f77f992a-00de-4954-9c34-d1fced6402c0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0602dc92-17be-460f-8854-f7408f3052c4",
+      "inputSha256": "261b404cd6fd1710e2abb4a5376ccf4757d0b2ea64b9161681ecb9c191aebf5e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says that the archived text for income 2027 shows the same amount. That page heads its amounts 'Inkomsten 2026', so it does not confirm an amount for income 2027. OPEN_ENDED is also generous for an amount that is indexed each year. The start of 1 January 2026 stands.",
+          "resolution": "OPEN",
+          "rootCause": "MISREAD_TEXT",
+          "proposedCorrection": "Delete the last sentence of the note, or say that the amount for income 2027 is not confirmed."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-214f2200e2e73bb90ee6fc4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-655144864a6d9f70e85a09ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d0e912fca0b2afb7e0ab019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c3c55a95683ce7151b7bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e88c447d5700526af6964fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-456a3c86012e24402803b439",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86928aab5f24520a3d2cb0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The heading gives income year 2026 for the amount stated. The start is acceptable; see the finding on the note. Blind is false: the bundle lists known review exposure for this record. The date was judged from the archived text.",
+      "attestation": {
+        "propositionSha256": "261b404cd6fd1710e2abb4a5376ccf4757d0b2ea64b9161681ecb9c191aebf5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-11f7fa4a-050f-4528-a949-15d338adf9cb",
+      "inputSha256": "e7311d0aab95ae4dfdde4aae03905385312df98d448e3ec3f4910ff0a6e298e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20547e0ba458190aac595e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e42fd119ecf9fb9f4d062793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-788bcc64bb20e674dace1e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fdf329e8d0269e8a3b7b0b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1912915b20b445aedaa71c88",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Transitional provisions of the Acts of 22 November 2013, 28 May 2019 and 14 August 2021 amending the Late Payment Act (not read)"
+      ],
+      "notes": "The marker of 16 March 2013 (Act of 22 November 2013, art. 10) is on the quoted wording. Date and note right. Blind is false: the bundle lists known review exposure for this record. The date was judged from the archived text.",
+      "attestation": {
+        "propositionSha256": "e7311d0aab95ae4dfdde4aae03905385312df98d448e3ec3f4910ff0a6e298e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+      "inputSha256": "3f787c6a505768608593d38369366a60383fb488a53775f7b18f40b183d3cdd8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f3af61ceb2e9036af203fc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216a2d55024eb536949cb6d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Transitional and entry-into-force provisions of the amending Acts shown in the Judicial Code markers (not read)"
+      ],
+      "notes": "The marker of 17 August 2020 is on the quoted article. Date and note are right. Blind is false as a precaution: the record's own limitations report earlier review findings on this record. No review file was opened.",
+      "attestation": {
+        "propositionSha256": "3f787c6a505768608593d38369366a60383fb488a53775f7b18f40b183d3cdd8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-233411d0-29a2-4580-bfad-992a4c85757c",
+      "inputSha256": "4b75c2c31cf9330c15743582314f53ed3025c8519a6e41731bc593d4707ed44e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19bf9d7c02e4b179891ff14a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26c00c43a1bc8fb588f07987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b52183f04a3a0616d88a5858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ace9fbd6fb1370ed05f08a11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-995d3ce85fe98cc9702c0964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dc9892827ce8b007da8032a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3c3b77cdd030fbcb49e8522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a6db3f51ac99d75a45585a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf7e9a975e0b6aeb9fbe0baf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b765a058a4155c7af6b920f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d529f916b1d50440cfd3b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts 91 and 96 of the Act of 18 December 2025 read. 9 January 2026 is the certain date (tenth day after publication on 30 December 2025); the retroactive effect from assessment year 2023 is disclosed. UNKNOWN for the end is acceptable. Blind is false: the bundle lists known review exposure for this record. The date was judged from the archived text.",
+      "attestation": {
+        "propositionSha256": "4b75c2c31cf9330c15743582314f53ed3025c8519a6e41731bc593d4707ed44e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4",
+      "inputSha256": "70f9dcbf766bf7dbdbfdace847e7f00dc141a9dd11c1b0c64b0ee6efe097e200",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fd35d0e7eedc01aa60075ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0750e28bedc8f7845fbf4c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a45b286686901b8780d87c5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Transitional and entry-into-force provisions of the amending Acts shown in the Judicial Code markers (not read)"
+      ],
+      "notes": "The marker of 1 November 2015 is on art. 1398. The unread transitional art. 50 is disclosed in the note. Date right. Blind is false as a precaution: the record's own limitations report earlier review findings on this record. No review file was opened.",
+      "attestation": {
+        "propositionSha256": "70f9dcbf766bf7dbdbfdace847e7f00dc141a9dd11c1b0c64b0ee6efe097e200",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-42f42834-9bef-4f37-bbb7-3eda2ac216fe",
+      "inputSha256": "694ef1b643995b4ee1c8f5a24657f7cc98d9aeb6d6933cfa7b942a62778d8d50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c780b2026f51ef4f22db87f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "694ef1b643995b4ee1c8f5a24657f7cc98d9aeb6d6933cfa7b942a62778d8d50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-58dd5299-9084-49d6-baf4-a9c6faec4a85",
+      "inputSha256": "199d076886b2cfe26ff6917edc98cce63435443a9eda0b8d46e34f461e66cfb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-953dbb5d48b889ab0c5b270a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-473262deed4be2bba04bb28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "199d076886b2cfe26ff6917edc98cce63435443a9eda0b8d46e34f461e66cfb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-0f453106-66f7-43a4-b70f-4da9ad8a42c9": "33abe4f1ae47613b52fc3908d1afd6cc3c8e8ed384829d6c854871f806808bdd"
+      }
+    },
+    {
+      "propositionId": "lk-6929ff17-cd80-43ce-8598-e7a619a08e91",
+      "inputSha256": "4f013913e2f2bff4f9d10f4ccf6cf0051a031db94068bb99e35c4488acb3e216",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548792ca6996d5c6362bd068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "4f013913e2f2bff4f9d10f4ccf6cf0051a031db94068bb99e35c4488acb3e216",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6c9d65b0-0f6d-40f0-b1a0-289ccab06364",
+      "inputSha256": "d71097b8b02603e19851856d77a2b4d6c44068998352058d3fda5afe39a2aebb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548792ca6996d5c6362bd068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "d71097b8b02603e19851856d77a2b4d6c44068998352058d3fda5afe39a2aebb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+      "inputSha256": "f5d8001af49357007a30919a581844f9c2964d3b26b642de7a37889856e22f0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The 2018 marker of art. 1385bis (24 August 2018) stands only in the first paragraph (trade secrets), not in the third and fourth paragraphs on which this record relies. The date is therefore later than necessary, and the note gives art. 1495 as the reason instead. The rule in force today is not hidden.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "proposedCorrection": "State in the note that the marker of 24 August 2018 concerns only the first paragraph of art. 1385bis."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-deb3f66fd3085c148f3391c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9424ef0a75257137f8a9cea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcc8f9f8288d49ff2b24193f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Transitional and entry-into-force provisions of the amending Acts shown in the Judicial Code markers (not read)"
+      ],
+      "notes": "The date is safe but later than necessary; see the finding. Blind is false as a precaution: the record's own limitations report earlier review findings on this record. No review file was opened.",
+      "attestation": {
+        "propositionSha256": "f5d8001af49357007a30919a581844f9c2964d3b26b642de7a37889856e22f0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8693455c-f216-411c-9362-330f6889ca1c",
+      "inputSha256": "3a3ba216208ba890580f9d84e2f0c8618ef196fdcf8990a1b22cf71e325b9651",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-deb3f66fd3085c148f3391c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Transitional and entry-into-force provisions of the amending Acts shown in the Judicial Code markers (not read)"
+      ],
+      "notes": "The marker of 24 August 2018 is in the first paragraph, which this record states. Date right. Blind is false as a precaution: the record's own limitations report earlier review findings on this record. No review file was opened.",
+      "attestation": {
+        "propositionSha256": "3a3ba216208ba890580f9d84e2f0c8618ef196fdcf8990a1b22cf71e325b9651",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+      "inputSha256": "fb51d2fde2ad194a7e241e52e810bf9c6d1763257dbc2ad42d25a92be8e9456f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-72fb32cb4cedcd9a28f229d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0cba1bbc06cd0444b7e0cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b17bfc1c9be05b33a5379c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9424ef0a75257137f8a9cea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcc8f9f8288d49ff2b24193f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2dc31030d8d320192a31b17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93649030add545b31621facf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Transitional and entry-into-force provisions of the amending Acts shown in the Judicial Code markers (not read)"
+      ],
+      "notes": "The marker of 3 August 2017 is on art. 1039; the 2018 marker of art. 1495 is on its unused second paragraph. Date right. Blind is false as a precaution: the record's own limitations report earlier review findings on this record. No review file was opened.",
+      "attestation": {
+        "propositionSha256": "fb51d2fde2ad194a7e241e52e810bf9c6d1763257dbc2ad42d25a92be8e9456f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-95425184-4d2b-400d-8c96-aac83b372335",
+      "inputSha256": "d24e6ce9c45a40d32af3b61f7d6facd011d77d1ea62326cfa6fcc51fdc35fe30",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e61319e3e1fd3cf2be8774a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ee5e766185cffe91d25eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e110d704d3e559aaf3d3c72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "d24e6ce9c45a40d32af3b61f7d6facd011d77d1ea62326cfa6fcc51fdc35fe30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-36d0d842-76b1-4126-86a3-c2c2d9b61050": "3e947aa8d81b6bb470b12bea0e94045efb2a709a9f10a3c7b6ef2014a5b06754"
+      }
+    },
+    {
+      "propositionId": "lk-9d302ff5-cd6b-4cbb-91a9-64dc2a0e6bbf",
+      "inputSha256": "d5fb057df84452973d0ed97d5c89b1801dca384fc226753ac7d9c50661cc6b6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-473262deed4be2bba04bb28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e61319e3e1fd3cf2be8774a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "d5fb057df84452973d0ed97d5c89b1801dca384fc226753ac7d9c50661cc6b6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b43b6694-3a1c-41dc-802e-7b80192a3d37",
+      "inputSha256": "78670c915926086915d3f4127f6cd4cb7e43e162099cb2e0694a64cc27261f84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c780b2026f51ef4f22db87f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "78670c915926086915d3f4127f6cd4cb7e43e162099cb2e0694a64cc27261f84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3",
+      "inputSha256": "a66de003a1d5e2730b68c3605cf6607b8976008f6daa6d7b544e9b40bb3d3510",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d969d5facbffdab07e45ea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28cec38bca482112ca74ff2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e1a362b8fecd53ff19d749e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "a66de003a1d5e2730b68c3605cf6607b8976008f6daa6d7b544e9b40bb3d3510",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+      "inputSha256": "25e7017cc44d740ceee11b4254b8e4c3bbea90587950c75e7df2cdca0a36f983",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585fdd5438c74dcc9be491ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfa2eb848fbf54e4845afb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed58f508e168f256ecbd6a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5005dfeeb5f4cd44d3bc4ee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b6c12433337e253a4fcac9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-363c58b2dc0f89c0a3680ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bdf0c6d16cd567e317defe4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Arts 1035 and 1036 carry no marker; the archived header gives 1 November 1970. Date right. Blind is false as a precaution: the record's own limitations report earlier review findings on this record. No review file was opened.",
+      "attestation": {
+        "propositionSha256": "25e7017cc44d740ceee11b4254b8e4c3bbea90587950c75e7df2cdca0a36f983",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+      "inputSha256": "1fb3fc56d886d42650466f12db0e92e4b1db1cf892d4f2d590a887754102cecf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a129f637d0360debb59a1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd35d0e7eedc01aa60075ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0750e28bedc8f7845fbf4c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9424ef0a75257137f8a9cea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcc8f9f8288d49ff2b24193f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-463b0519daa0b7ca9334cc71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1eb0f267d70411c7d882e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1c027bb7b3b09ff0d68e6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3c2e05d131dcf582987127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f794589b30d03c3556a46ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3dadc76bc22c473a16ad51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b17bfc1c9be05b33a5379c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2dc31030d8d320192a31b17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93649030add545b31621facf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Transitional and entry-into-force provisions of the amending Acts shown in the Judicial Code markers (not read)"
+      ],
+      "notes": "Latest marker on the quoted parts is 3 August 2017; the 2018 marker of art. 1495 is on the unused second paragraph. Date right. Blind is false as a precaution: the record's own limitations report earlier review findings on this record. No review file was opened.",
+      "attestation": {
+        "propositionSha256": "1fb3fc56d886d42650466f12db0e92e4b1db1cf892d4f2d590a887754102cecf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f4485451-7633-4a6a-ab4f-86aea44916d0",
+      "inputSha256": "1a8bcf5f6675dc7fb358cc6d7132338e166a96e47e935a9776453c3d9c83e70d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c780b2026f51ef4f22db87f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any amendments of the Ghent regulation after 2021 (not in the archive read)",
+        "Standaardbestek 250, to which the regulation refers"
+      ],
+      "notes": "Art. 69 of the Ghent regulation read: in force on 1 April 2021 except chapter III (annual admission). The provisions relied on are in chapter II. Art. 68 repeals the regulation of 2003. No end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "1a8bcf5f6675dc7fb358cc6d7132338e166a96e47e935a9776453c3d9c83e70d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f77f992a-00de-4954-9c34-d1fced6402c0",
+      "inputSha256": "03c8c20ccefde4dd538ffdb4dc3a56f713251c3a1bfd777c97b557348c3d10ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84038bcf1f0316606954abf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072bd34ae6a6f344e5782bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbcaab14f5e4102dae60f90c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Transitional and entry-into-force provisions of the amending Acts shown in the Judicial Code markers (not read)"
+      ],
+      "notes": "The marker of 25 January 2010 is on art. 962. Date right. Blind is false as a precaution: the record's own limitations report earlier review findings on this record. No review file was opened.",
+      "attestation": {
+        "propositionSha256": "03c8c20ccefde4dd538ffdb4dc3a56f713251c3a1bfd777c97b557348c3d10ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Addressee, territory and legal force compared with the scope and entry-into-force provisions in the archived passages of this bundle.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run by the remote factory executor at e8b29d153c8d24b7bc494eaf4ca3ffea30432a88"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.4,
+      "detail": "run by the remote factory executor at e8b29d153c8d24b7bc494eaf4ca3ffea30432a88"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "act-2025-12-18-various-tax",
+      "sourceSha256": "7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f"
+    },
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "income-tax-code-art-21-income-2026",
+      "sourceSha256": "38f94e110bed81149fdb85ebfb79a712a76d7b81e9a7d1a00211a79c64ed6993"
+    },
+    {
+      "sourceId": "income-tax-code-art-21-income-2027",
+      "sourceSha256": "cc944dc850fd466f0d10d94b979e70044791e63b652617c034154ee2c91b3bb0"
+    },
+    {
+      "sourceId": "income-tax-code-art-315",
+      "sourceSha256": "98aab22e9847d6f77a9540d97655d88a9ee02b1f92a74a43d7fa09f934099f08"
+    },
+    {
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2"
+    },
+    {
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9"
+    },
+    {
+      "sourceId": "kb-wib-92-art-2bis-income-2026",
+      "sourceSha256": "0e5c3677dbdbe7f650516dec18179499c08e09f89c85edf8b646fc4bb0d4659b"
+    },
+    {
+      "sourceId": "late-payment-act-2002",
+      "sourceSha256": "ee646692b0434de3609d8776bc9fbf83bf16b9799e3c93d0b5d250df703ca16b"
+    }
+  ]
+}

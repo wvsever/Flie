@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
   "kind": "definition",
   "title": "Royal decree of 10 June 2001 art. 16: catch-up rest, including 'construction catch-up rest' under royal decree no. 213 or a PC 124 working-time reduction agreement, kept apart from other catch-up rest",
@@ -145,6 +145,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "inhaalrust andere dan inhaalrust bouwbedrijf en inhaalrust in het kader van arbeidsduurvermindering"
+    },
+    {
+      "id": "e15",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432",
+      "passageId": "p-8f8c9cd6ff9171d075425776",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 januari 2003 (ART. (1))"
+    },
+    {
+      "id": "e16",
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813",
+      "passageId": "p-6db6d9cfe8a30502780155aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<W 2000-08-12/62, art. 169, 2°, 008; Inwerkingtreding : 10-09-2000>"
+    },
+    {
+      "id": "e17",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30",
+      "passageId": "p-65da66fa58cbab6683f4e04a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "niet betaald worden op het moment dat deze dagen effectief genomen worden, maar indirect door de techniek van het verhoogde uurloon."
+    },
+    {
+      "id": "e18",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30",
+      "passageId": "p-65da66fa58cbab6683f4e04a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "enerzijds het systeem waarbij de recuperatiedag betaald wordt op het moment dat de werknemer zijn recuperatie neemt: deze dagen moeten aangegeven worden met prestatiecode 1;"
+    },
+    {
+      "id": "e19",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30",
+      "passageId": "p-65da66fa58cbab6683f4e04a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "deze dagen moeten aangegeven worden met prestatiecode 20; de code 20 moet dus ook gebruikt worden indien de arbeidsduurvermindering gepaard gaat met gedeeltelijk of volledig loonverlies."
+    },
+    {
+      "id": "e20",
+      "sourceId": "rsz-dmfa-working-time-codification",
+      "sourceSha256": "0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30",
+      "passageId": "p-65da66fa58cbab6683f4e04a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met uitzondering van de inhaalrust in de sector bouwbedrijf, waarvoor een aparte code (code 12) voorzien is."
     }
   ],
   "actor": {
@@ -169,8 +229,8 @@
       "evidenceIds": ["e10", "e11", "e13"]
     },
     {
-      "text": "RSZ guidance (DmfA instructions 2026/4, not law): the construction catch-up rest days granted as working-time reduction are declared under code 12, apart from other catch-up rest (code 1).",
-      "evidenceIds": ["e12", "e14"]
+      "text": "RSZ guidance (DmfA instructions 2026/4, not law): the construction catch-up rest days granted as working-time reduction are declared under code 12, apart from other catch-up rest that is paid when it is taken (code 1, also for working-time-reduction rest) and from working-time-reduction rest that is not paid when it is taken, but through a raised hourly wage or with partial or full loss of pay (code 20).",
+      "evidenceIds": ["e12", "e14", "e17", "e18", "e19", "e20"]
     }
   ],
   "exceptions": [],
@@ -189,7 +249,7 @@
     "9 December 2026 follow-up: art. 2 of royal decree no. 213 (royal-decree-213-1983) was read: six rest days a year, assimilated to working days for social security, which confirms the Report. The further rest days come from PC 124 working-time reduction agreements and the yearly dates from royal decrees (see the PC 124 rest-days propositions of batch P1-040 and pc124-rest-days-royal-decree-2022-05-18); they are not repeated here. The RSZ code is guidance, not law.",
     "9 December 2026, archived texts: according to docs/texts-to-download.md, Justel's page of the royal decree of 10 June 2001 was retrieved again on 9 December 2026 and is still updated only to 9 March 2022, so the archived copy is Justel's latest consolidated version; an amendment that Justel has not yet consolidated cannot be excluded.",
     "For Flie: PC 124 collective rest days ('ADV' or 'compensatiedagen') could be recorded as their own absence type rather than as holiday; the label used in payroll exports must be confirmed with the payroll provider.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition read against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -211,14 +271,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "18c7e0ffd809122468b97493cb055c2a9c488790ae5a7f2a202fea9b4a7fb137",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: royal decree of 10 June 2001 art. 16 and its Report, royal decree no. 213 art. 2 and the RSZ codes 1 and 12 (guidance, labelled); quotes were added for the yearly dates set by the King and for the other catch-up rest under code 1. PC 124 rest days are a core construction working-time item, so it fits the sector rest days part of the entry."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2003-01-01",
+      "evidenceIds": ["e15", "e16"],
+      "note": "Start date that the text itself sets, or that Justel shows for it; the archived copy shows no later amendment for the quoted parts of Art. 16, Art. 2."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

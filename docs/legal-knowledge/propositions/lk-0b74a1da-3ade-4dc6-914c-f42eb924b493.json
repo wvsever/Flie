@@ -1,49 +1,62 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
   "kind": "financial",
-  "title": "Committee report: client to pay 15% of an invoice to RSVZ when the invoicing enterprise has self-employed social debts above EUR 2,500",
+  "title": "RSVZ withholding (royal decree no. 38, art. 15/1): principals and contractors withhold 15% of the amount owed excluding VAT when the payee has self-employed social debts; the adopted threshold is EUR 558.55, indexed (EUR 2,647.00 for 2026 per RSVZ), not the EUR 2,500 of the 2023 committee report",
   "actor": {
-    "text": "Client (donneur d'ordre / opdrachtgever) paying an invoice issued by an enterprise with social debts, as described in the report; a committee member describes it as resting on clients, contractors and subcontractors.",
-    "evidenceIds": ["e4", "e8", "e11", "e12"]
+    "text": "Principal paying a contractor, or contractor paying a subcontractor, for works within art. 30bis, § 1, 1°, a), of the Act of 27 June 1969. The committee report (preparatory work, not law) speaks of clients, contractors and subcontractors.",
+    "evidenceIds": ["e13", "e15", "e16", "e4", "e8", "e11", "e12"]
   },
   "action": {
-    "text": "Pay 15% of the invoice to RSVZ/INASTI before paying the remaining amount to the invoicing enterprise.",
-    "evidenceIds": ["e5", "e6"]
+    "text": "At the payment, withhold 15% of the amount owed excluding VAT and pay it to RSVZ/INASTI. The committee report (preparatory work, not law) described this as paying 15% of the invoice to INASTI before paying the remaining amount to the enterprise.",
+    "evidenceIds": ["e14", "e15", "e5", "e6"]
   },
   "conditions": [
     {
-      "text": "The enterprise issuing the invoice has social debts (self-employed social contributions) above EUR 2,500; the minister's answer repeats this as the third measure of the bill.",
-      "evidenceIds": ["e1", "e2", "e3", "e7", "e9"]
+      "text": "At the moment of payment it is established from the public database that the contractor or subcontractor has social debts. Debts whose sum does not exceed EUR 558.55, indexed each 1 January, do not count as social debts. Three other kinds of amounts do not count either: amounts whose payment term has not yet expired when RSVZ checks for social debts; amounts under a correctly followed payment plan with the social insurance fund or the bailiff; and amounts of a debtor that already has a debt as referred to in arts. 30bis or 30ter of the Act of 27 June 1969 and as referred to in art. 55 of the Code on the recovery of tax and non-tax debts. For the payer, the public database is decisive (details: lk-7de305a5-c478-4dbd-bc93-071a8e083578).",
+      "evidenceIds": ["e13", "e15", "e17", "e18", "e23", "e24", "e25"]
     },
     {
-      "text": "The minister presents the obligation as organised by analogy with the existing withholding for RSZ/ONSS debts.",
+      "text": "Preparatory work, not law: the committee report and the minister spoke of social debts above EUR 2,500. The adopted text does not contain that amount; do not use it.",
+      "evidenceIds": ["e1", "e2", "e3", "e7", "e9", "e18"]
+    },
+    {
+      "text": "Preparatory work, not law: the minister presents the obligation as organised by analogy with the existing withholding for RSZ/ONSS debts.",
       "evidenceIds": ["e10"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Does not apply to a principal who is a natural person and has the works carried out exclusively for private purposes (art. 15/1, § 7).",
+      "evidenceIds": ["e19"]
+    }
+  ],
   "timing": [
     {
-      "text": "The withholding precedes payment of the remaining amount to the invoicing enterprise.",
-      "evidenceIds": ["e5", "e6"]
+      "text": "The withholding is made at the payment itself.",
+      "evidenceIds": ["e14", "e15"]
+    },
+    {
+      "text": "Art. 15/1 is in force from 1 July 2024 according to the Justel note. RSVZ guidance (not law) says the withholding applies from 30 October 2026.",
+      "evidenceIds": ["e20", "e22"]
     }
   ],
   "quantities": [
     {
-      "text": "Withholding rate: 15% of the invoice.",
-      "evidenceIds": ["e5"]
+      "text": "Withholding rate: 15% of the amount owed, excluding VAT.",
+      "evidenceIds": ["e14", "e15"]
     },
     {
-      "text": "Debt threshold: social debts above EUR 2,500.",
-      "evidenceIds": ["e3", "e9"]
+      "text": "Threshold in the adopted text: EUR 558.55, linked to the index of art. 14, § 1, and adjusted each 1 January. RSVZ guidance (not law) gives EUR 2,647.00 for reference year 2026; that figure holds for 2026 only.",
+      "evidenceIds": ["e18", "e21"]
     }
   ],
   "limitations": [
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
-    "Parliamentary committee report (Chamber DOC 55 3697/010, 14 December 2023, Social Affairs committee report on arts. 65-81 of the draft Programme Act) is preparatory work, not law. It records statements by the minister and committee members; the adopted Programme Act of 22 December 2023, its Belgian Official Gazette publication, implementing royal decrees and the current consolidated version must be checked before relying on any element.",
-    "The report presents the mechanism by analogy with the existing RSZ/ONSS (and fiscal) withholding regimes (e10); the base (invoice amount incl./excl. VAT), the sectors and works covered, the moment the debt is assessed, joint liability and sanctions for failure to withhold are not set out in these passages and must be read in the adopted act (Programme Act 22 December 2023) and the RSVZ guidance.",
+    "The committee report (Chamber DOC 55 3697/010, 14 December 2023, Social Affairs committee, on arts. 65-81 of the draft Programme Act) is preparatory work, not law. The claims now rest on the adopted art. 15/1 of royal decree no. 38 (inserted by the Programme Act of 22 December 2023, art. 65); the report is quoted only as history.",
+    "The report does not set out the VAT basis, the works covered or the moment the debt is assessed; the claims take these from the adopted art. 15/1. The procedure before a (sub)contractor is listed in the public database (art. 15/1, § 4) is in separate records.",
     "A committee member proposed that clients should also be jointly and severally liable (p-75436baed82338201ac0123a); the report does not present that as part of the bill.",
-    "Scope limits recorded elsewhere in the report (professionals only, not private individuals or co-ownership syndics) are in a separate proposition.",
+    "What the report says about co-ownership syndics is in a separate proposition.",
     "Construction and cleaning sector restriction: see the separate proposition on sectoral scope.",
     "Contradiction: the EUR 2,500 threshold recorded in the committee report is not the amount in the enacted text. Cross-check 2026-12-08: royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026, copy dated 9 June 2026) art. 15/1, § 1, 5° (passages p-2568cc1f49a6be9966f4b97e, p-598ed73ca5f65638c93131da) still excludes social debts whose sum does not exceed EUR 558.55, linked to the art. 14, § 1 index and adjusted each 1 January, and lets the King raise that amount to at most EUR 5,000. RSVZ guidance (rsvz-withholding p-fc4f6ce8d1e9452c02bf26cd; rsvz-withholding-press-release-2026-09-28 p-9821f76d7f3ab432c9559aba) gives EUR 2,647.00 for 2026. The ratio 2,647/558.55 (about 4.739) equals the ratio of the 2026 fine cap 10,578.23 to the statutory 2,232.14, which suggests both guidance figures are the statutory base amounts times one index coefficient. Correction 2026-12-08: the coefficient is archived (rsvz-index-royal-decree-2025-11-25, see the index cross-check line); no royal decree using the King's power to raise the threshold was found in the archive. Current force not certified.",
     "Cross-check 2026-12-08: royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026, copy dated 9 June 2026) art. 15/1, § 6 (passage p-b318df032fa7a5a808cf9e5c) sets the base at 15% of the amount owed excluding VAT, for art. 30bis, § 1, 1°, a) works; art. 15/1 contains no joint and several liability of the principal; the sanction is art. 17bis, § 1quinquies (p-480d18105e50960318975559). Current force not certified.",
@@ -175,6 +188,136 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "d’ordre, entrepreneurs et sous-traitants et à la mise en"
+    },
+    {
+      "id": "e13",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De opdrachtgever die voor de in § 1 vermelde werken een deel of het geheel van de prijs betaalt aan een\naannemer van wie, op het ogenblik van de betaling, werd vastgesteld"
+    },
+    {
+      "id": "e14",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden\nen te storten aan het Rijksinstituut voor de sociale verzekeringen der zelfstandigen"
+    },
+    {
+      "id": "e15",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aannemer die voor de in § 1 vermelde werken een deel of het geheel van de prijs betaalt aan een\nonderaannemer van wie, op het ogenblik van de betaling, werd vastgesteld, op basis van een voor het publiek\ntoegankelijke gegevensbank, dat hij sociale schulden heeft, is verplicht bij die betaling 15 pct. van het door hem\nverschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden en te storten aan het\nRijksinstituut"
+    },
+    {
+      "id": "e16",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° werken: de werkzaamheden bedoeld in artikel 30bis, § 1, 1°, a), van de wet van 27 juni 1969"
+    },
+    {
+      "id": "e17",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Worden niet beschouwd als sociale schulden in de zin van dit artikel:"
+    },
+    {
+      "id": "e18",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover de som van deze bedragen niet meer bedraagt dan 558,55\neuro. Dit bedrag is gekoppeld aan het indexcijfer bedoeld in artikel 14, § 1, en wordt op 1 januari van ieder jaar\naangepast;"
+    },
+    {
+      "id": "e19",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d12402609870d65fa559f543",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken\nuitsluitend voor privédoeleinden laat uitvoeren."
+    },
+    {
+      "id": "e20",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d1fd1bc5f33efbce48d7361d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2023-12-22/06, art. 65, 098; Inwerkingtreding : 01-07-2024>"
+    },
+    {
+      "id": "e21",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vastgelegd op 2.647,00 euro voor het referentiejaar 2026"
+    },
+    {
+      "id": "e22",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-1240245f018e3618a0ddb72c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De inhoudingsplicht in het sociaal statuut van de zelfstandigen zal van toepassing zijn vanaf 30 oktober 2026."
+    },
+    {
+      "id": "e23",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover de betalingstermijn ervan nog niet vervallen is op het\nmoment waarop het Rijksinstituut voor de sociale verzekeringen der zelfstandigen, overeenkomstig paragraaf 2\nnagaat of er sociale schulden zijn;"
+    },
+    {
+      "id": "e24",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover zij het voorwerp uitmaken van een correct nageleefd\nafbetalingsplan bij het sociaal verzekeringsfonds of bij de gerechtsdeurwaarder;"
+    },
+    {
+      "id": "e25",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover er in hoofde van de schuldenaar reeds een schuld bestaat\nzoals bedoeld in de artikelen 30bis of 30ter van de wet van 27 juni 1969 tot herziening van de besluitwet van 28\ndecember 1944 betreffende de maatschappelijke zekerheid der arbeiders en zoals bedoeld in artikel 55 van het\nWetboek van de minnelijke en gedwongen invordering van fiscale en niet-fiscale schuldvorderingen."
     }
   ],
   "secondOpinions": [
@@ -185,14 +328,18 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "11678adedf6a06987023dbe38c8c07379b41b56d06026fbbeb5d4fde87d3367b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the minister's presentation and answer and the member's remark in the committee report; each claim is quoted and marked as preparatory work, not law. It concerns the RSVZ withholding a construction company applies as principal; the EUR 2,500 is the report's figure and the law text governs the threshold."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-07-01",
+      "evidenceIds": ["e20"],
+      "note": "Justel note: art. 15/1 inserted by the Programme Act of 22 December 2023, art. 65, in force 1 July 2024. The Programme Act of 30 May 2026, art. 142, replaced § 4 and the reference to the public database in § 6 from 11 June 2026; the rate, the threshold and the duty as stated here did not change. RSVZ guidance (not law) has the withholding applied from 30 October 2026."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked. The indexed amount of EUR 2,647.00 is for 2026 only."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

@@ -1,0 +1,50 @@
+# ADR 0190 — Letters e-mailed from Flie
+
+Status: accepted by the agent on 24 December 2026 for parts of tickets [BC54](../belgian-construction-plan.md#ticket-bc54), [BC64](../belgian-construction-plan.md#ticket-bc64), [BC66](../belgian-construction-plan.md#ticket-bc66) and [BC69](../belgian-construction-plan.md#ticket-bc69) under [D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](../decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6). Built locally against a mock provider; **no e-mail left Flie**. Register entry: [D-8dde4284-b336-4eb6-a03d-f65d8a9f3e36](../decisions-details.md#d-8dde4284-b336-4eb6-a03d-f65d8a9f3e36). Migration `0255_letter_mails.sql`.
+
+## Context
+
+Flie wrote four kinds of letters that the office printed or copied: the invitation to look at the street ([ADR 0127](0127-street-and-neighbour-photos.md)), the papers about a complaint ([ADR 0130](0130-after-sales.md)), the reminder of an invoice ([ADR 0133](0133-customer-payments-and-reminders.md)) and the question about a quotation ([ADR 0134](0134-quotation-follow-up.md)). An installation can already have a mail provider for a customer's signed copy ([ADR 0028](0028-customer-copy-by-email.md)).
+
+## Decision
+
+- **Two switches.** The provider of ADR 0028 must be configured, and the company choice `letterMails` ([ADR 0045](0045-company-choices.md)) must be on; it is off by default. The register a letter belongs to must be on too. The demo sends nothing.
+- **A person sends each letter.** One letter to one address, after a question that names the address. Nothing is sent by a schedule. Administrators only; anyone else gets 404.
+- **The office reads what goes out.** The letter opens as text that can be changed. While a dotted place is left, it cannot be sent. The server does not judge the text; it checks the record: an invoice that is open and not disputed, a quotation that still waits, a site that is not archived.
+- **An address is proposed only when it is certain enough:** the last one used for the same project, or that of its only customer with access. Never for neighbours or complaints, where the next letter is often for somebody else.
+- **No answer is not "sent".** The letter is written down before the provider is called. After an outage the page says that it may or may not have been sent, and **Try again** offers the same text under the same id. A clear refusal is shown as not sent.
+- **Only on its own day.** A letter or a retry on another day is refused, because its date and its term would be wrong, and the provider forgets an id after 24 hours.
+- **A reminder records itself.** When the provider took it, the invoice gets a reminder entry of that day, sent electronically, in the same step. The e-mailed text of a first reminder therefore gives the term that starts the day after sending, not the later postal one.
+- **At most 50 letters in 24 hours,** below what a free plan allows in a day.
+
+## Personal data
+
+Flie keeps the address and the letter as it went, to retry it and to show what was sent. The audit trail holds the kind and the outcome only.
+
+- A letter goes with its complaint, quotation, invoice or site. Reminders also go after the years for payments, and invitations after the years for photos of the street, each counted from the letter's own day.
+- An administrator can remove one letter at any time; a reminder stays recorded on its invoice.
+- A customer's export holds the letters sent to their present address, and their erasure deletes those. A letter to an earlier or another address is found on its record.
+
+The mail provider is the company's processor. The privacy papers name both.
+
+## Limits
+
+Replies go to `MAIL_FROM`, not to Flie. Flie does not know whether a letter was read or bounced. Not in this slice: attachments and PDF, more than one recipient, the letter with interest and costs, the access notice in the client's name, and automatic sending.
+
+An AI reading; no lawyer checked it. The Dutch and French texts need a native speaker's review.
+
+## Alternatives considered
+
+- **Making the letters on the server.** Rejected: their texts and rules live in the browser, and the office may change them.
+- **Not keeping the text.** Rejected: a retry must send the same letter, and a first reminder may have to be shown later.
+- **No company choice, only the provider.** Rejected: a company that set up mail for signed copies would find letters switched on without having chosen it.
+
+## Amendment: the reminder that a contract renews (25 December 2026)
+
+Accepted by the agent for [BC76](../belgian-construction/bc76.md) under the decision above. Migration `0266_contract_renewal_letters.sql`. A fifth letter: the reminder of [ADR 0132](0132-maintenance-contracts.md) that a maintenance contract renews by itself.
+
+- It needs the choice `maintenanceRegister` too. It is refused once the contract stopped, does not renew by itself, or the last day to object has passed.
+- When the provider took it, that day becomes the contract's day of reminder, in the same step, unless one was recorded: the first day counts.
+- The way to object stays a dotted place, so the office must fill it in before sending.
+- An address is proposed only from an earlier letter about the same contract, because the customer there is typed text. The letter goes with its contract.
+- The Economic Law Code, art. VI.91, § 1/1, asks for a durable medium. Flie takes an e-mail the customer can keep as one; an AI reading, no lawyer checked it.

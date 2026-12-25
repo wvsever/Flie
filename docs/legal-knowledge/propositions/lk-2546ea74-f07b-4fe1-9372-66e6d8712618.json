@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2546ea74-f07b-4fe1-9372-66e6d8712618",
   "kind": "obligation",
   "title": "Royal decree no. 3 art. 11 §§ 4-5 (current text from 1 January 2024): a taxable person that deducted VAT on immovable capital goods keeps the books, invoices, contracts, bank statements and other documents of VAT Code art. 60, §§ 1 and 4 on the art. 9, § 2 operations for 15 years and on the art. 9, § 3 operations for 25 years, and keeps a capital-goods table for each asset until 10 years after its revision period ends",
@@ -118,6 +118,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "conditions de l'article 44, § 3, 2°, d), du Code."
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-c4e67538d675d6755c3383f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Article 9\nTexte à partir du 20.02.2026"
     }
   ],
   "actor": {
@@ -170,14 +180,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "eb9b15476c3d190f143d2d98d53a020263da87b8d4d425362fa153e2e7077932",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 11, §§ 4 and 5, of royal decree no. 3 were read in the Dutch FisconetPlus text with its version notes, and art. 9, §§ 2 and 3, in the French collection; the periods match. It applies to a company running Flie that deducted VAT on a building it owns and must decide how long to keep the documents."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-02-20",
+      "evidenceIds": ["e12"],
+      "note": "Royal decree no. 3: art. 11 §§ 4-5 is the text from 1 January 2024, but the record also relies on art. 9 in the text from 20 February 2026. The later date is taken; the rule applied before with an earlier art. 9. The art. 9 date comes from a secondary copy of the FisconetPlus text."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

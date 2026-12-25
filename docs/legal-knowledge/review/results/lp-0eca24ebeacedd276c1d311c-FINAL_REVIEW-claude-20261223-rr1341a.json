@@ -1,0 +1,652 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0eca24ebeacedd276c1d311c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-rr1341a"
+  },
+  "baseCommit": "15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+  "startedAt": "2026-12-23T20:08:17Z",
+  "completedAt": "2026-12-23T20:18:44Z",
+  "assigned": [
+    "lk-80d6c81f-d584-438c-a4cd-d261a8c26cbb",
+    "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
+    "lk-8c3fa507-23b0-41b3-be3e-b8ed8fd81cbf",
+    "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+    "lk-96e78d38-489d-490d-8199-b74867bd441a",
+    "lk-abdc3c2d-b5f6-4435-a46c-6ceb5490cf18",
+    "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+    "lk-c7aee0b2-97d1-49fe-92e6-287a802de3d3",
+    "lk-c94d42de-72bc-4b97-8133-5944be01247d",
+    "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-80d6c81f-d584-438c-a4cd-d261a8c26cbb",
+      "inputSha256": "5fb2eeddc2e3f910f0e5874710090c38628db95385ac873eb171fdf97e30741b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The words \"each year\" are not in the cited text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say only that the period is set by the Commission.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record says that a site \"may have to\" be suspended; art. 40 of the archived implementing decree makes the interruption a duty. A limitation also still treats the decree as unverified.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite decree art. 40 and state the duty; correct the limitation.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "A limitation gives the SHA-256 of the superseded file (4b17bfff...) and says that Justel records no amendments. The fresh copy lists the decree of 4 April 2019 under \"Wijziging(en)\". It concerns the commencement; no change of the quoted text was seen.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Give the hash of the fresh copy and mention the listed decree.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2d00bf3583fe2d48b68c72c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff2e96a6c9dd54c6e6d7633",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2e3401c55042ec27595fa55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5fb2eeddc2e3f910f0e5874710090c38628db95385ac873eb171fdf97e30741b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-859c8e04-daa9-4066-840d-4581c9e2c211",
+      "inputSha256": "9bd01098d9e924fc66f0447860dabce0fb4d63dba120d8babf1e85c07c2e9767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d6a8ce5cd4f5cb02199ae9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d06b2470ce2a867278862b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22678cf9c041b49c760bdd54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9be9591df91abc1fd930a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c79dbb1d0ed4d455bfba8596",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d96417915507301664f0db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b37f4f11e61ebaedc4d10b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9bd01098d9e924fc66f0447860dabce0fb4d63dba120d8babf1e85c07c2e9767",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-8c3fa507-23b0-41b3-be3e-b8ed8fd81cbf",
+      "inputSha256": "163bcb44811884a722967f83a2b73ea233db901f1c8f35c76e6e5390855f1d71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b37f4f11e61ebaedc4d10b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2bca9bb8-9d62-4799-bf80-dc71f1478ff2": "3e2deaa61724faea52016fdf60eb01828602163f7c9f9df41eaeeeabcd758f71"
+      },
+      "attestation": {
+        "propositionSha256": "163bcb44811884a722967f83a2b73ea233db901f1c8f35c76e6e5390855f1d71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-958945b2-0d43-4cb1-b578-bd7e90ec84be",
+      "inputSha256": "7e74596e2b8067f72b71db5b036e1f130d4ba1cf0653240bceb46cbfa4dcd752",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The unit of the five-day repaving period is not addressed, although art. 4 of the ordinance makes working days the default counting unit.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 4 default to the timing or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "A limitation gives the SHA-256 of the superseded file (4b17bfff...) and says that Justel records no amendments. The fresh copy lists the decree of 4 April 2019 under \"Wijziging(en)\". It concerns the commencement; no change of the quoted text was seen.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Give the hash of the fresh copy and mention the listed decree.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bd9d1523fbc46c063470d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cec99e5b92639e48b193f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab607145f308f01766a85681",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff20c5ac6ad70f6daebdb5d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7e74596e2b8067f72b71db5b036e1f130d4ba1cf0653240bceb46cbfa4dcd752",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-96e78d38-489d-490d-8199-b74867bd441a",
+      "inputSha256": "28f468d74a6f36aa1417a3fe8e1f92873414d0da684007a1d1167ca39fce2134",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-824536317db737657474fcad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b37f4f11e61ebaedc4d10b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "28f468d74a6f36aa1417a3fe8e1f92873414d0da684007a1d1167ca39fce2134",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-abdc3c2d-b5f6-4435-a46c-6ceb5490cf18",
+      "inputSha256": "31ce9763180f848ad9b4f221781538ba560fdbe7db25192c1b7d778e004950cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a936698f6d455e41fb029113",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "31ce9763180f848ad9b4f221781538ba560fdbe7db25192c1b7d778e004950cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-b162e4bb-54e8-4ad8-b5bd-fd44804caffa",
+      "inputSha256": "b2358442e48a55e60236c74998a0ae85ae29a07b52831cf6907adf9a417cba8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "A limitation gives the SHA-256 of the superseded file (4b17bfff...) and says that Justel records no amendments. The fresh copy lists the decree of 4 April 2019 under \"Wijziging(en)\". It concerns the commencement; no change of the quoted text was seen.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Give the hash of the fresh copy and mention the listed decree.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e222a4989fd1fb2f7ea6eb3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1829bda9a5011e4a2698e38e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-800f1cb54dca683821dc13f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-061f7c0b10babe544393453f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c4b405c4040499ddbc00aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51de4c08855bebdeffe11ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d800fe704f720602f9ff44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cffdbec3f23f698ee8e3028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0feb4e2c164e7e1facb1785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb3c02aa292529715ed5aeb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4badd7aecc225654b2b96b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8a34fd5ad3e97b6db051e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b2358442e48a55e60236c74998a0ae85ae29a07b52831cf6907adf9a417cba8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-c7aee0b2-97d1-49fe-92e6-287a802de3d3",
+      "inputSha256": "b3d0295e3416ddd1f0487b74945c802a8bec090255114f020c554b45486283d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-968599d4067afd17a1bbc772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3503367ea3268a9dace117aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84502703e220f1c11792389c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b3d0295e3416ddd1f0487b74945c802a8bec090255114f020c554b45486283d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-c94d42de-72bc-4b97-8133-5944be01247d",
+      "inputSha256": "0e78d7f7c9797388a1c60547b9354be460c34c5e3cbe448e40b94f6918e2e7af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61304d5982032b95b02c3d93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8316f83e0704611da62bc454",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c237156d1c4842af08d0c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c52cb02a0ad50d49ef815a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf1e836742e6b8e9d9425bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d00bf3583fe2d48b68c72c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "0e78d7f7c9797388a1c60547b9354be460c34c5e3cbe448e40b94f6918e2e7af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-ca781ef3-b1a4-4c4e-b716-33dfdb0b8300",
+      "inputSha256": "a78de51bd79f9f68ae732956c0663bd6f12fa2f2f0b80b750ae0eb32e460a87d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "The sentence \"neither art. 47 nor art. 49 is not among the provisions deferred\" is a double negative and says the opposite of what is meant.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write that neither article is among the provisions deferred to a later date.",
+          "rootCause": "OTHER",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad691df782519bd32e1d00b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54591f88ea5c27f95dc9aee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cec99e5b92639e48b193f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab607145f308f01766a85681",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff20c5ac6ad70f6daebdb5d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2685dba3ebb3079dbf1ff40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b39e28126627cbeb5b30fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2e208f2c7bdf76ec888fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95eff0632513e6ed8b22875",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32": "d9cf6bf5e808ef4f2ec2682398b3c9c300cd6e120b2aa2904e1fbffca32cb761"
+      },
+      "attestation": {
+        "propositionSha256": "a78de51bd79f9f68ae732956c0663bd6f12fa2f2f0b80b750ae0eb32e460a87d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": false,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Territorial scope and commencement checked in the archived texts: ordinance of 3 May 2018 and art. 49 § 1 of the implementing decree of 4 April 2019 (in force on 1 October 2019 except the listed provisions). Amendments after the archive date were not checked."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 15f85b3c1fbd7c26efe61cba2f9451afa4eade97",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    }
+  ]
+}

@@ -490,3 +490,39 @@ export async function listStops(
     return fail({ kind: 'invalid', field: 'to', reason: 'range' });
   return ok(await stopsWithTime(deps, from, to, await absencesOn(deps)));
 }
+
+/** How long after a day not worked a worker still reads the note on Today. */
+const RETURN_DAYS = 31;
+
+/**
+ * The signed-in worker's own last whole day not worked because of the weather, for the note on
+ * Today before they go back to work (ADR 0091, amendment of 24 December 2026). Null while the
+ * company does not record such days or does not show the note, while today is such a day too, and
+ * once they recorded time on a day since. Nobody reads another worker's.
+ */
+export async function myWeatherReturn(
+  deps: WeatherStopDeps,
+  actor: Actor | null,
+): Promise<Result<{ readonly lastDay: LocalDate | null }>> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  const choices = await deps.choices.get();
+  if (choices?.weatherReturn !== true || !choices.weatherAbsences) return ok({ lastDay: null });
+  const [worker, now, timeZone] = await Promise.all([
+    deps.store.findWorkerByUser(actor.userId),
+    today(deps),
+    deps.companyTimeZone(),
+  ]);
+  if (worker === null) return ok({ lastDay: null });
+  const lastDay = await deps.weatherStops.lastWholeDay(
+    worker.id,
+    addDays(now, -RETURN_DAYS),
+    addDays(now, 1),
+  );
+  if (lastDay === null || lastDay === now) return ok({ lastDay: null });
+  const since = await deps.time.eventsBetween(
+    worker.id,
+    new Date(startOfLocalDay(addDays(lastDay, 1), timeZone)).toISOString(),
+    new Date(startOfLocalDay(now, timeZone)).toISOString(),
+  );
+  return ok({ lastDay: since.length === 0 ? lastDay : null });
+}

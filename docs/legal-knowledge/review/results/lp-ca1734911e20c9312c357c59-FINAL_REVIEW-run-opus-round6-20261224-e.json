@@ -1,0 +1,424 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca1734911e20c9312c357c59",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round6-20261224-e",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a0faa17cfffb774ab94aa563be01b6d754458c30",
+  "startedAt": "2026-12-24T19:40:21Z",
+  "completedAt": "2026-12-24T19:45:27Z",
+  "assigned": [
+    "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+    "lk-7acab53e-2b8d-4824-9529-89c8ae6429cc",
+    "lk-8c58ee6a-e30a-47f4-8be0-271b265b8ae1",
+    "lk-97f9a1f3-1712-49fd-b7ee-c3d5da3b1acd",
+    "lk-acb16a1c-fda4-42a9-82a9-3c17df591dc5",
+    "lk-f6614c23-766b-4afd-8833-aba406a52c4d",
+    "lk-18dc1643-adc0-430d-93fb-4587b50b8433"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+      "inputSha256": "1241bce027fc4e78e680d5bbeccead4d6d8e0c1bcd9c25a4e5ba2a2187930cf8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action says without reservation that extensions fall under the regulation 'regardless', and the title that all extensions do. That is the report's remark about dropping the link with drainage works. Binding art. 4, first and second paragraphs, excludes every listed act, extensions included, when the rainwater infiltrates on own land in the unpaved zone without a drainage system other than gutters and downpipes and that zone is at least a quarter of the draining surface. The report also limits 'extending' to horizontal extension (passage p-0e2b826da31c506156d875fb). An extension draining into the garden would wrongly be read as covered. The record has no exception or link to the scope record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reword the action: 'a conversion of an existing covered construction falls under art. 4, 1° only if it includes works on the drainage in this sense; a (horizontal) extension does not need drainage works to fall under it, but like all acts it stays outside if the rainwater infiltrates on own land as described in art. 4'. Adjust the title accordingly and add a DEPENDS_ON relationship to lk-278071f6-16fb-4e55-9016-5439013ddf0f with a quote of art. 4.",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says that the technical background document announced by the report was not archived or read. It is archived as ciw-rainwater-regulation-2023-technical-background-v1-3 and its section 2.1 gives the concrete criteria: replacing downpipes or gutters, only sanitary works, and local interventions such as one new downpipe plus an extra shower or toilet are not drainage works; adding a storey counts as a conversion, not an extension.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite section 2.1.3 and 2.1.4 of that document as non-binding guidance and correct the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f66fb89900e310db76464ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c699d55b97d636f784c199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85c7c8de13fcf7dbe9bfb1d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e2e3be5445b3e86ee7e848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c217994722083135499f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2b826da31c506156d875fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17d2b85b00990a34e6b78f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a47cc8e4e4852933e7840c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23e3f63568f9f8939ad78680",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Technical background document on the 2023 regulation: only section 2.1 (scope) was read, not the rest."
+      ],
+      "attestation": {
+        "propositionSha256": "1241bce027fc4e78e680d5bbeccead4d6d8e0c1bcd9c25a4e5ba2a2187930cf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation contractors in Flanders need the definition to see whether a conversion triggers the rainwater regulation.",
+        "blind": true
+      },
+      "notes": "The definition itself and the two report examples are quoted correctly and marked as non-binding. The report's third example (bending downpipes to the lawn plus an extra shower is only a local intervention) could be added. Art. 4 was read in the archived decree."
+    },
+    {
+      "propositionId": "lk-7acab53e-2b8d-4824-9529-89c8ae6429cc",
+      "inputSha256": "2254e9379c828287ffa9c088df2d6eb22ce2003cc6c262d9ce917ffe5a5017a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Question 6 also asks the applicant to base the description of effects and measures, where applicable, on the flow and level measurements and quality analyses made under the existing permit, and to state what the dewatering is meant to achieve. Neither is mentioned; the first matters for a renewal or change.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend e1 with 'Baseer u hiervoor in voorkomend geval op de resultaten van de debiet-, peilmetingen en kwaliteitsanalyses ...' and add both elements to the conditions.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a19a08ff843ac755c309566",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I classification thresholds for rubric 53 and VLAREM II art. 5.53.6.1.6: not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "2254e9379c828287ffa9c088df2d6eb22ce2003cc6c262d9ce917ffe5a5017a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors that lower groundwater for an excavation in Flanders supply this description with a permit application or notification, where the dewatering is classified.",
+        "blind": true
+      },
+      "notes": "The question list confirms that question 6 applies to rubrics 53.2 and 53.5 and not to a test dewatering (53.1.1°). The distance is less than 20 m. The record says that this is form text and that permit thresholds were not checked."
+    },
+    {
+      "propositionId": "lk-8c58ee6a-e30a-47f4-8be0-271b265b8ae1",
+      "inputSha256": "87fb7bd90461a5f7082f4a25ad36b772ffdc1ee4b2f7487113e5b693e286585c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-725a7450bb705e8d4032ede0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59e35640296a3abc938e7354",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a776ac00eec56d51154acdfe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decrees of 21 December 2018, 30 October 2015 and 18 December 1992: not read, only named in the article."
+      ],
+      "attestation": {
+        "propositionSha256": "87fb7bd90461a5f7082f4a25ad36b772ffdc1ee4b2f7487113e5b693e286585c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors invoice adaptation works for older residents in Flanders; the rule decides whether such an invoice still counts for the customer’s adaptation premium.",
+        "blind": true
+      },
+      "notes": "All four paragraphs of art. 5.204 are reproduced with the right decrees and dates. The table of contents confirms that the adaptation premium is chapter 2 and the renovation allowance chapter 1 of title 3. The mirror rule is in art. 5.194, third paragraph. Non-triggering case: the part of an invoice not used for the other premium."
+    },
+    {
+      "propositionId": "lk-97f9a1f3-1712-49fd-b7ee-c3d5da3b1acd",
+      "inputSha256": "5e1024c2501c3697e3f8986da69ca733b1dca3ee59397bcd8a7d14fe38c313da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e7333672c742ae3fcd4f38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-556edeecefc82a40fa114d26",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 16 February 2006 on emergency plans, including whether it is still in force: not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "5e1024c2501c3697e3f8986da69ca733b1dca3ee59397bcd8a7d14fe38c313da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A company vehicle that is not admitted owes no fine if, for example, the police or road manager divert through traffic via the Antwerp zone.",
+        "blind": true
+      },
+      "notes": "All six situations, the one-week report and the extra certificates and plate lists with their responsible persons match art. 7.4. The exemption concerns the fine only and does not make the vehicle admitted. Non-triggering case: a contractor driving to a site inside the zone during road works."
+    },
+    {
+      "propositionId": "lk-acb16a1c-fda4-42a9-82a9-3c17df591dc5",
+      "inputSha256": "0137ba3854f1f641f9f675aab0ee752b725d537a796483f2bee8abb6cff8d5be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The technical ministerial decree in force from 1 March 2026 is archived (mvp-technical-ministerial-decree-2026). Its arts. 3, 5° and 6, 5° accept only ETA or the CE marking with DoP for the lambda values; the decree of 26 June 2025 (art. 2, 5°, b)), which still applies to applications before 1 March 2026, also accepted NBN B 62-002. The form text in the title still offers NBN B 62-002, so form and binding text differ for applications from 1 March 2026. The record only says that the decrees were not read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or timing entry with evidence: 'For applications from 1 March 2026 the ministerial decree names only ETA or CE marking with DoP for the lambda values; NBN B 62-002, still named in this form, was accepted by the decree of 26 June 2025 for earlier applications.' Update the statement that the decrees were not read.",
+          "evidenceIds": ["e8", "e9"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68a0f0c9ad02c6908f877225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93a40dcfd65f01503833296d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b20f385ec81284552fafe779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a036445ffee946cadd2507e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8a47e9bfa7b5c31b0f0cbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0484c0498aadce75e02a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b427b217d5c6782f3c38112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33e0bb33e65eb12bc75b0a95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["NBN B 62-002: paid standard, not archived."],
+      "attestation": {
+        "propositionSha256": "0137ba3854f1f641f9f675aab0ee752b725d537a796483f2bee8abb6cff8d5be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The contractor that installs floor or cellar-ceiling insulation in Flanders completes and signs this certificate.",
+        "blind": true
+      },
+      "notes": "Form text, the Rd value of 2 m²K/W, the lowest-Rd rule and the category page match. The record is clearly labelled as a form and not as law and leaves the validity of the form version open, so the difference on NBN B 62-002 is bounded and rated minor."
+    },
+    {
+      "propositionId": "lk-f6614c23-766b-4afd-8833-aba406a52c4d",
+      "inputSha256": "98e8e93ee70d295e007e7a58edb7a9c753c955f53be95defb3005c6d2a943f96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says that the contractor's attestation states the listed data, including the dated photo. Art. 3, 1°, g) requires that the application form, the contractor's attestation, the invoices and other evidence together contain at least those data. The action field has it right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace by 'and the application form, contractor's attestation, invoices and other evidence together contain the listed data, including a dated photo of the collectors showing the building'.",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efa8fc3f740963e37855b6c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc9049ae83ece9391952850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9026892c7ab7b863b08ff1df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "98e8e93ee70d295e007e7a58edb7a9c753c955f53be95defb3005c6d2a943f96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It concerns solar collectors installed by a contractor in Flanders, but only for premium applications filed before 1 July 2025.",
+        "blind": true
+      },
+      "notes": "Checked against the last consolidated version: the amendments of 29 June 2022 and 15 April 2024 did not change art. 3, 1°, so the limitation that they are not reflected has no effect here and could say so. System test or KeyMark are alternatives; the storage minimum and back-up rule match."
+    },
+    {
+      "propositionId": "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+      "inputSha256": "cd4cea20ab3947426e5b6b66e032a2707058b5e2f96f6faed6914164cc649fc6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-77c0ef9e8592b31b2bf060e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a7a414670d1896b5cdad735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c8bfc5127ad0734c6b1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b88b1fea646c38550a49a2e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80f7293c32cac4ca86e5134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d136b0b9ac76a72317a40337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3688f1408c29b7fd82ba8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-278071f6-16fb-4e55-9016-5439013ddf0f": "28ec97d907998fc81752012f9c7d6e319d9ab18d01573c85818e0a0aa1498f51",
+        "lk-af24bb53-dc42-4d59-bed9-dac3b857de36": "251e0636146c4e732bdc06cf8c17bef9c1b630fee8139fd901db5482c53bb379"
+      },
+      "unreadSources": [
+        "VLAREM II rules on when a combined system is allowed: not read for this record, separate proposition."
+      ],
+      "attestation": {
+        "propositionSha256": "cd4cea20ab3947426e5b6b66e032a2707058b5e2f96f6faed6914164cc649fc6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors laying drainage for buildings, paving or public works in Flanders within the scope of art. 4 must keep the flows separate.",
+        "blind": true
+      },
+      "notes": "Separation duty, public-domain rule, the art. 6 meaning of existing buildings (alternatives), the condition on additional pipes, arts. 21 and 22 and the subdivision exclusion match the text. The scope of art. 4 is linked. Non-triggering case: an existing 1990 house where separation would need new pipes under the building."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.3,
+      "detail": "run once by the orchestrator at 1831c9a4daa430968cac15e88a7da9e301ddb65b for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.7,
+      "detail": "run once by the orchestrator at 1831c9a4daa430968cac15e88a7da9e301ddb65b for the wave"
+    }
+  ]
+}

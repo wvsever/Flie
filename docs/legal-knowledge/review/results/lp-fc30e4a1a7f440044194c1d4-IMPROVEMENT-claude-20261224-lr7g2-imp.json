@@ -1,0 +1,1719 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fc30e4a1a7f440044194c1d4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+  "startedAt": "2026-12-24T20:48:40Z",
+  "completedAt": "2026-12-24T20:48:40Z",
+  "assigned": [
+    "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lk-01eeb078-a384-4b05-b058-91b4961e1e67",
+    "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+    "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+    "lk-179d1210-1833-41c0-93fc-18dbdd395a41",
+    "lk-1ba9b1d1-0894-4db8-9ed8-f7f1342090a5",
+    "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e",
+    "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+    "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+    "lk-41d3e82c-e754-44c3-b43d-2d1fee09b066",
+    "lk-65e66af8-a945-4c58-936c-c090480c630d",
+    "lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5",
+    "lk-7f247b86-362f-4f86-a85e-ba9ee726a18b",
+    "lk-92450aa4-8507-4947-b844-562054873c27",
+    "lk-94396d73-d772-4f24-80c5-d89f938bab5a",
+    "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+    "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3",
+    "lk-ad4c56da-5959-454d-9734-5628d781e87a",
+    "lk-b0f85255-cef9-4ca8-a3d1-3c61e7faf5ef",
+    "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc",
+    "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9",
+    "lk-d44b074c-8444-458d-be65-07d7493c2c86",
+    "lk-d9ff6e24-f63a-4850-932c-370ca3669a23",
+    "lk-efb7fc26-3823-407e-8222-68619dcf73b5",
+    "lk-f7cb73bd-ec84-418a-a547-8644c449450b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+      "inputSha256": "f8323824ce21c37c26aa90bd23b66e1b0732b07eefbebf498db0403effe64ee6",
+      "outputSha256": "795fed9d1842e85f361f4691b2fd24052ab22938c0249032301e7ee0570a188c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "One due date was given for the whole balance; art. 35bis sets other dates for wage arrears and for termination indemnities covering a past period.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states art. 35bis; title, action and timing refer to it.",
+          "resolutionEvidence": ["p-105cdcc27d1557d8fa0ea296", "p-11afe722abf9e351aebda158"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "explanation": "For a PC 124 employer with percentage advances the extra monthly advance of EUR 700 per additional manual worker (art. 34bis, § 2) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states it with its growth condition.",
+          "resolutionEvidence": ["p-8f327d75a41e1d939a376f21"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "The 10.27% part of the holiday contribution for manual workers is paid yearly, not quarterly; the record was silent on it.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states the yearly part and that its application to construction employers is not settled in the archive.",
+          "resolutionEvidence": ["p-ad8c4ad75043c7a378639488", "p-236b7dc551bd03967a8ef356"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11afe722abf9e351aebda158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad8c4ad75043c7a378639488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-236b7dc551bd03967a8ef356",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-01eeb078-a384-4b05-b058-91b4961e1e67",
+      "inputSha256": "ba3982a2e43f3163a6be2f93985688c816a18190f682977dc3be9bc2357600ea",
+      "outputSha256": "bf1d6a042c112b0ed565858c4b202b0ef5823a81fcbd6c5f1143862d1b60afe0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "One month was given for a change of function or place of work; art. 7 of the Act of 7 October 2022 requires it at the latest on the day the change takes effect.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing and a new exception state art. 7 with its exception, and art. 47: older relationships only on express request.",
+          "resolutionEvidence": [
+            "p-27f76bbd45ce525a88e40db6",
+            "p-8962ebd4a678fda9be6a8c55",
+            "p-f0c47c85993cca91ca12cc36"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Two months were given for a copy with the function and place of work; art. 4 of the Act of 7 October 2022 requires that information at the latest on the first day of employment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing limits the two months to the copy of the account; the exception states art. 4 and, for older relationships, art. 47.",
+          "resolutionEvidence": [
+            "p-65caf04299de8efc26644828",
+            "p-8962ebd4a678fda9be6a8c55",
+            "p-f0c47c85993cca91ca12cc36"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27f76bbd45ce525a88e40db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8962ebd4a678fda9be6a8c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0c47c85993cca91ca12cc36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65caf04299de8efc26644828",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+      "inputSha256": "8956430162ed8c8e4b31c1f4b65e8890199a8676231390a8d24ef7bde3074b26",
+      "outputSha256": "3fb69590952ebc5a33c236c8324b8b796999651aabd9fc00b85ef23922af02ad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "A PC 124 employer owing more than EUR 70 was always a debtor; art. 12, § 3, second paragraph, leaves out debts under a strictly respected payment plan for the withholding databases.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states the rule and its conditions; the title, action and quantity refer to it, and a limitation states its limit to the databases.",
+          "resolutionEvidence": ["p-62f5b1b07e136da829f175aa"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+      "inputSha256": "6fe77938a2f67373b08b6479de11f195a7bc1cd7fb2f36fbc7c80b8d625bf3f7",
+      "outputSha256": "079cd16aaf502d238978ccb56d8263b5153e27cdcc2376bead2b44c802e80f36",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The record told the employer to execute an assignment after the notices unless the worker opposes. During a collective debt settlement the effects of assignments are suspended and every payment goes to the account opened by the debt mediator.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "New exception with arts. 1675/7 and 1675/9 of the Judicial Code; title and action refer to it.",
+          "resolutionEvidence": ["p-a6f2804a015898004e0124fe", "p-968afc9bcc06a47fb3e40ceb"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record did not say that only part of the wage can be assigned and that the wage of a minor cannot be assigned for a credit agreement, so the employer could pay over too much.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Two exceptions added (Judicial Code arts. 1409 to 1412; Code of Economic Law arts. VII.89 and VII.147/2); the action is limited to the assignable part.",
+          "resolutionEvidence": [
+            "p-909881aa5c4c86e7ca8eabb9",
+            "p-c2d1848bb1cfd535734573e9",
+            "p-fcc6e0a24c80aca99337e212",
+            "p-70470f4fbc7fa899e3ac5861"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6f2804a015898004e0124fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968afc9bcc06a47fb3e40ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-179d1210-1833-41c0-93fc-18dbdd395a41",
+      "inputSha256": "31516b29fad00686011fb6c7de3684a8d8b406c7008146973ffd5239bddb0186",
+      "outputSha256": "72769d1ee401a8cf3e4b609ffb21e176b8f50a888a81987606ab8f5e80deedba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "One registration at the latest on entry was stated for every site activity; cleaning on a declared site is outside the section and has its own moments (start, end and rest breaks, or arrival and departure).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states arts. 47 and 48 of the Programme Act of 26 December 2022 and art. 2 of the royal decree of 15 May 2024; title, action and timing refer to it.",
+          "resolutionEvidence": [
+            "p-ecb70b6f1b047791a186efbb",
+            "p-c5fc14d2c5c093cce4712085",
+            "p-9e2f13afb8ba9725839187ef",
+            "p-5b3e6ec1dcce75a07c447afe",
+            "p-5970ab0a19f991b3d6ce4724",
+            "p-1f28e9376a85a3ca085e3fd0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The guidance exempts from registration on infrastructure failure only if the employer or its means did not cause the problem.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition was added, with the statement that a forgotten smartphone or empty battery is no exemption.",
+          "resolutionEvidence": ["p-247a43fafc1c1c262ba9acf9", "p-b76043a35b1691c05c290d6d"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The threshold of EUR 500,000 excluding VAT, on which the whole section depends, was not stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states art. 31bis, § 2, of the Welfare Act.",
+          "resolutionEvidence": ["p-d03fc06e3dd6188a0260f476"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5970ab0a19f991b3d6ce4724",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247a43fafc1c1c262ba9acf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b76043a35b1691c05c290d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1ba9b1d1-0894-4db8-9ed8-f7f1342090a5",
+      "inputSha256": "ff5ed210f5a3df561111465a1d55286612ad2544eb492778571f201ff3198817",
+      "outputSha256": "19202e146fd6f9469a15c070169902469dc97b779d62dea63d4bebd16922d9c4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record put the duty on every employer for each worker without exception. Arts. 6ter to 6septies of royal decree No. 5 and art. 1 of the royal decree of 1 April 2007 exempt an employer established abroad that posts workers to Belgium for twelve months if it provides its home-country pay documents on request.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor refers to the exceptions, and the posting exemption is stated there with its period, conditions and end. The transport exemption (art. 6octies), the art. 19 data exemptions and the persons treated as workers are added too.",
+          "resolutionEvidence": [
+            "p-4895e13181969609dff5a391",
+            "p-8e68d695bc29f708a419597f",
+            "p-c99ccdd889dd94338146e3a0",
+            "p-c0aab8adae346513a98dcd85",
+            "p-d7a296d10f012ecd0391c386",
+            "p-ba0f2772ec9c9232b3a3ee76",
+            "p-4eba4fa6ee3364e37106d347",
+            "p-2ec3415978652db79d9a1eee"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4895e13181969609dff5a391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c99ccdd889dd94338146e3a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0aab8adae346513a98dcd85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a296d10f012ecd0391c386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba0f2772ec9c9232b3a3ee76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eba4fa6ee3364e37106d347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ec3415978652db79d9a1eee",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e",
+      "inputSha256": "e4654fe826f944fdbf3df24400f79064ca12f232ced45b7a476c9e24b9c17ea6",
+      "outputSha256": "3b69cd6d353843b3f21666314616cd2ef4a6963b26de5bd15619ca8fe9ad2882",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "Only flexi-job and occasional hospitality workers were named as not counting; apprentices, young people up to the year they turn 18 and others are also left out, so an employer could count a worker too many.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A separate condition lists all excluded categories from the RSZ instructions and, separately, those of art. 16, § 2, of the royal decree of 16 May 2003.",
+          "resolutionEvidence": [
+            "p-42094ae3fe9bbe765188d735",
+            "p-48c21a68a699fcd695096989",
+            "p-c8581a6b2f190570fb5abe80",
+            "p-200fefb1ebc12c6d3d9d39a0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The free choice of worker was stated without the performance threshold of 27.5% and without the limit to the legal entity in a simultaneous technical business unit.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action speaks of an eligible worker; two conditions state the threshold and the limit.",
+          "resolutionEvidence": ["p-c296d8562e725d52906fce08", "p-f3f853a046224e55715f4d22"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42094ae3fe9bbe765188d735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c21a68a699fcd695096989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-200fefb1ebc12c6d3d9d39a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+      "inputSha256": "23888be4f75d4660ddb11335f2b7f3e2524b69919fc59c3e0fd9e3fcce177093",
+      "outputSha256": "f50f0c5a141e374e8decf2348b53a1e0d86795d63a401e06de4b61e3cbb389da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "The record allowed social-security withholdings without the ban on recovering contributions that were not withheld in time (Act of 27 June 1969, art. 26).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "New exception; title and action limit the deduction to contributions withheld at the proper time.",
+          "resolutionEvidence": ["p-e1d9374d5a02c4b78b0c6158"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "The title and action said that only the listed deductions are allowed, up to one fifth, without seizure and assignment, which the employer must execute up to other limits.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exceptions added for seizure and assignment of the wage and for the collective debt settlement, with the articles of the Judicial Code.",
+          "resolutionEvidence": [
+            "p-4911d46653085f38af8a1eb3",
+            "p-909881aa5c4c86e7ca8eabb9",
+            "p-c2d1848bb1cfd535734573e9",
+            "p-6599dbc135a0302c7ae14e29",
+            "p-a6f2804a015898004e0124fe",
+            "p-968afc9bcc06a47fb3e40ceb"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Three listed deductions have a condition of their own that the record left out: damages (agreed after the facts or fixed by the court), fines (one fifth of the daily wage per day) and the guarantee (collective agreement, deposit, six months of wage).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "One condition states the three rules.",
+          "resolutionEvidence": [
+            "p-2b5a10c4824fcdd6bcf8c73b",
+            "p-eb7fcbc704b29d2f528c793a",
+            "p-f2fc1327a56c258ea13bdc39"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1d9374d5a02c4b78b0c6158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4911d46653085f38af8a1eb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f2804a015898004e0124fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968afc9bcc06a47fb3e40ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb7fcbc704b29d2f528c793a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2fc1327a56c258ea13bdc39",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+      "inputSha256": "d9b8792ae5d9d57f3b72d6c093f2f2fb3ab87432016726bddddad6d6e571133c",
+      "outputSha256": "18d59862d2a652348a97a5836f34c3b22fe6caf750ac76093ea18b86d152b9ef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Registration up to 31 days in advance was stated without the exclusion of cleaning work, for which only immediate registration exists.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states the exclusion and the immediate registration under the royal decree of 15 May 2024; title and action refer to it.",
+          "resolutionEvidence": [
+            "p-ecb70b6f1b047791a186efbb",
+            "p-c5fc14d2c5c093cce4712085",
+            "p-9e2f13afb8ba9725839187ef",
+            "p-5b3e6ec1dcce75a07c447afe",
+            "p-c33a7a892909be8feb206fc3",
+            "p-5970ab0a19f991b3d6ce4724",
+            "p-1f28e9376a85a3ca085e3fd0",
+            "p-a4a229587f45bd0443c55ec9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c33a7a892909be8feb206fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5970ab0a19f991b3d6ce4724",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a229587f45bd0443c55ec9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-41d3e82c-e754-44c3-b43d-2d1fee09b066",
+      "inputSha256": "b5d14e6d43dc668227b348b58a102ac2c27398a615d209ac7dd6e356932d7df1",
+      "outputSha256": "1326a91d4426eb8e56478cf148a4b2ecbfded7c575141d44f6fdd9e3a38bac6a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record excluded holiday pay and supplements from the Act without art. 35, which makes the chapter on wage assignment apply to them. An employer would ignore the opposition and no-withholding rules for these payments.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action and first exception state art. 35; a limitation explains how its reference to art. 2, last paragraph, is read.",
+          "resolutionEvidence": [
+            "p-39d0d6820583596981ad297f",
+            "p-3f69170cd77c1eb8dee69627",
+            "p-ee54c8afcd48a3d18e963bd8",
+            "p-909881aa5c4c86e7ca8eabb9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39d0d6820583596981ad297f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee54c8afcd48a3d18e963bd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-65e66af8-a945-4c58-936c-c090480c630d",
+      "inputSha256": "bdf7e324213a5a671d6c46349ca5145222f02729f9a1dd4a15d3c3e95e97b655",
+      "outputSha256": "87104edf5b2847181cc492e3d97c23ba3b39f02c160c7b5c9300d2ea3d4f4880",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The list of the decree was given as the definition of own social debts; art. 30bis, § 3, of the Act of 27 June 1969 has its own definition for withholding and joint liability, which also counts sums due to a subsistence fund.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title and action limit the list to this decree and state that the paragraphs using it are repealed; a new exception gives the definition of the Act and points to the debtor criteria.",
+          "resolutionEvidence": ["p-2e81f493b150b2b7a3791242", "p-145561728582102427be2593"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation said that the list delimits joint liability under art. 30bis, although art. 26, §§ 1, 2 and 2/1, is repealed.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitation now says not to use the list for that purpose; the outdated remarks on the consolidated text and on art. 29bis were corrected.",
+          "resolutionEvidence": ["p-2e81f493b150b2b7a3791242", "p-145561728582102427be2593"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145561728582102427be2593",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5",
+      "inputSha256": "8ef92d41fc261c6bd1af54cec324dbacaac9cd8c27fd065c4730b03a52ddfc0b",
+      "outputSha256": "b8e4b50949183bd01f9ed94159f87a77ee7187c0e23111f25228abb0acf0ff9d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "The record defines the contractor, also for the declaration of works, only as someone who works for a principal for a price. Art. 30bis, § 7, fifth paragraph, treats contractors that build for their own account and the person who must give the prior safety notice as the contractor, so such a company would wrongly conclude that it has nothing to declare.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A condition states the three assimilated groups with their exclusions and refers to lk-267340fe. The exclusion of private natural-person principals (§ 10) is added as an exception.",
+          "resolutionEvidence": [
+            "p-d256381376ae461ceb970f84",
+            "p-424476065e5497d5fae724d0",
+            "p-d82cab9b44277444b636d4dc"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82cab9b44277444b636d4dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7f247b86-362f-4f86-a85e-ba9ee726a18b",
+      "inputSha256": "e583dbf49339f7e8ebab34e51fc044d2bb1d427b704a459c04c76463e387e808",
+      "outputSha256": "ba6ffc900488e84bc8767e829b5ccfcbb07be4643e19a38061dfe68c185f91e7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3/text",
+          "explanation": "The condition told the principal to pay the amount on the certificate without its twenty-day validity and without the ceiling of the 35% withholding, which can give a wrong amount.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition now states the validity (law and notice) and that it applies only to a certified debt below the 35%.",
+          "resolutionEvidence": [
+            "p-c965d1374b1549b8d5246d64",
+            "p-336c6516056c7f964822f266",
+            "p-07a31f6a647d23be01194a45"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-92450aa4-8507-4947-b844-562054873c27",
+      "inputSha256": "f6c08f232d9f0252032421b19cf4a7f419e2a45d4210e1c6ecdf2c4aaa665e62",
+      "outputSha256": "d8064f68b664dbeeaba3ad1138a62e8cbb4a3f1b0132eae48d60950ddea24896",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record said only \"enough\" toilets and washbasins. PC 124 employers have minimum numbers (agreement 133006, art. 27; art. 31 for chemical cabins).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action, exceptions and quantities state the numbers, the place of the toilets, the limited use of chemical toilets and the special site cases of arts. 30 and 30bis.",
+          "resolutionEvidence": [
+            "p-ee63122df4eb772e21812041",
+            "p-5d53ac12c308f87d2a0cf13c",
+            "p-18732b614d81b8ff78e8ca42",
+            "p-aa0e03bae59da47b0a11d80b",
+            "p-50076bf2f305417a64338e4d",
+            "p-a176114725c5a7660b46d6fa",
+            "p-ab008b84ab16a22fa3f351d5",
+            "p-f6c1d26472951b45cafcbca5",
+            "p-e2a6f7a129f4505871a634a3",
+            "p-2cd13a6ca424bd08f5c0c7ca",
+            "p-a051239207105fe89a1e49de",
+            "p-df94be31fb9ca252d11f80f6",
+            "p-14a4015ab345863e6455eb9b",
+            "p-d2cd46d3d5eae98c612d0c37",
+            "p-93163fab0eb2fc5d1fa601f1",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-3c64a9fea4e8e22f462d554f",
+            "p-877eba2d87084e5891832105",
+            "p-168cb06348b59b0ba312b805"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee63122df4eb772e21812041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d53ac12c308f87d2a0cf13c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18732b614d81b8ff78e8ca42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50076bf2f305417a64338e4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a176114725c5a7660b46d6fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab008b84ab16a22fa3f351d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c1d26472951b45cafcbca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a6f7a129f4505871a634a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cd13a6ca424bd08f5c0c7ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a051239207105fe89a1e49de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df94be31fb9ca252d11f80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a4015ab345863e6455eb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2cd46d3d5eae98c612d0c37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93163fab0eb2fc5d1fa601f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c64a9fea4e8e22f462d554f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-877eba2d87084e5891832105",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-168cb06348b59b0ba312b805",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-94396d73-d772-4f24-80c5-d89f938bab5a",
+      "inputSha256": "6807ea302f691ca05a39b04ea794250a0654989e88bfaa813eb04ae50a483322",
+      "outputSha256": "d2fe993e58018b914d0ce024d5a6778a7adf04c0d4596584238fc5f67adc8e2a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The record tied liability to an inspection notice, a wait of 14 working days and one year. Art. 35/8 replaces this by section 2 for wages of illegally staying third-country nationals, where a contractor is liable at once unless it holds a declaration.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "New exception with arts. 35/8 to 35/11; title and action say that this is the general regime.",
+          "resolutionEvidence": [
+            "p-71ad8c03c400db214f5238df",
+            "p-e372d16a9321f75c2874ce2b",
+            "p-daf4d9b19afc56b01a79c150",
+            "p-3c7653b30a5a60bb8d515d90"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Section 2 was not named as a derogating regime.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Covered by the same new exception.",
+          "resolutionEvidence": ["p-71ad8c03c400db214f5238df"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "\"Direct contractors\" could be read as leaving out the principal and the intermediate contractor, and the removals regime of section 1/2 was not named.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception defines the direct contracting party and says that no inspection notice is needed there; a new exception names section 1/2 for removals work.",
+          "resolutionEvidence": [
+            "p-08cfdeda32c2e168b23f75e1",
+            "p-477ee77ee1ebe7f5952ea077",
+            "p-c52db8eeea98f7f32638b2e6",
+            "p-d547d9837a930b09b7cb8436"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+      "inputSha256": "eb8f2f241535aff7ad16e807714fbef4e5c07dcc962b476fd55557db077d06ca",
+      "outputSha256": "88000368e8e81c61b47b18647c23471206c8baaae937101a997afb5b51d3880e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "The end of the month after the quarter was given as the only term; art. 35bis sets the month after recognition for wage arrears and for termination indemnities covering a past period.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states art. 35bis; the title, action and timing refer to it, and the social-secretariat days run from that term.",
+          "resolutionEvidence": ["p-105cdcc27d1557d8fa0ea296"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/exceptions/-",
+          "explanation": "The record made the employer declare all wage; under art. 36 a third party that pays part of the wage takes its place for that part unless it passes on the data in time.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new exception states art. 36 and names lk-d6771400.",
+          "resolutionEvidence": ["p-a038692009c04d63cc8e40c1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3",
+      "inputSha256": "2510ec1cd7d432854be0cfe350b17e68f110acc67c2a96920483264c131b424f",
+      "outputSha256": "c9832ea0b1dbf0d5ff904b2b2fbd3cd2fb5476e5633596e95df5b4bf447cbd3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "The record gave \"before the works start\" as the only time limit. For construction sites RSZ guidance asks for the declaration at least 15 calendar days before the start, and arts. 45 and 46 of the royal decree of 25 January 2001 require the prior safety notice within the same term on larger or riskier sites, so a company that declares the day before would be late.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The timing now separates the statutory limit, the RSZ guidance of 15 days, the safety notice with its urgent exception and the asbestos notice. The title and action refer to the longer term, and the open question whether one declaration covers both duties is stated.",
+          "resolutionEvidence": [
+            "p-85f26ca7ca897d3fea272a0f",
+            "p-b8ea87726c4f20cd0f5d49b5",
+            "p-ebbae33986fe27251a586b60",
+            "p-54e4f87b862630a24c939b9b",
+            "p-b06044e98c13158106d3f079",
+            "p-d3b004e1ab151490adc1c667",
+            "p-41b2119d0d8d65b66f98d5fd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85f26ca7ca897d3fea272a0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8ea87726c4f20cd0f5d49b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebbae33986fe27251a586b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e4f87b862630a24c939b9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b06044e98c13158106d3f079",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41b2119d0d8d65b66f98d5fd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ad4c56da-5959-454d-9734-5628d781e87a",
+      "inputSha256": "685050aa9e52e51a4a2e64436fcbcd15e87e4497c5eba574b218cc6be822c949",
+      "outputSha256": "9d7a0e54f2713f02dd59fb6ce4968ad77fde86de0e911a6da375da26b580941a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The record limited the duty to the contractor engaged by a principal. The assimilation of § 7, fifth paragraph, applies to the whole paragraph, so contractors that build for their own account and the person who must give the prior safety notice have the same duty to report dates and cancellations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor names the assimilated persons and refers to lk-267340fe for the definition and exclusions.",
+          "resolutionEvidence": ["p-d256381376ae461ceb970f84"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b0f85255-cef9-4ca8-a3d1-3c61e7faf5ef",
+      "inputSha256": "4504bdc0df7e840e0446a7b9c04f5929a284edfc71dfe3ae15cc31cedcd1b541",
+      "outputSha256": "7fa9022e1e4295beed2ddfeca9533556af962eca5dce1b39b07785da07fe98c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record said that section 1/2 governs joint liability for removals work exclusively. Art. 35/8 derogates from section 1/2 itself where an illegally staying third-country national is employed, so another regime with other liable persons and conditions applies there.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title and action are made subject to an exception that states art. 35/8 and the liability rules of arts. 35/9 to 35/11.",
+          "resolutionEvidence": [
+            "p-71ad8c03c400db214f5238df",
+            "p-e372d16a9321f75c2874ce2b",
+            "p-daf4d9b19afc56b01a79c150",
+            "p-3c7653b30a5a60bb8d515d90"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c13ab6a3-eac4-4942-99e8-43e50b82dcfc",
+      "inputSha256": "68e8c776c404ba19efbc1ae702dc2a6ce066feeb710595188a7febb7bff324b6",
+      "outputSha256": "152253d380b870b02e2df0c45ed63d87df225574db77b9febd22ca44fc5b5739",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2/text",
+          "explanation": "The record gave three months as the maximum for all exceptional work. For agency workers art. 13 sets six months, extendable to twelve, for short specialised assignments, art. 16 sets six plus six months for the work of art. 14, and stocktaking and balance sheets are limited to seven days a year.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The condition states these durations.",
+          "resolutionEvidence": [
+            "p-48b47c72d8c8851a90e278bb",
+            "p-07745834d80db2585e6e447c",
+            "p-f9fa110eac293f01ec202c67",
+            "p-5a58a8742ae155237802955a",
+            "p-0bb63667885595a02d36714a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2/text",
+          "explanation": "Same omission of art. 13 of agreement no. 108.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "See the first finding.",
+          "resolutionEvidence": ["p-07745834d80db2585e6e447c"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "Same omission of art. 13 of agreement no. 108.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "See the first finding.",
+          "resolutionEvidence": ["p-07745834d80db2585e6e447c"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/-",
+          "explanation": "The record listed all reasons for agency work and referred only in a limitation to the three cases that Joint Committee 124 allows.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "New exception with art. 3 of the agreement of 4 December 2014 and art. 7, § 4, of agreement no. 108; the actor refers to it.",
+          "resolutionEvidence": [
+            "p-502fe3da9537254ce449a857",
+            "p-eddb7dfe007bab49258fe4d4",
+            "p-e699a9bfa05b207e91682a74",
+            "p-19d98034bd3bfb7678527945"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07745834d80db2585e6e447c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9fa110eac293f01ec202c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a58a8742ae155237802955a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bb63667885595a02d36714a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e699a9bfa05b207e91682a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d98034bd3bfb7678527945",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9",
+      "inputSha256": "c89998d8dba8bf3f57edba139e0e6b555b4f94017092dfde91446c427565cea3",
+      "outputSha256": "149beb25457afb16a08c84ccf6991f5fc3e9e0982262b75160ea4a430645591e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "The certificate route was described without the twenty-day validity of art. 23, second paragraph, of the royal decree of 27 December 2007.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A new timing entry and quantity state the validity; the title and action refer to it.",
+          "resolutionEvidence": ["p-c965d1374b1549b8d5246d64", "p-07a31f6a647d23be01194a45"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action let the payer pay the amount on the certificate even where the certified debt is higher than the 35% withholding, and the 35% was given without its basis excluding VAT.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The action limits this to a certified debt below the 35%; the quantity gives the basic rule excluding VAT and the open wording on the missing certificate.",
+          "resolutionEvidence": ["p-07a31f6a647d23be01194a45"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d44b074c-8444-458d-be65-07d7493c2c86",
+      "inputSha256": "9733287cd004b480d5377712646b8129b41487848c511d9319c9fd877f7f0844",
+      "outputSha256": "30774e71771bac2268ba6069b4f134a7ac319540fa2b38e8df87ff569fe7602a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "Six rest days a year read as the whole number; the sector agreements add six more, on other dates and with their own ban on work.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action, exceptions and quantities state the six further days, the binding force of the 2023-2026 agreement and that no binding decree is archived for 2027-2028.",
+          "resolutionEvidence": [
+            "p-558d216e861e8ce1106c92aa",
+            "p-f690931e0c97c0c15ec3f688",
+            "p-2cd41ea6651679bd205a73b9",
+            "p-65b01ed074b433d21263d8a5",
+            "p-21bfdc48681caaa5b53b6484",
+            "p-58bdec29b8a4fd7e2f51dab1",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-050ea9750804db43f089030d",
+            "p-765ef5c26c137eee7503429b",
+            "p-4df1edfe35f129b667a03ebb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/limitations/4",
+          "explanation": "The calendar was taken from the yearly decree or the sectoral decision, although both sets of days apply together.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The limitations now combine both sources (twelve days), with the December 2026 dates as an example in the timing.",
+          "resolutionEvidence": ["p-3d7cc53f22a05f2740c3ed79", "p-035ec41ab0312403a353a835"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The record did not say that work on a rest day is possible in some cases with compensatory rest.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "A short exception points to arts. 3 and 4 and the record that holds them.",
+          "resolutionEvidence": ["p-a6b99715eb9397849c7d7684", "p-ec7a6f5d7af3d6827faa1955"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-558d216e861e8ce1106c92aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f690931e0c97c0c15ec3f688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cd41ea6651679bd205a73b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65b01ed074b433d21263d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21bfdc48681caaa5b53b6484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58bdec29b8a4fd7e2f51dab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-050ea9750804db43f089030d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-765ef5c26c137eee7503429b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d7cc53f22a05f2740c3ed79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-035ec41ab0312403a353a835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d9ff6e24-f63a-4850-932c-370ca3669a23",
+      "inputSha256": "673b37818ff64bd71e71b1730910b7b1f6034b2162addfd2187ebc6683fab3b4",
+      "outputSha256": "f2dfef7d3d5c9285312a50656643918b1cd57ac929d8bccacd6ebfdac1cb5566",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record required preparation facilities only where necessary. A PC 124 refectory must always have a device to heat food and drinks, cooling and other equipment (agreement 133006, art. 18), with a minimum size (art. 17).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action, condition, exceptions and quantities state the equipment and size, the places where eating is forbidden and the special site cases of arts. 30 and 30bis.",
+          "resolutionEvidence": [
+            "p-f69f718193d9da14cfa8e590",
+            "p-598be5f5d22136e44a04800e",
+            "p-f8a6106a699af85a56ea7c22",
+            "p-5d53ac12c308f87d2a0cf13c",
+            "p-18732b614d81b8ff78e8ca42",
+            "p-aa0e03bae59da47b0a11d80b",
+            "p-50076bf2f305417a64338e4d",
+            "p-a20f2f988ec3aad8159b2516",
+            "p-cfa024bc550a26af3b521eaf",
+            "p-1eb1525e5ec432ad58868ff9",
+            "p-e2a6f7a129f4505871a634a3",
+            "p-2cd13a6ca424bd08f5c0c7ca",
+            "p-30a8fb87e84f43be3ba121eb",
+            "p-a051239207105fe89a1e49de",
+            "p-9bc0a7bc684cb62744262ee8",
+            "p-4895cfdfd4bddcf0c4ddbb37",
+            "p-df94be31fb9ca252d11f80f6",
+            "p-14a4015ab345863e6455eb9b",
+            "p-d2cd46d3d5eae98c612d0c37",
+            "p-93163fab0eb2fc5d1fa601f1",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-3c64a9fea4e8e22f462d554f",
+            "p-877eba2d87084e5891832105",
+            "p-168cb06348b59b0ba312b805"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f69f718193d9da14cfa8e590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598be5f5d22136e44a04800e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a6106a699af85a56ea7c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d53ac12c308f87d2a0cf13c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18732b614d81b8ff78e8ca42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50076bf2f305417a64338e4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a20f2f988ec3aad8159b2516",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfa024bc550a26af3b521eaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eb1525e5ec432ad58868ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a6f7a129f4505871a634a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cd13a6ca424bd08f5c0c7ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a051239207105fe89a1e49de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc0a7bc684cb62744262ee8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df94be31fb9ca252d11f80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a4015ab345863e6455eb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2cd46d3d5eae98c612d0c37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93163fab0eb2fc5d1fa601f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c64a9fea4e8e22f462d554f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-877eba2d87084e5891832105",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-168cb06348b59b0ba312b805",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-efb7fc26-3823-407e-8222-68619dcf73b5",
+      "inputSha256": "3c517318f20ccd4c8193d66ffeb3e9cca51d6a0347f38d6d475e46efe5abaecc",
+      "outputSha256": "b8388099b74179023c907fe0848ec0e30ca8ee225d63d1442bc7f8c8f5086329",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The action allowed separate use of one shower room and gave no numbers. PC 124 employers need separate rooms, a shower in three named cases, one per six workers and one tap per three (agreement 133006, arts. 21, 23 and 24).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title, action, conditions, exceptions and quantities state these rules, the special site cases of arts. 30 and 30bis, and the stricter one shower per three workers for exposure to carcinogens (Codex, art. VI.2-9).",
+          "resolutionEvidence": [
+            "p-641fb81205714c366d231eb7",
+            "p-4f7981e118e77584b963897d",
+            "p-1eb1525e5ec432ad58868ff9",
+            "p-11ba117657b802c3470f80f9",
+            "p-5d53ac12c308f87d2a0cf13c",
+            "p-18732b614d81b8ff78e8ca42",
+            "p-aa0e03bae59da47b0a11d80b",
+            "p-50076bf2f305417a64338e4d",
+            "p-e2a6f7a129f4505871a634a3",
+            "p-2cd13a6ca424bd08f5c0c7ca",
+            "p-30a8fb87e84f43be3ba121eb",
+            "p-f8a6106a699af85a56ea7c22",
+            "p-9bc0a7bc684cb62744262ee8",
+            "p-4895cfdfd4bddcf0c4ddbb37",
+            "p-a051239207105fe89a1e49de",
+            "p-df94be31fb9ca252d11f80f6",
+            "p-14a4015ab345863e6455eb9b",
+            "p-d2cd46d3d5eae98c612d0c37",
+            "p-93163fab0eb2fc5d1fa601f1",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-3c64a9fea4e8e22f462d554f",
+            "p-877eba2d87084e5891832105",
+            "p-168cb06348b59b0ba312b805"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-641fb81205714c366d231eb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f7981e118e77584b963897d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eb1525e5ec432ad58868ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ba117657b802c3470f80f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d53ac12c308f87d2a0cf13c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18732b614d81b8ff78e8ca42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50076bf2f305417a64338e4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2a6f7a129f4505871a634a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cd13a6ca424bd08f5c0c7ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a6106a699af85a56ea7c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc0a7bc684cb62744262ee8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a051239207105fe89a1e49de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df94be31fb9ca252d11f80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a4015ab345863e6455eb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2cd46d3d5eae98c612d0c37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93163fab0eb2fc5d1fa601f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c64a9fea4e8e22f462d554f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-877eba2d87084e5891832105",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-168cb06348b59b0ba312b805",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f7cb73bd-ec84-418a-a547-8644c449450b",
+      "inputSha256": "b940fe3c8b67eaf310cb206ad0a954c79084ef3cea9959f7b7d925e5b35270ce",
+      "outputSha256": "16591a00b6c25686871ff888e5e9c2c2fce0cdfc63c80d7a7bcdac8a05860129",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The ban on recovery was stated without exception. Art. 144/2, § 2, of the Act of 27 December 2006 (I) lets the employer recover the personal contributions not withheld from a former worker with a supplement to unemployment benefit if it was not informed that the resumed work had ended.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The exception is added with its conditions, and the title and action refer to it.",
+          "resolutionEvidence": [
+            "p-7b1f9f7532d29021c7ae03f4",
+            "p-4ca6f3c8fc231447d99fd2db",
+            "p-fd96f6d78e6407f736ee1f73"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b1f9f7532d29021c7ae03f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca6f3c8fc231447d99fd2db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd96f6d78e6407f736ee1f73",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-4383b294-2096-463c-8c04-0e63ce9bc170 and validate.history fr-4a823c74-777a-4903-b97a-4fa8da288508",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

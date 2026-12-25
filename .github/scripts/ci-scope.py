@@ -53,7 +53,7 @@ def classify(paths):
         return "full"
     mode = "markdown"
     for path in paths:
-        if path == "docs/demo-guide.md":
+        if path == "docs/demo-guide.md" or path.startswith("docs/demo-guide/"):
             return "full"
         if (PROPOSITION.fullmatch(path) or LEGAL_RECORD.fullmatch(path) or ACQUISITION_MANIFEST.fullmatch(path)
                 or path in ACQUISITION_MANIFEST_EXACT):

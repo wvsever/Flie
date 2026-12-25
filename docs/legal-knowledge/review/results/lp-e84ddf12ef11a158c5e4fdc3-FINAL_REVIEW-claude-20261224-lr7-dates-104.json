@@ -1,0 +1,578 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e84ddf12ef11a158c5e4fdc3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-104"
+  },
+  "baseCommit": "f169a6b89814efe926e0ae983d75e3502ab23c10",
+  "startedAt": "2026-12-24T12:27:24Z",
+  "completedAt": "2026-12-24T12:31:41Z",
+  "assigned": [
+    "lk-345b8a0a-ac6e-4ba2-af68-5771576922ad",
+    "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+    "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71",
+    "lk-86cf34a6-de70-4033-911b-b50528c75abc",
+    "lk-c313ade2-5dc9-4b5a-af78-7edec1481e1f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-345b8a0a-ac6e-4ba2-af68-5771576922ad",
+      "inputSha256": "82282d755d8878bd70cbadb6fafe3c2e6c3a26cd83ca0c39530b4d9d67473430",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf34630773a7a366b970c3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-094aa5d3b1d12073fa2f9e18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1d244964c072d9c121ce92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac0c9d5859e2ebfe4c8210b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-372eff048513144bfb73cd84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47d40336cadd2450c2e15833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea11c1604ad00e674658a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24edd3d08255af35aa6b27c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b798339e976fafd3154c55f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Flemish Government of 16 October 2026: read on the Codex Vlaanderen open data service, not archived; the authentic Gazette text was not read."
+      ],
+      "notes": "Checked against the archived articles 10.1.44 to 10.1.55. On the Codex Vlaanderen open data service (24 December 2026) I confirmed that article 2 of the decree of 16 October 2026 (Gazette of 23 November 2026) inserted article 10.1.54 from 3 December 2026 and that the decree has no transitional rule for subsidies already granted. Actor, supervision, evaluation moments and date are supported.",
+      "attestation": {
+        "propositionSha256": "82282d755d8878bd70cbadb6fafe3c2e6c3a26cd83ca0c39530b4d9d67473430",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule binds the heritage agency and concerns a subsidy for foundations and associations, not a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+      "inputSha256": "536b9570137c9ac52712058ce4f24e8b4f349beffc6259150a0239808780244c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record leaves the trigger to the words \"the party that must apply the withholding\". It does not say that this is a client or contractor who pays for works in the sense of article 30bis, § 1, 1°, a) of the Act of 27 June 1969 to a contractor or subcontractor shown with social debts in the public database at the time of payment, nor that a natural person who has the works done purely for private purposes is outside it (royal decree no. 38, article 15/1, §§ 1, 6 and 7, archived).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add one condition that states this trigger and the private-client exclusion, with quotations from royal-decree-38-1967, article 15/1, §§ 6 and 7.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says that RSVZ's own guidance was not checked for the channel. The archived rsvz-withholding page does describe it: Check Inhoudingsplicht prepares the payment and gives the structured communication, and the Billretainment web service can also prepare payments. It does not mention an invoice copy.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the last sentence of the limitation with what the archived RSVZ page says (guidance, passages p-ce1e3209ab973ec87bfae7b9 and p-5f368046fac871b02eed15f9).",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3607327f989652af0f0cda81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b42e3806f7a33108c54560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f1c8ef13552b5c7be1d1cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766c0766bd9dd4bf0b59f471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd29c1cbcebe8f1d9358d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-add1de60db2972367b73b541",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-125f455513a26d5cf6a4e462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3fc03a5300664c21c6d5630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1240245f018e3618a0ddb72c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bddda8c5a96cc9e748a5eaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce1e3209ab973ec87bfae7b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f368046fac871b02eed15f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the royal decree of 17 July 2024.",
+        "BillRetainment OpenAPI description v2.1 (not re-read in this review)."
+      ],
+      "notes": "All five data items, the simultaneity and the further-information power match article 53bis/2. The start of 1 July 2024 follows from article 3, article 77 of the Programme Act and the Justel header; article 15/1 carries the same start in the archived consolidation. The later RSVZ start of 30 October 2026 is correctly shown as guidance and has passed. The account conflict (register conflict 24) is disclosed.",
+      "attestation": {
+        "propositionSha256": "536b9570137c9ac52712058ce4f24e8b4f349beffc6259150a0239808780244c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that pays a contractor or subcontractor with social debts for works in immovable property must withhold and send these data.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-78b5b661-649e-4ff0-a0ba-2ee068a1ef71",
+      "inputSha256": "e9fb3cd8225ac817fe36ee36debb2a2cd3846bc8974efc8f66e35ba8022e54be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "The date 3 December 2026 is the version start of article 11.2.27/2 (calls), not of article 11.2.10, which holds the 60% rule and whose archived version starts on 1 January 2025. The note says so, but the field makes the rate look inapplicable to applications between those dates. Article 3 of the decree of 16 October 2026, read on the Codex Vlaanderen open data service, only deleted \"uiterlijk op 1 oktober\"; the call article itself dates from 15 December 2020. The date is too late, not too early, so it does not mislead about the present rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Set applicationFrom to 2025-01-01 with evidence e1, and keep in the note that the quoted version of article 11.2.27/2 starts on 3 December 2026 and what that amendment changed.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation refers for the cost base to lk-89c13456-a739-4959-83cc-033e6f04e107, which has been split and is no longer the active record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Refer to the successors lk-f523c730-4a8b-4d0a-b82d-b6f01cf85d0f (standard procedure) and lk-75f18a62-d87d-4513-937d-243bfb16e78b (via call).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a7a49bdc140e03c56767424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e852d30840138a812c833e22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5c78c37a7f6e849c665a572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8418d57d659b261990bdb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6edf155aba8b5f496e6a820b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1d244964c072d9c121ce92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1215e3a1308454601fa32964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ceb0692427a7f212f24e3c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e66d658ac1d467a329734f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eab03632a41c60c0d8d7f41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e6a61260ee2c3beed4d76ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86a085268bce9be2faa47954",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23f7b6b1cba91cf89d82053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27be64831982b30a913b27e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7325e8e5d016e5634481ffb2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Flemish Government of 16 October 2026: read on the Codex Vlaanderen open data service, not archived; the authentic Gazette text was not read.",
+        "Decree of the Flemish Government of 26 January 2024: read on the Codex Vlaanderen open data service, not archived.",
+        "Any ministerial decision that lowers the maximum accepted cost estimate.",
+        "Tax rules on the exemption of educational property."
+      ],
+      "notes": "Rate, six categories, definitions, open-heritage conditions, derogations and ceilings match the archived articles. The unverified statements on the decrees of 26 January 2024 and 16 October 2026 were confirmed on the Codex Vlaanderen open data service, including the absence of a transitional rule for applications.",
+      "attestation": {
+        "propositionSha256": "e9fb3cd8225ac817fe36ee36debb2a2cd3846bc8974efc8f66e35ba8022e54be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The premium goes to the client who commissions and pays for works on protected heritage; it is relevant to a construction company as contractor for such works, not as a duty.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-86cf34a6-de70-4033-911b-b50528c75abc",
+      "inputSha256": "5e59d1843663ba7f2984025aa858a99722fbceaef7984153f972ed0ab3f647cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf34630773a7a366b970c3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-094aa5d3b1d12073fa2f9e18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b1d244964c072d9c121ce92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac0c9d5859e2ebfe4c8210b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-372eff048513144bfb73cd84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47d40336cadd2450c2e15833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea11c1604ad00e674658a09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24edd3d08255af35aa6b27c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b798339e976fafd3154c55f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of the Flemish Government of 16 October 2026: read on the Codex Vlaanderen open data service, not archived; the authentic Gazette text was not read."
+      ],
+      "notes": "Checked against the archived articles 10.1.44 to 10.1.55. On the Codex Vlaanderen open data service (24 December 2026) I confirmed that article 2 of the decree of 16 October 2026 (Gazette of 23 November 2026) inserted article 10.1.54 from 3 December 2026 and that the decree has no transitional rule for subsidies already granted. The comparison, the proportional reduction and the recovery follow the fourth paragraph. The separate ceiling for combined public contributions is in article 10.1.50 and is not part of this rule.",
+      "attestation": {
+        "propositionSha256": "5e59d1843663ba7f2984025aa858a99722fbceaef7984153f972ed0ab3f647cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The rule concerns the settlement of a subsidy for foundations and associations, not a construction company.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c313ade2-5dc9-4b5a-af78-7edec1481e1f",
+      "inputSha256": "f2d7b036fa3ce45c5f5c852a1836f6df8ecfcbfec6afc4d0e8e9268ccfb26bf2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action reads as the content of the annex but is a selection. It omits that the victim data of rubric III are not meant for the insurer(s) or the body that pays the fee, although article 94quater, 3°, c) of the Act makes them recipients of the report. It also omits the estimate of the degree of severity and the guidelines for a wider investigation (rubric IX), the reasons for the chosen analysis technique (rubric XI) and the closing declaration (rubric XIV).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the rubric III restriction towards insurers with its quotation, and say that the list of elements is a selection and which rubrics are left out.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says that Welfare Act articles 94ter to 94quinquies were not read, and the record does not name the permitted recipients. The Act is archived (welfare-act-1996): article 94quater, 3° names the supervising officials, the employer or the persons concerned under article 94ter, and the insurers or the body that pays the fee.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Read the archived articles, name the three groups of recipients and remove the outdated limitation.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b754d48c2aa852b8571177",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-590d811bb7f959bea4015f85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4c4dcb1394b6e86249d2113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de9fe4d88a0d065c5d71d32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0792e1ebd0bf8b133f3d053e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-095414f025812e544cda3f0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17b164d9c9b57988e30c71a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35741524127513ef8c4a3b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6c49241c4edcebdf3bb9d82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65f701d9b9cb30a504674285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4ca71ed5bd1837c85a03c4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the Code and of the royal decree of 12 May 2024.",
+        "Report model on the website of the FPS Employment."
+      ],
+      "notes": "Each stated element matches annex I.6-4. Article 46 of the royal decree of 12 May 2024 changed only the title and two words of the first sentence, so most duties are older than 20 June 2024; the note allows for that.",
+      "attestation": {
+        "propositionSha256": "f2d7b036fa3ce45c5f5c852a1836f6df8ecfcbfec6afc4d0e8e9268ccfb26bf2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty binds the appointed expert; it reaches construction companies as parties to a serious accident and recipients of the report (Welfare Act, articles 94ter, § 2, and 94quater, 3°).",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.7,
+      "detail": "run by the remote factory executor at f169a6b89814efe926e0ae983d75e3502ab23c10"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.3,
+      "detail": "run by the remote factory executor at f169a6b89814efe926e0ae983d75e3502ab23c10"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6"
+    },
+    {
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    },
+    {
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796"
+    },
+    {
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45"
+    },
+    {
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    },
+    {
+      "sourceId": "wellbeing-codex-simplification-royal-decree-2024-05-12",
+      "sourceSha256": "bdc5af3880e3d3412415e78a6f9eae0fe0f4d6bfcdce9aae00352a0cdd0c7e28"
+    }
+  ]
+}

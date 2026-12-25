@@ -1,0 +1,644 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2dd140a354661d36fff441e5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T04:03:09Z",
+  "completedAt": "2026-12-24T04:08:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e"
+    },
+    {
+      "sourceId": "ghent-public-domain-works-tax-2026",
+      "sourceSha256": "0d5378771a7a5591c81479e50deda3a4742c55ec45a9057276f1ec5952e1885a"
+    },
+    {
+      "sourceId": "ghent-public-space-occupation-general-conditions",
+      "sourceSha256": "50fa39d0370a35824aa72fd793b2df114b7faf01bc45455a73167fe39ec36006"
+    },
+    {
+      "sourceId": "ghent-public-domain-works-tax-2027-2031",
+      "sourceSha256": "63ffbd2dcc65714390193d235ea6e8d83cce97f970eef7b2fdbd6a19350932a3"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "ghent-public-road-occupation-police-regulation",
+      "sourceSha256": "ff8505b68e1d4700450494f0a87005e1bc03c875a0dd7db5b1e90f2eb94e0063"
+    }
+  ],
+  "assigned": [
+    "lk-2c2bbd6e-7016-4e68-b5f3-c042c8edf385",
+    "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6",
+    "lk-41ca6362-be21-4ebb-8095-ec77bf59330f",
+    "lk-4befe027-2b1c-434e-aac1-d95bf3acf874",
+    "lk-75bfcb40-92bc-4b9c-959c-ed57b1714d15",
+    "lk-820a49f4-642a-4c98-a6ad-842f80a8a872",
+    "lk-93cf6fce-dd0b-434a-b3f2-215023fbc526",
+    "lk-aee653a9-f834-468a-9715-51efc863e3ad",
+    "lk-c23f12fe-4d00-444f-8cb8-89a55ef45ed4",
+    "lk-f0402c2e-533e-4109-a2af-d1e3b6380764"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2c2bbd6e-7016-4e68-b5f3-c042c8edf385",
+      "inputSha256": "3571a2325e2c6952e28945255c15bbe7ca5175be7ea1284b2ba6d5c718bf9134",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 7 as archived holds four independently amendable rules with different actors and triggers: a prohibition on anyone throwing away or leaving waste/material on the public road or letting it into drainage; a cascade for disposing of uncontaminated dewatering water (any person dewatering); the contractor's duty to spray demolition works and rubble against dust; and the contractor's duty to clean the public road without delay when soiled by the works or site transport. One record of kind 'prohibition' cannot carry the three positive obligations, and the sewer step is not an exception to the waste ban but the last step of the dewatering cascade.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into four records (waste/drainage prohibition; dewatering-water cascade with the sewer as last resort under BAT; contractor dust spraying; contractor road cleaning), each with its own actor and kind, retaining this record as SPLIT with successor edges. No other active record states these rules (searched all propositions citing this source).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The VLAREM II comparison says the regional cascade puts limiting the extracted volume first while the municipal text 'starts with returning the water into the soil'. Art. 5.53.6.1.3, § 2 (version from 8 April 2025), which defines step 1, reads that the net extracted volume is 'maximaal beperkt of maximaal weer in de ondergrond gebracht', so returning water into the ground is part of step 1 of the regional cascade; only useful use (step 2) is absent from the municipal text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Restate the comparison: regional step 1 covers both limiting and returning the water into the ground (§ 2), step 2 useful use, step 3 surface water/rainwater drain/rainwater part of a separate sewer, step 4 public sewer; the municipal text omits useful use and names a rainwater pipe rather than the rainwater part of a separate sewer.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c38a2411c7e029c8201065fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6905821748d417dd27e29b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4213e33637a3077b4ba3ef",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-83bbcc458605bcf5a8a50d8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883da8326431dfea955dddd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a89e4be656c84cdff0289b4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3571a2325e2c6952e28945255c15bbe7ca5175be7ea1284b2ba6d5c718bf9134",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent works police regulation binds anyone executing works in Ghent outside the port area (art. 13), which includes Belgian construction contractors working in the city.",
+        "blind": true
+      },
+      "notes": "Read the whole archived regulation (arts. 1-13, header listing amendments to 27 June 2023; no definitions article, scope exclusion art. 13, GAS fine art. 12) and VLAREM II art. 5.53.6.1.3 §§ 1-2 (codex 2026-12-13). Wording quoted correctly; the copy does not show which amendment introduced the dewatering paragraph."
+    },
+    {
+      "propositionId": "lk-3429a2d5-47c0-4e63-b348-be7c61595bf6",
+      "inputSha256": "156f8ad08d59156291406081bb1b3caf6d9a760f0107d2d8ae960e0720605fef",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 10 combines distinct rules with different actors: the permit duty for works on or occupying the public road (executor/applicant); the global annual permit for small or permanent maintenance works by or for utility companies, limited by the separate-permit rule for works over 5 calendar days; the utilities' contractual indemnity of the city; and the mayor's power, after consulting the applicant, to impose execution outside normal working hours. The mayor's power is recorded as a 'condition' of the actor's obligation and the utility regime as an 'exception', which misstates their logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into: (a) prior mayor's permit for works on/occupying the public road, with conditions to limit hindrance; (b) utility global annual permit, with the separate permit above 5 calendar days and the indemnity; (c) the mayor's power to impose off-hours execution for works with major traffic hindrance (link to the general-conditions restatement lk-cc99acd1-62b8-4d52-b6b8-2384f55738ac as guidance, not law). Retain this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 10 requires the permit 'zoals bepaald in het politiereglement op de privatieve inname van de openbare weg of het openbaar domein'. That linked regulation (archived, amended to 20 December 2021) says in art. 1bis, § 1 that no separate occupation permit is needed when the permission is already expressly included in another decision such as the omgevingsvergunning, and art. 1bis, § 2 lists exemptions; art. 1, § 3 preserves specific rules for utility and infrastructure works and building sites. The record states the permit duty without these cross-referenced exemptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 1bis exemptions of the private-occupation police regulation (at least § 1: permission already included in an omgevingsvergunning or other decision) with evidence from that source, and a DEPENDS_ON/EXCEPTION_TO edge to the record stating art. 1bis § 2 (lk-b4fbffc8-606a-41f7-8647-b0eff378670b) bound to its digest.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The >5-calendar-day separate-permit sentence follows the utility annual-permit sentence and, read in place, limits that global permit; as a stand-alone quantity it reads as a general rule for all works. The 'ongeacht de opdrachtgever of uitvoerder' wording leaves some ambiguity that should be stated, not resolved silently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Attach the 5-day limit to the utility annual-permit successor and state the ambiguity in limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c625551aba8685cd5784181",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffed25ab68a9f5388834b10b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0f7ed3412bf88e27e3623301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e49ee7b1d5cfaed702659469",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62d0062aa4ea2d64879c3f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb19bc4a7fae699348ae3d6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03a5ae71778dbc05455b06a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "156f8ad08d59156291406081bb1b3caf6d9a760f0107d2d8ae960e0720605fef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent works police regulation binds anyone executing works in Ghent outside the port area (art. 13), which includes Belgian construction contractors working in the city.",
+        "blind": true
+      },
+      "notes": "Read the whole works police regulation, arts. 1-1bis of the private-occupation police regulation and NINF regulation arts. 62 § 1 and 69 (chapter III commencement left to the college; not shown in the copy)."
+    },
+    {
+      "propositionId": "lk-41ca6362-be21-4ebb-8095-ec77bf59330f",
+      "inputSha256": "cdcb8e062e64c6b48065b489ee023a40d249651d541e1e0849d49e8a5e2b1d21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a1c9145092248e7bbdc5826",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b20ee0dcda098dd574b6aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83bbcc458605bcf5a8a50d8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Port Decree of 2 March 1999 (definition of the port area) - not archived; the record already leaves the port-area boundary and the residential streets unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "cdcb8e062e64c6b48065b489ee023a40d249651d541e1e0849d49e8a5e2b1d21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 13 decides whether the Ghent works police regulation binds a construction contractor working in the Ghent port area, so it bears directly on construction sites.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 13 of the archived consolidated copy (last amendment 27 June 2023). Single scope rule with its own exception; atomic. Negative scenario: works in a non-residential street of the port area are outside the regulation."
+    },
+    {
+      "propositionId": "lk-4befe027-2b1c-434e-aac1-d95bf3acf874",
+      "inputSha256": "e0d8cb48bdfac232ca0bae55fce45b09fc039e8d2515b53a8079ffa6cbe0ebfe",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two separate articles with different triggers and consequences: art. 4 (excavations are shored to prevent movement of the road or underground pipes and accidents; no exception) and art. 6 (works that may spread dust or waste start only after impermeable screens are placed, save the mayor's exception). The mayor's exception belongs only to art. 6, and either article can be amended independently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into an art. 4 shoring record and an art. 6 screens record (with the mayor's exception), retaining this record as SPLIT with successor edges. No other active record states either rule.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3612cafe1d032664333c1a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6905821748d417dd27e29b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d96df0f92d568c1216d5fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e22508a80e4cb80c521558d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c38a2411c7e029c8201065fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0d8cb48bdfac232ca0bae55fce45b09fc039e8d2515b53a8079ffa6cbe0ebfe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent works police regulation binds anyone executing works in Ghent outside the port area (art. 13), which includes Belgian construction contractors working in the city.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 4 and 6 of the archived copy."
+    },
+    {
+      "propositionId": "lk-75bfcb40-92bc-4b9c-959c-ed57b1714d15",
+      "inputSha256": "e04b94bed49e449ce79211f0544a4ec9186efbbd720b961e4e9ee5fa7ade5d93",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 1 has two independently amendable rules: a general duty to take all possible precautions for passers-by, neighbours, traffic and the public road (all works), and a specific hoarding duty triggered only by new buildings and major renovation works (at least 2.40 m, outward 45° slope where possible, doors not opening outward, locks, closed daily). The hoarding duty is recorded as a 'condition' of the general precaution duty, which misstates the logic: it is a separate obligation with its own trigger, not a prerequisite of the first.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into a general precautions record and a hoarding record for new buildings and major renovations (with the 2.40 m / 45° quantities and the door requirements), retaining this record as SPLIT. No other active record states the hoarding rule.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4882cf8abb994123fc980afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83bbcc458605bcf5a8a50d8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db1cc38212a8dc9c781a43f0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e04b94bed49e449ce79211f0544a4ec9186efbbd720b961e4e9ee5fa7ade5d93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent works police regulation binds anyone executing works in Ghent outside the port area (art. 13), which includes Belgian construction contractors working in the city.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 1 of the archived copy; 'belangrijke verbouwingswerken' undefined, as the record says."
+    },
+    {
+      "propositionId": "lk-820a49f4-642a-4c98-a6ad-842f80a8a872",
+      "inputSha256": "24d1b38ba94b6b506159635502b7c588df4cf1e92524b3ae1025689816017ff9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bcd879ef59488dfc4c54d3f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-187f29a3b8ad3a108e64514a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4ea15b71d2779e3f828463ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bffe24dce684bc21b33769d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f17a766d5f2122c45f9cc9f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ghent council decision of 27 October 2026 (no express repeal clause visible in either archived copy) - not archived, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "24d1b38ba94b6b506159635502b7c588df4cf1e92524b3ae1025689816017ff9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2026 Ghent occupation tax applies to occupations of the public domain for works in Ghent in 2026, whose taxpayer is the bouwheer (a contractor naming itself bouwheer is the taxpayer), so it concerns construction sites.",
+        "blind": true
+      },
+      "notes": "Art. 7 quoted exactly. Read the whole 2026 regulation (header validity 1 Feb-31 Dec 2026, art. 1 scope and exclusions, art. 5 taxpayer) and the 2027-2031 regulation arts. 1, 3, 6, 7 and 9: its art. 7 indeed keeps roll collection and interest without a two-month term, as the limitation says. One payment rule with its interest consequence; atomic."
+    },
+    {
+      "propositionId": "lk-93cf6fce-dd0b-434a-b3f2-215023fbc526",
+      "inputSha256": "81086b3817480aa27f675b73581992a02950249766e030c2c438508318d28cf6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 6 contains three independent exemption regimes with different beneficiaries, triggers and extents: (1) a partial exemption (base tax and parking-strip surcharge only) for the first calendar day, barred for sites started without a permit and renewable at a location only after 3 months; (2) a full exemption for occupations by members of Groep Gent, recognised worship institutions whose deficits the city covers, and social housing projects (pro rata by gross floor area for mixed projects), limited to the first three assessment years; (3) a full exemption for occupations defined in a cooperation agreement that expressly grants it. The 2027-2031 regulation amended these separately (one-day permits, 'door of voor', three years from the first occupation of the same project, a new cancellation exemption), confirming they are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three exemption records for the 2026 regulation, each of kind exception with its own conditions; retain this record as SPLIT. The 2027-2031 art. 6 record (lk-ac067d93-17df-40b3-b00c-cb7f83a47ab8) is a different instrument, not a duplicate.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'Sociaal woonproject' is defined in art. 2 by reference to art. 1.3, § 1, 70° of the Vlaamse Codex Wonen; the record does not carry that definition, and art. 6(c)'s cross-reference 'Artikel 2.§ 5' points to an unnumbered definitions list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite the art. 2 definition (and the Codex Wonen reference) in the social-housing successor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78d7b7494c6d3380331c8693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-187f29a3b8ad3a108e64514a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bffe24dce684bc21b33769d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4af6eb5cdb8ee82af408bb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e115363ba2848ec83d5e01b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ghent council decision of 27 January 2026 amending art. 6 - not archived separately; the consolidated copy marks art. 6 as in force from 1 February 2026."
+      ],
+      "attestation": {
+        "propositionSha256": "81086b3817480aa27f675b73581992a02950249766e030c2c438508318d28cf6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2026 Ghent occupation tax applies to occupations of the public domain for works in Ghent in 2026, whose taxpayer is the bouwheer (a contractor naming itself bouwheer is the taxpayer), so it concerns construction sites.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 6 of the archived consolidated copy; the cooperation-agreement sentence continues on the next page ('beleidsdoelstellingen van Stad Gent')."
+    },
+    {
+      "propositionId": "lk-aee653a9-f834-468a-9715-51efc863e3ad",
+      "inputSha256": "d63a59b9b44abb32bcd5418b03cc5d29c4cdc8b7d64d02164444535205702980",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 3 is a calculation article with several independently amendable rules and two actors (the city assessing, the taxpayer acting): the tax basis and one-site rule for successive overlapping occupations; the rebuttable presumption that start, end and area match the permit, with the official report (PV) area for larger or unpermitted occupations; rounding of square and running metres; the later-start and earlier-end requests and their timing; and the written start/end notification to the Afdeling Innames Publieke Ruimte as the condition for using the permit's calendar days. Only the last two are actions for the taxpayer/contractor; kind 'obligation' with the city as actor does not fit the rest. The 2027-2031 regulation changed these rules separately (e.g. no rounding of running metres, parking per 5.4 m strip).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e8"],
+          "proposedCorrection": "Split into: (a) basis and one-site rule (kind reference/financial); (b) presumption from the permit and PV area, including the second sentence of the cited passage (unpermitted occupation: area in the PV); (c) rounding; (d) later-start and earlier-end requests with their before/after timing; (e) written start/end notification as condition for the permit's calendar days. Retain this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e07410383b2dc4ba49bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8df0d2472e57c4da48909bc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab7d065d548b1916e576fd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af6eb5cdb8ee82af408bb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60272f386187ece97cbba5d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2ce98eeec874c041a78cad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bffe24dce684bc21b33769d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03a4328289ef35358910927c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d63a59b9b44abb32bcd5418b03cc5d29c4cdc8b7d64d02164444535205702980",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2026 Ghent occupation tax applies to occupations of the public domain for works in Ghent in 2026, whose taxpayer is the bouwheer (a contractor naming itself bouwheer is the taxpayer), so it concerns construction sites.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 3 and the header of the archived copy; currency handling in limitations is consistent with the header and 2027-2031 art. 9."
+    },
+    {
+      "propositionId": "lk-c23f12fe-4d00-444f-8cb8-89a55ef45ed4",
+      "inputSha256": "f9506fc8cfe934f0b796c581909d8d6b538a4a4734b7b816702a97cda5fedde5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 11, §§ 1-3 are three separately numbered, independently amendable rules with different triggers: § 1 the occupation may not serve as parking for passenger cars; § 2 occupation no earlier than one working day before the works (mayor's exception in duly justified circumstances) and ending immediately after the works and at the latest on the permit's expiry date; § 3 a 1.20 m obstacle-free, wheelchair-accessible emergency pavement where the pavement occupation leaves less than 1.20 m (mayor's deviations in exceptional cases). Each paragraph has its own exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three records (§ 1, § 2, § 3), each carrying only its own mayor's exception, retaining this record as SPLIT. §§ 4-5 are already in lk-0d1bff74-2050-47f8-9d9e-9bac03baa80c; no active record duplicates §§ 1-3.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0d7ccd56f66e0517b189624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec8d94ab1a7880a1ef0ed76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f51b6c262851184bc1201a51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f7ed3412bf88e27e3623301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a816a381324403efd3963fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f9506fc8cfe934f0b796c581909d8d6b538a4a4734b7b816702a97cda5fedde5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Ghent works police regulation binds anyone executing works in Ghent outside the port area (art. 13), which includes Belgian construction contractors working in the city.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 11 §§ 1-3 of the archived copy; also read §§ 4-6."
+    },
+    {
+      "propositionId": "lk-f0402c2e-533e-4109-a2af-d1e3b6380764",
+      "inputSha256": "64231d4f009e28b3ba1699915c5d6ec054d00cf715cc34dc50902989d1c2a80a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record merges at least four independently amendable conditions of 2.3 and 2.4: liability for and repair cost of damage due to the occupation, with reporting damage for repair; a ban on ground anchors and on soiling or damaging paving; a ban on moving bicycle racks, anchored street furniture and traffic signs oneself (city services remove them if approved in the permit); and, in 2.4, the mayor's power to impose signalling corrections with costs of ex officio intervention charged to the holder plus the duty to report special incidents or changes immediately. The cost rule is recorded as an 'exception', but it is a consequence of the holder's default, not a derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into: damage liability and reporting (2.3 first indent); anchors/paving ban (2.3 second indent); street furniture and signs (2.3 third indent); signalling corrections and cost of ex officio intervention (2.4 first indent); immediate report of incidents or changes (2.4 second indent). Keep the INSTRUCTION authority note on each; retain this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62075e0ea8740e95b256eb31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34a6dc234f24bef79bc07a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8fcde9a420c56d31868d46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-583a56d8a7a7682025d92ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "64231d4f009e28b3ba1699915c5d6ec054d00cf715cc34dc50902989d1c2a80a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The general conditions attach to Ghent public-space occupation permits that construction contractors hold for site occupations; they bind through the permit, not as a regulation.",
+        "blind": true
+      },
+      "notes": "Read the whole archived general conditions (undated, unversioned). Title and limitations correctly label them as permit conditions, not law; quotes match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Blind review of 10 Ghent municipal records; prepared bundle fr-deb0e5e3-2992-4fa5-9b9b-50b8a0a52002, claim fence 1435."
+}

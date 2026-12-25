@@ -976,6 +976,26 @@ class QualityTests(unittest.TestCase):
         self.result["items"][0]["dependencyDigests"] = {DEP:"c"*64}
         self.assertIn("REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED", self.validate())
 
+    def test_partly_outdated_review_is_checked_only_for_its_current_items(self):
+        def row(pid, digest, disposition="PASS", **bound):
+            return {"propositionId": pid, "inputSha256": digest, "disposition": disposition, "findings": [],
+                    "passages": [], "dependencyDigests": bound.get("bound", {})}
+
+        def codes(items, partial=True, **fields):
+            result = {"protocolVersion": "1.1.0", "phase": "FINAL_REVIEW", "items": items, **fields}
+            raw = {"a": {"relationships": []}, "b": {"relationships": []}, "c": {}}
+            return [(b["code"], b["propositionId"]) for b in q.declared_result_blockers(
+                result, raw, {"a": "1", "b": "2", "c": "3"}, {}, {}, partial=partial)]
+
+        stale, fresh = row("a", "1", bound={"c": "old"}), row("b", "2")
+        code = "REVIEW_DEPENDENCY_BINDING_MISSING_OR_CHANGED"
+        self.assertEqual(codes([stale, fresh]), [])
+        self.assertEqual(codes([stale, fresh], partial=False), [(code, "a")])
+        self.assertEqual(codes([stale, fresh], reviewPurpose="ADVERSARIAL"), [(code, "a")])
+        self.assertEqual(codes([stale, row("b", "old")]), [(code, "a")])  # nothing current is left
+        # An objection to an unchanged record still counts, so a changed dependency must not hide it.
+        self.assertEqual(codes([row("a", "1", "CORRECT", bound={"c": "old"})]), [])
+
     def test_passage_requires_bound_historical_source(self):
         passage = "p-" + "c"*24
         self.result["items"][0]["passages"] = [{"passageId":passage,"outcome":"CONTEXT_ONLY"}]

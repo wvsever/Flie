@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-539fb210-c6d8-4956-a3f0-921d3d10f745",
   "kind": "threshold",
   "title": "Mijn VerbouwPremie / Mijn VerbouwLening contractor information sheet (published 1 June 2026): eligible insulation works are new roof or attic-floor insulation of (in)directly heated spaces with Rd ≥ 4.5 m²K/W (roof windows and domes Ug ≤ 1.0 W/m²K), cavity wall filling under STS 71-1, inner-side wall insulation with Rd ≥ 2 m²K/W by a certified contractor or a contractor supervised by an architect, outer-side wall insulation with Rd ≥ 3 m²K/W, and floor or basement-ceiling insulation with Rd ≥ 2 m²K/W; related renovation works count only if sufficient new insulation is placed, and the sheet lists works that never count, such as an extra layer below the minimum Rd, interior finishing and an overlay roof over asbestos roofing",
@@ -317,7 +317,8 @@
     "Source: Flemish 'Informatieblad aannemers' for Mijn VerbouwPremie (MVP) and Mijn VerbouwLening (MVL), quotes, invoices and certificates, marked 'gepubliceerd op 1-jun-26', as archived (SHA-256 96b5ee5d…ed9b0). It is agency guidance (INSTRUCTION), not law; the binding conditions are in the Energiebesluit of 19 November 2010 (archived as flemish-energy-decree-2010), the Besluit Vlaamse Codex Wonen van 2021 and the ministerial decrees, and the guidance itself points to the agency web pages for the most recent information. Whether the sheet is still current on 9 December 2026 was not verified.",
     "The Rd and Ug values are stated in guidance; follow-up 10 December 2026: they match the binding criteria, quoted here. Follow-up 10 December 2026: the minimum values are quoted from art. 6.4.1/1, § 1, first paragraph of the Energiebesluit (flemish-energy-decree-2010, Codex version from 1 January 2026). In that version the article's premium rows cover applications filed up to 28 February 2026; for the housing premium art. 5.189, § 2, first paragraph of the Besluit Vlaamse Codex Wonen van 2021 (flemish-housing-code-government-decree-2021, version from 1 January 2026) refers to the criteria 'door of krachtens artikel 6.4.1/1, §1, eerste lid', and art. 6.4.1/2, § 2 of the Energiebesluit keeps the energy premiums for common parts of apartment buildings applied for from 1 March 2026. Which premium an application falls under depends on the applicant and the application date and was not established here. The detailed technical conditions of the ministerial decree of 25 February 2026 are in separate propositions. STS 71-1 is still not archived.",
     "The outer-wall value printed as 'Rd 3 ≥ m²K/W' in the extraction is read as Rd ≥ 3 m²K/W, which matches 'minimaal 3 m2K/W' in art. 6.4.1/1, § 1, first paragraph, 3° of the Energiebesluit.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-24: split into lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c (roof and attic floor), lk-d88df858-7265-44d8-bf92-d9a2af248217 (outer walls) and lk-248bae32-d392-497a-93cd-dc58f5b93b01 (floors), after blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108); the successors limit the Ug requirement and the below-minimum exclusion to MVP as the sheet's footnotes 3 and 5 say, state the technical invoice data as a recommendation and quote the binding inside-wall condition. This record keeps its text and history and is no longer current."
   ],
   "secondOpinions": [
     {
@@ -327,5 +328,14 @@
       "report": "docs/legal-knowledge/research-results/p1-125-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the separate eligibility rules for roof or attic floor, outer walls and floors (each with its own threshold and binding basis in Energiebesluit art. 6.4.1/1, § 1 and Besluit Vlaamse Codex Wonen art. 5.189, § 2), the related-works rule and exclusion lists; blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b found these separate rules, the MVP-only minima wrongly applied to Mijn VerbouwLening and recommended invoice data stated as a duty. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-2de4929c-60ee-41dc-b2c1-3f96533ea18c",
+      "lk-d88df858-7265-44d8-bf92-d9a2af248217",
+      "lk-248bae32-d392-497a-93cd-dc58f5b93b01"
+    ]
+  }
 }

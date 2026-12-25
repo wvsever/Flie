@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-7a097bd0-d663-42c4-8511-5d5734b0454d",
   "kind": "deadline",
   "title": "VLAREM II annex 5.17.3 (permanent leak-detection systems, version from 1 January 2025): a permanent leak-detection system monitors the tank continuously and gives a signal that is both acoustic and visual and perceptible where people are present or supervision is ensured; sight glasses, floats and expansion vessels are not permanent leak detection; battery systems where no electricity is available need a low-battery alarm; systems built before 1 January 2025 giving only an acoustic or only a visual signal may be used until 31 December 2027 and are replaced by 1 January 2028, or for private fuel-oil tanks under 5,000 kg until 31 December 2035 and replaced by 1 January 2036",
@@ -158,14 +158,18 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "ffc24388fe5437e1e9bf9cee829bac4945176feb7c2a2f1cf6978b46eb0648dc",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): annex 5.17.3 (from 1 January 2025) still supports the acoustic and visual signal rule and the 2028 and 2036 deadlines; the actor now names only tank operators, as the quotes support. It applies to a construction company's depot tanks and gives heating installers context."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-01-01",
+      "evidenceIds": ["e1", "e6", "e7"],
+      "note": "Start of the quoted version of annex 5.17.3, shown in its own heading (BIJLAGE 5.17.3). It covers systems built from that date; older systems follow the former annex, except for the rules on the signal and unless the annex says otherwise. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

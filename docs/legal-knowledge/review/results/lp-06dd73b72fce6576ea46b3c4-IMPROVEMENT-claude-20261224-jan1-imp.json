@@ -1,0 +1,430 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-06dd73b72fce6576ea46b3c4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "d37de26bf3c4e6e140c7334f658c96d2b631aaf2",
+  "startedAt": "2026-12-24T15:30:17Z",
+  "completedAt": "2026-12-24T15:30:17Z",
+  "assigned": [
+    "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+    "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+    "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3c6d9e12-92c1-4e7a-b6d8-0fe352c9a817",
+      "inputSha256": "da5306ebf51cc89a20bb3a5a67acfb1bf55374bc602cd3db088e9b0e08aa190e",
+      "outputSha256": "da5306ebf51cc89a20bb3a5a67acfb1bf55374bc602cd3db088e9b0e08aa190e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record was open-ended, but art. 6.5.13, § 4 has another wording from 7 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split with end date 2027-01-07 (exclusive) for the old wording and the transitional rule of art. 6.5.10, § 1, second paragraph for audits already valid.",
+          "resolutionEvidence": [
+            "p-670e3e732736b3fe627c7028",
+            "p-3d9c82d546a37dd893aeaccc",
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-441c0fd3863ae796b30da78c",
+            "p-9ab3b2de04e5417980aedb39",
+            "p-10c3a67d38ea247634eb50de",
+            "p-6a4d0b9de1c24113b66f7730",
+            "p-55662e5c07b8ced7c9276bc6",
+            "p-9eb12183d46ff94660fe3fa1",
+            "p-80f4cabd134e962101b239c6",
+            "p-39a68946667c89a465f75347",
+            "p-371550308495cd908a5367de",
+            "p-8bd09c27c46339523ce79aa2",
+            "p-23afaa088fd8675ea5fae36a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Between 10 and 50 TJ the duty covers measures with a payback period under 3 years; the 13% test stays for 50 to 100 TJ.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both thresholds in the new successor.",
+          "resolutionEvidence": [
+            "p-670e3e732736b3fe627c7028",
+            "p-3d9c82d546a37dd893aeaccc",
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-441c0fd3863ae796b30da78c",
+            "p-9ab3b2de04e5417980aedb39",
+            "p-10c3a67d38ea247634eb50de",
+            "p-6a4d0b9de1c24113b66f7730",
+            "p-55662e5c07b8ced7c9276bc6",
+            "p-9eb12183d46ff94660fe3fa1",
+            "p-80f4cabd134e962101b239c6",
+            "p-39a68946667c89a465f75347",
+            "p-371550308495cd908a5367de",
+            "p-8bd09c27c46339523ce79aa2",
+            "p-23afaa088fd8675ea5fae36a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Scope and audit deadline change (art. 6.5.9; audit by 1 July 2027 under art. 6.5.10, § 1).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated in the new successor; the old deadlines are worded as past in the old one.",
+          "resolutionEvidence": [
+            "p-670e3e732736b3fe627c7028",
+            "p-3d9c82d546a37dd893aeaccc",
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-441c0fd3863ae796b30da78c",
+            "p-9ab3b2de04e5417980aedb39",
+            "p-10c3a67d38ea247634eb50de",
+            "p-6a4d0b9de1c24113b66f7730",
+            "p-55662e5c07b8ced7c9276bc6",
+            "p-9eb12183d46ff94660fe3fa1",
+            "p-80f4cabd134e962101b239c6",
+            "p-39a68946667c89a465f75347",
+            "p-371550308495cd908a5367de",
+            "p-8bd09c27c46339523ce79aa2",
+            "p-23afaa088fd8675ea5fae36a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "New ground for VEKA extension or exemption (grid connection limits, if reported in time) and new option to replace a measure.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added to the new successor with quotes.",
+          "resolutionEvidence": [
+            "p-670e3e732736b3fe627c7028",
+            "p-3d9c82d546a37dd893aeaccc",
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-441c0fd3863ae796b30da78c",
+            "p-9ab3b2de04e5417980aedb39",
+            "p-10c3a67d38ea247634eb50de",
+            "p-6a4d0b9de1c24113b66f7730",
+            "p-55662e5c07b8ced7c9276bc6",
+            "p-9eb12183d46ff94660fe3fa1",
+            "p-80f4cabd134e962101b239c6",
+            "p-39a68946667c89a465f75347",
+            "p-371550308495cd908a5367de",
+            "p-8bd09c27c46339523ce79aa2",
+            "p-23afaa088fd8675ea5fae36a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-670e3e732736b3fe627c7028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d9c82d546a37dd893aeaccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81ab097bf553d5be44f1bf44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-441c0fd3863ae796b30da78c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab3b2de04e5417980aedb39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10c3a67d38ea247634eb50de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4d0b9de1c24113b66f7730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55662e5c07b8ced7c9276bc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eb12183d46ff94660fe3fa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80f4cabd134e962101b239c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39a68946667c89a465f75347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371550308495cd908a5367de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd09c27c46339523ce79aa2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23afaa088fd8675ea5fae36a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-02e631a9-5d47-4049-abf4-1cdbc1a0e446",
+        "lk-237bc424-0d8a-4a5d-9580-4abe9d64cd69"
+      ]
+    },
+    {
+      "propositionId": "lk-3c831183-ca5d-4ef4-ab54-a881c3d4e5f6",
+      "inputSha256": "93fcec2dbad72f513480bd14ba2f6356f4b41e5e2faba96cc1548b04734fc3be",
+      "outputSha256": "4a72fe2e0922b4b7be51195ad3dbaefe79e042756770840a6c7b162c16da4882",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Thermal energy (items 2° to 4°) is reported in MWh instead of TJ from 7 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "One record with both units and dates, and quotes of both versions; nothing else in the article changes, so no split.",
+          "resolutionEvidence": ["p-3c831183ca5d7ef40b54a881", "p-8280df3dacff23f376c292fc"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The report due before 31 March 2027 falls under the new wording.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated as a reading from the start date, because no transitional rule stands in the article.",
+          "resolutionEvidence": ["p-3c831183ca5d7ef40b54a881", "p-8280df3dacff23f376c292fc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c831183ca5d7ef40b54a881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8280df3dacff23f376c292fc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3d9c82d5-46a3-4dd8-a3ae-acccc3d4e5f6",
+      "inputSha256": "606d6c3c65c8a71c74ed2f8b0b3fd2a71e1b9b88099b795ca7376ebdd335318e",
+      "outputSha256": "606d6c3c65c8a71c74ed2f8b0b3fd2a71e1b9b88099b795ca7376ebdd335318e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "The record was open-ended, but art. 6.5.13, § 2 has another wording from 7 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split. The old wording ends 2027-01-07 (exclusive), the new one starts then; both quoted.",
+          "resolutionEvidence": [
+            "p-3d9c82d546a37dd893aeaccc",
+            "p-18701b17f127ce744777f638",
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-441c0fd3863ae796b30da78c",
+            "p-9eb12183d46ff94660fe3fa1",
+            "p-10c3a67d38ea247634eb50de",
+            "p-6a4d0b9de1c24113b66f7730",
+            "p-55662e5c07b8ced7c9276bc6",
+            "p-f6c35b0d7b62db0749e54094",
+            "p-80f4cabd134e962101b239c6",
+            "p-39a68946667c89a465f75347",
+            "p-371550308495cd908a5367de",
+            "p-febc78740738b66a3c4ceea0",
+            "p-23afaa088fd8675ea5fae36a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The scope changes: 0.05 to 0.1 PJ and all large enterprises below 0.1 PJ becomes an average of 10 to 100 TJ over three years (art. 6.5.9).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each successor has its own scope and quote. Audits already valid keep the old content rules for their validity (art. 6.5.10, § 1, second paragraph), stated in both.",
+          "resolutionEvidence": [
+            "p-3d9c82d546a37dd893aeaccc",
+            "p-18701b17f127ce744777f638",
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-441c0fd3863ae796b30da78c",
+            "p-9eb12183d46ff94660fe3fa1",
+            "p-10c3a67d38ea247634eb50de",
+            "p-6a4d0b9de1c24113b66f7730",
+            "p-55662e5c07b8ced7c9276bc6",
+            "p-f6c35b0d7b62db0749e54094",
+            "p-80f4cabd134e962101b239c6",
+            "p-39a68946667c89a465f75347",
+            "p-371550308495cd908a5367de",
+            "p-febc78740738b66a3c4ceea0",
+            "p-23afaa088fd8675ea5fae36a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The 13% list holds only for 50 to 100 TJ from 7 January 2027; between 10 and 50 TJ the test is a payback period under 3 years.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both thresholds in the new successor.",
+          "resolutionEvidence": [
+            "p-3d9c82d546a37dd893aeaccc",
+            "p-18701b17f127ce744777f638",
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-441c0fd3863ae796b30da78c",
+            "p-9eb12183d46ff94660fe3fa1",
+            "p-10c3a67d38ea247634eb50de",
+            "p-6a4d0b9de1c24113b66f7730",
+            "p-55662e5c07b8ced7c9276bc6",
+            "p-f6c35b0d7b62db0749e54094",
+            "p-80f4cabd134e962101b239c6",
+            "p-39a68946667c89a465f75347",
+            "p-371550308495cd908a5367de",
+            "p-febc78740738b66a3c4ceea0",
+            "p-23afaa088fd8675ea5fae36a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The certificate exclusion is narrower (industrial parts must be audited), and exemptions for a certified environmental management system and an energy performance contract are added.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stated in the new successor with quotes of art. 6.5.10, §§ 2 to 4.",
+          "resolutionEvidence": [
+            "p-3d9c82d546a37dd893aeaccc",
+            "p-18701b17f127ce744777f638",
+            "p-81ab097bf553d5be44f1bf44",
+            "p-420367dbc8bcbb7c3f64894a",
+            "p-441c0fd3863ae796b30da78c",
+            "p-9eb12183d46ff94660fe3fa1",
+            "p-10c3a67d38ea247634eb50de",
+            "p-6a4d0b9de1c24113b66f7730",
+            "p-55662e5c07b8ced7c9276bc6",
+            "p-f6c35b0d7b62db0749e54094",
+            "p-80f4cabd134e962101b239c6",
+            "p-39a68946667c89a465f75347",
+            "p-371550308495cd908a5367de",
+            "p-febc78740738b66a3c4ceea0",
+            "p-23afaa088fd8675ea5fae36a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d9c82d546a37dd893aeaccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18701b17f127ce744777f638",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81ab097bf553d5be44f1bf44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-441c0fd3863ae796b30da78c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eb12183d46ff94660fe3fa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10c3a67d38ea247634eb50de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4d0b9de1c24113b66f7730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55662e5c07b8ced7c9276bc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c35b0d7b62db0749e54094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80f4cabd134e962101b239c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39a68946667c89a465f75347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371550308495cd908a5367de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-febc78740738b66a3c4ceea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23afaa088fd8675ea5fae36a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-e2d8a020-aadf-4ac5-b965-9d4eb858170a",
+        "lk-b24c0035-883d-4b5e-9e99-179b2a6dbc23"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-5173736b-2dd7-4945-83e4-f225714a186b and validate.history fr-3abfbe56-3765-4b53-bc51-2b3fe3429e73",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}

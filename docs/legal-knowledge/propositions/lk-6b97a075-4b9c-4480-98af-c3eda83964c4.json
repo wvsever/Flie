@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6b97a075-4b9c-4480-98af-c3eda83964c4",
   "kind": "financial",
   "title": "Flemish single-desk premiums decree of 4 February 2022, art. 22 §§ 1-2 (Energy Decision art. 6.4.1/5/2): for non-residential buildings, a premium of at most 20,000 euro for energy-efficient indoor lighting carried out by a contractor in buildings at least 15 years old, and a premium of 0.035 euro per saved kWh of primary energy, up to 25,000 euro per project and year, for investments shown by an energy study or audit with a payback period over two years",
@@ -94,7 +94,8 @@
     "The premium is requested by the investor or resident, not by the contractor; a construction company's role is to issue compliant invoices and certificates. Flie should not compute or claim premium eligibility for a client.",
     "Checked by Fable on 10 December 2026 against the saved texts: Energy Decision art. 6.4.1/5/2 as archived (flemish-energy-decree-2010, article version from 1 January to 31 December 2026) keeps § 1 (indoor lighting, at most 20,000 euro, building at least 15 years old), but § 2 no longer has the rate of 0.035 euro per kWh: the premium is activated by a request before the investment is carried out, VEKA decides whether the investor qualifies, and the premium is a percentage of the extra cost of the investment. In the version from 1 January 2027 §§ 1 and 2 are shown without text ('...').",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-single-desk-premiums-decree-2022-02-04 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-single-desk-premiums-decree-2022-02-04 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Split on 23 December 2026 into lk-6151b72a-c291-41ba-99b0-febad2804ce7 (the indoor lighting premium (§ 1)); lk-a634ac50-fd2f-4ab2-a9cb-305423251d05 (the energy-study premium (§ 2)). This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
   ],
   "secondOpinions": [
     {
@@ -104,5 +105,13 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Art. 6.4.1/5/2, §§ 1 and 2 hold two premiums with their own conditions, amounts and version periods. Successors: lk-6151b72a-c291-41ba-99b0-febad2804ce7 (the indoor lighting premium (§ 1)); lk-a634ac50-fd2f-4ab2-a9cb-305423251d05 (the energy-study premium (§ 2)).",
+    "successorIds": [
+      "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+      "lk-a634ac50-fd2f-4ab2-a9cb-305423251d05"
+    ]
+  }
 }

@@ -134,9 +134,7 @@ test('a worker reads no vehicle papers', async ({ page }) => {
 
 // ADR 0049 amendment of 7 December 2026: the Walloon on-board line as help text on an
 // exceptional-transport authorisation; nothing is checked or blocked.
-test('an exceptional-transport authorisation carries the Walloon on-board help text', async ({
-  page,
-}) => {
+test('an exceptional-transport authorisation carries the on-board help text', async ({ page }) => {
   const label = `On-board van ${String(Date.now()).slice(-6)} (demo)`;
   await signInAs(page, /Alex Admin/);
   const van = await send(page, 'POST', '/api/v1/vehicles', { label, unit: 'km' });
@@ -147,11 +145,44 @@ test('an exceptional-transport authorisation carries the Walloon on-board help t
   await expect(row.getByText(/must be on board the exceptional vehicle/)).toHaveCount(0);
   await row.getByLabel('Paper', { exact: true }).selectOption('exceptional-transport');
   await expect(row.getByText(/must be on board the exceptional vehicle/)).toContainText(
-    'Walloon decree of 4 April 2019, art. 8, § 2',
+    'decree of 4 April 2019 applies (art. 8, § 2)',
   );
   await expectNoAxeViolations(page);
   await send(page, 'PATCH', `/api/v1/vehicles/${record(van.body).id}`, {
     state: 'archived',
     version: record(van.body).version,
   });
+});
+
+test('the Overview names a derogation for a low-emission zone that ends soon', async ({ page }) => {
+  const today = todayInBrussels();
+  const label = `Permit van ${String(Date.now()).slice(-6)} (demo)`;
+  await signInAs(page, /Alex Admin/);
+  const van = await send(page, 'POST', '/api/v1/vehicles', { label, unit: 'km' });
+  const zone = await send(page, 'POST', '/api/v1/low-emission-zones', {
+    name: `Zone ${label}`,
+  });
+  expect([van.status, zone.status]).toEqual([201, 201]);
+  const { id } = record(zone.body);
+  const derogation = await send(page, 'POST', '/api/v1/low-emission-derogations', {
+    id: crypto.randomUUID(),
+    vehicleId: record(van.body).id,
+    zoneId: id,
+    firstDay: shift(today, -200),
+    // Today, so that it is among the first five named.
+    lastDay: today,
+    reference: null,
+  });
+  expect(derogation.status, JSON.stringify(derogation.body)).toBe(201);
+  await page.goto('/');
+  await expect(page.getByText(`low-emission zone Zone ${label} of ${label} ends on`)).toBeVisible();
+  // Both browser projects share one database: leave nothing behind for other tests.
+  const { derogation: stored } = derogation.body as { derogation?: { id: string } };
+  const undo = await send(
+    page,
+    'PATCH',
+    `/api/v1/low-emission-derogations/${stored?.id ?? record(derogation.body).id}`,
+    { withdrawn: true, reason: 'Test (demo)' },
+  );
+  expect(undo.status, JSON.stringify(undo.body)).toBe(200);
 });

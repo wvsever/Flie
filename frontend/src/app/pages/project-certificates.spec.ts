@@ -26,6 +26,7 @@ const line = (over: Partial<ProjectCertificate>): ProjectCertificate => ({
   reference: null,
   issuer: null,
   issuedOn: null,
+  endsOn: null,
   ...over,
 });
 
@@ -164,6 +165,7 @@ describe('ProjectCertificates (BC40)', () => {
       reference: 'SYNTH-W',
       issuer: null,
       issuedOn: null,
+      endsOn: null,
     });
     warranty.flush({}, { status: 201, statusText: 'Created' });
     await settle(fixture);

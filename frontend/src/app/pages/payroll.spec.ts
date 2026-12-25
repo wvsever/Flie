@@ -29,6 +29,8 @@ describe('Payroll', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Payroll);
     fixture.detectChanges();
+    // The links to the pay records (BC35, ADR 0118); all off here.
+    http.expectOne('/api/v1/company-choices').flush({});
     http.expectOne('/api/v1/payroll/mappings').flush({ mappings });
     await settle(fixture);
     http.expectOne((req) => req.url.startsWith('/api/v1/payroll/week?week=')).flush(week);
@@ -42,6 +44,8 @@ describe('Payroll', () => {
     ) ?? null;
 
   afterEach(() => {
+    // The mark for weeks given to payroll asks once the week can be downloaded (ADR 0199).
+    http.match((req) => req.url.startsWith('/api/v1/payroll/given'));
     http.verify();
     fixture.destroy();
   });
@@ -257,6 +261,8 @@ describe('Payroll', () => {
     expect(root.textContent).toContain('File built with');
     const csv = await (written as Blob | null)?.text();
     expect(csv).toContain('"Ana Example","2026-06-04","holiday","EX-200"');
+    // The approved weeks that end in this month can be marked as given (ADR 0199).
+    expect(root.textContent).toContain('Mark as given to payroll: 2');
 
     button?.click();
     await settle(fixture);
@@ -370,6 +376,8 @@ describe('PayrollMappingEditor through the page', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Payroll);
     fixture.detectChanges();
+    // The links to the pay records (BC35, ADR 0118); all off here.
+    http.expectOne('/api/v1/company-choices').flush({});
     http.expectOne('/api/v1/payroll/mappings').flush({ mappings: [REFERENCE_MAPPING] });
     await settle(fixture);
     http.expectOne((req) => req.url.startsWith('/api/v1/payroll/week')).flush(REFERENCE_WEEK);
@@ -378,6 +386,8 @@ describe('PayrollMappingEditor through the page', () => {
   });
 
   afterEach(() => {
+    // The mark for weeks given to payroll asks once the week can be downloaded (ADR 0199).
+    http.match((req) => req.url.startsWith('/api/v1/payroll/given'));
     http.verify();
     fixture.destroy();
   });

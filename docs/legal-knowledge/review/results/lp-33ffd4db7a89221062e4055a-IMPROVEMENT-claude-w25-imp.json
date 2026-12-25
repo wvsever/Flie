@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-33ffd4db7a89221062e4055a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "517a12c901aaca0a614b516dbf230f13d537505a",
+  "startedAt": "2026-12-24T05:54:46Z",
+  "completedAt": "2026-12-24T06:04:49Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-environmental-enforcement-government-decree-2025-05-23",
+      "sourceSha256": "243711fd0d4249eca37cbc0b92cd8afdc6ceb13cf16da4cbf45776c67178a87b"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    }
+  ],
+  "assigned": [
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+    "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "8b584e30a5c5b8ec671fb0aa8f3b884307035bef81a4d35fd0ebdf81571217d0",
+      "outputSha256": "de56d66b8e6605e4a7c8ffee6ac534cea90bd850b67e770d015f5226997497a5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] VLAREM II art. 1.1.2 (version from 12 December 2026), definitions for work on installations with F-gases or ozone-depleting substances (expressly including section 6.8.2), defines brandbeveiligingsapparatuur as equipment and systems for fire-protection and fire-extinguishing applications and states that fire extinguishers are included; it also defines installatie, onderhoud (excluding recovery and leak checks), reparatie, buitendienststelling and terugwinning. The record does not state these definitions, which fix the scope of the reserved work.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing the art. 1.1.2 definitions (passage p-3a2b1959e99c4326ddbe1127): fire-protection equipment includes fire extinguishers; give the defined meaning of the listed activities.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Read VLAREM II art. 1.1.2, version 1533300 from 12 December 2026 (flemish-vlarem-ii-art-1-1-2-2026-12-12): the heading of the F-gas definitions names 'AFDELING 6.8.2 TOT EN MET 6.8.6', 7° defines brandbeveiligingsapparatuur and adds 'Brandblussers maken hier ook deel van uit', and 1° to 5° define installatie, onderhoud (excluding recovery and leak checks), reparatie, buitendienststelling and terugwinning. Added a condition with these definitions (quoted as e13 to e20), noting that section 6.8.2 is limited to stationary equipment.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-3a2b1959e99c4326ddbe1127"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb3167304c98d66eb7e1e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e28e756395ad9c5ef71178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dca65d0595dbe20a64e255",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a2b1959e99c4326ddbe1127",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived; current ODS reference unknown)",
+        "Belgian Official Gazette authentic texts and amendments after the archive dates (not archived; not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-24: added the VLAREM II art. 1.1.2 definitions (fire-protection equipment including fire extinguishers; installation, maintenance, repair, decommissioning, recovery) as a condition."
+    },
+    {
+      "propositionId": "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+      "inputSha256": "6388e94700f527cf9f856042424aced6f4bc3a6ab400451e88f7bfdf7d9e7ea4",
+      "outputSha256": "71662030e830587749b9508e637a3e886c799ad1b6488b7ccc1a49804faeade4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The record states the infringement for any operator of a closed risk installation and says only that risk installations are those on the Government list. VLAREBO art. 21, second paragraph (version from 12 February 2024), which sets that list, provides that the following are not risk installations for the Soil Decree: installations closed before 11 February 1946; temporary installations and activities of DABM art. 5.1.1, 11° (which covers installations used temporarily for at most one year when linked to a construction site); mobile or movable installations of DABM art. 5.1.1, 10°; use of waste for a functional paving on top of existing soil; and installations for soil remediation works covered by the conformity certificate of the remediation project. These exclusions directly decide whether a construction company can commit this infringement when closing site installations and are not stated here or in the dependency record lk-69294932.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception or condition citing VLAREBO art. 21, second paragraph (passage p-b564b7b32e629bfb1133cd69), with DABM art. 5.1.1, 10° and 11° (passage p-a3b8677900575155d26288ba): the closure report and its infringement do not concern installations that are not risk installations, notably temporary construction-site installations (at most one year), mobile or movable installations and installations for soil remediation works under a conformity certificate; state that classification of a given installation is not determined.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. VLAREBO art. 21 (version 1494946 from 12 February 2024) second paragraph reads 'De volgende inrichtingen worden voor de toepassing van het Bodemdecreet en dit besluit niet beschouwd als risico-inrichtingen' and lists 1° to 5°; DABM art. 5.1.1 (version from 3 November 2026) 10° and 11° define mobile and temporary installations as those 'door de Vlaamse Regering aangewezen', temporary ones for 'maximaal één jaar als ze verband houden met een bouwwerf'. Added all five exclusions as an exception (quoted e7 to e14), with the Government designation requirement, and stated that the designation and the classification of a given installation were not determined.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-a3b8677900575155d26288ba"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1afd1036620cb13d9ec93f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17ee056513ada598990056a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7": "35b8938dc1b481d8c5cdd35e5c545ad58a592357868a775d5c9c29691dbcdf8d",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "e225d4644200106e26f15e7b41b914708144e07949cd6d45f52b7c6862b822f2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts and amendments after the archive dates (not archived; not read)",
+        "Flemish Government designations of mobile and temporary installations under DABM art. 5.1.1, 10° and 11° (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-24: added the VLAREBO art. 21, second paragraph, exclusions from risk installations as an exception, with DABM art. 5.1.1, 10° and 11°. Dependency lk-b35272e3 re-read at main 517a12c901aa (only legalValidity and article-heading evidence added; the fine range and art. 5 link are unchanged)."
+    },
+    {
+      "propositionId": "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+      "inputSha256": "3c4df5fb9a9dd167accdbe03575761a8422ad0f19c44899181816389c6060069",
+      "outputSha256": "4c7f47874685c65b5dc4bd2396d473dcaf078c4fa4852eea158acd6ddca417c5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus run-lr5-opus-w22-fine-fa f1] The archived VLAREM II art. 5.60.1 header has an empty '(vanaf )' date, but the article text itself carries the insertion note '(ing. B.V.R. 31 mei 2002, art. 4, I: 29 juni 2002)', so the statement that it is unknown from when the scope wording applies is overly cautious.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say that the codex header has no start date but the bracketed note records insertion by the Government decree of 31 May 2002 with effect from 29 June 2002 (not verified in the Gazette).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The archived VLAREM II art. 5.60.1 (passage p-28136c51a8ff752e516df673) reads 'ART. 5.60.1. (vanaf )' followed by the text ending '(ing. B.V.R. 31 mei 2002, art. 4, I: 29 juni 2002)'. Limitation 1 now states the empty header and the insertion note, not verified in the Gazette; the note is quoted as e7 and used in a timing entry.",
+          "resolutionEvidence": ["e7", "p-28136c51a8ff752e516df673"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-783027f4-8a6a-4c86-9020-33f16ea58c08": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+        "lk-b35272e3-2f28-42e6-9992-e1d41796d4b3": "e225d4644200106e26f15e7b41b914708144e07949cd6d45f52b7c6862b822f2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Omgevingshandhavingsbesluit, of the decree of 31 May 2002 and later amendments (only the Codex consolidations are archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-24: limitation 1 and a new timing entry give the insertion note of VLAREM II art. 5.60.1 (31 May 2002 decree, from 29 June 2002)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9260 propositions, worktree at main 517a12c901aa with the three corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9260 records, 3345 edges, 0 errors, 0 dependency cycles, 32 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-b7d7279b-27cd-4a3f-8f24-03e0c9589240 and validate.history fr-a0ed0d24-25a0-4759-90a8-60fa6c134a77",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 3 records at main 517a12c901aa, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-33ffd4db7a89221062e4055a, fence 1501 (scope improvement:lp-3714d965815cd1709b647059), routed by improvement.plan fr-a7691d4d-8b9b-4e3d-b9e1-45b85b1fa572. Findings handled: claude-w25-rev-a f1 on lk-229f4b3e (MINOR) and lk-742de5f8 (MAJOR), run-lr5-opus-w22-fine-fa f1 on lk-7e571632 (MINOR); all resolved, none dismissed; no split or merge. Twins not edited (outside the package): lk-3b414e0a-2d51-428d-9ab5-77291bc8765f, lk-aef1fabd-f284-4735-81d5-68bd971e105f, lk-0d86dee8-b1c5-4ff0-9b04-ec834539a6bf and lk-647c24e7-b2bd-44ff-b77d-dc8fc1883d63 still say that from when the VLAREM II art. 5.60.1 scope wording applies is unknown; lk-69294932-5eaf-4ad2-b546-d8161edcc3d7 (closure notification) does not state the VLAREBO art. 21 exclusions; lk-a245564b-46e0-4d9c-8d19-f45488971268 (art. 4.4.8.1) does not cite the art. 1.1.2 definitions."
+}

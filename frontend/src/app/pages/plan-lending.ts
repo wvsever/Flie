@@ -27,6 +27,7 @@ import {
 } from './instructions-note';
 import {
   lendingQuestions,
+  longerThanAllowed,
   notesFor,
   projectsToRead,
   type LendingQuestion,
@@ -117,6 +118,9 @@ interface Draft {
                     @for (note of notes; track note.id) {
                       <li class="small">
                         {{ noteText(note) }}
+                        @if (longerThanAllowed(note)) {
+                          <span data-lending-long>{{ i18n.t('planLending.long') }}</span>
+                        }
                         <span class="row-actions">
                           <button
                             type="button"
@@ -278,6 +282,7 @@ interface Draft {
           </p>
         }
         <p class="small muted">{{ i18n.t('planLending.hint') }}</p>
+        <p class="small muted">{{ i18n.t('planLending.sector') }}</p>
         <p class="small">
           <a routerLink="/sites">{{ i18n.t('planLending.openChain') }}</a>
         </p>
@@ -338,6 +343,7 @@ export class PlanLending {
   );
 
   protected readonly draft = signal<Draft | null>(null);
+  protected readonly longerThanAllowed = longerThanAllowed;
   /** An employer's id, or '' for a company number. */
   protected readonly borrower = signal('');
   protected readonly companyNumber = signal('');

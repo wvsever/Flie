@@ -32,6 +32,7 @@ function permit(id: string, validUntil = '2026-12-09'): SitePermit {
     gipodReference: null,
     gipodRequestedOn: null,
     gipodEnteredOn: null,
+    hasFile: false,
     version: 1,
   };
 }
@@ -53,6 +54,10 @@ function memoryStore(
     create: unused,
     update: unused,
     remove: unused,
+    file: unused,
+    reserveFile: unused,
+    markFileStored: unused,
+    forgetFile: unused,
     saveSettings: unused,
     settings: () => Promise.resolve(settings),
     reminders: () => Promise.resolve([...rows]),

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ebb0a008-8d96-4223-866c-79e67f86cb91",
   "kind": "deadline",
   "title": "Flemish single-desk premiums decree of 4 February 2022, arts. 14, 15, 17 and 33: the payment of the Energy Decision art. 6.4.1/1/4 premium is requested within twelve months after its five-year term; the art. 6.4.1/1/5 premium is paid only for invoices dated in the 24 months before the request; the art. 6.4.1/3 premium is requested within twelve months of the EPC issued at construction, once per dwelling; and premiums requested before 1 January 2023 may cover invoices dated in the 27 months before the request",
@@ -72,7 +72,8 @@
     "Most articles of this decree replace or insert articles of the Energy Decision of 19 November 2010 or the Decision Flemish Housing Code 2021 as they read in 2022; the current consolidated versions of those decisions were not read when this proposition was written (a later limitation records what they say now), so the amounts, dates and conditions may since have been changed, closed or replaced (for example by the later 'Mijn VerbouwPremie' rules). Treat this as the 2022 wording, not as the rule in force today.",
     "The content of the premiums of arts. 6.4.1/1/4, 6.4.1/1/5 and 6.4.1/3 was not read in this batch; only the inserted deadlines are proposed.",
     "Checked by Fable on 10 December 2026 against the saved texts: in the Energy Decision as archived (flemish-energy-decree-2010) art. 12.3.8 (the 27-month window) is shown without text ('...') from 1 July 2025 and art. 6.4.1/3 from 1 January 2026, so those two rules are no longer in the decision. Art. 6.4.1/1/4 § 1 (version from 1 January 2026) still requires the payment request within twelve months after the five-year term, and art. 6.4.1/1/5 (version from 10 September 2022) still has the 24-month invoice window, for a premium limited to investments invoiced up to 31 December 2024.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-24: split into lk-c984fa50-667c-4e0b-946f-f8813a9f7a06 (art. 14, 1°, art. 6.4.1/1/4, with the 30 June 2026 cut-off of § 5), lk-7bfcc303-f178-4180-a70f-15952a771642 (art. 15, art. 6.4.1/1/5, investments 2021-2024), lk-3205b8e3-ba93-4481-8f71-c3b66795f4b1 (art. 17, art. 6.4.1/3, repealed from 1 January 2026) and lk-8cc55382-ed46-4bc0-a5b5-aef4c7a79f65 (art. 33, art. 12.3.8, without text from 1 July 2025), after blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108). This record keeps its text and history and is no longer current."
   ],
   "secondOpinions": [
     {
@@ -82,5 +83,15 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four independently amendable rules inserted by arts. 14, 15, 17 and 33 of the decree of 4 February 2022 into four Energiebesluit articles for different premiums, two of which are no longer in force (art. 6.4.1/3 repealed from 1 January 2026; art. 12.3.8 without text from 1 July 2025); blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b found them joined and stated as current. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-c984fa50-667c-4e0b-946f-f8813a9f7a06",
+      "lk-7bfcc303-f178-4180-a70f-15952a771642",
+      "lk-3205b8e3-ba93-4481-8f71-c3b66795f4b1",
+      "lk-8cc55382-ed46-4bc0-a5b5-aef4c7a79f65"
+    ]
+  }
 }

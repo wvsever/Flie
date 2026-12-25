@@ -200,8 +200,37 @@ export interface DemoText {
   /** The town hall's authority and the companies below the roofer (BC25, BC31). */
   readonly town: string;
   readonly preventionService: string;
+  readonly companyAgreement: string;
   readonly gutters: string;
   /** The lines of the town hall's claims (BC25). */
+  /** The invented compensation office of the sick-pay refund page (BC50). */
+  readonly sickPayOffice: string;
+  /** What the two at the house did together (BC51). */
+  readonly teamTask: string;
+  readonly agencyTeamTask: string;
+  readonly publicEvents: {
+    readonly pipe: string;
+    readonly pipeEffect: string;
+    readonly order: string;
+    readonly record: string;
+    readonly school: string;
+  };
+  /** Two trainings: one followed, with its refund asked, and one to come (BC74). */
+  readonly trainings: {
+    readonly formwork: string;
+    readonly formworkBy: string;
+    readonly proof: string;
+    readonly ladders: string;
+  };
+  /** A spill on a site and groundwater pumped for a basement (BC80, BC84, BC88); invented. */
+  readonly siteLogs: {
+    readonly binder: string;
+    readonly place: string;
+    readonly product: string;
+    readonly measures: string;
+    readonly pumping: string;
+    readonly holder: string;
+  };
   readonly claimLines: {
     readonly gutter: string;
     readonly scaffold: string;
@@ -240,6 +269,8 @@ export interface DemoText {
    * A site in a Dutch town and two of the company's own workers planned there (BC28, ADR 0048);
    * an invented street with an example postcode, and invented names.
    */
+  /** A Walloon site that starts in a few weeks (BC11). */
+  readonly comingSite: { readonly label: string; readonly address: string };
   readonly abroad: {
     readonly site: string;
     readonly address: string;
@@ -348,6 +379,7 @@ export interface DemoText {
     readonly kept: string;
     /** The reference of an invented day pass (ADR 0035 amendment of 5 December 2026). */
     readonly passReference: string;
+    readonly derogationReference: string;
   };
   readonly tripTypo: string;
   readonly payrollFormat: string;
@@ -388,11 +420,72 @@ export interface DemoText {
     readonly forklift: string;
     readonly inspector: string;
   };
+  /** Two invented appliances in service (BC57, ADR 0116) and a product (BC62, ADR 0117). */
+  readonly maintenance: {
+    readonly boiler: string;
+    readonly boilerParts: string;
+    readonly heatPump: string;
+    readonly job: string;
+    readonly product: string;
+  };
+  /** A house handed over, a leak reported later and a contract that renews (BC64, 65, 68, 76). */
+  readonly afterHandover: {
+    readonly reservation: string;
+    readonly phase: string;
+    readonly buyer: string;
+    readonly customer: string;
+    readonly leak: string;
+    readonly nextStep: string;
+    readonly contract: string;
+  };
+  /** A party who did not deliver (BC86, ADR 0146). */
+  readonly shortcoming: { readonly agreed: string; readonly missing: string };
+  /** Lines in the office's registers (ADRs 0137 to 0140); every company named is invented. */
+  readonly office: {
+    readonly policy: string;
+    readonly insurer: string;
+    readonly lease: string;
+    readonly lessor: string;
+    readonly binder: string;
+    readonly task: string;
+    readonly digger: string;
+    readonly hirer: string;
+    readonly drill: string;
+    readonly harness: string;
+    readonly key: string;
+    readonly place: string;
+    readonly theft: string;
+    readonly transportLine: string;
+  };
+  /** Two invented hazardous products (BC49, ADR 0114). */
+  readonly products: {
+    readonly foam: string;
+    readonly primer: string;
+    readonly supplier: string;
+  };
+  /** Waste removals with an invented collector and sorting centre (BC52, ADR 0115). */
+  readonly waste: {
+    readonly rubble: string;
+    readonly timber: string;
+    readonly collector: string;
+    readonly address: string;
+    readonly destination: string;
+    readonly paperPlace: string;
+  };
   /** Two invented accidents, without an injury (BC37, ADR 0112). */
   readonly accidents: {
     readonly place: string;
     readonly ladder: { readonly activity: string; readonly event: string };
     readonly pallet: { readonly activity: string; readonly event: string };
+  };
+  /** The street and a neighbouring house before the work, and a scaffold there (BC54, ADR 0127). */
+  readonly condition: {
+    readonly remarks: string;
+    readonly places: readonly { readonly place: string; readonly remark: string | null }[];
+    readonly address: string;
+    readonly purpose: string;
+    readonly area: string;
+    readonly protection: string;
   };
   /** A company paid without a project chain, for withholding checks (BC3, ADR 0041); invented. */
   readonly withholdingFacades: string;
@@ -411,8 +504,22 @@ export interface DemoText {
     readonly excavator: string;
     readonly skip: string;
     readonly extraWall: string;
+    /** Extra work the customer approved on paper, and extra work waiting for an answer (ADR 0163). */
+    readonly extraApproved: string;
+    readonly extraWaiting: string;
+    readonly extraPaper: string;
     /** The company's invented ten-year liability insurer (BC24, ADR 0087). */
     readonly insurer: string;
+    /** A quotation that answers a safety and health plan (BC59, ADR 0120). */
+    readonly planTitle: string;
+    readonly planParts: string;
+    readonly planApproach: string;
+    readonly scaffold: string;
+    readonly edgeProtection: string;
+    readonly roofing: string;
+    /** A quotation for a public tender that is still open (BC58, ADR 0126). */
+    readonly tenderTitle: string;
+    readonly tenderAuthority: string;
   };
   /** Notes on expense receipts and a rejection's reason (BC14, ADR 0037); invented, no dates. */
   readonly receipts: {
@@ -528,6 +635,32 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     schoolBuilder: 'Bouwbedrijf Voorbeeld nv (demo, hoofdaannemer)',
     town: 'Gemeente Voorbeeld (demo)',
     preventionService: 'Externe preventiedienst Voorbeeld (demo)',
+    companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
+    sickPayOffice: 'Vereveningsdienst Voorbeeld (demo)',
+    teamTask: 'Samen de dakgoot vernieuwd',
+    agencyTeamTask: 'Samen de gipswanden geplaatst',
+    publicEvents: {
+      pipe: 'Onder de gevel ligt een niet getekende leiding (demo)',
+      pipeEffect: 'De steiger kan drie dagen later geplaatst worden',
+      order: 'Extra regenafvoer aan de achtergevel (demo)',
+      record:
+        'Volgens het proces-verbaal ontbrak een veiligheidsnet; het hing er sinds de ochtend (demo)',
+      school: 'De toezichter vroeg ter plaatse een extra deur naar de speelplaats (demo)',
+    },
+    trainings: {
+      formwork: 'Veilig bekisten (demo)',
+      formworkBy: 'Opleidingscentrum Voorbeeld (demo)',
+      proof: 'Map opleidingen, tabblad 3 (demo)',
+      ladders: 'Werken op ladders en steigers (demo)',
+    },
+    siteLogs: {
+      binder: 'Werfmap, tabblad 2 (demo)',
+      place: 'Naast de kraan, aan de inrit (demo)',
+      product: 'hydraulische olie',
+      measures: 'Kraan stilgelegd, slang afgeklemd, korrels gestrooid (demo)',
+      pumping: 'Kelder achterbouw (demo)',
+      holder: 'Bouwheer Voorbeeld (demo)',
+    },
     claimLines: {
       gutter: 'Zinken dakgoot plaatsen',
       scaffold: 'Steiger plaatsen en verwijderen',
@@ -550,6 +683,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       boxPlace: 'In elke bestelwagen, achter de bestuurdersstoel, en in de werfkeet.',
       prevention: 'Externe dienst (verzonnen): preventie@example.invalid',
       workRulesPlace: 'Op kantoor en in de werfkeet.',
+    },
+    comingSite: {
+      label: 'Schuur Waver (demo)',
+      address: 'Voorbeeldstraat 7, 1300 Waver',
     },
     abroad: {
       site: 'Werf Breda (demo, Nederland)',
@@ -614,6 +751,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       source: 'Verzonnen regel voor de demo, niet de regel van een stad',
       kept: 'Dagpas aangevraagd voor de levering (demo).',
       passReference: 'DP-0001 (demo, verzonnen)',
+      derogationReference: 'LEZ-0001 (demo, verzonnen)',
     },
     tripTypo: 'Eindstand met een cijfer te veel ingetikt.',
     payrollFormat: 'Voorbeeld loonbestand (demo)',
@@ -644,6 +782,55 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       forklift: 'Heftruck magazijn (demo)',
       inspector: 'Keuringen Voorbeeld (demo)',
     },
+    maintenance: {
+      boiler: 'Gasketel stookplaats (demo)',
+      boilerParts: 'Ontstekingselektrode, dichting brander (demo)',
+      heatPump: 'Warmtepomp dak (demo)',
+      job: 'Warmtepomp op het dak nakijken (demo)',
+      product: 'Isolatieplaat Voorbeeld 100 (demo)',
+    },
+    afterHandover: {
+      reservation: 'Voegwerk aan de achtergevel nog af te werken (demo)',
+      phase: 'Fase 2: tuin en oprit (demo)',
+      buyer: 'Koper woning (demo)',
+      customer: 'Klant Voorbeeld (demo)',
+      leak: 'Water aan het dakraam na hevige regen (demo)',
+      nextStep: 'Dakwerker laten kijken',
+      contract: 'Jaarlijks onderhoud gasketel (demo)',
+    },
+    shortcoming: {
+      agreed: 'Dakwerken klaar tegen het einde van vorige week (demo)',
+      missing: 'De dakrand is niet afgewerkt en niemand kwam terug (demo)',
+    },
+    office: {
+      policy: 'Polis materiaal op de werf (demo)',
+      insurer: 'Voorbeeld Verzekeringen (demo)',
+      lease: 'Huur van de loods (demo)',
+      lessor: 'Voorbeeld Vastgoed (demo)',
+      binder: 'Groene map op kantoor',
+      task: 'Jaarrekening klaarmaken',
+      digger: 'Minigraver (demo)',
+      hirer: 'Voorbeeld Verhuur (demo)',
+      drill: 'Kernboor (demo)',
+      harness: 'Valharnas (demo)',
+      key: 'Sleutel van de loods (demo)',
+      place: 'Werfkeet in Mechelen (demo)',
+      theft: 'Twee boormachines weg uit de werfkeet. Het slot was geforceerd.',
+      transportLine: 'UN 1950, spuitbussen, klasse 2.1 (demo)',
+    },
+    products: {
+      foam: 'PU-schuim Voorbeeld (demo)',
+      primer: 'Primer Voorbeeld (demo)',
+      supplier: 'Bouwstoffen Voorbeeld (demo)',
+    },
+    waste: {
+      rubble: 'Afgekapte bezetting en baksteen (demo)',
+      timber: 'Bekistingshout (demo)',
+      collector: 'Containers Voorbeeld (demo)',
+      address: 'Voorbeeldstraat 1, 0000 Voorbeeld',
+      destination: 'Sorteercentrum Voorbeeld (demo)',
+      paperPlace: 'Map werf Mechelen (demo)',
+    },
     accidents: {
       place: 'Werf Mechelen, trappenhuis (demo)',
       ladder: {
@@ -654,6 +841,20 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         activity: 'Dozen van een pallet tillen (demo)',
         event: 'Een doos gleed van de stapel (demo)',
       },
+    },
+    condition: {
+      remarks: 'Droog weer, straat vrij (demo)',
+      places: [
+        {
+          place: 'Voorbeeldstraat 14, voorgevel (demo)',
+          remark: 'Haarscheur boven de deur (demo)',
+        },
+        { place: 'Voetpad en boordsteen (demo)', remark: null },
+      ],
+      address: 'Voorbeeldstraat 14, Mechelen (demo)',
+      purpose: 'Stelling voor de zijgevel (demo)',
+      area: 'Strook van 1,5 m langs de gevel (demo)',
+      protection: 'Platen op het gras (demo)',
     },
     withholdingFacades: 'Gevelwerken Voorbeeld (demo)',
     quotation: {
@@ -666,7 +867,19 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       excavator: 'Minigraver met bestuurder (demo)',
       skip: 'Container puin, forfait (demo)',
       extraWall: 'Extra wand betegelen (demo)',
+      extraApproved: 'Meerwerk: nis in de douche (demo)',
+      extraWaiting: 'Meerwerk: elektrische handdoekdroger (demo)',
+      extraPaper: 'Projectmap, tabblad 3 (demo)',
       insurer: 'Verzekeraar Voorbeeld (demo)',
+      planTitle: 'Dakwerken, val van 9 m (demo)',
+      planParts: 'Aanpak en afzonderlijke prijs voor de randbeveiliging',
+      planApproach:
+        'Volgorde van de werken:\nEerst de steiger en de randbeveiliging, dan pas het dak.\n\nToegang tot de werf:\nLeveringen alleen via de noordpoort.',
+      scaffold: 'Gevelsteiger plaatsen en weghalen (demo)',
+      edgeProtection: 'Randbeveiliging dak, per week (demo)',
+      roofing: 'Dakdichting plaatsen (demo)',
+      tenderTitle: 'Refter vernieuwen (demo)',
+      tenderAuthority: 'Scholengroep Voorbeeld (demo)',
     },
     receipts: {
       parking: 'Parkeren bij de werf (demo)',
@@ -774,6 +987,32 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     schoolBuilder: 'Construction Exemple sa (démo, entrepreneur principal)',
     town: 'Commune d’Exemple (démo)',
     preventionService: 'Service externe de prévention Exemple (démo)',
+    companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
+    sickPayOffice: 'Service de péréquation Exemple (démo)',
+    teamTask: 'Remplacé ensemble la gouttière',
+    agencyTeamTask: 'Posé ensemble les cloisons en plâtre',
+    publicEvents: {
+      pipe: 'Une conduite non dessinée passe sous la façade (démo)',
+      pipeEffect: 'L’échafaudage peut être monté trois jours plus tard',
+      order: 'Descente d’eau supplémentaire à l’arrière (démo)',
+      record:
+        'Selon le procès-verbal, un filet de sécurité manquait ; il était en place depuis le matin (démo)',
+      school: 'Le surveillant a demandé sur place une porte de plus vers la cour (démo)',
+    },
+    trainings: {
+      formwork: 'Coffrage en sécurité (démo)',
+      formworkBy: 'Centre de formation Exemple (démo)',
+      proof: 'Dossier formations, onglet 3 (démo)',
+      ladders: 'Travail sur échelles et échafaudages (démo)',
+    },
+    siteLogs: {
+      binder: 'Classeur de chantier, onglet 2 (démo)',
+      place: 'À côté de la grue, près de l’entrée (démo)',
+      product: 'huile hydraulique',
+      measures: 'Grue arrêtée, flexible pincé, absorbant répandu (démo)',
+      pumping: 'Cave de l’annexe (démo)',
+      holder: 'Maître d’ouvrage Exemple (démo)',
+    },
     claimLines: {
       gutter: 'Pose de gouttières en zinc',
       scaffold: 'Montage et démontage de l’échafaudage',
@@ -796,6 +1035,10 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       boxPlace: 'Dans chaque camionnette, derrière le siège du conducteur, et dans la baraque.',
       prevention: 'Service externe (inventé) : prevention@example.invalid',
       workRulesPlace: 'Au bureau et dans la baraque de chantier.',
+    },
+    comingSite: {
+      label: 'Grange Wavre (démo)',
+      address: 'Rue de l’Exemple 7, 1300 Wavre',
     },
     abroad: {
       site: 'Chantier Breda (démo, Pays-Bas)',
@@ -860,6 +1103,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       source: 'Règle inventée pour la démo, pas la règle d’une ville',
       kept: 'Pass journalier demandé pour la livraison (démo).',
       passReference: 'DP-0001 (démo, inventé)',
+      derogationReference: 'LEZ-0001 (démo, inventé)',
     },
     tripTypo: 'Relevé de fin tapé avec un chiffre de trop.',
     payrollFormat: 'Fichier de paie exemple (démo)',
@@ -892,6 +1136,55 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       forklift: 'Chariot élévateur du dépôt (démo)',
       inspector: 'Contrôles Exemple (démo)',
     },
+    maintenance: {
+      boiler: 'Chaudière gaz, chaufferie (démo)',
+      boilerParts: 'Électrode d’allumage, joint du brûleur (démo)',
+      heatPump: 'Pompe à chaleur, toit (démo)',
+      job: 'Contrôler la pompe à chaleur du toit (démo)',
+      product: 'Panneau isolant Exemple 100 (démo)',
+    },
+    afterHandover: {
+      reservation: 'Joints de la façade arrière à terminer (démo)',
+      phase: 'Phase 2 : jardin et allée (démo)',
+      buyer: 'Acquéreur de la maison (démo)',
+      customer: 'Client Exemple (démo)',
+      leak: 'Infiltration au châssis de toit après de fortes pluies (démo)',
+      nextStep: 'Faire venir le couvreur',
+      contract: 'Entretien annuel de la chaudière gaz (démo)',
+    },
+    shortcoming: {
+      agreed: 'Toiture terminée pour la fin de la semaine passée (démo)',
+      missing: 'La rive de toit n’est pas finie et personne n’est revenu (démo)',
+    },
+    office: {
+      policy: 'Police matériel de chantier (demo)',
+      insurer: 'Exemple Assurances (demo)',
+      lease: 'Bail du hangar (demo)',
+      lessor: 'Exemple Immobilier (demo)',
+      binder: 'Classeur vert au bureau',
+      task: 'Préparer les comptes annuels',
+      digger: 'Mini-pelle (demo)',
+      hirer: 'Exemple Location (demo)',
+      drill: 'Carotteuse (demo)',
+      harness: 'Harnais antichute (demo)',
+      key: 'Clé du hangar (demo)',
+      place: 'Baraque de chantier à Malines (demo)',
+      theft: 'Deux foreuses disparues de la baraque. La serrure était forcée.',
+      transportLine: 'UN 1950, aérosols, classe 2.1 (demo)',
+    },
+    products: {
+      foam: 'Mousse PU Exemple (démo)',
+      primer: 'Primaire Exemple (démo)',
+      supplier: 'Matériaux Exemple (démo)',
+    },
+    waste: {
+      rubble: 'Enduit et briques démolis (démo)',
+      timber: 'Bois de coffrage (démo)',
+      collector: 'Conteneurs Exemple (démo)',
+      address: 'Rue de l’Exemple 1, 0000 Exemple',
+      destination: 'Centre de tri Exemple (démo)',
+      paperPlace: 'Classeur chantier de Malines (démo)',
+    },
     accidents: {
       place: 'Chantier de Malines, cage d’escalier (démo)',
       ladder: {
@@ -902,6 +1195,20 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
         activity: 'Décharger des boîtes d’une palette (démo)',
         event: 'Une boîte a glissé de la pile (démo)',
       },
+    },
+    condition: {
+      remarks: 'Temps sec, rue dégagée (démo)',
+      places: [
+        {
+          place: 'Rue de l’Exemple 14, façade avant (démo)',
+          remark: 'Microfissure au-dessus de la porte (démo)',
+        },
+        { place: 'Trottoir et bordure (démo)', remark: null },
+      ],
+      address: 'Rue de l’Exemple 14, Malines (démo)',
+      purpose: 'Échafaudage pour la façade latérale (démo)',
+      area: 'Bande de 1,5 m le long de la façade (démo)',
+      protection: 'Plaques sur la pelouse (démo)',
     },
     withholdingFacades: 'Façades Exemple (démo)',
     quotation: {
@@ -914,7 +1221,19 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
       excavator: 'Mini-pelle avec conducteur (démo)',
       skip: 'Conteneur gravats, forfait (démo)',
       extraWall: 'Carreler un mur supplémentaire (démo)',
+      extraApproved: 'Supplément : niche dans la douche (démo)',
+      extraWaiting: 'Supplément : sèche-serviettes électrique (démo)',
+      extraPaper: 'Classeur du projet, onglet 3 (démo)',
       insurer: 'Assureur Exemple (démo)',
+      planTitle: 'Travaux de toiture, chute de 9 m (démo)',
+      planParts: 'Approche et prix séparé pour les garde-corps',
+      planApproach:
+        'Ordre des travaux :\nD’abord l’échafaudage et les garde-corps, ensuite la toiture.\n\nAccès au chantier :\nLivraisons uniquement par la porte nord.',
+      scaffold: 'Montage et démontage de l’échafaudage (démo)',
+      edgeProtection: 'Garde-corps de toiture, par semaine (démo)',
+      roofing: 'Pose de l’étanchéité (démo)',
+      tenderTitle: 'Rénovation du réfectoire (démo)',
+      tenderAuthority: 'Groupe scolaire Exemple (démo)',
     },
     receipts: {
       parking: 'Parking près du chantier (démo)',
@@ -1057,6 +1376,74 @@ export const GROUND_WORKS: Record<
   },
 };
 
+/** The asbestos check (BC48, ADR 0096): a roof order nobody answered, and a kitchen with a find. */
+export const ASBESTOS: Record<
+  DemoLanguage,
+  {
+    readonly openTitle: string;
+    /** Own removal work, weeks ahead (ADR 0198). */
+    readonly removalTitle: string;
+    readonly title: string;
+    readonly description: string;
+    readonly note: string;
+    readonly toldWhom: string;
+    readonly reference: string;
+  }
+> = {
+  nl: {
+    openTitle: 'Dakbedekking van het bijgebouw vernieuwen',
+    removalTitle: 'Asbestcement golfplaten van de berging wegnemen',
+    title: 'Oude keuken en ketelkast uitbreken',
+    description: 'Kasten, tegels en de plaat achter de ketel. Bouwjaar van de woning: 1968.',
+    note: 'Grijze plaat achter de ketel, aan één hoek gebroken. Werk in de keuken stilgelegd.',
+    toldWhom: 'Voorbeeld Wonen (demo), beheerder',
+    reference: 'DEMO-LAB-0001',
+  },
+  fr: {
+    openTitle: 'Renouveler la couverture de l’annexe',
+    removalTitle: 'Enlever les plaques ondulées en amiante-ciment de la remise',
+    title: 'Démonter l’ancienne cuisine et le placard de la chaudière',
+    description: 'Armoires, carrelage et la plaque derrière la chaudière. Maison de 1968.',
+    note: 'Plaque grise derrière la chaudière, cassée à un coin. Travail arrêté dans la cuisine.',
+    toldWhom: 'Logement Exemple (démo), gérant',
+    reference: 'DEMO-LAB-0001',
+  },
+};
+
+/** BC61, ADR 0121: welding tomorrow at the Namur offices, which stay in use. Invented. */
+export const FIRE_WORK: Record<
+  DemoLanguage,
+  { readonly title: string; readonly risks: string; readonly measures: string }
+> = {
+  nl: {
+    title: 'Leuning lassen in de trapzaal',
+    risks: 'Vonken en rook in de trapzaal, warme delen tot een uur na het werk.',
+    measures: 'Lasdekens op de treden, twee brandblussers, iemand houdt toezicht.',
+  },
+  fr: {
+    title: 'Souder la rampe dans la cage d’escalier',
+    risks: 'Étincelles et fumée dans la cage d’escalier, pièces chaudes jusqu’à une heure après.',
+    measures: 'Couvertures anti-feu sur les marches, deux extincteurs, une personne surveille.',
+  },
+};
+
+/** Devices placed last month for the installer's lists (BC56, ADR 0122). */
+export const INSTALLED_WORK: Record<
+  DemoLanguage,
+  { readonly solar: string; readonly boiler: string; readonly customer: string }
+> = {
+  nl: {
+    solar: 'Zonnepanelen en batterij plaatsen',
+    boiler: 'Stookolieketel vervangen',
+    customer: 'Voorbeeldklant',
+  },
+  fr: {
+    solar: 'Placer des panneaux solaires et une batterie',
+    boiler: 'Remplacer la chaudière au mazout',
+    customer: 'Client exemple',
+  },
+};
+
 /** The office's note on the read-only snag link it sent the roofer (BC19 second slice). */
 export const SNAG_LINK_LABEL: Record<DemoLanguage, string> = {
   nl: 'Gestuurd naar de dakwerker',
@@ -1115,6 +1502,11 @@ export const INVOICE_TEXT: Record<
     /** The insulated wall of the renovation premium sheet, and an invented brand (BC17). */
     readonly wallInsulation: string;
     readonly insulationBrand: string;
+    /** An invented bankrupt customer and what they still owe (BC77). */
+    readonly bankruptCustomer: string;
+    readonly trustee: string;
+    readonly bankruptWork: string;
+    readonly bankruptMaterial: string;
   }
 > = {
   nl: {
@@ -1129,6 +1521,10 @@ export const INVOICE_TEXT: Record<
     creditNote: 'Vorderingsstaat 2 te hoog ingediend; vervangen door een nieuwe staat.',
     wallInsulation: 'Buitenmuur langs buiten geïsoleerd, minerale wol 14 cm',
     insulationBrand: 'Voorbeeldwol (demo)',
+    bankruptCustomer: 'Voorbeeldwinkel (demo)',
+    trustee: 'Curator Voorbeeld, Rechtsstraat 3, 9999 Voorbeeldstad (demo)',
+    bankruptWork: 'Vloer gelegd, nog geen factuur',
+    bankruptMaterial: 'Stelling, 12 m, staat nog op de werf',
   },
   fr: {
     sellerAddress: 'Rue Exemple 1\n9999 Villexemple (démo)',
@@ -1142,5 +1538,9 @@ export const INVOICE_TEXT: Record<
     creditNote: 'État d’avancement 2 trop élevé ; remplacé par un nouvel état.',
     wallInsulation: 'Mur extérieur isolé par l’extérieur, laine minérale 14 cm',
     insulationBrand: 'Laine Exemple (démo)',
+    bankruptCustomer: 'Magasin Exemple (démo)',
+    trustee: 'Curateur Exemple, rue du Droit 3, 9999 Villexemple (démo)',
+    bankruptWork: 'Sol posé, pas encore facturé',
+    bankruptMaterial: 'Échafaudage, 12 m, encore sur le chantier',
   },
 };

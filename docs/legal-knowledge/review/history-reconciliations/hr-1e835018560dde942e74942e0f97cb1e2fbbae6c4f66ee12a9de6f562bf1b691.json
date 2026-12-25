@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-0104ac668e5aeace4874e1f8a3e136512779c19540f36f98c2430ce393ab05b9",
+        "assessmentSha256": "0104ac668e5aeace4874e1f8a3e136512779c19540f36f98c2430ce393ab05b9",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      },
+      {
+        "assessmentId": "qa-10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+        "assessmentSha256": "10c22a6d2b814aaa742e97685c99e178028270c0b9323bf75270e5cd54f748c6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json"
+      },
+      {
+        "assessmentId": "qa-406c96f36d74320ccd15209a9e194500c7294a785fa9b13fffe1de4c5f31b67b",
+        "assessmentSha256": "406c96f36d74320ccd15209a9e194500c7294a785fa9b13fffe1de4c5f31b67b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "0b3bf8fb65c1784cb401b6da959da6d37f0d1e4a3b8afb29209e52df460e7a41",
+    "propositionId": "lk-c71e8a4b-e8d2-4c71-9a3b-f1e7a9c20002",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:13:47.981Z",
+        "disposition": "REJECT",
+        "itemSha256": "10c6e87d99b746adb3aef8aca6ac22cf65a51c90e9d96c90c1e7f16bd2e304e7",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json",
+        "resultSha256": "59f0ddb9d89e1718e8d2b747cf9c68df2c52f04c11fc1e6128a94b94bf2d430d",
+        "reviewerSession": "chatgpt-lr7-agent16-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "PASS",
+        "itemSha256": "7ea3f82d491e34eee90cfa2100292020b895b326f6bcab949fc876247fd6743c",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "5ed38d5e0573a7acecce3012f65f224755dfce59dbd5d056c7cd5e0efc407624",
+        "reviewerSession": "claude-20261224-rv832b"
+      },
+      {
+        "completedAt": "2026-12-19T09:45:43Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "d94dcc3d35a8e2ffd1310c2c66db1446fcdb4bbce86c6891e8fa8ac7fb1e48bf",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json",
+        "resultSha256": "03aafb280447f77a6275054aa51c0dc5209b9a8a19e0b46ac5af012456c8ad10",
+        "reviewerSession": "gpt-lr7c-residual-20261218-a"
+      }
+    ],
+    "sourceDigests": {
+      "eu-cyber-resilience-act-2024-2847": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  },
+  "packageId": "lp-0dae2a2f32403bde2a4ed996",
+  "fence": 2494,
+  "reviewerSession": "claude-20261224-rc832c",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": [
+    "SCOPE",
+    "TEMPORAL_APPLICABILITY",
+    "EVIDENCE_AVAILABILITY",
+    "MATERIALITY"
+  ],
+  "scope": "Archived Dutch text of Regulation (EU) 2024/2847 (source eu-cyber-resilience-act-2024-2847, VERIFIED): article 42(1) to (3), article 43(4) and (5), the reference to article 39, and article 71. The Belgian notification procedure is not in this source. Not assessed: later amending, delegated or implementing acts that are not archived, facts about any real product or body, and duplicates elsewhere in the register.",
+  "conclusion": "Article 42(3) says that a conformity assessment body that cannot provide an accreditation certificate must give the notifying authority all the documents needed to verify, recognise and regularly monitor its compliance with article 39. The record says the same and names the right actor. The three reviews agree on that. One rejects because the rule concerns specialist bodies and not construction companies. One holds back because the Belgian procedure and later acts were not checked. One accepts because the words match. The warning that this route does not replace the description required by article 42(2) is right according to the text, but the record does not say otherwise. The later steps in article 43 concern the notifying authority and the waiting period, and are separate. The text confirms that the application date, 11 June 2026, is missing. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-254b5921ff106a942503f6bd-INITIAL_REVIEW-chatgpt-lr7-agent16-20261217.json": "It rates the wording correct and separates article 42(3) from the later steps in article 43(4) and (5), as the text does. It rejects only because this is a procedure for specialist bodies. That is a judgement on usefulness and not an objection to what the record says.",
+    "docs/legal-knowledge/review/results/lp-e2462717f467093226f8f762-INITIAL_REVIEW-gpt-lr7c-residual-20261218-a.json": "It finds the fallback rule supported by the text, but leaves correctness unverified because the Belgian procedure and later acts were not established. It rightly notes that the rule does not waive article 42(2) or article 39. The record claims no waiver, so the label reflects how much was checked.",
+    "docs/legal-knowledge/review/results/lp-3140248a6b1bfcfe94ef47c2-INITIAL_REVIEW-claude-20261224-rv832b.json": "It accepts the record as a correct statement of article 42(3). Its only finding is the missing date of 11 June 2026, which article 71(2) confirms. It did not treat the Belgian procedure as necessary, because the record says nothing about it."
+  },
+  "evidence": [
+    {
+      "passageId": "p-22d6d27f7da223a7098e26e8",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": "",
+      "provision": "Article 42(1) to (3): request for notification, with or without an accreditation certificate",
+      "passageSha256": "91e4600198910b3131d39f017fa3f9144a571c1be8a1cb04c50538ccd174b973"
+    },
+    {
+      "passageId": "p-a36abb8c0ace6dfea98a2293",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": "",
+      "provision": "Article 43(4) and (5): later steps when there is no accreditation certificate",
+      "passageSha256": "9e21559718108c889ad50dfb80516c03f91be6b8c214b2d0417efabbd1da61de"
+    },
+    {
+      "passageId": "p-90b34054b794b3e4673b4c87",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "versionId": "",
+      "provision": "Article 71(2), last part: chapter IV (articles 35 to 51) applies from 11 June 2026",
+      "passageSha256": "48b2b2cefee62084f10e37420b7ccab2257454b9f05c0b6bdab43a168c118b2f"
+    }
+  ],
+  "blockers": []
+}

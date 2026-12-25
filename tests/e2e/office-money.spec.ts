@@ -1,0 +1,165 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from './fixtures';
+import { collectProblems, expectNoAxeViolations, signInAs } from './support';
+
+// BC66, BC69, BC70 and BC77 (ADRs 0133 to 0136). Every company, number and amount is invented.
+const today = new Date().toISOString().slice(0, 10);
+const day = (shift: number): string =>
+  new Date(Date.parse(today) + shift * 86_400_000).toISOString().slice(0, 10);
+
+test('an administrator keeps a file for a claim, as a company choice', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/invoices/bankruptcies');
+  await expect(page.getByText('This company keeps no files about bankruptcies')).toBeVisible();
+  await page.goto('/invoices/payments');
+  await expect(page.getByText('This company does not follow customers’ payments')).toBeVisible();
+
+  await page.goto('/settings/choices');
+  const cards = ['Payments by customers', 'Files for a bankruptcy'].map((name) =>
+    page.getByRole('region', { name }),
+  );
+  for (const card of cards) await card.getByLabel(/^Yes:/).check();
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  for (const card of cards) await expect(card.locator('[data-changed]')).toContainText('Alex');
+
+  await page.goto('/invoices/payments');
+  await expect(page.getByRole('heading', { name: 'Paid and late invoices' })).toBeVisible();
+  await expectNoAxeViolations(page);
+  await page.getByRole('link', { name: 'Payments from a bank file' }).click();
+  await page.getByLabel('Statement file of your bank').setInputFiles({
+    name: 'statement.xml',
+    mimeType: 'application/xml',
+    buffer: Buffer.from(
+      `<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08"><BkToCstmrStmt><Stmt>
+        <Id>SYNTH-1</Id><Ntry><Amt Ccy="EUR">12.50</Amt><CdtDbtInd>CRDT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts><BookgDt><Dt>${today}</Dt></BookgDt><NtryDtls><TxDtls>
+        <RltdPties><Dbtr><Pty><Nm>Customer Example</Nm></Pty></Dbtr></RltdPties>
+        <RmtInf><Ustrd>Floor (demo)</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
+      </Stmt></BkToCstmrStmt></Document>`,
+    ),
+  });
+  await expect(page.locator('[data-payment]')).toContainText('€12.50 · Customer Example');
+  await expectNoAxeViolations(page);
+  // A CSV export, whose columns the office confirms (BC66, ADR 0178).
+  await page.getByLabel('Statement file of your bank').setInputFiles({
+    name: 'export.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(
+      `Boekingsdatum;Bedrag;Naam tegenpartij;Mededeling\n${today};7,25;Customer Example;Floor (demo)`,
+    ),
+  });
+  const columns = page.getByRole('region', { name: 'Which column is what?' });
+  await expect(columns).toContainText('€7.25 · Customer Example · Floor (demo)');
+  await expectNoAxeViolations(page);
+  await columns.getByRole('button', { name: 'The columns are right' }).click();
+  await expect(page.locator('[data-payment]')).toContainText('€7.25 · Customer Example');
+
+  await page.goto('/invoices/bankruptcies');
+  const name = `Shop ${String(Date.now())} (demo)`;
+  await page.getByLabel('Name', { exact: true }).fill(name);
+  await page.getByLabel('Day of the judgment').fill(day(-12));
+  await page.getByLabel('Claim to enter by').fill(day(18));
+  await page.getByRole('button', { name: 'Add a line' }).click();
+  const line = page.getByRole('group', { name: 'Line 1' });
+  await line.getByLabel('Description').fill('Floor laid (demo)');
+  await line.getByLabel('Amount in euro').fill('1840');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  const file = page.locator('[data-file]').filter({ hasText: name });
+  await expect(file).toContainText('Enter the claim by');
+  await file.getByRole('button', { name: /^List for the claim/ }).click();
+  await expect(file.getByRole('article')).toContainText('Floor laid (demo), €1,840.00');
+  await expectNoAxeViolations(page);
+
+  // The Overview gives the day, not the name.
+  await page.goto('/');
+  const reminder = page.locator('[data-office-reminder]');
+  await expect(reminder).toContainText('Bankruptcy: enter your claim by');
+  await expect(reminder).not.toContainText(name);
+
+  await page.goto('/invoices/bankruptcies');
+  page.on('dialog', (dialog) => void dialog.accept());
+  await file.getByRole('button', { name: /^Remove/ }).click();
+  await expect(file).toHaveCount(0);
+  await page.goto('/settings/choices');
+  for (const card of cards) await card.getByLabel(/^No:/).check();
+  await page.getByRole('button', { name: 'Save the choices' }).click();
+  for (const card of cards) await expect(card.getByLabel(/^No:/)).toBeChecked();
+  expect(problems).toEqual([]);
+});
+
+test('an administrator sees what to pay a supplier and records what was paid', async ({ page }) => {
+  const problems = collectProblems(page);
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/withholding-checks/supplier-invoices');
+  const number = `SYNTH-${String(Date.now())}`;
+  await page.getByLabel('Supplier', { exact: true }).fill('Timber Example (demo)');
+  await page.locator('#supplier-invoice-companyNumber').fill('0102.030.439');
+  await page.locator('#supplier-invoice-number').fill(number);
+  await page.locator('#supplier-invoice-issuedOn').fill(day(-30));
+  await page.locator('#supplier-invoice-dueOn').fill(day(-1));
+  await page.locator('#supplier-invoice-net').fill('100');
+  await page.locator('#supplier-invoice-vat').fill('21');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.locator(`[data-invoice="${number}"]`)).toBeVisible();
+
+  await page.getByRole('link', { name: 'Supplier invoices to pay' }).click();
+  // The account number is an example from public documentation; it reaches only the download.
+  await page.getByRole('link', { name: 'Payment file for the bank' }).click();
+  await page.getByLabel('Name of your account').fill('Builders Example');
+  await page.getByLabel('Your account number (IBAN)').fill('BE68 5390 0754 7034');
+  const payable = page.locator(`[data-invoice="${number}"]`);
+  await payable.getByRole('checkbox').check();
+  await payable.getByLabel('Account number of the supplier (IBAN)').fill('BE68539007547034');
+  await expectNoAxeViolations(page);
+  const remembered = page.waitForRequest(
+    (request) => request.method() === 'POST' && request.url().endsWith('/supplier-payment-files'),
+  );
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Make the file' }).click();
+  expect((await remembered).postData()).not.toContain('BE68');
+  expect(await readFile(await (await download).path(), 'utf8')).toContain(
+    '<InstdAmt Ccy="EUR">121.00</InstdAmt>',
+  );
+  await expect(payable.locator('[data-filed]')).toContainText('€121.00');
+  await page.getByRole('link', { name: 'Supplier invoices to pay' }).click();
+  const row = (group: string) => page.locator(`[data-group="${group}"] [data-invoice="${number}"]`);
+  await expect(row('overdue')).toContainText('€121.00 open');
+  await row('overdue')
+    .getByRole('button', { name: `${number} was paid` })
+    .click();
+  await page.getByLabel('Paid with').selectOption({ label: 'A payment that is not in Flie' });
+  await page.getByLabel('Amount for this invoice, in euro').fill('100');
+  await expectNoAxeViolations(page);
+  await page.getByRole('button', { name: 'Link', exact: true }).click();
+  await expect(row('overdue')).toContainText('€21.00 open');
+  await row('overdue')
+    .getByRole('button', { name: `${number} was paid` })
+    .click();
+  await page.getByRole('button', { name: 'Link', exact: true }).click();
+  await expect(row('settled')).toContainText('€21.00 paid on');
+  expect(problems).toEqual([]);
+});
+
+test('quotations without an answer opens for an administrator only', async ({ page }) => {
+  await signInAs(page, /Alex Admin/);
+  await page.goto('/quotations');
+  await page.getByRole('link', { name: 'Quotations without an answer' }).click();
+  await expect(page.getByRole('heading', { name: 'Quotations without an answer' })).toBeVisible();
+  await expectNoAxeViolations(page);
+});
+
+test('a supervisor opens none of the pages about money', async ({ page }) => {
+  await signInAs(page, /Sam Supervisor/);
+  for (const [path, heading] of [
+    ['/invoices/payments', 'Paid and late invoices'],
+    ['/invoices/bankruptcies', 'Bankruptcy of a customer or subcontractor'],
+    ['/quotations/follow-up', 'Quotations without an answer'],
+    ['/withholding-checks/supplier-invoices/to-pay', 'Supplier invoices to pay'],
+    ['/withholding-checks/supplier-invoices/payment-file', 'Payment file for the bank'],
+    ['/invoices/bank-file', 'Payments from a bank file'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: heading })).toHaveCount(0);
+  }
+});

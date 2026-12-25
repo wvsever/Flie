@@ -443,12 +443,18 @@ def preparation_status(raw, rid, request_sha):
     return "RECEIPT_BINDING_MISMATCH"
 
 
+PUBLISHABLE_DIGEST_STATES = frozenset({"MATCH", "PARTIAL"})
+
+
 def input_digest_diagnostic(result, main_read, digest_fn):
-    """Match the same input proposition digest check as publish.prepare, not its full validation."""
+    """Match the same input proposition digest check as publish.prepare, not its full validation.
+
+    PARTIAL: some records or dependencies changed, but an ordinary review still holds current items, so
+    publish.prepare accepts it when it carries no quality assessments."""
     items = result.get("items") if isinstance(result, dict) else None
     if not isinstance(items, list) or not items:
         return {"state": "UNVERIFIED", "changed": [], "missing": []}
-    changed, missing, seen = [], [], set()
+    changed, missing, seen, digests = [], [], set(), {}
     for item in items:
         if not isinstance(item, dict):
             return {"state": "UNVERIFIED", "changed": [], "missing": []}
@@ -468,10 +474,43 @@ def input_digest_diagnostic(result, main_read, digest_fn):
         except (ValueError, TypeError, KeyError, AttributeError):
             missing.append(pid)
             continue
+        digests[pid] = actual
         if actual != expected:
             changed.append(pid)
-    return {"state": "CHANGED" if changed else "UNVERIFIED" if missing else "MATCH",
-            "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen)}
+    outdated = [] if missing else changed_dependencies(result, main_read, digest_fn)
+    partial = ((changed or outdated) and not missing and result.get("phase") in remote.REVIEW_PHASES
+               and result.get("reviewPurpose") != "ADVERSARIAL"
+               and remote.protocol.current_items(result, {**{target: digest for target, digest in bound_dependencies(result)
+                                                             if target not in outdated}, **digests}))
+    return {"state": ("PARTIAL" if partial else "CHANGED" if changed else "UNVERIFIED" if missing
+                      else "DEPENDENCY_CHANGED" if outdated else "MATCH"),
+            "changed": sorted(changed), "missing": sorted(missing), "checked": len(seen),
+            **({"changedDependencies": outdated} if outdated else {})}
+
+
+def bound_dependencies(result):
+    """Dependency digests a review asserts, as publish.prepare enforces them (protocol 1.0.0 bound none)."""
+    if (not isinstance(result, dict) or result.get("protocolVersion") == "1.0.0"
+            or result.get("phase") == "IMPROVEMENT" or not isinstance(result.get("items"), list)):
+        return []
+    return sorted({(target, digest) for item in result["items"] if isinstance(item, dict)
+                   and isinstance(item.get("dependencyDigests"), dict)
+                   for target, digest in item["dependencyDigests"].items()
+                   if re.fullmatch(r"lk-[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}", target)
+                   and isinstance(digest, str)})
+
+
+def changed_dependencies(result, main_read, digest_fn):
+    """Dependencies that changed or disappeared on main after the review: publish.prepare refuses the whole batch."""
+    outdated = set()
+    for target, expected in bound_dependencies(result):
+        current = json_object(main_read(f"{remote.queue.PROP_DIR}/{target}.json"))
+        try:
+            if current is None or digest_fn(current) != expected:
+                outdated.add(target)
+        except (ValueError, TypeError, KeyError, AttributeError):
+            outdated.add(target)
+    return sorted(outdated)
 
 
 def review_only_inventory(receipt, payloads, result_raw):
@@ -528,8 +567,9 @@ def staged_recovery_triage(row):
     if not paths or any(v != "ABSENT" for v in paths.values()):
         blockers.append("MAIN_PATH_RECONCILIATION_REQUIRED")
     digest = row.get("inputDigestCheck", {}).get("state")
-    if digest != "MATCH":
-        blockers.append("INPUT_DIGEST_CHANGED" if digest == "CHANGED" else "INPUT_DIGEST_UNVERIFIED")
+    if digest not in PUBLISHABLE_DIGEST_STATES:
+        blockers.append({"CHANGED": "INPUT_DIGEST_CHANGED", "DEPENDENCY_CHANGED": "REVIEW_DEPENDENCY_CHANGED"}.get(
+            digest, "INPUT_DIGEST_UNVERIFIED"))
     return {"state": "REQUIRES_RECONCILIATION" if blockers else "CANDIDATE_FOR_PREPARE_CHECKS",
             "blockers": sorted(set(blockers))}
 
@@ -658,6 +698,8 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         row["reviewOnlyInventory"] = review_only_inventory(receipt, payloads, bound[prefix + "result.json"])
         row["inputDigestCheck"] = input_digest_diagnostic(
             json_object(bound[prefix + "result.json"]), main_read, remote.queue.review_module().proposition_digest)
+        if row["inputDigestCheck"]["state"] == "PARTIAL" and len(targets) > 1:
+            row["inputDigestCheck"]["state"] = "CHANGED"  # with quality assessments a review stays all or nothing
     # Advisory aggregation only: preserve the entire accepted review package. A later claim on the same
     # package (such as the independent second review) defers it while that lease is live, so it is not
     # published under an ongoing blind review; a finished one does not undo this accepted submission.
@@ -667,7 +709,7 @@ def staged_diagnostic(store, rid, ledger, request_read, main_read, preparations,
         if (reviewed and reviewed.get("phase") in remote.REVIEW_PHASES
                 and row.get("reviewOnlyInventory") == "REVIEW_ONLY"
                 and not result.get("corrections") and reviewed.get("blocked") == []
-                and row["inputDigestCheck"]["state"] == "MATCH"):
+                and row["inputDigestCheck"]["state"] in PUBLISHABLE_DIGEST_STATES):
             members = sorted(item["propositionId"] for item in reviewed["items"])
             if sorted(reviewed.get("assigned", [])) == members:
                 try:
@@ -770,6 +812,7 @@ def staged_report(store, repo, remote_name, main_commit, ids):
     for rid in ids:
         result = json_object(store.read(f"submissions/{rid}/result.json"))
         items = result.get("items") if result else None
+        proposition_paths.update(f"{remote.queue.PROP_DIR}/{target}.json" for target, _ in bound_dependencies(result))
         if isinstance(items, list):
             for item in items:
                 pid = item.get("propositionId") if isinstance(item, dict) else None
@@ -809,8 +852,18 @@ def staged_report(store, repo, remote_name, main_commit, ids):
 
 BULK_SESSION = "flie-bulk-publication"
 BULK_MAX_FILES = 280
-BULK_SPLIT_ERRORS = {"PUBLICATION_CHECKS_FAILED", "DIGEST_CHANGED",
+BULK_SPLIT_ERRORS = {"PUBLICATION_CHECKS_FAILED", "DIGEST_CHANGED", "PUBLICATION_EVIDENCE_BINDING_INVALID",
                      "DUPLICATE_SUBMISSION", "RESULT_SUBMISSION_NOT_BOUND"}
+
+
+# A bulk preparation refused because a session explicitly published some of its submissions meanwhile stored
+# nothing for the others: they were never published and become ordinary candidates again. Bounded per submission,
+# so a race that keeps recurring for an unexplained reason ends in quarantine rather than an endless retry.
+BULK_RACE_ERRORS = {"ALREADY_STORED", "ALREADY_PUBLISHED"}
+BULK_RACE_RETRY_LIMIT = 3
+# One run admits at most this many batches; publish.prepare answers each in about 60-90 s.
+BULK_MAX_BATCHES_PER_RUN = 4
+BULK_ADMITTED_TRIGGERS = frozenset({"TARGET_REACHED", "SUBMISSION_LIMIT", "AGE_LIMIT", "SPLIT_RETRY"})
 
 
 BULK_DEFAULT_TARGET = 100
@@ -850,11 +903,16 @@ def bulk_publication_settings(env=None):
 
 
 def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
-                            maximum=BULK_DEFAULT_MAXIMUM, max_age_seconds=BULK_DEFAULT_MAX_AGE_SECONDS):
+                            maximum=BULK_DEFAULT_MAXIMUM, max_age_seconds=BULK_DEFAULT_MAX_AGE_SECONDS,
+                            exclude=(), reserved=None):
     """Plan authenticated ordinary reviews, never transfer claims.
 
     Only deterministic automatic refusals can be retried in strictly smaller
     groups. Unanswered, successful, manual or ambiguous attempts are excluded.
+    A bulk refusal that only lost a publication race is no attempt at all for
+    the submissions it did not publish. ``exclude`` names submissions already
+    planned in this run; ``reserved`` is their (propositions, paths) union, so
+    a later batch obeys the same overlap rule as a member of the earlier one.
     """
     plan = {"advisoryOnly": True, "targetPropositions": target,
             "maximumPropositions": maximum, "maxAgeSeconds": max_age_seconds,
@@ -866,9 +924,10 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
         plan["trigger"] = "INVENTORY_INCOMPLETE"
         return plan
     candidates, retries = [], {}
+    exclude = set(exclude)
     for row in staged["rows"]:
         rid = row["submissionRequestId"]
-        if not row.get("reviewPropositionIds") or not row.get("acceptedAt"):
+        if rid in exclude or not row.get("reviewPropositionIds") or not row.get("acceptedAt"):
             continue
         files = row.get("reviewFileCount")
         if type(files) is not int or not 1 <= files <= BULK_MAX_FILES:
@@ -880,6 +939,16 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
             candidates.append(candidate)
         elif row.get("state") == "PREPARE_NON_OK_RECORDED":
             attempts = row.get("preparations", [])
+            races = [p for p in attempts if p.get("sessionId") == BULK_SESSION and p.get("status") == "CONFLICT"
+                     and p.get("errors") and set(p["errors"]) <= BULK_RACE_ERRORS]
+            if races:
+                if len(races) >= BULK_RACE_RETRY_LIMIT:
+                    plan["quarantinedSubmissions"].append(rid)
+                    continue
+                attempts = [p for p in attempts if p not in races]
+                if not attempts:
+                    candidates.append(candidate)
+                    continue
             if (not attempts or any(p.get("sessionId") != BULK_SESSION
                     or p.get("status") not in {"FAILED", "STALE", "CONFLICT"}
                     or not p.get("errors") or not set(p["errors"]) <= BULK_SPLIT_ERRORS
@@ -896,8 +965,10 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
         # (or are unknown), and the record budget counts every submission's propositions.
         picked, overlaps, deferred = [], [], []
         members, files, records, paths = set(), 0, 0, set()
+        held_members, held_paths = reserved or (set(), set())
         for accepted_at, rid, ids, count, targets in sorted(group, key=lambda c: (c[0], c[1])):
-            if members & ids and (not targets or paths & targets):
+            if ((members & ids and (not targets or paths & targets))
+                    or (held_members & ids and (not targets or held_paths & targets))):
                 overlaps.append(rid)
                 continue
             if (len(members | ids) > maximum or len(picked) >= limit or files + count > BULK_MAX_FILES
@@ -919,7 +990,9 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
         trigger = "SUBMISSION_LIMIT"
     elif picked and age >= max_age_seconds:
         trigger = "AGE_LIMIT"
-    elif retries:
+    # Oldest first across both groups: a steady flow of new reviews must not keep retries waiting. Retries stay
+    # bounded, because every refusal at least halves the batch and a refused single review is quarantined.
+    if retries and (trigger == "WAIT" or min(c[0] for group in retries.values() for c in group) < picked[0][0]):
         limit, parent = min(retries, key=lambda k: (min(c[0] for c in retries[k]), k))
         picked, members, files, overlaps, deferred = select(retries[(limit, parent)], limit)
         age = int((now - picked[0][0]).total_seconds()) if picked else None
@@ -929,8 +1002,37 @@ def review_publication_plan(staged, now, target=BULK_DEFAULT_TARGET,
     plan.update(submissionRequestIds=[rid for _, rid in picked],
                 propositionCount=len(members), fileCount=files,
                 oldestAgeSeconds=age, trigger=trigger, overlappingSubmissions=overlaps)
-    plan["deferredSubmissions"].extend(deferred)
+    # Name what the other group still holds too: a follow-up run starts only while something is deferred.
+    settled = set(plan["submissionRequestIds"]) | set(overlaps) | set(deferred)
+    waiting = [c for group in [candidates, *retries.values()] for c in group if c[1] not in settled]
+    plan["deferredSubmissions"].extend(deferred + [c[1] for c in sorted(waiting, key=lambda c: (c[0], c[1]))])
     return plan
+
+
+def review_publication_plans(staged, now, target=BULK_DEFAULT_TARGET, maximum=BULK_DEFAULT_MAXIMUM,
+                             max_age_seconds=BULK_DEFAULT_MAX_AGE_SECONDS, batches=BULK_MAX_BATCHES_PER_RUN):
+    """Plan up to ``batches`` disjoint batches from one staged snapshot.
+
+    Returns (admitted plans, residual plan). The first plan is exactly
+    review_publication_plan's. Each further batch is planned from the same rows
+    without the submissions already picked, under every rule of a single plan,
+    and is admitted only when it triggers by itself: small leftovers still wait
+    for the age rule. The residual plan names what the run leaves waiting.
+    """
+    plans, picked, members, paths = [], set(), set(), set()
+    rows = {row["submissionRequestId"]: row for row in staged.get("rows", [])}
+    while True:
+        plan = review_publication_plan(staged, now, target, maximum, max_age_seconds,
+                                       exclude=picked, reserved=(members, paths) if plans else None)
+        if (len(plans) >= batches or plan["trigger"] not in BULK_ADMITTED_TRIGGERS
+                or not plan["submissionRequestIds"]):
+            return plans, plan
+        plans.append(plan)
+        for rid in plan["submissionRequestIds"]:
+            picked.add(rid)
+            members.update(rows[rid]["reviewPropositionIds"])
+            targets = rows[rid].get("reviewTargetPaths")
+            paths.update(targets or ())
 
 
 def exact_tree_entries(store, commit, paths):

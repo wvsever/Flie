@@ -1,0 +1,939 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-775c02213bfeaac1a8eb1c3c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4e610ab0d730311df95b43b4a14a86bf54081146",
+  "startedAt": "2026-12-24T04:03:08Z",
+  "completedAt": "2026-12-24T04:09:05Z",
+  "assigned": [
+    "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "lk-478cb13e-325a-4d0c-8934-898d5b272530",
+    "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+    "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+    "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+    "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+    "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+    "lk-fd571624-b450-4939-9b82-6c8aed44d77b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+      "inputSha256": "29b916457bb32b6b5c8e49331d67abc9144b7d7f25c55aa7ab14802a9648e8a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "applicationFrom 2014-02-05 rests on the Justel note for arts. 2.3.51 to 2.3.61 only. Art. 13ter is inserted by art. 4.1.1, which art. 4.4.1 does not leave to a Government date (the Justel header shows entry into force of the ordinance on 31 May 2013); the 2014 date follows from 13ter, § 1 (permits running when arts. 2.3.53-2.3.54 entered into force), from the charge of art. 2.3.55 and from art. 4.3.1, § 3, not from a note on art. 4.1.1 itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e19"],
+          "proposedCorrection": "Say in the applicationFrom note that the date is derived from the entry into force of arts. 2.3.53 to 2.3.55 and art. 4.3.1, § 3, and that no separate commencement of art. 4.1.1 was found.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "Art. 4.1.1, § 7, b) also inserts in art. 37 of the 1997 ordinance a third paragraph requiring the impact report to be drawn up by a recognised person where the derogation concerns more than ten additional spaces; the record names only arts. 48, § 1, and 62, § 3, 4°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Mention the inserted art. 37, third paragraph, in the condition or the limitations, or say that the assessment duties of arts. 26, 37 and 48 belong in a separate record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5369be22c8aada4a914f7689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9624af50e97b094757a5d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-440a7abdd1dc5ac721240cee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c25bc039f1a61bd5adcbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5312be34b6f182cdafe1106a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2064ac05f420f5837e3ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec4ac65c5f1e8d077a3f5cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97c4c86e8bb8712b1f6f278e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0d15aa179e2104c5b1ce900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6b368c2336eddcb6e1385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-265199e5891336f119908fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d34d72a15d66319d23b62ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated ordinance of 5 June 1997 on environmental permits (not archived; current wording of inserted art. 13ter and arts. 48 and 62 not verifiable)",
+        "Justel consolidation of CoBrACE after 28 March 2025 (archived text updated to 28 March 2025 only)"
+      ],
+      "attestation": {
+        "propositionSha256": "29b916457bb32b6b5c8e49331d67abc9144b7d7f25c55aa7ab14802a9648e8a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as holder of a Brussels environmental permit for a non-residential car park with excess spaces (for example its own office car park); spaces exclusively for craft, industry, logistics or storage are outside the chapter.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "inputSha256": "a0db3f19b039a1e822655e13eb9ea227992c93f80cbd8be8db1200f2b2672221",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2fb4899c868f6f723f0ec967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cd1869105c230f328b28dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d3a898991e3b8db5afc8d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b67d9dca12ccd6c16614325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8449faa37da8f4b1bfd87fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d09216cc22d4464ae87c9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce68fe99c0db777e5041c3d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20"
+      },
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the organisation of the Brussels electricity market (not archived; definitions and any protective rules unread)",
+        "Belgian Official Gazette of 18 March 2024 text of the technical regulation (archived PDF has no usable text layer; binding text not machine-readable, coordinated Brugel/Sibelga versions read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "a0db3f19b039a1e822655e13eb9ea227992c93f80cbd8be8db1200f2b2672221",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is a Brussels distribution network user (site or building connection) is the addressee whose access may be suspended and who must be given reasons.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+      "inputSha256": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The condition lists the own steps of arts. 1.39, 1.46 and 3.92 named in ground 3° but leaves out art. 3.90, whose § 3 requires a formal notice by registered letter and whose § 4 allows the connection to be put out of service if the adaptations are not made.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Add art. 3.90, §§ 3-4 (formal notice by registered letter; putting out of service) to the condition on the steps of the articles named under 3°.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8688991247104a5562272cc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fa28c2cdbeb5b1f24cb8afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8714923eeb7fe3e8235e738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2743edb3471169a60331f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ae60a0b577b62eb0310830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27f851ca13b2bdae66479ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d09216cc22d4464ae87c9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fb4899c868f6f723f0ec967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a5049eb63f4a698abb91316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6d3a898991e3b8db5afc8d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faf5f53dff6dd0ba5e301f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72a017c01c58216be9f5afbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcaa4577edc5c3bf433edcbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34926ce843b294d153fbda8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424354d5b2bd8d950f06556c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef4180ec4835a6fe37abc4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e02537664d4a4463e12b824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eec482478f0d2d5a9597f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce68fe99c0db777e5041c3d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the organisation of the Brussels electricity market (not archived; definitions and any protective rules unread)",
+        "Belgian Official Gazette of 18 March 2024 text of the technical regulation (archived PDF has no usable text layer; binding text not machine-readable, coordinated Brugel/Sibelga versions read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company connected to the Brussels distribution network (site or building connection) can have its access suspended on these grounds.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-478cb13e-325a-4d0c-8934-898d5b272530",
+      "inputSha256": "6ab1f3106354be0107ae603f813d7e1ed0e9374ee4da8e92649fc36f8e824f39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation lists the procedural arts. 2.3.57, 2.3.58, 2.3.60 and 2.3.61 but not art. 2.3.62 (inserted by the ordinance of 17 November 2022, in force 1 January 2023), which makes titles 1 to 4 of the Brussels Fiscal Procedure Code apply to the charge except chapters 1 and 7 of title 2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 2.3.62 to the list of procedural provisions not covered.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97c4c86e8bb8712b1f6f278e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f38ddc269d0f31c37a106d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7815f896f8bb96b4612a6ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c25bc039f1a61bd5adcbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5312be34b6f182cdafe1106a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec4ac65c5f1e8d077a3f5cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0adc82dcd5a69454e34f92e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2959f57087e412cacb45f3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae5c5c91d5582b8be0be9b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6b368c2336eddcb6e1385f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidation of CoBrACE after 28 March 2025 (archived text updated to 28 March 2025 only)"
+      ],
+      "attestation": {
+        "propositionSha256": "6ab1f3106354be0107ae603f813d7e1ed0e9374ee4da8e92649fc36f8e824f39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as holder of a Brussels environmental permit that keeps excess non-residential parking spaces, or as a person keeping such spaces unlawfully.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+      "inputSha256": "616dfc11e9b117838488e5f200100d6b3c8555ababf80bdf09e3f13f345cca61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e49169490103edbd451ff00a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0741f46429f672dda1663974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6f6ba9b9b29fb7c3116ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0f3233b674a809c4c41f155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the organisation of the Brussels electricity market (not archived; definitions and any protective rules unread)",
+        "Belgian Official Gazette of 18 March 2024 text of the technical regulation (archived PDF has no usable text layer; binding text not machine-readable, coordinated Brugel/Sibelga versions read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "616dfc11e9b117838488e5f200100d6b3c8555ababf80bdf09e3f13f345cca61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company that builds or orders a new low-voltage connection on private land in Brussels, where the branch length decides the meter and cabinet arrangement.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-6edb38a2-4a41-4257-8752-e3d75a985c11",
+      "inputSha256": "4d7cba0a59025b357c5ed91708e4f42c158b45ede73f82f69d7d93f2f9239155",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e49169490103edbd451ff00a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0741f46429f672dda1663974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6f6ba9b9b29fb7c3116ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e": "616dfc11e9b117838488e5f200100d6b3c8555ababf80bdf09e3f13f345cca61"
+      },
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the organisation of the Brussels electricity market (not archived; definitions and any protective rules unread)",
+        "Belgian Official Gazette of 18 March 2024 text of the technical regulation (archived PDF has no usable text layer; binding text not machine-readable, coordinated Brugel/Sibelga versions read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "4d7cba0a59025b357c5ed91708e4f42c158b45ede73f82f69d7d93f2f9239155",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is the network user of a Brussels connection with a branch over ten metres on private land bears the cabinet placement cost.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-79ef2d3c-b5ac-4f94-b794-1dd29f028f18",
+      "inputSha256": "28addedea4f099d7ad4b96d8e5a2365bf0ad3dfb67b357e87d5a812e5f29c37f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ee74868837fda991d3f1c80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac28e485b553b6978a2f544a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8449faa37da8f4b1bfd87fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f448c48805de03f0e45d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f428d6e384cf5264dbc48680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfe583f39da86aa4e6c7f8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20"
+      },
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the organisation of the Brussels electricity market (not archived; definitions and any protective rules unread)",
+        "Belgian Official Gazette of 18 March 2024 text of the technical regulation (archived PDF has no usable text layer; binding text not machine-readable, coordinated Brugel/Sibelga versions read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "28addedea4f099d7ad4b96d8e5a2365bf0ad3dfb67b357e87d5a812e5f29c37f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is a Brussels network user may bear suspension and restoration costs where the suspension is due to it.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-94d8a8fa-22be-439f-99d1-666411ab366c",
+      "inputSha256": "cf6623e8f74f4973814c1c1fddd7c36c998f2de627f7e1e053491991b103e6dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b3f448c48805de03f0e45d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbf026c99493ccca4e4f592d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ee74868837fda991d3f1c80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f428d6e384cf5264dbc48680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfe583f39da86aa4e6c7f8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88ad5877b60ec0e4e03e1d0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20"
+      },
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the organisation of the Brussels electricity market (not archived; definitions and any protective rules unread)",
+        "Belgian Official Gazette of 18 March 2024 text of the technical regulation (archived PDF has no usable text layer; binding text not machine-readable, coordinated Brugel/Sibelga versions read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "cf6623e8f74f4973814c1c1fddd7c36c998f2de627f7e1e053491991b103e6dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is a Brussels network user and does not give access on the suspension date faces interruption of supply.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+      "inputSha256": "0d65477220583c12f83307bc0c22663062044b8a41c954611faa8f585100dfdb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0f3233b674a809c4c41f155",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e49169490103edbd451ff00a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0741f46429f672dda1663974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6f6ba9b9b29fb7c3116ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e": "616dfc11e9b117838488e5f200100d6b3c8555ababf80bdf09e3f13f345cca61"
+      },
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the organisation of the Brussels electricity market (not archived; definitions and any protective rules unread)",
+        "Belgian Official Gazette of 18 March 2024 text of the technical regulation (archived PDF has no usable text layer; binding text not machine-readable, coordinated Brugel/Sibelga versions read instead)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d65477220583c12f83307bc0c22663062044b8a41c954611faa8f585100dfdb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company preparing a Brussels connection site where a cabinet is placed on private land in consultation with the network user.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    },
+    {
+      "propositionId": "lk-fd571624-b450-4939-9b82-6c8aed44d77b",
+      "inputSha256": "08aa7f6d776c3992cb55814886e4a9b4d90ccbf80b8d13d4b574a37e3ab967d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8449faa37da8f4b1bfd87fb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b67d9dca12ccd6c16614325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fb4899c868f6f723f0ec967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8714923eeb7fe3e8235e738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-711ea36c389ce865cadbaf02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce68fe99c0db777e5041c3d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20"
+      },
+      "unreadSources": [
+        "Ordinance of 19 July 2001 on the organisation of the Brussels electricity market (not archived; definitions and any protective rules unread)",
+        "Belgian Official Gazette of 18 March 2024 text of the technical regulation (archived PDF has no usable text layer; binding text not machine-readable, coordinated Brugel/Sibelga versions read instead)",
+        "Art. 26decies of the Ordinance of 19 July 2001 (conditions for remote putting out of service, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "08aa7f6d776c3992cb55814886e4a9b4d90ccbf80b8d13d4b574a37e3ab967d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is a Brussels network user can have its access point put out of service, possibly remotely, when access is suspended.",
+        "blind": true
+      },
+      "notes": "Verified against the archived binding text read in full for the article concerned (NL and FR), including scope, definitions, linked articles and amendment marks; no other ACTIVE record states the same rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 4e610ab0d730311df95b43b4a14a86bf54081146",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.1
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}

@@ -1,0 +1,190 @@
+/**
+ * The office's plain registers (ADRs 0137 to 0140), for administrators: list, add, change against
+ * the version read, and remove. One set of rules for all of them; what each holds is described in
+ * the domain. A register behind a company choice lists, adds and changes nothing while the choice
+ * is off; a line can still be removed. Nothing here blocks other work.
+ */
+import type { LocalDate } from '../domain/dates';
+import {
+  isRecordId,
+  readRegisterFields,
+  type RegisterFields,
+  type RegisterSpec,
+} from '../domain/office-registers';
+import { hasPermission } from '../domain/roles';
+import { currentChoices, type CompanyChoicesDeps } from './company-choices';
+import type { Actor } from './identity-ports';
+import { fail, ok, type Result } from './result';
+import { today, type SiteDeps } from './sites';
+
+/** A line as stored: its fields beside its id and version. */
+export type RegisterRecord = RegisterFields & {
+  readonly id: string;
+  readonly version: number;
+};
+
+/** `unknown`: a record it names does not exist. `taken`: another line already has its place. */
+export type RegisterRefusal = 'unknown' | 'taken';
+
+export interface OfficeRegisterStore {
+  list(spec: RegisterSpec): Promise<RegisterRecord[]>;
+  get(spec: RegisterSpec, id: string): Promise<RegisterRecord | null>;
+  add(
+    spec: RegisterSpec,
+    record: RegisterRecord,
+    actorId: string,
+    at: string,
+  ): Promise<'added' | 'duplicate' | 'full' | RegisterRefusal>;
+  update(
+    spec: RegisterSpec,
+    record: RegisterRecord,
+    expectedVersion: number,
+    actorId: string,
+    at: string,
+  ): Promise<'changed' | 'stale' | RegisterRefusal>;
+  /** False when there was nothing to remove. */
+  remove(spec: RegisterSpec, id: string, actorId: string, at: string): Promise<boolean>;
+  due(today: LocalDate): Promise<OfficeDue>;
+}
+
+/** How many lines of each register ask for a look; the Overview and the weekly e-mail show them. */
+export interface OfficeDue {
+  readonly papers: number;
+  readonly tasks: number;
+  readonly tools: number;
+  readonly damage: number;
+}
+
+export interface OfficeRegisterDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
+  readonly registers: OfficeRegisterStore;
+}
+
+export interface RegisterList {
+  /** False while the company choice it needs is off. */
+  readonly enabled: boolean;
+  readonly records: readonly RegisterRecord[];
+}
+
+const now = (deps: OfficeRegisterDeps): string => new Date(deps.clock.now()).toISOString();
+
+const enabled = async (deps: OfficeRegisterDeps, spec: RegisterSpec): Promise<boolean> =>
+  spec.choice === undefined || (await currentChoices(deps.choices))[spec.choice];
+
+function administrator(actor: Actor | null): Result<Actor> {
+  if (actor === null) return fail({ kind: 'unauthenticated' });
+  return hasPermission(actor.role, 'sites:manage') ? ok(actor) : fail({ kind: 'forbidden' });
+}
+
+const REFUSED: Readonly<Record<RegisterRefusal, Result<never>>> = {
+  unknown: fail({ kind: 'invalid', field: 'reference', reason: 'unknown' }),
+  taken: fail({ kind: 'conflict', reason: 'already-recorded' }),
+};
+
+const asBody = (raw: unknown): Readonly<Record<string, unknown>> =>
+  typeof raw === 'object' && raw !== null && !Array.isArray(raw)
+    ? (raw as Readonly<Record<string, unknown>>)
+    : {};
+
+const sameFields = (spec: RegisterSpec, a: RegisterFields, b: RegisterFields): boolean =>
+  Object.keys(spec.fields).every((name) => a[name] === b[name]);
+
+export async function listRegister(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+  spec: RegisterSpec,
+): Promise<Result<RegisterList>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const on = await enabled(deps, spec);
+  return ok({ enabled: on, records: on ? await deps.registers.list(spec) : [] });
+}
+
+/** Adds a line. The browser chooses the id, so a repeated request returns the same one. */
+export async function addToRegister(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+  spec: RegisterSpec,
+  raw: unknown,
+): Promise<Result<{ readonly record: RegisterRecord; readonly replayed: boolean }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  if (!(await enabled(deps, spec))) return fail({ kind: 'conflict', reason: 'switched-off' });
+  const body = asBody(raw);
+  const id = body['id'];
+  if (!isRecordId(id)) return fail({ kind: 'invalid', field: 'id', reason: 'uuid' });
+  const read = readRegisterFields(spec, body, await today(deps));
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const record: RegisterRecord = { ...read.fields, id, version: 1 };
+  const added = await deps.registers.add(spec, record, allowed.value.userId, now(deps));
+  switch (added) {
+    case 'added':
+      return ok({ record, replayed: false });
+    case 'full':
+      return fail({ kind: 'conflict', reason: 'too-many-records' });
+    case 'duplicate': {
+      const stored = await deps.registers.get(spec, id);
+      return stored !== null && sameFields(spec, stored, record)
+        ? ok({ record: stored, replayed: true })
+        : fail({ kind: 'conflict', reason: 'mutation-reused' });
+    }
+    default:
+      return REFUSED[added];
+  }
+}
+
+export async function changeInRegister(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+  spec: RegisterSpec,
+  id: string,
+  raw: unknown,
+): Promise<Result<{ readonly record: RegisterRecord }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  if (!(await enabled(deps, spec))) return fail({ kind: 'conflict', reason: 'switched-off' });
+  const body = asBody(raw);
+  const version = body['version'];
+  if (typeof version !== 'number' || !Number.isSafeInteger(version))
+    return fail({ kind: 'invalid', field: 'version', reason: 'required' });
+  const read = readRegisterFields(spec, body, await today(deps));
+  if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
+  const stored = isRecordId(id) ? await deps.registers.get(spec, id) : null;
+  if (stored === null) return fail({ kind: 'not-found' });
+  // A retried save that already arrived changes nothing.
+  if (sameFields(spec, stored, read.fields)) return ok({ record: stored });
+  const record: RegisterRecord = { ...read.fields, id, version: version + 1 };
+  const changed = await deps.registers.update(
+    spec,
+    record,
+    version,
+    allowed.value.userId,
+    now(deps),
+  );
+  if (changed === 'changed') return ok({ record });
+  return changed === 'stale'
+    ? fail({ kind: 'conflict', reason: 'stale-version' })
+    : REFUSED[changed];
+}
+
+/** Removes a line, also while its choice is off; the audit keeps that it was there. */
+export async function removeFromRegister(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+  spec: RegisterSpec,
+  id: string,
+): Promise<Result<{ readonly removed: true }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  return isRecordId(id) && (await deps.registers.remove(spec, id, allowed.value.userId, now(deps)))
+    ? ok({ removed: true })
+    : fail({ kind: 'not-found' });
+}
+
+/** What asks for a look, as counts only. */
+export async function officeDue(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+): Promise<Result<OfficeDue>> {
+  const allowed = administrator(actor);
+  return allowed.ok ? ok(await deps.registers.due(await today(deps))) : allowed;
+}

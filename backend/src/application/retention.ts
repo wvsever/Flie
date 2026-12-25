@@ -10,6 +10,7 @@ import {
   TIME_RECORD_YEARS_RANGE,
 } from '../domain/retention';
 import { isReceiptYears } from '../domain/expense-receipts';
+import { RENOVATION_LOAN_YEARS } from '../domain/renovation-loans';
 import { checkCutoffDay } from '../domain/withholding-checks';
 import { lendingNoteCutoff } from '../domain/lending-notes';
 import { hasPermission } from '../domain/roles';
@@ -23,8 +24,10 @@ import type {
   RetentionPolicy,
   RetentionStore,
   RetentionYears,
+  ChoiceYears,
   SweepRecord,
 } from './retention-ports';
+import { currentChoices, type CompanyChoicesStore } from './company-choices';
 
 export interface RetentionDeps {
   readonly retention: RetentionStore;
@@ -32,6 +35,8 @@ export interface RetentionDeps {
   readonly objects: ObjectStore;
   readonly clock: Clock;
   readonly companyTimeZone: () => Promise<string>;
+  /** The periods under Company choices; the nightly run reads them once for every step. */
+  readonly choices: Pick<CompanyChoicesStore, 'get'>;
   /** Material rows deleted per night, from the installation's settings (MATERIAL_ROWS_PER_NIGHT). */
   readonly materialRowsPerNight?: number;
 }
@@ -145,6 +150,8 @@ export async function sweepOldTime(
     approvals: 0,
     agencyInvoiceLines: 0,
     travelDays: 0,
+    supplementHours: 0,
+    teamWork: 0,
     auditEvents: 0,
   };
   let blockedWorkers = 0;
@@ -218,6 +225,8 @@ export const SUPPLIER_INVOICES_PER_SWEEP = 100;
 /** Lending notes deleted per run, each with its few audit events (BC26). */
 export const LENDING_NOTES_PER_SWEEP = 100;
 export const ACCIDENTS_PER_SWEEP = 100;
+/** Installed devices deleted in one night (BC56, ADR 0122). */
+export const INSTALLED_DEVICES_PER_SWEEP = 500;
 
 /**
  * Deletes plans, accepted work orders and audit events past the company's periods. Each kind
@@ -241,13 +250,28 @@ export async function sweepOldRecords(
     mileageYears: policy.mileageYears,
   };
   const noPeriods = Object.values(years).every((value) => value === null);
-  const [timeZone, withholdingCheckYears, counterpartyPaymentYears, accidentYears] =
-    await Promise.all([
-      deps.companyTimeZone(),
-      deps.retention.withholdingCheckYears(),
-      deps.retention.counterpartyPaymentYears(),
-      deps.retention.accidentYears(),
-    ]);
+  const [timeZone, choices] = await Promise.all([
+    deps.companyTimeZone(),
+    currentChoices(deps.choices),
+  ]);
+  const choiceYears: ChoiceYears = {
+    withholdingCheckYears: choices.withholdingYears,
+    counterpartyPaymentYears: choices.paymentYears,
+    accidentYears: choices.accidentYears,
+    sickPayListYears: choices.sickPayListYears,
+    installedDeviceYears: choices.installerNoticeYears,
+    privacyLogYears: choices.privacyLogYears,
+    paymentHoldYears: choices.paymentHoldYears,
+  };
+  const {
+    withholdingCheckYears,
+    counterpartyPaymentYears,
+    accidentYears,
+    sickPayListYears,
+    installedDeviceYears,
+    privacyLogYears,
+    paymentHoldYears,
+  } = choiceYears;
   const today = localDateIn(new Date(now), timeZone);
   const cutoffs = recordCutoffs(today, years);
 
@@ -361,18 +385,42 @@ export async function sweepOldRecords(
     LENDING_NOTES_PER_SWEEP,
   );
   // Accidents before 1 January of the year the company's years go back to: health data always has
-  // a period, also while the log is switched off (BC37, ADR 0112).
-  const accidentLog = await deps.retention.deleteOldAccidents(
+  // a period, also while the log is switched off (BC37, ADR 0112). The sick-pay list likewise, by
+  // the first day of each line (ADR 0141).
+  const { accidentLog, sickPayClaims } = await deps.retention.deleteOldHealthRecords(
     checkCutoffDay(today, accidentYears),
+    checkCutoffDay(today, sickPayListYears),
+    today,
     ACCIDENTS_PER_SWEEP,
+  );
+  // Closed privacy requests and incidents, by the day they were closed (BC63, ADR 0119).
+  const privacyLog = await deps.retention.deleteOldPrivacyLog(
+    checkCutoffDay(today, privacyLogYears),
+    ACCIDENTS_PER_SWEEP,
+    checkCutoffDay(today, paymentHoldYears),
+  );
+  // Installed devices with a customer's contact facts, likewise (BC56, ADR 0122), and customers'
+  // renovation loans by their last change, also while that choice is off (BC83, ADR 0148).
+  const installedDevices = await deps.retention.deleteOldInstalledDevices(
+    checkCutoffDay(today, installedDeviceYears),
+    checkCutoffDay(today, RENOVATION_LOAN_YEARS),
+    INSTALLED_DEVICES_PER_SWEEP,
   );
   if (noPeriods) {
     if (
       withholdingChecks.checks === 0 &&
       counterpartyPayments.payments === 0 &&
       supplierInvoices.invoices === 0 &&
+      supplierInvoices.customerPaymentEntries === 0 &&
+      supplierInvoices.bankruptcyFiles === 0 &&
+      supplierInvoices.shortcomings === 0 &&
       lendingNotes.notes === 0 &&
-      accidentLog.accidents === 0
+      accidentLog.accidents === 0 &&
+      sickPayClaims.claims === 0 &&
+      privacyLog.entries === 0 &&
+      privacyLog.paymentHolds === 0 &&
+      installedDevices.devices === 0 &&
+      installedDevices.renovationLoans === 0
     )
       return null;
     const record: RecordsSweepRecord = {
@@ -388,7 +436,13 @@ export async function sweepOldRecords(
       supplierInvoices,
       lendingNotes,
       accidentLog,
-      years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
+      sickPayClaims,
+      privacyLog,
+      installedDevices,
+      years: {
+        ...years,
+        ...choiceYears,
+      },
     };
     await deps.retention.recordRecordsSweep(record, now);
     return record;
@@ -446,7 +500,13 @@ export async function sweepOldRecords(
     supplierInvoices,
     lendingNotes,
     accidentLog,
-    years: { ...years, withholdingCheckYears, counterpartyPaymentYears, accidentYears },
+    sickPayClaims,
+    privacyLog,
+    installedDevices,
+    years: {
+      ...years,
+      ...choiceYears,
+    },
   };
   await deps.retention.recordRecordsSweep(record, now);
   return record;

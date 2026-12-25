@@ -158,6 +158,21 @@ test('an old van planned for a site in a zone warns; one day is kept with a reas
   await expect(passed).toContainText('this calendar year: 1 of the 12 in the source.');
   await expectNoAxeViolations(page);
 
+  // The authority granted a permit instead: it answers the warning on each day it covers, and the
+  // vehicle still shows as not allowed by the rule (migration 0214).
+  await passed.getByRole('button', { name: 'Withdraw the day pass' }).click();
+  await passed.getByRole('button', { name: 'Withdraw', exact: true }).click();
+  await passed.getByRole('button', { name: 'Record a derogation or permit' }).click();
+  await expect(passed.getByLabel('First day')).toHaveValue(second);
+  await passed.getByLabel('Last day').fill(second);
+  await passed.getByLabel('Reference (optional)').fill('LEZ-0001 (synthetic)');
+  await expectNoAxeViolations(page);
+  await passed.getByRole('button', { name: 'Record it' }).click();
+  await expect(card.getByRole('status')).toContainText('Derogation or permit recorded.');
+  await expect(passed).toContainText('LEZ-0001 (synthetic)');
+  await expect(passed).toContainText('may not enter');
+  await expectNoAxeViolations(page);
+
   // Clean up for the other browser project: the site leaves the zone.
   await page.goto(`/sites/${HARBOUR}`);
   await siteZone.getByLabel('Zone of this site').selectOption({ label: 'In no recorded zone' });

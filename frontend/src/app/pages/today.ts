@@ -21,6 +21,9 @@ import { CrewPermits } from './crew-permits';
 import { FirstAidCard } from './first-aid-card';
 import { MyAbsences } from './my-absences';
 import { MyDuties } from './my-duties';
+import { MyCatchUpRest } from './my-catch-up-rest';
+import { MyWeatherReturn } from './my-weather-return';
+import { MyProductSheets } from './my-product-sheets';
 import { MySafety } from './my-safety';
 import { MySchedule } from './my-schedule';
 import { OfficialRegistration } from './official-registration';
@@ -49,9 +52,12 @@ import { MyWorkOrders } from './work-orders';
     FirstAidCard,
     HealthStatus,
     MyAbsences,
+    MyProductSheets,
     MySafety,
     MyDuties,
     MySchedule,
+    MyCatchUpRest,
+    MyWeatherReturn,
     MyWorkOrders,
     OfficialRegistration,
     Overview,
@@ -255,6 +261,7 @@ import { MyWorkOrders } from './work-orders';
                 <flie-my-work-orders
                   [materials]="reviewer() || screens().materials"
                   [signature]="reviewer() || screens().signature"
+                  [insulationSites]="day()?.energyPhotoSites ?? []"
                 />
                 <!-- Snag lists of today's sites (BC19); each opens on request. -->
                 @if (reviewer()) {
@@ -284,7 +291,10 @@ import { MyWorkOrders } from './work-orders';
             <div class="col today-plan">
               <flie-my-schedule [compact]="!reviewer()" />
               <flie-my-absences [canAsk]="reviewer() || screens().timeOff" />
+              <flie-my-weather-return />
+              <flie-my-catch-up-rest />
               <flie-my-safety />
+              <flie-my-product-sheets />
               @if (reviewer()) {
                 <flie-trip-card [day]="day()" />
               }

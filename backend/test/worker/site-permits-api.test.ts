@@ -434,7 +434,11 @@ describe("the crew's view on Today", () => {
     expect((await mine(employee, `?worksiteId=${SITE.archived}`)).status).toBe(404);
     expect(yard.id).toBeTruthy();
 
-    expect(await json<CrewListing>(await mine(admin))).toEqual({ date: today(), permits: [] });
+    expect(await json<CrewListing>(await mine(admin))).toEqual({
+      date: today(),
+      permits: [],
+      signalChecklist: false,
+    });
     expect((await call('/api/v1/me/site-permits')).status).toBe(401);
   });
 });

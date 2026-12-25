@@ -21,4 +21,38 @@ export const PLAN_ROUTES: Routes = [
     path: 'economic-unemployment',
     loadComponent: () => import('./economic-unemployment').then((m) => m.EconomicUnemploymentPage),
   },
+  // The last day to send a sick worker's certificate (BC50, ADR 0123): nothing stored.
+  {
+    path: 'sick-pay-refund',
+    loadComponent: () => import('./sick-pay-refund').then((m) => m.SickPayRefund),
+  },
+  // The office's registers about workers, each a company choice (ADRs 0141 to 0144).
+  {
+    path: 'sick-pay-list',
+    loadComponent: () => import('./sick-pay-list').then((m) => m.SickPayList),
+  },
+  {
+    path: 'leave-balances',
+    loadComponent: () => import('./leave-balances').then((m) => m.LeaveBalances),
+  },
+  {
+    path: 'trainings',
+    loadComponent: () => import('./trainings').then((m) => m.TrainingsPage),
+  },
+  {
+    path: 'apprentices',
+    loadComponent: () => import('./apprentices').then((m) => m.ApprenticesPage),
+  },
+  {
+    path: 'flexi-jobs',
+    loadComponent: () => import('./flexi-jobs').then((m) => m.FlexiJobsPage),
+  },
+  {
+    path: 'student-contracts',
+    loadComponent: () => import('./student-contracts').then((m) => m.StudentContractsPage),
+  },
+  {
+    path: 'worker-requests',
+    loadComponent: () => import('./worker-requests').then((m) => m.WorkerRequestsPage),
+  },
 ];

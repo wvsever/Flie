@@ -1,0 +1,764 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-84e1325481b18ad24ed2b75a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+  "startedAt": "2026-12-23T19:56:28Z",
+  "completedAt": "2026-12-23T20:02:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-municipal-permit-acts-list-decree-2026-02-06",
+      "sourceSha256": "b660c8885b7fe0fab488461290240717f52214cff86782f4d201a613a6d2988a"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-architect-amendment-decree-2026-07-10",
+      "sourceSha256": "e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7"
+    }
+  ],
+  "assigned": [
+    "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+    "lk-37266f26-5470-481e-8120-7c63d2521295",
+    "lk-37cb372c-0554-4b59-9651-c1fc3e6b0210",
+    "lk-5daba718-34eb-4ff9-8255-959e4361ede2",
+    "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+    "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+    "lk-bcaa8a46-2b3d-4b19-be6b-36e92857ac77",
+    "lk-bcc17fcf-ae68-457b-9ca0-db36a1a367c6",
+    "lk-d9a429e8-1621-4a38-8bf5-905d9dded3e2",
+    "lk-efd47405-3c7e-4e83-81dd-2fffca92889f",
+    "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+    "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-27de0adf-6522-4fbf-8fc8-fd8e856ae2ae",
+      "inputSha256": "820c5ba05844dcf29d2d7cb151b5eebfba7759def89f94c42e228154c094e083",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "The record joins two separate exemptions of art. 10: item 4° (customary underground constructions and connections, amended by the markers (2), (4) and (5)) and item 5° (customary appurtenances, never amended and not limited to underground works). They have distinct triggers and independently amendable wording; the timing entry concerns item 4° only. This is the same compound pattern that caused the predecessor split.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into one record for art. 10, 4° (with the hemelwater timing from 1 January 2025) and one record for art. 10, 5° (customary appurtenances, no timing entry).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f72a7660379887a006f12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c32b8cfc7ea4b036eb1e51f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "820c5ba05844dcf29d2d7cb151b5eebfba7759def89f94c42e228154c094e083",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road, utility and civil-engineering contractors carry out these works on public domain in Flanders.",
+        "blind": true
+      },
+      "notes": "Quotations, scope (public domain or land that will become public domain) and amendment markers match the binding text; only atomicity blocks. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 10 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 10 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-37266f26-5470-481e-8120-7c63d2521295",
+      "inputSha256": "a00fe99f6f1c52223370b54fccd71b801fce9dc7613df82e75acc8915ca68c28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Rainwater Regulation 2023, art. 4, last paragraph (passage p-ee8b8648599b4ed5b6bd6ebb), takes acts on public domain fully exempt under art. 10 out of that regulation but requires them to follow the ministerial code of good practice of 20 August 2012 for sewer systems; the record does not point to this linked consequence, which is stated in separate active records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation cross-referencing the Rainwater Regulation 2023 art. 4, last paragraph (records lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 / lk-79e5a18b-750e-40be-92ff-4198872fe339).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f72a7660379887a006f12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c32b8cfc7ea4b036eb1e51f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a00fe99f6f1c52223370b54fccd71b801fce9dc7613df82e75acc8915ca68c28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road, utility and civil-engineering contractors carry out these works on public domain in Flanders.",
+        "blind": true
+      },
+      "notes": "Item 6° wording, limits (100 m2, 5 m, on-site infiltration) and the 1 March 2026 marker (6) match the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 10 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 10 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-37cb372c-0554-4b59-9651-c1fc3e6b0210",
+      "inputSha256": "3757d4ea09d83137ddad2176265061e1784db064a93604f012e99a6b7d23d3b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0c19d49d7dc83265795ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree of 13 June 1990 (definition of forest, felling rules): not archived",
+        "Nature Decree of 21 October 1997 (species and vegetation protection): not archived",
+        "Flemish decree of 22 December 2006 on identification of farmers and agricultural land (art. 2, 12°): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3757d4ea09d83137ddad2176265061e1784db064a93604f012e99a6b7d23d3b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthworks and landscaping contractors may fell such trees for farmers; the item names no actor.",
+        "blind": true
+      },
+      "notes": "Item 4° (agroforestry on agricultural land of art. 2, 12°, decree 22 December 2006, registration and planting after 1 June 2012) matches the binding text; the referenced 2006 decree is not archived and the record says so. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 6 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 6.1 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-5daba718-34eb-4ff9-8255-959e4361ede2",
+      "inputSha256": "153a437264ca61252819d81dfa2819c882d6842d09c6a11087dd26c1fe0e87ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0c19d49d7dc83265795ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree of 13 June 1990 (definition of forest, felling rules): not archived",
+        "Nature Decree of 21 October 1997 (species and vegetation protection): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "153a437264ca61252819d81dfa2819c882d6842d09c6a11087dd26c1fe0e87ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction, earthworks and landscaping contractors fell trees on sites and for clients in Flanders.",
+        "blind": true
+      },
+      "notes": "Item 7° (not part of a forest, on public domain, replanting nearby in the next planting season) matches the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 6 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 6.1 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+      "inputSha256": "86e975592b84e9cc2d3d8ec1f88b023f42afe89992cea7255ce8a6f274e1afb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Rainwater Regulation 2023, art. 4, last paragraph (passage p-ee8b8648599b4ed5b6bd6ebb), takes acts on public domain fully exempt under art. 10 out of that regulation but requires them to follow the ministerial code of good practice of 20 August 2012 for sewer systems; the record does not point to this linked consequence, which is stated in separate active records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation cross-referencing the Rainwater Regulation 2023 art. 4, last paragraph (records lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 / lk-79e5a18b-750e-40be-92ff-4198872fe339).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f72a7660379887a006f12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c32b8cfc7ea4b036eb1e51f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "86e975592b84e9cc2d3d8ec1f88b023f42afe89992cea7255ce8a6f274e1afb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road, utility and civil-engineering contractors carry out these works on public domain in Flanders.",
+        "blind": true
+      },
+      "notes": "Item 1° (300 m2 total additional area of the spatially related acts, relief change under 50 cm; marker (5) from 1 January 2025) matches the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 10 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 10 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+      "inputSha256": "4ff540332236abe0c3718b7d2336fc21c5e6c99ff49971439b295508c3947491",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f72a7660379887a006f12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c32b8cfc7ea4b036eb1e51f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4ff540332236abe0c3718b7d2336fc21c5e6c99ff49971439b295508c3947491",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road, utility and civil-engineering contractors carry out these works on public domain in Flanders.",
+        "blind": true
+      },
+      "notes": "Item 3° carries no amendment marker; the record states it correctly without a timing entry. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 10 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 10 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-bcaa8a46-2b3d-4b19-be6b-36e92857ac77",
+      "inputSha256": "dd0cbf2355c41a7f799f274bb92bdd0c486d12b32efad2b401d841ebec404bf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0c19d49d7dc83265795ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree of 13 June 1990 (definition of forest, felling rules): not archived",
+        "Nature Decree of 21 October 1997 (species and vegetation protection): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "dd0cbf2355c41a7f799f274bb92bdd0c486d12b32efad2b401d841ebec404bf1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors fell trees at the request of pipeline and grid operators along their installations.",
+        "blind": true
+      },
+      "notes": "Item 5° a) to c) (by or at the request of the pipeline operator; protected zone, 25 m and 5 m strips) matches the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 6 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 6.1 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-bcc17fcf-ae68-457b-9ca0-db36a1a367c6",
+      "inputSha256": "212127a9ed93e90abe00d7c87410a607d2ad52ce95f99412ff942ea27fb5a494",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0c19d49d7dc83265795ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree of 13 June 1990 (definition of forest, felling rules): not archived",
+        "Nature Decree of 21 October 1997 (species and vegetation protection): not archived",
+        "Approved management plans or visions themselves: case documents, not legislation"
+      ],
+      "attestation": {
+        "propositionSha256": "212127a9ed93e90abe00d7c87410a607d2ad52ce95f99412ff942ea27fb5a494",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction, earthworks and landscaping contractors fell trees on sites and for clients in Flanders.",
+        "blind": true
+      },
+      "notes": "Item 3° (approved management plan or vision under environmental and nature legislation that includes the felling) matches the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 6 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 6.1 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-d9a429e8-1621-4a38-8bf5-905d9dded3e2",
+      "inputSha256": "fa464185700c7158390f6a308f5bc50b487ba7dbb1a3c1599b5dc2512aeb197c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0c19d49d7dc83265795ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree of 13 June 1990 (definition of forest, felling rules): not archived",
+        "Nature Decree of 21 October 1997 (species and vegetation protection): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "fa464185700c7158390f6a308f5bc50b487ba7dbb1a3c1599b5dc2512aeb197c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction, earthworks and landscaping contractors fell trees on sites and for clients in Flanders.",
+        "blind": true
+      },
+      "notes": "Item 2° (acute danger to buildings or third parties from falling, marker (5) from 1 March 2026; prior written consent of the mayor) matches the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 6 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 6.1 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-efd47405-3c7e-4e83-81dd-2fffca92889f",
+      "inputSha256": "cbf3d1e5a30b3a273fa494f2aee87e4e83455e26700d623b8918ffe5f4fe3be1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0c19d49d7dc83265795ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree of 13 June 1990 (definition of forest, felling rules): not archived",
+        "Nature Decree of 21 October 1997 (species and vegetation protection): not archived",
+        "Railway Police Act of 27 April 2018 (art. 20): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "cbf3d1e5a30b3a273fa494f2aee87e4e83455e26700d623b8918ffe5f4fe3be1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors fell trees along railways at the request of the railway manager.",
+        "blind": true
+      },
+      "notes": "Item 6° (by or at the request of the railway manager where the planting conflicts with art. 20 of the Railway Police Act of 27 April 2018; marker (4), 24 August 2024) matches the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 6 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 6.1 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-f5370e3d-d059-4017-be9b-d9c588017642",
+      "inputSha256": "990005d2c8a33fbda453bf6bdf282b040892e6e6f28f8287be3dfda3607a9f5e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e2"],
+          "explanation": "The archived decree of 6 February 2026 on the limitative list of municipal permit duties (in force 1 March 2026), art. 1, first paragraph, 1°, lets a municipal council by urban-development regulation impose a permit duty for felling tall trees not part of a forest within 15 m of the dwelling or farm or business buildings, with a carve-out only for the reasons of art. 6.1, 2° to 7°. This directly limits item 1°; the record only says municipal tree regulations were not researched, although the text is archived and stated in active record lk-2172a676-6e1f-4525-a76d-5d17552973bf.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the not-researched note with a limitation that a municipal urban-development regulation under VCRO art. 4.2.5 and art. 1, 1°, of the decree of 6 February 2026 may make this felling permit-bound, and link lk-2172a676-6e1f-4525-a76d-5d17552973bf.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f0c19d49d7dc83265795ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Forest Decree of 13 June 1990 (definition of forest, felling rules): not archived",
+        "Nature Decree of 21 October 1997 (species and vegetation protection): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "990005d2c8a33fbda453bf6bdf282b040892e6e6f28f8287be3dfda3607a9f5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction, earthworks and landscaping contractors fell trees on sites and for clients in Flanders.",
+        "blind": true
+      },
+      "notes": "Item 1° conditions a) to d), the 15 m radius and the tall-tree definition (marker (4), 24 August 2024) match the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 6 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 6.1 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    },
+    {
+      "propositionId": "lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e",
+      "inputSha256": "f153ccdd435859180c7253a1d2156e885fb8944b1e921b5c54b9a77ed7060946",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Rainwater Regulation 2023, art. 4, last paragraph (passage p-ee8b8648599b4ed5b6bd6ebb), takes acts on public domain fully exempt under art. 10 out of that regulation but requires them to follow the ministerial code of good practice of 20 August 2012 for sewer systems; the record does not point to this linked consequence, which is stated in separate active records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation cross-referencing the Rainwater Regulation 2023 art. 4, last paragraph (records lk-2776d8fd-7067-4ba9-9090-f87e8a3f9644 / lk-79e5a18b-750e-40be-92ff-4198872fe339).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8b8648599b4ed5b6bd6ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f72a7660379887a006f12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c32b8cfc7ea4b036eb1e51f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f153ccdd435859180c7253a1d2156e885fb8944b1e921b5c54b9a77ed7060946",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road, utility and civil-engineering contractors carry out these works on public domain in Flanders.",
+        "blind": true
+      },
+      "notes": "Item 2° and its permeable-to-impermeable exclusion (marker (5), 1 January 2025) match the binding text. Read the whole archived Justel text of the decree (arts. 1.1-1.6, chapter 10 and its footnotes, amendment list up to 26 November 2026) and the archived Codex Vlaanderen consolidation (art. 10 version from 1 March 2026, no end date or later version); the archived decree of 10 July 2026 amends only arts. 2.1 and 3.1 and the decree of 16 October 2026 only art. 12/1.6."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1ec9fdbba2a5ae237387323888a43b71e28b42e8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.2
+    }
+  ],
+  "notes": "Blind initial review of split successors of art. 6.1 and art. 10 of the Flemish permit-free acts decree against the archived Justel and Codex texts. No duplicate ACTIVE records found; predecessors lk-dc8a2a02 and lk-e13cab2c are in lifecycle SPLIT."
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-78f7d9bc-d571-4931-b2c1-23a227b6295b",
+  "kind": "obligation",
+  "title": "Notification of switchgear put into operation under an Article 13 derogation",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de elektrische schakelinrichting in bedrijf worden gesteld bij toepassing van een in lid 11, 12, 14 of 15 bedoelde afwijking, stelt de exploitant de bevoegde autoriteit in de lidstaat daarvan in kennis."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-0544b893f398c4d415cb59fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vanaf 1 januari 2026 middenspanningsschakelaars voor primaire en secundaire verdeling tot en met 24 kV;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lid 9 is niet van toepassing indien de exploitant kan aantonen dat de bestelling voor de elektrische schakelinrichtingen vóór 11 maart 2024 is geplaatst."
+    }
+  ],
+  "actor": {
+    "text": "Operator of electrical switchgear",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Notify the competent authority in the Member State when the electrical switchgear is put into operation by application of a derogation in Art. 13(11), (12), (14) or (15) (Art. 13(17)).",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The switchgear is put into operation by application of one of the derogations of Art. 13(11), (12), (14) or (15); the Art. 13(10) relocation rule and the Art. 13(13) ecodesign exclusion are not named in Art. 13(17).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+      "evidenceIds": ["e1"],
+      "note": "Art. 13(17) notification part of the compound record; e1, e2 and e3 repeat the original's e3, e4 and e1."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-3acdccf1-658e-43b1-9ad5-d33206d6c528",
+      "evidenceIds": ["e1", "e3"],
+      "note": "Art. 13(17) names the Art. 13(14) pre-order derogation among the derogations that trigger the notification."
+    }
+  ],
+  "limitations": [
+    "Art. 13(17) sets no time limit, form or content for the notification in the archived text: UNKNOWN. The Belgian competent authority to be notified is not established here. Derogations under Art. 13(11), (12) and (15) have no records of their own yet; the five-year documentation duty is lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008.",
+    "Check equipment or foam classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
+    "LR5 improvement 2026-12-25: split from lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007, where this duty was filed as a condition of the Art. 13(14) derogation.",
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e2", "e1"],
+      "note": "Art. 13(17) of Regulation (EU) 2024/573 has no date of its own. It concerns switchgear put into operation under derogations from the Art. 13(9) bans, of which the first starts on 1 January 2026 (point (a)). The Regulation itself entered into force on 11 March 2024. For other switchgear the bans start in 2028, 2030 and 2032."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}

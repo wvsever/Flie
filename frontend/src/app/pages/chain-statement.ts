@@ -55,6 +55,11 @@ export type StatementDays = Partial<Record<StatementField, string | null>>;
       body.printing-request * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-request:has(.chain-request)
+        :not(:has(.chain-request), .chain-request, .chain-request *) {
+        display: none;
+      }
       body.printing-request .chain-request,
       body.printing-request .chain-request * {
         visibility: visible;

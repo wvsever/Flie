@@ -10,6 +10,10 @@
 
 The evening before and on the day, show the office every planned worker and site that is not ready: no Dimona or Limosa reference on file where one applies, an ended engagement, a missing declaration of works or official registration link, or an expired safety qualification. Each item names the gap and the next action. Flie checks only what is recorded in the installation and never states that a government declaration exists.
 
+**Notices before a start** — Since 24 December 2026 administrators also see one countdown for the sites that start within 60 days: the GIPOD entry in Flanders, and the notice on site and the start letter in Brussels and Wallonia, each "due by" or "done on", with **Done today** in one tap ([amendment](../adr/0032-ready-to-start-check.md#amendment-24-december-2026-one-countdown-of-the-notices-before-a-start)). It names the condition each notice holds under, sends nothing and blocks nothing. Not validated by a specialist.
+
+**Acceptance scenario (notices)** — Record a planning permit on a Walloon site first planned in three weeks. The check lists the start letter, due fifteen days before that day, and the notice on site. Tap **Done today** on the letter: it reads "done on" today, and the site page shows the same date. A supervisor sees none of it.
+
 **Delivery tickets** [BC11](../belgian-construction-plan.md#ticket-bc11).
 
 **Acceptance scenario (second slice)** — Publish a plan with a worker at a supervisor's site whose qualification ended last week and a worker at another supervisor's site. The supervisor opens **Ready to start** on Obligations from the Overview's count and sees the first as a gap, with no link to the dossier, and nothing of the other site; a shift planned after publishing does not show. A worker's request for the same read is refused.

@@ -19,6 +19,8 @@ import { I18n } from '../i18n/i18n.service';
 import { Icon } from '../shared/icon';
 import { AccountCache } from '../offline/account-cache';
 import { Outbox, type OutboxAction } from '../offline/outbox';
+import { PhotoQueue } from '../offline/photo-queue';
+import { refusalError } from '../offline/refusal';
 import {
   queuedAction,
   withQueuedActions,
@@ -128,13 +130,8 @@ abstract class WorkOrderList {
   }
 }
 
-/** The outbox keeps a refusal's reason, or `http-<status>` when the server gave none. */
-function refusalError(reason: string | null): ApiError {
-  const status = /^http-(\d{3})$/.exec(reason ?? '')?.[1];
-  return status === undefined
-    ? new ApiError(409, reason, null)
-    : new ApiError(Number(status), null, null);
-}
+/** Whose photos go to the complaint a work order was made for (ADR 0176). */
+const JOB_PHOTOS = /^\/work-orders\/[^/]+\/job$/;
 
 const STYLES = `
   textarea {
@@ -375,6 +372,28 @@ export class WorkOrderNote {
                   }}</a>
                 </p>
               }
+              @if (order.asbestos) {
+                <!-- Only while the company's choice is on (BC48, ADR 0096). -->
+                <p class="small">
+                  <a [routerLink]="['/work-orders', order.id, 'asbestos']">{{
+                    i18n.t('asbestos.workerLink')
+                  }}</a>
+                </p>
+              }
+              @if (order.serviceJob) {
+                <!-- The appliance or the complaint it was made for (BC57, BC64, ADR 0176). -->
+                <p>
+                  <a class="btn btn-secondary" [routerLink]="['/work-orders', order.id, 'job']">{{
+                    i18n.t('serviceJob.open')
+                  }}</a>
+                </p>
+              }
+              @if (
+                insulationSites().includes(order.worksiteId) &&
+                (order.state === 'assigned' || order.state === 'in-progress')
+              ) {
+                <p class="small">{{ i18n.t('energy.workerPhoto') }}</p>
+              }
               @if (order.state !== 'draft') {
                 <flie-work-order-photos [order]="order" [canAdd]="order.state === 'in-progress'" />
               }
@@ -426,11 +445,14 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
   private readonly cache = inject(AccountCache);
   private readonly company = inject(CompanyProfile);
   private readonly outbox = inject(Outbox);
+  private readonly photos = inject(PhotoQueue);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
   /** Material booking on the worker's orders: a company choice for workers, off by default. */
   readonly materials = input(true);
   /** The customer's signature on the worker's phone: a company choice for workers. */
   readonly signature = input(true);
+  /** Sites where insulation is photographed before it is covered (BC62): off by default. */
+  readonly insulationSites = input<readonly string[]>([]);
 
   /** This member's work-order actions in the outbox, in the order they were made. */
   private readonly queued = computed(() =>
@@ -479,6 +501,7 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
    */
   private readonly onOnline = (): void => {
     void this.sendAfterReconnect(3);
+    void this.keepJobs(this.orders());
   };
 
   ngOnInit(): void {
@@ -514,12 +537,33 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
       if (request !== this.reloads) return;
       this.orders.set(workOrders);
       await this.cache.put('work-orders', workOrders);
+      void this.keepJobs(workOrders);
     } catch {
       if (request !== this.reloads) return;
       // Offline: keep the list on screen, or on first load show the last list this device saw.
       if (this.orders().length === 0)
         this.orders.set((await this.cache.get<WorkOrder[]>('work-orders')) ?? []);
     }
+  }
+
+  /**
+   * Keeps what a technician needs for each job on this phone before the signal is gone, forgets it
+   * once the order is no longer theirs, and sends the photos of a complaint that still wait.
+   */
+  private async keepJobs(orders: readonly WorkOrder[]): Promise<void> {
+    const jobs = orders.filter((order) => order.serviceJob).map(({ id }) => id);
+    for (const name of await this.cache.names('job:'))
+      if (!jobs.includes(name.slice('job:'.length))) await this.cache.drop(name);
+    for (const id of jobs)
+      try {
+        await this.cache.put(`job:${id}`, await this.api.get(`/work-orders/${id}/job`));
+      } catch {
+        // No signal, or not theirs any more: what was kept stays until the list says otherwise.
+      }
+    await this.photos.load();
+    for (const { id, owner, state } of this.photos.mine())
+      if (state === 'waiting' && owner !== undefined && JOB_PHOTOS.test(owner))
+        await this.photos.upload(id);
   }
 
   private async keepConfirmedAndReload(): Promise<void> {
@@ -666,6 +710,39 @@ export class MyWorkOrders extends WorkOrderList implements OnInit, OnDestroy {
                 }}</span>
               }
             </p>
+            @if (order.asbestos; as asbestos) {
+              <p class="small">
+                <a [routerLink]="['/work-orders', order.id, 'asbestos']">{{
+                  i18n.t(
+                    asbestos.answer === null
+                      ? 'asbestos.siteLinkOpen'
+                      : asbestos.answer === 'doubt'
+                        ? 'asbestos.siteLinkDoubt'
+                        : 'asbestos.siteLink'
+                  )
+                }}</a>
+                @if (asbestos.findsOpen > 0) {
+                  ·
+                  <span class="badge" data-status="pending">{{
+                    i18n.t('asbestos.openFinds', { count: asbestos.findsOpen })
+                  }}</span>
+                }
+              </p>
+            }
+            <!-- Work in a customer's business (BC61, ADR 0121): the order's own page. -->
+            <p class="small">
+              <a [routerLink]="['/work-orders', order.id, 'fire-permission']">{{
+                i18n.t('fire.siteLink')
+              }}</a>
+            </p>
+            @if (installerNotices()) {
+              <!-- Installed devices and their notices (BC56, ADR 0122): administrators only. -->
+              <p class="small">
+                <a [routerLink]="['/work-orders', order.id, 'installed-devices']">{{
+                  i18n.t('installed.siteLink')
+                }}</a>
+              </p>
+            }
             @if (isPending(order, 'return')) {
               <flie-work-order-note
                 [orderId]="order.id"
@@ -792,6 +869,8 @@ export class SiteWorkOrders extends WorkOrderList implements OnInit {
   /** Administrators on a site of a project may show its photos to the project's customers. */
   readonly photosShareable = input(false);
   protected readonly today = computed(() => localToday(this.company.timeZone()));
+  /** Whether the company keeps installed devices (BC56); a failure leaves the links out. */
+  protected readonly installerNotices = signal(false);
   protected readonly title = signal('');
   protected readonly description = signal('');
   protected readonly plannedOn = signal('');
@@ -800,6 +879,13 @@ export class SiteWorkOrders extends WorkOrderList implements OnInit {
   ngOnInit(): void {
     this.plannedOn.set(this.today());
     void this.reload();
+    if (this.canManage())
+      void this.api
+        .get<{ installerNotices?: boolean }>('/company-choices')
+        .then((choices) => {
+          this.installerNotices.set(choices.installerNotices === true);
+        })
+        .catch(() => undefined);
   }
 
   protected async reload(): Promise<void> {

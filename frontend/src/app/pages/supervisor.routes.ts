@@ -19,8 +19,25 @@ export const SUPERVISOR_ROUTES: Routes = [
     path: 'sites/:id/weather-stop',
     loadComponent: () => import('./site-weather-stop').then((m) => m.SiteWeatherStop),
   },
+  // Fire permission in a customer's business (BC61, ADR 0121), opened from the site's work orders.
+  {
+    path: 'work-orders/:id/fire-permission',
+    loadComponent: () => import('./fire-permission'),
+  },
+  // The street and the neighbours before and after the work, a company choice (BC54, ADR 0127).
+  { path: 'sites/:id/condition', loadComponent: () => import('./site-condition') },
+  // Pollution, signs and pumping on a site, company choices (BC84, BC87, BC88; ADRs 0150 to 0152).
+  { path: 'sites/:id/pollution', loadComponent: () => import('./site-pollution') },
+  { path: 'sites/:id/signs', loadComponent: () => import('./site-signs') },
+  { path: 'sites/:id/pumping', loadComponent: () => import('./site-pumping') },
+  // What may cost time or money on public works, a company choice (BC43, ADR 0097).
+  { path: 'sites/:id/public-events', loadComponent: () => import('./site-public-events') },
   // Purchase requests, orders and deliveries (BC13, ADR 0086), linked from the overview.
   { path: 'purchases', loadComponent: () => import('./purchases') },
+  // Subcontractors and suppliers who do not deliver (BC86, ADR 0146), linked from the site page.
+  { path: 'shortcomings', loadComponent: () => import('./shortcomings') },
+  // A job that stops before it is done (BC93, ADR 0147), linked from the project and the site.
+  { path: 'projects/:id/stop', loadComponent: () => import('./project-stop') },
   // Economic unemployment per worker (BC42 Part B, ADR 0064), linked from Hours and the Plan page.
   {
     path: 'economic-unemployment',

@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-79ae92c9d7bd91f4dccc194a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "451198054bfc6a2d44c4738fe9e9a695e64d15a3",
+  "startedAt": "2026-12-24T01:52:54Z",
+  "completedAt": "2026-12-24T02:03:20Z",
+  "assigned": [
+    "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+    "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+    "lk-db736c56-3905-4760-ae71-413eda225edd",
+    "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9142 propositions, including two new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9142 records, 3182 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-17ff2cdd-7637-4992-89cf-8b05fd9f6a51 and validate.history fr-91bf125f-465d-4566-b393-7b8df89e3359",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all 6 records; output digests as recorded"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scr-claude-w25-imp-lp79ae/res",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "1 valid result file(s), 0 invalid"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-074fa834-efef-4f51-ada5-749c9b279c7e",
+      "inputSha256": "a5ced5982d7efca3047de2395c6688315796105b067f36d32d906ccf5c07ef0a",
+      "outputSha256": "f7b313f3f4617e7039a87a7c0ad173de5a6b5d17074ddb1bbe6dc36114bdfe0a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] Justel footnote (1) of art. 13.2, which brackets the reference to art. 4.1.1 of the Immovable Heritage Decree of 12 July 2013 in requirement 2°, gives its entry into force as 'onbepaald' (BVR 2014-01-17/15, art. 11). The timing and limitations list the other footnotes but not this one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the limitations that Justel marks the entry into force of the inserted reference to art. 4.1.1 of the 2013 Immovable Heritage Decree as undetermined ('onbepaald'); the exclusion of inventoried buildings is not affected in substance, but the exact cited legal basis was not verified.",
+          "resolutionNote": "Verified in the archived Justel text of art. 13.2 (p-0887e8391b47c67ebce7d3c6): footnote (1) reads 'BVR 2014-01-17/15, art. 11, 004; Inwerkingtreding : onbepaald'; the archived Codex consolidation shows art. 13.2 in version 1512654 from 24 August 2024, no end date, with the reference to art. 4.1.1 of the 2013 decree in 2° (p-19f86fb107ea7c7278daba5d). Added both as evidence e7 and e8, a timing entry and a limitation that the commencement of BVR 2014-01-17/15 was not read and the exact legal basis is unverified.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "p-0887e8391b47c67ebce7d3c6",
+            "p-19f86fb107ea7c7278daba5d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0887e8391b47c67ebce7d3c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19f86fb107ea7c7278daba5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 17 January 2014 (BVR 2014-01-17/15), art. 11 and its commencement provisions: not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-24: recorded the undetermined Justel entry into force of the art. 4.1.1 reference in 2° and the Codex version from 24 August 2024; requirements unchanged."
+    },
+    {
+      "propositionId": "lk-da7b3cbb-2023-4bc5-88d6-5b84b8b17869",
+      "inputSha256": "a3609888aa8f569520360e96200c0fd9876b5fcf8634a36f8891dd1b7147eef5",
+      "outputSha256": "89925910fcbff69defcb4b1418d7752a17a3370bbc0d3370730cad2b65a48b2f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The only condition describes the dewatering path (art. 23, second paragraph), while art. 25, first paragraph, equally applies to contract proposals communicated under art. 24, second and fourth paragraphs (permanent, temporary and emergency discharges after VMM advice or a ministerial decision). The title is general, so this does not misstate the rule, but the condition reads as if only dewatering proposals were covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add that the 28-day period also runs from receipt of a proposal communicated under art. 24, second or fourth paragraph, or label the existing condition as the dewatering case only.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in arts. 23, first paragraph, 24 and 25, first paragraph (versions from 19 April 2014): art. 25 runs from receipt of the proposal under art. 23, second paragraph, and art. 24, second and fourth paragraphs. Added a condition for the route after VMM advice (art. 23, first paragraph; art. 24, first, second and fourth paragraphs) with quotes e6 to e9, labelled the existing condition as the dewatering route, and named art. 24 in the title and actor.",
+          "resolutionEvidence": [
+            "e1",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-2329699ea5fd59e361793797",
+            "p-57e3f04b3bff6cb137fe0dcb",
+            "p-5ee8901224f57ad2248b262d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 25, first paragraph, runs from receipt of a proposal under art. 23, second paragraph (dewatering), and under art. 24, second and fourth paragraphs (after VMM advice or a ministerial decision, for permanent, temporary and emergency discharges). The only condition describes the dewatering route; the actor text says 'including for dewatering', so the scope is not narrowed, but the art. 24 routes are not named.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the 28-day signature period also runs from receipt of the proposal Aquafin sends under art. 24, second or fourth paragraph, or state that the dewatering route is given as the construction case only.",
+          "resolutionNote": "Same correction as f1: the art. 24, second and fourth paragraphs, route is now a condition (e6 to e9) and the dewatering condition is labelled as one route.",
+          "resolutionEvidence": ["e1", "e6", "e7", "e8", "e9", "p-5ee8901224f57ad2248b262d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2329699ea5fd59e361793797",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e3f04b3bff6cb137fe0dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ee8901224f57ad2248b262d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be97cacc692c948a4775e23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37d94f053dd73f3715687cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications of the decree of 21 February 2014 and its amendments: not read; the archived Codex consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: added the art. 24 route; the cross-reference names the successors of the split lk-e5e86b49."
+    },
+    {
+      "propositionId": "lk-db736c56-3905-4760-ae71-413eda225edd",
+      "inputSha256": "157d4c91ff6bb01e309e2a1b4a4aefb00e4beb5ae2da3b7c0854012387fde908",
+      "outputSha256": "1122652b318e43fc28a9c61d66592a1153e923b19dce35e4845d92fb3dfea0a4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The limitation says the basis of the termination fee is not in the passage; art. 7, 5°, of the same decree requires the sanitation contract to state the termination fee ('verbrekingsvergoeding') in case of early termination, so the fee is set by the contract.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that art. 7, 5°, requires the sanitation contract to state the termination fee for early termination; its amount follows from the contract, not from the decree.",
+          "resolutionNote": "Verified in art. 7 (p-8c09f0add4ebabaaf3d0438d, version from 19 April 2014): the duty to describe at least the termination fee for early termination (5°) applies 'Als de verwerking van het bedrijfsafvalwater van de exploitant specifieke investeringsmaatregelen vereist'. Added it with that condition (e3, e4) to the action and limitation; the proposed correction is narrowed accordingly, and the fee for a contract without specific investment measures stays unknown.",
+          "resolutionEvidence": ["e3", "e4", "p-8c09f0add4ebabaaf3d0438d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c09f0add4ebabaaf3d0438d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53f2b9264b03920873ed8ea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372b3947e7a60414a5d54bf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications of the decree of 21 February 2014 and its amendments: not read; the archived Codex consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: art. 7, 5°, termination fee added within its investment-measures condition; timetable cross-reference points to the new successor."
+    },
+    {
+      "propositionId": "lk-e5e86b49-5175-4f50-ac65-3cb3c5dac59c",
+      "inputSha256": "32d4260b47546f4712d77adebe7bbc233bde1db0e0f8d5a8b76bc6c0fb49fd26",
+      "outputSha256": "93dce71130e1456e4e270d77844fa286107e5c73804a97e05f4d24f9fc25cdd7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6",
+        "lk-5eeea191-519c-437c-8d76-832016aeb6f5"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record joins two rules with different actors, triggers and scope: art. 10, second paragraph, second sentence (the timetable is in any case drawn up before the discharge in consultation between Aquafin and the operator; a joint rule for every sanitation contract, triggered before the discharge) and art. 10, first paragraph, third sentence (for dewatering with indicative dates, the operator alone informs Aquafin of the actual start and end dates at the latest 48 hours after each; triggered by the actual start and end). The actor is narrowed to the operator of a dewatering discharge, which misstates the scope of the timetable rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) art. 10, first paragraph, first and second sentences, and second paragraph: the sanitation contract contains a timetable with at least the start and end dates (and, for a temporary discharge, the discharge times), states its validity period and the renewal procedure, and the timetable is drawn up before the discharge in consultation between Aquafin and the operator, for every sanitation contract; and (b) art. 10, first paragraph, third sentence: for dewatering the dates may be indicative, in which case the operator informs Aquafin of the actual start and end dates at the latest 48 hours after each. Keep this record as SPLIT with successor edges and update the cross-references in lk-db736c56 and lk-da7b3cbb.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 10 (p-eafafcd57f1d64287f5463ef, version 1237948 from 19 April 2014): split into lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6 (first paragraph, first and second sentences, and second paragraph: timetable content, validity period and renewal procedure, drawn up before the discharge by Aquafin and the operator, for every sanitation contract) and lk-5eeea191-519c-437c-8d76-832016aeb6f5 (first paragraph, third sentence: 48-hour report by the operator where dewatering dates are indicative). The original is SPLIT with successor IDs; both successors carry SPLIT_FROM. Cross-references in the assigned lk-db736c56 and lk-da7b3cbb updated.",
+          "resolutionEvidence": ["p-eafafcd57f1d64287f5463ef"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f2] The 48-hour report is tied by 'waarbij' to the option of giving indicative dates for dewatering; the action states it without that link. The record also omits the timetable's validity period and renewal procedure (art. 10, second paragraph, first sentence), though its title cites that paragraph, and art. 12 (the contract states the procedure for reporting the start and end of the discharge).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the 48-hour report as applying where the dewatering timetable gives indicative dates, and mention art. 12 (the contract states the contacts and procedure for that report) as context.",
+          "resolutionNote": "Successor lk-5eeea191-519c-437c-8d76-832016aeb6f5 ties the report to the indicative-dates option ('waarbij') as a condition and cites art. 12 (p-3ac846472c69fc12ff7d0720) for the contact details and reporting procedure; successor lk-bcdef1f4-9507-45c8-9cf6-cedfb3dea4a6 states the validity period and renewal procedure of art. 10, second paragraph, first sentence.",
+          "resolutionEvidence": ["p-eafafcd57f1d64287f5463ef", "p-3ac846472c69fc12ff7d0720"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eafafcd57f1d64287f5463ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ac846472c69fc12ff7d0720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c19928d3461a2b074766f8d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6e5be734238273df198db7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications of the decree of 21 February 2014 and its amendments: not read; the archived Codex consolidation was used"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into two atomic successors; the original keeps its text and history. No record has a typed edge to it; unassigned lk-24398a0f and lk-61bd4112 name it in a text cross-reference only."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1aaf857a-b5fc-42b4-83ee-c061ed9a39ae",
   "kind": "obligation",
   "title": "VLAREM II art. 4.1.7.1 (version from 23 February 2017): unless the applicable rules or the environmental permit provide otherwise, bulk solids that contain leachable substances of annex 2B and hazardous products under the CLP Regulation (the text joins the two with 'en'; whether both must be present is not settled) must be stored on a liquid-tight floor with a collection system; not applicable to landfills",
@@ -108,11 +108,41 @@
       "versionStart": "2017-02-23",
       "versionEnd": "",
       "quote": "§ 3. Voor bestaande inrichtingen en veranderingen aan bestaande inrichtingen gelden ze overeenkomstig de overgangsbepalingen in Hoofdstuk 3.2. van dit deel, of overeenkomstig de daarvan afwijkende bepalingen in de delen 4 en 5 van dit besluit."
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4bd7e81b3c7c82088b1a2b02",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit deel gelden voor de volledige milieutechnische eenheid."
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0e9d7bc21b66e92bc2bce96d",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 3.1.1. (vanaf 2017-02-23)"
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-eaa4555c75b276f1ba6e29dc",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 4.1.7.1. (vanaf 2017-02-23)"
     }
   ],
   "actor": {
-    "text": "The operator of a classified installation that stores solids in bulk.",
-    "evidenceIds": ["e2", "e4"]
+    "text": "The operator of a classified installation or activity that stores solids in bulk; under art. 4.1.0.1 the provisions of part 4 apply to the whole environmental-technical unit (milieutechnische eenheid), so the rule can reach a bulk store within that unit even where the store is not itself a classified activity.",
+    "evidenceIds": ["e2", "e4", "e11"]
   },
   "action": {
     "text": "Stores bulk solids that contain leachable substances of annex 2B and hazardous products under the CLP Regulation on a liquid-tight floor with a collection system.",
@@ -147,6 +177,7 @@
     "The Dutch text joins the two kinds of content with 'en' ('uitloogbare stoffen van bijlage 2B en gevaarlijke producten'); whether both must be present or either suffices is not clear from the passage and was not resolved by reading annex 2B. Phase 2 (9 December 2026): annex 2B was read (p-7a35ec4dea494716b8d145bf and p-2f86736cd593167aa248f475 of flemish-vlarem-ii-1995). It lists families and groups of substances, not concentrations, so it does not say from which content a bulk material counts as containing 'leachable substances'; that threshold was not found in the archive.",
     "For Flie: relevant to a yard storing, for example, contaminated soil, tar-containing rubble or metal-bearing residues in bulk; Flie can record the storage location the office enters, not classify the material.",
     "LR5 improvement 2026-12-23: the title rendered the text's 'en' as 'or', a broader scope than the text supports (Opus initial review claude-w25-rev-a); it now uses 'and' and names the open question, which stays in the limitations. The timing rule of art. 3.1.1 §§ 2-3 for new and existing installations is added (Opus initial review claude-w25-rev-b). The Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists arts. 4.1.7.1 and 3.1.1 in their versions from 23 February 2017 with no end date.",
+    "LR5 improvement 2026-12-24: after blind Opus final review claude-w25-rev-b (package lp-b2d6855188f44e650d6fb369, finding f1), the actor names art. 4.1.0.1 ('De bepalingen van dit deel gelden voor de volledige milieutechnische eenheid'), passage p-4bd7e81b3c7c82088b1a2b02. The archived heading of art. 4.1.0.1 gives no start date ('(vanaf )'), so its version is not dated; the definition of 'milieutechnische eenheid' was not read for this record.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -157,5 +188,18 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-p1-076-080-round-3.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2017-02-23",
+      "evidenceIds": ["e12", "e13", "e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREM II art. 4.1.7.1, art. 3.1.1 and annex 2B. An earlier version may have applied before this date. For storage that already existed on 1 June 2015, art. 3.2.3.3 let stricter rules of art. 4.1.7.1 apply only from 1 June 2018. Art. 4.1.0.1, quoted for the territorial scope, has no recorded start date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

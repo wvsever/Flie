@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1b9f5b320a0fb593037da516",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "451198054bfc6a2d44c4738fe9e9a695e64d15a3",
+  "startedAt": "2026-12-24T01:52:58Z",
+  "completedAt": "2026-12-24T02:10:45Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    }
+  ],
+  "assigned": [
+    "lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6",
+    "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+    "lk-54e86423-4b08-4c9b-a9a5-90af63d196be",
+    "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+    "lk-723bd37b-8c35-461c-adfb-842edda7b253",
+    "lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf",
+    "lk-7bc1e8a8-5256-4214-ab51-4db923ee6231",
+    "lk-9aa831af-7eb8-420f-aa47-0d41a7c38b0a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-21e9ab0d-0431-4b23-8a70-2689a68b2ed6",
+      "inputSha256": "2b4f464e1b300a0ab5bd599633eca46afa879d7bd3c778f937555a5001dbb8ad",
+      "outputSha256": "3417b3aec915e0fd52917b01d1483c8200a43ad3a4eb2b611b99b1abcc66385f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the active record lk-c4fa447f-4bf6-4289-adaa-a61a01c827da states the same VLAREM II art. 4.1.9.5.1 § 1 operator duties towards the committee for prevention and protection at work (same wording, version from 3 November 2026), from the consolidated VLAREM II text; two active records for one rule will diverge.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "MERGE: keep lk-c4fa447f-4bf6-4289-adaa-a61a01c827da (it also states § 1, 1° b) and 3° a)); carry this record's amending-decree evidence (art. 15 and art. 76, 2°, of the decree of 1 October 2026) into it as additional evidence and retire this record with a merge successor edge.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: lk-c4fa447f-4bf6-4289-adaa-a61a01c827da (ACTIVE, outside this package) states art. 4.1.9.5.1 §§ 1-2 from the consolidated text with the same wording as art. 15 of the decree. A MERGED lifecycle is not used because it needs a MERGED_FROM back-edge in lk-c4fa447f-4bf6-4289-adaa-a61a01c827da, which this package may not edit, and the graph would then fail. The record was narrowed to what the other does not hold: the replacement of section 4.1.9 by art. 15 (quoted, e10) and its entry into force on 3 November 2026 under art. 76, 2° (e11); kind amendment, a DEPENDS_ON edge to lk-c4fa447f-4bf6-4289-adaa-a61a01c827da for the content, and a limitation that names the duplicate content it no longer claims.",
+          "resolutionEvidence": ["e10", "e11", "p-64369122499b8761ad741200"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the ACTIVE record lk-c4fa447f-4bf6-4289-adaa-a61a01c827da states the same VLAREM II art. 4.1.9.5.1 § 1 duties of the operator towards the committee for prevention and protection at work (copy of the annual environmental report before 1 April, relevant documents, information on changes, explanations on request, yearly policy explanation), from the same wording in the consolidated text, and additionally covers § 1, 1° b) and 3° a). Two ACTIVE records for one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6", "e7"],
+          "proposedCorrection": "Merge into lk-c4fa447f-4bf6-4289-adaa-a61a01c827da (keep that record, which covers all of § 1 that this one states); carry over the citation of art. 15 of the decree of 1 October 2026 as amendment evidence if wanted.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: lk-c4fa447f-4bf6-4289-adaa-a61a01c827da (ACTIVE, outside this package) states art. 4.1.9.5.1 §§ 1-2 from the consolidated text with the same wording as art. 15 of the decree. A MERGED lifecycle is not used because it needs a MERGED_FROM back-edge in lk-c4fa447f-4bf6-4289-adaa-a61a01c827da, which this package may not edit, and the graph would then fail. The record was narrowed to what the other does not hold: the replacement of section 4.1.9 by art. 15 (quoted, e10) and its entry into force on 3 November 2026 under art. 76, 2° (e11); kind amendment, a DEPENDS_ON edge to lk-c4fa447f-4bf6-4289-adaa-a61a01c827da for the content, and a limitation that names the duplicate content it no longer claims.",
+          "resolutionEvidence": ["e10", "e11", "p-64369122499b8761ad741200"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] Point 4° also covers informing the committee on the use or manufacture of new products ('alsook bij het aanwending of fabricage van nieuwe producten'); the quote e5 stops before that clause and the action omits it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Extend e5 and the action to the new-products clause, or state its omission in limitations.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The record no longer states the content of § 1; lk-c4fa447f-4bf6-4289-adaa-a61a01c827da quotes point 4° in full, including 'alsook bij het aanwending of fabricage van nieuwe producten', and the new limitation says this record does not restate the new-products limb.",
+          "resolutionEvidence": ["p-ca926e25c88005f1185ee9c0", "e5"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f2] The title says the operator makes the relevant environmental and external-safety documents available; under § 1, 1° c) the documents imposed by environmental rules are delivered (bezorgen), while 2° b) makes all relevant documents available. Point 4° also covers the use or manufacture of new products, which is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "If any text survives the merge, distinguish delivery (1°) from making available (2°) and add the new-products limb of 4°.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Title and action now distinguish the documents of point 1° (delivered: report copy before 1 April, documents imposed by environmental rules) from those of point 2° (made available: annexes and other relevant documents), as art. 15 (art. 4.1.9.5.1 § 1) reads; the new-products limb is left to lk-c4fa447f-4bf6-4289-adaa-a61a01c827da.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64369122499b8761ad741200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca926e25c88005f1185ee9c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6b1cf003baad28340944e3f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da": "14f37c1970c976c3a48da3127ebd34d1936fc924e14bd16ef9e0c54e83865c1f"
+      },
+      "unreadSources": [],
+      "notes": "Narrowed to an amendment record (art. 15 and art. 76, 2°) with DEPENDS_ON lk-c4fa447f-4bf6-4289-adaa-a61a01c827da; not merged because the survivor is outside the package.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
+      "inputSha256": "8e10252bbaf3e942e595ea738bc777d5ac4449462d344e5750dd7987ce348c0a",
+      "outputSha256": "805905c9a9425943f3f6a7da843fd4537309d766d6e3ad86c69d5dc5de879960",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The rubric 2.2.2 a) 2° example is an illustration, not a condition of the duty; the condition is that an installation is marked A or B in column 5. Verified against the archived annex 1 (rubrics 1-2, version from 3 November 2026), whose column 5 (coördinator) shows B for that subrubric; installations with an empty column 5 have no duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the example to a limitation or note and state the marking condition (A or B in column 5) as the condition.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: art. 4.1.9.2.1 § 1 makes the duty depend on the letter A or B in column 5; the subrubric 2.2.2 a) 2° row is an illustration. The condition now states the class (art. 4.1.9.1.1) and the A or B marking; the example moved to the actor text as an illustration (an evidence item must stay cited by a claim, so it could not go to the limitations).",
+          "resolutionEvidence": ["e1", "e2", "e3", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6b1cf003baad28340944e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839e5193825acc9048070807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55de7eee4d2ae6263b14a2c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Example moved out of the conditions; legal statement unchanged.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-54e86423-4b08-4c9b-a9a5-90af63d196be",
+      "inputSha256": "87cde0f414d3cc125b91b408d06a93b34707a077c92b1eed5b2567dc1dcc4f93",
+      "outputSha256": "34760ebd31dc0fd9729dce0739893a37cbc3e74c1796d3cb4fe5c8524331bbd0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] The active record lk-e3229298-5344-4f2b-acdf-0ff466ed524d restates the same two derogations (recognition before 1 January 2027 / employee tasks before 3 November 2026; one-time three-year appointment while enrolled) among its exceptions, without a link to this exception record.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add an EXCEPTION_TO edge from this record to lk-e3229298 and narrow lk-e3229298 to reference this record instead of restating the derogations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Each successor now carries an EXCEPTION_TO edge to lk-e3229298-5344-4f2b-acdf-0ff466ed524d. Narrowing lk-e3229298-5344-4f2b-acdf-0ff466ed524d, which restates the derogations among its exceptions, is outside this package and is reported to the orchestrator; each successor's limitations name the overlap.",
+          "resolutionEvidence": ["p-f2816fb8b96d4590983c61b3", "p-ae9c7e6c4331f20c3e1b730c"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three independent derogations of art. 4.1.9.2.2 §§ 2-3 with different beneficiaries, conditions and derogated subparagraphs: (1) grandfathering from the qualification requirements of the first subparagraph for persons recognised on an application before 1 January 2027 or who did the tasks as an employee before 3 November 2026; (2) a one-off appointment of at most three years of an employee enrolled in the supplementary course, derogating from the course requirement of the second subparagraph; (3) for the second level only, a deemed diploma for persons enrolled in the second-level course before 3 November 2026 who complete it. Derogation (2) is a permanent rule, not a transitional one, although the title calls all of them transitional rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Split into three exception records (grandfathering; one-off three-year appointment of an enrolled employee, not labelled transitional; second-level deemed diploma), each linked EXCEPTION_TO the qualification record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagreed (rev-a accepted the bundle). The text supports the split: the grandfathering sentence begins 'In afwijking van het eerste lid', the one-off appointment 'In afwijking van het tweede lid' and has no reference date, and the deemed-diploma sentence exists only in § 3 and works on the first subparagraph, 3° and 4°. Split into lk-41ac5e29-1cff-4a45-bb6b-b6a77a1cc99f, lk-915bd6f3-6767-4ee9-abdd-7c20e9ed86f3, lk-815113a0-4beb-4fb7-8eaa-52c776d21d99 (grandfathering; one-off appointment of an enrolled employee, not labelled transitional; second-level deemed diploma), each linked SPLIT_FROM and EXCEPTION_TO.",
+          "resolutionEvidence": ["p-f2816fb8b96d4590983c61b3", "p-ae9c7e6c4331f20c3e1b730c"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f2] The same three derogations are also restated in the exceptions of the ACTIVE qualification record lk-e3229298-5344-4f2b-acdf-0ff466ed524d; after the split the overlap should be removed there and replaced by EXCEPTION_TO links.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Remove the duplicated exceptions from lk-e3229298 and link the split successors.",
+          "rootCause": "OTHER",
+          "resolutionNote": "As f1: EXCEPTION_TO edges from the successors to lk-e3229298-5344-4f2b-acdf-0ff466ed524d; removing the duplicated exceptions from lk-e3229298-5344-4f2b-acdf-0ff466ed524d is outside this package and reported.",
+          "resolutionEvidence": ["p-f2816fb8b96d4590983c61b3", "p-ae9c7e6c4331f20c3e1b730c"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f3] The first subparagraph lists qualifications combining degrees and years of useful experience, not only diploma requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say qualification (diploma and experience) requirements of the first subparagraph.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: the first subparagraph lists degrees combined with years of useful experience. The grandfathering successor speaks of the qualification (degree and years of useful experience) requirements.",
+          "resolutionEvidence": ["p-f2816fb8b96d4590983c61b3", "p-ae9c7e6c4331f20c3e1b730c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2816fb8b96d4590983c61b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae9c7e6c4331f20c3e1b730c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e3229298-5344-4f2b-acdf-0ff466ed524d": "629ca2405678b281232a51810ef3f7ff09bd8694d9a2958586fadad8c818b067"
+      },
+      "unreadSources": [],
+      "notes": "Split into three exception records; the original keeps its text and history.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-41ac5e29-1cff-4a45-bb6b-b6a77a1cc99f",
+        "lk-915bd6f3-6767-4ee9-abdd-7c20e9ed86f3",
+        "lk-815113a0-4beb-4fb7-8eaa-52c776d21d99"
+      ]
+    },
+    {
+      "propositionId": "lk-5ac71299-6e0b-4c6e-930e-5a045d314341",
+      "inputSha256": "3424e10267fcb4380e4cda82a28ed4c58bf3cc7e9f825d1dd16f364efe6183b2",
+      "outputSha256": "0e579114499bbfd1b4ae49b0b3618906497971110430ebe2d55c0a53935aaf34",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The quarterly personal check is the minimum frequency of task 2°, not a condition on the task list; filed under conditions it reads as if the tasks depended on it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the quarterly-check sentence to timing/quantities as the frequency of task 2°.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: the quarterly personal check is the minimum frequency of the check of task 2° ('voert de milieucoördinator ten minste eenmaal per trimester ... zelf de controle, vermeld in het eerste lid, 2°, uit'). It moved from the conditions to the timing; the conditions are now empty.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3eeab602cd5577d0e43bb359",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Quarterly check moved to timing; legal statement unchanged.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-723bd37b-8c35-461c-adfb-842edda7b253",
+      "inputSha256": "6c2366f45b72a607fe0089e2a09b9b939c3f5135464f0f0eec0ecd12de25bf5b",
+      "outputSha256": "37929c06327394c8e89938c8efea14a87d7f0b85a55ee88b555b63ec5182fb15",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently amendable duties of art. 4.1.12.2 § 3: the first subparagraph (warn affected third parties without delay, with the civil-protection exception of the second subparagraph) and the third subparagraph (immediately warn the manager of wastewater infrastructure or a drinking-water source); they have different recipients, triggers, timing words and exception scope, and art. 16 of the decree replaced only the third subparagraph, while no other active record states the first.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "SPLIT: keep this amendment record to the replaced third subparagraph (manager warning); create a separate record for art. 4.1.12.2 § 3, first and second subparagraphs (third-party warning and civil-protection exception), with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against consolidated art. 4.1.12.2 § 3 and art. 16: split into lk-d23e838f-5403-4cde-b3ab-0a4449565f3d (first subparagraph, third-party warning without delay, with the civil-protection exception of the second subparagraph, which names only the first) and lk-940a69a6-b8ff-4a6b-9a83-ba4d313bd0a2 (third subparagraph as replaced by art. 16, immediate manager warning), each with SPLIT_FROM.",
+          "resolutionEvidence": ["p-46bc517d024009b6d26da1ee", "p-6e34a2d9e53a566f1b3c41a2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says what counts as an incident was not read; VLAREM II art. 1.1.2 defines 'voorval' (fire, explosion or accidental emission caused by uncontrolled developments during operation, with immediate or delayed effects on people or the environment) and art. 4.1.12.1 sets prevention duties, not a scope limit.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite the art. 1.1.2 definition of 'voorval' and drop the unread-scope limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors cite the art. 1.1.2 definition of 'voorval' (archived version from 12 December 2026; same wording in the consolidated text from 3 November 2026) as a condition. Art. 4.1.12.1 was read: it sets prevention measures and no scope limitation; the successors drop the unread-scope limitation and say so.",
+          "resolutionEvidence": ["p-97ad954ef01bfd461d07cb05", "p-46bc517d024009b6d26da1ee"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The action states two distinct duties of art. 4.1.12.2 § 3 with different triggers, recipients and timing: warning third parties who may be affected by the emission without delay (first subparagraph, with the civil-protection exception of the second subparagraph) and, where the incident can adversely affect wastewater infrastructure in case of indirect discharge or a drinking-water source, immediately warning the manager of that installation (third subparagraph, replaced by art. 16 of the decree). The civil-protection exception applies only to the first duty. The record is filed as an amendment of the third subparagraph but asserts both obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split into (1) the third-party warning duty of § 3, first subparagraph, with its second-subparagraph exception, and (2) the manager-warning duty of § 3, third subparagraph, as replaced by art. 16 from 3 November 2026.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as in f1: lk-d23e838f-5403-4cde-b3ab-0a4449565f3d and lk-940a69a6-b8ff-4a6b-9a83-ba4d313bd0a2; the civil-protection exception is attached only to the first subparagraph duty.",
+          "resolutionEvidence": ["p-46bc517d024009b6d26da1ee", "p-6e34a2d9e53a566f1b3c41a2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46bc517d024009b6d26da1ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e34a2d9e53a566f1b3c41a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ad954ef01bfd461d07cb05",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into two records; the original keeps its text and history.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-d23e838f-5403-4cde-b3ab-0a4449565f3d",
+        "lk-940a69a6-b8ff-4a6b-9a83-ba4d313bd0a2"
+      ]
+    },
+    {
+      "propositionId": "lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf",
+      "inputSha256": "f0673e49e682616ba23054349b635713db169e99bfed80d1e4d6c855058a3839",
+      "outputSha256": "dcd33b43fdf12902a74e87f8da35f2ec3f0c70b733bbf59090042c50a88ca312",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins separately operating rules of art. 4.1.9.2.4: the prior agreement of the committee for prevention and protection at work or the trade-union delegation for appointing, replacing or removing an employed coordinator or appointing a temporary substitute (§ 1), the operator's duty to keep the appointment file with the dated agreement at the operating site for the supervisor (§§ 2-3), and the supervisor's power to require another person within a set period (§ 2, second subparagraph). The last is a power of another actor, filed as an exception although it does not derogate from either duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (1) the prior-agreement rule (§ 1), (2) the appointment-file duty (§ 2, first subparagraph, with § 3), and (3) the supervisor's power to require another appointment (§ 2, second subparagraph) as a power, not an exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagreed (rev-a PASS without findings). The text supports the split: § 1 sets a prior-agreement rule for employed coordinators, § 2, first subparagraph, with § 3 sets the appointment-file duty, and § 2, second subparagraph, gives the supervisor a power to require another appointment that derogates from neither duty. Split into lk-1716b652-6a7a-4f55-b76a-261988da6b52, lk-c37484c9-a1ec-4462-a910-0bfb54047a20, lk-bda4c67b-ada2-46f2-9aaf-7e1e8efab2e9; the supervisor's power is stated as a power, not an exception.",
+          "resolutionEvidence": [
+            "p-50471ecf0c8c20ddbb7acf1a",
+            "p-a10daebf51c6540853aaf132",
+            "p-4a7c69718220251226d76e69"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50471ecf0c8c20ddbb7acf1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a10daebf51c6540853aaf132",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a7c69718220251226d76e69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into three records; the original keeps its text and history.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-1716b652-6a7a-4f55-b76a-261988da6b52",
+        "lk-c37484c9-a1ec-4462-a910-0bfb54047a20",
+        "lk-bda4c67b-ada2-46f2-9aaf-7e1e8efab2e9"
+      ]
+    },
+    {
+      "propositionId": "lk-7bc1e8a8-5256-4214-ab51-4db923ee6231",
+      "inputSha256": "5491eff855c11c1a9beaf30c611eb7ab419b50291ce733f6a0431a6a172c8082",
+      "outputSha256": "011ded1e540ab0834054eae9bbecba1fd32769b74c6043883ef44ac57e13604f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two separate articles with different duties and deadlines: art. 4.1.9.3.2 (minimum content of the environmental management system) and art. 4.1.9.3.3 (the operator's yearly expert, independent and objective assessment based on the coordinator's annual report, first by 2028 for M1 and 2029 for M2); the assessment is an independently amendable recurring obligation with its own trigger and deadlines.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "SPLIT: keep this record to art. 4.1.9.3.2 §§ 1-2 (content, justification/reference exceptions, proportionality) and create a separate deadline record for art. 4.1.9.3.3 (yearly assessment; first at the latest in 2028 for M1 and 2029 for M2).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 4.1.9.3.2 (content) and art. 4.1.9.3.3 (yearly assessment, first by 2028 for M1 and 2029 for M2) are separate duties. Split into lk-a64bab20-9597-40ff-a284-0fc999eb08a1 (content, with the justification and reference rules and proportionality) and lk-967acd8b-523f-4239-bf9c-a0c86c587fa4 (deadline record for the yearly assessment).",
+          "resolutionEvidence": ["p-fdf796a1b93a529abe4101f0", "p-715f6ec62930308a40fbe6e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f2] The title gives only the M2 first-assessment year (2029) and omits the M1 year (2028) that timing states.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name both years in the title of the assessment record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The title of lk-967acd8b-523f-4239-bf9c-a0c86c587fa4 names both first-assessment years (2028 for M1, 2029 for M2), quoted in full.",
+          "resolutionEvidence": ["p-715f6ec62930308a40fbe6e4"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two articles with separate duties and timing: the minimum content of an environmental management system (art. 4.1.9.3.2 §§ 1-2, with the justification and cross-reference rules) and the operator's annual expert, independent and objective assessment of the system based on the coordinator's annual report, first by 2028 (M1) or 2029 (M2) (art. 4.1.9.3.3). They are independently amendable and have different triggers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into a content record for art. 4.1.9.3.2 and an annual-assessment deadline record for art. 4.1.9.3.3.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as in f1: lk-a64bab20-9597-40ff-a284-0fc999eb08a1 and lk-967acd8b-523f-4239-bf9c-a0c86c587fa4.",
+          "resolutionEvidence": ["p-fdf796a1b93a529abe4101f0", "p-715f6ec62930308a40fbe6e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fdf796a1b93a529abe4101f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8660cb902ce1dedaa8e89eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715f6ec62930308a40fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into two records; the original keeps its text and history.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-a64bab20-9597-40ff-a284-0fc999eb08a1",
+        "lk-967acd8b-523f-4239-bf9c-a0c86c587fa4"
+      ]
+    },
+    {
+      "propositionId": "lk-9aa831af-7eb8-420f-aa47-0d41a7c38b0a",
+      "inputSha256": "089e96f5e97758a2fc2f587ebc7455b498d3e6f747a632bddea0a3dbc4ee3d11",
+      "outputSha256": "089e96f5e97758a2fc2f587ebc7455b498d3e6f747a632bddea0a3dbc4ee3d11",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the active record lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6 states the same VLAREM II art. 4.1.9.2.2 § 4 rule (at least thirty hours of training per calendar year, working time for an employed coordinator, costs paid by the operator, course hours counted) in the same version from 3 November 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "MERGE: keep lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6; add this record's amending-decree evidence (art. 15 and art. 76, 2°) to it if missing and retire this record with a merge successor edge.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: the ACTIVE record lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6 states the same rule of VLAREM II art. 4.1.9.2.2 § 4 (version from 3 November 2026): at least thirty hours of relevant continuing training per calendar year, training time as normal working time for an employed coordinator, costs reimbursed by the operator, and hours of the supplementary course counting against the thirty hours. That record also records that the thirty-hour rule existed in the earlier art. 4.1.9.1.2, which this record leaves unchecked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Merge into lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6 (keep that record); add art. 15 of the decree of 1 October 2026 as amendment evidence there if wanted.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa74449171bcb7b198ee4ed7",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Unchanged. True duplicate of the ACTIVE record lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6 (outside this package), which states the same art. 4.1.9.2.2 § 4 and already cites art. 15 and art. 76 of the decree (under the source id flemish-industrial-emissions-decree-2026-10-01), so this record adds nothing to narrow to. MERGED needs a MERGED_FROM back-edge in lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6; reported to the orchestrator."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 97,
+      "detail": "exit 0; 9150 propositions (worktree at main 451198054bfc with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5,
+      "detail": "9150 records, 3194 edges, 0 errors, 0 dependency cycles, 31 warnings, none naming a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-f3898611-139b-415a-a218-963ee7724bf5 and validate.history fr-095efea2-4745-4d7e-b544-1d9953e4ed3d",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 17 records at main 49798424a1aa (expectedDigests matched); history requires an IMPROVEMENT chain from the seven starting digests; 10 new successor records"
+    }
+  ],
+  "notes": "One unchanged duplicate (lk-9aa831af) is left OPEN for a merge by a session holding lk-71c1a965; the narrowing of lk-e3229298 is outside this package."
+}

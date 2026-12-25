@@ -1,0 +1,985 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cf959c57e449f11b8c552f8c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round6-20261224-e",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a0faa17cfffb774ab94aa563be01b6d754458c30",
+  "startedAt": "2026-12-24T19:40:21Z",
+  "completedAt": "2026-12-24T19:45:27Z",
+  "assigned": [
+    "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+    "lk-9eb6bc73-e24c-4948-9d94-9935a9c51d33",
+    "lk-b901365a-3103-4107-96ce-9992eaeef073",
+    "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
+    "lk-7a052e0b-d4e8-496a-9ef6-0f27d2407033",
+    "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+    "lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
+    "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+    "lk-8573a605-2360-453e-92a8-30007df87feb",
+    "lk-b7616abd-bde4-4090-8b31-91a596875963",
+    "lk-67011b2d-b791-44e3-a830-19af9a184999"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-584104d7-bb6b-473a-92f4-d55c04729799",
+      "inputSha256": "fa47e4fe2443630ffbe32a99ecde8c325de9657628e150826d2f1fbaba35c84b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The title and the action promise 75% of the basic premium for a rebuilding (herbouw), but art. 5.50 of the same decree (version ID 1550865, from 10 October 2026, passage p-b6ccfdc752996e6e4dccc946) excludes a rebuilding from the art. 5.51 premium in three cases: only buildings that are neither for habitation nor basiskot are demolished; demolition and new construction are not commissioned by the same social housing company; or more than five years passed between provisional acceptance of the demolition works and the premium application. It also caps the additional new dwellings that count at the lower of three or 10% of the original number (rounded to the next natural number). The record restates arts. 5.49 and 5.51 § 4 but neither states nor discloses art. 5.50, so a rebuilding without any right to the premium reads as eligible.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add evidence from passage p-b6ccfdc752996e6e4dccc946 and an exception: 'A rebuilding does not qualify where only buildings not for habitation and not used as basiskot are demolished, where demolition and new construction are not commissioned by the same social housing company, or where more than five years lie between provisional acceptance of the demolition and the premium application; additional dwellings count only up to the lower of three or 10% of the original number (art. 5.50).' Mention art. 5.50 in the title next to arts. 5.49 and 5.51 § 4.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b7cfe5ded7e21ecb20b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e48381fb3cc0cea60774ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f10d5be94d5da96c7657f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-823ddf49734d75f2c08a4e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3262eaeeba0bd192449702e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d5a84e15f9e4cf7077ac81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1812a8e4c031653ae769f61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82": "179a05ab3c102834967a933c66f475ac95d1fed450966867a58b5d7f99d736dc"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fa47e4fe2443630ffbe32a99ecde8c325de9657628e150826d2f1fbaba35c84b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The premium goes to social housing companies in Flanders; a construction company meets the rule only as the contractor that carries out, invoices or documents such works. The amounts of art. 5.51 § 1 concern its deep renovation, dismantling and rebuilding contracts.",
+        "blind": true
+      },
+      "notes": "All amounts, dwelling classes, label thresholds, the scope of the increases (deep energy renovation only) and the transitional rule of art. 20 match the text. Art. 5.52 (EPB and technical conditions) and art. 5.53 § 4 (once per dwelling) are separate records. Non-triggering case: an airtightness increase for a dismantling."
+    },
+    {
+      "propositionId": "lk-9eb6bc73-e24c-4948-9d94-9935a9c51d33",
+      "inputSha256": "69f89234b231655ba3a16b6af952ecc5f62276f9909af4934bfadce11d98375e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The 12-month deadline of art. 5.53 § 3 is asserted with e1, e3 and e4, which all quote art. 5.54 and do not contain it. The statement is correct (passage p-1141bf3c0f7f27933d212429) but not supported by the cited evidence.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 5.53 § 3 (passage p-1141bf3c0f7f27933d212429) as evidence for this timing entry.",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c8d2cb15caeacab7a30df5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d2ae7fe732847dfac63479e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed7347ae72dc041804c1e6bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b7cfe5ded7e21ecb20b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e48381fb3cc0cea60774ddd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Communication guidelines for EU-funded support (site board): not archived.",
+        "VMSW standard form and templates: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "69f89234b231655ba3a16b6af952ecc5f62276f9909af4934bfadce11d98375e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The premium goes to social housing companies in Flanders; a construction company meets the rule only as the contractor that carries out, invoices or documents such works. Progress statements, order letter, site-board photo and system data come from the contractor.",
+        "blind": true
+      },
+      "notes": "The three document lists, the two overheating declarations and the transitional rule match art. 5.54 and arts. 10 and 20 of the amending decree. Three delivery moments of one file are kept together as one document duty. Non-triggering case: an application filed on 9 October 2026."
+    },
+    {
+      "propositionId": "lk-b901365a-3103-4107-96ce-9992eaeef073",
+      "inputSha256": "ef7e403529ee552b04e2568e051f30b96bbc44e5c51423b149d62164f91e2f3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Two conditions that decide the amount appear only in the quotes. Ventilation: EUR 1,500 is for a demand-controlled system with free supply and mechanical extraction with a reduction factor from 0.90 to 0.79, EUR 2,000 for one from 0.79 or for balanced ventilation with heat recovery. Heat network: the premium is for connecting an existing building.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition: 'Ventilation: EUR 1,500 for a demand-controlled system with free supply and mechanical extraction and a reduction factor from 0.90 to 0.79; EUR 2,000 for such a system from 0.79 or for mechanical supply and extraction with heat recovery', and say 'connection of an existing building to a heat network'.",
+          "evidenceIds": ["e13", "e7"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6633d980500b69e86fff6b70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f86b5523aa86580114ad792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-823ddf49734d75f2c08a4e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b7cfe5ded7e21ecb20b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e48381fb3cc0cea60774ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f10d5be94d5da96c7657f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429e2602aec6ba7f0bd51c67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ccfdc752996e6e4dccc946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6a42d6e9-2f06-4aa0-a2ec-3ab98b960d82": "179a05ab3c102834967a933c66f475ac95d1fed450966867a58b5d7f99d736dc"
+      },
+      "unreadSources": [
+        "Ministerial decree of 23 May 2022 (ventilation and control equipment criteria): not read, disclosed in the record."
+      ],
+      "attestation": {
+        "propositionSha256": "ef7e403529ee552b04e2568e051f30b96bbc44e5c51423b149d62164f91e2f3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The premium goes to social housing companies in Flanders; a construction company meets the rule only as the contractor that carries out, invoices or documents such works. Most items require that a contractor newly installs the system.",
+        "blind": true
+      },
+      "notes": "Checked every amount of 9° to 27°, the four heat-network formulas and the EUR 47,000 cap, the solar cap for collective systems, the EPC exemption for 23° and 27°, § 4 and the transitional rule. The label increases and the technical criteria are disclosed as separate records."
+    },
+    {
+      "propositionId": "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
+      "inputSha256": "ea972f8fc0a894f7b4dc4d2f7d2cfd1749c42bd38cc110274b83cb62a3bf8b4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50586b24aecd4a95a3122414",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89594eb7f6b7aa1a980a9fe8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1141bf3c0f7f27933d212429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8d2cb15caeacab7a30df5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d2ae7fe732847dfac63479e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e41b7cfe5ded7e21ecb20b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb582ff4037c2ca3df403d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e48381fb3cc0cea60774ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-330692bb5f0f26c179431019",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d3d18feaef619b73658aef0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5271ca44616eedf49118809a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ea972f8fc0a894f7b4dc4d2f7d2cfd1749c42bd38cc110274b83cb62a3bf8b4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The premium goes to social housing companies in Flanders; a construction company meets the rule only as the contractor that carries out, invoices or documents such works. Its order date, first progress statement and provisional acceptance start or end the periods.",
+        "blind": true
+      },
+      "notes": "The order window, approval before ordering, 80% advance, balance, 12 months, once-only rule, five and ten years and the earlier 24 months all match art. 5.53 and arts. 9 and 20 of the amending decree. The mismatch between § 3 ('art. 5.54, eerste lid') and the completion documents in the third paragraph is real and is rightly left open. Kept as one record because it is one procedure of one article."
+    },
+    {
+      "propositionId": "lk-7a052e0b-d4e8-496a-9ef6-0f27d2407033",
+      "inputSha256": "cb555206465b77748972a3ebc5ddd2afab603a7baff813b2f5e641902f470d7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The statement that the share in common-parts works is reduced by the corresponding Energiebesluit premiums is cited to e6, which quotes only the limitation to the proportional share. The reduction is in a later sentence of the same passage.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend e6 or add a quote with 'De tegemoetkoming wordt vervolgens verminderd met het proportionele aandeel voor die premiewoning ... in de premies, vermeld in artikel 6.4.1/1 van het Energiebesluit'.",
+          "evidenceIds": ["e6"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae008a4f13c92912eeb01d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3010681a894f7d09f07470be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6adef4ee871791f69adbffe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8388591caba5324b18fcc817",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706": "b32019bedee6321c4857da6945934085a09a29fa7caa5aa7a56a623cb21440b5"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb555206465b77748972a3ebc5ddd2afab603a7baff813b2f5e641902f470d7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The allowance concerns renovation works invoiced by a contractor for a dwelling in the Flemish Region; the customer, not the contractor, is the beneficiary.",
+        "blind": true
+      },
+      "notes": "Percentages, landlord definition, the 64 euro/m² rule and its 50%/35% cap match art. 5.191. The minimum of EUR 1,000 and the maxima per category of art. 5.189 § 6 are recorded separately (lk-68ad1be7-29c9-408b-a090-c9d12e82293d); a link to that record would help. Non-triggering case: an ordinary private landlord."
+    },
+    {
+      "propositionId": "lk-ab684187-6a0b-48b5-92cd-5d4a9dcb9706",
+      "inputSha256": "b32019bedee6321c4857da6945934085a09a29fa7caa5aa7a56a623cb21440b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'The contractor invoices the association' is not in the text. Art. 5.191 § 5 only says that the association adds all invoices relating to the common-parts works to its application; it names no addressee. The recommendation in the limitations is likewise an inference.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the sentence from the actor and keep it in the limitations as a practical inference: 'the text does not say in whose name these invoices must be issued'.",
+          "evidenceIds": ["e2"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb0a392ad11f1612f02ff194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae008a4f13c92912eeb01d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8388591caba5324b18fcc817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad238a1cd29ebcc025fddaa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e39156c5bd160310b87cdaa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1ede54ecc6e6599f4c2fe5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3010681a894f7d09f07470be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6adef4ee871791f69adbffe5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit arts. 1.1.1, § 2, 55/1°, 6.4.1/1 and 6.4.1/2: not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "b32019bedee6321c4857da6945934085a09a29fa7caa5aa7a56a623cb21440b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It governs which invoices for common-parts works on an apartment building in Flanders support the allowance; the contractor issues them but does not apply.",
+        "blind": true
+      },
+      "notes": "The two-step application, the two-year limits, the single investor with consent of all owners, the proportional share, the deduction and the double rule on art. 5.189 § 6, second paragraph (not on the whole, correspondingly on the share) match the text. The proof of the share in art. 8 of the ministerial decree of 28 June 2022 was checked."
+    },
+    {
+      "propositionId": "lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
+      "inputSha256": "3d0c9e4c7d6a6a64766d0f8f3d7421ff469cee47c30304b1c948aae7e7a10f07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.187, first paragraph, makes the allowance depend on the income of the occupant and of the married or legally cohabiting partner who also lives in the dwelling. The record gives the ceilings without saying whose income is counted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: 'The income counted is that of the occupant and of the spouse or legally cohabiting partner who also occupies the premium dwelling (art. 5.187, first paragraph)', with a quote from passage p-1dead1df2975673193cba4d0.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4d86e37b7d97d1567f5533e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a123eb0f3464e53b694472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a47cd623258fffe94d045b07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c55b9d9fcc004167f51b3c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dead1df2975673193cba4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8475f82e7225f793621610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a108166025a0c99da4f5f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3010681a894f7d09f07470be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6adef4ee871791f69adbffe5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Adapted income amounts for 2026: not looked up, disclosed in the record.",
+        "Regulation (EU) 2023/2832: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "3d0c9e4c7d6a6a64766d0f8f3d7421ff469cee47c30304b1c948aae7e7a10f07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It decides when the customer of a renovation contractor in Flanders can apply, namely only after the works; the income test is not the contractor’s.",
+        "blind": true
+      },
+      "notes": "All amounts for categories 3 and 4, the dependant rule for a single person, the indexation rule, the property test with its unfit-dwelling exception and the de minimis reference match arts. 5.186 to 5.188 and 5.190."
+    },
+    {
+      "propositionId": "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+      "inputSha256": "4fad68dc3e2373b8391387fbcedb1a5f78f7327e500bda7f4d7aa6df1b0e3015",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The title and quantities require label A+ for every air-to-air heat pump, but annex 1 itself contains a derogation: for air-to-air heat pumps for which no European product label exists for the combination of outdoor and indoor units, the calculation method of point 3 of the annex 2 table applies instead of the label (passage p-308926deec9f2c2b40dc6607; still in the last consolidated version, passage p-a0c198f84288a15582527614). In annex 2 that is Ns of at least 160% up to 12 kW and at least 137% (COP/2.5) above. The record neither states nor discloses this, so a unit combination without a label would wrongly be read as failing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add evidence from passage p-308926deec9f2c2b40dc6607 and an exception: 'Air-to-air heat pumps without a European product label for the combination of outdoor and indoor units: the calculation method for air-to-air heat pumps of annex 2, point 3, applies instead of the label.' Add 'or, without a label for the unit combination, the annex 2 method' to the title or quantities.",
+          "evidenceIds": ["e9", "e11"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The definition of the hybrid heat pump leaves out its last element: both generators are controlled by a common control that selects the most efficient one(s). The rule in point c) that the disabled cooling can only be shown by a non-reversible product option or product is also left out.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend quotes e2 and e3 to the end of points b) and c) and add both elements to the conditions.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1274791b7c161803bf19aab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d1089a366c1b0afc842a037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-748434190879ada7fbeb3389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9949d349e59fe04799a2a6ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953f616ce88b177c22846374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-308926deec9f2c2b40dc6607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-602479ef2efd8666a21bcc5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c14017dfad418b0fa86ae148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fcb11d03e76e14679ede163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84b6c25ce6ec732945340123",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f359b24198a90836dcdd65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68544565f8d8ff6c0aba4f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51d83118986700a1b6a16f0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c2c4c59c729a351b60e8e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8143d958a0c25d1bef9ef0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0c198f84288a15582527614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f25ad6805be39b5d97ae7f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4fad68dc3e2373b8391387fbcedb1a5f78f7327e500bda7f4d7aa6df1b0e3015",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It concerns heat pumps installed by a contractor in Flemish buildings, but only for premium applications filed before 1 July 2025.",
+        "blind": true
+      },
+      "notes": "The replacement on 1 July 2022, both tables, the PV exception, 55 °C, the certificate and the end for applications from 1 July 2025 were checked. The unknown start date of the 2024 table is presented fairly: art. 8 names only arts. 1, 2, 5 and 6, while the Justel notes conflict."
+    },
+    {
+      "propositionId": "lk-8573a605-2360-453e-92a8-30007df87feb",
+      "inputSha256": "5d9c3329778972876de17ce71c8ed0b85af3f3ff4311786f38574b6a2abca9a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b0321358c230a427b9b32be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f451aa8fc7099384b55078d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c922ed41020a8c584fa75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad9a08bd98f2cbf3bf19d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4f5487d786496df1bbb203f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd6cb7880f3e8e8ebd182b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca4c649b13ea736c84b7dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af25e6e1ed296fa68da9646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a": "2317450d5c0f100c8e952edc14fa4395ef09f8602a87981c7fd35dda3a1f3cf1"
+      },
+      "unreadSources": ["Any Antwerp council amendment after December 2023: not archived."],
+      "attestation": {
+        "propositionSha256": "5d9c3329778972876de17ce71c8ed0b85af3f3ff4311786f38574b6a2abca9a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company driving an older diesel van or special maintenance vehicle into the Antwerp zone falls under these windows.",
+        "blind": true
+      },
+      "notes": "All five dated windows, categories, Euro norms and special-vehicle groups match art. 4.1 § 4. The effect of the Flemish order from 15 December 2025 follows from arts. 2.1 and 4.1 § 1 of the regulation (which refer to the order as later amended) and art. 2 § 1, 2°, b) of the order. Art. 4.3 § 2 supports the end-date limitation. The day pass is limited to 12 per calendar year (art. 5.2 § 1). Non-triggering case: a Euro 5 diesel van, already admitted."
+    },
+    {
+      "propositionId": "lk-b7616abd-bde4-4090-8b31-91a596875963",
+      "inputSha256": "5dc21af483d4be840824e23251c7b169acfa1ddedf923e9305827f41443ccb17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ad9a08bd98f2cbf3bf19d37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4f5487d786496df1bbb203f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c7ac91e47e13876cc2d95dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f13618310c782b7103aa1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-875dde69904fed4a8a2a2d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4740546e5c1f9ca6237d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b0321358c230a427b9b32be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f12e59bedd40a21eed29d56d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f451aa8fc7099384b55078d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c922ed41020a8c584fa75d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a": "2317450d5c0f100c8e952edc14fa4395ef09f8602a87981c7fd35dda3a1f3cf1"
+      },
+      "unreadSources": ["Any Antwerp council amendment after December 2023: not archived."],
+      "attestation": {
+        "propositionSha256": "5dc21af483d4be840824e23251c7b169acfa1ddedf923e9305827f41443ccb17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It covers petrol cars and vans of a company entering the Antwerp zone, although the windows start in 2031 and have no effect under the present Flemish order.",
+        "blind": true
+      },
+      "notes": "Both petrol windows, the ceremonial-vehicle ground and the Flemish Euro 2 admission match the texts; the conclusion that the windows have no effect now follows from art. 4.1 § 1. The day pass is limited to 12 per calendar year (art. 5.2 § 1). Non-triggering case: a Euro 5 petrol van, already admitted."
+    },
+    {
+      "propositionId": "lk-67011b2d-b791-44e3-a830-19af9a184999",
+      "inputSha256": "c82fb4df3e9e8742acb4c8b22260504264236a156b4d6f99faa784d50cfb32bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2 § 5 of the same 2017 text (passage p-d4a2bdf1228a449ba32084ec) lets the holder have the derived norm corrected from the certificate of conformity or another document accepted by a public authority, by registration with the municipality at the latest 24 hours after entering the zone. The record presents the derived norm without this correction.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exception with a quote of § 5, noting that '24 uur' became 'de dag' from 1 January 2020.",
+          "evidenceIds": ["e17"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The title claims that M2 and N1 classes II and III run one year later than M1 'from euro 3 on', but no quote covers the euro 4 rows, the M1 euro 3 row or the M1 euro 5 row. The claim is correct against the full tables.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the euro 3, 4 and 5 rows of the M1 table and the euro 4 row of the M2/N1 II-III table.",
+          "evidenceIds": ["e28", "e29"],
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a1b3ef1cb7916630552e175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecef4e10eb0f8029cdd110a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447299839f12a3c70496ef7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a0892bbced12c4a14a8ae46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022a58ff544e0af7bc9f2ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4f74cdff26d9c7fd103325e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4a2bdf1228a449ba32084ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82af69c9dfc664b803a7de29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8987b8c47e4de0e88d823278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44a1a8e0aba70db90430f993",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba1a447448efb2f95f1208a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cedbf30007429a51cd0639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f0fd5ef659b473d39ce57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd7a95b5786e8fed007a010",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9549e4d5632fe24532f1c6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bf4a26f9af7b1baf8944688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6be11df4baecf4b4f56119f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a054d158df4241ca25d91d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3c77baf83c0c2aa412be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4636eb36b2602903b8cccd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac52739bd3a3f411b4e55eb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0aae65fc568aab35e5e7188",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbc98139f770ebf4aef1ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f2a730ac4abe21fe8f43196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a24b375cdb741f61fcd9cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-208992ccdfc8f32209cad4d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex with emission limit values (Gazette page 55502 onwards): unreadable embedded font, disclosed in the record."
+      ],
+      "attestation": {
+        "propositionSha256": "c82fb4df3e9e8742acb4c8b22260504264236a156b4d6f99faa784d50cfb32bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Superseded 2017 wording kept as history; since 1 January 2020 and 15 December 2025 later wordings apply to company vehicles.",
+        "blind": true
+      },
+      "notes": "All light-vehicle rows were compared in Dutch and French, and both French deviations are right. The changes of 2019 and 2023 are described correctly. The limitations mention that Fable reviewed the proposition and that a second reading compared tables; no verdict on this digest was seen."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.3,
+      "detail": "run once by the orchestrator at 1831c9a4daa430968cac15e88a7da9e301ddb65b for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.7,
+      "detail": "run once by the orchestrator at 1831c9a4daa430968cac15e88a7da9e301ddb65b for the wave"
+    }
+  ]
+}

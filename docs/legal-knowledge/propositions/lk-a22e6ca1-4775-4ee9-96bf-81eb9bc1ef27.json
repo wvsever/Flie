@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-a22e6ca1-4775-4ee9-96bf-81eb9bc1ef27",
+  "kind": "obligation",
+  "title": "ORES gas connection regulation (2014), section III.c.5: the wall penetration of the building may be entrusted to the URD or the building owner under the R.T. Gaz and, where applicable, the GRD's indications; the URD or the owner must seal it so that it is water- and gas-tight, unless the GRD offers that service; the passage opening of the connection may not be used for other pipes",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-58a6bc8b1d19e2083b736af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La percée du mur de l'immeuble peut être confiée aux soins de l’URD ou du propriétaire de l'immeuble\nselon les dispositions du R.T. GAZ, et le cas échéant les indications du GRD.\nLa percée dans le mur doit être obturée soit par l’URD soit par le propriétaire de l'immeuble, de manière\nà la rendre étanche à l’eau et au gaz, sauf dans le cas où le GRD offre cette prestation."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ores-gas-connection-regulation-2014",
+      "sourceSha256": "6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b",
+      "passageId": "p-58a6bc8b1d19e2083b736af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'orifice de passage du branchement ne peut être utilisé pour d'autres canalisations."
+    }
+  ],
+  "actor": {
+    "text": "The URD or the building owner (the text names both for the sealing). A contractor making or sealing the penetration for them is bound only through its contract with them, not by the regulation.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Seals the wall penetration water- and gas-tight unless the GRD offers that service, and does not use the passage opening of the connection for other pipes.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The wall penetration may be entrusted to the URD or owner under the R.T. Gaz and, where applicable, the GRD's indications.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The URD or owner need not seal the penetration where the GRD offers that service.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: ORES 'Règlement de raccordement au réseau de distribution gaz' for connection capacity below 250 m³(n)/h, as approved by the CWaPE management committee on 24 April 2014 (erratum 16 May 2014), archived PDF SHA-256 6dceb5d8…; Poppler text extraction. These are distribution-system-operator connection conditions approved by the Walloon regulator, not legislation; they are subordinate to the Walloon gas technical regulation (R.T. Gaz, AGW of 12 July 2007), which prevails in case of conflict.",
+    "In-force status not verified: the regulation says it may be adapted at any time with CWaPE approval and that a new version published on the ORES website replaces it; whether ORES still applies this 2014 text on 9 December 2026, and whether the 2007 R.T. Gaz has since been replaced, was not checked.",
+    "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
+    "The R.T. Gaz provisions on the wall penetration are not archived. The GRD's technical prescriptions referred to are not archived, except ORES sheets G-02 (ores-gas-meter-location-g02) and G-04 (ores-gas-meter-room-g04), which are operator prescriptions (not law) covered by their own records (for example lk-91c54c9c-bb98-4c92-b931-3dcf15e68ee2 and lk-e1d19b0a-c3f0-4941-b6ff-72203ff2d402).",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound).",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-26f3eedc-9c3d-4dd4-9bba-8ce15ab02b9a",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Atomic successor: III.c.5, wall penetration and sealing, and no other pipes through the passage opening."
+    }
+  ]
+}

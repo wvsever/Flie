@@ -1,0 +1,578 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-46c47a0159f8ab28e887432d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "8cad74914ab40878e46286630cb9a690120d578a",
+  "startedAt": "2026-12-24T00:08:21Z",
+  "completedAt": "2026-12-24T00:15:06Z",
+  "assigned": [
+    "lk-03573a75-08b1-4b7e-bf72-5ffb2c3b851c",
+    "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+    "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da",
+    "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+    "lk-30dbf77f-69c0-43b4-919b-6fca63a13f1d",
+    "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+    "lk-960153d5-8d74-4c52-8ef8-d2716ed1ae4a",
+    "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+    "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+    "lk-e8766b27-bd12-4e53-a648-304a842fd507"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03573a75-08b1-4b7e-bf72-5ffb2c3b851c",
+      "inputSha256": "6b2dc1e6dc16685dbcc389cac41ea3fd28139fa394fed3621aa050205424ea52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7665d4d56fcf12d0e982ece4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2241d167f93a8b2a551daca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1c682c8990f7900eb87d01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82098393bc33fb962bb40abc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "DABM art. 3.3.2 as replaced by the decree of 10 July 2026: not read; the M2 meaning is taken from the legend of annex 1 as amended by art. 40, 4°.",
+        "Decree of 11 September 2026 (last earlier amendment of annex 1): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "6b2dc1e6dc16685dbcc389cac41ea3fd28139fa394fed3621aa050205424ea52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rubric 2.2.2 covers crushing and screening of construction and demolition waste at a contractor recycling yard.",
+        "blind": false
+      },
+      "notes": "Art. 41, 11°, art. 40, 3°-4°, art. 15 (new art. 4.1.9.3.1, second paragraph: M2 by 1 July 2028), arts. 74-76 of the decree of 1 October 2026 and the consolidated rubric 2.2.2 rows (flemish-vlarem-ii-1995 and flemish-vlarem-ii-1995-codex-2026-12-13) checked: all listed subrubrics are class 1 and carry M2; 2.2.2 h) is class 3 with no M2. Overlaps but does not duplicate lk-39983f96 (art. 74) and lk-ef8e8038 (M1 deadline)."
+    },
+    {
+      "propositionId": "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
+      "inputSha256": "f1ea3580b73fb3756dfd194c10fb2ed846dbb93fa3c95edefdef48607f240612",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record (kind exception) bundles several rules of rubric 31.1 with their own triggers and actors: the construction-site exclusion, the exclusion of fixed emergency engines below 1 MW under 100 h/year, a separate operator obligation to record the operating hours of those engines, the class thresholds by total nominal thermal input and the 50 % counting rule for emergency engines under 500 h/year. The hours-recording duty is an obligation hidden in an exception record, and the class thresholds are a threshold rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into (1) the construction-site exclusion from rubric 31.1 (e1-e3); (2) the emergency-engine exclusion with the operator duty to record operating hours as an obligation record (e4-e5); (3) the class thresholds of rubric 31.1 with the 50 % counting rule (e6-e11).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The rubric 31.1 remarks also state \"Er kan overlapping zijn met rubriek 43.3.\" (possible overlap with rubric 43.3); the record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the remark on possible overlap with rubric 43.3 to the limitations of the classification successor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebce4aa5304a1412d91801fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Rubric 12.1 and rubric 43.3 of annex 1: not read."],
+      "attestation": {
+        "propositionSha256": "f1ea3580b73fb3756dfd194c10fb2ed846dbb93fa3c95edefdef48607f240612",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site generators and fixed emergency generators or fire-water pumps are common construction-company equipment.",
+        "blind": false
+      },
+      "notes": "Rubric 31.1 text in flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03 (version 1553169, from 3 November 2026, no end date) read in full; every quoted value matches."
+    },
+    {
+      "propositionId": "lk-19e8ad1c-ca99-4be5-b4b4-65aed6aae8da",
+      "inputSha256": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Two definitions (beschermingszone, 2°, and speciale beschermingszone, 18°) are combined in one record; they are used together in art. 4.4.1.2, so this is only a small point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally state each definition in its own record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38063aaba5350e2b993fd58b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7d80904f337a9ba9dcbcfe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da61c8f00bf927f7bcbc6c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Earlier wording of the definitions before the decree of 12 September 2025: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "bfed834030b294ad4b5634351230babe7f13d466922938d6a559b78ac10980ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating-fuel rules for buildings in these zones can apply to company buildings and site offices.",
+        "blind": false
+      },
+      "notes": "Art. 2, 3°, of the decree of 12 September 2025 and art. 100 read; the consolidated art. 1.1.2 version from 12 December 2026 (version 1533300) carries both definitions word for word. The unknown start date of art. 2, 3° is correctly left as an inference."
+    },
+    {
+      "propositionId": "lk-2093728b-4fda-4890-ab1b-9cd21e9f635c",
+      "inputSha256": "78a2aeef1d953cc5f7cc6981d5a103c31619a794e16b835e4d0c13f0667acca8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2.5.2.4.2 § 1, second subparagraph, also allows deciding not to adopt short-term action plans for an ozone alert-threshold risk where there is no significant potential to reduce it; the record states only the PM10/PM2.5 alternative.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the ozone derogation to the exceptions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3188d8af2700ae4c754c7990",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be648d51382738f745eb011e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05137fec9946590a6bb4d997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39540b031a1c8e32448c9ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab77e3acc6ab7d98fb1a54c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree of 1 October 2026 on air quality: not read (Codex copy only)."
+      ],
+      "attestation": {
+        "propositionSha256": "78a2aeef1d953cc5f7cc6981d5a103c31619a794e16b835e4d0c13f0667acca8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Plans may control or suspend construction works.",
+        "blind": false
+      },
+      "notes": "Art. 22 (new art. 2.5.2.4.2), annex 2.5.3.1 section 4 and annex 9 (new annex 2.5.3.9) of the air-quality decree of 1 October 2026 and art. 42 (in force 11 December 2026) read; values and wording match."
+    },
+    {
+      "propositionId": "lk-30dbf77f-69c0-43b4-919b-6fca63a13f1d",
+      "inputSha256": "363e0031ccbb5ecab66d599ca2168406419a06ca427270d6853f7be125eec76c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee984f3b5f1d508e3930ac4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b2b9237ae83829983676d4b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Decree that produced the 2014 version of annex 4.5.4 and the content of row 5°bis: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "363e0031ccbb5ecab66d599ca2168406419a06ca427270d6853f7be125eec76c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a contractor yard or workshop that is a classified installation.",
+        "blind": false
+      },
+      "notes": "Annex 4.5.4 (version 1255925, from 4 October 2014, no end date) read in full and compared with flemish-vlarem-ii-1995-codex-2026-12-13; every row value matches; none of the three archived amending decrees amends annex 4.5.4."
+    },
+    {
+      "propositionId": "lk-6684d369-5dee-42fa-9669-f7b4dcab6007",
+      "inputSha256": "76a7022f5887cc9f2a13c112a39c13f7dd62778f90d4805229fba7628d266edd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The rubric text adds in brackets that a reserve of refrigerant in a storage tank whose supply line is closed off from the cooling circuit is classified (a counter-exception to the buffer-vessel exclusion); the record omits it. The rubric 17 title also limits \"dangerous\" gases to CLP products with at least one hazard pictogram, which the record does not state.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the refrigerant-reserve counter-exception and a condition that only gases carrying at least one CLP hazard pictogram (rubric 17 title) count."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "76a7022f5887cc9f2a13c112a39c13f7dd62778f90d4805229fba7628d266edd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fixed propane or other gas tanks at a depot or site fall in this rubric.",
+        "blind": true
+      },
+      "notes": "Rubric 17 title and 17.1.2.2 in flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03 (version 1553166, from 3 November 2026, no end date) read; classes and thresholds match. No other active record states these classes (predecessor lk-2a2ca13d is SPLIT)."
+    },
+    {
+      "propositionId": "lk-960153d5-8d74-4c52-8ef8-d2716ed1ae4a",
+      "inputSha256": "5cd28f33a298ea0a8c67e2cb6816fd2502ad73bafd4e8ece7a46633771264ff4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de097f91043df45d9feee1bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74f921c8b9790b0ffe307425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ad954ef01bfd461d07cb05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33344d3a85fbcffa53c3f039",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8956fdedcd0ea3201b87faf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77f140d3d9d81eaed546af08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483fed57e8cf04517424d180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c3eada7bbe199c083360f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c328e64b25759bb338695c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775b54b3272e330d79961937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73ac063aba98e9e3c9570973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcce70bb5ae1a070cc7a38b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31bda3be5e35985a7ab15ace",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Rendered page images of the Official Gazette of 10 September 2013 (annex 4.1.12 form): not viewed; only the text layer and the hand transcription were read.",
+        "Flemish government decree of 3 May 2019, art. 193 (2019 changes to the form): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "5cd28f33a298ea0a8c67e2cb6816fd2502ad73bafd4e8ece7a46633771264ff4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified depot, fuel store or site installation.",
+        "blind": false
+      },
+      "notes": "Art. 4.1.12.3 (from 20 September 2013) and art. 4.1.12.2 (from 3 November 2026) read in flemish-vlarem-ii-1995-codex-2026-12-13; the voorval definition read in art. 1.1.2 version 1533300; the form questions and (*) marks read in the transcription passages and the Codex note on the 2019 changes."
+    },
+    {
+      "propositionId": "lk-c50f66c2-0170-47fc-af45-e9555aa98701",
+      "inputSha256": "bb71927dd33d2580ff9e2f7b720f5e591f90cc54bde1c103f748fd0e8fb298fa",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines four articles with separate rules: the scope of subsection 5.17.4.5 (art. 5.17.4.5.1), the periodic IR-camera check with its frequencies and volume exemptions and the EN 15446 alternative (art. 5.17.4.5.2), the requirement that a recognised air laboratory performs the measurements (art. 5.17.4.5.3) and the inspection report, video recording and five-year retention duty of the operator (art. 5.17.4.5.4). These have different actors (operator, laboratory) and different timing (check frequency versus five-year retention).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e15", "e17", "e21", "e22", "e23"],
+          "proposedCorrection": "Split into (1) the periodic leak check of art. 5.17.4.5.2 §§ 1-4 and 6 with the scope of art. 5.17.4.5.1 as conditions; (2) the recognised-laboratory measurement requirement of art. 5.17.4.5.3 with the open point on § 6; (3) the inspection report, video recording and five-year retention of art. 5.17.4.5.4.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31c50edccae2c55576312163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fe538d379aef43dee59aebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78b2d92763b274a0ed8410f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a69e4f2e07d5c8600ad83b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f2dcf605c4560975adf007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da3f713d884227c0742285c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48999a4d8c028aed66f96f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff85aa410463a7a9e992127b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f69bcd8954496c12018462e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f4657917077dc475d5f9452",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49a5b45774b735949ff6e5a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e83babd7ae53fbe751c715d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM title III chapters 3.7 and 3.9: not read.",
+        "CLP Regulation (CMR categories): not read."
+      ],
+      "attestation": {
+        "propositionSha256": "bb71927dd33d2580ff9e2f7b720f5e591f90cc54bde1c103f748fd0e8fb298fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor fuel yard with above-ground rubric 17 tanks holding petrol can be in scope.",
+        "blind": false
+      },
+      "notes": "Arts. 5.17.4.5.1-5.17.4.5.4 (from 12 December 2026) read in flemish-vlarem-ii-1995-codex-2026-12-13 and art. 17 and art. 100 of the decree of 12 September 2025; wording and values match."
+    },
+    {
+      "propositionId": "lk-d6c12e1c-9674-46c8-829e-599379e9cec3",
+      "inputSha256": "1a8487a400ff50d4e2fa634686c368ae7d2a1f303a70254ebb7e89451370c097",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title says that outside the exceptions \"storage and sorting of mixed non-hazardous streams including construction and demolition waste is rubric 2.2.1 c\". Rubric 2.2.1 c) covers only installations where two or more waste streams are separated; storage without such separation falls under rubric 2.1.1 (stated in active record lk-16e677a0), and other subrubrics may apply. The 2.2.1 c) classes are also already stated in active record lk-ca835b0c, so they add a second rule to this exception record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Remove the 2.2.1 c) classification from the title and quantities and refer to lk-ca835b0c (rubric 2.2.1) and lk-16e677a0 (rubric 2.1.1) for the classification that applies outside the title exceptions.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The rubric 2 title lists nine exceptions; exceptions 4 to 9 (take-back obligations, closed containers for multimodal transport, batteries and others) are not mentioned, and the record does not say it covers only 1 to 3. Exception 3 also excludes animal by-products managed by processors of animal by-products.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the limitations that only title exceptions 1 to 3 are covered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 11 September 2026 (last earlier amendment of annex 1): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "1a8487a400ff50d4e2fa634686c368ae7d2a1f303a70254ebb7e89451370c097",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors store and sort their own construction waste at their operating seat.",
+        "blind": false
+      },
+      "notes": "Rubric 2 title and rubric 2.2.1 c) in flemish-vlarem-ii-annex-1-rubrics-1-2-2026-11-03 (version 1553161, from 3 November 2026) read; the quoted exceptions match."
+    },
+    {
+      "propositionId": "lk-e8766b27-bd12-4e53-a648-304a842fd507",
+      "inputSha256": "d889bcaa501054f2b86f829a427f48e3be4bf6eecb3ad9802271fec43bcf030e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The term is also used in annex 1, rubric 2.3.4, exceptions 1 and 6 (burning in heaters is not classified), which the record does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the use of the term in the rubric 2.3.4 exceptions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38063aaba5350e2b993fd58b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7d80904f337a9ba9dcbcfe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435db22208bd8b80c6a8ab43",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Earlier wording of the definition before the decree of 12 September 2025: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "d889bcaa501054f2b86f829a427f48e3be4bf6eecb3ad9802271fec43bcf030e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Solid-fuel heaters may be used on construction sites or yards.",
+        "blind": false
+      },
+      "notes": "Definition 17° in art. 2, 3°, of the decree of 12 September 2025 and in the consolidated art. 1.1.2 version 1533300 read; art. 6.11.1, 6°, read in flemish-vlarem-ii-1995-codex-2026-12-13 (from 5 September 2016)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8cad74914ab40878e46286630cb9a690120d578a",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8cad74914ab40878e46286630cb9a690120d578a",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.0
+    }
+  ],
+  "notes": "Verified against archived Codex texts in legal-sources; nine members attested non-blind because of knownReviewExposure in the prepared bundle; lk-6684d369 blind."
+}

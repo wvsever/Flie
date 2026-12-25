@@ -17,6 +17,9 @@ import { CustomerSession } from '../session/customer-session';
 import { afterPaint } from '../shared/focus';
 import { localToday } from '../shared/today';
 import { formatVisitDate } from '../shared/visit-format';
+import { CustomerDefects } from './customer-defects';
+import { CustomerExtras } from './customer-extras';
+import { CustomerHandover } from './customer-handover';
 import { SharedPhotoGrid, type PhotoLoader } from './shared-photo-grid';
 
 interface ProjectVisits {
@@ -29,12 +32,12 @@ interface ProjectVisits {
 
 /**
  * What a customer sees (ADR 0029): their projects and, for each, the visits the office confirmed,
- * with what to prepare, and the progress photos the office shared. Only what the server sends a customer is shown: never workers, hours,
- * costs or addresses.
+ * with what to prepare, the progress photos and handover file it shared, and extra work to approve.
+ * Only what the server sends a customer is shown: never workers, hours, costs or addresses.
  */
 @Component({
   selector: 'flie-customer-home',
-  imports: [SharedPhotoGrid],
+  imports: [CustomerDefects, CustomerExtras, CustomerHandover, SharedPhotoGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .visit {
@@ -92,6 +95,7 @@ interface ProjectVisits {
       @for (project of projects(); track project.id) {
         <section class="stack" [attr.aria-labelledby]="'project-' + project.id">
           <h2 [id]="'project-' + project.id">{{ project.label }}</h2>
+          <flie-customer-extras [projectId]="project.id" />
           @if (project.visits.length === 0) {
             <p class="muted">{{ i18n.t('customerArea.noVisits') }}</p>
           }
@@ -185,6 +189,8 @@ interface ProjectVisits {
               }
             </article>
           }
+          <flie-customer-defects [projectId]="project.id" />
+          <flie-customer-handover [projectId]="project.id" />
           <h3 [id]="'photos-' + project.id">{{ i18n.t('sharedPhotos.title') }}</h3>
           <flie-shared-photo-grid [photos]="project.photos" [load]="project.loadPhoto" />
         </section>

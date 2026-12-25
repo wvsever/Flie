@@ -1,5 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { SIGN_SCOPE } from '../../src/worker/adapters/d1-site-log-store';
+import { recordSealer } from '../../src/worker/adapters/record-cipher';
 import { call, DEMO, json, resetDatabase, signIn } from '../support/api';
 
 const HARBOUR = '8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b01';
@@ -68,6 +70,19 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO accident_log (id, worker_id, place, happened_on, happened_at, told_on, commuting, activity, event, police, third_party, witnesses, handling, created_at, updated_at) VALUES (?, ?, 'Depot', '2026-06-02', '10:20', '2026-06-02', 0, 'Climbing (demo)', 'Slipped (demo)', 'no', 'no', 'no', 'first-aid', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // Work Robin did on a boiler in service (BC57, ADR 0116).
+    env.DB.prepare(
+      "INSERT INTO maintained_appliances (id, worksite_id, kind, label, created_at, updated_at) VALUES ('6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c91', ?, 'boiler', 'Boiler (demo)', ?, ?)",
+    ).bind(HARBOUR, at, at),
+    env.DB.prepare(
+      "INSERT INTO appliance_visits (id, appliance_id, done_on, kind, worker_id, created_at) VALUES (?, '6a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c91', '2026-06-02', 'full-service', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
+      "INSERT INTO vehicles (id, label, odometer_unit, created_at, updated_at) VALUES ('60606060-1111-4222-8333-444455556666', 'Van 60 (demo)', 'km', ?, ?)",
+    ).bind(at, at),
+    env.DB.prepare(
+      "INSERT INTO vehicle_letters (id, vehicle_id, facts_on, sender, holder, worker_id, outcome, created_at, updated_at) VALUES ('60606060-2222-4222-8333-444455556666', '60606060-1111-4222-8333-444455556666', '2026-06-02', 'federal', 'company', ?, 'open', ?, ?)",
+    ).bind(ROBIN, at, at),
     env.DB.prepare(
       "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2026-01-01', ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
@@ -77,6 +92,63 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO travel_days (id, worker_id, travel_date, role, kilometre_tenths, created_at) VALUES (?, ?, '2026-01-05', 'own', 425, ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
+    // Confirmed team work and part-time terms (BC51 and BC55).
+    env.DB.prepare(
+      "INSERT INTO team_work_days (id, worksite_id, work_date, outcome, task, confirmed_by, confirmed_at) VALUES (?, ?, '2026-01-05', 'team', 'Formwork (demo)', ?, ?)",
+    ).bind(ROBIN, HARBOUR, DEMO.employee, at),
+    env.DB.prepare(
+      'INSERT INTO team_work_members (team_work_id, worker_id, minutes) VALUES (?1, ?1, 480)',
+    ).bind(ROBIN),
+    env.DB.prepare(
+      "UPDATE engagements SET part_time_schedule = 'variable', part_time_weekly_minutes = 1440 WHERE worker_id = ?",
+    ).bind(ROBIN),
+    env.DB.prepare(
+      "INSERT INTO supplement_hours (id, worker_id, work_date, supplement, case_no, minutes, created_at) VALUES (?, ?, '2026-01-05', 'high-rise', 1, 90, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
+      "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'plumbing', '2026-01-01', ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
+      "INSERT INTO worker_items (id, worker_id, kind, name, quantity, given_on, created_at, updated_at) VALUES (?1, ?2, 'protective', 'Harness (demo)', 1, '2026-01-05', ?3, ?3)",
+    ).bind(crypto.randomUUID(), ROBIN, at),
+    env.DB.prepare(
+      "INSERT INTO sick_pay_claims (id, worker_id, first_day, kind, created_at, updated_at) VALUES (?, ?, '2026-05-04', 'certificate', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
+    // Encrypted records (ADR 0153); without the key the export says that each one is there.
+    ...(
+      [
+        ['flexi-job', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
+        ['student-contract', '6a3d2e5c-8f4b-4c1d-9e2a-3b4c5d6e7f02', null],
+        ['worker-request', null, '2026-12-31'],
+        ['weather-notice-number', null, '2026-12-31'],
+      ] as const
+    ).map(([register, engagement, keptFrom]) =>
+      env.DB.prepare(
+        "INSERT INTO sealed_worker_records (id, register, worker_id, engagement_id, kept_from, sealed, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, 'v1.demo.demo', ?6, ?6)",
+      ).bind(crypto.randomUUID(), register, ROBIN, engagement, keptFrom, at),
+    ),
+    env.DB.prepare(
+      'INSERT INTO leave_allowances (id, worker_id, year, half_days, created_at, updated_at) VALUES (?, ?, 2026, 40, ?, ?)',
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
+    env.DB.prepare(
+      "INSERT INTO trainings (id, title, kind, formal, starts_on, ends_on, created_at, updated_at) VALUES (?, 'Height (demo)', 'weekday', 1, '2026-05-06', '2026-05-06', ?, ?)",
+    ).bind(order, at, at),
+    ...[ROBIN, KIM].map((id) =>
+      env.DB.prepare(
+        "INSERT INTO training_attendance (training_id, worker_id, training_date, minutes) VALUES (?, ?, '2026-05-06', 240)",
+      ).bind(order, id),
+    ),
+    ...[
+      [ROBIN, KIM],
+      [KIM, ROBIN],
+    ].map(([person, mentor]) =>
+      env.DB.prepare(
+        "INSERT INTO apprentices (id, worker_id, mentor_worker_id, kind, starts_on, created_at, updated_at) VALUES (?, ?, ?, 'student', '2026-05-04', ?, ?)",
+      ).bind(crypto.randomUUID(), person, mentor, at, at),
+    ),
+    env.DB.prepare(
+      "INSERT INTO privacy_log (id, kind, received_on, request_type, worker_id, note, created_at, updated_at) VALUES (?, 'request', '2026-01-05', 'access', ?, 'Asked by letter', ?, ?)",
+    ).bind(crypto.randomUUID(), ROBIN, at, at),
     env.DB.prepare(
       "INSERT INTO absence_requests (id, worker_id, category, first_date, last_date, minutes, state, version, requested_by, created_at, updated_at) VALUES (?, ?, 'holiday', '2026-06-04', '2026-06-04', 1440, 'pending', 1, ?, ?, ?)",
     ).bind(ROBIN, ROBIN, DEMO.employee, at, at),
@@ -236,6 +308,34 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
+    // The company's own asbestos removal on the same order (BC48, ADR 0198).
+    env.DB.prepare(
+      "INSERT INTO work_order_asbestos_removals (work_order_id, method, version, updated_by, updated_at) SELECT work_order_id, 'simple', 1, ?, ? FROM ground_findings WHERE id = 'd0e1f2a3-0000-4000-8000-00000000f001'",
+    ).bind(DEMO.employee, at),
+    // The asbestos check on the same order, with what followed a find (BC48, ADR 0096).
+    env.DB.prepare(
+      "INSERT INTO work_order_asbestos (work_order_id, answer, answered_on, reference, version, updated_by, updated_at) SELECT work_order_id, 'doubt', '2026-06-01', NULL, 1, ?, ? FROM ground_findings WHERE id = 'd0e1f2a3-0000-4000-8000-00000000f001'",
+    ).bind(DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO asbestos_finding_outcomes (finding_id, restart_on, restart_by, version, updated_by, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000f001', '2026-06-02', 'Site management (demo)', 1, ?, ?)",
+    ).bind(DEMO.employee, at),
+    // A round of photos of the street Robin recorded (BC54, ADR 0127).
+    env.DB.prepare(
+      "INSERT INTO condition_rounds (id, worksite_id, kind, taken_on, recorded_by, recorded_at, updated_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c001', ?, 'before', '2026-06-01', ?, ?, ?)",
+    ).bind(HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO condition_places (id, round_id, place, interior, recorded_by, recorded_at) VALUES ('d0e1f2a3-0000-4000-8000-00000000c002', 'd0e1f2a3-0000-4000-8000-00000000c001', 'Number 14 (demo)', 0, ?, ?)",
+    ).bind(DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO condition_photos (id, place_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at, stored_at) VALUES (?, 'd0e1f2a3-0000-4000-8000-00000000c002', ?, ?, 'image/jpeg', 10, ?, 'stored', ?, ?)",
+    ).bind(
+      crypto.randomUUID(),
+      DEMO.employee,
+      `photos/${crypto.randomUUID()}`,
+      'c'.repeat(64),
+      at,
+      at,
+    ),
     // An expense receipt Robin submitted (BC14, ADR 0037), rejected with a reason, after an
     // earlier rejection Robin corrected (ADR 0037 amendment).
     env.DB.prepare(
@@ -289,6 +389,66 @@ async function fixture(): Promise<void> {
   ]);
 }
 
+const KEY = btoa(String.fromCharCode(...Array.from({ length: 32 }, (_, index) => index + 1)));
+/** The logs of a site (ADRs 0150 to 0152) with Robin as recorder and as contact for the signs. */
+async function siteLogs(): Promise<void> {
+  const at = '2026-06-01T08:00:00.000Z';
+  const sealer = await recordSealer({ OFFICIAL_ID_KEY: KEY });
+  if (sealer === null) throw new Error('no key');
+  const [event, contact, round, job] = Array.from({ length: 4 }, () => crypto.randomUUID());
+  const seal = (id: string | undefined, fields: object) =>
+    sealer.seal(SIGN_SCOPE, String(id), fields);
+  const sign =
+    'INSERT INTO sign_records (id, worksite_id, kind, worker_id, recorded_by, counts_from, sealed, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)';
+  const day = at.slice(0, 10);
+  const file = crypto.randomUUID();
+  await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO after_sales_files (id, place, reported_on, description, basis, state, version, created_at, updated_at) VALUES (?, 'Example Street 1', '2026-06-01', 'Draught (demo)', 'undecided', 'new', 1, ?, ?)",
+    ).bind(file, at, at),
+    env.DB.prepare(
+      "INSERT INTO after_sales_repairs (id, file_id, done_on, outcome, note, recorded_by, created_at) VALUES (?, ?, '2026-06-02', 'repaired', 'Seal replaced (demo)', ?, ?)",
+    ).bind(crypto.randomUUID(), file, DEMO.employee, at),
+    env.DB.prepare(
+      "INSERT INTO pollution_events (id, worksite_id, cause, happened_on, place, recorded_by, created_at, updated_at) VALUES (?, ?, 'caused', '2026-06-01', 'By the shed (demo)', ?, ?, ?)",
+    ).bind(event, HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO pollution_notices (id, worksite_id, event_id, party, told_on, how, recorded_by, created_at, updated_at) VALUES (?, ?, ?, 'client', '2026-06-01', 'phone', ?, ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, event, DEMO.employee, at, at),
+    env.DB.prepare(sign).bind(
+      contact,
+      HARBOUR,
+      'contact',
+      ROBIN,
+      DEMO.admin,
+      day,
+      await seal(contact, { name: null, phone: '0000 00 00 01', firm: null }),
+      at,
+      at,
+    ),
+    env.DB.prepare(sign).bind(
+      round,
+      HARBOUR,
+      'round',
+      null,
+      DEMO.employee,
+      day,
+      await seal(round, { madeOn: day, remark: 'Cone moved (demo)' }),
+      at,
+      at,
+    ),
+    env.DB.prepare(
+      "INSERT INTO site_log_photos (id, pollution_event_id, uploader_user_id, object_key, content_type, size_bytes, sha256, state, created_at) VALUES (?, ?, ?, 'site-logs/demo', 'image/jpeg', 100, ?, 'stored', ?)",
+    ).bind(crypto.randomUUID(), event, DEMO.employee, 'a'.repeat(64), at),
+    env.DB.prepare(
+      "INSERT INTO pumping_jobs (id, worksite_id, label, recorded_by, created_at, updated_at) VALUES (?, ?, 'Basement (demo)', ?, ?, ?)",
+    ).bind(job, HARBOUR, DEMO.employee, at, at),
+    env.DB.prepare(
+      "INSERT INTO pumping_readings (id, worksite_id, job_id, meter, read_on, litres, recorded_by, created_at, updated_at) VALUES (?, ?, ?, 'M1', '2026-06-01', 1000, ?, ?, ?)",
+    ).bind(crypto.randomUUID(), HARBOUR, job, DEMO.employee, at, at),
+  ]);
+}
+
 let admin = '';
 beforeEach(async () => {
   await resetDatabase();
@@ -299,7 +459,11 @@ beforeEach(async () => {
 
 describe('personal data export', () => {
   it('contains every section for the person, and nothing of anyone else', async () => {
-    const response = await call(`/api/v1/privacy/export?workerId=${ROBIN}`, { cookie: admin });
+    await siteLogs();
+    const response = await call(`/api/v1/privacy/export?workerId=${ROBIN}`, {
+      cookie: admin,
+      env: { OFFICIAL_ID_KEY: KEY },
+    });
     expect(response.status).toBe(200);
     expect(response.headers.get('content-disposition')).toContain('attachment');
     const data = await json<Export>(response);
@@ -311,6 +475,7 @@ describe('personal data export', () => {
       [
         'absenceRequests',
         'absences',
+        'privacyRequests',
         'accidents',
         'agencyInvoiceLines',
         'agentProposals',
@@ -334,6 +499,7 @@ describe('personal data export', () => {
         'sessions',
         'shifts',
         'siteDiaryEntries',
+        'studentContracts',
         'weatherStops',
         'weatherStopsRecorded',
         'weekendNoticesRecorded',
@@ -343,17 +509,44 @@ describe('personal data export', () => {
         'snagsRecorded',
         'groundFindingsRecorded',
         'groundFindingReports',
+        'asbestosAnswers',
+        'asbestosRemovals',
+        'asbestosOutcomes',
         'groundFindingPhotos',
+        'conditionRounds',
+        'conditionPlaces',
+        'conditionPhotos',
+        'pollutionRecorded',
+        'pollutionNotices',
+        'repairsRecorded',
+        'signContact',
+        'signRecords',
+        'siteLogPhotos',
+        'pumpingReadings',
+        'pumpingJobs',
         'timeAdjustments',
         'timeEvents',
         'timesheetApprovals',
         'timesheets',
         'worker',
         'workOrders',
+        'workerRequests',
+        'weatherNoticeNumbers',
         'workingTimeAgreements',
         'wageCategories',
         'travelDays',
+        'supplementHours',
+        'ownTools',
+        'workerItems',
+        'teamWork',
+        'teamWorkConfirmed',
         'vehicleAssignments',
+        'vehicleLetters',
+        'sickPayClaims',
+        'leaveAllowances',
+        'trainingAttendance',
+        'apprenticeships',
+        'mentorOf',
         'trips',
         'tripCorrections',
         'expenseReceipts',
@@ -365,10 +558,17 @@ describe('personal data export', () => {
         'workstationSheets',
         'welcomesAccompanied',
         'firstAidCard',
+        'flexiJobs',
+        'applianceVisits',
         'welcomesOrganised',
       ].sort(),
     );
     expect(data.sections['vehicleAssignments']).toHaveLength(1);
+    // Readable in the export, encrypted in the database (ADR 0151).
+    expect(data.sections['signContact']?.[0]).toMatchObject({ phone: '0000 00 00 01' });
+    expect(data.sections['signRecords']).toMatchObject([
+      { kind: 'round', remark: 'Cone moved (demo)' },
+    ]);
     expect(data.sections['siteCoordinatorLinks']).toEqual([
       {
         worksite: 'Harbour Lane 12 (demo)',

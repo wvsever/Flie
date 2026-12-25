@@ -76,6 +76,33 @@ describe('MyWorkOrders', () => {
     expect(links).toEqual(['/work-orders/o2/ground-works']);
   });
 
+  it('keeps a technician’s job on the phone, and forgets it with the order (ADR 0176)', async () => {
+    await render([order({ serviceJob: true })]);
+    expect(root.querySelector('a[href="/work-orders/o1/job"]')).not.toBeNull();
+    http.expectOne('/api/v1/work-orders/o1/job').flush({ enabled: true });
+    await settle(fixture);
+    const device = await TestBed.inject(DEVICE_STORE);
+    expect(await device.get('cache:robin:job:o1')).toEqual({ enabled: true });
+    fixture.destroy();
+    fixture = TestBed.createComponent(MyWorkOrders);
+    fixture.detectChanges();
+    http.expectOne('/api/v1/me/work-orders').flush({ workOrders: [] });
+    await settle(fixture);
+    expect(await device.get('cache:robin:job:o1')).toBeUndefined();
+  });
+
+  it('asks to photograph insulation on its sites only, while the work can still be done (BC62)', async () => {
+    await render([
+      order(),
+      order({ id: 'o2', state: 'completed' }),
+      order({ id: 'o3', worksiteId: 'elsewhere' }),
+    ]);
+    expect(root.textContent).not.toContain('Photograph it');
+    fixture.componentRef.setInput('insulationSites', [order().worksiteId]);
+    await settle(fixture);
+    expect(root.textContent.match(/Photograph it and its label first/g)).toHaveLength(1);
+  });
+
   it('starts an assigned order with the version the worker saw', async () => {
     await render([order()]);
     expect(root.textContent).toContain('Replace gutter');
@@ -352,6 +379,20 @@ describe('SiteWorkOrders', () => {
 
   afterEach(() => {
     fixture.destroy();
+  });
+
+  it('links to installed equipment for administrators, only while the company keeps it', async () => {
+    const link = () => root.querySelector('a[href$="/installed-devices"]');
+    await render([order({ state: 'draft', assigneeWorkerId: null, assigneeName: null })], true);
+    expect(link()).toBeNull();
+    http.expectOne('/api/v1/company-choices').flush({ installerNotices: true });
+    await settle(fixture);
+    expect(link()).not.toBeNull();
+    fixture.destroy();
+    TestBed.resetTestingModule();
+    await render([order({ state: 'draft', assigneeWorkerId: null, assigneeName: null })], false);
+    http.expectNone('/api/v1/company-choices');
+    expect(link()).toBeNull();
   });
 
   it('offers only workers on the site on the planned date, and assigns one', async () => {

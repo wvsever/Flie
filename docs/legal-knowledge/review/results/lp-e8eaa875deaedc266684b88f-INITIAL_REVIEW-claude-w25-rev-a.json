@@ -1,0 +1,698 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e8eaa875deaedc266684b88f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+  "startedAt": "2026-12-24T13:58:20Z",
+  "completedAt": "2026-12-24T14:03:30Z",
+  "assigned": [
+    "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+    "lk-38edc5f9-dccd-4ba4-bde9-a92cd3c63e7a",
+    "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+    "lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f",
+    "lk-4a088aa2-8167-448e-a87e-8b8eeba144f8",
+    "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+    "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+    "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+    "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+    "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec",
+      "inputSha256": "188072ec3a2b91e1e8eb1b9266bee231ad8f4aae652f9328374b73172614291d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The shared limitation gives the decree's entry into force as 1 July 1999 (Justel header). Art. 13 of the decree puts arts. 3 to 7 into force on the first day of the fifth month after publication (21 May 1999), i.e. 1 October 1999; this record states an art. 5 or art. 7 rule. Historical only; no effect on current application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 3 to 7 entered into force on 1 October 1999 under art. 13 (first day of the fifth month after publication), the rest of the decree on 1 July 1999; link lk-f684bb25-24b0-442d-81e4-9f1528aacaf9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b"
+      },
+      "unreadSources": [
+        "annexes 1-4 of the ministerial decree of 7 May 1999 (drawings not captured by text extraction)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "188072ec3a2b91e1e8eb1b9266bee231ad8f4aae652f9328374b73172614291d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the public road in Flanders or Brussels must signal them under this ministerial decree (repealed in Wallonia from 1 March 2021, save the art. 73 transitional rule of the Walloon decree).",
+        "blind": true
+      },
+      "notes": "Art. 7.1.2 checked against the Gazette passages and the Justel consolidated Dutch text (updated to 11 February 2021): 'bovendien/de plus', D1 at about 45 deg showing the mandatory direction, F21 in the middle where traffic passes on both sides, facing the traffic and where possible at least 1.50 m high, D1 at least 0.70 m, F21 at least 0.60 x 0.40 m; art. 7.3 escort correct; art. 7.5 handled in lk-4bd1d4f4. Scope art. 7.1 and category 6 (art. 1.11) read. No duplicate ACTIVE record on origin/main (predecessor lk-cb40d343 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-38edc5f9-dccd-4ba4-bde9-a92cd3c63e7a",
+      "inputSha256": "8edfb614173202f4274712ced6c09eb904d3f2beb8fb69c4028b4227bb7b3dd8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e12", "e14", "e15", "e20", "e21"],
+          "explanation": "The record joins in one obligation the whole of art. 2: strongly hindering works on motorways (2.1.1), strongly hindering works on other public roads (2.1.2, with its own distances and the annex 4 barrier where local traffic is allowed), and hardly hindering works on motorways and other roads (2.2.1, 2.2.2, with or without narrowing and the 1.00 m corridor). These are independently amendable rules with their own triggers (type of road, degree of hindrance), and the conditions array mixes them so that a reader cannot tell which distances apply to which case. The sibling art. 3 has already been split into 3.1 and 3.2 (lk-645ec2d9, lk-60e5067f).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into at least art. 2.1 (strongly hindering: motorways and other roads, possibly further split) and art. 2.2 (hardly hindering), each stating advance, start, lateral and end signalling for its case; keep the lane-marking rule of art. 2.1.1.5 with the motorway record and say art. 2.1.2 does not refer to it.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "evidenceIds": ["e8", "e9"],
+          "explanation": "Art. 2.1.1.3 offers an alternative to lateral type II beacons at most 30 m apart: a physical separation in alternating white and red or carrying type III annex 2 devices. The record presents the beacons as the only option. Start signalling (type II annex 3 device on each closed lane, 2.1.1.2), end signalling (F47 about 50 m beyond, 2.1.1.4) and the art. 6.1 modifications for daylight category 5 works are not stated or linked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "In the split records, state the physical-separation alternative, the start and end signalling, and link lk-76337821 for art. 6.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-110b1d121225e73ac5693b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1890f7854f91c6503fef282d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5c16a312d907ecb21857f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d845e94398cbbba81845289c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b6687b4bc62b571cdcda0e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af17c467258e4f7d8ebfc0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287071603d125224bb44fc8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25112819795af3ee67e15fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee49b85d050e6f92a2c3c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-145f3aa091593e9553ce16a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f753677747a271babdc0b4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0746902fc970ffdc8eb241b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5f38303d781b1e33c4870de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-799b0716c296a5594799a738",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "annexes 1-4 of the ministerial decree of 7 May 1999 (drawings not captured by text extraction)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "notes": "Art. 2 read in full in the Justel consolidated Dutch text; the stated distances match (A31 at least 150 m, beacons at most 5 m, F79-F85 1,500/1,000/250 m, C43 90 at 1,100 m and 70 at 500 m, A51 3,000-1,500 m, both sides; lateral beacons at most 30 m with 0.50 m safety zone; lane markings over 7 calendar days in 2.1.1.5 only). No duplicate ACTIVE record (lk-f2c2d730 holds the classification of arts. 1.11, 2.1 and 2.2, a different rule)."
+    },
+    {
+      "propositionId": "lk-452e9784-44b3-46c1-b228-00a94cebaa3a",
+      "inputSha256": "f8b2382afee2ffe9b6dfbdaf2495dcc1a85ed2320e2167ba2163a499d5c697bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The shared limitation gives the decree's entry into force as 1 July 1999 (Justel header). Art. 13 of the decree puts arts. 3 to 7 into force on the first day of the fifth month after publication (21 May 1999), i.e. 1 October 1999; this record states an art. 5 or art. 7 rule. Historical only; no effect on current application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 3 to 7 entered into force on 1 October 1999 under art. 13 (first day of the fifth month after publication), the rest of the decree on 1 July 1999; link lk-f684bb25-24b0-442d-81e4-9f1528aacaf9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "annexes 1-4 of the ministerial decree of 7 May 1999 (drawings not captured by text extraction)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "f8b2382afee2ffe9b6dfbdaf2495dcc1a85ed2320e2167ba2163a499d5c697bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the public road in Flanders or Brussels must signal them under this ministerial decree (repealed in Wallonia from 1 March 2021, save the art. 73 transitional rule of the Walloon decree).",
+        "blind": true
+      },
+      "notes": "Art. 5.1 read in the Gazette passages and the Justel consolidated text: A31 with type I panel 50 m ahead, annex 4 device with at least one amber flashing light, corridor 1.50 m / 2 m / exceptionally 1 m, type II annex 2 separation adequately lit, cones at least 0.40 m, level difference above 0.20 m solid device or net, otherwise type II cones at most 5 m apart, lighting with white or yellowish lamps, F47 about 25 m. Category 4 scope (art. 1.11) and art. 6.4 read. No duplicate (predecessor lk-94099822 is SPLIT)."
+    },
+    {
+      "propositionId": "lk-48ffbf0a-dade-4701-b3bd-83d016a97a3f",
+      "inputSha256": "95861d3a4480d47b628ff8969967db8607972ba3cb16528a3f335dd7e02daca7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "explanation": "The record joins three independently amendable provisions with different triggers: art. 1.3.1 (all road signs retroreflective or self-lit; certain stripes retroreflective, always applicable), art. 1.3.2 (dimensions and placement follow the ministerial decree of 11 October 1976, a cross-reference stated as a condition) and art. 1.4 (operation of lighting only where lighting is provided: dusk to dawn and visibility under about 200 m, visible at 150 m in clear weather, white or yellowish lamps replaceable by amber flashing lights).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into an art. 1.3 record (retroreflective or self-lit signs, retroreflective stripes of arts. 7.1.1, 8.1 and the annexes, dimensions per the 1976 decree) and an art. 1.4 record (operation of lighting).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3"],
+          "explanation": "Art. 1.3.1, second paragraph, requires retroreflection only for the alternating white and red stripes referred to in arts. 7.1.1 and 8.1 and in the annexes; the title and action say red-white stripes in general.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'the red-white stripes of arts. 7.1.1 and 8.1 and of the annexes are retroreflective'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e757faf10642c9b880ccfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9eca71d87a283a22c3ade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5af106413a10011a784f2ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ministerial decree of 1 December 1975 on discs, signals and plates, and ministerial decree of 11 October 1976 on sign dimensions (not archived; not needed for the stated claims)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "notes": "Arts. 1.3-1.4 read in the Justel consolidated Dutch text and the bundle passages. Listed in knownReviewExposure; non-PASS, so no attestation. No duplicate ACTIVE record (lk-8d2cff6c, lk-d22dd017, lk-040b1ce8, lk-c14d8b30 cover other paragraphs of art. 1)."
+    },
+    {
+      "propositionId": "lk-4a088aa2-8167-448e-a87e-8b8eeba144f8",
+      "inputSha256": "14b5bdfe8d618507a8e5baa43ba2bbbe7873b034b3c4792ab6b1b0c7e524ac09",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e6", "e13", "e14", "e15"],
+          "explanation": "The record joins two amending instruments with separate subject matter and separate entry-into-force articles: the royal decree of 7 May 1999, art. 2 (Road Code art. 41: heading, new 41.3.1, 2 d) and site supervisors added to 41.3.2), in force by its art. 4, and the ministerial decree of 7 May 1999, art. 1 (heading of art. 2 of the ministerial decree of 1 December 1975), in force by its art. 2.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep one record for the royal decree's amendment of art. 41 (with its current consolidated wording) and a separate record for the ministerial decree's amendment of the 1975 ministerial decree.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e13"],
+          "explanation": "The action says the ministerial decree 'adds site supervisors to the heading on the disc they use'. Its art. 1 replaces words in the heading (intitule / opschrift) of art. 2 of the ministerial decree of 1 December 1975, the article that sets the disc's characteristics; it does not put a heading or text on the disc. As written the record suggests a marking requirement on the disc that the text does not contain.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that art. 1 of the ministerial decree adds 'site supervisors' to the heading of art. 2 of the ministerial decree of 1 December 1975, so that the disc characteristics set there cover them; the 1975 ministerial decree itself is not archived.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "explanation": "The preamble's stated reason (risks to personnel) is recorded as a condition; a recital is not a legal condition of the power.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the recital to limitations or context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7078c24e26ff3a89f14faaf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8875a5526389ddeb131e82c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51fd0ba4617bd5628b303c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38cdee08379e3c52bce4be27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e693efaac58e58cf22b61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d091fbc5ecbbbad776e35a8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3330610e7c3435e8e8bf56fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af27bb28aad58c5b5bf51d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ea0f2769bf9db3863bb059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54296e676f09d4a8ced7b778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e27dcb0ecfa6fc4664e45d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ae36c76a22aa3c19693cc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641c17db5982d14f57acc9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea986bb1b8baed4349586721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3091697348cc6a913acca4c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df2333e24d397afd71b646c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ministerial decree of 1 December 1975 on discs, signals and plates, and ministerial decree of 11 October 1976 on sign dimensions (not archived; not needed for the stated claims)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "notes": "Gazette passages of the royal decree (arts. 1-5) and the ministerial decree (arts. 1-2) read, and the consolidated Road Code art. 41 (road-code-1975, updated to 16 October 2026): 41.3.1, 2 d) and 41.3.2 still name site supervisors; both decrees in force on publication (21 May 1999). No duplicate ACTIVE record for Road Code art. 41 (lk-105b6784 and lk-9f966df4 cover the 2027 codes)."
+    },
+    {
+      "propositionId": "lk-4bd1d4f4-5a25-48f2-8acf-2ad1d9020e09",
+      "inputSha256": "68b5044e09d7f9f786d5326247389423f882942732b2af7b913b6d25cf9e1cef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The shared limitation gives the decree's entry into force as 1 July 1999 (Justel header). Art. 13 of the decree puts arts. 3 to 7 into force on the first day of the fifth month after publication (21 May 1999), i.e. 1 October 1999; this record states an art. 5 or art. 7 rule. Historical only; no effect on current application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 3 to 7 entered into force on 1 October 1999 under art. 13 (first day of the fifth month after publication), the rest of the decree on 1 July 1999; link lk-f684bb25-24b0-442d-81e4-9f1528aacaf9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b",
+        "lk-0cb75c4b-bce6-4c83-a7e8-b6ad4e8118ec": "188072ec3a2b91e1e8eb1b9266bee231ad8f4aae652f9328374b73172614291d",
+        "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3": "c735d67e5a2c531226804059db12bbdc664e4bf4a76610dd4bd46f1a69559093"
+      },
+      "unreadSources": [
+        "annexes 1-4 of the ministerial decree of 7 May 1999 (drawings not captured by text extraction)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "68b5044e09d7f9f786d5326247389423f882942732b2af7b913b6d25cf9e1cef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the public road in Flanders or Brussels must signal them under this ministerial decree (repealed in Wallonia from 1 March 2021, save the art. 73 transitional rule of the Walloon decree).",
+        "blind": true
+      },
+      "notes": "Art. 7.5 read in French and Dutch: at least two amber flashing lights on top and an A31 of side at least 0.40 m where size and structure prevent the art. 7 signalling. EXCEPTION_TO links to lk-9adfd369, lk-0cb75c4b and lk-a7bf7200 are sound; target digests bound. No duplicate."
+    },
+    {
+      "propositionId": "lk-5fb60b2a-ed74-40bb-8e74-a030924d0528",
+      "inputSha256": "607674b24cbd85fa3613df0bad9cb8837d21ebe552a5a84521eb5a8df2932d44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The shared limitation gives the decree's entry into force as 1 July 1999 (Justel header). Art. 13 of the decree puts arts. 3 to 7 into force on the first day of the fifth month after publication (21 May 1999), i.e. 1 October 1999; this record states an art. 5 or art. 7 rule. Historical only; no effect on current application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 3 to 7 entered into force on 1 October 1999 under art. 13 (first day of the fifth month after publication), the rest of the decree on 1 July 1999; link lk-f684bb25-24b0-442d-81e4-9f1528aacaf9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "annexes 1-4 of the ministerial decree of 7 May 1999 (drawings not captured by text extraction)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "607674b24cbd85fa3613df0bad9cb8837d21ebe552a5a84521eb5a8df2932d44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the public road in Flanders or Brussels must signal them under this ministerial decree (repealed in Wallonia from 1 March 2021, save the art. 73 transitional rule of the Walloon decree).",
+        "blind": true
+      },
+      "notes": "Art. 7.4 read in French and Dutch ('minstens'): winter service vehicles carry at least two amber flashing lights on top. The limitation on whether other art. 7 equipment applies is appropriate. No duplicate."
+    },
+    {
+      "propositionId": "lk-9adfd369-7069-4083-bdf5-47bd64ee8c07",
+      "inputSha256": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The shared limitation gives the decree's entry into force as 1 July 1999 (Justel header). Art. 13 of the decree puts arts. 3 to 7 into force on the first day of the fifth month after publication (21 May 1999), i.e. 1 October 1999; this record states an art. 5 or art. 7 rule. Historical only; no effect on current application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 3 to 7 entered into force on 1 October 1999 under art. 13 (first day of the fifth month after publication), the rest of the decree on 1 July 1999; link lk-f684bb25-24b0-442d-81e4-9f1528aacaf9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "annexes 1-4 of the ministerial decree of 7 May 1999 (drawings not captured by text extraction)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "053fed52eeb76cdb056721b7343d9832416befa3e1603e27dc78ce5fc3331d1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the public road in Flanders or Brussels must signal them under this ministerial decree (repealed in Wallonia from 1 March 2021, save the art. 73 transitional rule of the Walloon decree).",
+        "blind": true
+      },
+      "notes": "Arts. 7.1.1, 7.2 and 7.3 read: stripes at least 0.10 m at about 45 deg, striped panel at least 0.50 m high where less than 1.00 m2 or stripes under 0.50 m, at least two amber flashing lights on top, A31 side at least 0.70 m and lower edge where possible at least 1.50 m; art. 7.2 has no speed condition; art. 7.3 escort. Art. 1.3.1 (stripes retroreflective) is a related rule held in lk-48ffbf0a. No duplicate."
+    },
+    {
+      "propositionId": "lk-a7bf7200-b6cb-43dd-9565-342ff5fd98b3",
+      "inputSha256": "c735d67e5a2c531226804059db12bbdc664e4bf4a76610dd4bd46f1a69559093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The shared limitation gives the decree's entry into force as 1 July 1999 (Justel header). Art. 13 of the decree puts arts. 3 to 7 into force on the first day of the fifth month after publication (21 May 1999), i.e. 1 October 1999; this record states an art. 5 or art. 7 rule. Historical only; no effect on current application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 3 to 7 entered into force on 1 October 1999 under art. 13 (first day of the fifth month after publication), the rest of the decree on 1 July 1999; link lk-f684bb25-24b0-442d-81e4-9f1528aacaf9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe92a0dae3019b6b5e8f0765",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c545f8a5c2e7f2eaa0c373cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c81efdf71928faffcbc33b91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be33f0ce8664a4fe4ceca007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5d804f324a3533c929530e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "annexes 1-4 of the ministerial decree of 7 May 1999 (drawings not captured by text extraction)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "c735d67e5a2c531226804059db12bbdc664e4bf4a76610dd4bd46f1a69559093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the public road in Flanders or Brussels must signal them under this ministerial decree (repealed in Wallonia from 1 March 2021, save the art. 73 transitional rule of the Walloon decree).",
+        "blind": true
+      },
+      "notes": "Art. 7.1.3 read: type II annex 3 device on the works vehicle, warning vehicle about 500 m ahead with type I annex 3 device, A31 and possibly F79; art. 7.3 escort. Annex 3 drawings not read (limitation present). No duplicate."
+    },
+    {
+      "propositionId": "lk-f74d15f1-dd26-485a-b540-f56eba0b8d07",
+      "inputSha256": "762ba1a28864c37ab42efaad1c6517695466dfc91bab8de746a855028b485ccf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The shared limitation gives the decree's entry into force as 1 July 1999 (Justel header). Art. 13 of the decree puts arts. 3 to 7 into force on the first day of the fifth month after publication (21 May 1999), i.e. 1 October 1999; this record states an art. 5 or art. 7 rule. Historical only; no effect on current application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that arts. 3 to 7 entered into force on 1 October 1999 under art. 13 (first day of the fifth month after publication), the rest of the decree on 1 July 1999; link lk-f684bb25-24b0-442d-81e4-9f1528aacaf9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d82e6bc6c0281869adb73c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae3b66b74e5c5141ee5f802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-358d5d5aeee477c8ed7d255b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c2e457e9d1161d6c5ca4977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33665e62bddd6c5a99a1280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5181ad4f03523b5b29a6329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abafdf72cefc4c0239451b28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-452e9784-44b3-46c1-b228-00a94cebaa3a": "f8b2382afee2ffe9b6dfbdaf2495dcc1a85ed2320e2167ba2163a499d5c697bd"
+      },
+      "unreadSources": [
+        "annexes 1-4 of the ministerial decree of 7 May 1999 (drawings not captured by text extraction)",
+        "ministers' decree under art. 52 of the Flemish traffic regulation of 19 July 2024 (not archived; survival of the 1999 decree in Flanders from 1 June 2027 unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "762ba1a28864c37ab42efaad1c6517695466dfc91bab8de746a855028b485ccf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out works on the public road in Flanders or Brussels must signal them under this ministerial decree (repealed in Wallonia from 1 March 2021, save the art. 73 transitional rule of the Walloon decree).",
+        "blind": true
+      },
+      "notes": "Art. 5.2 read: 1.00 m corridor precondition else art. 5.1; 5.2.1 (more than about 20 m) and 5.2.2 (less than about 20 m) regimes correctly stated. DEPENDS_ON lk-452e9784 bound. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fd10de9b41d7d0fea13b012674d4e2a6aade558c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.4
+    }
+  ],
+  "notes": "Blind initial review from the prepared bundle fr-3d359ea2-6ce6-4f37-86ad-aa7ba764f324; law read in the Gazette passages of the bundle and locally in the archived Justel consolidation of the ministerial decree of 7 May 1999, the Walloon decree of 16 December 2020 (arts. 72-73) and the regulatory register note REG-21d350fa. Several split records carry an improver's limitation naming earlier reviews of their predecessor records; no review of these digests was read. lk-48ffbf0a is listed in knownReviewExposure and is not a PASS."
+}

@@ -62,6 +62,7 @@ const detail = (over: Partial<InvoiceDetail['invoice']> = {}): InvoiceDetail => 
       creditsLineId: null,
       releasedByLineId: null,
       creditedBy: null,
+      vat: null,
     },
   ],
   project: {
@@ -73,6 +74,7 @@ const detail = (over: Partial<InvoiceDetail['invoice']> = {}): InvoiceDetail => 
   credited: null,
   creditNotes: [],
   earlierDocuments: [],
+  vatBefore: null,
 });
 
 const OVERVIEW: InvoiceOverview = {
@@ -222,6 +224,72 @@ describe('invoice page', () => {
     await settle(fixture);
     expect(field('#line-hours').value).toBe('5');
     expect(field('#line-price').value).toBe('50');
+  });
+
+  it('names a missing approval of extra work, and adds every unbilled line of the quotation', async () => {
+    const { fixture, http, answer, element } = await render(detail());
+    const [first] = SOURCES.quotationLines;
+    if (first === undefined) throw new Error('line missing');
+    const lines = [
+      { ...first, id: 'x1', extra: { approvedOn: null } },
+      { ...first, id: 'x2', billedThousandths: 0, extra: { approvedOn: '2026-12-03' } },
+    ];
+    // The page reads the billable work again after a change; answer that with the extras.
+    for (const [id, value] of [
+      ['#line-hours', '7:30'],
+      ['#line-price', '45'],
+    ] as const) {
+      const input = element.querySelector<HTMLInputElement>(id);
+      if (input !== null) input.value = value;
+    }
+    element.querySelector<HTMLFormElement>('#invoice-add-heading ~ form')?.requestSubmit();
+    await settle(fixture);
+    http
+      .expectOne(`/api/v1/invoices/${ID}/lines`)
+      .flush({ line: {}, invoice: {}, replayed: false });
+    await settle(fixture);
+    http.expectOne(`/api/v1/invoices/${ID}`).flush(detail({ version: 3 }));
+    http.expectOne('/api/v1/invoices').flush(OVERVIEW);
+    await settle(fixture);
+    http
+      .expectOne('/api/v1/projects/p1/billable')
+      .flush({ ...SOURCES, quotationLines: lines } satisfies BillableSources);
+    await settle(fixture);
+    const choose = async (selector: string, value: string) => {
+      const select = element.querySelector<HTMLSelectElement>(selector);
+      if (select === null) throw new Error(`${selector} missing`);
+      select.value = value;
+      select.dispatchEvent(new Event('change'));
+      await settle(fixture);
+    };
+    // These lines are extra work, on top of the contract: no doubt about billing twice (BC10).
+    expect(element.querySelector('[data-billed-twice]')).toBeNull();
+    await choose('#line-kind', 'quotation');
+    expect(element.querySelector('[data-extra]')?.textContent).toContain(
+      'no approval by the customer is recorded for version 2',
+    );
+    await choose('#line-quoted', 'x2');
+    expect(element.querySelector('[data-extra]')?.textContent).toContain(
+      'approved version 2 on 3 Dec 2026',
+    );
+    [...element.querySelectorAll('button')]
+      .find((each) => each.textContent.includes('Add all 2 unbilled lines'))
+      ?.click();
+    for (const [version, id, quantityThousandths] of [
+      [3, 'x1', 15_000],
+      [4, 'x2', 40_000],
+    ] as const) {
+      await settle(fixture);
+      const request = http.expectOne(`/api/v1/invoices/${ID}/lines`);
+      expect(request.request.body).toMatchObject({
+        version,
+        quotationLineId: id,
+        quantityThousandths,
+      });
+      request.flush({ line: {}, invoice: {}, replayed: false });
+    }
+    await settle(fixture);
+    await answer(detail({ version: 5 }));
   });
 
   it('bills an accepted quotation line and advises, without refusing, above the quote', async () => {
@@ -374,6 +442,30 @@ describe('invoice page', () => {
       'Kept in Flie as your invoice archive until',
     );
     expect(element.querySelector('[data-archive]')?.textContent).toContain('2033');
+    expect(element.querySelector('[data-vat-payback]')).toBeNull();
+  });
+
+  it('prints on a credit note that the customer pays back the VAT (BC10)', async () => {
+    const original = detail({ state: 'issued', number: '2026-0001', issuedOn: '2026-12-07' });
+    const { element } = await render({
+      ...original,
+      invoice: {
+        ...original.invoice,
+        kind: 'credit-note',
+        number: 'C2026-0001',
+        creditsInvoiceId: 'i0',
+      },
+      lines: original.lines.map((line) => ({
+        ...line,
+        kind: 'credit' as const,
+        quantityThousandths: -line.quantityThousandths,
+        netCents: -line.netCents,
+      })),
+      credited: original,
+    });
+    expect(element.querySelector('[data-vat-payback]')?.textContent).toContain(
+      'Btw terug te storten aan de Staat',
+    );
   });
 });
 

@@ -123,6 +123,11 @@ export class Settings implements OnInit {
       hint: 'permitReminders.linkHint',
     },
     { path: '/settings/agents', title: 'agents.title', hint: 'agents.linkHint' },
+    {
+      path: '/settings/privacy-papers',
+      title: 'privacyPapers.title',
+      hint: 'privacyPapers.linkHint',
+    },
   ];
   private readonly api = inject(Api);
   private readonly profile = inject(CompanyProfile);

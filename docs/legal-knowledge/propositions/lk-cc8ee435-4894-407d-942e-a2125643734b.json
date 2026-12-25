@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cc8ee435-4894-407d-942e-a2125643734b",
   "kind": "threshold",
   "title": "Unemployment royal decree art. 52bis: leaving a job, refusing work or outplacement can exclude benefits for 4 to 52 weeks; with 3,120 working days a worker leaving a job may once choose a six-month benefit limit instead",
@@ -145,6 +145,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De beslissing tot uitsluiting voorzien in het eerste lid, 1°, kan, op vraag van de werknemer eenmalig worden vervangen door een beperking van het recht op uitkeringen."
+    },
+    {
+      "id": "e15",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Die periode van zes maanden wordt, in voorkomend geval, beperkt tot de periode waarvoor in toepassing van de artikelen 63, § 2, of 114, § 1, het recht op uitkeringen is verworven."
+    },
+    {
+      "id": "e16",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de werkloze die gedurende de eerste drie maanden van de periode waarvoor de uitkeringen in toepassing van het voorgaande lid werden toegekend, een opleiding in een knelpuntberoep heeft aangevat, en onder de voorwaarde dat deze opleiding succesvol wordt voleindigd, wordt het recht op uitkeringen éénmalig met maximaal zes maanden verlengd."
+    },
+    {
+      "id": "e17",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-bd23f0e5275d4015ed91024a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gedurende een periode van maximaal zes maanden, te rekenen vanaf de datum waarop na de werkverlating het recht op uitkeringen wordt gevraagd"
+    },
+    {
+      "id": "e18",
+      "sourceId": "programme-act-2025-07-18",
+      "sourceSha256": "285f1f74b665807e81ffec4a26c47557ad2ef6c3aadf671bd2cbcede71c33810",
+      "passageId": "p-3c5cee74ff3fcd54e58f86b9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van het vorige lid, treden de afdelingen 1 tot 3 slechts in werking vanaf 1 maart 2026."
     }
   ],
   "actor": {
@@ -161,6 +201,10 @@
       "evidenceIds": ["e4", "e5", "e6"]
     },
     {
+      "text": "The period of at most six months runs from the date on which benefits are claimed after leaving the job and is, where applicable, limited to the period for which the right to benefits was acquired under art. 63, § 2, or art. 114, § 1.",
+      "evidenceIds": ["e17", "e15"]
+    },
+    {
       "text": "The loss of the right under § 2 ends only when the worker again meets the admission conditions of art. 30 or 33.",
       "evidenceIds": ["e12"]
     }
@@ -169,6 +213,10 @@
     {
       "text": "For failing to put the employer on notice to offer outplacement (art. 51 § 1, 9°), a worker who immediately resumed work for a new employer or principal for at least two uninterrupted months is not regarded as voluntarily unemployed.",
       "evidenceIds": ["e9"]
+    },
+    {
+      "text": "An unemployed person who starts training for a shortage occupation in the first three months of that period, and completes it successfully, gets one extension of at most six months, with the same limit of arts. 63, § 2, and 114, § 1.",
+      "evidenceIds": ["e16", "e15"]
     }
   ],
   "timing": [
@@ -183,17 +231,19 @@
   ],
   "quantities": [
     {
-      "text": "Exclusion 4-52 weeks; option threshold 3,120 days; six-month benefit limit; 30-day request deadline.",
-      "evidenceIds": ["e1", "e4", "e5", "e6"]
+      "text": "Exclusion 4-52 weeks; option threshold 3,120 days; six-month benefit limit, once extended by at most six months for completed shortage-occupation training; 30-day request deadline.",
+      "evidenceIds": ["e1", "e4", "e5", "e6", "e16"]
     }
   ],
   "limitations": [
     "Research package rq-76e886cae64e0bf6b79a52b2da500517 (p-bd23f0e5275d4015ed91024a, p-bda56b4668a578b4f09f46c6, p-f160718850a5fbc60d2b2d9e).",
     "Consolidated Dutch text of the royal decree of 25 November 1991 on unemployment regulations (Justel, text updated to 14 October 2026) as archived; the ministerial decree of 26 November 1991, RVA instructions and later amendments were not read unless stated. Legislation.",
     "Outplacement obligations of employers (CAO no. 82, Act of 5 September 2001) were not read. Low direct relevance to Flie.",
+    "The record states § 1 (temporary exclusion) and § 2 (loss of the right) together because § 2 builds on an earlier § 1 decision; each clause names its paragraph. § 3 (four weeks for the case of art. 51, § 1, second paragraph, 11°) is not stated.",
     "9 December 2026 follow-up: art. 208 of the Programme Act of 18 July 2025 (source programme-act-2025-07-18) was read and recorded. Outplacement duties of employers (National Labour Council agreement no. 82 of 10 July 2002 and the Act of 5 September 2001) remain unread and are not archived.",
     "Unreviewed research proposition; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from programme-act-2025-07-18, unemployment-royal-decree-1991 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from programme-act-2025-07-18, unemployment-royal-decree-1991 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Change on 23 December 2026: the single extension for training in a shortage occupation and the limit of arts. 63 and 114 are now stated."
   ],
   "secondOpinions": [
     {
@@ -209,5 +259,18 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-03-01",
+      "evidenceIds": ["e10", "e13", "e18"],
+      "note": "Start of the present wording of art. 52bis of the unemployment royal decree: art. 118 of the Programme Act of 18 July 2025, which art. 207 starts on 1 March 2026. For leaving a job it covers jobs left after 28 February 2026. An earlier wording applied before."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -1,0 +1,805 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-b0e6eb80c8f528b221098d71",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-sr1330b"
+  },
+  "policyVersion": "2.1.0",
+  "baseCommit": "41b036391bc3f7a8a49758dd195d96ed4252553e",
+  "startedAt": "2026-12-23T21:05:30Z",
+  "completedAt": "2026-12-23T21:14:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "withholding-registration-royal-decree-2012-08-03",
+      "sourceSha256": "01d6cf031a16b789733e657a72d4985bcffd9c38e3329fe9dda2b11517c8bcdf"
+    }
+  ],
+  "assigned": [
+    "lk-09e75ae2-fdd2-4da0-9c27-cffa87ae8f84",
+    "lk-25a4ec32-b840-4307-b356-ac223f8a0ce2",
+    "lk-37a59092-809d-42d6-92e6-07e7f84dd011",
+    "lk-63d67021-8e6c-4077-88b4-9e2ae78c7eb6",
+    "lk-79ebe5f5-38e2-471d-88d0-3d53ea5659d0",
+    "lk-82ada32c-b579-4d47-bf7f-b7c3efdc4ce9",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "lk-b7c04136-3c6a-4dd9-bb25-e76e0feb5a8c",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09e75ae2-fdd2-4da0-9c27-cffa87ae8f84",
+      "inputSha256": "1ae14a614d8be7064344b67ed33578fef09f6bd80b8039f0acf2a2738bc03794",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dfac0b7c655a82663d07e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-63d67021-8e6c-4077-88b4-9e2ae78c7eb6": "e2bfb926036c1cafdde9e690cf71f4ff4bbbf4fccbc07387b8e0b8b52e37d5ae"
+      },
+      "attestation": {
+        "propositionSha256": "1ae14a614d8be7064344b67ed33578fef09f6bd80b8039f0acf2a2738bc03794",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-25a4ec32-b840-4307-b356-ac223f8a0ce2",
+      "inputSha256": "c3c8538f8b03eba04d5e1c41ce234bcb2d04aaeac48c91d749a9d885b6e02950",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "Quotation e2 does not show the two-month period for the central commission. That part of the report is in passage p-54d052ca5422b4329d96b204.",
+          "proposedCorrection": "Quote that passage.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85bfd24048374c8d682b2f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e43ff4a625d220bc8c8acab7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54d052ca5422b4329d96b204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd31164ffdf18a737e43981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba52dbdd6acbe6f65bf92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dfac0b7c655a82663d07e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0966ae5a35d1dd467b49575",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c3c8538f8b03eba04d5e1c41ce234bcb2d04aaeac48c91d749a9d885b6e02950",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-37a59092-809d-42d6-92e6-07e7f84dd011",
+      "inputSha256": "344d23d5d5dd6124fa9f3cce2738da401f8b204f7f3a7b46d5c0abb7ecdb0f51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/lifecycle/reason",
+          "explanation": "The reason says that amount and scope applied in this form until 31 December 2013. The limited scope of art. 38 ended on 31 May 2009, as the record itself says.",
+          "proposedCorrection": "Separate the end of the scope (31 May 2009) from the end of the amount (31 December 2013).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record joins the duty to declare, the exemption by amount, the temporary scope and the transitional rule of art. 39.",
+          "proposedCorrection": "Consider separate records.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d00096320c87b5e785840f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2700ad5265b9272c50cc0d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5389eafb9fed0852c2824c93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78f66be892dbd91170cfacaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9674497521a564b369e80853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "344d23d5d5dd6124fa9f3cce2738da401f8b204f7f3a7b46d5c0abb7ecdb0f51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-63d67021-8e6c-4077-88b4-9e2ae78c7eb6",
+      "inputSha256": "e2bfb926036c1cafdde9e690cf71f4ff4bbbf4fccbc07387b8e0b8b52e37d5ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 36 of the royal decree of 27 December 2007 has a transitional rule: applications pending on 1 January 2008 were handled under the royal decree of 26 December 1998 unless the new rules were more favourable (passage p-085febe83d7b63c5528017cd). The record gives 1 January 2008 as the start without this rule.",
+          "proposedCorrection": "Add the transitional rule of art. 36 for applications pending on 1 January 2008.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bd31164ffdf18a737e43981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba52dbdd6acbe6f65bf92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dfac0b7c655a82663d07e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e2bfb926036c1cafdde9e690cf71f4ff4bbbf4fccbc07387b8e0b8b52e37d5ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-79ebe5f5-38e2-471d-88d0-3d53ea5659d0",
+      "inputSha256": "62d48afd1a1ba9835699ec6d69ec8d6de9b7353572fdd00a10627cb2ab73f6f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-54d052ca5422b4329d96b204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49959e7566ca8f49d9bbd226",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95b9dd2baf6dec2ae331e522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "62d48afd1a1ba9835699ec6d69ec8d6de9b7353572fdd00a10627cb2ab73f6f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-82ada32c-b579-4d47-bf7f-b7c3efdc4ce9",
+      "inputSha256": "583a2d7610a0b7e7cbafb9efefc1014914f45ed8b7537ae396e2db0b6cbaacd1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "583a2d7610a0b7e7cbafb9efefc1014914f45ed8b7537ae396e2db0b6cbaacd1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+      "inputSha256": "48b3d46ebb749d3404755e850b6c828d125f4d08939cbf524fd9a8c19ec8c93a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b6c670d025bef6268a6f6ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "48b3d46ebb749d3404755e850b6c828d125f4d08939cbf524fd9a8c19ec8c93a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b7c04136-3c6a-4dd9-bb25-e76e0feb5a8c",
+      "inputSha256": "77e3e50c93d6d6bd08d6cebd9141decb68d41ead0dedd646a9bf48da99b02bdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 36 of the royal decree of 27 December 2007 has a transitional rule: applications pending on 1 January 2008 were handled under the royal decree of 26 December 1998 unless the new rules were more favourable (passage p-085febe83d7b63c5528017cd). The record gives 1 January 2008 as the start without this rule.",
+          "proposedCorrection": "Add the transitional rule of art. 36 for applications pending on 1 January 2008.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bd31164ffdf18a737e43981",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc5fdb7213aefb75d6d304",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba52dbdd6acbe6f65bf92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b055bb23c4aafb1b1e8f77d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4a5fb7d52c9ec2f51a35984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4426f03b576309185657665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "77e3e50c93d6d6bd08d6cebd9141decb68d41ead0dedd646a9bf48da99b02bdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+      "inputSha256": "1ae2e42d4364adf7b39b470ebccaa69ecf3c7a3f1d3ef9cfbffb2e274a9fa3f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dcae1563bd84283be0609ac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f551df350a6a89b7f3ed3d9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d28745763067fdeb617e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1ae2e42d4364adf7b39b470ebccaa69ecf3c7a3f1d3ef9cfbffb2e274a9fa3f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7",
+      "inputSha256": "75214c97b3d74daf67cd88b37ea875ba037988d5a9ae7e5fdd54409c967ca766",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 36 of the royal decree of 27 December 2007 has a transitional rule: applications pending on 1 January 2008 were handled under the royal decree of 26 December 1998 unless the new rules were more favourable (passage p-085febe83d7b63c5528017cd). The record gives 1 January 2008 as the start without this rule.",
+          "proposedCorrection": "Add the transitional rule of art. 36 for applications pending on 1 January 2008.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d90a79dc6ea6073883c4dc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e3ad3ac1300f77695d06d6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3850be47fa7c1f7de2bd9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5ce6fb1c3431e5e1f2d78b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25aae485c36a402d9a2cc375",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d42e2a95c16ac8cc4e8234f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c04ea9a9b142e80d51723b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d1808fd998b4f680cf0380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c367fdfbff202daaca6c5b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6889dbf5302aa332e107e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "75214c97b3d74daf67cd88b37ea875ba037988d5a9ae7e5fdd54409c967ca766",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical record; the archived sources show that the text no longer applies or never applied on its own.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 41b036391bc3f7a8a49758dd195d96ed4252553e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 41b036391bc3f7a8a49758dd195d96ed4252553e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ]
+}

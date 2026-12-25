@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b4ca452e-8c8a-4aac-95e8-e483073d0252",
   "kind": "obligation",
   "title": "The processor and anyone acting under the authority of the controller or processor who has access to personal data may process them only on the controller's instructions, unless required by law, and the controller and processor must take steps to ensure this (GDPR arts. 29 and 32(4))",
@@ -28,6 +28,16 @@
     },
     {
       "id": "e3",
+      "sourceId": "gdpr-2016-679",
+      "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
+      "passageId": "p-36f235da62bfe09e1ad6619e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van 25 mei 2018."
+    },
+    {
+      "id": "e4",
       "sourceId": "gdpr-2016-679",
       "sourceSha256": "6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f",
       "passageId": "p-36f235da62bfe09e1ad6619e",
@@ -74,14 +84,18 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
-    "propositionSha256": "6fa86eb031d6645dfb896e4e3220bd92101b6fc33846040e9d95a721f9212dd7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 29 and 32(4) read in the saved Dutch text of Regulation (EU) 2016/679; both provisions match. It applies to supervisors and office staff who use Flie under the company’s authority."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-05-25",
+      "evidenceIds": ["e4"],
+      "note": "Date from which the Regulation applies (Art. 99(2)). It entered into force earlier, on the twentieth day after its publication."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

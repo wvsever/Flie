@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
   "kind": "obligation",
-  "title": "COBRACE arts. 2.3.22 to 2.3.25: a company employing more than one hundred workers on one and the same site must draw up a company transport plan (diagnosis and action plan); companies on one site each with over one hundred workers, or in one building each under but together over one hundred, may draw up a joint plan; the diagnosis also counts workers under another's authority and self-employed persons performing works for the company who are on the site more than ten days a month; before sending, the plan is submitted for advice to the works council (or union delegation), and the contact person sends it to Brussels Environment and completes it if found incomplete",
+  "title": "COBRACE arts. 2.3.22 to 2.3.25: a company employing more than one hundred workers on one and the same site must draw up a company transport plan (diagnosis and action plan); companies on one site each with over one hundred workers, or in one building each under but together over one hundred, may draw up a joint plan; the diagnosis also counts workers under another's authority and self-employed persons performing works for the company or supplying it with services or goods who are on the site more than ten days a month; before sending, the plan is submitted for advice to the works council (or union delegation), and the contact person sends it to Brussels Environment and completes it if found incomplete",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -115,6 +115,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De scholen die naar behoren hebben voldaan aan de verplichtingen van het schoolvervoerplan in de betekenis van de artikelen 2.3.4 tot 2.3.20, zijn vrijgesteld van de verplichting om een bedrijfsvervoerplan op te stellen."
+    },
+    {
+      "id": "e12",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-bab55cdd9b7b09caa372ba17",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het aantal bezoldigde werknemers die onder het gezag staan van een andere persoon dan het bedrijf"
+    },
+    {
+      "id": "e13",
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a",
+      "passageId": "p-d2876293bbfec0f391d8ee2a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "le nombre de travailleurs salariés placés sous l'autorité d'une autre personne que l'entreprise ou de travailleurs indépendants, exécutant des travaux, prestant des services ou fournissant des biens à l'entreprise, pour autant que ceux-ci soient présents sur le site plus de dix jours par mois;"
     }
   ],
   "actor": {
@@ -135,8 +155,8 @@
       "evidenceIds": ["e9"]
     },
     {
-      "text": "The diagnosis counts self-employed persons and others' workers performing works for the company on site more than ten days a month.",
-      "evidenceIds": ["e4"]
+      "text": "The diagnosis counts self-employed persons and others' workers who perform works for the company or supply it with services or goods and are on site more than ten days a month.",
+      "evidenceIds": ["e4", "e12", "e13"]
     }
   ],
   "exceptions": [
@@ -153,8 +173,8 @@
     }
   ],
   "limitations": [
-    "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (SHA-256 3ecf26ae…), arts. 2.3.22 § 1-4, 2.3.23 § 1 2° and 2.3.25. Later amendments and whether the quoted wording is in force on 9 December 2026 were not verified; the French text, equally authentic, was not compared.",
-    "Extraction anomaly: the archived copy replaces accented letters, ° and § by the replacement character U+FFFD (shown as �); the quotations keep it exactly. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
+    "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (SHA-256 3ecf26ae…), arts. 2.3.22 § 1-4, 2.3.23 § 1 2° and 2.3.25. Later amendments and whether the quoted wording is in force on 9 December 2026 were not verified; of the equally authentic French text (brussels-air-climate-energy-code-2013-fr) only arts. 2.3.22 and 2.3.23 § 1 were compared; it lists works, services and goods in art. 2.3.23 § 1, 2° as alternatives.",
+    "Justel amendment markers such as '[1 … ]1' are part of the quoted text.",
     "Art. 2.3.23 (p-bab55cdd9b7b09caa372ba17) is a context passage outside the assigned packages.",
     "Art. 2.3.1 (read, not cited) defines 'site' as a building and its appurtenances, a zone of several buildings whose entrances are less than 500 m apart on foot, or the public space; 'bedrijf' as any public- or private-law legal person employing workers; and 'werknemers' as the staff under the company's authority, excluding workers under another person's authority and self-employed persons. Whether a temporary construction site counts as a 'site' is not answered by that definition. Art. 2.3.24 (action plan with mandatory actions) and art. 2.3.26 (implementation) were read but are not covered here.",
     "For a contractor, the more likely effect is that its workers are counted in a client's diagnosis when present more than ten days a month; Flie's presence records could support such a count only if the company chooses to provide it.",
@@ -168,14 +188,5 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): arts. 2.3.22 to 2.3.25 still support the plan above one hundred workers on one site; main's added diagnosis quote, the school exemption and the art. 2.3.1 definitions match the saved text."
-  }
+  "review": null
 }

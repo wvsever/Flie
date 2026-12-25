@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a38d0e9bcfb733be6fb0ff62",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-recopy1"
+  },
+  "baseCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+  "startedAt": "2026-12-24T13:46:00Z",
+  "completedAt": "2026-12-24T15:01:33Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999-recopy-2026-12",
+      "sourceSha256": "c88a3e040e8863e102087e0d56563563ecec7ff79833053d07345cdf8d5ab8c5"
+    },
+    {
+      "sourceId": "nar-cao-108-temporary-work-coordinated",
+      "sourceSha256": "ab047b14f30a5e71c36a22e4a1a6708b6b77651a19ebdcf6b597e6410a6fae77"
+    },
+    {
+      "sourceId": "pc124-agency-work-binding-2015-10-26",
+      "sourceSha256": "3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    },
+    {
+      "sourceId": "temporary-work-act-1987",
+      "sourceSha256": "feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ],
+  "assigned": [
+    "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+    "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+    "lk-85725166-d918-4cf5-b130-1879661daa97",
+    "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+    "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+    "lk-c22859ae-a81d-499a-98d7-278a0f046960"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6151b72a-c291-41ba-99b0-febad2804ce7",
+      "inputSha256": "01c3683db27c3bb00cbcdc47b513aa6acc9256738fa7b41105fccf4b600c0654",
+      "outputSha256": "c57c37235d0097f10895795a8799c87ae02b2524384af9e7026ad3bdf1058542",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "A condition of the text now in force is missing: art. 6.4.1/6, § 7, of the archived Energy Decision (versions from 1 July 2025 and from 1 January 2027): invoices already used for a premium of this subsection or a housing-code allowance applied for before 1 July 2025 do not count for a similar premium.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add this condition for the version from 1 July 2025.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added as a condition: art. 6.4.1/6, § 7, on invoices already used before 1 July 2025. The extension of § 4 to closed and private distribution grids is added too.",
+          "resolutionEvidence": ["e14", "e15", "e16"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "Art. 6.4.1/6, § 4, extends the premiums to buildings on a closed distribution grid or private distribution grid; the record names only the distribution grid.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention § 4 as a widening of the connection condition.",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "The extension of § 4 to closed and private distribution grids is added as a condition, with two quotations.",
+          "resolutionEvidence": ["e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b96a4e8fc53106f21a3956f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+      "inputSha256": "896509e2d814866519601df57c0dc1fedb75346a5caa533a813dd0d6682243dd",
+      "outputSha256": "0fb99bd3fc7e0e92e67e57a37a73e29d5263fce66336d807be42ed2f9717e970",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SELF_REVIEW",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "explanation": "Limitations 5 and 6 tell the reader what earlier reviews concluded (that the original record joined three rules, that the entry date needed setting, that the cases are alternatives and parallel triggers). A reviewer who reads the record therefore sees earlier conclusions, so this review is attested as not blind. The legal content is not affected.",
+          "proposedCorrection": "Reword both limitations without mentioning reviews: 'Split from the compound record lk-c6511ff1-f178-42db-a812-00269de912c9, which joined Temporary Work Act arts. 20, 21 and 23.' and 'The entry into force of 30 August 1987 comes from the archived Justel title block of the Act (e13). Cases 1 to 3 are alternatives; the agreement no. 108 and PC 124 cases are parallel triggers in other instruments.'",
+          "resolutionNote": "The two limitations no longer describe the outcome of earlier reviews. No legal content changed.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [],
+      "dependencyDigests": {
+        "lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f": "3d53a16a406bc1fda85e32677b185a2c9595c356df54901255ac2b811b4f2586",
+        "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae": "0eb35ac49020d6c58cfecb4f80526006270559911e85f6c0ba511eab88b01394"
+      },
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-85725166-d918-4cf5-b130-1879661daa97",
+      "inputSha256": "b08a063e4f7a532fa29cf64ba3b9de2266fbcbbf3240f6edcf957d7187125955",
+      "outputSha256": "c1135bf29e1b513e94462e2b3cafcf108c8d96093808987295f944c186845796",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The Act defines foreign worker as anyone without Belgian nationality (art. 2, 1°) and third-country national as neither a Union citizen nor a person with free-movement rights (art. 2, 4°). The decree of 2018 issues permits and cards for third-country nationals only. The record does not say that Union citizens and free-movement beneficiaries therefore fall outside these permit cases, so a reader could take the duty to cover every non-Belgian.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: the decree's permit and card cases concern third-country nationals (art. 2, 4° of the Act); whether and how Union citizens and free-movement beneficiaries are exempt is not recorded here (definitions: lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb).",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation added: the permit cases concern third-country nationals (art. 2, 4°), and the position of Union citizens and others with free movement is not recorded here.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "The joint work permit (art. 4, § 3) and provisional work permit (art. 4, § 4) are also employer permits. They are recorded in lk-bee6f095 but this record does not point there for them.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Extend the pointer in the limitations to the joint and provisional permits.",
+          "resolutionNote": "The limitation that points to lk-bee6f095 now also names the joint and provisional work permits.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-b1d68f6f-0163-4c33-99bd-2c04c56f3a37",
+      "inputSha256": "17d583629e4e1e24ae32e3bfe7c73bc06105bdd1e9f2c3f500884e4bb43443fb",
+      "outputSha256": "91ed23e798e1712f8dc0cc8dbdb6abb8d0379640e7aef4b33e77c6264b2e63c9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The same provision also says that a ventilation system under art. 6.4.1/1/3 can be notified only for invoices dated in the 24 months before the notification. The record presents the invoice rules of § 5 but leaves this one out without saying so.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the notification rule for ventilation systems, or name it in the limitations.",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The rule on notifying a ventilation system is added under timing.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The comparison with the later versions names § 5/1 but not § 7, also a rule on which invoices count: art. 6.4.1/6, § 7, of the archived Energy Decision (versions from 1 July 2025 and from 1 January 2027): invoices already used for a premium of this subsection or a housing-code allowance applied for before 1 July 2025 do not count for a similar premium.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Mention § 7 in this limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The limitation on the later versions now also names § 7.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The start of the 2022 wording is not stated although the archived decree gives it: art. 50 brings the decree into force on 1 July 2022, with exceptions that do not include the article that replaces art. 6.4.1/6.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add 1 July 2022 as the start of this wording, citing art. 50.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The start on 1 July 2022 is added, with art. 50 as evidence.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-bee6f095-281a-404c-abcb-fe60eac26c79",
+      "inputSha256": "5254dd75ea1fd03268b4394633dd061d5b92bdcac17edc0e0641dde06bf74d65",
+      "outputSha256": "cec0df8b7363deb92ed7c483af9863d34db2bc669bcd13e97088c161f9ff706d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The Act defines foreign worker as anyone without Belgian nationality (art. 2, 1°) and third-country national as neither a Union citizen nor a person with free-movement rights (art. 2, 4°). The decree of 2018 issues permits and cards for third-country nationals only. The record does not say that Union citizens and free-movement beneficiaries therefore fall outside these permit cases, so a reader could take the duty to cover every non-Belgian.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation: the decree's permit and card cases concern third-country nationals (art. 2, 4° of the Act); whether and how Union citizens and free-movement beneficiaries are exempt is not recorded here (definitions: lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb).",
+          "evidenceIds": ["e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation added: the permit and card cases concern third-country nationals (art. 2, 4°), and the position of Union citizens and others with free movement is not recorded here.",
+          "resolutionEvidence": ["e15", "e16"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record leaves the start of the cooperation agreement of 6 December 2018 unchecked. The archived Codex text of the decree of 7 December 2018 dates articles tied to that agreement, among them arts. 24 and 82, from 1 September 2019. That is publisher evidence that the transitional basis for provisional work permits ended then. It is not the commencement text itself.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite the Codex dates as publisher evidence for 1 September 2019, and keep UNKNOWN what only the commencement text can settle.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Commencement text of the cooperation agreement of 6 December 2018",
+          "resolutionNote": "Art. 85 and the Codex version date of art. 82 are now cited as publisher evidence for 1 September 2019. What only the commencement text can settle stays UNKNOWN.",
+          "resolutionEvidence": ["e15", "e16"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "explanation": "The Flemish variant of art. 4 still prints §§ 3 and 4, although the publisher's repeal note does not list them. The record rightly leaves the effect UNKNOWN.",
+          "resolution": "BOUNDED",
+          "missingSource": "Act of 9 May 2018, art. 11",
+          "resolutionNote": "No change: the conditions already say that art. 4, §§ 3 and 4 are not on the list of the repeal note, and leave the effect UNKNOWN. The Act of 9 May 2018, art. 11, is not archived.",
+          "resolutionEvidence": ["e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b3554452f87b1d10e6c4af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d66ec4e2bf1ca56eb9c04510",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    },
+    {
+      "propositionId": "lk-c22859ae-a81d-499a-98d7-278a0f046960",
+      "inputSha256": "5e1b7ef7d4f06d5571cf1994a87f75419ed3ae17d08305b8470b617e7d0437ec",
+      "outputSha256": "64b2ebe626329b51ebd335658854a14652ac49991e375067471b9b4da82ac434",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The price range of EUR 5.95 to 7.45, and EUR 5.95 to 6.20 for agriculture and horticulture, is attributed to the federal base text only. The archived Walloon version of art. 79bis, § 2 states the same amounts.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that the Walloon version has the same range.",
+          "evidenceIds": ["e20"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The price range is now stated for both the federal base text and the Walloon version, each with its own quotation.",
+          "resolutionEvidence": ["e24", "e25"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "'Laying out' renders the Dutch 'aanplanten', which means planting; the action field already says planting.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Use 'Planting and maintaining'.",
+          "evidenceIds": ["e15"],
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "The exception now says planting and maintaining.",
+          "resolutionEvidence": ["e24", "e25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c0b92def43f006596ace872",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Each finding was checked against the archived text before the change."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-450e3885-39b2-4d1d-965a-fc3eb763bccf",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema and archived evidence valid for every record"
+    },
+    {
+      "command": "validate.history fr-195cd444-cbde-4e2b-833e-ab7d7b91fd20",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}

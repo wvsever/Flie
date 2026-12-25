@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cba02c0f-c6b1-4717-b899-b922b9785039",
   "kind": "deadline",
   "title": "VLAREM II art. 6.5.5.2 § 3, with arts. 6.5.5.1 § 1 and 6.5.5.2 § 1 (private heating-oil storage, versions from 1 January 2025): installations with underground tanks get a periodic control every five years from placement by a recognised technician or environmental expert, who issues a certificate and marks the tank with a green, orange or red plate; an orange plate means non-compliance without risk of pollution outside the tank, may be given once for the same defects, and allows filling for at most six months from the first day of the month after the month on the plate while the operator repairs the installation under the technician's report and has it checked again before the period ends; the technician may exceptionally extend the period in writing, after which unrepaired defects lead to a red plate",
@@ -163,7 +163,8 @@
     "Chapter 6.5 (part 6, rules for installations that are not classified) applies to private storage installations whose fuel-oil tank holds less than 5,000 kg and serves to heat a building used mainly as a dwelling (art. 6.5.1.1); it is the regime most relevant to heating installers and renovation contractors. Whether an installation falls under chapter 6.5 or a classified regime was not verified for any case.",
     "Art. 6.5.5.1 §§ 1-2 and art. 6.5.5.2 §§ 1, 2, 4-6 lie outside this batch (passages p-78498d83e9de3a3fd789bb48, p-48ead7d927e1c88ddc1ddafc, p-f774c254dc9bd083620d9643, p-ebf0de7125a59d718274109e, p-f37022dfce21877f1d50eaf6, p-bd4ee306f6371a70a33b263d, p-16b379fdfbeda21d91791e40) and were read for context; only the five-year rule, who carries out the control, the certificate sentence and the plate sentence are quoted. The control interval for above-ground private tanks is not stated in these passages and was not established.",
     "For Flie: the next-control date and plate colour could be stored as the company's own notes for a client's tank; Flie must not decide the colour or claim a tank may be filled.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-24: split into lk-9416b8b4-ea67-4093-b390-e3681d0cf08c (art. 6.5.5.1, § 1, with the art. 6.5.7.2 derogation) and lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be (art. 6.5.5.2, § 3); this record keeps its original text, evidence and history and is no longer the current statement."
   ],
   "secondOpinions": [
     {
@@ -173,14 +174,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "949241bc9c652f9edfcf8531851189a9515b3c005600a1397573dcc95fc5c5dd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's added quotes of art. 6.5.5.1 (control by a recognised technician or environmental expert) and art. 6.5.5.2 § 1 (certificate after the control) are in the saved text and support the extended claims; the five-yearly control and plate rules still match."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the five-yearly periodic control of art. 6.5.5.1, § 1 (trigger: placement) with the orange-plate regime of art. 6.5.5.2, § 3 (trigger: an orange plate), which are separately amendable; a blind Opus initial review (claude-w25-rev-b, package lp-b64aca53a888bf72f3d697cd) and a GPT-6.2 review asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-9416b8b4-ea67-4093-b390-e3681d0cf08c",
+      "lk-8992bebf-7e6a-4b71-866f-d4b0dbd754be"
+    ]
   }
 }

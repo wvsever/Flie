@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8887d2cd82b1309944d52a35",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ece1a45cfb05ddfad18983ed65ba68648082f259",
+  "startedAt": "2026-12-24T15:40:31Z",
+  "completedAt": "2026-12-24T15:51:43Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000123",
+    "lk-7016b71a-2f4a-42a2-af92-000000000125"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000123",
+      "inputSha256": "9768799b2d0aed02cf6d7df5a3c81569a71a1a70cb2e43e23996e93fac3d6d17",
+      "outputSha256": "67fd9dc7b12c25037a96ae5a0c8cff5b74c207017f0e6833205a998b87178cb0",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (\"VLAREBO Annex I: historical rubric 15.2. category A\") states the same rule (Annex I rubric 15.2 workshops other than 15.3 and 15.5 are category A) from the same instrument; its consolidated-version evidence and art. 21 context are fuller. Two ACTIVE records for one classification row double-count the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep that record); carry over only the legalValidity metadata if useful, then mark this record MERGED with that successor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified, not merged. lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (ACTIVE, not assigned to this package, no lifecycle field) states the same Annex I rubric 15.2 row and category A from Codex item version 1356683, with the art. 21 conditions and exclusions; in the archived source that row reads word for word as in item version 1540305 quoted here, so this record adds no rule. A trial MERGED lifecycle on this record gave graph error LIFECYCLE_MISMATCH (successor lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 lacks the MERGED_FROM back-edge), and lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 may not be edited under this claim, so the merge is left to a claim that covers lk-3ddbbc43-882d-403f-af80-dec29ca41aa3. A dated limitation now points to lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and says not to count both records.",
+          "resolutionEvidence": ["e1", "p-5f83ff6dde1a5a1aef8be61f", "p-73f4066aabe0c68c1915ab42"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "[Opus claude-w25-rev-a f2] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I ('Lijst van risico-inrichtingen waarvan de exploitatie is aangevat voor 1 juni 2015') rubric 15 with the single version 1540305 (04/10/2014 - ...), no end date and no later or future version; archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+          "resolutionEvidence": [
+            "p-8321c7c4196dfeb5727f7fc3",
+            "p-5f83ff6dde1a5a1aef8be61f",
+            "p-73f4066aabe0c68c1915ab42",
+            "p-1612002cee4a8046ecec32ac",
+            "p-d4f8dde7c5de25cdcafcbd45",
+            "p-6a67a54a2c473fb32af34b37",
+            "p-77372ba574e2e1a8ece0ed56",
+            "p-eb13d06d54ecad11874b3ad8",
+            "p-f095bccceca56476687b1f8d",
+            "p-64307804cfda4d82282a7970",
+            "p-2754d86349d360170cabf7ef"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 states the same rule (VLAREBO Annex I historical rubric 15.2, category A, for operations begun before 1 June 2015) from the same instrument, citing the whole-annex Codex version 1356683 whose rubric 15.2 wording is identical to version 1540305 cited here.",
+          "proposedCorrection": "MERGE into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3); carry over this record's art. 21 applicability guard and legalValidity if missing there, and record the merge edge.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "resolutionNote": "Verified, not merged. lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (ACTIVE, not assigned to this package, no lifecycle field) states the same Annex I rubric 15.2 row and category A from Codex item version 1356683, with the art. 21 conditions and exclusions; in the archived source that row reads word for word as in item version 1540305 quoted here, so this record adds no rule. A trial MERGED lifecycle on this record gave graph error LIFECYCLE_MISMATCH (successor lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 lacks the MERGED_FROM back-edge), and lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 may not be edited under this claim, so the merge is left to a claim that covers lk-3ddbbc43-882d-403f-af80-dec29ca41aa3. A dated limitation now points to lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and says not to count both records.",
+          "resolutionEvidence": ["e1", "p-5f83ff6dde1a5a1aef8be61f", "p-73f4066aabe0c68c1915ab42"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1612002cee4a8046ecec32ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-6a67a54a2c473fb32af34b37",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-77372ba574e2e1a8ece0ed56",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-eb13d06d54ecad11874b3ad8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-f095bccceca56476687b1f8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-64307804cfda4d82282a7970",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-2754d86349d360170cabf7ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "MERGE into lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 not carried out: that survivor is not assigned and would need a MERGED_FROM back-edge; reported to the orchestrator. applicationUntil currency note updated; one dated LR5 limitation added. Actor, action, quotation and category A unchanged (both reviewers found them correct)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000125",
+      "inputSha256": "0ef468078b5c2c95bc8bdcd2e1e72164e3bd78b6ca43d9bfae0711b21facb823",
+      "outputSha256": "8e7db8be9f7e9337f5016e77d74c273a34b49a1e86fbad6f7468dd92283fba95",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe (\"VLAREBO Annex I: historical rubric 15.5. category A\") states the same rule (Annex I rubric 15.5 standard garages and body shops are category A) from the same instrument, with art. 21 exclusions spelled out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Merge into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep that record); carry over only the legalValidity metadata if useful, then mark this record MERGED with that successor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified, not merged. lk-1241ac74-12bd-45b8-9241-925e1d39cefe (ACTIVE, not assigned to this package, no lifecycle field) states the same Annex I rubric 15.5 row and category A from Codex item version 1356683, with the art. 21 conditions and exclusions; in the archived source that row reads word for word as in item version 1540305 quoted here, so this record adds no rule. A trial MERGED lifecycle on this record gave graph error LIFECYCLE_MISMATCH (successor lk-1241ac74-12bd-45b8-9241-925e1d39cefe lacks the MERGED_FROM back-edge), and lk-1241ac74-12bd-45b8-9241-925e1d39cefe may not be edited under this claim, so the merge is left to a claim that covers lk-1241ac74-12bd-45b8-9241-925e1d39cefe. A dated limitation now points to lk-1241ac74-12bd-45b8-9241-925e1d39cefe and says not to count both records.",
+          "resolutionEvidence": ["e1", "p-73f4066aabe0c68c1915ab42"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "explanation": "[Opus claude-w25-rev-a f2] The note says later amendments were not checked. The archive also holds the consolidated Annex I item version 1356683 (from 2019-04-01, no end date) whose rows for this rubric are word for word the same as the cited 2014-10-04 item, and no future version of Annex I is archived (the only future versions concern other articles, e.g. art. 62 from 2026-12-06, which keeps the Annex I reference).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace \"later amendments not checked\" with a note that the consolidated Annex I version 1356683 (from 2019-04-01) carries identical text and no later or future Annex I version is archived (checked at the base commit).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Accepted. The archived Codex table of contents lists Annex I ('Lijst van risico-inrichtingen waarvan de exploitatie is aangevat voor 1 juni 2015') rubric 15 with the single version 1540305 (04/10/2014 - ...), no end date and no later or future version; archived Codex item version 1356683 (from 2019-04-01, no end date) holds the quoted row word for word; chapter 5 (arts. 22 to 29) of the archived decree of 16 October 2026 amends VLAREBO arts. 62, 135, 137, 140, 155, 211 and 212 and inserts arts. 157/1 and 157/2, not Annex I. The applicationUntil note now says this, and that amending acts not archived were not read.",
+          "resolutionEvidence": [
+            "p-8321c7c4196dfeb5727f7fc3",
+            "p-73f4066aabe0c68c1915ab42",
+            "p-1612002cee4a8046ecec32ac",
+            "p-d4f8dde7c5de25cdcafcbd45",
+            "p-6a67a54a2c473fb32af34b37",
+            "p-77372ba574e2e1a8ece0ed56",
+            "p-eb13d06d54ecad11874b3ad8",
+            "p-f095bccceca56476687b1f8d",
+            "p-64307804cfda4d82282a7970",
+            "p-2754d86349d360170cabf7ef"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-b f1] True duplicate: ACTIVE record lk-1241ac74-12bd-45b8-9241-925e1d39cefe states the same rule (VLAREBO Annex I historical rubric 15.5, category A, for operations begun before 1 June 2015) from the same instrument, citing the whole-annex Codex version 1356683 whose rubric 15.5 wording is identical to version 1540305 cited here.",
+          "proposedCorrection": "MERGE into lk-1241ac74-12bd-45b8-9241-925e1d39cefe (keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe); carry over this record's art. 21 applicability guard and legalValidity if missing there, and record the merge edge.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "resolutionNote": "Verified, not merged. lk-1241ac74-12bd-45b8-9241-925e1d39cefe (ACTIVE, not assigned to this package, no lifecycle field) states the same Annex I rubric 15.5 row and category A from Codex item version 1356683, with the art. 21 conditions and exclusions; in the archived source that row reads word for word as in item version 1540305 quoted here, so this record adds no rule. A trial MERGED lifecycle on this record gave graph error LIFECYCLE_MISMATCH (successor lk-1241ac74-12bd-45b8-9241-925e1d39cefe lacks the MERGED_FROM back-edge), and lk-1241ac74-12bd-45b8-9241-925e1d39cefe may not be edited under this claim, so the merge is left to a claim that covers lk-1241ac74-12bd-45b8-9241-925e1d39cefe. A dated limitation now points to lk-1241ac74-12bd-45b8-9241-925e1d39cefe and says not to count both records.",
+          "resolutionEvidence": ["e1", "p-73f4066aabe0c68c1915ab42"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1612002cee4a8046ecec32ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-6a67a54a2c473fb32af34b37",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-77372ba574e2e1a8ece0ed56",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-eb13d06d54ecad11874b3ad8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-f095bccceca56476687b1f8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-64307804cfda4d82282a7970",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        },
+        {
+          "passageId": "p-2754d86349d360170cabf7ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter 5 of the decree of 16 October 2026: amends VLAREBO arts. 62, 135, 137, 140, 155, 211, 212 and inserts 157/1-157/2; not Annex I"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette texts of the decrees that amended VLAREBO Annex I: not archived, not read; the archived Codex Vlaanderen consolidation was used."
+      ],
+      "notes": "MERGE into lk-1241ac74-12bd-45b8-9241-925e1d39cefe not carried out: that survivor is not assigned and would need a MERGED_FROM back-edge; reported to the orchestrator. applicationUntil currency note updated; one dated LR5 limitation added. Actor, action, quotation and category A unchanged (both reviewers found them correct)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13,
+      "detail": "exit 0; 9645 propositions, worktree at main ece1a45cfb05 with the two corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.0,
+      "detail": "9645 records, 3807 edges, 0 errors, 0 dependency cycles, 36 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-94cc60ec-26ed-4c30-954d-40a7da412477 and validate.history fr-6399b170-9a20-4960-9fbb-ee7faf2ff860",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 2 records at main ece1a45cfb05, no errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-8887d2cd82b1309944d52a35, fence 2044 (scope improvement:lp-a82fac0b4acc4985a3493335), routed by improvement.plan fr-e8379324-f0ab-45ad-b7ec-d6a167f09257 (IMPROVE: -123 and -125; the 8 REMARKS records were left unedited). Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b. Redo of the improvement in result claude-w25-imp-lp-9b74450fb93f9247b0b5cb45 (PR 1507), rebuilt from main ece1a45cfb05 and re-verified against the archived sources. CURRENCY findings resolved. The MAJOR GRAPH (MERGE) findings stay OPEN: survivors lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 and lk-1241ac74-12bd-45b8-9241-925e1d39cefe are unassigned ACTIVE records and a merge needs a MERGED_FROM back-edge on them. Same-defect twins seen, not edited: lk-7016b71a-2f4a-42a2-af92-000000000151 / lk-22b74778-e2a3-425f-87ce-714a2eecdfad (rubric 4.5) and lk-7016b71a-2f4a-42a2-af92-000000000155 / lk-889cc951-4068-4c77-9e38-0c8090998d9d (rubric 20.3.8), all ACTIVE, rubric text compared. No split; no record has a typed edge to -123 or -125."
+}

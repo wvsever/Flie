@@ -21,6 +21,9 @@ const CONTRACT: PublicContract = {
   provisionalOn: null,
   finalOn: null,
   category: null,
+  concludedOn: null,
+  guaranteePostedOn: null,
+  verificationDays: null,
   version: 1,
 };
 const FIRST: PublicClaim = {
@@ -99,11 +102,16 @@ describe('ClaimStatementPage (BC25)', () => {
     claims: PublicClaim[],
     statements: StoredStatement[],
     quotationLines: unknown[] = [QUOTED],
+    materials: unknown[] = [],
   ): Promise<void> {
     const get = (path: string) => http.expectOne(`/api/v1/projects/p1/${path}`);
     get('public-contract').flush({ contract: CONTRACT, claims });
     get('claim-statements').flush({ statements });
-    get('billable').flush({ project: { label: 'Town hall (synthetic)' }, quotationLines });
+    get('billable').flush({
+      project: { label: 'Town hall (synthetic)' },
+      quotationLines,
+      materials,
+    });
     await settle(fixture);
   }
 
@@ -120,6 +128,42 @@ describe('ClaimStatementPage (BC25)', () => {
   afterEach(() => {
     http.verify();
     fixture.destroy();
+  });
+
+  it('proposes what crews recorded less the earlier claims, and leaves the choice to the office', async () => {
+    const booking = (item: string, metres: number, over: object = {}) => ({
+      item,
+      unit: 'metre',
+      quantityThousandths: metres * 1000,
+      reversed: false,
+      bookedAt: '2026-03-20T09:00:00Z',
+      ...over,
+    });
+    await load(
+      [SECOND, FIRST],
+      [{ claimId: 'c1', lines: [GUTTER] }],
+      [QUOTED],
+      [
+        booking('zinc  gutter', 90),
+        booking('Zinc gutter', 22.5),
+        booking('Zinc gutter', 5, { reversed: true }),
+        booking('Zinc gutter', 5, { unit: 'piece' }),
+        // Recorded after the authority received this claim.
+        booking('Zinc gutter', 5, { bookedAt: '2026-04-02T09:00:00Z' }),
+        booking('Downpipe', 40),
+      ],
+    );
+    expect(text('[data-recorded]')).toBe(
+      'Recorded to date: 112.5 m. Not in earlier claims: 12.5 m.',
+    );
+    expect(text('[data-total]')).toContain('€0.00');
+    await click('Use 12.5 m: Zinc gutter');
+    expect(text('[data-item]')).toContain('To date: 112.5 m · this claim: €531.25');
+    type('Recorded on work orders', 'Downpipe');
+    await settle(fixture);
+    // Less than the earlier claims already hold: nothing to propose.
+    expect(text('[data-recorded]')).toContain('Not in earlier claims: 0 m.');
+    expect(root().querySelector('flie-claim-recorded button')).toBeNull();
   });
 
   it('adds the earlier claim, shows what passes the list and saves the lines with their total', async () => {

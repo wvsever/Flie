@@ -5,22 +5,124 @@ import type { Routes } from '@angular/router';
  * first download. The parent route in app.routes.ts checks the role for each of them.
  */
 export const ADMIN_ROUTES: Routes = [
+  // The estimate against what was recorded for a project (BC10, ADR 0191).
+  { path: 'projects/:id/costs', loadComponent: () => import('./project-costs') },
   {
     path: 'official-identifiers',
     loadComponent: () => import('./official-identifiers').then((m) => m.OfficialIdentifiers),
   },
   { path: 'workers', loadComponent: () => import('./workers').then((m) => m.Workers) },
+  // A worker leaves: dates and loose ends (BC53, ADR 0095).
+  {
+    path: 'workers/leaving/:id',
+    loadComponent: () => import('./worker-leaving').then((m) => m.WorkerLeaving),
+  },
+  // The nine points for a self-employed person in the crew (BC85, ADR 0160).
+  {
+    path: 'workers/nine-points/:id',
+    loadComponent: () => import('./nine-points').then((m) => m.NinePoints),
+  },
   { path: 'people', loadComponent: () => import('./people').then((m) => m.People) },
   { path: 'dossier', loadComponent: () => import('./dossier').then((m) => m.Dossier) },
+  // Part-time workers: notice and deviations, a company choice (BC55, ADR 0124).
+  { path: 'part-time', loadComponent: () => import('./part-time').then((m) => m.PartTimePage) },
   // The register of equipment inspections, a company choice (BC37, ADR 0111).
   {
     path: 'equipment-inspections',
     loadComponent: () => import('./equipment-inspections').then((m) => m.EquipmentInspections),
   },
+  // Acceptance and guarantee dates of a project (BC65, ADR 0129).
+  {
+    path: 'projects/:id/acceptance',
+    loadComponent: () => import('./project-acceptance').then((m) => m.ProjectAcceptance),
+  },
+  // The advance on a public works contract (BC81, ADR 0157).
+  {
+    path: 'projects/:id/public-advance',
+    loadComponent: () => import('./public-advance').then((m) => m.PublicAdvancePage),
+  },
+  // Toilets, washing place, canteen and first aid on a site (BC80, ADR 0149).
+  { path: 'sites/:id/facilities', loadComponent: () => import('./site-facilities') },
+  // Pumped groundwater of a calendar year (BC88, ADR 0152).
+  { path: 'pumping-years', loadComponent: () => import('./pumping-year') },
+  // Complaints and repairs after handover, a company choice (BC64, ADR 0130).
+  {
+    path: 'after-sales',
+    loadComponent: () => import('./after-sales').then((m) => m.AfterSales),
+  },
+  {
+    path: 'after-sales/:id',
+    loadComponent: () => import('./after-sales-file').then((m) => m.AfterSalesFilePage),
+  },
+  // Money held back and guarantees (BC68, ADR 0131).
+  {
+    path: 'held-amounts',
+    loadComponent: () => import('./held-amounts').then((m) => m.HeldAmounts),
+  },
+  // Maintenance contracts and their renewal (BC76, ADR 0132); before the page of one appliance.
+  {
+    path: 'maintenance/contracts',
+    loadComponent: () => import('./maintenance-contracts').then((m) => m.MaintenanceContracts),
+  },
+  // The office's plain registers (BC67, BC72, BC73, BC78; ADRs 0137 to 0140), linked from the
+  // Dossier, Vehicles, Workers and Hazardous products pages.
+  {
+    path: 'company-papers',
+    loadComponent: () => import('./company-papers').then((m) => m.CompanyPapers),
+  },
+  { path: 'office-year', loadComponent: () => import('./office-year').then((m) => m.OfficeYear) },
+  { path: 'tools', loadComponent: () => import('./tools').then((m) => m.Tools) },
+  {
+    path: 'worker-items',
+    loadComponent: () => import('./worker-items').then((m) => m.WorkerItems),
+  },
+  {
+    path: 'damage-files',
+    loadComponent: () => import('./damage-files').then((m) => m.DamageFiles),
+  },
+  {
+    path: 'vehicle-loads',
+    loadComponent: () => import('./vehicle-loads').then((m) => m.VehicleLoads),
+  },
+  // Boilers and cooling in service for customers, a company choice (BC57, ADR 0116).
+  {
+    path: 'maintenance',
+    loadComponent: () => import('./maintenance').then((m) => m.Maintenance),
+  },
+  {
+    path: 'maintenance/:id',
+    loadComponent: () => import('./appliance-detail').then((m) => m.ApplianceDetail),
+  },
+  // Evidence for the energy performance declaration, a company choice (BC62, ADR 0117).
+  {
+    path: 'projects/:id/energy',
+    loadComponent: () => import('./project-energy').then((m) => m.ProjectEnergy),
+  },
+  // The inspection's notices about unpaid wages (BC46, ADR 0098).
+  {
+    path: 'wage-notices',
+    loadComponent: () => import('./wage-notices').then((m) => m.WageNotices),
+  },
+  // Hazardous products and their safety data sheets (BC49, ADR 0114).
+  {
+    path: 'hazardous-products',
+    loadComponent: () => import('./hazardous-products').then((m) => m.HazardousProducts),
+  },
   // The log of accidents and first aid, a company choice (BC37, ADR 0112).
   {
     path: 'accidents',
     loadComponent: () => import('./accidents').then((m) => m.Accidents),
+  },
+  // Installed devices and the installer's notices, a company choice (BC56, ADR 0122).
+  {
+    path: 'work-orders/:id/installed-devices',
+    loadComponent: () => import('./installed-devices'),
+  },
+  { path: 'installer-notices', loadComponent: () => import('./installer-notices') },
+  // Letters about vehicles' traffic fines, a company choice (BC60, ADR 0128).
+  {
+    path: 'vehicle-letters',
+    loadComponent: () => import('./vehicle-letters').then((m) => m.VehicleLetters),
   },
   // An inspection dossier per site (BC37, ADR 0110), opened from the site page.
   {
@@ -39,6 +141,16 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/before-payment',
     loadComponent: () => import('./payment-advice').then((m) => m.PaymentAdvicePage),
   },
+  // Creditors' claims on what the company owes, a company choice (BC82, ADR 0158).
+  {
+    path: 'payment-holds',
+    loadComponent: () => import('./payment-holds').then((m) => m.PaymentHoldsPage),
+  },
+  // Visits by an inspectorate, a company choice (BC92, ADR 0159), linked from the sites.
+  {
+    path: 'inspection-visits',
+    loadComponent: () => import('./inspection-visits').then((m) => m.InspectionVisitsPage),
+  },
   // The obligation inventory and coverage matrix (BC32, ADR 0072), linked from Obligations.
   {
     path: 'obligations/inventory',
@@ -54,6 +166,16 @@ export const ADMIN_ROUTES: Routes = [
     path: 'withholding-checks/supplier-invoices',
     loadComponent: () => import('./supplier-invoices').then((m) => m.SupplierInvoicesPage),
   },
+  // Which of them to pay this week, and what settled them (BC70, ADR 0135).
+  {
+    path: 'withholding-checks/supplier-invoices/to-pay',
+    loadComponent: () => import('./supplier-to-pay').then((m) => m.SupplierToPay),
+  },
+  // A payment file for the bank (BC70, ADR 0179).
+  {
+    path: 'withholding-checks/supplier-invoices/payment-file',
+    loadComponent: () => import('./payment-file').then((m) => m.PaymentFilePage),
+  },
   // One of them against its purchase order (BC13, ADR 0086), linked from both lists.
   {
     path: 'withholding-checks/supplier-invoices/:id/order',
@@ -62,6 +184,11 @@ export const ADMIN_ROUTES: Routes = [
   { path: 'customers', loadComponent: () => import('./customers').then((m) => m.Customers) },
   // Itemised quotations (B1, ADR 0067); one quotation is linked from the list.
   { path: 'quotations', loadComponent: () => import('./quotations').then((m) => m.Quotations) },
+  // Quotations without an answer (BC69, ADR 0134); before the one by id.
+  {
+    path: 'quotations/follow-up',
+    loadComponent: () => import('./quotation-follow-up').then((m) => m.QuotationFollowUp),
+  },
   {
     path: 'quotations/:id',
     loadComponent: () => import('./quotation').then((m) => m.QuotationPage),
@@ -73,6 +200,15 @@ export const ADMIN_ROUTES: Routes = [
   {
     path: 'settings/choices',
     loadComponent: () => import('./company-choices').then((m) => m.CompanyChoicesPage),
+  },
+  // The company's privacy papers, and its log of requests and incidents (BC63, ADR 0119).
+  {
+    path: 'settings/privacy-papers',
+    loadComponent: () => import('./privacy-papers').then((m) => m.PrivacyPapersPage),
+  },
+  {
+    path: 'settings/privacy-log',
+    loadComponent: () => import('./privacy-log').then((m) => m.PrivacyLogPage),
   },
   // A public claim's detailed statement (BC25, ADR 0094), linked from the claim.
   {

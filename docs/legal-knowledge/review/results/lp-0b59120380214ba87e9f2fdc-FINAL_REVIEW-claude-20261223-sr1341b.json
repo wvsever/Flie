@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0b59120380214ba87e9f2fdc",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-sr1341b"
+  },
+  "baseCommit": "e89ac8b43572e521f22434ac7658e7ec19df8146",
+  "startedAt": "2026-12-23T20:28:00Z",
+  "completedAt": "2026-12-23T20:38:51Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "dimona-royal-decree-2002-recopy-2026-12",
+      "sourceSha256": "ecb08bfe92e9d057c290bf70f3b274e8a02e91fe2f345aff6df1c4c3052cb6cf"
+    },
+    {
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593"
+    },
+    {
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf"
+    },
+    {
+      "sourceId": "temporary-unemployment-control-card-royal-decree-2024-07-09",
+      "sourceSha256": "9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85"
+    },
+    {
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01"
+    }
+  ],
+  "assigned": [
+    "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+    "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+    "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+    "lk-839c9a72-6a92-4c64-995f-db19ae4c18dd",
+    "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+    "lk-c488298d-5570-48e2-bc30-45b080afd54f",
+    "lk-deca7c41-a81c-4364-8a62-6d92a942a210",
+    "lk-e4957e58-817e-4dd6-b01e-abfd13b62785"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+      "inputSha256": "3900a1f7c629d788f55a4b467023a7467e8f978de36f01ae8ac4601d4f05c37a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record summarises the list of data but does not quote every item (1°, 2°, 3°, 6° and 7° of the article), and it does not mention the fallback identification data (name, place and date of birth, residence) for a worker without a social security identification number.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the remaining items and add the fallback for a worker without the number."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13c2e4d93ac408aec5defacd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74df6399c1a2667dab6fe47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b5cedee616e6d70f2c66c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3900a1f7c629d788f55a4b467023a7467e8f978de36f01ae8ac4601d4f05c37a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived text read here states the rule for the region, actors and period given in the record; what the archive does not show (later amendments, the authentic Gazette text) stays unknown as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+      "inputSha256": "a260dfbc124d373a948eadee70730e64ba42e0b912ad7d68ac2466f24c7e163d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art. 6, § 2, second paragraph, is omitted. For each assignment entrusted to a worker with an open-ended agency contract the employer must still communicate the worker's identification number (or, if there is none, name, first names, place and date of birth and main residence) and the data listed in § 1, except the data the institution already holds. The record states only the declaration at the start of work (first paragraph), without saying that § 2 derogates from § 1, so a reader cannot tell whether and when the user-company data are due for these workers.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that § 2 derogates from § 1 for open-ended agency contracts and add the second-paragraph duty per assignment, with its exception for data already held by the institution.",
+          "evidenceIds": ["e1", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 6, § 1, 6° (start and end times per day for an agency worker employed as an occasional worker with a user in hotels, agriculture or horticulture) and the general declaration deadline of art. 8 are not mentioned.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention item 6° and point to the record of the general deadline.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c853d16bdc6bb72302deda07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43466fcadae227899e930923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ef23566071f98b5a8578c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+      "inputSha256": "299279f4a7a318cf58005166dc1d2fa8bc28d74e6a7a13e8bd84d91d863710d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f48006e290af3d316467fcbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4683509efbd2f7a14b3bff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d4631a2ca2e563c7240151e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "299279f4a7a318cf58005166dc1d2fa8bc28d74e6a7a13e8bd84d91d863710d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived text read here states the rule for the region, actors and period given in the record; what the archive does not show (later amendments, the authentic Gazette text) stays unknown as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-839c9a72-6a92-4c64-995f-db19ae4c18dd",
+      "inputSha256": "8c01e126519cf3caa2a563a99f8a8c9edb929abbe0010abd1d5493a44c0b0a6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-569bc181cc893cf95c1797aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3660cddf9e2792b12c6f822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec629dd18f0fae0430c3462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56686a83a32a56b95e63cd88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c7682040fae864da1cabc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31060e4fc903d2499f3e8644",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8c01e126519cf3caa2a563a99f8a8c9edb929abbe0010abd1d5493a44c0b0a6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived text read here states the rule for the region, actors and period given in the record; what the archive does not show (later amendments, the authentic Gazette text) stays unknown as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-93840ebb-18f3-471a-9239-648fb316e55e",
+      "inputSha256": "4900dda479a0062e78c04f925892c68ec20b863cd86bdb7c7feed6ed9429493b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac6a5c83c6e711fb917beb0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbe8f50729c751c6e899bbb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87ed820d177a7af60da274bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49882846ac00eaedca2f03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3019e6e016934a4af25ffb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f273a14f3dcaf03d81b62f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69425b5636551174b110db5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4900dda479a0062e78c04f925892c68ec20b863cd86bdb7c7feed6ed9429493b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived text read here states the rule for the region, actors and period given in the record; what the archive does not show (later amendments, the authentic Gazette text) stays unknown as the limitations say.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c488298d-5570-48e2-bc30-45b080afd54f",
+      "inputSha256": "0f3cea36b50e967462712d6f74db304d35a68b0d060c1b5ea8f5d38715bab5bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record says that the King sets the deadline for announcing an extension, while art. 9quinquies in the same archived decree sets it (within eight hours after the announced end, or until 8:00 the next day when the end falls between 20:00 and 24:00). lk-cdcd3e17 records that deadline but is not linked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "proposedCorrection": "Refer to art. 9quinquies and link lk-cdcd3e17."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3acbd24a28a2bdcbe73d4688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ec6ae27090d7d094a5af1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac61e8c9cd0d57003c5f7a6f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "0f3cea36b50e967462712d6f74db304d35a68b0d060c1b5ea8f5d38715bab5bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived text read here states the rule for the region, actors and period given in the record; what the archive does not show (later amendments, the authentic Gazette text) stays unknown as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-deca7c41-a81c-4364-8a62-6d92a942a210",
+      "inputSha256": "8af6ad194116467ce77b6e20e648a5f89169b5a00ccd0e6253bd3d414c539360",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The exception and the electronic filing are cited to the 2002 Report to the King, although the binding text of art. 9, last paragraph, and art. 9bis in the same source says it.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. 9, last paragraph, and art. 9bis instead of the Report to the King."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71dd376c2bb5f7468353ed45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc2be6fcbda8be688d4cb848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3acbd24a28a2bdcbe73d4688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ef23566071f98b5a8578c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a907dd92427f0c86b72a36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02fbe7f9759104c6ca3c2a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8af6ad194116467ce77b6e20e648a5f89169b5a00ccd0e6253bd3d414c539360",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived text read here states the rule for the region, actors and period given in the record; what the archive does not show (later amendments, the authentic Gazette text) stays unknown as the limitations say.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e4957e58-817e-4dd6-b01e-abfd13b62785",
+      "inputSha256": "35c1548bf918a57cba8868e75641effdb6bf5da42482414c20f73703a3d3f987",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7b5cedee616e6d70f2c66c19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1ea77811d44c9e2c62c3f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bc846c9af1845cb1018ac01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b30e2c9e38e8227f628456f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-071a909650e11a48bed6edf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-259f507f60119ae7f872150c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6189440733cb90049faa1a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022aee4de900ae6d242bb4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "35c1548bf918a57cba8868e75641effdb6bf5da42482414c20f73703a3d3f987",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived text read here states the rule for the region, actors and period given in the record; what the archive does not show (later amendments, the authentic Gazette text) stays unknown as the limitations say.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run by the remote factory executor at 2f684b24de0951046b3a2df305a735d1e9e28ff9"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.9,
+      "detail": "run by the remote factory executor at 2f684b24de0951046b3a2df305a735d1e9e28ff9"
+    }
+  ]
+}
