@@ -1098,6 +1098,11 @@ export const pagesEn = {
     'Together the texts are longer than 4,000 characters. Shorten yours first.',
   'quotes.plan.prevention': 'Prevention measure of the safety plan',
   'quotes.premium.title': 'Facts for a renovation premium',
+  'quotes.premium.open': 'Still open for the premium sheet: {fields}.',
+  'quotes.premium.low':
+    '{field} is below {limit}, the lowest value the region accepts under the rules in Flie today.',
+  'quotes.premium.high':
+    '{field} is above {limit}, the highest value the region accepts under the rules in Flie today.',
   'quotes.premium.hint':
     'Optional. The premium sheet of the invoice takes these over. They are not on the customer’s copy.',
   'quotes.plan.tag': 'prevention',

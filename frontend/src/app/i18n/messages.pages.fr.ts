@@ -1128,6 +1128,11 @@ export const pagesFr: PageMessages = {
     'Ensemble, les textes dépassent 4 000 caractères. Raccourcissez d’abord le vôtre.',
   'quotes.plan.prevention': 'Mesure de prévention du plan de sécurité',
   'quotes.premium.title': 'Données pour une prime à la rénovation',
+  'quotes.premium.open': 'Encore ouvert pour la fiche de prime : {fields}.',
+  'quotes.premium.low':
+    '{field} est inférieure à {limit}, la valeur minimale acceptée par la région selon les règles actuelles dans Flie.',
+  'quotes.premium.high':
+    '{field} est supérieure à {limit}, la valeur maximale acceptée par la région selon les règles actuelles dans Flie.',
   'quotes.premium.hint':
     'Facultatif. La fiche de prime de la facture les reprend. Elles ne figurent pas sur l’exemplaire du client.',
   'quotes.plan.tag': 'prévention',

@@ -1109,6 +1109,11 @@ export const pagesNl: PageMessages = {
   'quotes.plan.tooLong': 'Samen zijn de teksten langer dan 4.000 tekens. Kort eerst uw tekst in.',
   'quotes.plan.prevention': 'Preventiemaatregel uit het veiligheidsplan',
   'quotes.premium.title': 'Gegevens voor een renovatiepremie',
+  'quotes.premium.open': 'Nog open voor de premiefiche: {fields}.',
+  'quotes.premium.low':
+    '{field} is lager dan {limit}, de laagste waarde die het gewest aanvaardt volgens de regels die nu in Flie staan.',
+  'quotes.premium.high':
+    '{field} is hoger dan {limit}, de hoogste waarde die het gewest aanvaardt volgens de regels die nu in Flie staan.',
   'quotes.premium.hint':
     'Niet verplicht. De premiefiche bij de factuur neemt ze over. Ze staan niet op het exemplaar voor de klant.',
   'quotes.plan.tag': 'preventie',
