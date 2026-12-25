@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-982a98e0-9e67-41e7-97ea-13d5cb518db0",
   "kind": "exception",
-  "title": "VLAREBO art. 227: transitional exemption from the former Soil Decree art. 19 § 3 formality (spent: § 3 repealed)",
+  "title": "Historical (1 June 2008 to 31 December 2014): VLAREBO art. 227, transitional exemption from the formality of the former Soil Decree art. 19 § 3; without effect since § 3 was repealed",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
   "evidence": [
@@ -25,6 +25,16 @@
       "versionStart": "2015-01-01",
       "versionEnd": "",
       "quote": "§ 3. ..."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+      "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+      "versionId": "1106293",
+      "versionStart": "2008-06-01",
+      "versionEnd": "",
+      "quote": "Het decreet van 27 oktober 2006 betreffende de bodemsanering en de bodembescherming, met uitzondering van artikel 176, § 2, en dit besluit treden in werking op 1 juni 2008."
     }
   ],
   "actor": {
@@ -46,12 +56,32 @@
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "VLAREBO and the Soil Decree are in force from 1 June 2008. The Soil Decree version from 1 January 2015 no longer contains art. 19 § 3, so the exemption had effect until 31 December 2014 at the latest.",
+      "evidenceIds": ["e3", "e2"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Unreviewed research from archived Codex version 1106284. Verify authentic publication, effective period, linked Bodemdecreet provisions, amendments and the particular actor/site facts before applying. Empty arrays do not establish absence of conditions or exceptions.",
     "No executable rule, eligibility determination or government submission.",
-    "LR5 improvement 2026-12-16: marked as spent transitional law. The archived Soil Decree art. 19 (version 1248587, from 1 January 2015, no later version) shows § 3 as repealed ('§ 3. ...'). The content of the former § 3 formality, the exact repeal date and act, and art. 30 § 2 of the 1995 decree are not archived and stay unknown. Moved the two cumulative conditions into the conditions array."
+    "The archived Soil Decree art. 19 (version 1248587, from 1 January 2015, no later version) shows § 3 as repealed ('§ 3. ...'). According to the Codex Vlaanderen, read online on 24 December 2026 and not archived, art. 9 of the decree of 28 March 2014 repealed § 3 from 1 January 2015. The content of the former § 3 formality and art. 30 § 2 of the 1995 decree are not archived and stay unknown."
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2008-06-01",
+      "evidenceIds": ["e3", "e1"],
+      "note": "VLAREBO art. 236: this decree and the Soil Decree are in force from 1 June 2008."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2015-01-01",
+      "evidenceIds": ["e2"],
+      "note": "Exclusive, for the effect of the exemption. The archived Soil Decree version from 1 January 2015 shows art. 19 § 3 as repealed. Art. 227 itself was not repealed and has no end date in the archive."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

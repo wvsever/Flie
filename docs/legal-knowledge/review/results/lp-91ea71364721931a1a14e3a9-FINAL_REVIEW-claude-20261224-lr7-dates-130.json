@@ -1,0 +1,1642 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-91ea71364721931a1a14e3a9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-130"
+  },
+  "baseCommit": "931d47493dffaf51f3b370867667dd8e27bf4a8d",
+  "startedAt": "2026-12-24T20:40:34Z",
+  "completedAt": "2026-12-24T20:52:30Z",
+  "assigned": [
+    "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+    "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+    "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+    "lk-8a835fe2-d499-4d27-90c1-2283ecdd34b5",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270002",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270003",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270004",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270005",
+    "lk-a91cd289-a844-4cfb-85a8-39cdb55c2160",
+    "lk-ace55480-b20f-4709-9634-dd265e061228",
+    "lk-af0a5504-9bc5-43a8-88ae-70646327bd19",
+    "lk-b0c17535-4ae3-4f21-a207-8af17a459cd6",
+    "lk-b10e7fb2-7644-4a4b-8d35-775428940dcc",
+    "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+    "lk-b92c750e-51e4-4a87-b6ca-0e319a720010",
+    "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+    "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+    "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-68f735df-6c8c-46c5-af3a-0411fcb4a771",
+      "inputSha256": "f1279e5792d07a5b378e9b1994b82232c925708a7685210692dbb6905146c35e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "f1279e5792d07a5b378e9b1994b82232c925708a7685210692dbb6905146c35e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+      "inputSha256": "be013ca1eba1a4d02d4114da3c297081b7d276c6945e2a7bee099456929f6ae0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "be013ca1eba1a4d02d4114da3c297081b7d276c6945e2a7bee099456929f6ae0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7cfa99fa-5385-4a54-b2d1-ecf3f890ce35",
+      "inputSha256": "5252904a3e8e79ac9aad4f3f95216bb35040d6cac4a9e2aecf7ddc1ccdce16e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "5252904a3e8e79ac9aad4f3f95216bb35040d6cac4a9e2aecf7ddc1ccdce16e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8a835fe2-d499-4d27-90c1-2283ecdd34b5",
+      "inputSha256": "36fbac3bfba9d5cf22f84b527421237b5ec5bfb0183543d00df4a3979231c4c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5058ee12799d18401111187b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "36fbac3bfba9d5cf22f84b527421237b5ec5bfb0183543d00df4a3979231c4c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270002",
+      "inputSha256": "b634d73fa81888dcf4086c24f978fd35f0a6a1742b7e56e489777feca1824550",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c0aaf50936615db468829ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2017-04-01 compared with the bracket markers and footnotes of the archived consolidated decree; no later marker changes the parts stated. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "b634d73fa81888dcf4086c24f978fd35f0a6a1742b7e56e489777feca1824550",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270003",
+      "inputSha256": "aa030ee536abc0ca5b808a2bbdad23d3c804e2423f7ad4c958e9c85fc1019efe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0aaf50936615db468829ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2012-12-01 compared with the bracket markers and footnotes of the archived consolidated decree; no later marker changes the parts stated. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "aa030ee536abc0ca5b808a2bbdad23d3c804e2423f7ad4c958e9c85fc1019efe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270004",
+      "inputSha256": "5516500df5cb041af3f88ad11d811488cdac53cc78f2b72ad9b0d52b78293ebd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c0aaf50936615db468829ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2012-12-01 compared with the bracket markers and footnotes of the archived consolidated decree; no later marker changes the parts stated. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "5516500df5cb041af3f88ad11d811488cdac53cc78f2b72ad9b0d52b78293ebd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270005",
+      "inputSha256": "698c36b1d32afa1d9e72306d99c2933e786d1687357b8dc56a4a0a843cda8801",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-624c26f9c83406466c474a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db365f71a2b12d78682f68e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d598006d532b120476fadf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2012-12-01 compared with the bracket markers and footnotes of the archived consolidated decree; no later marker changes the parts stated. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "698c36b1d32afa1d9e72306d99c2933e786d1687357b8dc56a4a0a843cda8801",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a91cd289-a844-4cfb-85a8-39cdb55c2160",
+      "inputSha256": "8298de1d51ebc372d2b5dc30b82352f2d4e49d6b718744ff49f67254b3d84de8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "8298de1d51ebc372d2b5dc30b82352f2d4e49d6b718744ff49f67254b3d84de8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ace55480-b20f-4709-9634-dd265e061228",
+      "inputSha256": "d20a685a5aa7a4103104edb7fc0b2f05578c6e71aec6f08ea0a573de235ec5d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "d20a685a5aa7a4103104edb7fc0b2f05578c6e71aec6f08ea0a573de235ec5d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-af0a5504-9bc5-43a8-88ae-70646327bd19",
+      "inputSha256": "8f6f5b7efaf7cd8d8a35271c38939cfb7856164063d7708b50f9647bee17639c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "8f6f5b7efaf7cd8d8a35271c38939cfb7856164063d7708b50f9647bee17639c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b0c17535-4ae3-4f21-a207-8af17a459cd6",
+      "inputSha256": "0d69717a65b313ea25583b6739e6373f64d02c1a821d89471fae55617011dfd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "0d69717a65b313ea25583b6739e6373f64d02c1a821d89471fae55617011dfd0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b10e7fb2-7644-4a4b-8d35-775428940dcc",
+      "inputSha256": "74b5ab462006d6306d7a0a03a4d50bb711b45673b652ca330d000bb47b8f865a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1371e72711b3bb31589b2f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db266901b33ad7e4380dbc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89afcca1f93051bc633dba18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "74b5ab462006d6306d7a0a03a4d50bb711b45673b652ca330d000bb47b8f865a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015",
+      "inputSha256": "5e638ec527d31ac7c402b5f29713ae679fbe7fe282ae26af72da83b872085bde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note calls the 2022 change '(floor area)'. Art. 48 of the Royal Decree of 20 May 2022 replaced 'totale oppervlakte' by 'grondoppervlakte', that is the ground area of the building. The date itself is right because the thresholds use this new measure. The record also says the earlier wording is not archived; art. 48 now shows it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'ground area (grondoppervlakte), before: total area (totale oppervlakte)'.",
+          "rootCause": "TRANSLATION",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The timing says that points 1.2 to 8.3 of annex 6 were replaced by art. 91 of the Royal Decree of 7 December 2016. The archived text closes marker [1 after point 1.2.2(4) and has a second closing marker without an opening one after point 8.3. Art. 92 of the same decree changed point 7.2 separately, and the tables still refer to the 2009 Gazette. This points to a replacement of point 1.2 only; the decree itself is not archived, so the extent stays uncertain.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that point 1.2 was replaced by art. 91 and that the extent beyond it is not certain from the archived text.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e46cdf67c030602e930fb46a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "5e638ec527d31ac7c402b5f29713ae679fbe7fe282ae26af72da83b872085bde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-b92c750e-51e4-4a87-b6ca-0e319a720010",
+      "inputSha256": "6948734e643aab33361b7cf78036b4dd99e0b04d414ccb8aefe88366ac453045",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The date 1 July 2022 rests on art. 31 of the Royal Decree of 20 May 2022, which only replaces the Dutch word 'algemene' by 'totale' for the detection type in point 1.2.1(3). The note describes this as '(total area)', but it concerns total monitoring by the detection system, not an area. The scope in substance dates from 1 April 2017, as the note says.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Describe the 2022 change as the term 'totale bewaking' (total monitoring) for the detection system.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The timing says that points 1.2 to 8.3 of annex 6 were replaced by art. 91 of the Royal Decree of 7 December 2016. The archived text closes marker [1 after point 1.2.2(4) and has a second closing marker without an opening one after point 8.3. Art. 92 of the same decree changed point 7.2 separately, and the tables still refer to the 2009 Gazette. This points to a replacement of point 1.2 only; the decree itself is not archived, so the extent stays uncertain.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that point 1.2 was replaced by art. 91 and that the extent beyond it is not certain from the archived text.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "6948734e643aab33361b7cf78036b4dd99e0b04d414ccb8aefe88366ac453045",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+      "inputSha256": "df99e863176ee573fd1aa4de0634bce635fb964427637729b0c2e5d9ae25330b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "df99e863176ee573fd1aa4de0634bce635fb964427637729b0c2e5d9ae25330b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+      "inputSha256": "3a63687b0af431e0a36876557a9c74f713cb1845764f5628d1cb890d4a064dce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "3a63687b0af431e0a36876557a9c74f713cb1845764f5628d1cb890d4a064dce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf",
+      "inputSha256": "f616156db195d9d2ee2640f04c3369046bb77dd476f6d9bcd39b9e501bb5a27a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note says the amending decrees and their transitional rules are not archived. The Royal Decree of 20 May 2022 is now archived (source fire-safety-amendment-royal-decree-2022-05-20). Its art. 54 puts the whole decree into force on 1 July 2022, without deferred parts. The decrees of 12 July 2012 and 7 December 2016 are still not archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the statement to the decrees of 12 July 2012 and 7 December 2016, and cite art. 54 of the Royal Decree of 20 May 2022 for the 2022 changes.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal Decree of 12 July 2012 (amending decree, not archived)",
+        "Royal Decree of 7 December 2016 (amending decree, not archived)",
+        "Tables and plates published only as images in the Belgian Official Gazette"
+      ],
+      "notes": "Start date 2022-07-01 compared with the bracket markers and footnotes of the archived consolidated decree and with the archived Royal Decree of 20 May 2022, including art. 54 on entry into force. OPEN_ENDED is fair: no end date in the archived text.",
+      "attestation": {
+        "propositionSha256": "f616156db195d9d2ee2640f04c3369046bb77dd476f6d9bcd39b9e501bb5a27a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule binds the design, construction or use of buildings within the scope of the Royal Decree of 7 July 1994, work that Belgian construction companies carry out.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.8,
+      "detail": "run by the remote factory executor at 931d47493dffaf51f3b370867667dd8e27bf4a8d"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.9,
+      "detail": "run by the remote factory executor at 931d47493dffaf51f3b370867667dd8e27bf4a8d"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "fire-safety-amendment-royal-decree-2022-05-20",
+      "sourceSha256": "4f6b1702b30aa1943e523de6dd3bd4256fc79bd451e995b4f9975ee1f7cfdc9f"
+    },
+    {
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf"
+    }
+  ]
+}

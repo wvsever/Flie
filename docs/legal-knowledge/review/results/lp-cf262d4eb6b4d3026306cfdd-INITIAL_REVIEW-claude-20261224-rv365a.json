@@ -1,0 +1,549 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cf262d4eb6b4d3026306cfdd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv365a"
+  },
+  "baseCommit": "dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6",
+  "startedAt": "2026-12-24T21:23:30Z",
+  "completedAt": "2026-12-24T21:31:21Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-02b5a13e-f524-4f4e-a43a-522b45d09969",
+    "lk-07a7556d-223a-4b79-9d17-0d9b8cb39286",
+    "lk-098cf0bb-c677-4d5c-90ab-c7b5d2ab5a30",
+    "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+    "lk-1d350e14-222a-4424-91d0-e8bd2d230633",
+    "lk-26d0bc62-32af-4f48-9ed4-b1fc95fef6b9",
+    "lk-2ca15e60-f60f-43ee-b2fa-0283ee3e0ee0",
+    "lk-36a0bcb2-7751-40f3-af19-e7a1db612c1c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02b5a13e-f524-4f4e-a43a-522b45d09969",
+      "inputSha256": "d3aed9dddb62a671c4a58436436afd9137858c73baf63e35abc3244918f3718e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 9.1.4 §1, second subparagraph (p-e68f5dee88768b24f2583436) says that the Flemish Government determines for which type of loan which personal data may be requested and processed. The record's operative fields state the enumeration without this condition; only the limitations hint at 'loan-type' qualifications and still say that the assigned fragment ends before them.",
+          "proposedCorrection": "Add a condition that the data categories per type of loan are set by the Flemish Government, with a quotation from p-e68f5dee88768b24f2583436, and shorten the limitation about the fragment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63acf5654125526d28906da7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68f5dee88768b24f2583436",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f33e9edb49017a8d2c32ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf48cdf4d190e5c6b76ea97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c3f983b90c968cc3232d7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07c8ffbde4168f0df8f04c7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "notes": "Negative scenario: a contractor or a commercial bank outside article 9.1.1, 1° cannot rely on this permission. Validity: the Codex copy gives 21 March 2026 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d3aed9dddb62a671c4a58436436afd9137858c73baf63e35abc3244918f3718e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-07a7556d-223a-4b79-9d17-0d9b8cb39286",
+      "inputSha256": "495d99ecd14ac5cc29e9ba834c340bbad7d49769856d8ec6581d83d0c240d3da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Neither quotation names VEKA. VEKA follows from §5/1 (p-001705590680ba886ce2c417), which lets VEKA request and process these data, and from article 12.5.1 §2 (p-915fff20ce85f1ea509c6954), which makes VEKA the controller of the database. The actor is right, but its cited evidence does not show it.",
+          "proposedCorrection": "Quote §5/1, introductory sentence, or article 12.5.1 §2 on the controller as evidence for the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The record says the ten years derogate from article 12.5.1 but not from what: §4, first subparagraph (p-7aa588bc5ffbf8b49bffbcea) keeps the other data for fifty years and then anonymises them. Quotation e2 also leaves out the words 'In afwijking van artikel 12.5.1, §4, eerste lid'. A reader can miss that data under §§2 to 5 follow the fifty-year rule.",
+          "proposedCorrection": "Extend quotation e2 to the full sentence and name §4, first subparagraph, with its fifty years as the general rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65df673ccc6e6f9118963d39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-001705590680ba886ce2c417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f55b0278c70c54f2d7909d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7475cc176ed6a07fe00ca6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cf65eddd6ef23384d538859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-915fff20ce85f1ea509c6954",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aa588bc5ffbf8b49bffbcea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: consumption data that a network operator reports under §3 are not kept for ten years under this derogation. Validity: the Codex copy gives 21 March 2026 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "495d99ecd14ac5cc29e9ba834c340bbad7d49769856d8ec6581d83d0c240d3da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-098cf0bb-c677-4d5c-90ab-c7b5d2ab5a30",
+      "inputSha256": "ccda6208398b44fb39e44d0e70e1f72af9be7a61bb0015583967d40d6b6fc571",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The record calls the decisions 'specified' and 'qualifying' and names title IV, chapter I, section XII, but does not say what that section is about. Articles 4.1.29 to 4.1.34 deal with the tariffs for connection to and use of the distribution network. Without that word a reader can think that connection, direct-line or fine decisions follow the same appeal.",
+          "proposedCorrection": "Say in the title and the condition that these are distribution network tariff decisions (articles 4.1.29 to 4.1.33).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e4"],
+          "explanation": "The power of the court to keep the effects of an annulled decision is a power of another actor, not an exception to the thirty-day period. It is stated correctly and does not change the period.",
+          "proposedCorrection": "Keep the inadmissibility as the consequence of a late appeal and move the power of the court to a note or its own record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da003c3b939323a00dcfa9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f544bcfc22f762b0a6ce273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c90751201ba1784f477f062a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fc1b10550c8ae872d6e48f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c58e20c97c2dee36e7c9c6f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: a refusal to authorise a direct line under article 4.5.1 is not a section XII decision, so this record does not cover an appeal against it. Validity: the Codex copy gives 1 January 2025 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ccda6208398b44fb39e44d0e70e1f72af9be7a61bb0015583967d40d6b6fc571",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+      "inputSha256": "3ac0ecafb1490dc146f556222b38a1383daff4a80fab21a71d02991a5450751c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "Article 4.6.1 §4, 5° and 6° (p-44849e3efcb7c61a2f614a21) lets the Flemish Utilities Regulator exempt operators of a closed electricity distribution network from exactly these two prohibitions: charging points (article 4.6.4, third subparagraph) and storage (article 4.6.4, second subparagraph). According to §4 the exemption is granted if the network was notified under §1 or authorised under §2. The record states 'must not own, develop, manage or operate' with private charging points for own use as the only exception, so an exempted operator would be told that its storage or charging points are prohibited.",
+          "proposedCorrection": "Add the exemption of article 4.6.1 §4, 5° and 6° as an exception to both prohibitions, with its condition (network notified or authorised), and quote p-44849e3efcb7c61a2f614a21.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The record joins a permission with a threshold (supply and production below 100,000 downstream customers) to two prohibitions, under the kind 'prohibition' and a title that names only storage and charging. The threshold belongs to the permission only.",
+          "proposedCorrection": "Move the supply and production permission to its own record, or name it in the title and tie the threshold to it.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83e0d08655584ec53710c2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3f613257eaab63d48fce4fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7acb51fee039c93c0d61c2e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6252877070c7aa6127bc6086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44849e3efcb7c61a2f614a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a16ab1ee73d81c9cefec5a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-927258782300066d2303876b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-529410c9bf64c567f14a77e5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "notes": "Negative scenario: a company that only uses a site connected to a closed network is not its operator and is not addressed by the prohibition. Validity: the Codex copy gives 7 June 2021 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-1d350e14-222a-4424-91d0-e8bd2d230633",
+      "inputSha256": "e57829dd47a811d43180ced2edda253f497d42f9f15ea6dc9dc6da644696e2dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e1"],
+          "explanation": "'Designated staff' does not say whose staff. Article 13.1.7 is about staff of the network operators or the operating company who are designated for energy fraud; public supervisors have their own access rule in article 13.1.1. With 'inspector' in the title a reader can think of government inspectors.",
+          "proposedCorrection": "Name the actor: staff of the network operator or its operating company designated under article 13.1.7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e4"],
+          "explanation": "Stopping or recovering support when the resident blocks access is a consequence, not an exception to the access rule. The wording itself is correct.",
+          "proposedCorrection": "Move it from the exceptions to the action or to a separate record on the consequence.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4defe7d5b5c1b4072f362bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96636a98f130f5ec82d0621d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae189a9619895107a530e8d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-504bc532561cc058cf0dbe8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9723766962829dff467316c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89832f7c509987c68c51daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-364617f75ab4cddb0d404bbf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-344b351dd1802cdfd3e1980d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "notes": "Negative scenario: for an unoccupied warehouse the article asks for no consent or authorisation; for an occupied dwelling without either, there is no access under this article. Validity: the Codex copy gives 1 January 2021 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e57829dd47a811d43180ced2edda253f497d42f9f15ea6dc9dc6da644696e2dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-26d0bc62-32af-4f48-9ed4-b1fc95fef6b9",
+      "inputSha256": "8842a73eaeabd940ba192668a985d25b0b75f3880690603a7ceb9a57f5f69153",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-72ebf91a9bee1c6684437964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fe265e27ad2c0fee6a192e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdfd8764df95ba7b277d968",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ee39f70dd8bcec39509c72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: a contractor that helps a client with a grant application is not addressed. Validity: the Codex copy gives 27 May 2024 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8842a73eaeabd940ba192668a985d25b0b75f3880690603a7ceb9a57f5f69153",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2ca15e60-f60f-43ee-b2fa-0283ee3e0ee0",
+      "inputSha256": "f731b7d252379e3a6b204f50e8d17fb4b93ea50b4970cc8d54dde98b5f4adb8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e3"],
+          "explanation": "The text separates two modalities. The data of points 5 and 6 'can' be requested and processed; to check entitlement the service, operator or operating company 'doet een beroep op' the listed authorities, which states what it does and not only what it may do. After 'May process' the record's 'obtain' reads as part of the same permission.",
+          "proposedCorrection": "Split the sentence: may process the works data and other necessary data; uses the listed authorities to check whether the person is entitled.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "evidenceIds": ["e3"],
+          "explanation": "The same paragraph allows only the assessment staff to request these data and only the status of a disability. That is recorded in lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5, but this record has no link to it.",
+          "proposedCorrection": "Add a reference to lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35218e4af3ce3dedd082daad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9db00e05cf8d7cf30f223c69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fe265e27ad2c0fee6a192e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe1d97dee63739c89f28960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdfd8764df95ba7b277d968",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: data that are not needed to grant the premium fall outside point 6. Validity: the Codex copy gives 27 May 2024 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f731b7d252379e3a6b204f50e8d17fb4b93ea50b4970cc8d54dde98b5f4adb8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-36a0bcb2-7751-40f3-af19-e7a1db612c1c",
+      "inputSha256": "ba99ca09611dcd3f6a353bfea717447899eafed1e206555aa9d04102b524ffda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e1"],
+          "explanation": "'Statutory grant portal processing actors' does not say who they are. §2 (p-5fe265e27ad2c0fee6a192e8) and the later part of §3 (p-35218e4af3ce3dedd082daad) name them: the services designated by the Flemish Government, and the distribution network operator or its operating company for the tasks given to them.",
+          "proposedCorrection": "Name these bodies in the actor field and quote §2 or the later part of §3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e5"],
+          "explanation": "The record lists disability among the household data only through its quotation, and the limit that only the person's status may be requested, for a specific premium increase, is only hinted at in the limitations. The rule is in the later part of §3.",
+          "proposedCorrection": "State the limit for disability data as an exception with a quotation from p-35218e4af3ce3dedd082daad, or link lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9db00e05cf8d7cf30f223c69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35218e4af3ce3dedd082daad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fe265e27ad2c0fee6a192e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe1d97dee63739c89f28960",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative scenario: for a premium without an income limit, point 2 gives no permission to request income data. Validity: the Codex copy gives 27 May 2024 as the start of this version. That is publisher metadata; the act that set this version was not found in the archive, so legal force stays UNKNOWN.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ba99ca09611dcd3f6a353bfea717447899eafed1e206555aa9d04102b524ffda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at dbdafb79fd78d5c5ed55b97a1ac1f193f13b04f6",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.2
+    }
+  ],
+  "notes": "Blind review: only the blind bundles, the archived sources and the operative claims of related records were read, no earlier conclusions on these records. Articles outside the bundle were read in the archived source files."
+}
