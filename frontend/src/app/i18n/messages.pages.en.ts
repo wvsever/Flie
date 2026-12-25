@@ -6412,6 +6412,14 @@ export const pagesEn = {
   'equipment.result.clear': 'No remarks',
   'equipment.result.remarks': 'Remarks to deal with',
   'equipment.result.out-of-use': 'Not to be used',
+  'equipment.tool': 'From the tools list (optional)',
+  'equipment.noTool': 'Not from the list',
+  'equipment.toolHint':
+    'Fills in the name, number and site. The next day of the report then goes to the tools list too.',
+  'equipment.savedTool':
+    'Inspection recorded. The tools list has the report’s next day, unless there is a later report.',
+  'equipment.savedToolFailed':
+    'Inspection recorded, but the tools list couldn’t be changed. Change the next inspection there yourself.',
   'equipment.site': 'Site (optional)',
   'equipment.noSite': 'No site',
   'equipment.reference': 'Where the report is kept (optional)',

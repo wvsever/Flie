@@ -20,3 +20,11 @@ Status: accepted by the agent on 23 December 2026 under [D-5976a360-08f0-45f3-8a
 Two places can hold a vehicle's inspection: [ADR 0049](0049-vehicle-papers.md)'s certificate for the road, and this register for lifting gear mounted on it.
 
 Not in this slice: a reminder on Today or by e-mail, a supervisor's view, and inspection periods, which need the ARAB articles recorded and a specialist's reading. How long reports must be kept is also for a specialist; the company sets the period for ended records itself. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
+
+## Amendment, 25 December 2026: starting from the tools list
+
+Accepted by the agent, for the link that [ADR 0138](0138-tools-and-items.md) left open. No migration.
+
+- **A line can start from a tool** the company still has. That fills in the name, number and site.
+- **The report's next day then goes to that tool**, also when the report names none, so it is typed once. An older report than the latest one for that equipment changes nothing. When the tool changed in the meantime, the inspection stands and the page says so.
+- **No stored link.** The two lists match by name and number, as the register already does for the latest inspection of one piece of equipment. The weekly e-mail counts such a day once, with the tools.

@@ -6588,6 +6588,14 @@ export const pagesFr: PageMessages = {
   'equipment.result.clear': 'Sans remarque',
   'equipment.result.remarks': 'Remarques à traiter',
   'equipment.result.out-of-use': 'À ne pas utiliser',
+  'equipment.tool': 'Depuis la liste des outils (facultatif)',
+  'equipment.noTool': 'Pas dans la liste',
+  'equipment.toolHint':
+    'Remplit le nom, le numéro et le chantier. Le prochain jour du rapport va alors aussi dans la liste des outils.',
+  'equipment.savedTool':
+    'Contrôle noté. La liste des outils reprend le prochain jour du rapport, sauf s’il existe un rapport plus récent.',
+  'equipment.savedToolFailed':
+    'Contrôle noté, mais la liste des outils n’a pas pu être modifiée. Changez-y vous-même le prochain contrôle.',
   'equipment.site': 'Chantier (facultatif)',
   'equipment.noSite': 'Aucun chantier',
   'equipment.reference': 'Où le rapport est conservé (facultatif)',

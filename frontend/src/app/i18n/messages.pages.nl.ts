@@ -6536,6 +6536,14 @@ export const pagesNl: PageMessages = {
   'equipment.result.clear': 'Geen opmerkingen',
   'equipment.result.remarks': 'Opmerkingen op te volgen',
   'equipment.result.out-of-use': 'Niet te gebruiken',
+  'equipment.tool': 'Uit de lijst met gereedschap (optioneel)',
+  'equipment.noTool': 'Niet uit de lijst',
+  'equipment.toolHint':
+    'Vult de naam, het nummer en de werf in. De volgende dag uit het verslag komt dan ook in de lijst met gereedschap.',
+  'equipment.savedTool':
+    'Keuring genoteerd. De lijst met gereedschap heeft de volgende dag uit het verslag, tenzij er een recenter verslag is.',
+  'equipment.savedToolFailed':
+    'Keuring genoteerd, maar de lijst met gereedschap kon niet gewijzigd worden. Pas de volgende keuring daar zelf aan.',
   'equipment.site': 'Werf (optioneel)',
   'equipment.noSite': 'Geen werf',
   'equipment.reference': 'Waar het verslag bewaard wordt (optioneel)',

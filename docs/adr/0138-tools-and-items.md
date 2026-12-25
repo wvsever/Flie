@@ -26,4 +26,4 @@ Linking a tool to a worker, which would make the whole register personal data; s
 
 ## Consequences
 
-Not built: a history of where a tool was, a scan code, a worker's or supervisor's view, and a link between a tool and its inspections. For a specialist: whether a company needs this list of protective equipment, for which no text was found.
+Not built: a history of where a tool was, a scan code, and a worker's or supervisor's view. An inspection can start from a tool since 25 December 2026 ([ADR 0111](0111-equipment-inspections.md)). For a specialist: whether a company needs this list of protective equipment, for which no text was found.

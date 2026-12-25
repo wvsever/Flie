@@ -37,11 +37,15 @@ const PAPERS_DUE = `SELECT
      AND d.valid_until <= date(?1, CASE d.kind WHEN 'work-permit' THEN '+120 days' ELSE '+30 days' END)
   ) AS dossier,
   (SELECT COUNT(*) FROM (
-     SELECT next_on, ROW_NUMBER() OVER (
+     SELECT equipment, identifier AS equipment_identifier, next_on, ROW_NUMBER() OVER (
        PARTITION BY lower(equipment), lower(COALESCE(identifier, ''))
        ORDER BY inspected_on DESC, created_at DESC) AS place
      FROM equipment_inspections)
    WHERE place = 1 AND next_on <= date(?1, '+30 days')
+     -- A tool with the same day is counted with the tools.
+     AND NOT EXISTS (SELECT 1 FROM tools t WHERE t.gone_on IS NULL AND t.next_inspection_on = next_on
+       AND lower(t.name) = lower(equipment)
+       AND lower(COALESCE(t.identifier, '')) = lower(COALESCE(equipment_identifier, '')))
      AND EXISTS (SELECT 1 FROM company_choices WHERE equipment_register = 1)
   ) AS inspections,
   (SELECT COUNT(*) FROM company_recognitions
