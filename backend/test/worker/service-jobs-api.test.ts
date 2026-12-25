@@ -159,7 +159,7 @@ describe('the technician’s side of a work order', () => {
 
   it('adds a visit once, in the technician’s own name', async () => {
     await link();
-    const mine = visit({ workerId: crypto.randomUUID() });
+    const mine = visit({ workerId: crypto.randomUUID(), parts: 'Ignition electrode (demo)' });
     expect((await send('POST', job('/visits'), robin, mine)).status).toBe(201);
     expect((await send('POST', job('/visits'), robin, mine)).status).toBe(200);
     expect(
@@ -168,11 +168,14 @@ describe('the technician’s side of a work order', () => {
     const page = await read();
     expect(page.appliance).toMatchObject({ workerNumber: 'SYNTH-T-9' });
     expect(page.appliance?.visits).toHaveLength(1);
+    expect(page.appliance?.visits[0]).toMatchObject({ parts: 'Ignition electrode (demo)' });
     expect(page.appliance?.visits[0]).not.toHaveProperty('workerId');
     const { appliances } = await json<{ appliances: { visits: Fields[] }[] }>(
       await send('GET', '/maintained-appliances', admin),
     );
-    expect(appliances[0]?.visits).toMatchObject([{ workerId: ROBIN }]);
+    expect(appliances[0]?.visits).toMatchObject([
+      { workerId: ROBIN, parts: 'Ignition electrode (demo)' },
+    ]);
   });
 
   it('adds a repair once, shows it to the office, which can remove it', async () => {

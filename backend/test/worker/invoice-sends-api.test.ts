@@ -107,6 +107,14 @@ const followUp = (id: string, settings: Record<string, string> = MOCK) =>
 const sent = async (response: Response): Promise<Sent> =>
   ((await json(response)) as unknown as { send: Sent }).send;
 
+/** How many the Overview says did not go out (ADR 0171). */
+const notSent = async (): Promise<unknown> =>
+  (
+    await json<{ invoicesNotSent: number }>(
+      await call('/api/v1/office-reminders', { cookie: admin }),
+    )
+  ).invoicesNotSent;
+
 describe('invoices sent over Peppol', () => {
   it('sends an invoice once, says when it arrived and keeps the file as it went', async () => {
     const { id, number } = await invoice();
@@ -147,11 +155,13 @@ describe('invoices sent over Peppol', () => {
     expect(lost).toMatchObject({ state: 'unconfirmed', failure: 'unavailable' });
     // It may have arrived, so no second one goes out.
     expect((await send(id, xml)).status).toBe(409);
+    expect(await notSent()).toBe(1);
     expect(await json(await followUp(lost.id))).toMatchObject({
       id: lost.id,
       state: 'sent',
       failure: null,
     });
+    expect(await notSent()).toBe(0);
   });
 
   it('lets a refused invoice go again, at once or after it was returned', async () => {
@@ -164,10 +174,12 @@ describe('invoices sent over Peppol', () => {
       state: 'refused',
       failure: 'rejected',
     });
+    expect(await notSent()).toBe(1);
     const returned = await sent(await send(id, file(number, { reference: 'MOCK-RETURNED' })));
     expect(returned.state).toBe('sent');
     expect(await json(await followUp(returned.id))).toMatchObject({ state: 'refused' });
     expect(await sent(await send(id, file(number)))).toMatchObject({ state: 'sent' });
+    expect(await notSent()).toBe(0);
   });
 
   it('sends a credit note, whose amounts are positive in the file', async () => {

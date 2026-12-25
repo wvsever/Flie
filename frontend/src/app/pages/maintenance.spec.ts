@@ -26,6 +26,7 @@ const visit = (over: Partial<ApplianceVisit>): ApplianceVisit => ({
   gasOrigin: null,
   gasSource: null,
   findings: null,
+  parts: null,
   reportedOn: null,
   recordedAt: `${TODAY}T08:00:00Z`,
   ...over,

@@ -106,6 +106,32 @@ export function combineNotes(day: readonly SupplementHours[]): CombineNote[] {
   ];
 }
 
+/** The approved time that started on a worker's day, as the server adds it up. */
+export interface ApprovedDay {
+  readonly workerId: string;
+  readonly date: string;
+  readonly minutes: number;
+}
+export type ApprovedNote = 'longer-than-approved' | 'none-approved';
+
+/**
+ * One day's supplements beside its approved time. Two supplements can hold for the same time, so
+ * each line is compared by itself and never the sum. Without an answer about approved time there
+ * is no note.
+ */
+export function approvedNote(
+  day: readonly SupplementHours[],
+  approved: readonly ApprovedDay[] | undefined,
+): ApprovedNote | null {
+  const [first] = day;
+  if (approved === undefined || first === undefined) return null;
+  const minutes = approved.find(
+    ({ workerId, date }) => workerId === first.workerId && date === first.date,
+  )?.minutes;
+  if (minutes === undefined) return 'none-approved';
+  return day.some((one) => one.minutes > minutes) ? 'longer-than-approved' : null;
+}
+
 export const SUPPLEMENT_CSV_HEADER = [
   'date',
   'worker_id',

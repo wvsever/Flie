@@ -4,6 +4,7 @@ import {
   OFFICE_LINES,
   PAPER_DAYS,
   taskDay,
+  tasksDueEarly,
   tasksOf,
   type OfficeLine,
   type OfficeTask,
@@ -64,6 +65,16 @@ const LINKS: Readonly<Partial<Record<OfficeLine, string>>> = { 'replacement-days
               {{ i18n.t('officeYear.after', { year: year() + 1 }) }}
             </button>
           </div>
+          @if (early(); as count) {
+            <p class="notice" role="note" data-early>
+              {{
+                i18n.t(count === 1 ? 'officeYear.early.one' : 'officeYear.early', {
+                  count,
+                  year: year() + 1,
+                })
+              }}
+            </p>
+          }
           <ul class="rows">
             @for (line of lines(); track line.key) {
               <li class="row">
@@ -265,6 +276,13 @@ export class OfficeYear extends RegisterPage<OfficeTick> {
       }),
     ];
   });
+
+  /** Lines of next year that are due soon, while this year is shown. */
+  protected readonly early = computed((): number =>
+    this.year() === Number(this.today().slice(0, 4))
+      ? tasksDueEarly(this.tasks(), this.records(), this.today()).length
+      : 0,
+  );
 
   protected go(step: number): void {
     this.ticking.set(null);

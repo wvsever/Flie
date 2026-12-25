@@ -26,6 +26,7 @@ import { InvoicePrint } from './invoice-print';
 import { InvoiceVat, type VatConfirmed } from './invoice-vat';
 import { confirmedEarlier } from './invoice-vat-rules';
 import {
+  billsBothWays,
   formatMoney,
   formatQuantity,
   invoiceCsv,
@@ -256,6 +257,11 @@ const text = (form: FormData, name: string): string => {
                 </select>
               </div>
               <form class="form" (submit)="addLine($event)">
+                @if (billedTwice()) {
+                  <p class="notice small" role="status" data-billed-twice>
+                    {{ i18n.t('invoices.billedBothWays') }}
+                  </p>
+                }
                 @switch (kind()) {
                   @case ('labour') {
                     <div class="field">
@@ -636,6 +642,17 @@ export class InvoicePage implements OnInit {
     return over === 0
       ? null
       : this.i18n.t('invoices.overQuoted', { over: this.amountOf(over, line.unit) });
+  });
+  protected readonly billedTwice = computed(() => {
+    const sources = this.sources();
+    const kind = this.kind();
+    return (
+      sources !== null &&
+      billsBothWays(sources, {
+        progress: kind === 'progress',
+        quoted: kind === 'quotation' ? this.quoted() : null,
+      })
+    );
   });
   protected readonly progressText = computed(() => {
     const sources = this.sources();
