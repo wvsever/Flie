@@ -1,0 +1,1302 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T08:31:51Z",
+  "executorCommit": "369f21c876acc140621c8d8d92d6afaa9d5ba692",
+  "requestCommit": "9dcf28d362e85ad9c7ae5ebdb50a78340f4c31b7",
+  "resourceUsage": {
+   "processCpuNanoseconds": 10259513449,
+   "processPeakRssBytes": 952528896,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 10259513578,
+   "waitedChildCpuNanoseconds": 2145050000,
+   "waitedChildPeakRssBytes": 952528896
+  },
+  "runAttempt": "1",
+  "runId": "51755540393",
+  "startedAt": "2026-12-25T08:31:38Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-8c71e2dc-9320-4ad0-a4e3-bbc45503e9ef",
+ "requestSha256": "1c515efb1d8ad94e833880ba848b916417cb431fa39412e745121794e93545bf",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "cd2c752becb7d20f1130e28b00322c6e411a7ce49acdddfef98a2d966fa0442b",
+   "digestVersion": "2",
+   "executorCommit": "369f21c876acc140621c8d8d92d6afaa9d5ba692",
+   "mainCommit": "369f21c876acc140621c8d8d92d6afaa9d5ba692",
+   "propositionDigests": {
+    "lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a": "4e1d2aa7ab34c4f989ba92756c056e028184173c488347451033d79ce522b12e",
+    "lk-10c88563-4a14-41fc-a328-04c11ca6f543": "1df48e06ee49059dcf1b2736dad76ca0db191ffd99686517084d5204a2ca484b",
+    "lk-657fc575-791b-4d14-9267-03a23e128dfa": "2f3b0b4d126fe698240dcf8dbc1647db6e4f2bc484654f9301f2fdcc741a7a03",
+    "lk-683f8345-7219-4faf-9907-2b8b9d22f592": "8de705233d079fc5461c84c271b1c7a942b63ba5ecc60b3b9fe578fc800074d6",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111": "2292c30f4e2e5015a9f4191138598cf11ea173bad09e7aef8ea6b01a8b29b745",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112": "caa90a221281055496990063698ef9cfefe22ab21923d5f238018f4cd457554f",
+    "lk-a3b802ef-1f73-4246-a2e8-dea784f72702": "08ed7e499718fc9cc6b011b76fa231ca064491f578dae764582afdfebed7727f",
+    "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3": "68aec0b437b69d175d689b9388baa6aaf4dd6f214c042b453f23239d82401b4b",
+    "lk-e4215f9a-a030-433d-8be8-2c9c4aa3c66a": "6621684c53055b5c1a56c31996ac96780d13594941986ecd1a99cb383e828528"
+   },
+   "sourcesDigest": "713440a548002cce45c112d109711b642670550ea3610b070f42dcdf27efb096",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "d0dd6e9c0908dd2881af8b466e1b81a74df959b200065217f1f98881e6b2aabc",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "3f58d84627106ea97c043ccd0884d2203661a02f9bcff84c68a6d51e50340806"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "30228c9e46027d80ce7664cfb6012dbe65ab53b3d0f6f4b0a81047b8a8a00448",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 30228c9e4602; this record has 68aec0b437b6",
+      "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "68aec0b437b69d175d689b9388baa6aaf4dd6f214c042b453f23239d82401b4b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-063c3a200428a00c97dc32d5",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-15e4d207450cb8abac0a457b",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-15e4d207450cb8abac0a457b",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-3bb82f807dc8a41ac4a0ea77",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-3bb82f807dc8a41ac4a0ea77",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-3bb82f807dc8a41ac4a0ea77",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-e9085dc1a0384019ddddb983",
+      "sourceId": "be-2024011752-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-8d8f07ea7afab39e16e95b8b",
+      "sourceId": "be-2024011752-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-1fa46494327cc1183e91413e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e30",
+      "passageId": "p-c628374541e3c11e869dcf04",
+      "sourceId": "be-2024011752-gazette-article",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+    "valid": true
+   },
+   {
+    "currentDigest": "0e28fffb9911ac34016960e85688731ed45903b8247068c59f084f94976c74a5",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 0e28fffb9911; this record has 4e1d2aa7ab34",
+      "propositionId": "lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4e1d2aa7ab34c4f989ba92756c056e028184173c488347451033d79ce522b12e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-045fe57661a60ca50b4c3485",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-81d62e577ed243d5f0959153",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-2d5007ffcf7be6d8304afeb5",
+      "sourceId": "be-2024011752-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8d8f07ea7afab39e16e95b8b",
+      "sourceId": "be-2024011752-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1fa46494327cc1183e91413e",
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-c628374541e3c11e869dcf04",
+      "sourceId": "be-2024011752-gazette-article",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a",
+    "valid": true
+   },
+   {
+    "currentDigest": "7525da8aadf5c35086cc1119c6e0a051444ae16c572caf79c74f5b0f26949f2d",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 7525da8aadf5; this record has 8de705233d07",
+      "propositionId": "lk-683f8345-7219-4faf-9907-2b8b9d22f592",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "8de705233d079fc5461c84c271b1c7a942b63ba5ecc60b3b9fe578fc800074d6",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6c8fe7553485afb497c37a37",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-38e1f34dccaab145f18c3283",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3ae87e5cc3a63808568a17ee",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-61e0b2fe9401e92b4d4c3984",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0751ae05edb8f84ad187c0db",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1b75a4eea255ee87f4f2f51e",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe2aa46caee05496187bbdf7",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c6ee3ae67817e82cdcc296f0",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d762a05e2b1854400262cb36",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1205f5616da05ab6e96af28b",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f7e37c92bc722c863bc8fbd7",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3ae87e5cc3a63808568a17ee",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-d74425156ccc1559a29679c2",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-ec4b87f3b5b69f56b0b19905",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-6ad281109c8b0f5e9f503074",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-683f8345-7219-4faf-9907-2b8b9d22f592",
+    "valid": true
+   },
+   {
+    "currentDigest": "b401e802ae17cbb7f0cd8652c85be01ba4d0d83890d706fb8d3edd249bcd2d62",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b401e802ae17; this record has 2f3b0b4d126f",
+      "propositionId": "lk-657fc575-791b-4d14-9267-03a23e128dfa",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2f3b0b4d126fe698240dcf8dbc1647db6e4f2bc484654f9301f2fdcc741a7a03",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6c8fe7553485afb497c37a37",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-757c592bf15353b75c1f9f09",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-3ae87e5cc3a63808568a17ee",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-61e0b2fe9401e92b4d4c3984",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-0751ae05edb8f84ad187c0db",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1b75a4eea255ee87f4f2f51e",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fe2aa46caee05496187bbdf7",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-c6ee3ae67817e82cdcc296f0",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-d762a05e2b1854400262cb36",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-1205f5616da05ab6e96af28b",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-f7e37c92bc722c863bc8fbd7",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-3ae87e5cc3a63808568a17ee",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-d74425156ccc1559a29679c2",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ec4b87f3b5b69f56b0b19905",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-6ad281109c8b0f5e9f503074",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-657fc575-791b-4d14-9267-03a23e128dfa",
+    "valid": true
+   },
+   {
+    "currentDigest": "50babc865f9a1bdee0e2ad64bd0d47b7fcb6452750efeea89b6a72fb825bc971",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 50babc865f9a; this record has 1df48e06ee49",
+      "propositionId": "lk-10c88563-4a14-41fc-a328-04c11ca6f543",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1df48e06ee49059dcf1b2736dad76ca0db191ffd99686517084d5204a2ca484b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6c8fe7553485afb497c37a37",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1d1b5280e369e0b2e0b13704",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1d1b5280e369e0b2e0b13704",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3ae87e5cc3a63808568a17ee",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-61e0b2fe9401e92b4d4c3984",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0751ae05edb8f84ad187c0db",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1b75a4eea255ee87f4f2f51e",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe2aa46caee05496187bbdf7",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c6ee3ae67817e82cdcc296f0",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d762a05e2b1854400262cb36",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1205f5616da05ab6e96af28b",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f7e37c92bc722c863bc8fbd7",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3ae87e5cc3a63808568a17ee",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-d74425156ccc1559a29679c2",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-ec4b87f3b5b69f56b0b19905",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-6ad281109c8b0f5e9f503074",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-10c88563-4a14-41fc-a328-04c11ca6f543",
+    "valid": true
+   },
+   {
+    "currentDigest": "da038f65d8fa80a344eca15015ad61a75061e3725b4f6e3b69aea63eb5461e26",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest da038f65d8fa; this record has 08ed7e499718",
+      "propositionId": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "08ed7e499718fc9cc6b011b76fa231ca064491f578dae764582afdfebed7727f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-6c8fe7553485afb497c37a37",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1bf95df9c7645498b0f1d041",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1d1b5280e369e0b2e0b13704",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3ae87e5cc3a63808568a17ee",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-61e0b2fe9401e92b4d4c3984",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-0751ae05edb8f84ad187c0db",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1b75a4eea255ee87f4f2f51e",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fe2aa46caee05496187bbdf7",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c6ee3ae67817e82cdcc296f0",
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-d762a05e2b1854400262cb36",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1205f5616da05ab6e96af28b",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-f7e37c92bc722c863bc8fbd7",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3ae87e5cc3a63808568a17ee",
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-d74425156ccc1559a29679c2",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-ec4b87f3b5b69f56b0b19905",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-6ad281109c8b0f5e9f503074",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-2d2e72f3654888c3226df1cd",
+      "sourceId": "be-2025004846-gazette-article",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+    "valid": true
+   },
+   {
+    "currentDigest": "00eb6fffe0fd8122de9629b033dff9a987942ecc5e027311e04aeebec6b0b1e6",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 00eb6fffe0fd; this record has 6621684c5305",
+      "propositionId": "lk-e4215f9a-a030-433d-8be8-2c9c4aa3c66a",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6621684c53055b5c1a56c31996ac96780d13594941986ecd1a99cb383e828528",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3bd50d4cd71b20e17f90d157",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3bd50d4cd71b20e17f90d157",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-ce289a8c65f644aa07002043",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-ce289a8c65f644aa07002043",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-6ed990f35786b42be1fef6ca",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-439a86c530f55ad189de5ce8",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-439a86c530f55ad189de5ce8",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-439a86c530f55ad189de5ce8",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-439a86c530f55ad189de5ce8",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-299ada139f6580537893b931",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-54bfff18bf32db75448046b8",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-de438dffc931487e911a06d0",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-e4b062c0ae2a2ba51fdfe4b6",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-167752afd76afdbe89a5b7c6",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-3f4a087479381d251898658d",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-3f4a087479381d251898658d",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-f9defd775221b5d354d2f9b2",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-33c9055647d58b25caafb511",
+      "sourceId": "flemish-expropriation-decree-2017-codex",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-33f5f7bab4c49d41e140256f",
+      "sourceId": "flemish-energy-decree-2009",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-e4215f9a-a030-433d-8be8-2c9c4aa3c66a",
+    "valid": true
+   },
+   {
+    "currentDigest": "c378af00f92e7c6ef848c687c2fbbb2c443e263632b811fb9d20d4c81ba196e2",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c378af00f92e; this record has 2292c30f4e2e",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "2292c30f4e2e5015a9f4191138598cf11ea173bad09e7aef8ea6b01a8b29b745",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b980c61055345a82d1d2f1a3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a039d9ba1058e8421fee64fa",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-30d19601cf2c99135f1bf068",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7c728a530bf1d49eef8e78a9",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-1a4a912de91de26c4547b4e0",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-d02055c93e3680c213b808b5",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-e033ae280449003aa490cc21",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-409966f54ae2115b642d6c8b",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-4c0298685057ec030ad75702",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "valid": true
+   },
+   {
+    "currentDigest": "b0fd0c45a1ad85378b4bbc6ac66975e2aaec7323a52530698f9f80413de58f50",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b0fd0c45a1ad; this record has caa90a221281",
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "caa90a221281055496990063698ef9cfefe22ab21923d5f238018f4cd457554f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b980c61055345a82d1d2f1a3",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-a039d9ba1058e8421fee64fa",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f7173ed1d6489edd21ff4997",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b564b7b32e629bfb1133cd69",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-cb728d0ab4e198c709a5925f",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-403138232dbe0e5bd7f90790",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-30d19601cf2c99135f1bf068",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-1a4a912de91de26c4547b4e0",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-d02055c93e3680c213b808b5",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-e033ae280449003aa490cc21",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-409966f54ae2115b642d6c8b",
+      "sourceId": "flemish-soil-decree-2006",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-a039d9ba1058e8421fee64fa",
+      "sourceId": "flemish-vlarebo-2007",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-4c0298685057ec030ad75702",
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 9
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 9,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 9,
+   "valid": 9
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261225-im365s",
+ "status": "OK"
+}
