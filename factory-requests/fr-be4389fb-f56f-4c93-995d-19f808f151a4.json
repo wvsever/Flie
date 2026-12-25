@@ -1,0 +1,275 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-be4389fb-f56f-4c93-995d-19f808f151a4",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 3042,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-ea1578fe0542a88b581cd19b",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp",
+        "assignedBy": "run-lr5-orchestrator"
+      },
+      "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+      "startedAt": "2026-12-25T18:56:35Z",
+      "completedAt": "2026-12-25T19:04:46Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-accessibility-decree-2009",
+          "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060"
+        }
+      ],
+      "assigned": [
+        "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0, 0 errors; 10257 propositions, worktree at main bbe91f609843 with the corrected record"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10257 records, 4641 edges, 0 errors, 0 dependency cycles, 69 warnings (none on the changed record)"
+        },
+        {
+          "command": "Factory validate.proposition fr-0ee91043-9bac-47de-be6d-3cfcf1905d08 and validate.history fr-68a1b696-75e3-4e28-802a-6950e9e18c38",
+          "result": "PASS",
+          "kind": "SCHEMA",
+          "detail": "allValid true at main d40f0f8dfa18, 0 errors; expectedDigests matched; history requires this IMPROVEMENT item 9857fc73361a -> e43e5ed5941a"
+        }
+      ],
+      "notes": "Written under the Factory IMPROVER claim lp-ea1578fe0542a88b581cd19b, fence 3042 (scope improvement:lp-7d346728584e8cc826ed05f0), routed by improvement.plan fr-e771b28c-86d7-42a1-8e5c-d648d9293b57. Findings handled: f1 of the two published FINAL_REVIEW results of lp-7d346728584e8cc826ed05f0 (claude-w25-rev-a MINOR, claude-w25-rev-b MAJOR); both describe the same art. 3, third paragraph, limit and both are resolved. No split or merge. New DEPENDS_ON to the unassigned art. 3 record lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d, not edited.",
+      "items": [
+        {
+          "propositionId": "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60",
+          "inputSha256": "9857fc73361a34480f918a8f862cacf6e61baa2637ae63b28430a4bd1293e212",
+          "outputSha256": "e43e5ed5941a8d84002b1831910042a60cffd422225e218a0b8deb763e9d5e15",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/action/text",
+              "explanation": "[Opus claude-w25-rev-b f1] Art. 3, third paragraph excludes works on buildings with a total publicly accessible area below 150 m2 and, except for art. 4 and 5 buildings, keeps only art. 10 \u00a7 1 (with arts. 12-14, 16, 18, 19, 22-25 and 33) applicable to their access; art. 10 \u00a7 2 (the path from own parking) is therefore not applicable to such small buildings. The record states the \u00a7 2 parking-path duty without this limit, so it overstates the duty for small publicly accessible buildings with their own parking.",
+              "proposedCorrection": "Add an exception (citing the art. 3 passage p-3a3f6534a82398851bd1e4ce): for buildings with a total publicly accessible area below 150 m2, other than art. 4 and 5 buildings, only \u00a7 1 applies and the \u00a7 2 parking-path duty does not; link the art. 3 record lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; the archived art. 3 (version from 21/09/2011, p-3a3f6534\u2026) reads 'Dit besluit is niet van toepassing op handelingen aan gebouwen, waarbij de totale publiek toegankelijke oppervlakte kleiner is dan 150 m2. Met uitzondering van handelingen aan gebouwen, als vermeld in artikel 4 en 5, zijn de bepalingen van artikel 10, \u00a7 1, \u2026 wel van toepassing op de toegang tot die gebouwen.' Art. 10 \u00a7 2 is not among the kept provisions. Added evidence e6 (art. 3 header) and e7 (third paragraph), a new exception, a limit in the action text and title, a dated limitation line, and DEPENDS_ON lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d.",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "p-3a3f6534a82398851bd1e4ce"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "[Opus claude-w25-rev-a f1] Art. 3, third paragraph, second sentence, makes art. 10 \u00a7 1 (but not \u00a7 2) apply to the access of buildings whose total publicly accessible surface is under 150 m2, except buildings under arts. 4 and 5. The rule does not apply to renovation works where the norms could only be met by works that are structurally disproportionate. This scope extension is not stated.",
+              "proposedCorrection": "Add that art. 10 \u00a7 1 also applies to the access of buildings under 150 m2 of publicly accessible surface (not art. 4 or 5 buildings) under art. 3, third paragraph, with that paragraph's disproportionality exception for renovation works.",
+              "rootCause": "MISSING_CONTEXT",
+              "evidenceIds": [
+                "e7"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; same art. 3, third paragraph, text. The new exception states that below 150 m\u00b2 the regulation does not apply but art. 10 \u00a7 1 is kept for the access of those buildings (not for art. 4 and 5 buildings), and that the kept obligation does not apply to renovation works where the norms could only be met by works 'die constructief niet in verhouding staan tot de gevraagde verbouwing'.",
+              "resolutionEvidence": [
+                "e6",
+                "e7",
+                "p-3a3f6534a82398851bd1e4ce"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-90f8705c877880c34acf2e13",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-4c73fd46a998767f32527b15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fd18d83ac8d215753e56ce20",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3a3f6534a82398851bd1e4ce",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-b975175c-0947-4605-a972-0fb8f089dc99": "c40279a3e6497dcfc148f65a4354a64df1547161928f3e1a363ae61bf971bded",
+            "lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d": "c75bbbeacdd23aebb8594bc3e92cc3c6453b04320380637804310ee9ead42911"
+          },
+          "unreadSources": [
+            "Flemish government decree of 29 April 1997 on pedestrian ways (general building regulation): not archived, not read",
+            "Current Flemish Spatial Planning Code and Environmental Permit Decree provisions on permit and notification duties: not read"
+          ]
+        }
+      ]
+    },
+    "propositions": {
+      "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60",
+        "kind": "obligation",
+        "title": "Flemish accessibility regulation, art. 10 (version from 31 March 2011): when works are done on the existing access to a publicly accessible construction or its publicly accessible parts, and in the cases where art. 9 applies, the regulation also applies to at least one access path from the public domain to the compliant access and, where the construction has its own parking, to at least one access path from that parking to that path or to the compliant access, excluding paths governed by the Flemish building regulation on pedestrian ways of 29 April 1997; for works on buildings with a total publicly accessible area below 150 m\u00b2 (other than the buildings of arts. 4 and 5), art. 3, third paragraph (version from 21 September 2011), keeps only art. 10 \u00a7 1 for their access, not the parking path of \u00a7 2, and not for renovation where the norms could only be met by structurally disproportionate works",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62"
+        ],
+        "evidence": [
+          {
+            "id": "e4",
+            "sourceId": "flemish-accessibility-decree-2009",
+            "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+            "passageId": "p-4c73fd46a998767f32527b15",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 1. Bij handelingen aan de bestaande toegang tot een publiek toegankelijke constructie of tot de publiek toegankelijke delen ervan, en in de gevallen, waarin artikel 9 van toepassing is, is dit besluit ook van toepassing op minstens \u00e9\u00e9n toegangspad dat leidt tot de toegang die aan de bepalingen van dit besluit voldoet en dat vertrekt vanaf het openbaar domein, met uitsluiting van die paden, die vallen onder de bepalingen van het besluit van de Vlaamse Regering van 29 april 1997 houdende vaststelling van een algemene bouwverordening inzake wegen voor voetgangersverkeer."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-accessibility-decree-2009",
+            "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+            "passageId": "p-fd18d83ac8d215753e56ce20",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "\u00a7 2. Als de constructie over een eigen parkeervoorziening beschikt, is dit besluit ook van toepassing op minstens \u00e9\u00e9n toegangspad dat vertrekt vanaf de parkeervoorziening en leidt naar het toegangspad, vermeld in paragraaf 1 of naar de toegang die aan de bepalingen van dit besluit voldoet, met uitsluiting van die paden, die vallen onder de bepalingen van het besluit van de Vlaamse Regering van 29 april 1997 houdende vaststelling van een algemene bouwverordening inzake wegen voor voetgangersverkeer."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-accessibility-decree-2009",
+            "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+            "passageId": "p-3a3f6534a82398851bd1e4ce",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 3. ( 21/09/2011 - ... )"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-accessibility-decree-2009",
+            "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+            "passageId": "p-3a3f6534a82398851bd1e4ce",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit is niet van toepassing op handelingen aan gebouwen, waarbij de totale publiek toegankelijke oppervlakte kleiner is dan 150 m2. Met uitzondering van handelingen aan gebouwen, als vermeld in artikel 4 en 5, zijn de bepalingen van artikel 10, \u00a7 1, artikel 12 tot en met 14, artikelen 16, 18, 19, artikel 22 tot en met 25 en artikel 33 wel van toepassing op de toegang tot die gebouwen. Die verplichting geldt niet bij verbouwingswerken als de normen alleen gehaald kunnen worden door werkzaamheden die constructief niet in verhouding staan tot de gevraagde verbouwing."
+          }
+        ],
+        "actor": {
+          "text": "Builders of works on the existing access of publicly accessible constructions, or of works within art. 9, within scope.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Make at least one access path from the public domain to the compliant access, and where there is own parking at least one path from that parking, meet the regulation; for buildings with a total publicly accessible area below 150 m\u00b2 only the \u00a7 1 path is required.",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e7"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Works on the existing access to a publicly accessible construction or its publicly accessible parts, or a case where art. 9 applies.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The path from parking applies only where the construction has its own parking facility.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Paths governed by the Flemish building regulation on pedestrian ways of 29 April 1997 are excluded.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Works on buildings with a total publicly accessible area below 150 m\u00b2: the regulation does not apply, but, except for works on the buildings of arts. 4 and 5, art. 10 \u00a7 1 (with arts. 12 to 14, 16, 18, 19, 22 to 25 and 33) does apply to the access of those buildings; art. 10 \u00a7 2 is not among the provisions kept, so the path from own parking is not required. The kept obligation does not apply to renovation works where the norms could only be met by works that are structurally disproportionate to the renovation requested (art. 3, third paragraph, version from 21 September 2011).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Passages p-4c73fd46\u2026 and p-fd18d83a\u2026 (art. 10 \u00a7\u00a7 1-2), the art. 10 header p-90f8705c\u2026 and art. 3 p-3a3f6534\u2026 (third paragraph, buildings below 150 m\u00b2). Source: Flemish government decree of 5 June 2009 establishing a regional urban-planning regulation on accessibility (gewestelijke stedenbouwkundige verordening toegankelijkheid), Codex Vlaanderen consolidation 'geldt op 07/12/2026' (archived HTML, SHA-256 6c5bf5bd\u2026). The articles' own Codex version dates are quoted; amendments after the archive date were not checked.",
+          "Applies only to works on publicly accessible constructions that need an urban-planning (now environmental) permit or a notification, within the scope of arts. 2 to 10; the regulation's references to the 1999 planning decree and the 'stedenbouwkundige vergunning' have to be read with the current Flemish Spatial Planning Code and Environmental Permit Decree, which were not read. The permitting authority may grant deviations under art. 33.",
+          "The art. 9 duty that is one of the triggers of \u00a7 1 is lk-b975175c-0947-4605-a972-0fb8f089dc99; the art. 3 area thresholds, including the paragraph on buildings below 150 m\u00b2, are lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d. The 1997 pedestrian-ways regulation was not read.",
+          "Flie could hold these figures as a checklist for the office or site supervisor on a Flemish job whose permit imposes the accessibility regulation (art. 11); the permitted plans and permit conditions prevail, and Flie must not declare a building compliant.",
+          "LR5 improvement 2026-12-25: split from the compound record lk-177535e9-511c-4845-8301-6906772d0081; this record states the art. 10 access-path rule only. Quotations re-checked against the archived Codex text.",
+          "LR5 improvement 2026-12-25: added the art. 3, third paragraph, limit: for works on buildings with a total publicly accessible area below 150 m\u00b2 (other than the buildings of arts. 4 and 5) only art. 10 \u00a7 1 is kept for their access, not the \u00a7 2 path from own parking, and not for renovation needing structurally disproportionate works.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-177535e9-511c-4845-8301-6906772d0081",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ],
+            "note": "Atomic successor: art. 10 \u00a7\u00a7 1-2 (access paths from the public domain and from own parking)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-b975175c-0947-4605-a972-0fb8f089dc99",
+            "evidenceIds": [
+              "e4"
+            ],
+            "note": "Art. 10 \u00a7 1 applies 'in de gevallen, waarin artikel 9 van toepassing is'."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d",
+            "evidenceIds": [
+              "e7"
+            ],
+            "note": "Art. 3, third paragraph, keeps only art. 10 \u00a7 1 for the access of buildings with a total publicly accessible area below 150 m\u00b2, other than the buildings of arts. 4 and 5."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "bbe91f609843cf56ecab9ebfa6c9a6d595a749e4",
+  "createdAt": "2026-12-25T19:05:01Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
