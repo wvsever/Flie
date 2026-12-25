@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e5c269652853e73804760f7b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "4127be30033aeedfc55090e0999d8b948c425fcb",
+  "startedAt": "2026-12-25T04:45:46Z",
+  "completedAt": "2026-12-25T04:53:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-heritage-permits-premiums-amendment-2020-12-11",
+      "sourceSha256": "4ceb39cc68f1059ad69063cc745d572c78a02fa10f853b763cd75108a0cd56b3"
+    }
+  ],
+  "assigned": [
+    "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+    "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+    "lk-dc16ba8a-3379-49a5-aab3-a087a5915ce6",
+    "lk-e1d6f5cf-f686-45ae-8ee4-8749db063519",
+    "lk-ea9a2ea4-df26-40a1-aeae-c165fdbc9dda",
+    "lk-ec3b841c-efc1-412a-b2ca-064f4e7a9017",
+    "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+    "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+    "lk-f8560214-6252-4b42-903e-00f6af2ff878",
+    "lk-fa70c132-f965-450c-bece-cb8492f22bad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+      "inputSha256": "5a516d263e9387d5a8e0c0387a42f678e0eb28af1e97e7eec109143b1975fb78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Article 8, para. 1 of the Antwerp LEZ price regulation 2026-2027 covers a pass bought unnecessarily for a vehicle admitted under art. 2.1 of the LEZ regulation or admitted subject to registration or permission under art. 2.2, 1 and 2. It also deems the requester to have the consent of the plate holder or of the first applicant. The record leaves both points to its limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e1"],
+          "proposedCorrection": "State the art. 2.1 / art. 2.2, 1 and 2 scope of the admitted-vehicle ground and the deemed-consent sentence in the conditions.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8133de885031ad9e15c7c310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a022cc548459e00d17749a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5f702dbe38a0f589df5ad3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1 validity 1 Jan 2026 - 31 Dec 2027"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9 liable persons"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5a516d263e9387d5a8e0c0387a42f678e0eb28af1e97e7eec109143b1975fb78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction company vans and trucks entering the Antwerp LEZ on a day pass can claim these refunds in 2026-2027.",
+        "blind": true
+      },
+      "notes": "Art. 8, para. 1 checked against the full archived PDF: requesters, three grounds with 3-month/3-month/1-week limits, proof of double payment always required, optional documents that the LEZ manager may demand, withdrawal of the pass. The regulation runs from 1 Jan 2026 to 31 Dec 2027. No ACTIVE duplicate found: lk-9bc5aa37 and lk-f65e4d8c cover LEZ permissions (art. 7), not day passes."
+    },
+    {
+      "propositionId": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+      "inputSha256": "40c1024e4eb505ceeec50296aa112427f928561643afca08a57fff187c8cf8b4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two rules that can be amended separately. Art. 5 sets the day-pass fee, EUR 45 per issued day pass (chapter 5 of the LEZ regulation). Art. 6 sets the late-registration fee, EUR 75 per registration, which is triggered by late registration under arts. 3.4, para. 2 and 6.3, para. 2 of the LEZ regulation. The two have different triggers and different cross-references.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into a day-pass fee record (art. 5 with art. 1 VAT and period) and a late-registration fee record (art. 6 with art. 1 VAT and period).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 9 makes the plate holder, the driver and, where relevant, the applicant jointly and severally liable for the fees. The record names only the applicant.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the art. 9 debtors, or link the record on fee liability (lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cc0195d918f2709bf13580e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08548d3c7884c36666f3d063",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1f313d8137a2155ef34b6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "40c1024e4eb505ceeec50296aa112427f928561643afca08a57fff187c8cf8b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction company vehicles entering the Antwerp LEZ in 2026-2027 pay these fees.",
+        "blind": true
+      },
+      "notes": "The amounts EUR 45 and EUR 75, the VAT exclusion and the 2026-2027 period are correct. The record is compound. Not a duplicate of lk-910c345d (art. 4 permission fees)."
+    },
+    {
+      "propositionId": "lk-dc16ba8a-3379-49a5-aab3-a087a5915ce6",
+      "inputSha256": "a11b1efb300e3670570e300911c0b237f389be527f30076287dae7045e4abc10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ff5b0d8b5b23158c49edce9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60af0d4f696b2d05997e535a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c0161bffb97475ff4daa88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9a2cba640566331b10c008a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d00cf930189d65e9caa435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc720d16bdf288ec3e83d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3af2591d9175b9e3374a1020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22ab96f8afee967a364b0a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9041a7f8773f3425b1fdf8e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96448493b6489d8db891761d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules under art. 11.11.6 and the variables under art. 11.11.3 (not archived; correctly left UNKNOWN)."
+      ],
+      "attestation": {
+        "propositionSha256": "a11b1efb300e3670570e300911c0b237f389be527f30076287dae7045e4abc10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction developer whose art. 5.4.1 project needs an excavation can be the premienemer for this premium.",
+        "blind": true
+      },
+      "notes": "Checked against the current consolidated Codex text (versions to 3 Dec 2026, no later version of arts. 11.11.1-11.11.9). Also checked: art. 88 of the decree of 2 September 2022 (fieldwork after 1 Jan 2023), heritage decree art. 5.4.21 (final report within two years), and the art. 11.11.2 cross-reference to 11.11.4 noted in the limitations. No ACTIVE duplicate: lk-55a1460e and lk-a2964e6e are windows for other premiums."
+    },
+    {
+      "propositionId": "lk-e1d6f5cf-f686-45ae-8ee4-8749db063519",
+      "inputSha256": "fe2a4816265e29f323968af7c3ea859e049e60e41eec1712e2adf16f1a643663",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the amending decree of 11 December 2020 and its transitional articles are not archived, and that it is UNKNOWN whether earlier applications follow older rules. The decree is archived (flemish-heritage-permits-premiums-amendment-2020-12-11). Its art. 73 provides that admissible premium applications filed before its entry into force (15 Dec 2020 in the Codex) are handled under the earlier rules. Art. 76 sets entry into force on the day of publication.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the UNKNOWN with the art. 73 transitional rule. The old wording of art. 11.2.20 stays unarchived.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfd527d85eb22ef07f06cfcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc6ebc0dd3e5545dd9f1eda1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd64420a76bc80ae93d2bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e852d30840138a812c833e22",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.2.18 application, version 2025-01-01"
+        },
+        {
+          "passageId": "p-f3f971fba217c0b2db4104ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2020 amending decree art. 73 transitional rule"
+        }
+      ],
+      "unreadSources": [
+        "Pre-15 December 2020 wording of art. 11.2.20 (not archived as a version)."
+      ],
+      "attestation": {
+        "propositionSha256": "fe2a4816265e29f323968af7c3ea859e049e60e41eec1712e2adf16f1a643663",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or manages protected heritage can apply for a standard-procedure heritage premium.",
+        "blind": false
+      },
+      "notes": "Art. 11.2.20, first paragraph (version 1413726, still current) states the 120-day term from the day after filing, the minister deciding after the agency agrees, and the agency deciding premiums up to EUR 50,000. The second-paragraph suspension is quoted correctly. The 2020 amending text confirms the wording. No duplicate: lk-78100c62, lk-21e5db3d and lk-ab2f2a28 state other paragraphs or articles. I attest non-blind because this record is listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-ea9a2ea4-df26-40a1-aeae-c165fdbc9dda",
+      "inputSha256": "b835df3f589867034ba70fb88bf586bb68caa4371e0333dff52b47d59e90ccfe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c6c9eebe11d3b8765e47091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33d54494d48671aa1c47f521",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.5.7: recognition lasts while the conditions of 3.5.7/1 are met"
+        },
+        {
+          "passageId": "p-7f4cfcc383b2342bb9264844",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b835df3f589867034ba70fb88bf586bb68caa4371e0333dff52b47d59e90ccfe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a construction group only where it or its archaeology contractor holds a recognised-archaeologist designation, which projects needing archaeology require.",
+        "blind": true
+      },
+      "notes": "Art. 3.5.7/1, 1 (version 1361181, unchanged in the Codex to Dec 2026). Other points are separate records (lk-081e43a9 training, lk-72433e81 identification). Not a duplicate."
+    },
+    {
+      "propositionId": "lk-ec3b841c-efc1-412a-b2ca-064f4e7a9017",
+      "inputSha256": "cd0a234e0c2344a79def6f31bf1fa7436b755b7d9a78471b0381d3d33992abc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The 1 June deadline in art. 11.4.3 applies only in response to the single call that the Government launches by 1 February of the second or fourth year of the legislature (art. 11.4.1). The call also states the submission terms. A timely, complete dossier is a participation condition (art. 11.4.2, 1). The record has no conditions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the call condition (art. 11.4.1) and the art. 11.4.2, 1 consequence of a late dossier.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b9ceeeb3992dee814ec7b00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b50ff6003a30abaf7882105d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d57c3ca7742d064c053ee521",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1974d60553dee0aa56222a73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93fd23ee937e5acfd4dd3d3b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cd0a234e0c2344a79def6f31bf1fa7436b755b7d9a78471b0381d3d33992abc9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The owner of a large protected building, which can be a construction company or developer, can apply for a multi-year premium agreement.",
+        "blind": true
+      },
+      "notes": "Art. 11.4.3, first paragraph (version 1413762, current) is quoted and paraphrased correctly. No duplicate."
+    },
+    {
+      "propositionId": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+      "inputSha256": "aab0fe2069acb42a5ffec8165de88c18e3ae35f7ff0953496dc8171748314e78",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 87 of the government decree of 2 September 2022 (flemish-heritage-local-policy-amendment-2022-09-02) provides that if the archaeology note or note was notified for acknowledgement before 1 January 2023, the premium application is handled under the rules in force before that date. The record states the 2023 version of art. 11.10.3 as the eligibility conditions without this transitional rule. Deferred intrusive preliminary research on pre-2023 notes can still be carried out years later, so the rule matters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the 2023 wording applies only where the archaeology note or note was notified on or after 1 January 2023 (art. 87). Mark the pre-2023 rules as UNKNOWN or unarchived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11.10.1 excludes this premium for projects commissioned by public bodies, utilities or network operators, real-estate-sector clients and Breyne-type sale-of-dwelling projects. This matters for construction clients, and the record does not link it. The exclusion is stated in lk-8a636701-8aee-4a95-962b-656af14e6cf8.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reference the art. 11.10.1 exclusions record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-021d499dd05e11edb897b204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.10.1 exclusions"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2022 decree art. 87 transitional rule"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Pre-2023 wording of art. 11.10.3 that applies under art. 87 (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "aab0fe2069acb42a5ffec8165de88c18e3ae35f7ff0953496dc8171748314e78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The premienemer of an art. 5.4.1 project, typically the developer or builder, applies for this premium, subject to the art. 11.10.1 exclusions.",
+        "blind": true
+      },
+      "notes": "The quotations match art. 11.10.3 (version 1456024, current)."
+    },
+    {
+      "propositionId": "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+      "inputSha256": "10d7cbe392e58d64ee0908bc900a7a3f2290242d715254d3d7e3acfe9ed30415",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record joins two rules of art. 11.11.8 that can be amended separately. The first is the incomplete-application procedure in the first paragraph: the agency may ask within 30 days for missing items and set a term, failure to supply them is a deemed refusal, and the agency informs the applicant in writing. The second is the 90-day decision term in the second paragraph, which runs from the day after receipt of the complete application. They have different triggers and different actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into one record for the incomplete-application request with deemed refusal (para. 1) and one for the 90-day decision term with written notice (para. 2).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ff5b0d8b5b23158c49edce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c0791efe746f563b79f3956",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d00cf930189d65e9caa435",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "10d7cbe392e58d64ee0908bc900a7a3f2290242d715254d3d7e3acfe9ed30415",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction developer whose excavation finds human inhumation remains can apply for this premium.",
+        "blind": true
+      },
+      "notes": "The quotations match art. 11.11.8 (version 1456032, current). Not duplicated by the art. 11.11.9 records."
+    },
+    {
+      "propositionId": "lk-f8560214-6252-4b42-903e-00f6af2ff878",
+      "inputSha256": "0d5e2ff7a8387227d417790d19fbefe4165b25f0e804fe834723e37b7d1533de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Multi-year agreements based on applications filed before 15 Dec 2020 follow the earlier rules (art. 73 of the amending decree of 11 December 2020). The record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 73 transitional limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31175e6dd360ca70838c5888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efb5f03a4245bd41c8ed551e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11.4.11 full advance for other phases"
+        },
+        {
+          "passageId": "p-c908f6d3e7f38c1ddeda3a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3f971fba217c0b2db4104ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Pre-15 December 2020 wording of chapter 11.4 (not archived)."],
+      "attestation": {
+        "propositionSha256": "0d5e2ff7a8387227d417790d19fbefe4165b25f0e804fe834723e37b7d1533de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The premienemer of a multi-year agreement, which can be a construction company owning protected heritage, is bound.",
+        "blind": true
+      },
+      "notes": "Art. 11.4.12, first paragraph (version 1413769, current) is correct. It derogates from the full phase advance in art. 11.4.11. No duplicate: lk-57a67ef1 states the art. 11.4.11 request."
+    },
+    {
+      "propositionId": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+      "inputSha256": "999a7545e1c3c1a2fd1f4d13fe4adc8192c3b43d14b831707d69a4807af4e7ee",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 6.2.3 is in subsection 2 (generic authorisation duties). Under art. 6.2.1, subsections 2 to 7 do not apply to protected goods whose protection decree contains its own list of acts needing authorisation. Under art. 6.2.2, no authorisation is needed for acts expressly exempted in a list attached to an approved management plan. Art. 6.1.3 also exempts urgent consolidation and safety measures and acts imposed in a warning or a summons. The record gives only a vague pointer (\"check the parent decree and management plan\"), so it overstates when the duty applies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add as conditions or exceptions: (1) not applicable where the protection decree lists the acts needing authorisation (art. 6.2.1); (2) no authorisation for acts exempted in an approved management-plan list (art. 6.2.2); (3) the exemptions in art. 6.1.3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The authorisation is granted by the agency or, under heritage decree art. 6.4.4, para. 1, by the recognised heritage municipality. The record names neither.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the agency or the recognised heritage municipality.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbfab584d3e0c34ec645c751",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35603d55157c07652413cd83",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.2.1 scope exclusion"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.2.2 management-plan exemption"
+        },
+        {
+          "passageId": "p-fd3df827c718ed3bbcfbb248",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.1.3 exemptions, version 2026-02-06"
+        },
+        {
+          "passageId": "p-b7723abab06467df0af05d09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "999a7545e1c3c1a2fd1f4d13fe4adc8192c3b43d14b831707d69a4807af4e7ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Earthworks and landscaping by construction companies on protected monuments, landscapes or archaeological sites trigger this duty.",
+        "blind": true
+      },
+      "notes": "The quotations and the crop/garden exception match art. 6.2.3 (version 1255261, current to Dec 2026). No ACTIVE duplicate found: the permit-free-acts records concern urban-development permits."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.4,
+      "detail": "run by the remote factory executor at 4127be30033aeedfc55090e0999d8b948c425fcb"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.7,
+      "detail": "run by the remote factory executor at 4127be30033aeedfc55090e0999d8b948c425fcb"
+    }
+  ],
+  "notes": "Blind INITIAL_REVIEW against the archived consolidated Codex texts (versions to 3 Dec 2026) and the full Antwerp LEZ price regulation PDF. lk-e1d6f5cf is attested non-blind (knownReviewExposure)."
+}

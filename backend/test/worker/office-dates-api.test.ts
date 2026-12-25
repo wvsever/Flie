@@ -49,6 +49,9 @@ const reminders = async () =>
   json<{
     productsToComplete: number;
     trainingsEnding: number;
+    certificatesEnding: number;
+    pollution: { worksiteId: string; happenedOn: string }[];
+    invoicesNotSent: number;
     asbestosNotices: { title: string; moved: boolean }[];
     asbestosTrainings: number;
   }>(await call('/api/v1/office-reminders', { cookie: admin }));
@@ -127,6 +130,82 @@ describe('hazardous products and trainings on the Overview (BC49)', () => {
   });
 });
 
+describe('other safety qualifications on the Overview (ADR 0171)', () => {
+  const record = (workerId: string, ends: number | null, over: Record<string, unknown> = {}) =>
+    made('POST', '/safety-qualifications', {
+      id: crypto.randomUUID(),
+      workerId,
+      kind: 'forklift',
+      obtainedOn: '2015-01-10',
+      validUntil: ends === null ? null : addDays(today, ends),
+      ...over,
+    });
+
+  it('counts each kind once per worker, from 30 days before its end until 90 after', async () => {
+    const [an = '', bo = ''] = workers;
+    await env.DB.prepare('DELETE FROM safety_qualifications').run();
+    await record(an, 31);
+    await record(an, null, { kind: 'crane' });
+    await record(bo, -91);
+    await training(bo, addDays(today, 5));
+    expect((await reminders()).certificatesEnding).toBe(0);
+    await record(an, 30, { kind: 'first-aid' });
+    await record(an, 10, { kind: 'first-aid' });
+    await record(bo, -90, { kind: 'scaffolding' });
+    await record(bo, 3, { kind: 'other', label: 'Rope work (demo)' });
+    await record(bo, 3, { kind: 'other', label: 'Rail safety (demo)' });
+    expect((await reminders()).certificatesEnding).toBe(4);
+    // A later one of the same kind replaces it.
+    await record(an, 700, { kind: 'first-aid' });
+    await record(bo, 700, { kind: 'other', label: ' rope work (DEMO)' });
+    expect((await reminders()).certificatesEnding).toBe(2);
+  });
+});
+
+describe('pollution without a report noted (BC84, ADR 0171)', () => {
+  const event = async (ago: number, cause = 'caused'): Promise<string> => {
+    const id = crypto.randomUUID();
+    const at = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO pollution_events (id, worksite_id, cause, happened_on, place, recorded_by, created_at, updated_at)
+       SELECT ?1, ?2, ?3, ?4, 'Behind the shed (demo)', MIN(id), ?5, ?5 FROM users`,
+    )
+      .bind(id, HARBOUR, cause, addDays(today, -ago), at)
+      .run();
+    return id;
+  };
+  const tell = async (id: string, party: string): Promise<void> => {
+    const at = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO pollution_notices (id, worksite_id, event_id, party, told_on, how, recorded_by, created_at, updated_at)
+       SELECT ?1, ?2, ?3, ?4, ?5, 'phone', MIN(id), ?6, ?6 FROM users`,
+    )
+      .bind(crypto.randomUUID(), HARBOUR, id, party, today, at)
+      .run();
+  };
+  const region = (name: string) =>
+    env.DB.prepare('UPDATE worksites SET region = ?1 WHERE id = ?2').bind(name, HARBOUR).run();
+
+  it('names what we caused until the party to tell in that region is noted', async () => {
+    await region('flanders');
+    const spill = await event(3);
+    await event(91);
+    await event(2, 'found');
+    expect((await reminders()).pollution).toEqual([]);
+    await choose({ pollutionLog: true });
+    expect((await reminders()).pollution).toMatchObject([
+      { worksiteId: HARBOUR, happenedOn: addDays(today, -3) },
+    ]);
+    await tell(spill, 'client');
+    expect((await reminders()).pollution).toHaveLength(1);
+    await region('wallonia');
+    expect((await reminders()).pollution).toEqual([]);
+    await region('flanders');
+    await tell(spill, 'authority');
+    expect((await reminders()).pollution).toEqual([]);
+  });
+});
+
 describe('own asbestos removal on the Overview (BC48, ADR 0198)', () => {
   const removal = async (title: string, ahead: number, start?: number): Promise<string> => {
     const id = crypto.randomUUID();
@@ -185,7 +264,7 @@ describe('own asbestos removal on the Overview (BC48, ADR 0198)', () => {
 
 describe('the weekly office e-mail', () => {
   /** What the nightly run would send, or why it sends nothing. */
-  async function mail(secret: string | undefined): Promise<string> {
+  async function mail(secret: string | undefined, at?: string): Promise<string> {
     const unread = () => Promise.reject(new Error('read without a draft'));
     let text = '';
     const run = await sendOfficeMail({
@@ -211,7 +290,7 @@ describe('the weekly office e-mail', () => {
         },
       },
       company: () => Promise.resolve(null),
-      clock: { now: () => new Date().toISOString() },
+      clock: { now: () => at ?? new Date().toISOString() },
       random: webRandom,
       limit: 10,
     });
@@ -239,6 +318,25 @@ describe('the weekly office e-mail', () => {
     expect(await mail(key(2))).toBe('nothing-due');
     await choose({ inspectionVisits: false });
     expect(await mail(key(1))).toBe('nothing-due');
+  });
+
+  it('counts returns for pumped water until 14 March, while the log is kept (BC88)', async () => {
+    await choose({ officeMail: true, pumpingLog: true });
+    await env.DB.prepare("UPDATE worksites SET region = 'flanders' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    await made('POST', `/worksites/${HARBOUR}/pumping-jobs`, {
+      id: crypto.randomUUID(),
+      label: 'Basement',
+      startedOn: '2026-02-01',
+      litresPerHour: 20_000,
+      route: 'sewer',
+    });
+    const line = 'Yearly returns for pumped groundwater to look at, before 15 March: 1';
+    expect(await mail(undefined, '2027-03-14T08:00:00Z')).toContain(line);
+    expect(await mail(undefined, '2027-03-15T08:00:00Z')).not.toContain(line);
+    await choose({ pumpingLog: false });
+    expect(await mail(undefined, '2027-03-14T08:00:00Z')).not.toContain(line);
   });
 
   it('counts tenders, letters, products and trainings, and names nobody', async () => {
@@ -281,13 +379,21 @@ describe('the weekly office e-mail', () => {
     });
     await use(await product({ sheetUrl: null }));
     await training(workers[0] ?? '', today);
+    await made('POST', '/safety-qualifications', {
+      id: crypto.randomUUID(),
+      workerId: workers[0],
+      kind: 'forklift',
+      obtainedOn: '2020-01-10',
+      validUntil: today,
+    });
     const text = await mail(key(1));
     // The last day to submit, and the last day to report errors ten days before it.
-    expect(text).toContain('5 office dates to look at');
+    expect(text).toContain('6 office dates to look at');
     expect(text).toContain('Dates of public tenders: 2');
     expect(text).toContain('Letters about vehicle fines to answer or pay: 1');
     expect(text).toContain('Hazardous products in use without a sheet');
     expect(text).toContain('Diisocyanate trainings that end or have ended: 1');
+    expect(text).toContain('Other safety certificates that end or ended lately: 1');
     expect(text).not.toMatch(/SYNTH|Example Town|Van 2|foam/);
     await choose({ vehicleLetters: false });
     expect(await mail(key(1))).not.toContain('vehicle fines');

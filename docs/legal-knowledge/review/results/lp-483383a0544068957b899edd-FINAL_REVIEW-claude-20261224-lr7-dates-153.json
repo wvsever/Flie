@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-483383a0544068957b899edd",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-153"
+  },
+  "baseCommit": "3fe631970ceb3694de80012ff46de9f9175202b7",
+  "startedAt": "2026-12-24T23:04:11Z",
+  "completedAt": "2026-12-24T23:19:25Z",
+  "assigned": [
+    "lk-37cb372c-0554-4b59-9651-c1fc3e6b0210",
+    "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+    "lk-3b7c1a2b-16c3-4d21-9b5f-8bb0c3dba488",
+    "lk-40d064fa-8b6c-4c87-bdad-ad49fbd2c958",
+    "lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b",
+    "lk-4cfef01b-a725-4702-989e-d7b4a707fdd1",
+    "lk-4e6279c6-ee1a-44e6-b8c0-32a5c48679ab",
+    "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+    "lk-53059fa2-d9bf-4db3-a4c9-8b69fcd1ab2f",
+    "lk-5b983305-979b-4e14-ae0d-282b671fadda",
+    "lk-5daba718-34eb-4ff9-8255-959e4361ede2",
+    "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+    "lk-8e29eb7f-a420-4926-a5f2-91e3ee2e9d7f",
+    "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+    "lk-946a5a68-7a5b-4ea7-8918-79d4c2e9c33e",
+    "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+    "lk-98971afd-d8af-4139-b69a-864df5b1baa1",
+    "lk-9cd1b785-5be6-4ed6-afdf-52a53bd8a46e",
+    "lk-a2369e6b-9d01-4427-9ec1-55d158c03fc2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37cb372c-0554-4b59-9651-c1fc3e6b0210",
+      "inputSha256": "ab3e6c88ff7d16026a059f9c76126bcbb392801cea0fa7c0e9db0210c9383be1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26): not archived; arts. 1, 2, 12, 17 and 23 read in the official Codex Vlaanderen data",
+        "Legislation on forest, nature and farm parcels that the item refers to: not read, as the record says"
+      ],
+      "notes": "Start date 2024-08-24 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "ab3e6c88ff7d16026a059f9c76126bcbb392801cea0fa7c0e9db0210c9383be1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-37e9d586-bb62-4535-84c5-998610ba3c5e",
+      "inputSha256": "e01243b4f49891cf751a4ae4f54dd0ed4dca2f67b1292ddee6beb4a5e275d4b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the Codex version of VCRO art. 4.2.3. Art. 72 of the decree of 17 May 2024 (official Codex data) changed only the first paragraph, 1°, on 1 March 2026; the quoted second paragraph is older. Arts. 1.2 to 1.6 of the decree have their present wording since 1 January 2025, as the note says. The date is later than needed but does not hide the rule today.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2025-01-01 (art. 1.6, first paragraph, e8) and keep the note on VCRO art. 4.2.3.",
+          "evidenceIds": ["e14", "e8"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32e33dc16e3d55ae29dc54c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4fca4e60d9b76ab34f1a436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7586c4a72d68980d67d91330",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1b569eaf483168d9cd65c91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ca809d0683194046d32f895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0164bf024c85d4d3b0c00c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9552c33c2fc2862b760b576",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0429990d80e1b406a810b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5f92665e9bd4c39ee58ae73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b41d391572d3f468a95d5425",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fff6dbcbbd1b6f0504f76b6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e1dfb8ffe3504d59ace167",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b64ca42d38b6b67f6895f3df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc44b9d31c668224be67d042",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60d43bc6973bd5f55f1a3a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b1ebeed58d3a71c17d879b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598982f71e4140d4a06dc4f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26): not archived; arts. 1, 2, 12, 17 and 23 read in the official Codex Vlaanderen data"
+      ],
+      "notes": "The rule applies today; the recorded date is later than the start of the wording. See the finding. No end date or later version of the article found. Not blind: the record text itself describes earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "e01243b4f49891cf751a4ae4f54dd0ed4dca2f67b1292ddee6beb4a5e275d4b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-3b7c1a2b-16c3-4d21-9b5f-8bb0c3dba488",
+      "inputSha256": "e0a0cb6efeecffa9e637d847f9bb9361df6615c67145830d1baf8f9577c5cb17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-03-01 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "e0a0cb6efeecffa9e637d847f9bb9361df6615c67145830d1baf8f9577c5cb17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-40d064fa-8b6c-4c87-bdad-ad49fbd2c958",
+      "inputSha256": "ff309abcf9ad8bcc5cb7de285821810ef6c5b4a14bd3d4eed82b37d11cd1581c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-03-01 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "ff309abcf9ad8bcc5cb7de285821810ef6c5b4a14bd3d4eed82b37d11cd1581c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b",
+      "inputSha256": "a886c636272f52de60f52dd3e6b678310d5a5730a7fcefa6615619b7dc502ebf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51fa6ccb0346625a154e420b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a12e8585c34d665e399bc17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e6044e291c217e782837ec3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-03-01 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found. Not blind: the record text itself describes earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "a886c636272f52de60f52dd3e6b678310d5a5730a7fcefa6615619b7dc502ebf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-4cfef01b-a725-4702-989e-d7b4a707fdd1",
+      "inputSha256": "46417036a8c95e1be393fa52153647f9034656f140c8ed7dba01015d74350e30",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 28 September 2018 (BVR 2018-09-28/07): not archived; arts. 24 and 26 read in the official Codex Vlaanderen data"
+      ],
+      "notes": "Start date 2018-11-22 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "46417036a8c95e1be393fa52153647f9034656f140c8ed7dba01015d74350e30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4e6279c6-ee1a-44e6-b8c0-32a5c48679ab",
+      "inputSha256": "37fe9bf715e096d32f591807e08c5c7a6ee6f4e5b50a4eeeb140271b17964bed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26): not archived; arts. 1, 2, 12, 17 and 23 read in the official Codex Vlaanderen data"
+      ],
+      "notes": "Start date 2024-08-24 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "37fe9bf715e096d32f591807e08c5c7a6ee6f4e5b50a4eeeb140271b17964bed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-4f6ad5e4-9c75-4e6f-99dc-657469c37cee",
+      "inputSha256": "c1799f248492b831a28084debc25b9fe4efeb34124f38a759768048baff0a640",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The date comes from the version of VCRO art. 1.1.2, which the record cites only as a reading aid. Art. 75 of the decree of 26 June 2026 (official Codex data) replaced only point 10°, b), on 20 August 2026, not the quoted point a). The exemption of art. 7.2 has its wording since 23 February 2017 and the adjoining-parcels rule since 24 August 2024. Later than needed, not hidden today; the note explains it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use 2024-08-24, with the Justel footnote (4) of art. 1.1 as evidence.",
+          "evidenceIds": ["e6", "e7"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed5e1ae7866cf652e1b9ccb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d99b55289ffa103f47c16146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-415c8a8feaa7de46905f3b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-261f462533f1b4e97905c671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbd7e860d2a5a3d63def2606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18adde10734ce595d8e147f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The rule applies today; the recorded date is later than the start of the wording. See the finding. No end date or later version of the article found. Not blind: the record text itself describes earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "c1799f248492b831a28084debc25b9fe4efeb34124f38a759768048baff0a640",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-53059fa2-d9bf-4db3-a4c9-8b69fcd1ab2f",
+      "inputSha256": "08f27c6b6e57ecc9cd678bebb707d216b83f41bfbce8df5b22c2f0c62a75e0ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00e2a788c2e6ac134a12140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1ceaf5104b91dd7644a623a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2dda6a8509d14dfed9e7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-09-05 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "08f27c6b6e57ecc9cd678bebb707d216b83f41bfbce8df5b22c2f0c62a75e0ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5b983305-979b-4e14-ae0d-282b671fadda",
+      "inputSha256": "0aa0019f30230505edeae6cba9ea427834743db9aa7fa7644daf8905108f0c9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-03-01 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "0aa0019f30230505edeae6cba9ea427834743db9aa7fa7644daf8905108f0c9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5daba718-34eb-4ff9-8255-959e4361ede2",
+      "inputSha256": "bd925f806ddca1050e9686a45a6c4c40e8ef166c30a6b46b8dda1f0e52ca229f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3709dc3476f70a80f8c7b245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a849d529521069655837167a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b230a92c460bcded3c909a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a1a9646209826ab67b87e4e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26): not archived; arts. 1, 2, 12, 17 and 23 read in the official Codex Vlaanderen data",
+        "Legislation on forest, nature and farm parcels that the item refers to: not read, as the record says"
+      ],
+      "notes": "Start date 2024-08-24 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "bd925f806ddca1050e9686a45a6c4c40e8ef166c30a6b46b8dda1f0e52ca229f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+      "inputSha256": "8b387c40bca8af2851095dc31377d8d7d4623eb629da80a24886a9be19cabb23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8875e1801c927d596c64b197",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e852954790032a399c3d2f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26): not archived; arts. 1, 2, 12, 17 and 23 read in the official Codex Vlaanderen data"
+      ],
+      "notes": "Start date 2026-03-01 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "8b387c40bca8af2851095dc31377d8d7d4623eb629da80a24886a9be19cabb23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8e29eb7f-a420-4926-a5f2-91e3ee2e9d7f",
+      "inputSha256": "3240ce6388c9ec8f779626485fabdda9765747b04d7d44ef4276e726479d24fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f00e2a788c2e6ac134a12140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec7e2272857d66f9ddc5c96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d54638ea71939790ebb0e894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1ceaf5104b91dd7644a623a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71edb344e542537ab763445b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2dda6a8509d14dfed9e7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f15c4b9fc86725c1d9fe40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-241d78e420519f38a6642a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2026-09-05 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "3240ce6388c9ec8f779626485fabdda9765747b04d7d44ef4276e726479d24fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9214f558-c222-4ede-8c17-1455dd1f06da",
+      "inputSha256": "1d4b50406bf78f9257b893888e435fdb746aafa21ee4afa2c4a9e91e676e13ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26): not archived; arts. 1, 2, 12, 17 and 23 read in the official Codex Vlaanderen data"
+      ],
+      "notes": "Start date 2025-01-01 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found. Not blind: the record text itself describes earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "1d4b50406bf78f9257b893888e435fdb746aafa21ee4afa2c4a9e91e676e13ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-946a5a68-7a5b-4ea7-8918-79d4c2e9c33e",
+      "inputSha256": "44f13e4ef0e4f9c1643d1ed969f32143eac8addd25af826e63d1346b342acb54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e12af729958e11f0e97f1e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 28 September 2018 (BVR 2018-09-28/07): not archived; arts. 24 and 26 read in the official Codex Vlaanderen data"
+      ],
+      "notes": "Start date 2018-11-22 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "44f13e4ef0e4f9c1643d1ed969f32143eac8addd25af826e63d1346b342acb54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-986ac01e-8dc7-4eee-9d9d-9f428497eb0a",
+      "inputSha256": "fb8392f429bf8129341c4e4717a7aa3d2bf1f9cd9ea73e659d10dd3111a1d201",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "Date and note are right for the quoted words. For context: the decree's own definition of public domain (art. 1.1, 7°) was repealed from 24 August 2024 (Justel art. 1.1, marker 4), so the reach of 'public domain' may have differed before that date; the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2017-02-23 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found. Not blind: the record text itself describes earlier review conclusions on this record.",
+      "attestation": {
+        "propositionSha256": "fb8392f429bf8129341c4e4717a7aa3d2bf1f9cd9ea73e659d10dd3111a1d201",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-98971afd-d8af-4139-b69a-864df5b1baa1",
+      "inputSha256": "0d2e73860c88304726f74ff1371104466c9d22f56de6d71a00192ded08ad4670",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "Date and note are right for the quoted words. For context: the decree's own definition of public domain (art. 1.1, 7°) was repealed from 24 August 2024 (Justel art. 1.1, marker 4), so the reach of 'public domain' may have differed before that date; the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9a609972057f6d38647bd17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Start date 2017-02-23 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "0d2e73860c88304726f74ff1371104466c9d22f56de6d71a00192ded08ad4670",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9cd1b785-5be6-4ed6-afdf-52a53bd8a46e",
+      "inputSha256": "cf55dce97fb3c9e45a1a98f51691dc6d2f20b86291ba2234912645b96e23a016",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413f6dff82de3eb96e2d2524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26): not archived; arts. 1, 2, 12, 17 and 23 read in the official Codex Vlaanderen data"
+      ],
+      "notes": "Start date 2026-03-01 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "cf55dce97fb3c9e45a1a98f51691dc6d2f20b86291ba2234912645b96e23a016",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a2369e6b-9d01-4427-9ec1-55d158c03fc2",
+      "inputSha256": "b9d1266e44dd14574b08a5736b5bac968eaf9dd421230a267a5d23d4f89ae58e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36c2d9b6f1ccd35642071a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-455822b4f5ba35909e6d3c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-832f8972fd17603d4384827f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3a030b9950e11441a623c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 1 of the Flemish Government decree of 24 October 2025 on environmental impact assessment: not read; its arts. 84 and 157 to 160 read in the official Codex Vlaanderen data"
+      ],
+      "notes": "Start date 2025-12-01 checked against the archived article with all its markers, the amending articles and their commencement provisions, and the live official Codex Vlaanderen data on 24 December 2026. No end date or later version of the article found.",
+      "attestation": {
+        "propositionSha256": "b9d1266e44dd14574b08a5736b5bac968eaf9dd421230a267a5d23d4f89ae58e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption depends on the act and its place in Flanders, not on the sector, so it reaches a Belgian construction, installation or groundworks company that carries out such acts there; the exemption applies only if its conditions are met on the site.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.4,
+      "detail": "run by the remote factory executor at 3fe631970ceb3694de80012ff46de9f9175202b7"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.3,
+      "detail": "run by the remote factory executor at 3fe631970ceb3694de80012ff46de9f9175202b7"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2016-07-15",
+      "sourceSha256": "b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-amendment-decree-2026-02-06",
+      "sourceSha256": "86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-architect-amendment-decree-2026-07-10",
+      "sourceSha256": "e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16-codex",
+      "sourceSha256": "ce0e2a7423767d22f1927775adf3f322bb637f7ffa9b8fad08c44ee2161f3d8a"
+    },
+    {
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e"
+    },
+    {
+      "sourceId": "vcro-codex",
+      "sourceSha256": "ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad"
+    }
+  ]
+}

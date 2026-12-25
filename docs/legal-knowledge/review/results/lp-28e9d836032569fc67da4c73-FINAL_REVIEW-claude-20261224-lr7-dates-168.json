@@ -1,0 +1,1405 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-28e9d836032569fc67da4c73",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-168"
+  },
+  "baseCommit": "14b240e4c81919f5ef41bf28b9d3f241151c1ad0",
+  "startedAt": "2026-12-25T01:08:19Z",
+  "completedAt": "2026-12-25T01:21:46Z",
+  "assigned": [
+    "lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116",
+    "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
+    "lk-114e576b-95e3-44c8-9d69-bb2584b846f1",
+    "lk-690a723d-dc8a-470b-8e7a-986243575fa6",
+    "lk-78394054-3e98-4fb9-bac2-8d407293bf87",
+    "lk-9a4707f0-0ed6-4566-92bf-43de1de3d48c",
+    "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5",
+    "lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6",
+    "lk-b4a3a24a-1f86-4f0e-aecf-2258445a5537",
+    "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87",
+    "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9",
+    "lk-cc722313-f944-407b-8266-ab8a498ca193",
+    "lk-edc3a459-8300-48cb-84e9-ea87eebfb303",
+    "lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5",
+    "lk-f793ddba-9b96-4760-b439-e4d89770c3f3",
+    "lk-f7af966f-df28-4c88-818f-26be9a448e9b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01cd1c7d-f18b-4ee3-8327-3f3d71fd5116",
+      "inputSha256": "a9b0cdf26ceb116e4d3c16055b16db4a301f0f1d85e2bc8dd8397cdd7af72121",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2028-08-02 is the start for high-risk systems under Article 6(1) and Annex I. For Annex III systems, which include systems for recruitment and staff management, Article 113 as amended starts Chapter III, Sections 1 to 3 on 2 December 2027. The structured date is therefore eight months late for that group; only the note shows it. Both dates are in the future, so no rule is hidden today. The cited article is outside Chapter III, Sections 1 to 3 and follows the general date of 2 August 2026, but it presupposes a high-risk system, whose classification starts on the later dates.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-719d45e30cefe37736a8ab6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258688cd1d4c680f9b26d004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47bee2b7107ca9cea49bfb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744, full text: EUR-Lex returned metadata only; its changes were read in the archived consolidation."
+      ],
+      "notes": "Start date 2028-08-02 checked against the archived entry-into-force text and amendment markers; see findings. Not blind: the record text itself carries earlier review commentary.",
+      "attestation": {
+        "propositionSha256": "a9b0cdf26ceb116e4d3c16055b16db4a301f0f1d85e2bc8dd8397cdd7af72121",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: addressed to the provider of a high-risk AI system; a construction company is concerned only if it is or becomes such a provider, otherwise indirectly as a customer or deployer.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-0e4aff7a-9f73-4a2a-8434-f68303260fe0",
+      "inputSha256": "7ff6f2d2fc9a2681da4ce713128fe95c3d54d18a083a1b6f31f1b77de7f64243",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cca9b2cd66b1202351ab0de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f7362368c322e877dbee96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa71ee8deadcc40e585c2f5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc2465851bc3481408dccbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b57b06bbb8864f1a33f2266",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744, full text: EUR-Lex returned metadata only; its changes were read in the archived consolidation."
+      ],
+      "notes": "Start date 2026-07-27 checked against the archived entry-into-force text and amendment markers; it fits this provision and wording. No end date found for this wording.",
+      "attestation": {
+        "propositionSha256": "7ff6f2d2fc9a2681da4ce713128fe95c3d54d18a083a1b6f31f1b77de7f64243",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that deploys or provides AI systems.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-114e576b-95e3-44c8-9d69-bb2584b846f1",
+      "inputSha256": "4c7ef4b117b11d48178f1247106ef46edda65366508979104dc6d97face95f02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2028-08-02 is the start for high-risk systems under Article 6(1) and Annex I. For Annex III systems, which include systems for recruitment and staff management, Article 113 as amended starts Chapter III, Sections 1 to 3 on 2 December 2027. The structured date is therefore eight months late for that group; only the note shows it. Both dates are in the future, so no rule is hidden today.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e428ce07092f67101cb9e4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222f08e18c23360bf25d3be9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bc4777ca9ec8fd289f150cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bc31c3def1d257afeaf7bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7ba3d47d672815bd23ab72c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2026/1744, full text: EUR-Lex returned metadata only; its changes were read in the archived consolidation."
+      ],
+      "notes": "Start date 2028-08-02 checked against the archived entry-into-force text and amendment markers; see findings. Not blind: the record text itself carries earlier review commentary.",
+      "attestation": {
+        "propositionSha256": "4c7ef4b117b11d48178f1247106ef46edda65366508979104dc6d97face95f02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: addressed to the provider of a high-risk AI system; a construction company is concerned only if it is or becomes such a provider, otherwise indirectly as a customer or deployer.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-690a723d-dc8a-470b-8e7a-986243575fa6",
+      "inputSha256": "79cc85bb24baf6331d1a9a4e0163125560de7dc471bd09f446396105241200c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitations still point to lk-7444bf85, which has since been split into the records on annex point 4.1 (among them lk-3afc83cf, lk-ef7f6c1a and lk-edc3a459).",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a4bdcabe1390aa0f0b03c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d35b50fc5a1a962ec0f0db1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7d65d335fca8db241320c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7737000c85e1d7ef2c28f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f3e87a65da328fe6b514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7aa9fcd7e0706ae4dfb2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc158736a084b65009435fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901b7b3a0766f08a91da8e36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "79cc85bb24baf6331d1a9a4e0163125560de7dc471bd09f446396105241200c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies to a construction company that carries dangerous goods by road within the scope of the decree and is not covered by an ADR exemption.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "7408c4900ccb17564a78f860578c63497410f2c68286231851301b3766500d53"
+      }
+    },
+    {
+      "propositionId": "lk-78394054-3e98-4fb9-bac2-8d407293bf87",
+      "inputSha256": "5ffade4f4d8c4070edb878c6e7c324c78a5d7cef0c2ef2034d3a0df5c2a55e59",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cc158736a084b65009435fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-902c55377a3abdd389c36d8b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2009-07-10 checked against the archived entry-into-force text and amendment markers; it fits this provision and wording. No end date found for this wording.",
+      "attestation": {
+        "propositionSha256": "5ffade4f4d8c4070edb878c6e7c324c78a5d7cef0c2ef2034d3a0df5c2a55e59",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies only to a company that seeks or uses a derogation for dangerous-goods transport.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-9a4707f0-0ed6-4566-92bf-43de1de3d48c",
+      "inputSha256": "e4a0d88ade8a45ef99945e992d688e975ceaf581604363c6f31101b44cbb58fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "Article 28 deems certain older derogations granted on 30 June 2009. The record does not mention this transitional date. It has no practical effect today.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa7aa9fcd7e0706ae4dfb2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b18f60543d1034a7d6e9ee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234c8989eceafbee81fcb853",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2009-07-10 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "e4a0d88ade8a45ef99945e992d688e975ceaf581604363c6f31101b44cbb58fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies only to a company that seeks or uses a derogation for dangerous-goods transport.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5",
+      "inputSha256": "acd9e39dbb4cf676dc56fa68dcf2caf1314b9dc25087ed25bdfc93c7b8fde510",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93c9305fa485157711dcf44f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "acd9e39dbb4cf676dc56fa68dcf2caf1314b9dc25087ed25bdfc93c7b8fde510",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies only to a company that owns or holds IBCs and has or seeks permission to inspect them itself, outside Brussels.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-f7af966f-df28-4c88-818f-26be9a448e9b": "cac3ea57809c583715a6da09d68b98d94caff2c838d7f73896021377adc4b99a"
+      }
+    },
+    {
+      "propositionId": "lk-aad3d82c-738f-4ace-b88d-ff5c1d7cc6b6",
+      "inputSha256": "fd701a95f84562311d9f756137cdd8be831c1cf65c60e43cd41b17b36a68e8ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62249fd95038a2de4e0714e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "fd701a95f84562311d9f756137cdd8be831c1cf65c60e43cd41b17b36a68e8ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: addressed to the recognised institution; it affects a company only as owner or operator of a tank vehicle or of IBCs it inspects itself, outside Brussels.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87": "6ae62ed84ae0e3f58ad0a515e870f2fecfb1b83a55e3ef2ed506aa221a94bb27"
+      }
+    },
+    {
+      "propositionId": "lk-b4a3a24a-1f86-4f0e-aecf-2258445a5537",
+      "inputSha256": "30315295764fab58f70a2462a1e88f796c42906f6ded1d29143683153d375974",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5bb16d5b3a3ef3b79f33a92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43610a61a2fdbf902244602e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-416017f1609beaba3e506541",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c652b48b1a758614b20ee41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "30315295764fab58f70a2462a1e88f796c42906f6ded1d29143683153d375974",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: addressed to the recognised institution; it affects a company only as owner or operator of a tank vehicle or of IBCs it inspects itself, outside Brussels.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "7408c4900ccb17564a78f860578c63497410f2c68286231851301b3766500d53"
+      }
+    },
+    {
+      "propositionId": "lk-b87b7a13-68e8-4060-97e5-a86d497f4c87",
+      "inputSha256": "6ae62ed84ae0e3f58ad0a515e870f2fecfb1b83a55e3ef2ed506aa221a94bb27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62249fd95038a2de4e0714e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "6ae62ed84ae0e3f58ad0a515e870f2fecfb1b83a55e3ef2ed506aa221a94bb27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: addressed to the recognised institution; it affects a company only as owner or operator of a tank vehicle or of IBCs it inspects itself, outside Brussels.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-f793ddba-9b96-4760-b439-e4d89770c3f3": "c3d8c37915a70ba844f3d3bb3b1e9c690739c2ac3522266bbdf49473982f45d5"
+      }
+    },
+    {
+      "propositionId": "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9",
+      "inputSha256": "7408c4900ccb17564a78f860578c63497410f2c68286231851301b3766500d53",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a7737000c85e1d7ef2c28f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f3e87a65da328fe6b514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings. Not blind: the record text itself carries earlier review commentary.",
+      "attestation": {
+        "propositionSha256": "7408c4900ccb17564a78f860578c63497410f2c68286231851301b3766500d53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies to a construction company that carries dangerous goods by road within the scope of the decree and is not covered by an ADR exemption.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-cc722313-f944-407b-8266-ab8a498ca193",
+      "inputSha256": "1ca4c396a612521e7e6f5e5b25099a1c04e41f62f7c7e3c69ba859b9079e8b29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2023-07-07 comes from a Flemish amendment of the opening words of annex point 3.4, relevant only to the plastic tanks the record also mentions. The main rule in point 3.3.2 is not amended there and is older. The note says so; the date is later than the main rule needs, but the rule is not hidden today.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a4bdcabe1390aa0f0b03c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7d65d335fca8db241320c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7aa9fcd7e0706ae4dfb2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc158736a084b65009435fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901b7b3a0766f08a91da8e36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62249fd95038a2de4e0714e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db445167a0cff795209c0b32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed7372eb9233426bcacd95f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2023-07-07 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "1ca4c396a612521e7e6f5e5b25099a1c04e41f62f7c7e3c69ba859b9079e8b29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies only to a company that operates a tank or battery vehicle for dangerous goods, outside Brussels.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "7408c4900ccb17564a78f860578c63497410f2c68286231851301b3766500d53"
+      }
+    },
+    {
+      "propositionId": "lk-edc3a459-8300-48cb-84e9-ea87eebfb303",
+      "inputSha256": "49e1ea4ab672bf9b3b3019d1c464a10efe64769a2d2d98cef13231e338463504",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a4bdcabe1390aa0f0b03c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d35b50fc5a1a962ec0f0db1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7d65d335fca8db241320c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7737000c85e1d7ef2c28f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f3e87a65da328fe6b514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7aa9fcd7e0706ae4dfb2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc158736a084b65009435fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901b7b3a0766f08a91da8e36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "49e1ea4ab672bf9b3b3019d1c464a10efe64769a2d2d98cef13231e338463504",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies to a construction company that carries dangerous goods by road within the scope of the decree and is not covered by an ADR exemption.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "7408c4900ccb17564a78f860578c63497410f2c68286231851301b3766500d53"
+      }
+    },
+    {
+      "propositionId": "lk-ef7f6c1a-c3c1-43f3-8be6-9ad087b89aa5",
+      "inputSha256": "476678d084746d41413187b7117d0c7ce3df781a879eb7d2a28da9086ea16c70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50a4bdcabe1390aa0f0b03c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dadd6773e21a31e2d23a387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d35b50fc5a1a962ec0f0db1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7d65d335fca8db241320c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7737000c85e1d7ef2c28f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79996dc48743b4ef480cbd57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f3e87a65da328fe6b514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7aa9fcd7e0706ae4dfb2ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fcaf31f04180a26cedb3ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cc158736a084b65009435fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-901b7b3a0766f08a91da8e36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826fa182177189b5be79d432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d631ed0d495f6858076b7ea0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "476678d084746d41413187b7117d0c7ce3df781a879eb7d2a28da9086ea16c70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies to a construction company that carries dangerous goods by road within the scope of the decree and is not covered by an ADR exemption.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-3afc83cf-efd0-48fb-b999-f842d7bc87e7": "0af88a0ed1d593cae7ceacb0df7ecb3be05388711d171d45a28ae7638cf3bf9c",
+        "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9": "7408c4900ccb17564a78f860578c63497410f2c68286231851301b3766500d53"
+      }
+    },
+    {
+      "propositionId": "lk-f793ddba-9b96-4760-b439-e4d89770c3f3",
+      "inputSha256": "c3d8c37915a70ba844f3d3bb3b1e9c690739c2ac3522266bbdf49473982f45d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93c9305fa485157711dcf44f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "c3d8c37915a70ba844f3d3bb3b1e9c690739c2ac3522266bbdf49473982f45d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: addressed to the minister's delegate; it affects only a company that has or seeks permission to inspect its own IBCs, outside Brussels.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-a9602d90-0e27-4f3e-ac5b-d0d87f79b0e5": "acd9e39dbb4cf676dc56fa68dcf2caf1314b9dc25087ed25bdfc93c7b8fde510"
+      }
+    },
+    {
+      "propositionId": "lk-f7af966f-df28-4c88-818f-26be9a448e9b",
+      "inputSha256": "cac3ea57809c583715a6da09d68b98d94caff2c838d7f73896021377adc4b99a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "2022-10-27 is the start of the repeal for the Brussels-Capital Region, not of the rule. Outside Brussels the rule itself has applied since 2009 (or since the 2012 or 2014 amendment of the wording concerned). The note says so and the rule is not hidden today, but the date is later than the rule needs.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56c93f79c554b915537ef928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7b68433930361105849a232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e564a067acfabc3a7d7e47a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1dbf4944843b308df60975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496b504088b9721cfc25943c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb819e0ac95dc04f85b4f63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bfbead62ae3427342db6738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8bf993a47b99be8c73b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3252b7eadadc47d00f15566c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1decad2f0726a349dc29f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24531d00a08d286705c74e3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e12be6a0c759bbf409f16f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93c9305fa485157711dcf44f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text and French version of the royal decree of 28 June 2009",
+        "Amending acts themselves (royal decrees of 17 February 2012, 21 December 2013 and 2 November 2017; Flemish decree of 2 June 2023; Brussels decree of 22 September 2022): only the Justel notes were read",
+        "ADR and RID"
+      ],
+      "notes": "Start date 2022-10-27 checked against the archived entry-into-force text and amendment markers; see findings.",
+      "attestation": {
+        "propositionSha256": "cac3ea57809c583715a6da09d68b98d94caff2c838d7f73896021377adc4b99a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: addressed to the recognised institution; it affects a company only as owner or operator of a tank vehicle or of IBCs it inspects itself, outside Brussels.",
+        "blind": true
+      },
+      "dependencyDigests": {
+        "lk-1bd5a3d8-2465-4473-808c-daf7e71adea4": "62cb7b9c00c6aa5719ecd42315c9e0abf5f59ef43a2bbc9f4402d4447c1e55f9"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 14b240e4c81919f5ef41bf28b9d3f241151c1ad0",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 14b240e4c81919f5ef41bf28b9d3f241151c1ad0",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.9
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab"
+    },
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    }
+  ]
+}

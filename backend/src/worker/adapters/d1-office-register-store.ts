@@ -26,7 +26,8 @@ const select = (spec: RegisterSpec): string =>
 
 /**
  * What asks for a look on the day ?1: a paper whose notice or end day is within 30 days or past; a
- * yearly task of the company due within 30 days or past and not ticked; a hired item due back
+ * yearly task of the company due within 30 days or past and not ticked, also one of next year that is
+ * due early in January; a hired item due back
  * within 7 days, or any item whose inspection day is within 30; and an open damage file with a day
  * to tell or answer the insurer within 14. `office-rules.ts` in the browser marks the same lines.
  */
@@ -37,12 +38,12 @@ export const OFFICE_DUE = `SELECT
      AND MIN(COALESCE(p.notice_by, '9999'), COALESCE(p.ends_on, '9999')) <= date(?1, '+30 days')
   ) AS papers,
   (SELECT COUNT(*) FROM office_tasks t
-   WHERE t.first_year <= CAST(substr(?1, 1, 4) AS INTEGER)
-     AND COALESCE(t.last_year, 9999) >= CAST(substr(?1, 1, 4) AS INTEGER)
-     AND printf('%s-%02d-%02d', substr(?1, 1, 4), t.due_month, t.due_day) <= date(?1, '+30 days')
-     AND t.due_month IS NOT NULL
-     AND NOT EXISTS (SELECT 1 FROM office_ticks k
-       WHERE k.task_id = t.id AND k.year = CAST(substr(?1, 1, 4) AS INTEGER))
+   JOIN (SELECT CAST(substr(?1, 1, 4) AS INTEGER) AS year
+     UNION ALL SELECT CAST(substr(?1, 1, 4) AS INTEGER) + 1) y
+     ON y.year BETWEEN t.first_year AND COALESCE(t.last_year, 9999)
+   WHERE t.due_month IS NOT NULL
+     AND printf('%04d-%02d-%02d', y.year, t.due_month, t.due_day) <= date(?1, '+30 days')
+     AND NOT EXISTS (SELECT 1 FROM office_ticks k WHERE k.task_id = t.id AND k.year = y.year)
   ) AS tasks,
   (SELECT COUNT(*) FROM tools
    WHERE gone_on IS NULL
