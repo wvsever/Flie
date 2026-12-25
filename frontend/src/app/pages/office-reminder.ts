@@ -47,6 +47,8 @@ interface OfficeReminders {
   /** Absent in an answer from before them (BC84, BC38). */
   readonly pollution?: readonly OpenPollution[];
   readonly invoicesNotSent?: number;
+  /** Absent in an answer from before it (BC37). */
+  readonly assessmentsToReview?: readonly SiteRemovals[];
   /** Own asbestos removal and its trainings, absent in an answer from before it (BC48). */
   readonly asbestosNotices?: readonly OpenNotice[];
   readonly asbestosTrainings?: number;
@@ -166,6 +168,7 @@ export class OfficeReminder implements OnInit {
       ...counted('officeReminder.training', found.trainingsEnding ?? 0, '/dossier'),
       ...counted('officeReminder.certificate', found.certificatesEnding ?? 0, '/dossier'),
       ...counted('officeReminder.products', found.productsToComplete ?? 0, '/hazardous-products'),
+      ...this.removals('review', found.assessmentsToReview ?? []),
       ...this.removals('receipts', found.wasteReceipts ?? []),
       ...this.removals('register', found.wasteRegister ?? []),
     ];
@@ -202,7 +205,10 @@ export class OfficeReminder implements OnInit {
     return lines;
   }
 
-  private removals(kind: 'receipts' | 'register', sites: readonly SiteRemovals[]): Line[] {
+  private removals(
+    kind: 'review' | 'receipts' | 'register',
+    sites: readonly SiteRemovals[],
+  ): Line[] {
     const more = sites.length - SITES_NAMED;
     return [
       ...sites.slice(0, SITES_NAMED).map(({ worksiteId, worksiteLabel, count }) => ({

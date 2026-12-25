@@ -40,6 +40,8 @@ export interface OfficeCounts {
   readonly pollution: number;
   /** Invoices the Peppol provider refused or has not answered about (BC38). */
   readonly notSent: number;
+  /** Risk assessments of active sites whose review day has come (BC37). */
+  readonly assessments: number;
   /** Notices for own asbestos removal and its trainings (BC48, ADR 0198). */
   readonly asbestos: number;
   /** Dates of public tenders due within two weeks, or just missed (BC58). */
@@ -72,6 +74,7 @@ const KINDS = [
   'certificates',
   'pollution',
   'notSent',
+  'assessments',
   'asbestos',
   'tenders',
   'letters',
@@ -98,6 +101,7 @@ export const NOTHING_DUE: OfficeCounts = {
   certificates: 0,
   pollution: 0,
   notSent: 0,
+  assessments: 0,
   asbestos: 0,
   tenders: 0,
   letters: 0,
@@ -118,6 +122,7 @@ export const paperworkCounts = (open: {
   readonly certificatesEnding: number;
   readonly pollution: readonly unknown[];
   readonly invoicesNotSent: number;
+  readonly assessmentsToReview: readonly { readonly count: number }[];
   readonly asbestosNotices: readonly unknown[];
   readonly asbestosTrainings: number;
 }): Pick<
@@ -133,6 +138,7 @@ export const paperworkCounts = (open: {
   | 'certificates'
   | 'pollution'
   | 'notSent'
+  | 'assessments'
   | 'asbestos'
 > => ({
   receipts: open.wasteReceipts.reduce((sum, { count }) => sum + count, 0),
@@ -146,6 +152,7 @@ export const paperworkCounts = (open: {
   certificates: open.certificatesEnding,
   pollution: open.pollution.length,
   notSent: open.invoicesNotSent,
+  assessments: open.assessmentsToReview.reduce((sum, { count }) => sum + count, 0),
   asbestos: open.asbestosNotices.length + open.asbestosTrainings,
 });
 
@@ -187,6 +194,7 @@ const WORDS: Readonly<
       certificates: 'Other safety certificates that end or ended lately',
       pollution: 'Pollution we caused without a report noted',
       notSent: 'Invoices refused or not confirmed by the Peppol provider',
+      assessments: 'Risk assessments to look at again',
       asbestos: 'Notices and trainings for our own asbestos removal',
       tenders: 'Dates of public tenders',
       letters: 'Letters about vehicle fines to answer or pay',
@@ -219,6 +227,7 @@ const WORDS: Readonly<
       certificates: 'Andere veiligheidsattesten die aflopen of pas afgelopen zijn',
       pollution: 'Verontreiniging door ons zonder genoteerde melding',
       notSent: 'Facturen die de Peppol-provider weigerde of niet bevestigde',
+      assessments: 'Risicoanalyses om opnieuw te bekijken',
       asbestos: 'Meldingen en opleidingen voor eigen asbestverwijdering',
       tenders: 'Data van offertes voor overheidsopdrachten',
       letters: 'Brieven over verkeersboetes om te beantwoorden of te betalen',
@@ -250,6 +259,7 @@ const WORDS: Readonly<
       certificates: 'Autres attestations de sécurité qui se terminent ou viennent d’expirer',
       pollution: 'Pollutions causées par nous sans signalement noté',
       notSent: 'Factures refusées ou non confirmées par le prestataire Peppol',
+      assessments: 'Analyses des risques à revoir',
       asbestos: 'Notifications et formations pour nos propres retraits d’amiante',
       tenders: 'Échéances d’offres pour des marchés publics',
       letters: 'Lettres sur des amendes de véhicules à traiter ou à payer',

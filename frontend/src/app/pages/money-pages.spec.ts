@@ -507,6 +507,7 @@ describe('OfficeReminder', () => {
         productsToComplete: 2,
         trainingsEnding: 1,
         certificatesEnding: 2,
+        assessmentsToReview: [{ worksiteId: 's8', worksiteLabel: 'Site 8', count: 1 }],
         pollution: [{ worksiteId: 's9', worksiteLabel: 'Site 9', happenedOn: '2026-01-31' }],
         invoicesNotSent: 1,
         asbestosNotices: [
@@ -537,6 +538,7 @@ describe('OfficeReminder', () => {
       '/dossier',
       '/dossier',
       '/hazardous-products',
+      '/sites/s8',
       ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
       '/sites',
       '/sites/s0',
@@ -557,6 +559,7 @@ describe('OfficeReminder', () => {
     expect(text).toContain('1 worker whose diisocyanate training ends soon');
     expect(text).toContain('Site 9: pollution we caused on 31 Jan 2026');
     expect(text).toContain('1 invoice was refused by the Peppol provider');
+    expect(text).toContain('Site 8: 1 risk assessment to look at again');
     expect(text).toContain('2 other safety certificates of workers end soon');
     expect(text).toContain('2 hazardous products in use without a safety data sheet');
     expect(text).toContain('Site 0: 2 waste removals without a receipt');
