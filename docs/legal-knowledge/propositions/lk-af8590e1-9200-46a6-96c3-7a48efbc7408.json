@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-af8590e1-9200-46a6-96c3-7a48efbc7408",
   "kind": "exception",
   "title": "REACH Article 56(2) — upstream authorisation",
@@ -15,6 +15,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Een downstreamgebruiker mag een stof die aan de in lid 1 vermelde criteria voldoet gebruiken mits het gebruik voldoet aan de voorwaarden van een voor dat gebruik aan een actor eerder in de toeleveringsketen verleende autorisatie."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-0e4de4660094ecec83326dbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De titels II, III, V, VI, VII, XI en XII, alsmede de artikelen 128 en 136, zijn van toepassing vanaf 1 juni 2008."
     }
   ],
   "actor": {
@@ -38,14 +48,18 @@
     "Check Annex XIV entry, use scope, authorisation validity and Article 66 notification separately; no blanket authorisation for the company.",
     "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "312b6917e435cbfa2bf40d5b386508f1507db43c16ddcc2833df0bd80ef1f212",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Article 56 was read in full, including paragraph 1 and the exemptions in paragraphs 3 and 4; paragraph 2 lets a downstream user use an Annex XIV substance within the conditions of an authorisation granted upstream for that use. It applies because a construction company is a downstream user of the products it uses on its sites."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2008-06-01",
+      "evidenceIds": ["e2"],
+      "note": "Title VII of REACH applies from 1 June 2008 (Art. 141(2)). Art. 56(2) carries no later amendment marker in the archived consolidation. An authorisation can be needed only from the date that Annex XIV sets for the substance."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

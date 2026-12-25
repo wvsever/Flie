@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+        "assessmentSha256": "120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+        "assessmentSha256": "c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      },
+      {
+        "assessmentId": "qa-f1859ae501c1fe119ed0b290fcc3eb8bee0a0a790f1022d41d4c790b86ad830f",
+        "assessmentSha256": "f1859ae501c1fe119ed0b290fcc3eb8bee0a0a790f1022d41d4c790b86ad830f",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+    "propositionId": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6",
+    "results": [
+      {
+        "completedAt": "2026-12-15T09:43:49.363Z",
+        "disposition": "REJECT",
+        "itemSha256": "59ecea1aeab356a8bcaf52b8fd615766b378c0e473f663bdb01e01f19a67211b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "c15776556a44cd196f9a111fe03c47a213cbe249f035822a26dfcb4d723af85f",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      },
+      {
+        "completedAt": "2026-12-17T20:29:24Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "d99a5eaeaf0bde6261c969f9eaf57f0b8eb8298bba999359408cac9db7efb4cf",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "59845f4b61e9c417fe14693addb08c81ad2b2aa3c44d41af4d42615bf71d64f0",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-24T21:47:17Z",
+        "disposition": "SPLIT",
+        "itemSha256": "e5e28b89d3bb304012f51871c54e61db6451a11a5279a1f807774fa342b1d914",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+        "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+        "reviewerSession": "claude-20261224-rv365b"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-81813769ce83db0f2373484a",
+  "fence": 2491,
+  "reviewerSession": "claude-20261224-rc365b",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "MATERIALITY", "EVIDENCE_AVAILABILITY", "REMEDIATION_STRATEGY"],
+  "scope": "Article 4/1.1.13 §§1 and 2 of the Flemish Energy Decree in the archived Codex copy (version from 17 December 2023), and articles 20 and 46 of the decree of 10 November 2023 in the archived Gazette text. Not assessed: authentic publication and the full amendment chain (the version dates are Codex metadata), duplicates in the whole corpus, and use in a real case.",
+  "conclusion": "All reviews read the same procedure, and the text confirms the record: joint filing, a request within ten days, thirty days for the decision, one reasoned extension of fifteen days only without a public inquiry, and a tacit grant of the domain authorisation only. The first and third reviews both want the duties of applicant, authority and domain manager separated. The first rates this MINOR and keeps the rejection; the third rates it MAJOR and labels it SPLIT. The second has no objection to the wording and waits for proof of legal force. The third also says that 'applicant' is too general. Paragraph 1 confirms that the works are those of the heat or cooling network operator. The archived Gazette text explains the last change to paragraph 2, but not the whole history. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-2144429c519eec0c279d839b-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It lists the steps correctly and asks to separate the duties by actor, which paragraph 2 supports. It also notes that this article refers to the spatial planning code where the electricity and gas article refers to the permit decree; both texts confirm this. It rejects because the earlier rejection stands, not because a term is wrong.",
+    "docs/legal-knowledge/review/results/lp-75bde01a0c5ceae4eaab55ff-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It repeats all steps, including the limit on the extension and the tacit grant, in line with the text. Its only finding is the unverified legal force. INCOMPLETE therefore reflects missing evidence and not a fault in the record.",
+    "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json": "It asks for a split into four steps, and the four paragraphs of §2 support that. Its remark on the applicant is confirmed by paragraph 1, which speaks only of the heat or cooling network operator. It also points to article 20 of the decree of 10 November 2023, which indeed changed the words for the permit in §2."
+  },
+  "evidence": [
+    {
+      "passageId": "p-5d18ae878df0162c81bbf12a",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1490017",
+      "provision": "Article 4/1.1.13 §2 of the Energy Decree: joint application, terms, tacit grant and notification",
+      "passageSha256": "f0800a010b2386bd42d6323e08882615c779cbe35fc9020e4c4f2e8ea003de35"
+    },
+    {
+      "passageId": "p-2ec506c44a92fe106a3feb51",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1490017",
+      "provision": "Article 4/1.1.13 §1 of the Energy Decree: right of the heat or cooling network operator",
+      "passageSha256": "40c489f787da07a4553a754015b26738536ae33787edede88f71a119f08e9113"
+    },
+    {
+      "passageId": "p-be802dafea5ac372f5474c42",
+      "sourceId": "be-2023047706-gazette-article",
+      "sourceSha256": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",
+      "versionId": "",
+      "provision": "Article 20 of the decree of 10 November 2023: changes to article 4/1.1.13 §2",
+      "passageSha256": "68aea79597ce3e5ac6fbdb942bfe1afefcc89a30e687aa31a17f2c51e259b88a"
+    },
+    {
+      "passageId": "p-956818bc6db8c4f747c37df3",
+      "sourceId": "be-2023047706-gazette-article",
+      "sourceSha256": "92a8dc605e9cc2fc3e5113011f6f8638b40ccfa2a9edac8abcadbd088454fb7c",
+      "versionId": "",
+      "provision": "Article 46 of the decree of 10 November 2023: special start date for articles 9 to 12 only",
+      "passageSha256": "ad3ad5589c1332a86b03cdd0fc0b1b26e4594d1ae2743857088e3ca1fd6312d6"
+    }
+  ],
+  "blockers": []
+}
