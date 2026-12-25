@@ -7801,6 +7801,17 @@ export const pagesNl: PageMessages = {
   'priceRevision.same': 'De prijs verandert niet.',
   'priceRevision.weights': 'De twee gewichten zijn samen meer dan 1. Kijk ze na in uw contract.',
   'priceRevision.incomplete': 'Vul de prijs, beide gewichten en de indexwaarden die meetellen in.',
+  'priceRevision.line.link': 'Een prijsherziening voor deze factuur berekenen',
+  'priceRevision.line.title': 'Op de ontwerpfactuur zetten',
+  'priceRevision.line.notDraft': 'Dit is geen ontwerpfactuur meer, dus er kan niets meer bij.',
+  'priceRevision.line.nothing':
+    'Zodra de berekening een verschil geeft, kun je het hier toevoegen.',
+  'priceRevision.line.amount': 'Toe te voegen regel: {amount}, exclusief btw',
+  'priceRevision.line.hint':
+    'Voegt één regel toe met alleen het verschil. De prijs zelf moet al op deze of een vroegere factuur staan. Kijk daarna de btw op de factuur na.',
+  'priceRevision.line.add': 'Aan het ontwerp toevoegen',
+  'priceRevision.line.text': 'Prijsherziening: {worked}',
+  'priceRevision.line.short': 'Prijsherziening volgens het contract',
   'priceRevision.note.contract':
     'Alleen uw contract zegt of de prijs wordt herzien, met welke formule en op welke datums. Een andere formule geeft een ander resultaat. De herziene prijs wordt één keer afgerond, op de cent; uw contract kan anders afronden.',
   'priceRevision.note.public':
