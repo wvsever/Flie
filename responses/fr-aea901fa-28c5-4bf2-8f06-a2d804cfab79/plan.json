@@ -1,0 +1,1828 @@
+{
+ "asOf": "2026-12-25",
+ "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+ "counts": {
+  "IMPROVE": 7,
+  "RECHECK": 0
+ },
+ "items": [
+  {
+   "constructionRelevance": "UNKNOWN",
+   "currentDigest": "84ae0d0b738a0850c458cc9da9d2373c1013021a97b999f452555d66cac7c8e5",
+   "findings": [
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blockingReasons": [],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12",
+       "e13"
+      ],
+      "explanation": "Articles 3–7 separately delegate grant/refusal, financial commitment/liquidation, inadmissibility/merits refusal, confirmation of infringements and control/restitution conditions, and execution of restitution, each including related correspondence. Articles 4–7 expressly have no amount limitation; Article 11 permits written subdelegation under the 1999 decree with immediate communication to named ministers and Court of Audit; Article 8 replacement and Article 9 signature formulas are distinct. The combined rule loses these distinctions and Article 6 control modalities. Article 14 gives 4 April 2019 but publication occurred later; authentic temporal legal effect not independently established.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Split delegated decisions and financial/control powers, include corresponding no-amount-limit clauses, substitution/signature and written subdelegation conditions, preserve ministerial evocation; verify authority and temporal basis.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "2364d65e5139eee33f280885d42af1271a12645893b35fd7cc15968e5c6eee54",
+     "observationId": "lf-06aee4b10f5bce32eee578cc7a765b32625c304f22e481ea733fb491fdaaa329",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+     "resultSha256": "cc6335a089176ede46c1e93b7734b173076d1e3911fd6b91ae43b239e8818630",
+     "subcode": "NON_ATOMIC"
+    }
+   ],
+   "historyReconciliations": [
+    "hr-861dec275cb62b9869fd97734666ceb6c7c5f4dc4fd8254c98f59735266d377c"
+   ],
+   "id": "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c",
+   "openSourceGaps": [
+    "14 February 2019 Brussels Government decree on the flat-rate compensation for businesses affected by public road works",
+    "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text.",
+    "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments.",
+    "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation",
+    "Corpus-wide canonical comparison.",
+    "Corpus-wide semantic duplicate review",
+    "Exhaustive semantic overlap comparison not completed",
+    "Later amendments or replacement of the ministerial decree of 4 April 2019"
+   ],
+   "pinnedDigest": "84ae0d0b738a0850c458cc9da9d2373c1013021a97b999f452555d66cac7c8e5",
+   "planningOnlyAssessments": [
+    "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+    "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+    "qa-b7a8816c7e5f4c1b90b94345ea1dbf590989d8c551963689d1d7212d04c3b826",
+    "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad"
+   ],
+   "reasons": [],
+   "recheckTargets": [],
+   "retrievalPromotionAuthorized": false,
+   "route": "IMPROVE",
+   "sourceBlockerDiagnostics": [],
+   "sourceBlockers": [
+    {
+     "assessmentId": "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "applicability",
+     "source": "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation"
+    },
+    {
+     "assessmentId": "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation"
+    },
+    {
+     "assessmentId": "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation"
+    },
+    {
+     "assessmentId": "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation"
+    },
+    {
+     "assessmentId": "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation"
+    },
+    {
+     "assessmentId": "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation"
+    },
+    {
+     "assessmentId": "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation"
+    },
+    {
+     "assessmentId": "qa-5f096d430e7c05f861a6a27fe0c50e8cbff9f1a5efd29dcf53349d334bf62b7a",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "uniqueness",
+     "source": "Corpus-wide semantic duplicate review"
+    },
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "applicability",
+     "source": "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments."
+    },
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments."
+    },
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments."
+    },
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments."
+    },
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments."
+    },
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments."
+    },
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments."
+    },
+    {
+     "assessmentId": "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "uniqueness",
+     "source": "Corpus-wide canonical comparison."
+    },
+    {
+     "assessmentId": "qa-b7a8816c7e5f4c1b90b94345ea1dbf590989d8c551963689d1d7212d04c3b826",
+     "blocksConstructionCorrection": false,
+     "category": "OPEN_FINDING_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "f2",
+     "source": "14 February 2019 Brussels Government decree on the flat-rate compensation for businesses affected by public road works"
+    },
+    {
+     "assessmentId": "qa-b7a8816c7e5f4c1b90b94345ea1dbf590989d8c551963689d1d7212d04c3b826",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "14 February 2019 Brussels Government decree on the flat-rate compensation for businesses affected by public road works"
+    },
+    {
+     "assessmentId": "qa-b7a8816c7e5f4c1b90b94345ea1dbf590989d8c551963689d1d7212d04c3b826",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Later amendments or replacement of the ministerial decree of 4 April 2019"
+    },
+    {
+     "assessmentId": "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "applicability",
+     "source": "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text."
+    },
+    {
+     "assessmentId": "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text."
+    },
+    {
+     "assessmentId": "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text."
+    },
+    {
+     "assessmentId": "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text."
+    },
+    {
+     "assessmentId": "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text."
+    },
+    {
+     "assessmentId": "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text."
+    },
+    {
+     "assessmentId": "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text."
+    },
+    {
+     "assessmentId": "qa-fc6a20e2a9c295d5d041be52d045c67d12318d4207996908b7d562e89c746aad",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "uniqueness",
+     "source": "Exhaustive semantic overlap comparison not completed"
+    }
+   ],
+   "supersededBlockedReviews": []
+  },
+  {
+   "constructionRelevance": "UNKNOWN",
+   "currentDigest": "79c054d81983c8020d8a81d41d8d80571381b23ffd4c681f7d49de9dbd74336d",
+   "findings": [
+    {
+     "assessmentId": "qa-aee4dd7cb06075c33c23d474ddeee535c5a2986af9687c2366e08d96b03a6530",
+     "blockingReasons": [],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e2",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "explanation": "The record joins four rules: the entry into force (art. 50); the old rules for premiums requested from the network operators before 1 July 2022 (art. 46, first paragraph); no second premium for investments that already got one (art. 46, second paragraph); the old rules for renovation allowances requested before that date (art. 47). They concern different premiums, conditions and effects.",
+      "id": "f1",
+      "path": "/action",
+      "proposedCorrection": "Split into entry into force, the two transition rules and the rule against a second premium.",
+      "resolution": "OPEN",
+      "rootCause": "COMPOUND",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "da1883589584137d7258fda4006b36e791df60e551c7fd2b44e94f23455bab95",
+     "observationId": "lf-80f3e037e18e78d51b030b66d48f04e678c133be4cc673cc4df199c814d3975a",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+     "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+     "subcode": "NON_ATOMIC"
+    }
+   ],
+   "historyReconciliations": [
+    "hr-d5f732e8ae5136b51b81487d3e8bbc9e02832923b728e8045ae63c8d5c526b17"
+   ],
+   "id": "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+   "openSourceGaps": [
+    "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation",
+    "Full relevant proposition comparison"
+   ],
+   "pinnedDigest": "79c054d81983c8020d8a81d41d8d80571381b23ffd4c681f7d49de9dbd74336d",
+   "planningOnlyAssessments": [
+    "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+    "qa-aee4dd7cb06075c33c23d474ddeee535c5a2986af9687c2366e08d96b03a6530"
+   ],
+   "reasons": [],
+   "recheckTargets": [],
+   "retrievalPromotionAuthorized": false,
+   "route": "IMPROVE",
+   "sourceBlockerDiagnostics": [],
+   "sourceBlockers": [
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "applicability",
+     "source": "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "uniqueness",
+     "source": "Full relevant proposition comparison"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "cleaning",
+     "source": "cleaning scenario and sector-specific applicability evidence"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "employment-agencies",
+     "source": "employment-agencies scenario and sector-specific applicability evidence"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "logistics",
+     "source": "logistics scenario and sector-specific applicability evidence"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "maintenance",
+     "source": "maintenance scenario and sector-specific applicability evidence"
+    },
+    {
+     "assessmentId": "qa-60e682a409edf4d8d3eca4fc5c4b013f439b060574526b2118022be962a720ee",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "manufacturing",
+     "source": "manufacturing scenario and sector-specific applicability evidence"
+    }
+   ],
+   "supersededBlockedReviews": []
+  },
+  {
+   "constructionRelevance": "UNKNOWN",
+   "currentDigest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+   "findings": [
+    {
+     "assessmentId": "qa-585bb4a10632ec0c9f98b03952005e38fb254cc802f8df837744afe5d581a8b4",
+     "blockingReasons": [],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e2"
+      ],
+      "explanation": "The record gives 1 January 2030 as the attainment date for the table 1 values without the derogation that applies to PM10 and PM2.5. Article 2.5.2.3.2, sixth paragraph, lets that date be postponed under article 2.5.2.4.1/1: for a specific zone the Flemish Minister may postpone it to 1 January 2040 (site-specific dispersion, orography, unfavourable climate, transboundary contributions, or replacement of a considerable part of household heating) or to 1 January 2035 (projections), with one further postponement of at most two years after the second kind, all subject to an air quality roadmap drawn up by 31 December 2028 and the other conditions of paragraphs 2 and 3. Both articles are in the cited decree (arts. 14 and 21; passages p-f02fc436399ae77cc42e4a90, p-2348d2295bdd2d5fe87eaf70, p-f336c767941fd9c75cf0cfea, p-c7e1742c350b913bf23817ed). The general note that empty arrays prove nothing does not disclose this.",
+      "id": "f1",
+      "path": "/exceptions",
+      "proposedCorrection": "Add the postponement as an exception to the 1 January 2030 date, with exact quotations from articles 2.5.2.3.2 and 2.5.2.4.1/1, and say that it concerns table 1 only.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "87a2df84b26e4865cec7343486a20ac837cc88860c3bea2bfb7e7e1eebfc8e7d",
+     "observationId": "lf-482a5b9f8c8fa88bbf1b0169ccb03bf3c30f90f9789f3a850f970db396de753e",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "resultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "subcode": "MISSING_EXCEPTION"
+    }
+   ],
+   "historyReconciliations": [
+    "hr-b352a14f9ab5842a9e0e04416431e81db741d3e99a1b2ffeefcb4494ea6bf1d2"
+   ],
+   "id": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+   "openSourceGaps": [
+    "Actual actor, site and activity facts.",
+    "Authentic Gazette page of 1 December 2026 (NUMAC 2026008291): only the Codex text was read; a correction or erratum was not checked.",
+    "Authentic annex table layout and current attainment derogations not verified.",
+    "Current provision-level amendment and commencement verification.",
+    "Independent semantic duplicate inventory",
+    "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits.",
+    "Related proposition comparison.",
+    "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed.",
+    "Whether any zone has a postponement decision: not found in the material read, UNKNOWN."
+   ],
+   "pinnedDigest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+   "planningOnlyAssessments": [
+    "qa-1014a6ea0f9105bd90aec5d58acbecbf05e8f557fc27a3dc4154ae8d36c0e37d",
+    "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+    "qa-585bb4a10632ec0c9f98b03952005e38fb254cc802f8df837744afe5d581a8b4",
+    "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058"
+   ],
+   "reasons": [],
+   "recheckTargets": [
+    {
+     "assessmentId": "qa-585bb4a10632ec0c9f98b03952005e38fb254cc802f8df837744afe5d581a8b4",
+     "missingSourceLabels": [
+      "Authentic Gazette page of 1 December 2026 (NUMAC 2026008291): only the Codex text was read; a correction or erratum was not checked.",
+      "Whether any zone has a postponement decision: not found in the material read, UNKNOWN."
+     ],
+     "resultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "resultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "sources": [
+      {
+       "indexSha256": "af67b97cc819efe50fb609461e1cf18534424f320d8a6f37d890214ea9606a26",
+       "sourceId": "flemish-air-quality-decree-2026-10-01",
+       "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f"
+      }
+     ]
+    }
+   ],
+   "retrievalPromotionAuthorized": false,
+   "route": "IMPROVE",
+   "sourceBlockerDiagnostics": [],
+   "sourceBlockers": [
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "uniqueness",
+     "source": "Independent semantic duplicate inventory"
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "applicability",
+     "source": "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "applicability",
+     "source": "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+    },
+    {
+     "assessmentId": "qa-21018202752fa15a94414eee38acc5e081c20bbc993d16c13fe10b5b8d6545e8",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+    },
+    {
+     "assessmentId": "qa-585bb4a10632ec0c9f98b03952005e38fb254cc802f8df837744afe5d581a8b4",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Authentic Gazette page of 1 December 2026 (NUMAC 2026008291): only the Codex text was read; a correction or erratum was not checked."
+    },
+    {
+     "assessmentId": "qa-585bb4a10632ec0c9f98b03952005e38fb254cc802f8df837744afe5d581a8b4",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Whether any zone has a postponement decision: not found in the material read, UNKNOWN."
+    },
+    {
+     "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "applicability",
+     "source": "Actual actor, site and activity facts."
+    },
+    {
+     "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+     "blocksConstructionCorrection": false,
+     "category": "OPEN_FINDING_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "f1",
+     "source": "Authentic annex table layout and current attainment derogations not verified."
+    },
+    {
+     "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Authentic annex table layout and current attainment derogations not verified."
+    },
+    {
+     "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Authentic annex table layout and current attainment derogations not verified."
+    },
+    {
+     "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Authentic annex table layout and current attainment derogations not verified."
+    },
+    {
+     "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Authentic annex table layout and current attainment derogations not verified."
+    },
+    {
+     "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Current provision-level amendment and commencement verification."
+    },
+    {
+     "assessmentId": "qa-ca6ea6970532802a4c77d1e693a0c90b782a43a0a05dd490d4ec1352f32e0058",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "uniqueness",
+     "source": "Related proposition comparison."
+    }
+   ],
+   "supersededBlockedReviews": []
+  },
+  {
+   "constructionRelevance": "UNKNOWN",
+   "currentDigest": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+   "findings": [
+    {
+     "assessmentId": "qa-7ddf7480cc49ce1b1b41ca073c5617bcb2d1d30b7f39cb203a65b84bfcd84daa",
+     "blockingReasons": [],
+     "finding": {
+      "code": "MODALITY",
+      "evidenceIds": [
+       "e5"
+      ],
+      "explanation": "The record says article 25 'revises specified calculations'. Compared with Book 3 as archived, the calculation clauses keep the same values, such as the one-fifth rule for bolts in single shear; only the Dutch wording and the table number change.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Replace 'revises specified calculations and wording' by 'replaces the Dutch wording of the calculation clauses without changing their values'.",
+      "resolution": "OPEN",
+      "rootCause": "MISREAD_TEXT",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "ec2e65bd485ea09277c41ca21003a64f849383cd69faeaefcd93745f7cb18096",
+     "observationId": "lf-d26d7a6cb97363d2cf46c352ed530630e7baf35a1b3ed3b9fb52fab4fdd5437c",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+     "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+     "subcode": "INCORRECT_INTERPRETATION"
+    },
+    {
+     "assessmentId": "qa-7ddf7480cc49ce1b1b41ca073c5617bcb2d1d30b7f39cb203a65b84bfcd84daa",
+     "blockingReasons": [],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1",
+       "e2"
+      ],
+      "explanation": "Article 25 also repeals point d.7.2, under which the Minister set the calculation method for lattice supports of high-voltage lines of the second category. This is the substantive half of the same change as the removed exception, but the record names it only in a limitation.",
+      "id": "f2",
+      "path": "/action/text",
+      "proposedCorrection": "Add the repeal of d.7.2 and its content to the action, with evidence.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "findingId": "f2",
+     "findingSha256": "25f50194710506d1fbda36d05d9bfb116c01147e3a33282e115d8ea2da973bd7",
+     "observationId": "lf-f3111ae0fa63985c0962588db26e2d780312b2472a826ada9d12afcb4657382e",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+     "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+     "subcode": "MISSING_CONTEXT"
+    }
+   ],
+   "historyReconciliations": [
+    "hr-d1f6e7b8c5a2737005fcf6b40f693796e118623af3ce963a09be63651e1a9dde"
+   ],
+   "id": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+   "openSourceGaps": [
+    "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+    "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+   ],
+   "pinnedDigest": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+   "planningOnlyAssessments": [
+    "qa-7ddf7480cc49ce1b1b41ca073c5617bcb2d1d30b7f39cb203a65b84bfcd84daa",
+    "qa-f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d"
+   ],
+   "reasons": [],
+   "recheckTargets": [],
+   "retrievalPromotionAuthorized": false,
+   "route": "IMPROVE",
+   "sourceBlockerDiagnostics": [],
+   "sourceBlockers": [
+    {
+     "assessmentId": "qa-7ddf7480cc49ce1b1b41ca073c5617bcb2d1d30b7f39cb203a65b84bfcd84daa",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+    },
+    {
+     "assessmentId": "qa-f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d",
+     "blocksConstructionCorrection": false,
+     "category": "OPEN_FINDING_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "f2",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-f1270112341ce87ee646c54cef4dee2598711ae9952a1014b3cdb8913fdddd1d",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    }
+   ],
+   "supersededBlockedReviews": []
+  },
+  {
+   "constructionRelevance": "UNKNOWN",
+   "currentDigest": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+   "findings": [
+    {
+     "assessmentId": "qa-d6c82567aa597b276dc596a6af0efe12ec8ed14a7cc30b38e79bf987eaee7bc9",
+     "blockingReasons": [],
+     "finding": {
+      "code": "TIME",
+      "explanation": "The record gives no date and leaves commencement open, although the archive settles it. Article 36: the decree enters into force on the first day of the second month after the month of publication. The archived Gazette pages are dated 10 August 2026, so that day is 1 October 2026. The Justel header \"Inwerkingtreding : 10 augustus 2026\" is publisher metadata and cannot displace article 36. Without the date a reader cannot tell which text applies.",
+      "id": "f1",
+      "path": "/timing",
+      "proposedCorrection": "Add the timing: in force from 1 October 2026, with quotations of article 36 and the publication date, and note that the Justel header differs. Drop the open remark in the limitations.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "1aebf503da058dcb0647788a1ba9b50b450f13c9ab2140f3fe98fbe929243354",
+     "observationId": "lf-ef629df4d9aae49f88270fbe85a89faf72fd2277bfe4e6faa143077a70dbc678",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "resultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "subcode": "INCORRECT_TIMING"
+    },
+    {
+     "assessmentId": "qa-d6c82567aa597b276dc596a6af0efe12ec8ed14a7cc30b38e79bf987eaee7bc9",
+     "blockingReasons": [],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The record says \"a minimum of 1.25\" without saying of what, and leaves the pronoun \"hij\" unresolved. The archived Book 3 text of d.10 (before the amendment) defines it in the preceding paragraph, which article 28 does not change: the stability coefficient against overturning is the ratio between the sum of the counteracting moments and the overturning moment. The counteracting moments come from the weight of the whole and the reactions of the ground. A bare number is not a usable threshold.",
+      "id": "f2",
+      "path": "/quantities/0/text",
+      "proposedCorrection": "State that the stability coefficient against overturning must be at least 1.25, give its definition with a quotation from passage p-5cdbb51bf76a0e6569c83a70, and name the wind load force meant.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "findingId": "f2",
+     "findingSha256": "87c4a375bafec731a09e7711844b7badf45a0b124a8c23244bf4bac497da91b7",
+     "observationId": "lf-da9f3fdee6f70e9211ab566c711d6dd1ce498d114531c5d5cb528972f6e12e5b",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "resultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "subcode": "MISSING_DEFINITION"
+    },
+    {
+     "assessmentId": "qa-d6c82567aa597b276dc596a6af0efe12ec8ed14a7cc30b38e79bf987eaee7bc9",
+     "blockingReasons": [],
+     "finding": {
+      "code": "SCOPE",
+      "evidenceIds": [
+       "e2"
+      ],
+      "explanation": "The record speaks of overhead line supports in general. Article 17, which the record quotes as e2 but does not use, limits points d.1 to d.10 to supports of low-voltage overhead lines and high-voltage overhead lines of the 1st category. New supports, and changes to existing supports, of 2nd category high-voltage lines follow the rules of good workmanship; existing 2nd category supports may follow those of the time of their installation.",
+      "id": "f3",
+      "path": "/actor/text",
+      "proposedCorrection": "State the scope and the exclusion of 2nd category high-voltage lines, with e2 and the two following paragraphs of article 17 as evidence.",
+      "resolution": "OPEN",
+      "rootCause": "OVERGENERALISED",
+      "severity": "MAJOR"
+     },
+     "findingId": "f3",
+     "findingSha256": "af6e7d02f62a5791c714764c4a2c7d8bff25d254667fd5d99a457acbf5506f6e",
+     "observationId": "lf-dab30ac497b956e42ca652196dcc13f059773549ace56298ea2e69e9e319f7eb",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "resultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "subcode": "INCORRECT_SCOPE"
+    }
+   ],
+   "historyReconciliations": [
+    "hr-3b5c3614ff85ce34dbe18efef74eed74145b7bfac9c3dab2eefa1259fb8a3785"
+   ],
+   "id": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+   "openSourceGaps": [
+    "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+    "Official consolidated Book 3 after 1 October 2026: not archived; any erratum to the decree: not found, UNKNOWN.",
+    "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+   ],
+   "pinnedDigest": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+   "planningOnlyAssessments": [
+    "qa-33b52373b9a776e7fef60ffc1ad8aaad7b7e6a6ac3174bfeaee2ff9e165da5a0",
+    "qa-6e56ebd025ddc8c22e9aeea5b9b109c198ab5484d51ec72f7d169f68daf0f2e2",
+    "qa-d6c82567aa597b276dc596a6af0efe12ec8ed14a7cc30b38e79bf987eaee7bc9"
+   ],
+   "reasons": [],
+   "recheckTargets": [],
+   "retrievalPromotionAuthorized": false,
+   "route": "IMPROVE",
+   "sourceBlockerDiagnostics": [],
+   "sourceBlockers": [
+    {
+     "assessmentId": "qa-33b52373b9a776e7fef60ffc1ad8aaad7b7e6a6ac3174bfeaee2ff9e165da5a0",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+    },
+    {
+     "assessmentId": "qa-6e56ebd025ddc8c22e9aeea5b9b109c198ab5484d51ec72f7d169f68daf0f2e2",
+     "blocksConstructionCorrection": false,
+     "category": "OPEN_FINDING_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "f2",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-6e56ebd025ddc8c22e9aeea5b9b109c198ab5484d51ec72f7d169f68daf0f2e2",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-6e56ebd025ddc8c22e9aeea5b9b109c198ab5484d51ec72f7d169f68daf0f2e2",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-6e56ebd025ddc8c22e9aeea5b9b109c198ab5484d51ec72f7d169f68daf0f2e2",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-6e56ebd025ddc8c22e9aeea5b9b109c198ab5484d51ec72f7d169f68daf0f2e2",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-6e56ebd025ddc8c22e9aeea5b9b109c198ab5484d51ec72f7d169f68daf0f2e2",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-d6c82567aa597b276dc596a6af0efe12ec8ed14a7cc30b38e79bf987eaee7bc9",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Official consolidated Book 3 after 1 October 2026: not archived; any erratum to the decree: not found, UNKNOWN."
+    }
+   ],
+   "supersededBlockedReviews": []
+  },
+  {
+   "constructionRelevance": "UNKNOWN",
+   "currentDigest": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+   "findings": [
+    {
+     "assessmentId": "qa-42499355160a3fbce33fe11631d1e95d50708b296acc1e5192e4ac14083f1ed4",
+     "blockingReasons": [],
+     "finding": {
+      "code": "SCOPE",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The value 1.45 is given for the listed conductors without the scope set by article 17: the rules in points d.1 to d.10 apply to low voltage and high voltage of the first category, while the second category follows good workmanship. Neither the text nor a limitation mentions this, so the value looks general.",
+      "id": "f1",
+      "path": "/quantities/0",
+      "proposedCorrection": "Add the scope of article 17 to the action and the quantity, with evidence from that article.",
+      "resolution": "OPEN",
+      "rootCause": "OVERGENERALISED",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "5a6544a3c0e43f926c35082bf37c392dc89668e968c37a1d3cd8f9e13de2f64a",
+     "observationId": "lf-e3b52fc22eee735f4632b11636081abe84fb5ba94717e53017dc8f29466e4c9f",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+     "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+     "subcode": "INCORRECT_SCOPE"
+    }
+   ],
+   "historyReconciliations": [
+    "hr-4d8c0c19a1b2d4245db0a7b72621dc0e240f42a3fa2aee1a3e469a51e7d6ac53"
+   ],
+   "id": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+   "openSourceGaps": [
+    "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+    "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+   ],
+   "pinnedDigest": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+   "planningOnlyAssessments": [
+    "qa-42499355160a3fbce33fe11631d1e95d50708b296acc1e5192e4ac14083f1ed4",
+    "qa-c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf"
+   ],
+   "reasons": [],
+   "recheckTargets": [],
+   "retrievalPromotionAuthorized": false,
+   "route": "IMPROVE",
+   "sourceBlockerDiagnostics": [],
+   "sourceBlockers": [
+    {
+     "assessmentId": "qa-42499355160a3fbce33fe11631d1e95d50708b296acc1e5192e4ac14083f1ed4",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+    },
+    {
+     "assessmentId": "qa-c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf",
+     "blocksConstructionCorrection": false,
+     "category": "OPEN_FINDING_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "f2",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    },
+    {
+     "assessmentId": "qa-c5073b014c1f57a40e90129c410904a1afe5b34be26f73cab85bdf9966f84daf",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions"
+    }
+   ],
+   "supersededBlockedReviews": []
+  },
+  {
+   "constructionRelevance": "UNKNOWN",
+   "currentDigest": "620f2dde1f56ccf0c8c5b1199e8e37bec638308649de29539df539c0203b92d4",
+   "findings": [
+    {
+     "assessmentId": "qa-94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f",
+     "blockingReasons": [],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "explanation": "Art. 4 has separate duties and rights with their own actor and trigger: acknowledgement (§ 1); overview or refusal (§ 2); appeal by the applicant and the decision on it (§ 3); payment (§ 4, first paragraph); keeping payment proofs (§ 4, second paragraph). § 2 and § 4 were amended separately from the rest in 2025. The record joins all of them under two actors.",
+      "id": "f1",
+      "path": "/action",
+      "proposedCorrection": "Split into acknowledgement, decision term, appeal and its decision, payment term, and keeping of payment proofs.",
+      "resolution": "OPEN",
+      "rootCause": "COMPOUND",
+      "severity": "MAJOR"
+     },
+     "findingId": "f1",
+     "findingSha256": "1c4a55331e7b13ed62f4db6c598c5de8903259ddca80cbe779fff45d4aec7dac",
+     "observationId": "lf-80351e5741274e2acfab0669dfb04ecf623f629d6c1eec791a9050e080586a2d",
+     "remediationEligible": true,
+     "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+     "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+     "subcode": "NON_ATOMIC"
+    }
+   ],
+   "historyReconciliations": [
+    "hr-5825316a68098b1a48ce2b4ae15d2507a80ad8137946c9daca00acf0b7307b88"
+   ],
+   "id": "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6",
+   "openSourceGaps": [
+    "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain",
+    "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules",
+    "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules: not archived; it set the six- and ten-month terms and may limit them to certain applications",
+    "Full relevant proposition comparison"
+   ],
+   "pinnedDigest": "620f2dde1f56ccf0c8c5b1199e8e37bec638308649de29539df539c0203b92d4",
+   "planningOnlyAssessments": [
+    "qa-94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f",
+    "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402"
+   ],
+   "reasons": [],
+   "recheckTargets": [],
+   "retrievalPromotionAuthorized": false,
+   "route": "IMPROVE",
+   "sourceBlockerDiagnostics": [],
+   "sourceBlockers": [
+    {
+     "assessmentId": "qa-94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f",
+     "blocksConstructionCorrection": false,
+     "category": "OPEN_FINDING_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "f4",
+     "source": "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules"
+    },
+    {
+     "assessmentId": "qa-94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules"
+    },
+    {
+     "assessmentId": "qa-94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules"
+    },
+    {
+     "assessmentId": "qa-94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules: not archived; it set the six- and ten-month terms and may limit them to certain applications"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "applicability",
+     "source": "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "contextCompleteness",
+     "source": "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "correctness",
+     "source": "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "evidenceCompleteness",
+     "source": "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "legalForce",
+     "source": "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "logicalCompleteness",
+     "source": "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "UNREAD_SOURCE",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "review",
+     "source": "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+     "openForCorrection": true,
+     "requiresIndependentReview": true,
+     "scope": "uniqueness",
+     "source": "Full relevant proposition comparison"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "cleaning",
+     "source": "cleaning scenario and sector-specific applicability evidence"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "employment-agencies",
+     "source": "employment-agencies scenario and sector-specific applicability evidence"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "logistics",
+     "source": "logistics scenario and sector-specific applicability evidence"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "maintenance",
+     "source": "maintenance scenario and sector-specific applicability evidence"
+    },
+    {
+     "assessmentId": "qa-aca47314a42e8e649cbb839072c9f8bac68f85093ae41e65ff76665e63326402",
+     "blocksConstructionCorrection": false,
+     "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+     "openForCorrection": false,
+     "requiresIndependentReview": true,
+     "scope": "manufacturing",
+     "source": "manufacturing scenario and sector-specific applicability evidence"
+    }
+   ],
+   "supersededBlockedReviews": []
+  }
+ ],
+ "packages": [
+  {
+   "assessmentAsOf": "2026-12-25",
+   "findingTargets": [
+    {
+     "assessmentIds": [
+      "qa-8d92a600797026437924c0893e3d585de234845d9dbb258af2aa806d566896f1"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11",
+       "e12",
+       "e13"
+      ],
+      "explanation": "Articles 3–7 separately delegate grant/refusal, financial commitment/liquidation, inadmissibility/merits refusal, confirmation of infringements and control/restitution conditions, and execution of restitution, each including related correspondence. Articles 4–7 expressly have no amount limitation; Article 11 permits written subdelegation under the 1999 decree with immediate communication to named ministers and Court of Audit; Article 8 replacement and Article 9 signature formulas are distinct. The combined rule loses these distinctions and Article 6 control modalities. Article 14 gives 4 April 2019 but publication occurred later; authentic temporal legal effect not independently established.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Split delegated decisions and financial/control powers, include corresponding no-amount-limit clauses, substitution/signature and written subdelegation conditions, preserve ministerial evocation; verify authority and temporal basis.",
+      "resolution": "OPEN",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "84ae0d0b738a0850c458cc9da9d2373c1013021a97b999f452555d66cac7c8e5",
+     "observationId": "lf-06aee4b10f5bce32eee578cc7a765b32625c304f22e481ea733fb491fdaaa329",
+     "openSourceGaps": [
+      "14 February 2019 Brussels Government decree on the flat-rate compensation for businesses affected by public road works",
+      "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text.",
+      "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments.",
+      "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation",
+      "Corpus-wide canonical comparison.",
+      "Corpus-wide semantic duplicate review",
+      "Exhaustive semantic overlap comparison not completed",
+      "Later amendments or replacement of the ministerial decree of 4 April 2019"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "2364d65e5139eee33f280885d42af1271a12645893b35fd7cc15968e5c6eee54",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+     "originResultSha256": "cc6335a089176ede46c1e93b7734b173076d1e3911fd6b91ae43b239e8818630",
+     "propositionId": "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-aee4dd7cb06075c33c23d474ddeee535c5a2986af9687c2366e08d96b03a6530"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e2",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "explanation": "The record joins four rules: the entry into force (art. 50); the old rules for premiums requested from the network operators before 1 July 2022 (art. 46, first paragraph); no second premium for investments that already got one (art. 46, second paragraph); the old rules for renovation allowances requested before that date (art. 47). They concern different premiums, conditions and effects.",
+      "id": "f1",
+      "path": "/action",
+      "proposedCorrection": "Split into entry into force, the two transition rules and the rule against a second premium.",
+      "resolution": "OPEN",
+      "rootCause": "COMPOUND",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "79c054d81983c8020d8a81d41d8d80571381b23ffd4c681f7d49de9dbd74336d",
+     "observationId": "lf-80f3e037e18e78d51b030b66d48f04e678c133be4cc673cc4df199c814d3975a",
+     "openSourceGaps": [
+      "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation",
+      "Full relevant proposition comparison"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "da1883589584137d7258fda4006b36e791df60e551c7fd2b44e94f23455bab95",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+     "originResultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+     "propositionId": "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-585bb4a10632ec0c9f98b03952005e38fb254cc802f8df837744afe5d581a8b4"
+     ],
+     "finding": {
+      "code": "EXCEPTIONS",
+      "evidenceIds": [
+       "e2"
+      ],
+      "explanation": "The record gives 1 January 2030 as the attainment date for the table 1 values without the derogation that applies to PM10 and PM2.5. Article 2.5.2.3.2, sixth paragraph, lets that date be postponed under article 2.5.2.4.1/1: for a specific zone the Flemish Minister may postpone it to 1 January 2040 (site-specific dispersion, orography, unfavourable climate, transboundary contributions, or replacement of a considerable part of household heating) or to 1 January 2035 (projections), with one further postponement of at most two years after the second kind, all subject to an air quality roadmap drawn up by 31 December 2028 and the other conditions of paragraphs 2 and 3. Both articles are in the cited decree (arts. 14 and 21; passages p-f02fc436399ae77cc42e4a90, p-2348d2295bdd2d5fe87eaf70, p-f336c767941fd9c75cf0cfea, p-c7e1742c350b913bf23817ed). The general note that empty arrays prove nothing does not disclose this.",
+      "id": "f1",
+      "path": "/exceptions",
+      "proposedCorrection": "Add the postponement as an exception to the 1 January 2030 date, with exact quotations from articles 2.5.2.3.2 and 2.5.2.4.1/1, and say that it concerns table 1 only.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+     "observationId": "lf-482a5b9f8c8fa88bbf1b0169ccb03bf3c30f90f9789f3a850f970db396de753e",
+     "openSourceGaps": [
+      "Actual actor, site and activity facts.",
+      "Authentic Gazette page of 1 December 2026 (NUMAC 2026008291): only the Codex text was read; a correction or erratum was not checked.",
+      "Authentic annex table layout and current attainment derogations not verified.",
+      "Current provision-level amendment and commencement verification.",
+      "Independent semantic duplicate inventory",
+      "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits.",
+      "Related proposition comparison.",
+      "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed.",
+      "Whether any zone has a postponement decision: not found in the material read, UNKNOWN."
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "87a2df84b26e4865cec7343486a20ac837cc88860c3bea2bfb7e7e1eebfc8e7d",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "originResultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+     "subcodes": [
+      "MISSING_EXCEPTION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-7ddf7480cc49ce1b1b41ca073c5617bcb2d1d30b7f39cb203a65b84bfcd84daa"
+     ],
+     "finding": {
+      "code": "MODALITY",
+      "evidenceIds": [
+       "e5"
+      ],
+      "explanation": "The record says article 25 'revises specified calculations'. Compared with Book 3 as archived, the calculation clauses keep the same values, such as the one-fifth rule for bolts in single shear; only the Dutch wording and the table number change.",
+      "id": "f1",
+      "path": "/action/text",
+      "proposedCorrection": "Replace 'revises specified calculations and wording' by 'replaces the Dutch wording of the calculation clauses without changing their values'.",
+      "resolution": "OPEN",
+      "rootCause": "MISREAD_TEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+     "observationId": "lf-d26d7a6cb97363d2cf46c352ed530630e7baf35a1b3ed3b9fb52fab4fdd5437c",
+     "openSourceGaps": [
+      "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+      "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "ec2e65bd485ea09277c41ca21003a64f849383cd69faeaefcd93745f7cb18096",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+     "originResultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+     "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+     "subcodes": [
+      "INCORRECT_INTERPRETATION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-7ddf7480cc49ce1b1b41ca073c5617bcb2d1d30b7f39cb203a65b84bfcd84daa"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1",
+       "e2"
+      ],
+      "explanation": "Article 25 also repeals point d.7.2, under which the Minister set the calculation method for lattice supports of high-voltage lines of the second category. This is the substantive half of the same change as the removed exception, but the record names it only in a limitation.",
+      "id": "f2",
+      "path": "/action/text",
+      "proposedCorrection": "Add the repeal of d.7.2 and its content to the action, with evidence.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+     "observationId": "lf-f3111ae0fa63985c0962588db26e2d780312b2472a826ada9d12afcb4657382e",
+     "openSourceGaps": [
+      "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+      "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "25f50194710506d1fbda36d05d9bfb116c01147e3a33282e115d8ea2da973bd7",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+     "originResultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+     "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+     "subcodes": [
+      "MISSING_CONTEXT"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-d6c82567aa597b276dc596a6af0efe12ec8ed14a7cc30b38e79bf987eaee7bc9"
+     ],
+     "finding": {
+      "code": "COVERAGE",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The record says \"a minimum of 1.25\" without saying of what, and leaves the pronoun \"hij\" unresolved. The archived Book 3 text of d.10 (before the amendment) defines it in the preceding paragraph, which article 28 does not change: the stability coefficient against overturning is the ratio between the sum of the counteracting moments and the overturning moment. The counteracting moments come from the weight of the whole and the reactions of the ground. A bare number is not a usable threshold.",
+      "id": "f2",
+      "path": "/quantities/0/text",
+      "proposedCorrection": "State that the stability coefficient against overturning must be at least 1.25, give its definition with a quotation from passage p-5cdbb51bf76a0e6569c83a70, and name the wind load force meant.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+     "observationId": "lf-da9f3fdee6f70e9211ab566c711d6dd1ce498d114531c5d5cb528972f6e12e5b",
+     "openSourceGaps": [
+      "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+      "Official consolidated Book 3 after 1 October 2026: not archived; any erratum to the decree: not found, UNKNOWN.",
+      "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+     ],
+     "originFindingId": "f2",
+     "originFindingSha256": "87c4a375bafec731a09e7711844b7badf45a0b124a8c23244bf4bac497da91b7",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "originResultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+     "subcodes": [
+      "MISSING_DEFINITION"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-d6c82567aa597b276dc596a6af0efe12ec8ed14a7cc30b38e79bf987eaee7bc9"
+     ],
+     "finding": {
+      "code": "SCOPE",
+      "evidenceIds": [
+       "e2"
+      ],
+      "explanation": "The record speaks of overhead line supports in general. Article 17, which the record quotes as e2 but does not use, limits points d.1 to d.10 to supports of low-voltage overhead lines and high-voltage overhead lines of the 1st category. New supports, and changes to existing supports, of 2nd category high-voltage lines follow the rules of good workmanship; existing 2nd category supports may follow those of the time of their installation.",
+      "id": "f3",
+      "path": "/actor/text",
+      "proposedCorrection": "State the scope and the exclusion of 2nd category high-voltage lines, with e2 and the two following paragraphs of article 17 as evidence.",
+      "resolution": "OPEN",
+      "rootCause": "OVERGENERALISED",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+     "observationId": "lf-dab30ac497b956e42ca652196dcc13f059773549ace56298ea2e69e9e319f7eb",
+     "openSourceGaps": [
+      "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+      "Official consolidated Book 3 after 1 October 2026: not archived; any erratum to the decree: not found, UNKNOWN.",
+      "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+     ],
+     "originFindingId": "f3",
+     "originFindingSha256": "af6e7d02f62a5791c714764c4a2c7d8bff25d254667fd5d99a457acbf5506f6e",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "originResultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+     "subcodes": [
+      "INCORRECT_SCOPE"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-d6c82567aa597b276dc596a6af0efe12ec8ed14a7cc30b38e79bf987eaee7bc9"
+     ],
+     "finding": {
+      "code": "TIME",
+      "explanation": "The record gives no date and leaves commencement open, although the archive settles it. Article 36: the decree enters into force on the first day of the second month after the month of publication. The archived Gazette pages are dated 10 August 2026, so that day is 1 October 2026. The Justel header \"Inwerkingtreding : 10 augustus 2026\" is publisher metadata and cannot displace article 36. Without the date a reader cannot tell which text applies.",
+      "id": "f1",
+      "path": "/timing",
+      "proposedCorrection": "Add the timing: in force from 1 October 2026, with quotations of article 36 and the publication date, and note that the Justel header differs. Drop the open remark in the limitations.",
+      "resolution": "OPEN",
+      "rootCause": "MISSING_CONTEXT",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+     "observationId": "lf-ef629df4d9aae49f88270fbe85a89faf72fd2277bfe4e6faa143077a70dbc678",
+     "openSourceGaps": [
+      "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+      "Official consolidated Book 3 after 1 October 2026: not archived; any erratum to the decree: not found, UNKNOWN.",
+      "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "1aebf503da058dcb0647788a1ba9b50b450f13c9ab2140f3fe98fbe929243354",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+     "originResultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+     "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+     "subcodes": [
+      "INCORRECT_TIMING"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-42499355160a3fbce33fe11631d1e95d50708b296acc1e5192e4ac14083f1ed4"
+     ],
+     "finding": {
+      "code": "SCOPE",
+      "evidenceIds": [
+       "e1"
+      ],
+      "explanation": "The value 1.45 is given for the listed conductors without the scope set by article 17: the rules in points d.1 to d.10 apply to low voltage and high voltage of the first category, while the second category follows good workmanship. Neither the text nor a limitation mentions this, so the value looks general.",
+      "id": "f1",
+      "path": "/quantities/0",
+      "proposedCorrection": "Add the scope of article 17 to the action and the quantity, with evidence from that article.",
+      "resolution": "OPEN",
+      "rootCause": "OVERGENERALISED",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+     "observationId": "lf-e3b52fc22eee735f4632b11636081abe84fb5ba94717e53017dc8f29466e4c9f",
+     "openSourceGaps": [
+      "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+      "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "5a6544a3c0e43f926c35082bf37c392dc89668e968c37a1d3cd8f9e13de2f64a",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+     "originResultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+     "propositionId": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+     "subcodes": [
+      "INCORRECT_SCOPE"
+     ]
+    },
+    {
+     "assessmentIds": [
+      "qa-94d3f7e78ed1e682d03c2503eece3c70e4265e184f817c71a16abf1033e6380f"
+     ],
+     "finding": {
+      "code": "ATOMICITY",
+      "evidenceIds": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "explanation": "Art. 4 has separate duties and rights with their own actor and trigger: acknowledgement (§ 1); overview or refusal (§ 2); appeal by the applicant and the decision on it (§ 3); payment (§ 4, first paragraph); keeping payment proofs (§ 4, second paragraph). § 2 and § 4 were amended separately from the rest in 2025. The record joins all of them under two actors.",
+      "id": "f1",
+      "path": "/action",
+      "proposedCorrection": "Split into acknowledgement, decision term, appeal and its decision, payment term, and keeping of payment proofs.",
+      "resolution": "OPEN",
+      "rootCause": "COMPOUND",
+      "severity": "MAJOR"
+     },
+     "inputDigest": "620f2dde1f56ccf0c8c5b1199e8e37bec638308649de29539df539c0203b92d4",
+     "observationId": "lf-80351e5741274e2acfab0669dfb04ecf623f629d6c1eec791a9050e080586a2d",
+     "openSourceGaps": [
+      "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain",
+      "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules",
+      "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules: not archived; it set the six- and ten-month terms and may limit them to certain applications",
+      "Full relevant proposition comparison"
+     ],
+     "originFindingId": "f1",
+     "originFindingSha256": "1c4a55331e7b13ed62f4db6c598c5de8903259ddca80cbe779fff45d4aec7dac",
+     "originResultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+     "originResultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+     "propositionId": "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6",
+     "subcodes": [
+      "NON_ATOMIC"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "digest": "84ae0d0b738a0850c458cc9da9d2373c1013021a97b999f452555d66cac7c8e5",
+     "id": "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c"
+    },
+    {
+     "digest": "79c054d81983c8020d8a81d41d8d80571381b23ffd4c681f7d49de9dbd74336d",
+     "id": "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad"
+    },
+    {
+     "digest": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+     "id": "lk-40607c35-6cd6-4774-9450-860dff434c8e"
+    },
+    {
+     "digest": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+     "id": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1"
+    },
+    {
+     "digest": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+     "id": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0"
+    },
+    {
+     "digest": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+     "id": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739"
+    },
+    {
+     "digest": "620f2dde1f56ccf0c8c5b1199e8e37bec638308649de29539df539c0203b92d4",
+     "id": "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6"
+    }
+   ],
+   "packageId": "lp-302e1230db706dd5b64fbfa5",
+   "protocolVersion": "1.1.0",
+   "scope": "remediation:lp-f80a4399c3998b61a94afa4e:2026-12-25:findings:ede56cc559a950c13d7dee9604f91dccd24ae5bd9722dedb4a1d657bc2fef16d"
+  }
+ ],
+ "parentPackageId": "lp-f80a4399c3998b61a94afa4e",
+ "recheckPackages": [],
+ "schemaVersion": "1.0.0"
+}
