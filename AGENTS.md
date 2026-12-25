@@ -2,23 +2,17 @@
 
 ## Mission
 
-Build a usable, free/open-source workforce management application for Belgian construction companies, with reusable legal knowledge for possible later Belgian industries. Belgium is the permanent geographic scope. No broad legal extraction or product expansion into other industries without an approved plan. Each company deploys its own installation; Flie runs no company hosting or support service. Prioritize usability, security, maintainability, low operating cost and reliable offline operation, in that order when they conflict.
+Build a usable, free/open-source workforce management application for Belgian construction companies, with reusable legal knowledge for possible later Belgian industries. Belgium is the permanent geographic scope. No broad legal extraction or product expansion into other industries without an approved plan. Each company deploys its own installation; Flie runs no company hosting or support service. Prioritize usability, security, maintainability, low cost and reliable offline operation, in that order.
 
 ## Non-negotiable constraints
 
 - Keep the public project company-neutral and Apache-2.0 licensed. Use only synthetic fixtures and example.invalid domains; no real customer, deployment or employee data, secrets, certificates, credentials or proprietary code. Check dependency licences.
-- No production deployments, paid services, real data access or real government requests without explicit human authorization. Use local/mock environments by default.
+- Intensive pre-release only: no production, real data or paid services without explicit human authorization. No AI provider keys or model calls; [company agents use scoped MCP/REST](docs/agent-guidance.md#company-owned-ai-and-intensive-development).
 - Application code is strict TypeScript (Angular, domain logic, Worker API); use camelCase in TypeScript/JSON, snake_case in SQL, explicit serialization, Cloudflare D1/R2 and native browser APIs where appropriate.
 - One company per installation; no multi-tenancy. Derive access from authenticated roles and assignments; server-side authorization for every resource and mutation. Use provider-neutral OIDC and audited libraries, not custom authentication cryptography.
 - Frontend first except for security, authorization, authoritative integrity, storage, audit, retention/erasure, scheduled work and secrets. Client-side checks never replace server integrity checks. No continuous employee location tracking.
 - Never guess statutory payloads, fake attendance, silently backdate or claim registration success without authoritative confirmation. Conflicting legal sources follow the company-choice procedure in [detailed constraints](docs/agent-guidance.md#non-negotiable-constraints): no unsupported legal default, no worker block, no fabricated compliance or government submission.
 - Human authorization is mandatory for changes that deploy to production, spend money, send a real government filing/payment, use real credentials, change sign-in, sessions, security or personal-data handling, turn a legal rule into a block, or reverse an owner decision. See the [full workflow](docs/agent-guidance.md#workflow).
-
-## Company-owned AI and intensive development
-
-The owner confirmed on 25 December 2026 that Flie remains in intensive pre-release development: no production pilot, real data or release activation is a current development objective. Continue parallel product development, legal quality, deterministic evaluation, API/MCP integration and synthetic end-to-end testing; preserve all existing release, security and legal acceptance gates for a future separately authorised pilot.
-
-Flie is AI-ready, not AI-dependent. Never add a required AI provider API key, model SDK dependency for runtime inference, built-in model calls, autonomous LLM orchestration, or paid AI service. Company assistants run outside Flie under their company's responsibility and access only explicitly approved MCP/REST use cases through the existing scoped Flie credential or OAuth boundary. Flie credentials are not AI provider credentials. Follow [the architecture](ARCHITECTURE.md#company-owned-ai-agents) and [ADR 0071](docs/adr/0071-company-agents.md#extension-direction-25-december-2026); no new permissions, legal mappings, live operations or security changes are authorised by the architectural direction alone. Preserve the human proposal-review boundary and use deterministic software for authoritative evaluations. Test with synthetic clients and fixtures, not a paid LLM or real company data.
 
 ## Legal knowledge scope and quality
 
