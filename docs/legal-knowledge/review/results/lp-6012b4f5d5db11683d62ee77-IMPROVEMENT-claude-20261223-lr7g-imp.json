@@ -1,0 +1,1624 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6012b4f5d5db11683d62ee77",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "9fb5a5a20b8794c0c86b4e8a00c5c667ed39aa54",
+  "startedAt": "2026-12-25T01:16:30Z",
+  "completedAt": "2026-12-25T01:16:30Z",
+  "assigned": [
+    "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67",
+    "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a",
+    "lk-7e4c2b01-a37b-4ce2-9d81-b6c21f3a0003",
+    "lk-827a904b-0c9d-4ad2-91b5-ade8b4e10000",
+    "lk-86b9c0c1-beec-4bcb-b2bb-c456aef122e1",
+    "lk-a4e1b302-e25a-4b13-8c40-8df9b31c0000",
+    "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008",
+    "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+    "lk-bb3fa720-a8d1-42b7-9c3e-ace8f13b0000",
+    "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+    "lk-c5d12a90-a39d-4c72-9b56-8e21d4f9a000",
+    "lk-c6c22eb9-47c0-476f-b2d2-3e11f1366771",
+    "lk-c8d1b3e4-a72c-4bd9-8e61-dc39a7b20009",
+    "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+    "lk-ce27b9d1-a8d1-42b7-9c3e-ace8f13b0001",
+    "lk-d118a9b5-e25a-4b13-8c40-8df9b31c0002",
+    "lk-e2b70b4d-a39d-4c72-9b56-8e21d4f9a001",
+    "lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009",
+    "lk-e4426f80-5022-47a1-b895-15987bc028f6",
+    "lk-ee4e19a5-f825-4235-ad51-65e974d3039a",
+    "lk-f029db62-e25a-4b13-8c40-8df9b31c0001",
+    "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a",
+    "lk-f5a0d003-dc57-4b78-b36b-d8fdf61614d0",
+    "lk-f6a20c91-c48a-49e1-8d72-b7c1a6e20007",
+    "lk-f9809a29-ef81-4a05-8d3b-9e86532a8643"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17bd01f4-20bc-4d93-b1f4-82cfb2bb1f67",
+      "inputSha256": "1fe721b095c37af3ba85d359e09f9922527c913e6dc7279590ab7bf6812fcc29",
+      "outputSha256": "16b331bdc0f0f2e598829308ff03a7ee393fc5b1d50b0e4d398978e05b6c08a7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record gave the end dates of the assessment documents but not the date from which Article 95(4) itself applies.",
+          "resolutionNote": "The start of 8 January 2026 was added; the dates of 2031 and 2036 stay in the text because they are the content of the rule, not its end.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851", "p-d092721a41fab0b38bc03787"]
+        },
+        {
+          "id": "f2",
+          "code": "SELF_REVIEW",
+          "severity": "INFO",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "One limitation only described an earlier editing session and its review state.",
+          "resolutionNote": "It was removed; the open question about 9 January 2036 stays.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7cdb5a31-c48a-49e1-8d72-b7c1a6e2000a",
+      "inputSha256": "d3254cd3052a63685e43574ee6fafaf3529601f02fce3395e6d8509016b0b46e",
+      "outputSha256": "6533090bb66f418011be247276e1d8b106b32d9287a82ff2cbf86d1a4cac71f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7e4c2b01-a37b-4ce2-9d81-b6c21f3a0003",
+      "inputSha256": "a9f1e2b9e9db69e2b848f9ec53cc50e32de4edd00296ba48514fde4300881458",
+      "outputSha256": "1750cdc2bd7c2cc3f391f10f734f16a289e5ee0dd76925d0bc930180a8276f75",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say that the rule now applies only to legacy products.",
+          "resolutionNote": "\"(legacy products only)\" added, as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 recorded; start left UNKNOWN because the inserting Regulation (EU) 2024/2748 is not archived.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501", "p-a0e7fd422e46bd34110ee851"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-827a904b-0c9d-4ad2-91b5-ade8b4e10000",
+      "inputSha256": "ceadca9cf01414a5210180bceb9d2b268e781ded3e42bdd7dee3fb4334902814",
+      "outputSha256": "ab7bc03779c9905acf47f4289228f4497bec7dd4886dc25c130ceec03cf43b21",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-86b9c0c1-beec-4bcb-b2bb-c456aef122e1",
+      "inputSha256": "96afe18e3141bd581381b135d99955688bb75f9a4d569939f3f17b4b7cacd676",
+      "outputSha256": "b000f4f51884bfdf894479cffc61b18726a6c2a5e940bf355c17402b1312e59c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say that the rule now applies only to legacy products.",
+          "resolutionNote": "\"(legacy products only)\" added, as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a4e1b302-e25a-4b13-8c40-8df9b31c0000",
+      "inputSha256": "34b60046f3936d3e6d9bbfb401aa32e69582cd594336419e66f98326da96de60",
+      "outputSha256": "28a56fd6dcbd55734a363e21fd38a496cc4fd678e9dad14efac68378b6adaed2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "explanation": "The repeal takes effect on 8 January 2040, not after it.",
+          "resolutionNote": "\"after\" changed to \"from\".",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a9c4b8e3-c48a-49e1-8d72-b7c1a6e20008",
+      "inputSha256": "ed2c4b89e96e44de55cf1a52df5c53e3485900e0c14fec890d2adf174ddf287c",
+      "outputSha256": "9415c445fc9ad5d82b6b30bc88da691a136c6bc638af1d0da719782260fbf684",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ad601e83-a8d1-42b7-9c3e-ace8f13b0002",
+      "inputSha256": "6201d328377c0311922d34b2f564d0dbcc07aa9b140c9b4f60f4922b40fa1f4f",
+      "outputSha256": "34f30531ebc7214eda33ad7de9b4f6ea562e4e886cab2cd9d0394243e2d12edf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bb3fa720-a8d1-42b7-9c3e-ace8f13b0000",
+      "inputSha256": "254164384cb39e10001ab149ed98ac335d8c646f3673966a5943b1510aff356b",
+      "outputSha256": "c1c084d6ba97255add7c6b27090464e14ae66c30c309da6f3a20af5967e74723",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c13e5b7d-c48a-49e1-8d72-b7c1a6e20006",
+      "inputSha256": "ccf165c97b4b0d63252a82548efa975f28e362aa09e7efefd14c54ef2db0c426",
+      "outputSha256": "7a2689584b2e1bbf7cddc7fee75954a43db05873ea824fda5d9f67a82122fbeb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "explanation": "The limitation said that these limits are not worked out; they are now in the timing.",
+          "resolutionNote": "Limitation refers to the timing.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c5d12a90-a39d-4c72-9b56-8e21d4f9a000",
+      "inputSha256": "a53c259028dd58da283248b020df8741a1df1ba7b0aad17ec820f342aac764e4",
+      "outputSha256": "681e64d7b47292e76b53e15bafd230bc9504a2aedc93091315d02855a61c0525",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c6c22eb9-47c0-476f-b2d2-3e11f1366771",
+      "inputSha256": "979190829b899f20fce08a0bd31af96d10f0fabc767bd3b189f2559cc843a045",
+      "outputSha256": "ea2ccfebddf4af5fa6bb17b49b5d3a2593f63af0f3e3d65f240e1e3d7fc4bdaf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not say that the rule now applies only to legacy products.",
+          "resolutionNote": "\"(legacy products only)\" added, as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c8d1b3e4-a72c-4bd9-8e61-dc39a7b20009",
+      "inputSha256": "f057a4bd40cd70b23a8af360c5f762fed749daaea234087016826d9762eff29f",
+      "outputSha256": "45d2ec6f8c3dc517011fdf563d9ed1f703c17b1891e83b9ae3a29cdd602c417d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c9d2a17e-a37b-4ce2-9d81-b6c21f3a0004",
+      "inputSha256": "dc1c3982e42cc1f8033f1ca14b9a77bfb4b17051cd094729e69168e2f3205a0c",
+      "outputSha256": "8b634acfbe6fcb48c1e5a3c74cc2498dd0f68a3a50b49197c5641f6e390d927e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 recorded; start left UNKNOWN because the inserting Regulation (EU) 2024/2748 is not archived.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501", "p-a0e7fd422e46bd34110ee851"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ce27b9d1-a8d1-42b7-9c3e-ace8f13b0001",
+      "inputSha256": "696cb1c7c1b7dd01289c3d19cab00fb47a4854fcd95e522da62b9ccefabe3494",
+      "outputSha256": "6809a8e148568a6523f6f61d267978ae72ae376941b04a2f82f2dff7cea502da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d118a9b5-e25a-4b13-8c40-8df9b31c0002",
+      "inputSha256": "389a11400109feb72bb10c2f3dee861cd0482f623190f372e75481deeb192880",
+      "outputSha256": "9cf1878643da717eb9172939e49aa5030ec21fed759a647025268362d76e7df0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e2b70b4d-a39d-4c72-9b56-8e21d4f9a001",
+      "inputSha256": "b944d5cf37d97b2ae40b30fe878d55fda9473f5b64000236f80801a8d4a17918",
+      "outputSha256": "744de34e49aa2cf43a0ade83415bb8d64a112fda451d0fe2409e59b33e0bad14",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named no provision and did not say that the rule is now limited to legacy products.",
+          "resolutionNote": "Title names Article 37, the condition and the legacy scope.",
+          "resolutionEvidence": ["p-2cded81e6f95a7d0fdb0b6fe", "p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "\"Alternative methods for type determination\" did not say what is replaced or from what the methods may differ.",
+          "resolutionNote": "Action follows the wording of Article 37.",
+          "resolutionEvidence": ["p-2cded81e6f95a7d0fdb0b6fe"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The condition did not say with what the procedures must be equivalent.",
+          "resolutionNote": "Condition follows the last sentence of Article 37.",
+          "resolutionEvidence": ["p-2cded81e6f95a7d0fdb0b6fe"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "explanation": "Since 8 January 2026 Article 37 applies only to legacy products (Article 95(8)); the record only told the reader to check Articles 94 and 95.",
+          "resolutionNote": "Condition with the legacy scope added.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The instruction to check Articles 94 and 95 is now carried out in the record; the remaining unknowns were not stated.",
+          "resolutionNote": "General remarks replaced by the limits that are still open.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501", "p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not state that Article 37 is repealed from 8 January 2040.",
+          "resolutionNote": "End date added.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cded81e6f95a7d0fdb0b6fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e2d71a60-c48a-49e1-8d72-b7c1a6e20009",
+      "inputSha256": "8bdb846b94f3cf4aa94c2748ab51a4bcdcb9e790c8e1e8059720fd9d797fb687",
+      "outputSha256": "1db28f130e116ec2b44420b3796fd7d5a3fc8f4d5f9088f8b28037e189f8113a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e4426f80-5022-47a1-b895-15987bc028f6",
+      "inputSha256": "ce43f69f78d6b283f512ee36148b4782a988ec2fedb13453fd5f306592f5ee75",
+      "outputSha256": "cbde011499c53e4eb45d842da9b60dceccebb93bbb6e549731963111451d7d53",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "Title and action did not name the three dates, so a reader could miss that Article 92 starts only on 8 January 2027.",
+          "resolutionNote": "The dates are now in title, action and timing, and the general date is recorded as the start.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The timing did not say which provisions apply earlier.",
+          "resolutionNote": "The list in Article 96 was written out.",
+          "resolutionEvidence": ["p-d092721a41fab0b38bc03787"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ee4e19a5-f825-4235-ad51-65e974d3039a",
+      "inputSha256": "9577e4236a63d84c90da6435ae466bd64bdfe680c0239369e9677b21fdabac61",
+      "outputSha256": "7873f5ff1239d4f124d2ab58992d150aefb81cb1c885c3f98bbf636bd6f189ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record stated a duty that has not started yet as if it applied now and named neither start date.",
+          "resolutionNote": "Title, action and timing now give both start dates; the later date is the recorded start because the record covers both groups.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say when a system is high-risk, although that decides which start date applies.",
+          "resolutionNote": "The two routes of Article 6 and the Article 6(3) derogation were added.",
+          "resolutionEvidence": ["p-d8a0aac205b4891fba2c60e7", "p-7aca8284f01699e612a0c91d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The exclusion of Annex I, Section B products and the rule for systems already on the market were missing.",
+          "resolutionNote": "Article 2(2) was added as an exception and Article 111(2) to the timing.",
+          "resolutionEvidence": ["p-a531c8f2edf4c8d07fe9dfdb", "p-7e5599173ccdfa0a72c39cdf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f029db62-e25a-4b13-8c40-8df9b31c0001",
+      "inputSha256": "887f2e3f6640a779c8b23e78a71f00ee7909b3ba700a075686953892c7485bc1",
+      "outputSha256": "c70984e9628417273a1e61bbc9ba2e65a70c4a1581f9a4a6816c2e5b95e76103",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f2a6c9d1-a72c-4bd9-8e61-dc39a7b2000a",
+      "inputSha256": "1bca8f8397ddb37bd27189851a1b456c0fff0299ded74102dd940ee9e3e730d7",
+      "outputSha256": "fb328c2435db71c046509666e020b3a9c4a33c80d7a5e2607f77a5a3f2e8323a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f5a0d003-dc57-4b78-b36b-d8fdf61614d0",
+      "inputSha256": "32b2e17f3efc288bae47e3a5729837ce7fb2906079428d34506c44e21e62b520",
+      "outputSha256": "3bbeff9d41549ff07917826f8a4bbf2621fe49f5f3318d868fb746125b7b9e42",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record stated a duty that has not started yet as if it applied now and named neither start date.",
+          "resolutionNote": "Title, action and timing now give both start dates; the later date is the recorded start because the record covers both groups.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say when a system is high-risk, although that decides which start date applies.",
+          "resolutionNote": "The two routes of Article 6 and the Article 6(3) derogation were added.",
+          "resolutionEvidence": ["p-d8a0aac205b4891fba2c60e7", "p-7aca8284f01699e612a0c91d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The exclusion of Annex I, Section B products and the rule for systems already on the market were missing.",
+          "resolutionNote": "Article 2(2) was added as an exception and Article 111(2) to the timing.",
+          "resolutionEvidence": ["p-a531c8f2edf4c8d07fe9dfdb", "p-7e5599173ccdfa0a72c39cdf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f6a20c91-c48a-49e1-8d72-b7c1a6e20007",
+      "inputSha256": "a9304292ca749157453f067ce6a4c255f1e0da8c56b3a64673a832532b281f45",
+      "outputSha256": "39f84913f2ff7dbdc4186bef294a07a000fcf07388bde3c3c32f112b00536c2b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The condition required that the European assessment document is still valid. Article 95(8) does not say that; it refers to products covered by the documents of Article 95(4).",
+          "resolutionNote": "Requirement removed; the condition refers to the timing, which states the dates and what is unknown.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "The end was given only as a repeal date, in different wordings across the related records.",
+          "resolutionNote": "Same wording in all related records, with 7 January 2040 as the last day.",
+          "resolutionEvidence": ["p-b00b697c73e5c88ab1c28501"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "resolution": "RESOLVED",
+          "explanation": "The timing suggested that the legacy regime ends on 9 January 2031 for products under a European assessment document, and left out Article 95(4), second sentence, and Article 95(5).",
+          "resolutionNote": "Validity of the document, the date of 9 January 2036, the earlier end under Article 95(5) and the open question are now stated, in the same words as in the related records.",
+          "resolutionEvidence": ["p-a0e7fd422e46bd34110ee851"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no validity dates, although Article 94 fixes the end.",
+          "resolutionNote": "Exclusive end 8 January 2040 and start 8 January 2026 of the legacy-only scope recorded.",
+          "resolutionEvidence": [
+            "p-b00b697c73e5c88ab1c28501",
+            "p-a0e7fd422e46bd34110ee851",
+            "p-d092721a41fab0b38bc03787"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f9809a29-ef81-4a05-8d3b-9e86532a8643",
+      "inputSha256": "31213052eae33e7e2bf4129abd1711828d8ddbe7b4c132997f17186533d70cfd",
+      "outputSha256": "191b0d5eab4ca1a1551af864197055898e297c4999003a405e772968b330c295",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record stated a duty that has not started yet as if it applied now and named neither start date.",
+          "resolutionNote": "Title, action and timing now give both start dates; the later date is the recorded start because the record covers both groups.",
+          "resolutionEvidence": ["p-6abc0547ec41fe9c00919b55"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say when a system is high-risk, although that decides which start date applies.",
+          "resolutionNote": "The two routes of Article 6 and the Article 6(3) derogation were added.",
+          "resolutionEvidence": ["p-d8a0aac205b4891fba2c60e7", "p-7aca8284f01699e612a0c91d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The exclusion of Annex I, Section B products and the rule for systems already on the market were missing.",
+          "resolutionNote": "Article 2(2) was added as an exception and Article 111(2) to the timing.",
+          "resolutionEvidence": ["p-a531c8f2edf4c8d07fe9dfdb", "p-7e5599173ccdfa0a72c39cdf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a0aac205b4891fba2c60e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aca8284f01699e612a0c91d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a531c8f2edf4c8d07fe9dfdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e5599173ccdfa0a72c39cdf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-78dd9f08-fea4-4f1b-b1b6-196a3cf9537a and validate.history fr-d13d8518-7dc8-4187-b5b5-575871efada7",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds sourced start and end dates to records of rules with a fixed term, a known repeal or a known change, and corrects wording that could mislead about the period. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
