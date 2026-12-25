@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-05953725-f5ff-4a60-b070-c5c429031f54",
+  "kind": "financial",
+  "title": "Flemish Energy Decision, art. 7.1.1 §2, third paragraph: support for building works to meet European minimum energy standards, granted less than eighteen months before they enter into force, is at most 15% (one type of building element) or 20% (other cases) of the eligible costs",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0adcc1c07d759bae56b9c51c",
+      "versionId": "1508312",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "§2. In afwijking van artikel 8.7.2, § 2, eerste en tweede lid van het Energiedecreet van 8 mei 2009, kunnen de tegemoetkomingen voor de verbetering van de energie- en milieuprestaties van gebouwen die ter uitvoering van titel VIII van het voormelde decreet worden toegekend maximaal 30% van de in aanmerking komende kosten bedragen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0adcc1c07d759bae56b9c51c",
+      "versionId": "1508312",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste en tweede lid kan de steunintensiteit niet meer bedragen dan 15% van de in aanmerking komende kosten als de investering bestaat in de installatie of vervanging van maar één type onderdeel van een gebouw als vermeld in artikel 2, punt 9, van richtlijn 2010/31/EU, en niet meer dan 20% in alle andere gevallen, als de steun wordt verleend voor investeringen in gebouwen om te voldoen aan minimumnormen voor energieprestaties die als Unienormen zoals vermeld in punt 4.2.4.2 van de Europese Richtsnoeren staatssteun ten behoeve van klimaat, milieubescherming en energie 2022 (2022/C 80/01) kwalificeren, en de steun wordt verleend minder dan achttien maanden voor de inwerkingtreding van die Unienormen."
+    }
+  ],
+  "actor": {
+    "text": "Authority that grants support to an enterprise under title VIII of the Energy Decree",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Keep the support within 15% of the eligible costs if the investment is the installation or replacement of only one type of building element, and within 20% in all other cases.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "The support is granted under title VIII of the Energy Decree for improving the energy and environmental performance of buildings.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The investment in the building serves to meet minimum energy performance standards that count as Union standards under point 4.2.4.2 of the European State aid guidelines 2022/C 80/01.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The support is granted less than eighteen months before those Union standards enter into force.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Less than eighteen months between the grant of the support and the entry into force of the Union standards.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "At most 15% of the eligible costs for one type of building element.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "At most 20% of the eligible costs in all other cases.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "This is a ceiling for the authority, not a premium that an enterprise can claim. The rules of each support scheme set the real amount and conditions (article 8.7.1). Other energy premiums, outside title VIII, have their own rules.",
+    "Article 8.7.4 makes the Government limit support so that, together with public support under other rules, it stays within the maxima of article 8.7.2. The text does not say in so many words that the adapted maxima of the Energy Decision count here.",
+    "Which standards count as Union standards, and when they enter into force, is UNKNOWN here because the guidelines were not read.",
+    "Whether the increases in the later paragraphs of §2 can be added to these lower maxima is not stated.",
+    "The European guidelines on State aid for climate, environmental protection and energy 2022 (2022/C 80/01) and Directive 2010/31/EU, to which the text refers, are not archived. They were not read.",
+    "The start date is the version date of the archived Codex Vlaanderen text of the Energy Decision. A later Codex copy, for the version valid on 7 January 2027, shows the same article from 5 July 2024 with no end date. The act that set this version was not checked.",
+    "Split on 24 December 2026 from lk-5047a878-bea0-4798-b485-61fed7cef489; this record states only the lower support ceilings of 15% and 20% for building works to meet European standards that soon enter into force.",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-07-05",
+      "evidenceIds": ["e2"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 7.1.1 of the Energy Decision, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: the lower support ceilings of 15% and 20% for building works to meet European standards that soon enter into force."
+    }
+  ],
+  "review": null
+}
