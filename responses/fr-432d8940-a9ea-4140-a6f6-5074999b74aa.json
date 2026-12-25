@@ -1,0 +1,134 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T10:54:21Z",
+  "executorCommit": "c2d6bd37d80917c970ea188dfd125afdb5ce4b64",
+  "requestCommit": "a3313ce92c15ca2368ec9c6d4371ad23a057ed0d",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8098157670,
+   "processPeakRssBytes": 943570944,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8098157735,
+   "waitedChildCpuNanoseconds": 1263112000,
+   "waitedChildPeakRssBytes": 943570944
+  },
+  "runAttempt": "1",
+  "runId": "51773532237",
+  "startedAt": "2026-12-25T10:54:09Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-432d8940-a9ea-4140-a6f6-5074999b74aa",
+ "requestSha256": "04d18dbf90ec787f238d1d22ff915ed30ec1e13dfa563ed669ceb4d747477765",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "3edc95e098715f8d0126a8776544fee85d710616eb60ba35c247174ef53cd2be",
+   "digestVersion": "2",
+   "executorCommit": "c2d6bd37d80917c970ea188dfd125afdb5ce4b64",
+   "mainCommit": "c2d6bd37d80917c970ea188dfd125afdb5ce4b64",
+   "propositionDigests": {
+    "lk-c7b46d43-baac-4a29-9bef-f7a722902702": "4eacc04e5b917bdc786cfa8cbb139852beb4eeeaf1afd4b7e3fc80eccfbde00b"
+   },
+   "sourcesDigest": "0bb1333a91842bcc6815b250c0d44c246a652a8aef09269d64c6b154d10072e2",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "c18b673d69f04da763ce17a41c53d8e0ffc477f4a0b535a5dc660c234e45fb52",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "4fa3430760f01447d664b7fbd4e332c68922ee7d6e784f7401f9ef7f5295a1d8"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "c2bbf941f7eb7a5a11bc38d044734e96bcefc535e40158ffc8b513f30e72cb3a",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c2bbf941f7eb; this record has 4eacc04e5b91",
+      "propositionId": "lk-c7b46d43-baac-4a29-9bef-f7a722902702",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "4eacc04e5b917bdc786cfa8cbb139852beb4eeeaf1afd4b7e3fc80eccfbde00b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d4987256e73d842b06d14cf0",
+      "sourceId": "civil-code-book-3-property-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d4987256e73d842b06d14cf0",
+      "sourceId": "civil-code-book-3-property-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b134a154a60949b85135934a",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-a9937f8888016e9f47f88983",
+      "sourceId": "civil-code-book-3-property-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-93109edfe96d7077624a8f81",
+      "sourceId": "civil-code-book-3-property-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-94bb36cc2908e9dc4e41fb53",
+      "sourceId": "civil-code-book-3-property-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-94bb36cc2908e9dc4e41fb53",
+      "sourceId": "civil-code-book-3-property-2020",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1e4b5fe00f85316ba9d25ab4",
+      "sourceId": "civil-code-book-3-property-2020",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c7b46d43-baac-4a29-9bef-f7a722902702",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
