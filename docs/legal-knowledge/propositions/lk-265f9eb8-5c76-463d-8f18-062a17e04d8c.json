@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-265f9eb8-5c76-463d-8f18-062a17e04d8c",
   "kind": "financial",
   "title": "COBRACE art. 3.4.1/1: every breach of arts. 3.2.16 to 3.2.27 gives rise to an administrative fine of 350 euro after the transition period; the government may set tolerance periods (uninterrupted periods during which no fine is imposed for breaches committed with the same vehicle) and transition periods at the start of each LEZ phase (warnings instead of fines); refusing, inaccurate or late information and inaccurate registration data cost 25 euro; failing to register for LEZ access costs 150 euro outside transition periods",
@@ -108,7 +108,8 @@
     "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (SHA-256 3ecf26ae…), art. 3.4.1/1. Later amendments and whether the quoted wording is in force on 9 December 2026 were not verified; the French text, equally authentic, was not compared.",
     "Extraction anomaly: the archived copy replaces accented letters, ° and § by the replacement character U+FFFD (shown as �); the quotations keep it exactly. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
     "The length of the tolerance period and what starts it are set by government decree, not read here; the Code itself only says that during the period no fine is imposed for breaches committed with the same vehicle and that an appeal does not suspend it.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-25: split into lk-69bec9d0-b443-4634-884d-0253b70cceec, lk-69271462-dd16-4aa2-aecb-f57a742c3c29, lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc, lk-93267f66-046d-4366-bae2-63f36e7a5b34 after blind Opus reviews (claude-w25-rev-a, claude-w25-rev-b, final review of package lp-4e532aef85168e43980bbe36, and the earlier reviews named in the IMPROVEMENT result) found the record compound; the successors state the 350-euro fine with tolerance and transition periods, the information duty and its fines, the registration-information fine and the failure-to-register fine. The original text is kept for history."
   ],
   "secondOpinions": [
     {
@@ -118,14 +119,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "0c94be2231e423c93bb41b5225c11fd7c0e041f50dec0466a506d65b523796f1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 3.4.1/1 still gives 350, 25 and 150 euro; main's correction that a tolerance period means no fine for breaches with the same vehicle during it matches the text."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining separate fine rules of COBRACE art. 3.4.1/1 with different triggers and amounts: the 350-euro fine with tolerance and transition periods (§§ 1-3), the information duty with its 25-euro fines (§ 4, first and second paragraphs), the 25-euro fine for inaccurate or incomplete registration information (§ 4, third paragraph) and the 150-euro fine for failing to register (§ 6); blind Opus reviews claude-w25-rev-a and claude-w25-rev-b (SPLIT) asked for separate records. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-69bec9d0-b443-4634-884d-0253b70cceec",
+      "lk-69271462-dd16-4aa2-aecb-f57a742c3c29",
+      "lk-406b736f-923f-4fe5-a95a-a4867e7cc3dc",
+      "lk-93267f66-046d-4366-bae2-63f36e7a5b34"
+    ]
   }
 }

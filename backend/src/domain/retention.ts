@@ -235,6 +235,7 @@ export const AUDIT_RECORD_TYPES = [
   'site-safety-record',
   'equipment-inspection',
   'company-paper',
+  'company-paper-copy',
   'office-task',
   'office-tick',
   'tool',

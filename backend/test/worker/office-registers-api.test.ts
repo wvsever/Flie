@@ -164,6 +164,7 @@ describe('office registers', () => {
 
   it.each([
     '/company-papers',
+    '/company-paper-copies',
     '/office-tasks',
     '/office-ticks',
     '/tools',
@@ -202,7 +203,9 @@ describe('office registers', () => {
       'order',
     ],
     ['/company-papers', { ...PAPER, endsOn: '2027-02-30' }, 'endsOn', 'date'],
-    ['/company-papers', { ...PAPER, sentOn: addDays(today, 1) }, 'sentOn', 'not-after-today'],
+    ['/company-papers', { ...PAPER, closedOn: addDays(today, 1) }, 'closedOn', 'not-after-today'],
+    ['/company-paper-copies', { paperId: NOWHERE }, 'sentTo', 'required'],
+    ['/company-paper-copies', { paperId: NOWHERE, sentTo: 'A' }, 'reference', 'unknown'],
     ['/company-papers', { ...PAPER, replacesId: NOWHERE }, 'reference', 'unknown'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2 }, 'dueDay', 'required'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2, dueDay: 30 }, 'dueDay', 'date'],
@@ -259,6 +262,23 @@ describe('company papers and the office year', () => {
     ]);
     expect((await api('PUT', path, { ...lease, closedOn: today })).status).toBe(200);
     expect((await due())['papers']).toBe(0);
+  });
+
+  it('keeps every copy of a paper, which go with the paper', async () => {
+    const paper = await add('/company-papers', PAPER);
+    for (const sentTo of ['Architect (demo)', 'Client (demo)'])
+      await add('/company-paper-copies', { paperId: paper.id, sentTo, sentOn: today });
+    const copies = (await list('/company-paper-copies')).records;
+    expect(copies.map((copy) => copy['sentTo']).sort()).toEqual([
+      'Architect (demo)',
+      'Client (demo)',
+    ]);
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'company-paper-copy.added' LIMIT 1",
+    ).first<{ metadata: string }>();
+    expect(JSON.parse(audit?.metadata ?? '')).toEqual({ paperId: paper.id, sentOn: today });
+    expect((await api('DELETE', `/company-papers/${paper.id}`)).status).toBe(200);
+    expect(await count('company_paper_copies')).toBe(0);
   });
 
   it('ticks a line once a year, and a task of the company stops asking once ticked', async () => {

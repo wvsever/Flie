@@ -16154,6 +16154,28 @@ const SOURCES: readonly LegalSource[] = [
       pages: '239-266',
     },
   },
+  {
+    id: 'brussels-renolution-premiums-guidance-2026-12-nl',
+    title:
+      'Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, Dutch), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)',
+    url: 'https://be.brussels/nl/huisvesting/bouwen-en-verbouwen/premies-belastingen-en-financiering-van-renovaties',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e8116783ece43dd780794b13dc16b848871255d37a342352d812e544fbb23679',
+  },
+  {
+    id: 'brussels-renolution-premiums-guidance-2026-12-fr',
+    title:
+      'Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, French), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)',
+    url: 'https://be.brussels/fr/logement/construction-et-renovation/primes-fiscalite-et-financement-la-renovation',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4c9d0f3a3275448799c3d07d43680b2207123c260dbc85371ea60e627ee94b44',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
@@ -16523,9 +16545,22 @@ function isChallenge(headers: Headers, bytes: Uint8Array, type: string): boolean
 /**
  * A CAPTCHA page holds the word and no article. The site key a page carries in its script
  * settings for a form further down (vlaanderen.be's `MTCAPTCHA_SITE_KEY`) is not a check.
+ * Nor is a reCAPTCHA script that the page keeps switched off (`type="text/plain"`) until the
+ * visitor accepts cookies, as be.brussels does for its contact form, with the same settings and
+ * the form's error label repeated in the page data. Any other mention still counts.
  */
 function looksLikeCaptcha(text: string): boolean {
-  const rest = text.replace(/\b\w*CAPTCHA_SITE_KEY\b/gi, '');
+  let rest = text.replace(/\b\w*CAPTCHA_SITE_KEY\b/gi, '');
+  const switchedOff = /<script id="recaptcha"(?=[^>]*\stype="text\/plain")[^>]*>/gi;
+  if (switchedOff.test(rest)) {
+    rest = rest
+      .replace(switchedOff, '')
+      .replace(
+        /\\"id\\":\\"recaptcha\\",\\"data-src\\":\\"https:\/\/www\.google\.com\/recaptcha\/api\.js\?render=[\w-]+\\"/g,
+        '',
+      )
+      .replace(/\\"recaptcha\\":\{\\"message\\"/g, '');
+  }
   return /captcha/i.test(rest) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(rest);
 }
 

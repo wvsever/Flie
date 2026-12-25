@@ -23,11 +23,13 @@ import {
   aboveListed,
   CLAIM_LINE_KINDS,
   earlierStatements,
+  FACTOR_DECIMALS,
   itemsFor,
   lineCents,
   LINES_PER_STATEMENT,
   quantitiesOf,
   recordedMaterials,
+  revisionLine,
   statementCents,
   statementCsv,
   type ClaimLine,
@@ -64,6 +66,9 @@ interface NumberField {
 interface Draft {
   readonly quantities: Readonly<Record<string, string>>;
   readonly others: readonly OtherDraft[];
+  /** The price revision: its coefficient, and the amount it applies to when not all of the above. */
+  readonly factor: string;
+  readonly base: string;
 }
 
 /** The most bookings `/projects/{id}/billable` lists. */
@@ -246,6 +251,33 @@ const parseQuantity = (text: string): number | null => parseDecimal(text, 3, tru
               </button>
             </p>
           </section>
+          <section class="card" aria-labelledby="claim-revision">
+            <h2 id="claim-revision">{{ i18n.t('claimStatement.kind.revision') }}</h2>
+            <p class="small muted">{{ i18n.t('claimStatement.revisionHint') }}</p>
+            @for (field of revisionFields; track field.name) {
+              <div class="field">
+                <label class="small" [attr.for]="'claim-' + field.name">{{
+                  i18n.t(field.label)
+                }}</label>
+                <input
+                  [id]="'claim-' + field.name"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  [value]="draft()[field.name]"
+                  (input)="setRevision(field.name, $event)"
+                />
+              </div>
+            }
+            @if (revised(); as revised) {
+              <p class="small" data-revision>{{ revised }}</p>
+            }
+            <p class="small">
+              <a routerLink="/invoices/price-revision" target="_blank">{{
+                i18n.t('claimStatement.revisionCalculator')
+              }}</a>
+            </p>
+          </section>
           <p>
             <strong data-total>{{
               i18n.t('claimStatement.total', { amount: money(typedCents()) })
@@ -307,7 +339,11 @@ export class ClaimStatementPage implements OnInit {
   readonly id = input.required<string>();
   readonly claimId = input.required<string>();
 
-  protected readonly kinds = CLAIM_LINE_KINDS;
+  protected readonly kinds = CLAIM_LINE_KINDS.filter((kind) => kind !== 'revision');
+  protected readonly revisionFields = [
+    { name: 'factor', label: 'claimStatement.revisionFactor' },
+    { name: 'base', label: 'claimStatement.revisionBase' },
+  ] as const;
   protected readonly units = QUOTATION_UNITS;
   protected readonly project = signal('');
   protected readonly contract = signal<PublicContract | null>(null);
@@ -322,7 +358,7 @@ export class ClaimStatementPage implements OnInit {
   protected readonly recordedCut = signal(false);
   /** The lines as last saved. */
   protected readonly stored = signal<readonly ClaimLine[]>([]);
-  protected readonly draft = signal<Draft>({ quantities: {}, others: [] });
+  protected readonly draft = signal<Draft>({ quantities: {}, others: [], factor: '', base: '' });
   private readonly clean = signal('');
 
   protected readonly earlier = computed(() => quantitiesOf(this.before()));
@@ -361,6 +397,10 @@ export class ClaimStatementPage implements OnInit {
 
   /** The total of what can be read so far; an unreadable line is named when saving. */
   protected readonly typedCents = computed(() => statementCents(this.read().lines));
+  protected readonly revised = computed(() => {
+    const line = this.read().lines.find(({ kind }) => kind === 'revision');
+    return line === undefined ? null : `${line.description}: ${this.money(lineCents(line))}`;
+  });
 
   protected readonly difference = computed(() => {
     const claim = this.claim();
@@ -420,6 +460,11 @@ export class ClaimStatementPage implements OnInit {
       ...draft,
       others: draft.others.map((line) => (line.id === id ? { ...line, [name]: value } : line)),
     }));
+  }
+
+  protected setRevision(name: 'factor' | 'base', event: Event): void {
+    const { value } = event.target as HTMLInputElement;
+    this.draft.update((draft) => ({ ...draft, [name]: value }));
   }
 
   protected addOther(): void {
@@ -545,7 +590,35 @@ export class ClaimStatementPage implements OnInit {
           quantityThousandths,
         });
     }
+    const revision = this.readRevision(statementCents(lines));
+    if (revision === 'bad') bad ??= this.i18n.t('claimStatement.kind.revision');
+    else if (revision !== null) lines.push(revision);
     return { lines, bad };
+  }
+
+  /** The revision as typed, over the amount given or else over the lines' total. */
+  private readRevision(linesCents: number): ClaimLine | 'bad' | null {
+    const { factor: typed, base } = this.draft();
+    if (typed.trim() === '') return base.trim() === '' ? null : 'bad';
+    const factor = parseDecimal(typed, FACTOR_DECIMALS);
+    const baseCents = base.trim() === '' ? linesCents : parseCents(base);
+    // Ten times the price is a slip, such as a percentage typed as a coefficient.
+    if (factor === null || factor <= 0 || factor > 10 * 10 ** FACTOR_DECIMALS) return 'bad';
+    if (baseCents === null || baseCents <= 0) return 'bad';
+    return revisionLine(
+      baseCents,
+      factor,
+      this.i18n.t('claimStatement.revisionLine', {
+        base: this.money(baseCents),
+        factor: this.factor(factor),
+      }),
+    );
+  }
+
+  private factor(value: number): string {
+    return new Intl.NumberFormat(this.i18n.locale(), {
+      maximumFractionDigits: FACTOR_DECIMALS,
+    }).format(value / 10 ** FACTOR_DECIMALS);
   }
 
   private itemLine(item: StatementItem, quantityThousandths: number): ClaimLine {
@@ -563,6 +636,9 @@ export class ClaimStatementPage implements OnInit {
   /** The form as the saved lines say; an item typed by hand moves up among the items. */
   private reset(lines: readonly ClaimLine[]): void {
     this.stored.set(lines);
+    const revision = lines.find((line) => line.kind === 'revision');
+    const works = lines.filter((line) => line !== revision);
+    const base = revision?.revisionBaseCents ?? null;
     this.draft.set({
       quantities: Object.fromEntries(
         lines.flatMap((line) =>
@@ -570,7 +646,7 @@ export class ClaimStatementPage implements OnInit {
         ),
       ),
       others: lines
-        .filter((line) => line.itemKey === null)
+        .filter((line) => line.itemKey === null && line !== revision)
         .map((line) => ({
           id: crypto.randomUUID(),
           kind: line.kind,
@@ -580,6 +656,11 @@ export class ClaimStatementPage implements OnInit {
           listed: '',
           quantity: plainQuantity(line.quantityThousandths),
         })),
+      factor:
+        revision === undefined
+          ? ''
+          : ((revision.revisionFactor ?? 0) / 10 ** FACTOR_DECIMALS).toFixed(FACTOR_DECIMALS),
+      base: base === null || base === statementCents(works) ? '' : plainAmount(base),
     });
     this.clean.set(JSON.stringify(this.draft()));
   }

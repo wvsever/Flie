@@ -159,6 +159,7 @@ export class ClaimStatementPrint {
         ['item', 'claimStatement.items'],
         ['order', 'claimStatement.kind.order'],
         ['proposed', 'claimStatement.kind.proposed'],
+        ['revision', 'claimStatement.kind.revision'],
       ] as const satisfies readonly (readonly [string, MessageKey])[]
     )
       .map(([kind, title]) => ({
@@ -176,13 +177,14 @@ export class ClaimStatementPrint {
     const before = line.itemKey === null ? 0 : (this.earlier().get(line.itemKey) ?? 0);
     const toDate = before + line.quantityThousandths;
     const listed = line.listedThousandths;
+    const revision = line.kind === 'revision';
     const above = listed === null ? 0 : aboveListed(toDate, listed);
     return {
       description: line.description,
-      price: this.money(line.unitPriceCents),
+      price: revision ? '' : this.money(line.unitPriceCents),
       listed: listed === null ? '' : quantity(listed),
       earlier: listed === null ? '' : quantity(before),
-      now: quantity(line.quantityThousandths),
+      now: revision ? '' : quantity(line.quantityThousandths),
       toDate: listed === null ? '' : quantity(toDate),
       above: above === 0 ? null : quantity(above),
       amount: this.money(lineCents(line)),

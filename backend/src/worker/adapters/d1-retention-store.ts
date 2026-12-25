@@ -93,6 +93,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'site-safety-record': 'SELECT 1 FROM site_safety_records r WHERE r.id = a.resource_id',
   'equipment-inspection': 'SELECT 1 FROM equipment_inspections r WHERE r.id = a.resource_id',
   'company-paper': 'SELECT 1 FROM company_papers r WHERE r.id = a.resource_id',
+  'company-paper-copy': 'SELECT 1 FROM company_paper_copies r WHERE r.id = a.resource_id',
   'office-task': 'SELECT 1 FROM office_tasks r WHERE r.id = a.resource_id',
   'office-tick': 'SELECT 1 FROM office_ticks r WHERE r.id = a.resource_id',
   tool: 'SELECT 1 FROM tools r WHERE r.id = a.resource_id',
@@ -866,7 +867,7 @@ const ENDED_DELETES: readonly EndedDelete[] = [
          AND t.worker_id = a.worker_id AND t.trip_date BETWEEN a.starts_on AND a.ends_on)
      LIMIT ?3)`,
   },
-  // The company's papers (BC67, ADR 0137) closed, ended or renewed before the cutoff day, unless a
+  // The company's papers (BC67, ADR 0137) with their copies: closed, ended or renewed before the cutoff day, unless a
   // damage file still names them; the ticks and e-mails of those years; and tools gone by then.
   {
     sql: `DELETE FROM company_papers WHERE id IN (

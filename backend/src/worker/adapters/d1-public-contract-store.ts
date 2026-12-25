@@ -65,6 +65,8 @@ interface LineRow {
   unit_price_cents: number;
   listed_thousandths: number | null;
   quantity_thousandths: number;
+  revision_factor: number | null;
+  revision_base_cents: number | null;
 }
 
 const toContract = (r: ContractRow): PublicContract => ({
@@ -362,6 +364,8 @@ export class D1PublicContractStore implements PublicContractStore {
         unitPriceCents: r.unit_price_cents,
         listedThousandths: r.listed_thousandths,
         quantityThousandths: r.quantity_thousandths,
+        revisionFactor: r.revision_factor,
+        revisionBaseCents: r.revision_base_cents,
       });
       statements.set(r.claim_id, lines);
     }
@@ -406,10 +410,12 @@ export class D1PublicContractStore implements PublicContractStore {
       this.db
         .prepare(
           `INSERT INTO public_claim_lines (claim_id, position, kind, item_key, description, unit,
-             unit_price_cents, listed_thousandths, quantity_thousandths)
+             unit_price_cents, listed_thousandths, quantity_thousandths, revision_factor,
+             revision_base_cents)
            SELECT ?1, j.key + 1, j.value ->> 'kind', j.value ->> 'itemKey',
              j.value ->> 'description', j.value ->> 'unit', j.value ->> 'unitPriceCents',
-             j.value ->> 'listedThousandths', j.value ->> 'quantityThousandths'
+             j.value ->> 'listedThousandths', j.value ->> 'quantityThousandths',
+             j.value ->> 'revisionFactor', j.value ->> 'revisionBaseCents'
            FROM json_each(?2) j WHERE EXISTS (SELECT 1 FROM audit_events WHERE id = ?3)`,
         )
         .bind(claim.id, JSON.stringify(lines), auditId),

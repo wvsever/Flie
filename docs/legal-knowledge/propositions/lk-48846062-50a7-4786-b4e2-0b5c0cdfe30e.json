@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-48846062-50a7-4786-b4e2-0b5c0cdfe30e",
   "kind": "definition",
   "title": "Brussels LEZ decree of 25 January 2018 art. 5 §§ 4-5 (consolidated to 9 July 2026): when a vehicle's Euro standard is unknown (for a Belgian vehicle, not in the vehicle registration database; for a foreign vehicle, not on the registration certificate) it is determined from the date of first registration according to annex 1; if the EC certificate of conformity or another document accepted by a public body shows another emission standard, category or fuel than the DIV or LEZ database, the keeper can have the LEZ database corrected by a derogation request to Brussel Fiscaliteit",
@@ -97,7 +97,8 @@
     "Two archived Justel copies of the consolidated decree of 25 January 2018 are quoted, brussels-lez-decree-2018 (SHA-256 2305d759…) and brussels-lez-decree-2018-consolidated-2026-11 (SHA-256 dd566fbd…); both say 'tekstbijwerking tot 09-07-2026' and the quoted passages are identical. Amendments after 9 July 2026 (for example the decree of 17 September 2026 renaming Brussel Fiscaliteit, reported in docs/legal-sources.md) are not worked into these copies and were not checked here.",
     "Annex 1 (Euro standard by date of first registration) is not in the extracted Justel text ('Beeld niet opgenomen om technische redenen'). It is archived as page images in the Gazette of 11 July 2022 (brussels-lez-gazette-2022-07-11) and in a secondary copy of those pages (brussels-lez-annex-1-gazette-2022); the text layer of both is garbled. The decree of 14 March 2024, art. 7 (brussels-lez-decree-2024-03-14, proposition lk-87dcd732-4c20-456a-a0dc-d63b93e96314) changed one cell of it (Euro Ve to Euro VIe). docs/legal-sources.md reports that the Dutch and French versions differ for the Euro II lorry row.",
     "A company could keep the certificate of conformity with the vehicle record so the office can request a correction; Flie must not infer the Euro standard itself.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-25: split into lk-e37a76e9-f322-467a-ae17-b08807ba8367, lk-90655a58-4fe1-462d-983d-6c21a480df3f after blind Opus reviews (claude-w25-rev-a, claude-w25-rev-b, final review of package lp-4e532aef85168e43980bbe36, and the earlier reviews named in the IMPROVEMENT result) found the record compound; the successors state the determination of an unknown Euro standard (§ 4) and the keeper's correction request (§ 5, an exception to § 4). The original text is kept for history."
   ],
   "secondOpinions": [
     {
@@ -107,14 +108,13 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "55a811965aba8cb1a7984653ba4561f50925024bee8a48237c28c648ee4b4706",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Fable): art. 5 §§ 4 and 5 of the LEZ decree still support the claims; main's actor correction, that § 4 is passive and the keeper asks for correction under § 5, matches the text."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 5 § 4 (determination of an unknown Euro standard, no actor named) and art. 5 § 5 (the keeper's request to correct the LEZ database through the art. 8 procedure), which have different actors, triggers and consequences; blind Opus reviews (claude-w25-rev-b final, claude-w25-rev-a initial: SPLIT) asked for separate records, the two other reviews accepted the record as rule and reserved exception. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-e37a76e9-f322-467a-ae17-b08807ba8367",
+      "lk-90655a58-4fe1-462d-983d-6c21a480df3f"
+    ]
   }
 }

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a31066d252810a4222e73159",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "c2d6bd37d80917c970ea188dfd125afdb5ce4b64",
+  "startedAt": "2026-12-25T10:49:00Z",
+  "completedAt": "2026-12-25T10:57:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-ministerial-decision",
+      "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+    }
+  ],
+  "assigned": ["lk-b7fd46e5-82ff-4c3f-aad9-22749762f767"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10097 propositions, worktree at main c2d6bd37d809 with the split original and 3 new successor records; no warning on them"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10097 records, 4451 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-62aea6fd-08fc-4445-9046-d93b5003aa89 and validate.history fr-afa9997f-6bf5-46c9-a1bd-84d8baec361e",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "allValid true at main c2a0ccbd60db: 4 records valid, 0 errors, 0 warnings in validate.proposition; validate.history requires the improvement chain 9884c2ac -> 25ec11cd for the original and reports the 3 successors as new records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+      "inputSha256": "9884c2ac4749fa55e73dd207fbf7966812bc4274ebbb1e9561f48518b845830b",
+      "outputSha256": "25ec11cd0e2a9b19e7bb0b4f795edde2c19fa5ab185e15f53eee50cc71aa7ec5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+        "lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585",
+        "lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three separately amendable articles with different triggers and different consequences: art. 58 (new construction: all roofs, ceilings and walls not in contact with the ground, all transparent parts, doors and gates), art. 59 (renovation) and art. 60 (change of use after which energy is used for a specific indoor temperature), the last two covering only new, renewed or post-insulated elements. A distinct trigger with a distinct consequence needs its own record, and the record gives no reason for not splitting.",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Split into at least a record for art. 58 (new construction) and one for arts. 59-60 (renovation and heating-related change of use, identical requirement lists), or one per article; keep the art. 53 ventilation exemption and the art. 1 definitions and art. 54 boundary in each successor, with the DEPENDS_ON edge to lk-412d894f.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; claude-w25-rev-b passed the record but the protocol's ATOMICITY rule (distinct trigger or independently amendable consequence gets its own record) supports rev-a. In the archive, arts. 58, 59 and 60 are separate articles, each '(01/01/2019 - ...)', each opening 'In afwijking van de EPB-eisen' with its own trigger: 'nieuw op te richten gebouwen' (art. 58), 'bij de renovatie van gebouwen' (art. 59) and 'bij een functiewijziging ... waarbij na de functiewijziging in tegenstelling tot voordien energie verbruikt wordt om een specifieke binnentemperatuur te verkrijgen' (art. 60). Split one article per successor: lk-1c4e5013-656b-4289-8c31-f1f988ab11ad (art. 58), lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585 (art. 59), lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602 (art. 60), each with SPLIT_FROM, the art. 1 definitions, the art. 54 boundary, the art. 53 exception, the art. 61 actor and a DEPENDS_ON edge to lk-412d894f-cb25-4ef8-962b-2ed92f30262d; quotations of the art. 59 and art. 60 items are taken from their own passages. The original is marked SPLIT and keeps its text and history.",
+          "resolutionEvidence": [
+            "p-503b44fc6324cf9e92905a5b",
+            "p-9fcdb1d390e4827c85426efc",
+            "p-801bc5ef002ea227b49da7af",
+            "p-e5522f5806fd40bcf597620a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The limitation says force on 9 December 2026 was not verified, but the archived source is the Codex consolidation valid on 7 December 2026, which shows arts. 53, 54 and 58-61 (01/01/2019 - ...) with no end date.",
+          "proposedCorrection": "State that the Codex consolidation valid on 7 December 2026 shows these articles in force from 1 January 2019 with no end date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in the successors, whose source limitation now says the archive shows the article, art. 53, art. 54 and art. 61 from 1 January 2019 and art. 1 from 1 January 2024 with no end date, and that changes after acquisition were not checked. The registry title of this source does not say 'applicable on 7 December 2026' (unlike other Codex sources of that run), so the successors say only that it is listed in the reviewed acquisition record of 7 December 2026. The original keeps its text as split history.",
+          "resolutionEvidence": [
+            "p-503b44fc6324cf9e92905a5b",
+            "p-9fcdb1d390e4827c85426efc",
+            "p-801bc5ef002ea227b49da7af",
+            "p-e5522f5806fd40bcf597620a",
+            "p-f769ea18e0e9b6bf410e5858",
+            "p-b56a1f1f17216c9b1d595ca8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-b f1] The title calls the art. 60 trigger a 'heating-related change of use', but art. 60 covers a change of use after which energy is used to reach a specific indoor temperature, which for energy-intensive storage of plant products can be cooling; the conditions entry states it correctly.",
+          "rootCause": "TRANSLATION",
+          "proposedCorrection": "Replace 'heating-related change of use' in the title with 'change of use after which energy is used to reach a specific indoor temperature'.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 60 reads 'waarbij na de functiewijziging in tegenstelling tot voordien energie verbruikt wordt om een specifieke binnentemperatuur te verkrijgen'. The art. 60 successor lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602 states this trigger in its title and condition and notes that the text does not limit it to heating; the original keeps its text as split history.",
+          "resolutionEvidence": ["p-801bc5ef002ea227b49da7af"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-503b44fc6324cf9e92905a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcdb1d390e4827c85426efc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-801bc5ef002ea227b49da7af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cdedbb6a1e4cc97a292646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a1f1f17216c9b1d595ca8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-412d894f-cb25-4ef8-962b-2ed92f30262d": "5db1ea68a51e920bbe92495f8a13e432719d68fc7c267a5b3e8e46b41559fc51"
+      },
+      "unreadSources": [
+        "Energiebesluit annexes VII and X (U-values of transparent parts, doors and gates; ventilation requirements): not in this source.",
+        "Versions of art. 1 before 1 January 2024 and of arts. 58-60 before 1 January 2019: not archived."
+      ],
+      "notes": "Split one article per successor. No proposition on main has a typed edge to this record; lk-d182e25c-1905-47a2-a28b-f9b7dea72e5a and lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461 name it only in limitation text (not edited, unassigned)."
+    }
+  ],
+  "notes": "Splits the compound arts. 58-60 record into one record per article after the Opus final reviews claude-w25-rev-a (SPLIT) and claude-w25-rev-b (PASS with a minor title remark) of package lp-1c7b389a08241a7e236c2eac. The new records need their full independent review."
+}
