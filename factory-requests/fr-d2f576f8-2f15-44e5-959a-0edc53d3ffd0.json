@@ -1,0 +1,800 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-d2f576f8-2f15-44e5-959a-0edc53d3ffd0",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2988,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-6129a834d5590c78813d778a",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+      "startedAt": "2026-12-25T16:59:51Z",
+      "completedAt": "2026-12-25T16:59:51Z",
+      "assigned": [
+        "lk-26809330-af43-4a4c-b272-767107832885",
+        "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+        "lk-7016b71a-2f4a-42a2-af92-000000000034"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-26809330-af43-4a4c-b272-767107832885",
+          "inputSha256": "f945bab6949620fd8241251a44cea269d36e1ca685e8955acba1e590f3ea1c72",
+          "outputSha256": "6b722ab7a28158ccc9d50461febf9c3b24668048add79fd3041be8edb413971c",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The rule starts on 1 January 2027, but the record has no start date, so search could show it as current law in 2026.",
+              "resolutionNote": "Start 2027-01-01 added, from arts. 3 and 4 of the amending decree.",
+              "resolutionEvidence": [
+                "p-90dfdb131f812d849c0c7bc2",
+                "p-923d4e83d916477823739f3f",
+                "p-a6a3363f70ac64f5cd87eb51"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MAJOR",
+              "path": "/limitations/3",
+              "resolution": "RESOLVED",
+              "explanation": "The record says that the amending act is not archived and that no transition rule was found. The amending decree is archived, and its art. 3 applies the article to all new and ongoing projects.",
+              "resolutionNote": "The limitation now names only what the decree does not settle: production months before 2027.",
+              "resolutionEvidence": [
+                "p-923d4e83d916477823739f3f",
+                "p-a6a3363f70ac64f5cd87eb51"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/2",
+              "resolution": "RESOLVED",
+              "explanation": "The record did not say which projects are covered, so an owner of an older project could think that the rule is not for them.",
+              "resolutionNote": "Condition added: all new and ongoing projects, whatever their start date.",
+              "resolutionEvidence": [
+                "p-923d4e83d916477823739f3f"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "\"Next version\" becomes wrong on 1 January 2027 and does not say which projects are covered.",
+              "resolutionNote": "The title now gives the start date and the projects.",
+              "resolutionEvidence": [
+                "p-923d4e83d916477823739f3f",
+                "p-a6a3363f70ac64f5cd87eb51"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "resolution": "RESOLVED",
+              "explanation": "The quoted text does not show that the version to 31 December 2026 has no such estimate.",
+              "resolutionNote": "The instruction in the amending decree that inserts the three paragraphs is now quoted.",
+              "resolutionEvidence": [
+                "p-a6a3363f70ac64f5cd87eb51",
+                "p-af08705a3e8baaa83f72ac03"
+              ],
+              "evidenceIds": [
+                "e10",
+                "e9"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation says that the start is only the publisher's date and that earlier wordings are not archived. Both are out of date.",
+              "resolutionNote": "It now names art. 4 of the amending decree and the record on the earlier version.",
+              "resolutionEvidence": [
+                "p-a6a3363f70ac64f5cd87eb51"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/1",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation gives the date of the earlier check.",
+              "resolutionNote": "Date changed to 25 December 2026; the rule is still future law on that day.",
+              "resolutionEvidence": [
+                "p-a6a3363f70ac64f5cd87eb51"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-90dfdb131f812d849c0c7bc2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-923d4e83d916477823739f3f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6a3363f70ac64f5cd87eb51",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-af08705a3e8baaa83f72ac03",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+          "inputSha256": "5439b7901fd391e8ba6ad5628702d1b9aedb2c51035ad22a2329538052adf7f3",
+          "outputSha256": "680ee9c4c3dddbc0070afd242fd18bea8238e86c6da9a4852d205a0c499fda4a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "\"Historical\" reads as an ended rule. Only the start date has passed; art. 5.4.3.2.3, § 4 still applies to this activity.",
+              "resolutionNote": "The title now names the article, the activity and the start date, and says that the rule still applies.",
+              "resolutionEvidence": [
+                "p-3649200ba22cc5b5e8e6d832"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+              "resolutionNote": "Start 2010-01-01 added, the date named in the article.",
+              "resolutionEvidence": [
+                "p-3649200ba22cc5b5e8e6d832"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/action",
+              "resolution": "RESOLVED",
+              "explanation": "The action does not say that the start date has passed and that § 4 applies today.",
+              "resolutionNote": "Both are now stated.",
+              "resolutionEvidence": [
+                "p-3649200ba22cc5b5e8e6d832"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/0",
+              "resolution": "RESOLVED",
+              "explanation": "The record does not say what § 4 is about, and its content changed on 1 October 2019.",
+              "resolutionNote": "The first sentence of § 4 and the change of 2019 are now stated with quotes.",
+              "resolutionEvidence": [
+                "p-4c13b371ebebfbed3a0a77cd",
+                "p-c9d314b0245f46dd32ca2225"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "resolution": "RESOLVED",
+              "explanation": "The date stands alone, so it is unclear whether it is a start or an end.",
+              "resolutionNote": "It is now called a start date.",
+              "resolutionEvidence": [
+                "p-3649200ba22cc5b5e8e6d832"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "resolution": "RESOLVED",
+              "explanation": "\"Historical date or transition\" supports the wrong reading that the rule has ended.",
+              "resolutionNote": "The limitation now says that the date is a past start date and names what is not stated.",
+              "resolutionEvidence": [
+                "p-3649200ba22cc5b5e8e6d832",
+                "p-4c13b371ebebfbed3a0a77cd"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3649200ba22cc5b5e8e6d832",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4c13b371ebebfbed3a0a77cd",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-c9d314b0245f46dd32ca2225",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000034",
+          "inputSha256": "9d9e1a24f85dbbdd38c482876fb690907b42dcf5dd2409e57db5071ee6a78cf2",
+          "outputSha256": "c7d09832f222579fbcdfde5912814ed6d2310ed0cfadf1e777f083afc8125948",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record states a repealed rule, but has no end date, so search could show it as current law.",
+              "resolutionNote": "Exclusive end and repeal 2012-03-31 added; the start stays UNKNOWN because the wording is undated.",
+              "resolutionEvidence": [
+                "p-b91530af477835aa355d543a",
+                "p-44b50ab7535ae4b0a658377d",
+                "p-1fa46494327cc1183e91413e"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/lifecycle",
+              "resolution": "RESOLVED",
+              "explanation": "The record is not marked as historical.",
+              "resolutionNote": "Lifecycle HISTORICAL added with the reason.",
+              "resolutionEvidence": [
+                "p-44b50ab7535ae4b0a658377d"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/0",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation names an earlier reviewer and a tool status that the end date replaces.",
+              "resolutionNote": "Both remarks removed; the statement on the version date of e5 stays.",
+              "resolutionEvidence": [
+                "p-44b50ab7535ae4b0a658377d"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "INFO",
+              "path": "/limitations/4",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation names an earlier reviewer, which prevents a blind review.",
+              "resolutionNote": "The remark is removed.",
+              "resolutionEvidence": [
+                "p-44b50ab7535ae4b0a658377d"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-b91530af477835aa355d543a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-44b50ab7535ae4b0a658377d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1fa46494327cc1183e91413e",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-d1df02d4-44fc-4ae6-bdf0-f37b15e9018e and validate.history fr-85c42538-b2c5-4c0c-8620-03562966b434",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+    },
+    "propositions": {
+      "lk-26809330-af43-4a4c-b272-767107832885": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-26809330-af43-4a4c-b272-767107832885",
+        "kind": "financial",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 6.1.3/2, third to fifth paragraphs (version from 1 January 2027, for all new and ongoing projects): where production during negative-price periods cannot be derived unambiguously from the network operator's meter readings, or the metering is not impartial, it may be set by a conservative estimate with a factor f of 4 (standard files), 1 (wind) or 0.5 (biogas, biomass or hydropower)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-90dfdb131f812d849c0c7bc2",
+            "versionId": "1551287",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "Wanneer de hoeveelheid elektriciteit geproduceerd door de betreffende installatie gedurende de periodes waarin de day-ahead prijzen op de Belgische spotmarkt gedurende minstens een kwartier negatief waren door de beheerder van het net niet eenduidig kan worden berekend op basis van door de beheerder van het net uitgelezen metingen, kan door de beheerder van het net in geval van standaarddossiers en door het VEKA in het geval van expertisedossiers, een conservatieve inschatting worden toegepast om de productie tijdens de periodes van negatieve elektriciteitsprijzen te bepalen in uitvoering van dit artikel."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-90dfdb131f812d849c0c7bc2",
+            "versionId": "1551287",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "De conservatieve inschatting van de hoeveelheid elektriciteit geproduceerd door de betreffende installatie gedurende periodes waarin de day-ahead prijzen op de Belgische spotmarkt gedurende minstens een kwartier negatief waren, vermeld in het derde lid, wordt maandelijks berekend door de totale hoeveelheid elektriciteit geproduceerd door de installatie gedurende de betreffende maand te vermenigvuldigen met de verhouding tussen het aantal uren waarin de day-ahead prijzen op de Belgische spotmarkt gedurende minstens een kwartier negatief waren en het totale aantal uren in die maand, en vervolgens met een factor f die afhankelijk is van de technologie. Voor standaarddossiers is f gelijk aan 4, voor expertisedossiers op basis van windenergie is f gelijk aan 1 en voor expertisedossiers op basis van biogas, biomassa of waterkracht is f gelijk aan 0,5."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-90dfdb131f812d849c0c7bc2",
+            "versionId": "1551287",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "Als het VEKA vaststelt dat de netbeheerder of de transmissienetbeheerder, die conform artikel 6.1.9 voor een productie-installatie meetgegevens aan het VEKA bezorgt, niet onpartijdig is ten aanzien van de certificaatgerechtigde, of als de certificaatgerechtigde de meetgegevens rechtstreeks aan het VEKA bezorgt conform artikel 6.1.9, kan het VEKA een conservatieve inschatting toepassen om de productie tijdens de periodes van negatieve prijzen te bepalen in uitvoering van dit artikel. Daarbij wordt de conservatieve inschatting vermeld in het vierde lid toegepast."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-90dfdb131f812d849c0c7bc2",
+            "versionId": "1551287",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "De regeling, vermeld in het eerste tot en met het zesde lid, is niet van toepassing op groenestroomproductie-installaties met een bruto nominaal elektrisch vermogen lager dan 400 kW zoals bepaald in de beslissing van het VEKA, vermeld in artikel 6.1.2, § 2, voor expertisedossiers of zoals geregistreerd bij de behandeling van de aanvraag voor standaarddossiers. Voor groenestroomproductie-installaties die vanaf 1 januari 2026 in dienst worden genomen, is de regeling, vermeld in het eerste tot en met het zesde lid, niet van toepassing op installaties met een bruto nominaal elektrisch vermogen lager dan 200 kW zoals bepaald in de beslissing van het VEKA, vermeld in artikel 6.1.2, § 2, voor expertisedossiers of zoals geregistreerd bij de behandeling van de aanvraag voor standaarddossiers."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-9e23a406631f1739405a0ee7",
+            "versionId": "1552302",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "97/1° standaarddossier: dossier inzake de aanvraag tot toekenning van groenestroomcertificaten en garanties van oorsprong aan een installatie die elektriciteit produceert uit zonne-energie, met inbegrip van de wijzigingen, rapporteringen en controles in dit dossier na de goedkeuring ervan;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-2390aefe683dad093559bc8c",
+            "versionId": "1552302",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "40° /3/1° expertisedossier: een dossier over de aanvraag tot toekenning van groenestroomcertificaten, warmte-krachtcertificaten en garanties van oorsprong aan een warmte-krachtinstallatie of installatie die elektriciteit produceert uit hernieuwbare energiebronnen, met uitzondering van zonne-energie, met inbegrip van de wijzigingen, rapporteringen en controles in dit dossier na de goedkeuring ervan;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-90dfdb131f812d849c0c7bc2",
+            "versionId": "1551287",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "Voor standaarddossiers en expertisedossiers, worden geen groenestroomcertificaten toegekend voor de productie gedurende de periodes waarin de day-ahead prijzen op de Belgische spotmarkt negatief zijn gedurende minstens een kwartier."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+            "sourceSha256": "d138d41d37382c74da9674a7e66d67a50f557501c066e88e204ecfa15b903a3f",
+            "passageId": "p-923d4e83d916477823739f3f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 6.1.3/2 en artikel 6.2.3/1 van het Energiebesluit van 19 november 2010, zoals gewijzigd bij artikel 1 en artikel 2 van dit besluit, zijn vanaf 1 januari 2027 van toepassing op alle nieuwe en lopende projecten, ongeacht de startdatum ervan."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+            "sourceSha256": "d138d41d37382c74da9674a7e66d67a50f557501c066e88e204ecfa15b903a3f",
+            "passageId": "p-a6a3363f70ac64f5cd87eb51",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 1 januari 2027."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-negative-prices-amendment-2026-09-11",
+            "sourceSha256": "d138d41d37382c74da9674a7e66d67a50f557501c066e88e204ecfa15b903a3f",
+            "passageId": "p-af08705a3e8baaa83f72ac03",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2° tussen het tweede en het derde lid worden drie leden ingevoegd, die luiden als volgt:"
+          }
+        ],
+        "actor": {
+          "text": "The network operator for standard files (solar); VEKA for expertise files.",
+          "evidenceIds": [
+            "e1",
+            "e3",
+            "e5",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "May apply a conservative estimate of the production in negative-price periods: total production of the month, times the number of hours with negative day-ahead prices during at least a quarter of an hour divided by the total number of hours of the month, times factor f.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Ground 1: the production in those periods cannot be calculated unambiguously from the readings taken by the network operator.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Ground 2 (VEKA): the network or transmission operator that supplies the data under art. 6.1.9 is not impartial towards the certificate holder, or the certificate holder supplies the data directly to VEKA under art. 6.1.9.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Projects covered: from 1 January 2027 all new and ongoing projects, whatever their start date (art. 3 of the Flemish government decree of 11 September 2026).",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Not for installations excluded by the seventh paragraph: below 400 kW, or below 200 kW if commissioned from 1 January 2026.",
+            "evidenceIds": [
+              "e4"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Calculated per month. Applies from 1 January 2027; the version to 31 December 2026 has no such estimate, because the decree of 11 September 2026 inserted the third to fifth paragraphs.",
+            "evidenceIds": [
+              "e2",
+              "e10",
+              "e9"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Factor f: 4 for standard files; 1 for expertise files based on wind energy; 0.5 for expertise files based on biogas, biomass or hydropower.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The start on 1 January 2027 is confirmed by art. 4 of the decree of 11 September 2026. The version to 31 December 2026 is lk-62477b7a-ac87-437d-ba62-9c869c834b7e.",
+          "Future law on the date of this record (25 December 2026). It is a power ('kan'), not an automatic consequence. No factor is given for other technologies.",
+          "Practical point: a certificate holder with readings per quarter of an hour taken by the network operator avoids ground 1; what metering suffices is not defined in the text read.",
+          "The decree of 11 September 2026 has no express rule on production months before 2027 that are settled after 31 December 2026; how they are treated is UNKNOWN.",
+          "Concerns the owner of a production installation (for a construction company: its own installation on a yard, depot or building), not a contractor as installer.",
+          "Research record only: no executable rule, eligibility decision or government submission."
+        ],
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-2d59dacc-316d-43b8-8aa5-df50206d408b",
+            "evidenceIds": [
+              "e1",
+              "e7"
+            ],
+            "note": "The estimate determines the production that the award rule of the first and sixth paragraphs removes."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2027-01-01",
+            "evidenceIds": [
+              "e1",
+              "e8",
+              "e9"
+            ],
+            "note": "Art. 4 of the decree of 11 September 2026 sets entry into force on 1 January 2027 and art. 3 applies the article from that date to all new and ongoing projects."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version from 1 January 2027 shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3649200b-a22c-45b5-b8e6-d832b8d51c21",
+        "kind": "deadline",
+        "title": "VLAREM II art. 5.4.3.2.5 (coating of vehicles outside the factory, for repair, protection or decoration): art. 5.4.3.2.3, § 4 (dust emission report for spraying) has applied to this activity since 1 January 2010; the start date has passed and the rule still applies",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-3649200ba22cc5b5e8e6d832",
+            "versionId": "",
+            "versionStart": "2009-09-07",
+            "versionEnd": "",
+            "quote": "Voor de activiteit « aanbrengen van een coating op voertuigen of een deel daarvan als onderdeel van de reparatie, de bescherming of de decoratie van voertuigen buiten de fabriek » geldt artikel 5.4.3.2.3, § 4, pas vanaf 1 januari 2010."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-4c13b371ebebfbed3a0a77cd",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "§ 4. In afwijking van de algemene bepalingen inzake meetstrategie zijn periodieke meetverplichtingen voor het spuiten niet vereist als de exploitant een verslag ter beschikking van de toezichthouder houdt, waarin aangetoond wordt dat aan de emissiegrenswaarde van 10 mg/Nm3 voor het spuiten, vermeld in paragraaf 3, voldaan is."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03-codex",
+            "sourceSha256": "425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77",
+            "passageId": "p-c9d314b0245f46dd32ca2225",
+            "versionId": "",
+            "versionStart": "2019-10-01",
+            "versionEnd": "",
+            "quote": "wordt de zin \"Voor elke spuitcabine houdt de exploitant een verslag ter beschikking van de toezichthoudende overheid"
+          }
+        ],
+        "actor": {
+          "text": "Party performing vehicle refinishing outside the factory",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Art. 5.4.3.2.3, § 4 applies to this activity only from 1 January 2010. That date has passed, so § 4 applies today.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Content of § 4 in the version from 1 October 2019: no periodic measuring duty for spraying if the operator keeps a report for the supervisor showing that the emission limit of 10 mg/Nm³ for spraying is met. Before that change, § 4 required a report for each spray booth.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "1 January 2010 (start date, passed). Art. 5.4.3.2.5 has no end date.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule.",
+          "The date is a past start date, not a new deadline, and it does not end the rule. Only the first sentence of § 4 is quoted; the rest of § 4 (who draws up the report and what it contains) is not stated here. The complete wording that applied in 2010 is not archived."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2010-01-01",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Date named in VLAREM II art. 5.4.3.2.5 itself. The article is archived in its version from 7 September 2009. The present wording of art. 5.4.3.2.3, § 4 is from 1 October 2019."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex text shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-7016b71a-2f4a-42a2-af92-000000000034": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-7016b71a-2f4a-42a2-af92-000000000034",
+        "kind": "prohibition",
+        "title": "Historical, repealed wording of VLAREM II art. 6.2.1.2 § 1 (undated version; section 6.2.1 repealed by art. 197 of the Flemish government decree of 23 December 2011, from 31 March 2012 according to Codex): no domestic wastewater into the rainwater part of a separate sewer and no rainwater into its wastewater part; not a current rule, and no direct current counterpart for non-classified discharges was found in the archived VLAREM II",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-379daac53469eedce8a058f7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 1. Het is ver­boden huishoudelijk af­val­water te lozen in het gedeelte van een geschei­den rio­lering be­stemd voor de afvoer van hemel­wa­ter. De lozing van hemel­water is verboden in het gedeelte van een gescheiden riolering be­stemd voor de afvoer van afval­water."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-b91530af477835aa355d543a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Afdeling 6.2.1. [... (opgeh. BVR 23 december 2011, art. 197, I: 31 maart 2012)]"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-f4a738f4a0c32c6646e41b2e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "6.2.1.2.\n6.2.1.2. (... - ...)\n6.2.1.2. (... - ...)"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-6d4d08decd7e29b9eed66276",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "ART. 6.2.1.2. (vanaf )\n..."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-environment-technical-update-decree-2011-12-23",
+            "sourceSha256": "e7f68d998da0765a5378f6fffc2c0d73552966a639e4441e124a9d70cd1afcbc",
+            "passageId": "p-44b50ab7535ae4b0a658377d",
+            "versionId": "",
+            "versionStart": "2012-03-31",
+            "versionEnd": "",
+            "quote": "In hetzelfde besluit wordt afdeling 6.2.1, die bestaat uit artikel 6.2.1.1 tot en met artikel 6.2.1.4, gewijzigd bij de besluiten van de Vlaamse Regering van 19 januari 1999, 9 mei 2008 en 19 september 2008, opgeheven."
+          },
+          {
+            "id": "e6",
+            "sourceId": "special-act-institutional-reform-1980-08-08",
+            "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc",
+            "passageId": "p-1fa46494327cc1183e91413e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De besluiten worden verbindend vanaf de tiende dag na die van hun bekendmaking, tenzij zij een andere termijn bepalen."
+          }
+        ],
+        "actor": {
+          "text": "Discharger using a separate sewer, under the historical wording only.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Under the historical wording only: do not discharge domestic wastewater into the rainwater part of a separate sewer, nor rainwater into its wastewater part.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Historical: the archived Codex consolidation (versions in force on 6 December 2026) heads section 6.2.1 as repealed by BVR 23 December 2011, art. 197, from 31 March 2012, and lists two undated versions of art. 6.2.1.2; the other version reads only '...'. The quoted wording has no start or end date in the archive and is not shown to apply today.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Repealed: art. 197 of the Flemish government decree of 23 December 2011 repeals section 6.2.1 of VLAREM II, consisting of arts. 6.2.1.1 to 6.2.1.4 (art. 6.2.1.2 included); Codex dates that article, and the decree's general commencement, from 31 March 2012.",
+            "evidenceIds": [
+              "e5"
+            ]
+          },
+          {
+            "text": "Commencement of the repeal: under art. 84, 2° of the Special Act of 8 August 1980 on institutional reform, decrees of the community and regional governments become binding from the tenth day after the day of their publication unless they set another term. The decree of 23 December 2011 was published on 21 March 2012 and sets another date only for its arts. 19 and 22 to 25, so art. 197 took effect on 31 March 2012, the date Codex gives.",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Corrected on 10 December 2026 (P1-079 follow-up, as for lk-7016b71a-2f4a-42a2-af92-000000000036): the earlier title and limitations presented this wording as a rule with only a general caveat. Both archived versions of art. 6.2.1.2 are undated (passages p-379daac53469eedce8a058f7 and p-6d4d08decd7e29b9eed66276); the section heading in the table of contents (p-b91530af477835aa355d543a) records the repeal of section 6.2.1 by BVR 23 December 2011, art. 197, from 31 March 2012. Codex Vlaanderen open data, read on 10 December 2026, links the '...' version (article version 1187324) to that article 197 as 'Opgeheven bij' from 31 March 2012 and gives the quoted version (1017128) no dates and no relation. Round 3 (10 December 2026): the repealing decree is now archived (flemish-environment-technical-update-decree-2011-12-23, Codex document 1021368, Codex text; Gazette 21 March 2012, numac 2012035294). Its art. 197 (passage p-44b50ab7535ae4b0a658377d), in chapter 3 on amendments of title II of VLAREM, repeals section 6.2.1, consisting of arts. 6.2.1.1 to 6.2.1.4 as amended by the decrees of 19 January 1999, 9 May 2008 and 19 September 2008, so the repeal now rests on the instrument and not only on Codex's annotation. Commencement: the decree has no general commencement article; arts. 218 and 219 (passages p-cf3da914e45c5c1fcfdc19b4 and p-cda405dd6afe0c830bedecd5) set other dates only for arts. 19 and 22 to 25, so art. 197 takes effect under the general rule for publication. Codex dates art. 197 from 31 March 2012, the tenth day after publication on 21 March 2012; that general rule is art. 84, 2° of the Special Act of 8 August 1980 on institutional reform (special-act-institutional-reform-1980-08-08, passage p-1fa46494327cc1183e91413e, quoted as e6): decrees of the community and regional governments become binding from the tenth day after the day of their publication unless they set another term. The archived text of that act is Justel's current consolidation and carries no version dates in the archive; its notes on art. 84 show an amendment of 2024 to 1° (German translation) and none to 2°. The Gazette original of the 2011 decree was not compared. The start date of the quoted wording, and which of the amending decrees named in art. 197 gave it its last form, remain unknown. The version date of e5, the repealing art. 197 (from 31 March 2012), is that of the repeal, not of the quoted historical wording, which is undated and is not in force.",
+          "Current counterpart: none found. A search of the archived VLAREM II on 10 December 2026 found no current article that repeats this two-way prohibition for non-classified discharges; art. 6.2.2.1.2 § 2 (version from 8 April 2025, passage p-9fd6eb51f9a03d2f66c0ed78) reads only '...', so its content is unknown. The search does not prove that no such rule exists elsewhere.",
+          "Related current rules, narrower or different: art. 6.2.2.1.2 § 3 requires complete separation of wastewater and rainwater from roofs and paved surfaces when a separate sewer is laid or relaid (lk-834e357f-bfd2-480b-9494-36b9d7eb7d9c); art. 6.2.2.1.2 § 1 bars domestic wastewater from surface water or a rainwater drain where the public road has a public sewer, outside the individually optimised outlying area; for classified installations, art. 4.2.1.3 § 1 bars industrial wastewater from rainwater drains and the rainwater part of a separate sewer unless expressly permitted (lk-10a9832a-5e8e-4a71-9496-e9da61b37b3a) and § 4 requires separation (lk-bd62db85-b202-47f2-be85-d3ba2b67c161); the Rainwater Regulation 2023, art. 6, keeps rainwater separate from waste water at all times (lk-18dc1643-adc0-430d-93fb-4587b50b8433). None of these states the reverse ban on rainwater in the wastewater part in these words.",
+          "For Flie: do not show this wording as a rule for a site; any current separation duty comes from the propositions above, which are themselves unvalidated research.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-p1-076-080-round-3.md"
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "UNKNOWN",
+            "note": "The archived wording has no version date."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2012-03-31",
+            "evidenceIds": [
+              "e2",
+              "e5",
+              "e6"
+            ],
+            "note": "Exclusive end at the latest: art. 197 of the Flemish government decree of 23 December 2011 repealed section 6.2.1, with art. 6.2.1.2, from 31 March 2012. The quoted wording is undated, so an amendment may have replaced it earlier."
+          },
+          "repeal": {
+            "status": "KNOWN",
+            "value": "2012-03-31",
+            "evidenceIds": [
+              "e2",
+              "e5"
+            ],
+            "note": "Art. 197 of the Flemish government decree of 23 December 2011; the Codex note at the section heading gives the same day."
+          },
+          "verifiedOn": "2026-12-25"
+        },
+        "lifecycle": {
+          "state": "HISTORICAL",
+          "reason": "Section 6.2.1 of VLAREM II, with the quoted art. 6.2.1.2, was repealed from 31 March 2012 by art. 197 of the Flemish government decree of 23 December 2011."
+        }
+      }
+    }
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "createdAt": "2026-12-25T16:59:51Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
