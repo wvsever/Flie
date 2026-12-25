@@ -1,0 +1,442 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ac7ccd1be9ef8e28ef6c825",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "startedAt": "2026-12-25T08:52:11Z",
+  "completedAt": "2026-12-25T09:04:40Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "sourceSha256": "8e0adf639b7b62517d4757a601331dde96a92f82017aa8093719e3107a51e98c"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    }
+  ],
+  "assigned": [
+    "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+    "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+    "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+    "lk-fa70c132-f965-450c-bece-cb8492f22bad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+      "inputSha256": "40c1024e4eb505ceeec50296aa112427f928561643afca08a57fff187c8cf8b4",
+      "outputSha256": "fbd36a9c0aa70e9f73793dea823615530d66464bc092d13302e4543097f9e507",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two rules that can be amended separately. Art. 5 sets the day-pass fee, EUR 45 per issued day pass (chapter 5 of the LEZ regulation). Art. 6 sets the late-registration fee, EUR 75 per registration, which is triggered by late registration under arts. 3.4, para. 2 and 6.3, para. 2 of the LEZ regulation. The two have different triggers and different cross-references.",
+          "proposedCorrection": "Split into a day-pass fee record (art. 5 with art. 1 VAT and period) and a late-registration fee record (art. 6 with art. 1 VAT and period).",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Art. 5 sets the fee for the LEZ day pass of chapter 5 of the LEZ regulation ('45 euro per afgeleverde LEZ-dagpas'); art. 6 sets the fee for the late registration of arts. 3.4, § 2 and 6.3, § 2 of the LEZ regulation ('75 euro per registratie'). Split into lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5) and lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6), each with the art. 1 validity period (1 January 2026 to 31 December 2027) and VAT exclusion; original marked SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-8cc0195d918f2709bf13580e",
+            "p-08548d3c7884c36666f3d063",
+            "p-48b447cdbbf192925474d73d"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 9 makes the plate holder, the driver and, where relevant, the applicant jointly and severally liable for the fees. The record names only the applicant.",
+          "proposedCorrection": "Name the art. 9 debtors, or link the record on fee liability (lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 9 makes the fees owed by the holder of the number plate, the driver of the vehicle or, where applicable, the applicant for access, jointly and severally ('Zij zijn hoofdelijk gehouden'). Both successors lk-0d7638cf-46a8-4963-8bd3-efc28064f58a and lk-b43240ac-5d39-4fab-9abe-19606bedc483 name these debtors in the actor with an art. 9 quotation (e4).",
+          "resolutionEvidence": ["p-352af652db8dc45425ac221d"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two separately amendable fees with different triggers: the day-pass fee of art. 5 (EUR 45 per issued day pass, LEZ-reglement chapter 5) and the late-registration fee of art. 6 (EUR 75 per registration under LEZ-reglement arts. 3.4 §2 and 6.3 §2, payable to lift an administrative fine after late registration). They apply to different situations and actors and would change independently.",
+          "proposedCorrection": "Split into one record for art. 5 (EUR 45 per issued LEZ day pass, excl. VAT, 2026-2027) and one for art. 6 (EUR 75 per late registration under LEZ-reglement arts. 3.4 §2 / 6.3 §2, excl. VAT, 2026-2027), each keeping the art. 1 VAT and validity evidence.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same split as for the first reviewer's f1: lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5 day-pass fee) and lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6 late-registration fee), each keeping the art. 1 VAT and validity evidence.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-8cc0195d918f2709bf13580e",
+            "p-08548d3c7884c36666f3d063",
+            "p-48b447cdbbf192925474d73d"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 9 makes the plate holder, the driver and, where applicable, the applicant jointly and severally liable for the fees; the record names only the applicant.",
+          "proposedCorrection": "State in each successor that the fee is owed jointly and severally by the plate holder, the driver and, where applicable, the applicant (art. 9).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as for the first reviewer's f2: each successor states that the fee is owed jointly and severally by the plate holder, the driver and, where applicable, the applicant (art. 9).",
+          "resolutionEvidence": ["p-352af652db8dc45425ac221d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cc0195d918f2709bf13580e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08548d3c7884c36666f3d063",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1f313d8137a2155ef34b6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afd5fcfe543068f7a61d82b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+        "lk-b43240ac-5d39-4fab-9abe-19606bedc483"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Antwerp LEZ regulation (antwerp-lez-regulation-2023-12-18): arts. 3.2, 3.4, 5.1-5.4, 6.2 and 6.3 read in the archived copy for context only; whether that copy is the version in force in 2026-2027 was not verified."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into lk-0d7638cf-46a8-4963-8bd3-efc28064f58a (art. 5 day-pass fee) and lk-b43240ac-5d39-4fab-9abe-19606bedc483 (art. 6 late-registration fee); original marked SPLIT, its formal review set to null because it no longer binds the new digest (it stays in git history)."
+    },
+    {
+      "propositionId": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+      "inputSha256": "aab0fe2069acb42a5ffec8165de88c18e3ae35f7ff0953496dc8171748314e78",
+      "outputSha256": "3426fec3d45be6a5a0ece0c6c1b8bff5450d909030c3bce655bac67107a320d5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 87 of the government decree of 2 September 2022 (flemish-heritage-local-policy-amendment-2022-09-02) provides that if the archaeology note or note was notified for acknowledgement before 1 January 2023, the premium application is handled under the rules in force before that date. The record states the 2023 version of art. 11.10.3 as the eligibility conditions without this transitional rule. Deferred intrusive preliminary research on pre-2023 notes can still be carried out years later, so the rule matters.",
+          "proposedCorrection": "Add a condition that the 2023 wording applies only where the archaeology note or note was notified on or after 1 January 2023 (art. 87). Mark the pre-2023 rules as UNKNOWN or unarchived.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 87 of the government decree of 2 September 2022 reads: 'Als de archeologienota of de nota vóór 1 januari 2023 werd gemeld voor aktename, wordt de aanvraag voor een premie voor archeologisch vooronderzoek met ingreep in de bodem ... behandeld conform de regels die golden voorafgaand aan die datum.' Quoted as e5 and added as a condition: the version of art. 11.10.3 from 1 January 2023 applies where the note was notified on or after that date; the earlier rules are not archived and are stated as UNKNOWN.",
+          "resolutionEvidence": ["e5", "p-ce46be4facd1c609f4b68412"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f2] Art. 11.10.1 excludes this premium for projects commissioned by public bodies, utilities or network operators, real-estate-sector clients and Breyne-type sale-of-dwelling projects. This matters for construction clients, and the record does not link it. The exclusion is stated in lk-8a636701-8aee-4a95-962b-656af14e6cf8.",
+          "proposedCorrection": "Reference the art. 11.10.1 exclusions record.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 11.10.1 (version 1456023, from 1 January 2023) grants no premium in four cases. Its opening sentence is quoted as e6, the four cases are summarised as an exception, and a DEPENDS_ON edge points to lk-8a636701-8aee-4a95-962b-656af14e6cf8, which states them in full.",
+          "resolutionEvidence": ["e6", "p-50ec3d7bdd948fc56bdb34e4"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 11.10.1 (version 1456023, from 1 January 2023) excludes the premium for art. 5.4.1 projects commissioned by listed public bodies, utilities or network operators, clients belonging to the real estate sector, and sales of houses or apartments to be built under contracts requiring payments before completion. The record presents the art. 11.10.3 eligibility without these exclusions, which directly concern construction and property-development clients. The exclusion is stated separately in lk-8a636701-8aee-4a95-962b-656af14e6cf8 but this record neither states nor links it.",
+          "proposedCorrection": "Add an exception (with EXCEPTION_TO/DEPENDS_ON link to lk-8a636701-8aee-4a95-962b-656af14e6cf8) stating that no premium is granted in the four cases of art. 11.10.1.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as for the first reviewer's f2, at this reviewer's MAJOR severity: the four art. 11.10.1 exclusions are added as an exception with the art. 11.10.1 opening sentence (e6) and a DEPENDS_ON edge to lk-8a636701-8aee-4a95-962b-656af14e6cf8. EXCEPTION_TO belongs on the exception record, which is outside this package, so it was not added.",
+          "resolutionEvidence": ["e6", "p-50ec3d7bdd948fc56bdb34e4"]
+        },
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 87 of the Flemish Government decree of 2 September 2022 provides that if the archaeology note or note was reported for formal notice before 1 January 2023, the application for this premium is handled under the rules that applied before that date. The record states only the 2023 version of art. 11.10.3 without this transitional rule.",
+          "proposedCorrection": "Add a condition or limitation: the art. 11.10.3 version from 1 January 2023 applies where the archaeology note or note was reported for formal notice on or after 1 January 2023; earlier notes follow the previous rules (art. 87, decree of 2 September 2022), which are not stated here.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as for the first reviewer's f1: the art. 87 transitional rule is quoted as e5 and added as a condition, with the pre-2023 rules marked UNKNOWN.",
+          "resolutionEvidence": ["e5", "p-ce46be4facd1c609f4b68412"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-021d499dd05e11edb897b204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce46be4facd1c609f4b68412",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-297194025d36ab07855d1f0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8a636701-8aee-4a95-962b-656af14e6cf8": "1ff6ab051b6eee200e91f31e5dfb9bd535c40f7993d991211cae54c36b4ee02a"
+      },
+      "unreadSources": [
+        "The wording of art. 11.10.3 (and of art. 11.10.1) before 1 January 2023, which applies under art. 87 to notes notified before that date: not archived."
+      ],
+      "notes": "Art. 87 transitional rule added as a condition and the art. 11.10.1 exclusions as an exception with a DEPENDS_ON edge."
+    },
+    {
+      "propositionId": "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+      "inputSha256": "10d7cbe392e58d64ee0908bc900a7a3f2290242d715254d3d7e3acfe9ed30415",
+      "outputSha256": "867990492caf7aaf3577333d12a85fd54de61de9a8a4ce9c0f53e3b2651eb44e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two rules of art. 11.11.8 that can be amended separately. The first is the incomplete-application procedure in the first paragraph: the agency may ask within 30 days for missing items and set a term, failure to supply them is a deemed refusal, and the agency informs the applicant in writing. The second is the 90-day decision term in the second paragraph, which runs from the day after receipt of the complete application. They have different triggers and different actors.",
+          "proposedCorrection": "Split into one record for the incomplete-application request with deemed refusal (para. 1) and one for the 90-day decision term with written notice (para. 2).",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both reviewers agree and the text supports them. Art. 11.11.8 holds the completeness request with deemed refusal (agency may ask within 30 days from the day after filing; 'wordt de aanvraag geacht te zijn geweigerd') and, separately, the 90-day decision term from the day after receipt of the complete application. Split into lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 (completeness request and deemed refusal) and lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 (decision term, written notice and the approval steps of the last sentence); original marked SPLIT.",
+          "resolutionEvidence": ["e1", "e2", "p-e0b4caf58b19318f49cd0a8f"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 11.11.8 states two separately amendable rules with different actors and triggers: (1) the agency may, within 30 days from the day after filing, ask in writing for missing data or documents and set a term, and the application is deemed refused if they are not added in time (first paragraph); (2) the agency decides within 90 days from the day after the complete application is received and informs the applicant in writing (second paragraph). The record joins both.",
+          "proposedCorrection": "Split into one record for the completeness request and deemed refusal (art. 11.11.8, first paragraph) and one for the 90-day decision term (second paragraph), each with the actor of that rule (agency; applicant for the completion duty).",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same split as for the first reviewer's f1: lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 names the agency and the applicant (completion within the set term), lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 names the agency that decides.",
+          "resolutionEvidence": ["e1", "e2", "p-e0b4caf58b19318f49cd0a8f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ff5b0d8b5b23158c49edce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c0791efe746f563b79f3956",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5d00cf930189d65e9caa435",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+        "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074"
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-25: split into lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 (art. 11.11.8, first paragraph) and lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 (decision term, with the approval steps of the last sentence); original marked SPLIT."
+    },
+    {
+      "propositionId": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+      "inputSha256": "999a7545e1c3c1a2fd1f4d13fe4adc8192c3b43d14b831707d69a4807af4e7ee",
+      "outputSha256": "b11c3ae899ad4f01b33cbfbbc46f39fc9dd61fdf8987641b47436bb0b6318369",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 6.2.3 is in subsection 2 (generic authorisation duties). Under art. 6.2.1, subsections 2 to 7 do not apply to protected goods whose protection decree contains its own list of acts needing authorisation. Under art. 6.2.2, no authorisation is needed for acts expressly exempted in a list attached to an approved management plan. Art. 6.1.3 also exempts urgent consolidation and safety measures and acts imposed in a warning or a summons. The record gives only a vague pointer (\"check the parent decree and management plan\"), so it overstates when the duty applies.",
+          "proposedCorrection": "Add as conditions or exceptions: (1) not applicable where the protection decree lists the acts needing authorisation (art. 6.2.1); (2) no authorisation for acts exempted in an approved management-plan list (art. 6.2.2); (3) the exemptions in art. 6.1.3.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The archived Codex table of contents places art. 6.2.3 in 'Onderafdeling 2 Generieke toelatingsplichten'; art. 6.2.1 says 'Onderafdeling 2 tot en met 7 van dit hoofdstuk zijn niet van toepassing op deze beschermde goederen' where the protection decision has its own list (added as a condition, e5). Art. 6.2.2, first sentence (management-plan list, e6), and art. 6.1.3 (emergency measures; acts imposed in a warning or formal notice, version from 6 February 2026, e7-e9) are added as exceptions. The vague 'check the parent decree and management plan' was removed.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-35603d55157c07652413cd83",
+            "p-49750c41df18e486690dea3e",
+            "p-fd3df827c718ed3bbcfbb248"
+          ]
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The authorisation is granted by the agency or, under heritage decree art. 6.4.4, para. 1, by the recognised heritage municipality. The record names neither.",
+          "proposedCorrection": "Name the agency or the recognised heritage municipality.",
+          "rootCause": "EXTRACTION",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 6.2.3 itself requires 'toelating van het agentschap of, zoals vermeld in artikel 6.4.4, § 1, eerste lid, van het Onroerenderfgoeddecreet van 12 juli 2013, van de erkende onroerenderfgoedgemeente'; quoted as e4 and named in the action.",
+          "resolutionEvidence": ["e4", "p-bbfab584d3e0c34ec645c751"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.2.1 provides that subdivisions 2 to 7 of section 2 (which include art. 6.2.3) do not apply to protected goods whose provisional or definitive protection decision contains its own list of acts requiring authorisation. The record states the art. 6.2.3 duty for all protected monuments, cultural-historical landscapes and archaeological sites without this scope exclusion.",
+          "proposedCorrection": "Add a condition: the protection decision of the good does not contain its own list of acts requiring authorisation (art. 6.2.1); if it does, that list applies instead.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as for the first reviewer's f1: the art. 6.2.1 scope rule is a condition (e5).",
+          "resolutionEvidence": ["e5", "p-35603d55157c07652413cd83"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-b f2] The general exemptions from the authorisation duty are missing: no authorisation for acts explicitly exempted in the list attached to an approved management plan (art. 6.2.2, first paragraph), for regular maintenance (art. 6.1.4), for immediate consolidation and safety measures in an emergency, and for acts imposed in a warning or order under the Flemish Enforcement Framework Decree subject to listed conditions (art. 6.1.3, version from 6 February 2026). The record only says to check the management plan. The authorising body (agency or recognised heritage municipality) is also left implicit.",
+          "proposedCorrection": "Add exceptions for arts. 6.2.2 (first paragraph), 6.1.4 and 6.1.3 (emergency measures; acts imposed by a warning or order, with their conditions), and name the agency or the recognised heritage municipality (art. 6.4.4 §1 of the Heritage Decree) as the authorising body.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Exceptions added for art. 6.2.2, first sentence (e6), art. 6.1.3 emergency measures and acts imposed in a warning or formal notice with their conditions (e7-e9), and art. 6.1.4 regular maintenance with the art. 2, 24° definition (e10, e11; definition held in lk-381c19f8-e092-4d90-8f78-8058529949c4). The authorising body (agency or recognised heritage municipality, art. 6.2.3 with decree art. 6.4.4, § 1) is named in the action (e4).",
+          "resolutionEvidence": [
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-49750c41df18e486690dea3e",
+            "p-fd3df827c718ed3bbcfbb248",
+            "p-108654efafecca40f6170072",
+            "p-41a1f0bd522afebc50b1dc80"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbfab584d3e0c34ec645c751",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35603d55157c07652413cd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49750c41df18e486690dea3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd3df827c718ed3bbcfbb248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7723abab06467df0af05d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-108654efafecca40f6170072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Protection decisions and approved management plans of individual protected goods: not archived.",
+        "Heritage Decree art. 6.4.4 (integrated procedure where another permit is required): not re-read for this correction."
+      ],
+      "notes": "Art. 6.2.1 scope rule added as a condition; arts. 6.2.2, 6.1.3 and 6.1.4 exemptions added; the authorising body named."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10075 propositions, worktree at main b52a12575c4c with the corrections and 4 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10075 records, 4412 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-beeb535e-b3c0-4d2a-81b3-f30e54f61881 and validate.history fr-dd7a6e10-077e-4778-90d3-58f93a46ccef",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 8 records at main b52a12575c4c, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-1ac7ccd1be9ef8e28ef6c825, fence 2793 (scope improvement:lp-e5c269652853e73804760f7b), routed by improvement.plan fr-d00e8e8f-8284-47df-952f-3a0b0a3c09b6. Findings handled: the two blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31 split into lk-0d7638cf-46a8-4963-8bd3-efc28064f58a and lk-b43240ac-5d39-4fab-9abe-19606bedc483; lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec split into lk-472c2d62-7207-4e5c-ad77-4c55ff919c13 and lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074 (review null, no secondOpinions); two records corrected. No typed edge in the corpus points to lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31 or lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec. Possible twins not edited (outside the package): lk-37df5a05-969a-4bbd-a102-567a13a80d21 (art. 11.10.6, same premium) does not mention the art. 87 transitional rule or the art. 11.10.1 exclusions."
+}

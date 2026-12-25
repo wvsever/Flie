@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7487245f33922730922663be",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "startedAt": "2026-12-25T05:12:33Z",
+  "completedAt": "2026-12-25T05:19:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": ["lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f"],
+  "items": [
+    {
+      "propositionId": "lk-e8fb37cd-8e9a-4021-97b0-ea2dc891754f",
+      "inputSha256": "abad4fe06ab6d67027c9e829962502c75aea8f58be5de44f8c16c4ff2c233756",
+      "outputSha256": "1e332b96d83ab7fe4c5404bf3675adddd9e4c8064b5cdd3108307901ac175a21",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] The action states, from Energiebesluit art. 9.3.3, that where there are several owners, building-right holders or long leaseholders the obligation rests on each of them, but only for the non-residential obligations of art. 9.3.1, and the limitation says this stays UNKNOWN and that a residential rule 'was not checked'. The archived Energiebesluit art. 9.3.6 (version 1454301 from 1 September 2022, same text in the Codex version valid on 7 January 2027) says the same for the residential obligations of art. 9.3.4: 'Als er verschillende eigenaars, opstalhouders of erfpachters zijn, rust de voormelde verplichting op elk van hen.' A reader of this record would wrongly conclude that the multiple-holder rule is limited to non-residential buildings or unresolved for homes.",
+          "proposedCorrection": "Either remove the implementing rule from the action (see f2) or state both: Energiebesluit art. 9.3.3 (non-residential, art. 9.3.1) and art. 9.3.6 (residential, art. 9.3.4) each place the obligation on each of several owners, building-right holders or long leaseholders; cite p-59037c7db77b41b2e0fd59ba and drop 'a corresponding residential rule was not checked'. Keep the decree-level UNKNOWN only for what the decree itself says.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "Accepted. Energiebesluit art. 9.3.6 (version 1454301 from 1 September 2022; same text in flemish-energy-decree-2010-codex-2027-01-07) reads 'De verplichtingen, vermeld in artikel 9.3.4, worden opgelegd aan respectievelijk de eigenaar, de opstalhouder of de erfpachter. Als er verschillende eigenaars, opstalhouders of erfpachters zijn, rust de voormelde verplichting op elk van hen.' The action no longer states the implementing rule (see f2); limitation 2 now states both art. 9.3.3 (non-residential, art. 9.3.1) and art. 9.3.6 (residential, art. 9.3.4), names the records holding them (lk-0e7f7f50; lk-388e2baf, lk-523a2ad6, lk-f84eb84a) and no longer says a residential rule was not checked. The decree-level UNKNOWN is kept only for what Energiedecreet art. 11.2/2.1, § 1, second paragraph, itself says.",
+          "resolutionEvidence": [
+            "p-59037c7db77b41b2e0fd59ba",
+            "p-d16733db86b5d91cd6bb3562",
+            "p-1efe61c28f2d8c5a7b11cbe0",
+            "e1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The record states the decree's allocation rule (art. 11.2/2.1, § 1, second paragraph, first sentence) but its action also carries an implementing rule of another instrument (Energiebesluit art. 9.3.3), which is independently amendable and already held in ACTIVE lk-0e7f7f50.",
+          "proposedCorrection": "Keep the action to the decree sentence and move the Energiebesluit arts. 9.3.3 and 9.3.6 multiple-holder rule to a limitation pointing to the records that hold it.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "Accepted. The action now holds only the decree sentence of art. 11.2/2.1, § 1, second paragraph (e1) and the first-paragraph obligation it refers to (e2, and new e4 for the second sentence of the first paragraph on separate minimum requirements, measures and renovation works); the Energiebesluit art. 9.3.3 quotation e3 was removed and the arts. 9.3.3 and 9.3.6 multiple-holder rule moved to limitation 2 with pointers to the ACTIVE records that hold it.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "p-d16733db86b5d91cd6bb3562",
+            "p-59037c7db77b41b2e0fd59ba"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-b f1] The limitation says a residential rule corresponding to Energiebesluit art. 9.3.3 was not checked. The archived Energiebesluit (flemish-energy-decree-2010, art. 9.3.6, version 1454301 from 1 September 2022, unchanged in the consolidation valid on 7 January 2027) states the same allocation for the residential obligations of art. 9.3.4, including that with several owners, building-right holders or long leaseholders the obligation rests on each of them. The decree-level claim is correct; the limitation is only incomplete.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'a corresponding residential rule was not checked' with a statement that Energiebesluit art. 9.3.6 (version 1454301 from 1 September 2022) contains the corresponding rule for the residential obligations of art. 9.3.4, and extend the action text accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted in substance; the 'not checked' wording was replaced by a statement of art. 9.3.6 (version 1454301 from 1 September 2022) in limitation 2. The proposed extension of the action text was not followed, because rev-a f2 (atomicity) is supported: art. 9.3.6 is a separate implementing rule of the Energiebesluit already held in lk-388e2baf, lk-523a2ad6 and lk-f84eb84a.",
+          "resolutionEvidence": ["p-59037c7db77b41b2e0fd59ba", "p-1efe61c28f2d8c5a7b11cbe0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiedecreet art. 11.2/2.1, § 1, Codex version 1540861 from 1 September 2026 (only archived version), read in full; e1, e2 and new e4 quoted from it."
+        },
+        {
+          "passageId": "p-d16733db86b5d91cd6bb3562",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.3, version 1431031 from 1 January 2022, same text in the Codex text valid on 7 January 2027; held in lk-0e7f7f50, now only named in a limitation."
+        },
+        {
+          "passageId": "p-59037c7db77b41b2e0fd59ba",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 9.3.6, version 1454301 from 1 September 2022, same text in the Codex text valid on 7 January 2027; held in lk-388e2baf, lk-523a2ad6 and lk-f84eb84a."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bd27c8b2-1b96-46c3-abb4-65bbd8950c1d": "5b7f6c8c846cece78d5952a7d09aacb65fafbb1b1d2b91c7674dc43aa3a92f03"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree that gave Energiedecreet art. 11.2/2.1 its wording from 1 September 2026, and earlier Codex versions of the article: not archived; only Codex version 1540861 was read."
+      ],
+      "notes": "LR5 improvement 2026-12-25: action limited to the decree rule; Energiebesluit arts. 9.3.3 and 9.3.6 multiple-holder rule moved to a limitation naming the records that hold it; e3 removed, e4 added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10029 propositions, worktree at main 1ff93b67c13b with one correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10029 records, 4347 edges, 0 errors, 0 dependency cycles, 62 warnings, none on lk-e8fb37cd"
+    },
+    {
+      "command": "Factory validate.proposition fr-abbf2c15-89db-42ad-8e2b-5202d4d9e2dd and validate.history fr-de705c40-80b2-4673-bb2b-ee553fce6521",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 1ff93b67c13b; only DIFFERS_FROM_MAIN info and IMPROVEMENT_CHAIN_REQUIRED; expectedDigests matched; digest equals the local one"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-7487245f33922730922663be, fence 2719 (scope improvement:lp-ab4572b1d644fc190754e5a3), routed by improvement.plan fr-5f1550c6-394e-4ed8-bcde-f935fb42a6dd. Findings handled: the published final reviews claude-w25-rev-a and claude-w25-rev-b of lp-ab4572b1d644fc190754e5a3; no unpublished reviews. REMARKS records of the plan were left unchanged."
+}

@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-859aa6afd700453878fa497d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "startedAt": "2026-12-25T05:12:33Z",
+  "completedAt": "2026-12-25T05:22:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87",
+    "lk-980fbcef-94d1-415d-b74d-63853d1810e8",
+    "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10031 propositions (worktree at main 1ff93b67c13b with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10031 records, 4349 edges: 0 error(s), 62 warning(s), 0 dependency cycle(s), 61 unresolved dependenc(ies); register {'errors': 0, 'warnings': 1}; no warning names a changed or new record"
+    },
+    {
+      "command": "validate.proposition fr-6eb6bf95-dbf4-4982-8400-8da7a95a3bf1 and validate.history fr-8efaa21c-9592-4b86-8098-0aa429b1f3ae",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main 1ff93b67c13b (expectedDigests matched; only INFO DIFFERS_FROM_MAIN/NEW_RECORD); history requires an IMPROVEMENT chain from the three starting digests; 2 new successor records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87",
+      "inputSha256": "abd700afa3756daabdb3a633de7bde3acadcd9b21ff7f3f0cca177695726c0dd",
+      "outputSha256": "02137be509fea894b6001f1a2548ffda7ea528605bf0e279c88fb57fc1b32669",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.1.11/5 is in onderafdeling V ('Forfaitaire vergoeding bij langdurige stroomonderbreking') of the Energy Decree, and art. 4.1.11/2, first paragraph (version 1540833 from 21 March 2026, passage p-ef313a77c9eba4eba35507b0, heading 'Gemeenschappelijke bepalingen voor onderafdelingen III tot en met V, VII en VIII') provides: 'De bepalingen van onderafdeling III tot en met V, VII en VIII gelden behoudens andersluidende contractuele bepalingen.' The 30-day filing deadline on pain of inadmissibility therefore applies only unless contractual provisions provide otherwise; the record states it as unconditional and omits this derogation (and the second paragraph: the rules do not exclude other legal provisions).",
+          "proposedCorrection": "Add an exception quoting art. 4.1.11/2, first paragraph: the art. 4.1.11/5 rules apply save contrary contractual provisions (whether and how a connection contract or regulation derogates is UNKNOWN); add to limitations that art. 4.1.11/2, second paragraph, keeps other legal provisions applicable.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after checking the binding text. In flemish-energy-decree-2009 (Codex structure) art. 4.1.11/5 sits under 'Onderafdeling V. Forfaitaire vergoeding bij langdurige stroomonderbreking' and art. 4.1.11/2 under 'Onderafdeling II. Gemeenschappelijke bepalingen voor onderafdelingen III tot en met V, VII en VIII'; art. 4.1.11/2 (version 1540833 from 21 March 2026, no end date, no future version archived), first paragraph, reads 'De bepalingen van onderafdeling III tot en met V, VII en VIII gelden behoudens andersluidende contractuele bepalingen.' Added as an exception quoting that paragraph (new e5), with whether and how a contract derogates stated as UNKNOWN; the second paragraph (other legal provisions not excluded, cap per incident, no compensation beyond full reparation) is named in the limitations. Also quoted the archived implementing rule, Energiebesluit art. 3.1.43 (flemish-energy-decree-2010, version 1272988 from 20 August 2015, no end date), which the record had called unchecked: § 3 counts the 30 days as calendar days and requires the claim to state the date and start and end time of the interruption (new e6, e7). The 30-day rule of art. 4.1.11/5 § 3 itself is unchanged.",
+          "resolutionEvidence": ["p-ef313a77c9eba4eba35507b0", "p-04271d4e7d9cf05abec5eebd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e76a59148df89d5c3826137c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87e8275531ddfa07544884c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcac16dd30d64c7b461160b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa72138201df27a64d741adc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef313a77c9eba4eba35507b0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.1.11/2, first paragraph: contractual derogation (exception); second paragraph in limitations"
+        },
+        {
+          "passageId": "p-04271d4e7d9cf05abec5eebd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 3.1.43 § 3: calendar days and content of the claim"
+        },
+        {
+          "passageId": "p-e0ccf5fc26a13e66f221c542",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Energiebesluit art. 3.1.43 § 4: operator acknowledgement, incompleteness notice and completion period; named in limitations only"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Technical regulations (technische reglementen) defining emergency and force majeure: not archived/read",
+        "Belgian Official Gazette texts of the Energy Decree and the Energiebesluit: not read; the archived Codex copies were used"
+      ],
+      "notes": "Added the art. 4.1.11/2 contractual derogation as an exception and the Energiebesluit art. 3.1.43 § 3 implementing rule; the core 30-day filing rule is unchanged."
+    },
+    {
+      "propositionId": "lk-980fbcef-94d1-415d-b74d-63853d1810e8",
+      "inputSha256": "934278760298c53823c47e41021ecae8cda346d8a53f0ed3635cb2db622f7237",
+      "outputSha256": "41e2ad19e15b81367af7a9903d2a6251f9b355c01c02b9f702086768c33398b5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] Art. 4.1.11/5 is in onderafdeling V ('Forfaitaire vergoeding bij langdurige stroomonderbreking') of the Energy Decree, and art. 4.1.11/2, first paragraph (version 1540833 from 21 March 2026, passage p-ef313a77c9eba4eba35507b0, heading 'Gemeenschappelijke bepalingen voor onderafdelingen III tot en met V, VII en VIII') provides: 'De bepalingen van onderafdeling III tot en met V, VII en VIII gelden behoudens andersluidende contractuele bepalingen.' The 60-day payment duty of the distribution network operator therefore applies only unless contractual provisions provide otherwise; the record states it as unconditional and omits this derogation (and the second paragraph: the rules do not exclude other legal provisions).",
+          "proposedCorrection": "Add an exception quoting art. 4.1.11/2, first paragraph: the art. 4.1.11/5 rules apply save contrary contractual provisions (whether and how a connection contract or regulation derogates is UNKNOWN); add to limitations that art. 4.1.11/2, second paragraph, keeps other legal provisions applicable.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted after checking the binding text. In flemish-energy-decree-2009 (Codex structure) art. 4.1.11/5 sits under 'Onderafdeling V. Forfaitaire vergoeding bij langdurige stroomonderbreking' and art. 4.1.11/2 under 'Onderafdeling II. Gemeenschappelijke bepalingen voor onderafdelingen III tot en met V, VII en VIII'; art. 4.1.11/2 (version 1540833 from 21 March 2026, no end date, no future version archived), first paragraph, reads 'De bepalingen van onderafdeling III tot en met V, VII en VIII gelden behoudens andersluidende contractuele bepalingen.' Added as an exception quoting that paragraph (new e5), with whether and how a contract derogates stated as UNKNOWN; the second paragraph (other legal provisions not excluded, cap per incident, no compensation beyond full reparation) is named in the limitations. Also quoted the archived implementing rule, Energiebesluit art. 3.1.43 (flemish-energy-decree-2010, version 1272988 from 20 August 2015, no end date), which the record had called unchecked: § 4, third paragraph, says the operator pays within sixty calendar days following the filing of a complete claim, if the claim is admissible and well founded (new e6); whether that departs from the decree's wording was not assessed. The 60-day rule of art. 4.1.11/5 § 3 itself is unchanged.",
+          "resolutionEvidence": ["p-ef313a77c9eba4eba35507b0", "p-e0ccf5fc26a13e66f221c542"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e76a59148df89d5c3826137c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87e8275531ddfa07544884c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcac16dd30d64c7b461160b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa72138201df27a64d741adc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef313a77c9eba4eba35507b0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4.1.11/2, first paragraph: contractual derogation (exception); second paragraph in limitations"
+        },
+        {
+          "passageId": "p-e0ccf5fc26a13e66f221c542",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Energiebesluit art. 3.1.43 § 4, third paragraph: sixty calendar days from a complete claim"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Technical regulations (technische reglementen) defining emergency and force majeure: not archived/read",
+        "Belgian Official Gazette texts of the Energy Decree and the Energiebesluit: not read; the archived Codex copies were used"
+      ],
+      "notes": "Added the art. 4.1.11/2 contractual derogation as an exception and the Energiebesluit art. 3.1.43 § 4 payment rule as implementing context; the core 60-day payment rule is unchanged."
+    },
+    {
+      "propositionId": "lk-f1993458-f6e7-4a14-9f63-a95dbebde12d",
+      "inputSha256": "551932288cce6053be5e6301cc38e7a5a33bbdbd49a2f8f158be6c9441d2f85d",
+      "outputSha256": "da82f5e2c12f672056988dbded21bdafad02e8f3927359559895254dfb6cc8e9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-1ee215c6-95f9-4af0-a893-dd6b185612de",
+        "lk-0325382a-5fa8-40db-9502-4ecf529db6a4"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two rules of art. 13.4.4, § 2 with different actors and triggers: (a) the person concerned may send a reasoned request for remission, reduction or deferral by registered letter within fifteen days of posting of the § 1 notification, and the request suspends the decision (first and second paragraphs); (b) the designated officials must notify their decision within thirty days of posting of the request, may extend once by thirty days by reasoned registered letter, failing which the request is deemed granted (third and fourth paragraphs). The actor field names only the fine recipient although the 30-day decision duty and extension power belong to the officials.",
+          "proposedCorrection": "Split into (1) the fine recipient's request: reasoned, by registered letter to the designated officials, within 15 days from posting of the § 1 registered letter, for the listed fines only, with suspensive effect; and (2) the designated officials' decision within 30 days from posting of the request, one-time 30-day extension by reasoned registered letter, deemed grant if no decision is sent in time. Keep this record as SPLIT history.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted; both final reviews agree and the binding text supports it. Art. 13.4.4 § 2 (flemish-energy-decree-2009, version 1540874 from 21 March 2026, no end date, no future version archived) gives the fined person a reasoned registered request within fifteen days with suspensive effect (first and second paragraphs) and gives the designated officials a thirty-day decision period, one reasoned registered extension and a deemed grant (third and fourth paragraphs): different actors and triggers. Split into lk-1ee215c6-95f9-4af0-a893-dd6b185612de (request, with § 1 notification as condition) and lk-0325382a-5fa8-40db-9502-4ecf529db6a4 (decision); each successor quotes the original evidence and carries SPLIT_FROM; the original keeps its text and history with lifecycle SPLIT. No record has a typed edge to the original.",
+          "resolutionEvidence": ["p-5af851b30e6a433aad9e3ebd", "p-bb745408580e498276a93947"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 13.4.4 § 2 contains two independently amendable rules with different actors and triggers: the fine recipient's reasoned registered request within 15 days of posting of the § 1 notification (with suspensive effect), and the designated officials' duty to notify their decision within 30 days of posting of the request, once extendable by 30 days by reasoned registered letter, failing which the request is deemed granted. The record joins both, as the split records of art. 4.1.11/5 § 3 did.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Retain this record as SPLIT and create two successors: (1) fine recipient sends a reasoned request for remission, reduction or deferral by registered letter to the designated officials within 15 days from posting of the § 1 registered letter; the request suspends the contested decision (e1, e2); (2) the designated officials notify their decision within 30 days from posting of the request, extendable once by 30 days by a reasoned registered letter to the applicant; a decision not sent in time means the request is deemed granted (e3, e4).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; both final reviews agree and the binding text supports it. Art. 13.4.4 § 2 (flemish-energy-decree-2009, version 1540874 from 21 March 2026, no end date, no future version archived) gives the fined person a reasoned registered request within fifteen days with suspensive effect (first and second paragraphs) and gives the designated officials a thirty-day decision period, one reasoned registered extension and a deemed grant (third and fourth paragraphs): different actors and triggers. Split into lk-1ee215c6-95f9-4af0-a893-dd6b185612de (request, with § 1 notification as condition) and lk-0325382a-5fa8-40db-9502-4ecf529db6a4 (decision); each successor quotes the original evidence and carries SPLIT_FROM; the original keeps its text and history with lifecycle SPLIT. No record has a typed edge to the original.",
+          "resolutionEvidence": ["p-5af851b30e6a433aad9e3ebd", "p-bb745408580e498276a93947"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5af851b30e6a433aad9e3ebd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb745408580e498276a93947",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 1 notification by registered letter, condition of the request successor"
+        },
+        {
+          "passageId": "p-df1add3a1a9b777cbb0dce5d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 3 separate remedy, named in limitations"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Designation decisions for the officials competent for each listed fine: only Energiebesluit art. 11.2.4 (head of VEKA) found; others not archived",
+        "Belgian Official Gazette text of the Energy Decree: not read; the archived Codex copy was used"
+      ],
+      "notes": "Compound record split into two atomic successors; no unassigned record has a typed edge to the original."
+    }
+  ],
+  "notes": "lk-4ec46eb7 and lk-980fbcef (twin successors of lk-b4a25a39, same defect) corrected for the art. 4.1.11/2 contractual derogation; lk-f1993458 split into lk-1ee215c6 (request) and lk-0325382a (decision). No record has a typed edge to lk-f1993458."
+}

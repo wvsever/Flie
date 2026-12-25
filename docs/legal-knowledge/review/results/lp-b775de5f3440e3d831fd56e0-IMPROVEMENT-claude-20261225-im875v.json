@@ -1,0 +1,832 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b775de5f3440e3d831fd56e0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-im875v"
+  },
+  "baseCommit": "842c39d2db5ecdb7000e0c2e2a65e5a24ec8f7dc",
+  "startedAt": "2026-12-25T06:09:29Z",
+  "completedAt": "2026-12-25T06:09:29Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-environment-technical-amending-decree-2026-10-16",
+      "sourceSha256": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "special-act-institutional-reform-1980-08-08",
+      "sourceSha256": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-7016b71a-2f4a-42a2-af92-000000000112",
+    "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+    "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+    "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "4dfa343304272900d9886b050d4e6df763bd75971d00ea440218889827c34362",
+      "outputSha256": "bd878b5c4979d362ac5f7cdd50ac01c27422fb491be572026f8d0e7ac864f1d2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "The record gives category A or B without what the letter means. The legend of the same Annex I version defines it: A is an exploratory soil investigation at transfer, closure and bankruptcy and every twenty years; B is the same and every ten years. Arts. 61 (B) and 62 (A) put the periodic investigation on the operator at its own cost. Without this the legal consequence is missing.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "State the consequence from the legend and quote it, and point to arts. 61 and 62 for the periodic schedule.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The action states the exploratory soil investigation at transfer, closure and bankruptcy and the periodic investigation at the cost of the operator, quoted from the Annex I legend and arts. 61 and 62, with the time for the first investigation.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "explanation": "The record states no condition for the rubric to apply. VLAREBO art. 21, first paragraph, 1° uses the Annex I list only for risk installations whose operation began before 1 June 2015; for operation begun after 31 May 2015 point 2° uses column 8 of the DABM classification list. The second paragraph also takes certain installations out of the risk list, for example those closed before 11 February 1946. As written, the category would be read as applying to every such installation.",
+          "id": "f2",
+          "path": "/conditions",
+          "proposedCorrection": "Add the start-of-operation condition (before 1 June 2015) and the art. 21, second paragraph exclusions, with quotations from art. 21.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The start of operation before 1 June 2015 and the exclusions of art. 21, second paragraph, are stated with quotations. Column 8 of the other list is named for installations started later.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-b395c94e983381aa999016798f954439481ddb1a88b770152bdaf8851d090eeb",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+          "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+          "originFindingId": "f2",
+          "originFindingSha256": "2d9efc93259f85e3c537a699e7e0a171cc3ddc568f320dd4e409ba37caec9f66",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-f9e2f4a8908a1deebc240b346bfea1be4eb23610fb6152394b3f90f03bb776d2",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+          "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+          "originFindingId": "f1",
+          "originFindingSha256": "4a30d25f3327fbae8e454f4ad2ce84dea5c4e2e164a43139f618154be782f49b",
+          "improvementFindingId": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act that set the annex version from 1 February 2016, not identified in the record",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established.",
+        "Authentic annex, historical rubric 30.6 and footnotes; incorporated VLAREM I as at 31 May 2015; applicable soil investigation and asbestos restriction legislation.",
+        "Authentic enactment and transition chain for VLAREBO annex 1 and historical rubric 20.3.2(a), applicable rubric 30.6, soil investigation triggers and asbestos restrictions; full continuity and exceptions not established.",
+        "Authentic historical annex and operative date chain, Article 21 and Bodemdecreet, historical 31 May 2015 rubric 30.6 and exceptions",
+        "Authentic table header and historical rubric 30.6 cross-reference, current Bodemdecreet/annex, current asbestos restrictions and transition rules.",
+        "Complete semantic comparison of matching historical VLAREBO propositions",
+        "Corpus-wide semantic comparison",
+        "Full corpus semantic comparison",
+        "Site history and installed total drive power; current asbestos prohibitions and lawful remediation rules",
+        "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 as historically applicable; separate asbestos restrictions",
+        "VLAREM I annex 1 as in force on 31 May 2015 (its explanations and exceptions apply to the rubric under Annex I footnote 4): not archived"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: claude-20261225-rv875v f3: RESOLVED. The limitation now says that the rubric number is only indicative and that the category still counts for installations started before 1 June 2015. claude-20261225-rv875v f4: RESOLVED. The actor is the operator of the risk installation. claude-20261225-rv875v f5: RESOLVED. The quantity says total installed motive power. The unread list keeps the earlier wording of the gaps that remain."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000112",
+      "inputSha256": "0acff7d9390d3123ec3f5246c2530f3d5a7c4fcdad47134748d182f15a046d31",
+      "outputSha256": "c090532c4bb7a5e2a034e7f8f398c3a05e93c4ee9314b526442f31b825d96f76",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "explanation": "The record states no condition for the rubric to apply. VLAREBO art. 21, first paragraph, 1° uses the Annex I list only for risk installations whose operation began before 1 June 2015; for operation begun after 31 May 2015 point 2° uses column 8 of the DABM classification list. The second paragraph also takes certain installations out of the risk list, for example those closed before 11 February 1946. As written, the category would be read as applying to every such installation.",
+          "id": "f1",
+          "path": "/conditions",
+          "proposedCorrection": "Add the start-of-operation condition (before 1 June 2015) and the art. 21, second paragraph exclusions, with quotations from art. 21.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The start of operation before 1 June 2015 and the exclusions of art. 21, second paragraph, are stated with quotations. Column 8 of the other list is named for installations started later.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-f7173ed1d6489edd21ff4997",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "The record gives category B without what the letter means. The legend of the same Annex I version defines it: A is an exploratory soil investigation at transfer, closure and bankruptcy and every twenty years; B is the same and every ten years. Arts. 61 (B) and 62 (A) put the periodic investigation on the operator at its own cost. Without this the legal consequence is missing.",
+          "id": "f2",
+          "path": "/action/text",
+          "proposedCorrection": "State the consequence from the legend and quote it, and point to arts. 61 and 62 for the periodic schedule.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The action states the exploratory soil investigation at transfer, closure and bankruptcy and the periodic investigation at the cost of the operator, quoted from the Annex I legend and art. 61, with the time for the first investigation.",
+          "resolutionEvidence": [
+            "p-b980c61055345a82d1d2f1a3",
+            "p-a039d9ba1058e8421fee64fa",
+            "p-f7173ed1d6489edd21ff4997",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-403138232dbe0e5bd7f90790",
+            "p-30d19601cf2c99135f1bf068"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-4123fc6d18921e6a5a22fb10eb0070817dc548516d7f3d8705eda1abc5660466",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+          "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+          "originFindingId": "f1",
+          "originFindingSha256": "4a30d25f3327fbae8e454f4ad2ce84dea5c4e2e164a43139f618154be782f49b",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-bace004105ad1c06b879437672ae1c60c1165317e828a52c050ea0416499defa",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+          "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+          "originFindingId": "f2",
+          "originFindingSha256": "156d1be98ded2d289631eea0acf24a49053ff619027c4511d87892709d82de5a",
+          "improvementFindingId": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7173ed1d6489edd21ff4997",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act that set the annex version from 1 February 2016, not identified in the record",
+        "Advisory duplicate search skipped one bucket; exhaustive semantic uniqueness not established.",
+        "Authentic annex and incorporated historical classification footnotes; current asbestos restrictions and applicable Bodemdecreet investigation rules.",
+        "Authentic historical annex, applicable dates, Bodemdecreet and Article 21; current prohibition and remediation law; referenced 31 May 2015 VLAREM I rubric 30.6",
+        "Authentic historical classification and transition chain, cross-referenced rubric 30.6, soil investigation triggers, and applicable separate asbestos restrictions; exhaustive historical applicability not established.",
+        "Authentic table heading, frozen historical VLAREM I rubric 30.6 and notes, current asbestos restrictions and soil decree transitional regime.",
+        "Complete semantic comparison of matching historical VLAREBO propositions",
+        "Corpus-wide semantic comparison",
+        "Full corpus semantic comparison",
+        "Site production history and subrubric applicability",
+        "VLAREM I Annex 1 as in force on 31 May 2015, including applicable rubric footnotes and exceptions; Bodemdecreet investigation triggers and applicable temporal chain; rubric 30.6 and separate asbestos restrictions",
+        "VLAREM I annex 1 as in force on 31 May 2015 (its explanations and exceptions apply to the rubric under Annex I footnote 4): not archived"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: claude-20261225-rv875v f3: RESOLVED. The limitation now says that the rubric number is only indicative and that the category still counts for installations started before 1 June 2015. claude-20261225-rv875v f4: RESOLVED. The actor is the operator of the risk installation. claude-20261225-rv875v f5: RESOLVED. The words \"not covered by point d)\" stand in the actor for points b) and c). claude-20261225-rv875v f6: RESOLVED. The limitations name point e) as a separate row that is not stated. The unread list keeps the earlier wording of the gaps that remain."
+    },
+    {
+      "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+      "inputSha256": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+      "outputSha256": "64ba3cd4ef2600ad5c3342a73a54c03285e787d79c57063875fba681a6049eea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "The five-yearly programme submission and annual application have different conditions, timing and legal effects. The start subsidy is another distinct option rather than part of either obligation.",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Split programme proposal and annual application into linked records, retain historical successor relationships and separate start subsidy/offset rule.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into lk-44e99c83-71a3-452f-903a-84881e7ec05d (five-yearly programme proposal), lk-d2dbea3b-0349-4d4f-b6a0-0fd80a959a0d (yearly application) and lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a (start subsidy).",
+          "resolutionEvidence": [
+            "p-045fe57661a60ca50b4c3485",
+            "p-430f97f28b94b954065538c2",
+            "p-e63850c47b43d5e85b149356",
+            "p-d4f8dde7c5de25cdcafcbd45",
+            "p-1c39761fa44d1b10bf4d56bf",
+            "p-1fa46494327cc1183e91413e",
+            "p-450400ae5c06d5e58fef07d4",
+            "p-c1ecddcbc5cb8c30c05a264d",
+            "p-1dcc6a7498e57c4cd9aaf0db",
+            "p-81d62e577ed243d5f0959153"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "The record joins two filings with different triggers and rhythms: the subsidy programme proposal at least every five years (art. 135, first paragraph) and the yearly application after approval by the Flemish Government (second paragraph). Art. 23 of the decree of 16 October 2026 also amends them in separate points 1° and 2°, so each can change on its own.",
+          "id": "f2",
+          "path": "/action/text",
+          "proposedCorrection": "Split into one record per paragraph, both with the 6 December 2026 start date and its evidence.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into lk-44e99c83-71a3-452f-903a-84881e7ec05d (five-yearly programme proposal), lk-d2dbea3b-0349-4d4f-b6a0-0fd80a959a0d (yearly application) and lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a (start subsidy).",
+          "resolutionEvidence": [
+            "p-045fe57661a60ca50b4c3485",
+            "p-430f97f28b94b954065538c2",
+            "p-e63850c47b43d5e85b149356",
+            "p-d4f8dde7c5de25cdcafcbd45",
+            "p-1c39761fa44d1b10bf4d56bf",
+            "p-1fa46494327cc1183e91413e",
+            "p-450400ae5c06d5e58fef07d4",
+            "p-c1ecddcbc5cb8c30c05a264d",
+            "p-1dcc6a7498e57c4cd9aaf0db",
+            "p-81d62e577ed243d5f0959153"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "The five-year proposal and the annual application have different conditions and timing; the third paragraph concerns a distinct optional start subsidy.",
+          "id": "f3",
+          "path": "/action/text",
+          "proposedCorrection": "Split the recurring proposal, approved-programme annual application and optional start subsidy, retaining cross-links and the amendment date.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into lk-44e99c83-71a3-452f-903a-84881e7ec05d (five-yearly programme proposal), lk-d2dbea3b-0349-4d4f-b6a0-0fd80a959a0d (yearly application) and lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a (start subsidy).",
+          "resolutionEvidence": [
+            "p-045fe57661a60ca50b4c3485",
+            "p-430f97f28b94b954065538c2",
+            "p-e63850c47b43d5e85b149356",
+            "p-d4f8dde7c5de25cdcafcbd45",
+            "p-1c39761fa44d1b10bf4d56bf",
+            "p-1fa46494327cc1183e91413e",
+            "p-450400ae5c06d5e58fef07d4",
+            "p-c1ecddcbc5cb8c30c05a264d",
+            "p-1dcc6a7498e57c4cd9aaf0db",
+            "p-81d62e577ed243d5f0959153"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "The start subsidy is quoted (e3) but not stated in any field. In the year in which it applies for recognition the organisation may apply for start subsidy, which may exceed its contributions, by way of derogation from art. 134, first paragraph; the difference is deducted over the next three years. Art. 139, second paragraph lets that application be filed at the earliest with the recognition application. The record makes every subsidy application follow programme approval.",
+          "id": "f4",
+          "path": "/exceptions",
+          "proposedCorrection": "Put the start subsidy in its own record (permission, derogation and three-year deduction) and refer to it here.",
+          "resolution": "RESOLVED",
+          "rootCause": "EXTRACTION",
+          "severity": "MAJOR",
+          "resolutionNote": "lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a states the option, the derogation from art. 134, the deduction over three years and the earliest filing under art. 139.",
+          "resolutionEvidence": [
+            "p-045fe57661a60ca50b4c3485",
+            "p-430f97f28b94b954065538c2",
+            "p-e63850c47b43d5e85b149356",
+            "p-d4f8dde7c5de25cdcafcbd45",
+            "p-1c39761fa44d1b10bf4d56bf",
+            "p-1fa46494327cc1183e91413e",
+            "p-450400ae5c06d5e58fef07d4",
+            "p-c1ecddcbc5cb8c30c05a264d",
+            "p-1dcc6a7498e57c4cd9aaf0db",
+            "p-81d62e577ed243d5f0959153"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-7a1362fd71417cc518170075219e9f42fe93327632a267c99a54cc2b67143d14",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-d5b4e8094e69a87cda3cc4da-INITIAL_REVIEW-chatgpt-lr7c-bulk-20261220-1723.json",
+          "originResultSha256": "5c44e0fed104e137d08daa466b22ca11ac37bb2503fc04e81f0ce5d4a0830b7e",
+          "originFindingId": "f1",
+          "originFindingSha256": "13bfe05ad35b548900c4b0c9dc823d45779d594c9e3d5b2cb6d88353414f0ee9",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-93f148d2f062c0cc255511ff94239dfe06d7ea217dc7d66984b3ca18d7ad294c",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+          "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+          "originFindingId": "f1",
+          "originFindingSha256": "208650f6ae727287f4d49f52ea48768353d4d6aa1a696ab1ffadc873d367f30f",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-b06636f6e192d3f481454cf0011d880904fd61d679011fca4c5f30994bb0ecf8",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+          "originResultSha256": "e428b54ad7d31294c44813e052573768d6753c339210b4e4510cab8e9f5b510e",
+          "originFindingId": "f1",
+          "originFindingSha256": "253f46d76322453c9c19343f4e8dcd07bc39130983ba3efdfad68e56edcf9627",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-b6ef0db01cddf748444847d348894512ec334855077e9855240b230fe960f886",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+          "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+          "originFindingId": "f2",
+          "originFindingSha256": "aeb42c3108a912cb07355331ca21aebe353e5cc14b74986b04a0333e391f768c",
+          "improvementFindingId": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4f8dde7c5de25cdcafcbd45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c39761fa44d1b10bf4d56bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa46494327cc1183e91413e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-430f97f28b94b954065538c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e63850c47b43d5e85b149356",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-450400ae5c06d5e58fef07d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1ecddcbc5cb8c30c05a264d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81d62e577ed243d5f0959153",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Actual actor, site and activity facts.",
+        "Authentic Gazette image and subsequent amendment verification, current Article 98 eligibility and actual approved programme facts.",
+        "Authentic amending decree including commencement, Soil Decree Art 98, VLAREBO Arts 134,136–139.",
+        "Authoritative current enactment/amendment and application history; corpus-wide semantic uniqueness not established.",
+        "Bodemdecreet articles 95 to 98 and the applicable recognition, agreement and subsidy conditions; complete relevant amendment history",
+        "Complete Article 136 and 137 procedure and actual recognised-organisation eligibility for a concrete application.",
+        "Complete authentic publication and later amendment/corrigendum verification, full Bodemdecreet articles 95-98 recognition and agreement scope, and any transitional rules; publication link is not itself the authentic page image.",
+        "Complete semantic corpus comparison",
+        "Corpus-wide semantic duplicate and overlap verification.",
+        "Corpus-wide semantic duplicate search",
+        "Current provision-level amendment and commencement verification.",
+        "Full corpus semantic comparison",
+        "Independent semantic duplicate inventory",
+        "Original Gazette visual verification and comprehensive current amendment-chain reconciliation; no temporal attestation created.",
+        "Post-archive amendment check and individual approved programme, subsidy decision and digital submission arrangements.",
+        "Related proposition comparison.",
+        "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: claude-20261225-rv875v f3: RESOLVED. The start subsidy paragraph is evidence only for the start subsidy record. claude-20261225-rv875v f4: RESOLVED. The first two records give 6 December 2026 with the publication date, the general rule and arts. 68 and 69. claude-20261225-rv875v f5: RESOLVED. The new records say in neutral words whom the rule binds. claude-20261225-rv875v f6: RESOLVED. The records on arts. 134, 136, 138 and 139 are named or linked. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-44e99c83-71a3-452f-903a-84881e7ec05d",
+        "lk-d2dbea3b-0349-4d4f-b6a0-0fd80a959a0d",
+        "lk-08c1c0af-04d6-4e08-a0c6-4671cedf3a8a"
+      ]
+    },
+    {
+      "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+      "inputSha256": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+      "outputSha256": "0aeb80a1245626c8d22ed95be9b199083d949f22e7b07f2d5609a6679adc1dfd",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Article 157 requires OVAM to notify the commissioning party of decisions under articles 155 and 156; article 125 Bodemdecreet is the actual statutory trigger, not article 125 of VLAREBO (the context bundle retrieves the latter).",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Bind actual Bodemdecreet article 125 including the applicable amended version; cross-reference notification under article 157.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The notice to the client (art. 157) is stated, and the trigger names art. 125 of the Soil Decree.",
+          "resolutionEvidence": [
+            "p-0375420be48b0da3a0b4acb5",
+            "p-472561104d8a5a07286a7248",
+            "p-dd6ce39a0164560391ab8aec",
+            "p-84f8ee8d30090de187bffe15",
+            "p-b2fec9a6ae9ef50980dfefdd"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Article 156 makes OVAM impose supplementary investigation and set the deadline when it finds nonconformity with Soil Decree 125. The minister's discretionary order for ex officio investigation after inadequate performance is a separate actor, trigger and modality, not an exception to the first duty. Article 157 provides notification to the commissioning party.",
+          "id": "f2",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into lk-5dbaaf82-c3f0-4406-ac75-39a2e2ccf0d3 (duty of OVAM) and lk-6c8ffa71-fde0-4f87-bd18-ef25d14e18bc (power of the minister). The power is no longer called an exception. The notice of art. 157 is stated in the first record.",
+          "resolutionEvidence": [
+            "p-0375420be48b0da3a0b4acb5",
+            "p-472561104d8a5a07286a7248",
+            "p-dd6ce39a0164560391ab8aec",
+            "p-84f8ee8d30090de187bffe15",
+            "p-b2fec9a6ae9ef50980dfefdd"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "OVAM imposes supplementary investigation and sets deadlines following nonconformity with Bodemdecreet Article 125, not VLAREBO Article 125. Where measures are absent or insufficient, the minister may instruct OVAM to act ex officio; this is a distinct actor and discretionary mechanism, not an exemption from the initial obligation. Article 157 requires notice to the commissioning party.",
+          "id": "f3",
+          "path": "/exceptions/0",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into lk-5dbaaf82-c3f0-4406-ac75-39a2e2ccf0d3 (duty of OVAM) and lk-6c8ffa71-fde0-4f87-bd18-ef25d14e18bc (power of the minister). The power is no longer called an exception. Art. 125 is named as an article of the Soil Decree, and the notice of art. 157 is stated.",
+          "resolutionEvidence": [
+            "p-0375420be48b0da3a0b4acb5",
+            "p-472561104d8a5a07286a7248",
+            "p-dd6ce39a0164560391ab8aec",
+            "p-84f8ee8d30090de187bffe15",
+            "p-b2fec9a6ae9ef50980dfefdd"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Two rules with different actors are joined. OVAM must impose supplementary investigation and set the term. The minister may instruct OVAM to carry it out ex officio when it was not or insufficiently done. The second is a separate power with its own trigger, and it is filed as an exception although it does not derogate from OVAM's duty.",
+          "id": "f4",
+          "path": "/exceptions/0/text",
+          "proposedCorrection": "Make a separate record for the minister's power and remove it from the exceptions of the OVAM duty.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into lk-5dbaaf82-c3f0-4406-ac75-39a2e2ccf0d3 (duty of OVAM) and lk-6c8ffa71-fde0-4f87-bd18-ef25d14e18bc (power of the minister). The power is no longer called an exception.",
+          "resolutionEvidence": [
+            "p-0375420be48b0da3a0b4acb5",
+            "p-472561104d8a5a07286a7248",
+            "p-dd6ce39a0164560391ab8aec",
+            "p-84f8ee8d30090de187bffe15",
+            "p-b2fec9a6ae9ef50980dfefdd"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "The minister's discretionary power after insufficient supplementary investigation is a separate actor, trigger and remedy, not an exception to the initial OVAM conformity decision.",
+          "id": "f5",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Separate OVAM's conformity-triggered instruction/deadline from the minister's conditional ex officio power; do not make either a generic contractor duty.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into lk-5dbaaf82-c3f0-4406-ac75-39a2e2ccf0d3 (duty of OVAM) and lk-6c8ffa71-fde0-4f87-bd18-ef25d14e18bc (power of the minister). The power is no longer called an exception.",
+          "resolutionEvidence": [
+            "p-0375420be48b0da3a0b4acb5",
+            "p-472561104d8a5a07286a7248",
+            "p-dd6ce39a0164560391ab8aec",
+            "p-84f8ee8d30090de187bffe15",
+            "p-b2fec9a6ae9ef50980dfefdd"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "explanation": "The minister's discretionary instruction to OVAM when supplemental investigations are insufficient is a separate actor/action, not an exception extinguishing OVAM's duty to impose additional investigation.",
+          "id": "f6",
+          "path": "/exceptions",
+          "proposedCorrection": "Separate the ministerial enforcement power from OVAM's mandatory determination of supplemental investigation and deadline.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into lk-5dbaaf82-c3f0-4406-ac75-39a2e2ccf0d3 (duty of OVAM) and lk-6c8ffa71-fde0-4f87-bd18-ef25d14e18bc (power of the minister). The power is no longer called an exception.",
+          "resolutionEvidence": [
+            "p-0375420be48b0da3a0b4acb5",
+            "p-472561104d8a5a07286a7248",
+            "p-dd6ce39a0164560391ab8aec",
+            "p-84f8ee8d30090de187bffe15",
+            "p-b2fec9a6ae9ef50980dfefdd"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "The action omits the linked 90-day conformity decision in Bodemdecreet art. 126 and the notification of the commissioner under VLAREBO art. 157.",
+          "id": "f7",
+          "path": "/conditions",
+          "proposedCorrection": "Link these provisions and distinguish authority decision time from the individually determined supplementary deadline.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "The decision within ninety days (Soil Decree art. 126) and the notice to the client (art. 157) are stated with quotations.",
+          "resolutionEvidence": [
+            "p-0375420be48b0da3a0b4acb5",
+            "p-472561104d8a5a07286a7248",
+            "p-dd6ce39a0164560391ab8aec",
+            "p-84f8ee8d30090de187bffe15",
+            "p-b2fec9a6ae9ef50980dfefdd"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-120d3cd7ecf56181dee47dc76f002ae21a68a29c8b52dec1680f70c231654f86",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+          "originFindingId": "f2",
+          "originFindingSha256": "2da0e0c2d3583b6e708cb1c7b2299d1d3f4eb9aed1cc9cb168f4d1fed4d4aa5d",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-18825527765cfe07f3ceb838b3f7ff2a5718a034132d3b9e631fe465b48be3c2",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-fefb8a29397431a5173ed3aa-INITIAL_REVIEW-chatgpt-lr7c-environment-20261217-2319.json",
+          "originResultSha256": "70363bb6794bee8e447ac58ec15b6e4d316f0961b08a44ada0ddef2954087f42",
+          "originFindingId": "f1",
+          "originFindingSha256": "f102c409019581e538dd3f80217afd8ee42afc08de6a3cb82ff4e6b8ad578266",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-689badad3ee1e00b0a9b75d0a21cfd32efbf2c5c42f3f4acd9b3b3a96d18302f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-3e7e3df4701dca5fbb4d4a59-INITIAL_REVIEW-gpt-temporal-p2-20261219-b.json",
+          "originResultSha256": "270b148a59043e10efc23103b01563f33301d4e954764c14c3240470cb32581a",
+          "originFindingId": "f1",
+          "originFindingSha256": "f849f786671c4ecc111290783e342cdef860393e80c2dae11ed85d5504ce3636",
+          "improvementFindingId": "f3"
+        },
+        {
+          "observationId": "lf-732752a3ccf416cfa63141ceee6b56ac296782cce49b8d42b3d10760322750a1",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+          "originResultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+          "originFindingId": "f1",
+          "originFindingSha256": "90b427eed2cc4bc6043cf9ae7f1ad974ac3ae5be87cac534caf172a5fe85f9b7",
+          "improvementFindingId": "f4"
+        },
+        {
+          "observationId": "lf-af7d8446a821964cf9b4510ae0835ee18d793985c0b5da359103e2f6cacf7a66",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+          "originResultSha256": "e428b54ad7d31294c44813e052573768d6753c339210b4e4510cab8e9f5b510e",
+          "originFindingId": "f1",
+          "originFindingSha256": "4b1cab03da7d51e6d1ad9df8fcbab7cca9d2b0370474986f9a207c0e5d66abf0",
+          "improvementFindingId": "f5"
+        },
+        {
+          "observationId": "lf-dc02435adf1a68ed1f4c8623dfeb3930ed9184d290f3b86895fc2a7de6bee3d9",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+          "originFindingId": "f1",
+          "originFindingSha256": "6d558033a8e939da92ff875bc833005a443d3dbbb3c0f226a71bc4fff44c1bec",
+          "improvementFindingId": "f6"
+        },
+        {
+          "observationId": "lf-e0cf75ab9c3e8b669e06f3426c83970eaff7086b732230bae9fa44a7f5114f08",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ddf942292bd19794647e6d50-INITIAL_REVIEW-chatgpt-lr7d-20261215-handoff.json",
+          "originResultSha256": "e428b54ad7d31294c44813e052573768d6753c339210b4e4510cab8e9f5b510e",
+          "originFindingId": "f2",
+          "originFindingSha256": "0d269eaabb117e748136bea73553ef69f15fad88822617dbbd9a9fb2d8c2e4ca",
+          "improvementFindingId": "f7"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0375420be48b0da3a0b4acb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-472561104d8a5a07286a7248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd6ce39a0164560391ab8aec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f8ee8d30090de187bffe15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2fec9a6ae9ef50980dfefdd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Actual applicable Bodemdecreet art. 125; Gazette and amendment chain for waterbed provisions, including the 2026 amendment and its commencement.",
+        "Applicable standard procedure or code of good practice, project-specific commissioner and authority decision, complete current amendment history.",
+        "Applicable waterbed investigation standard procedure and responsibility facts, full amendment chain.",
+        "Complete authentic commencement and amendment/repeal chain for Article 156, Bodemdecreet Article 125 and 126, applicable implementing measures and exact site/actor facts.",
+        "Complete semantic corpus comparison",
+        "Corpus-wide semantic duplicate verification",
+        "Current Bodemdecreet art. 125 and VLAREBO arts. 155–157, including amendments to waterbed procedure and authentic commencement.",
+        "Current corpus semantic overlap comparison",
+        "Full corpus semantic comparison",
+        "Independent complete authentic publication and amendment-chain verification; applicable implementing decisions and exhaustive semantic uniqueness not established.",
+        "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: claude-20261225-rv875v f2: RESOLVED. The condition is the finding of OVAM that the investigation does not meet art. 125 of the Soil Decree. claude-20261225-rv875v f3: RESOLVED. The ninety days of Soil Decree art. 126 and VLAREBO art. 154 are stated with quotations. claude-20261225-rv875v f4: RESOLVED. The start date is 1 June 2008 with art. 236 as evidence, and art. 125 is named as an article of the Soil Decree. claude-20261225-rv875v f5: RESOLVED. The notice of art. 157 is stated and the appeal of Soil Decree art. 128 is named. chatgpt-20261220-1725-6d3e f1: RESOLVED. Split into lk-5dbaaf82-c3f0-4406-ac75-39a2e2ccf0d3 (duty of OVAM) and lk-6c8ffa71-fde0-4f87-bd18-ef25d14e18bc (power of the minister). The power is no longer called an exception. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-5dbaaf82-c3f0-4406-ac75-39a2e2ccf0d3",
+        "lk-6c8ffa71-fde0-4f87-bd18-ef25d14e18bc"
+      ]
+    },
+    {
+      "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+      "inputSha256": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+      "outputSha256": "30228c9e46027d80ce7664cfb6012dbe65ab53b3d0f6f4b0a81047b8a8a00448",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "Art 202 includes all fourteen conditions, not just form, representation and purpose. Omitted staff qualifications/experience, quality assurance, sampling/site checks, six registers and relevant five-year retention, tracing through unrecognised intermediaries, closed volume balance, insurance, directors' eligibility and OVAM data provision plus proof of qualifications. This is a different legal actor from a bodemsaneringsorganisatie; current Codex Art 202 is version 23 Jan 2025. Public consolidated text checked 15 Dec 2026: https://codex.vlaanderen.be/portals/codex/documenten/1016744.html ; related decree https://codex.vlaanderen.be/portals/codex/documenten/1015384.html . External current comparison not represented as a new archived source.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "Represent full recognition criteria in structured subrules and separate actor from contractor; distinguish relevant five-year records from registers without that period; verify status before any counterparty workflow.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "All fourteen conditions of art. 202, first paragraph, and the proof rules of the following paragraphs are stated, each with a quotation.",
+          "resolutionEvidence": [
+            "p-063c3a200428a00c97dc32d5",
+            "p-15e4d207450cb8abac0a457b",
+            "p-3bb82f807dc8a41ac4a0ea77"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "Article 202 contains fourteen cumulative recognition conditions and proof requirements; the action only summarizes conditions 1-3. Item 14, readable digital data, diplomas, CV and interview requirements are absent from operative fields.",
+          "id": "f2",
+          "path": "/action",
+          "proposedCorrection": "Separate a clearly bounded overview from individually verifiable recognition conditions, including item 14 and proof rules.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "All fourteen conditions of art. 202, first paragraph, and the proof rules of the following paragraphs are stated, each with a quotation.",
+          "resolutionEvidence": [
+            "p-063c3a200428a00c97dc32d5",
+            "p-15e4d207450cb8abac0a457b",
+            "p-3bb82f807dc8a41ac4a0ea77"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "explanation": "Legal form, staffing, record retention, traceability, insurance and OVAM reporting are independently testable conditions.",
+          "id": "f3",
+          "path": "/action",
+          "proposedCorrection": "Split material recognition duties by condition; preserve the cumulative prerequisite relationship.",
+          "resolution": "DISMISSED",
+          "severity": "MAJOR",
+          "resolutionNote": "Kept as one record. Art. 202 sets one cumulative test for one recognition: the organisation must meet \"all the following conditions\". Each condition is now stated separately with its own quotation.",
+          "resolutionEvidence": [
+            "p-063c3a200428a00c97dc32d5",
+            "p-15e4d207450cb8abac0a457b",
+            "p-3bb82f807dc8a41ac4a0ea77"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-33eecbc4678d59e2cf9769c77baad7605d75c61226b67da0f974859543f4aea4",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f07d4e61badc8d40593211b2-INITIAL_REVIEW-chatgpt-lr7c04-20261214.json",
+          "originResultSha256": "ad3f60ce603d0e0e4176354c0a67a09a1c62ffbceb17f5014ce87236d4a0852b",
+          "originFindingId": "f1",
+          "originFindingSha256": "43d00029dda7f29f6e64f9c3dba8d781eb9fc496e8d6fb5fddfdf0ff4c014211",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-394d6f78fc3f2464df7707ffa37e89dc677995820c30fa482eea60f29c81342f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+          "originFindingId": "f1",
+          "originFindingSha256": "333253a2b070a47a288ddbc8879bd4a1eb962a8f0bac17714f18f749f04acf80",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-948ad2ea20b74aa6b954a46780ae9887a07965e1c1826ebc74285d1f94d9ee2b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-6b84c880f70fe54b6aa1eb17-INITIAL_REVIEW-chatgpt-20261220-1731-a7e4.json",
+          "originResultSha256": "9cd3dfd947b43515f1760a16272c6e694f48ab43035f7d70689abd71654ecc9b",
+          "originFindingId": "f2",
+          "originFindingSha256": "5310f583c1749909627a9c3609f478e7262345909ecbe84976b08ea1a584c196",
+          "improvementFindingId": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e4d207450cb8abac0a457b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bb82f807dc8a41ac4a0ea77",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic current Gazette version and complete recognition framework including linked Bodemdecreet and organisational requirements.",
+        "Authentic publication and amendment/version chain; complete linked context not established.",
+        "Authentic version of Article 202, current recognition procedures Arts 204–208 and applicable role/registry evidence.",
+        "Complete authentic amendment and commencement chain for Article 202, underlying Bodemdecreet recognition provisions and applicable implementing rules; exhaustive sector and factual scope not established.",
+        "Complete current arts. 202–207 and applicable quality/traceability instruments and amendments, including proof requirements.",
+        "Complete recognition and traceability implementing rules, applicable amendments, and actual organisation role.",
+        "Corpus-wide semantic comparison.",
+        "Current corpus semantic overlap comparison",
+        "Flemish Government decree of 6 December 2024 amending VLAREBO (not archived)",
+        "Flemish Government decree of 6 December 2024 amending VLAREBO: not archived",
+        "Full authentic publication/amendment chain and omitted linked context; mechanical context index may conflate same article numbers in different instruments.",
+        "Full corpus semantic comparison",
+        "Remaining material prepared context and current legal-force/commencement/transition chain not fully verified."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: claude-20261225-rv875v f1: RESOLVED. All fourteen conditions and the proof rules are stated, each with a quotation. claude-20261225-rv875v f2: RESOLVED. The timing states the undertakings of art. 205, 6° and 8°. claude-20261225-rv875v f3: RESOLVED. Condition 2° states the board test. claude-20261225-rv875v f4: OPEN. The decree of 6 December 2024 is not archived. The start date is UNKNOWN and the limitations say why. gpt62-20261217-vlarebo-a9 f1: RESOLVED. All fourteen conditions of art. 202, first paragraph, and the proof rules of the following paragraphs are stated, each with a quotation. gpt-temporal-p2-20261219-b f1: RESOLVED. All fourteen conditions of art. 202, first paragraph, and the proof rules of the following paragraphs are stated, each with a quotation. chatgpt-20261220-1725-6d3e f1: RESOLVED. All fourteen conditions of art. 202, first paragraph, and the proof rules of the following paragraphs are stated, each with a quotation. The unread list keeps the earlier wording of the gaps that remain."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-b4fdacdc-3947-4287-9538-87dc2a56790f; all 10 records valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-b4fdacdc-3947-4287-9538-87dc2a56790f; all 10 records valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-dcf86989-3e23-43f9-96d2-29fac77d2161; all 10 records valid"
+    }
+  ],
+  "remediationClaim": {
+    "fence": 2733,
+    "findingTargetsSha256": "01d652b027a3ac6045afbbc97f82ab05eca5174319f3db1d17ea71f07b719768"
+  },
+  "notes": "Corrections by a session that wrote these revisions and may not review them."
+}

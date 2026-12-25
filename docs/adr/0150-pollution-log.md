@@ -31,4 +31,4 @@ An event goes with its site, once the site was archived longer ago than the comp
 
 ## Consequences
 
-Not built: a reminder before day 30, spills into a sewer or watercourse (not read), and a quantity from which a spill counts (no text gives one). The Brussels and Walloon passages have no proposition yet. The Dutch and French texts need a native speaker's review.
+A reminder on the Overview followed on 25 December 2026 ([ADR 0171](0171-open-paperwork-reminders.md)). Not built: spills into a sewer or watercourse (not read), and a quantity from which a spill counts (no text gives one). The Brussels and Walloon passages have no proposition yet. The Dutch and French texts need a native speaker's review.

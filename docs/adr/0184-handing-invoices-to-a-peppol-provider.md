@@ -24,7 +24,7 @@ Four routes for administrators under `/invoices/:id/sends` and `/invoice-sends/:
 
 Before a real provider is connected: the owner's choice, its contract and test environment, the adapter and its secrets, a look-up of whether the customer is on the network, and the provider's own rules for repeated requests.
 
-Not in this slice: receiving, automatic status questions, customers abroad, attachments and a reminder for invoices still unconfirmed.
+Not in this slice: receiving, automatic status questions, customers abroad and attachments. A reminder for invoices refused or still unconfirmed followed on 25 December 2026 ([ADR 0171](0171-open-paperwork-reminders.md)).
 
 An AI reading; no lawyer checked it. The Dutch and French texts need a native speaker's review.
 

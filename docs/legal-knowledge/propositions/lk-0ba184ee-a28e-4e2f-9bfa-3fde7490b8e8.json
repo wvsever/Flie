@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
   "kind": "reference",
   "title": "PC 124 deposit notice (2026) identifies agreement 199118: Constructiv special supplementary frost allowance, 1 October 2025 to 30 September 2027",
@@ -32,7 +32,7 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "Valid 1 October 2025 to 30 September 2027.",
+      "text": "Term of the agreement according to the notice: 1 October 2025 to 30 September 2027. The notice does not show for which winters the allowance is paid.",
       "evidenceIds": ["e1"]
     }
   ],
@@ -41,8 +41,8 @@
     "Research package rq-8cc5dd3e200b6facd4a75d2139e8c229; Belgian Official Gazette notice of 23 April 2026 (NUMAC 2026201144, per the source manifest) listing deposited collective agreements under art. 25 of the Act of 5 December 1968. A deposit notice (CAO deposit notice) records subject, dates, scope and registration number; it is not the text of the collective agreement.",
     "Whether the agreement is generally binding and its content are no longer open: the agreement is archived (pc124-cao-2026-02-05-special-frost-allowance) and the royal decree of 22 October 2026 (Official Gazette of 12 November 2026, pc124-frost-allowance-cao-binding-2026-10-22, art. 1, passage p-e1b317f43f114b740cfd560b) makes it generally binding with the text annexed; annex art. 7 (p-ce04b1587e2c6c7ba1095a3a) confirms the term 1 October 2025 to 30 September 2027 and the repeal of 181716/CO/124 from 1 October 2025. The content (EUR 6.00 gross a day for bad-weather temporary unemployment with frost allowances in 1 October 2024 to 30 April 2025 and 1 October 2025 to 30 April 2026; payment in June 2026 and June 2027 from EUR 15) is recorded in lk-86a0cd96-3bd7-43dc-b47a-7d686bb9c8d5 and the binding decree in lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1; this record stays the deposit-notice reference. Under art. 26 of the 1968 Act, the clauses on individual relations of a joint-committee agreement bind non-signatory employers and workers within the committee's scope from 15 days after the art. 25 notice, unless a contrary clause is written into the individual employment contract; the royal decree now makes it generally binding.",
     "Linked to temporary unemployment for frost (see Constructiv statutes art. 4, § 1, 2°). Conditions and amounts are in the agreement, not the notice; do not derive frost allowances from weather data.",
-    "LR5 improvement 2026-12-10: the stale limitation that general binding force and content were unverified was replaced by pointers to the archived agreement and its royal decree of 22 October 2026, and the art. 26 summary now states the contrary-individual-clause reservation (collective-agreements-act-1968, p-a697d61c3b1144682431b98f).",
-    "No executable rule; empty collections do not imply absence."
+    "No executable rule; empty collections do not imply absence.",
+    "LR5 improvement 2026-12-25: the term of the agreement is not the period in which frost days count: the allowance covers days until 30 April 2026 and gives no right for the winter of 2026-2027 (lk-86a0cd96-3bd7-43dc-b47a-7d686bb9c8d5). The binding decree is in lk-fb4a76d0-a38d-42a9-ad64-4f392a61caf1. An older change note was removed."
   ],
   "review": null,
   "secondOpinions": [
@@ -52,5 +52,20 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-10-01",
+      "evidenceIds": ["e1"],
+      "note": "Start of the term in the deposit notice."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-10-01",
+      "evidenceIds": ["e1"],
+      "note": "Exclusive: the notice gives a term until 30 September 2027."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }
