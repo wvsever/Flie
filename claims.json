@@ -334476,7 +334476,7 @@
    "baseCommit": "03d77ed1972f9c7b7ed03b4d3e96bda38e0fedc3",
    "claimedAt": "2026-12-25T07:22:13Z",
    "completion": null,
-   "expiresAt": "2026-12-25T11:22:13Z",
+   "expiresAt": null,
    "fence": 2754,
    "heartbeatAt": "2026-12-25T07:22:13Z",
    "history": [
@@ -334489,6 +334489,16 @@
      "requestDigest": "25c75a0a121e510329b46717f40bbf8ee1d7365b75483d122602b4192e556bdf",
      "requestId": "fr-636f19fb-e78c-4dd6-a25e-f6364dbc4a4b",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "claude-20261224-lr7-dates-193",
+     "at": "2026-12-25T07:25:39Z",
+     "baseCommit": "03d77ed1972f9c7b7ed03b4d3e96bda38e0fedc3",
+     "from": "CLAIMED",
+     "reason": "Review not submitted; these records are reviewed again by a new session",
+     "requestDigest": "23ad720c0cdccbbff8052176962a1994b8ef1cbb038b4d928cf60c7748212684",
+     "requestId": "fr-78999921-0001-4c93-80e2-63c84ee1e63a",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -334548,7 +334558,7 @@
    "packageId": "lp-44d8558cef61f85a96772113",
    "role": "REVIEWER",
    "session": "claude-20261224-lr7-dates-193",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 14400
   },
   {
@@ -334703,5 +334713,5 @@
  },
  "fence": 2756,
  "ledgerVersion": "1.0.0",
- "revision": 5174
+ "revision": 5175
 }
