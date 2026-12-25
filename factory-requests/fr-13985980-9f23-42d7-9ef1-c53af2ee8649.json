@@ -1,0 +1,897 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-13985980-9f23-42d7-9ef1-c53af2ee8649",
+  "sessionId": "claude-w25-rev-b",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2402,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-c34e9a116b783daeb3368889",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "Opus",
+        "sessionId": "claude-w25-rev-b"
+      },
+      "baseCommit": "95f9fd0e251a6ca70af5ba2b0905d70e855790f2",
+      "startedAt": "2026-12-24T23:57:36Z",
+      "completedAt": "2026-12-25T00:31:40Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "mvp-technical-ministerial-decree-2026",
+          "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436"
+        },
+        {
+          "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+          "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef"
+        },
+        {
+          "sourceId": "flemish-energy-ministerial-decision",
+          "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+        },
+        {
+          "sourceId": "flemish-energy-decree-2010",
+          "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+        }
+      ],
+      "assigned": [
+        "lk-22a57fec-210c-4297-9046-baacddd48022",
+        "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+        "lk-8e084d3a-a58f-4474-af32-7be4e493aa65",
+        "lk-acb16a1c-fda4-42a9-82a9-3c17df591dc5",
+        "lk-bd49e6fc-5dfe-4bc5-8163-97f4ebc352bd",
+        "lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
+        "lk-cf2200f6-7d31-48af-87e6-c4712ff8743b",
+        "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
+        "lk-e5e9f1d8-48ca-4197-8a46-9dc4526d9a77",
+        "lk-f10a29b6-c08b-4181-be61-1133674a9dc4"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-22a57fec-210c-4297-9046-baacddd48022",
+          "inputSha256": "3993069493f8cdca74840028d8e0958e6f3e14af0029bbf23093d854bd6c3e04",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/quantities/0",
+              "explanation": "The storage-tank ratio (at least 40 l/m\u00b2 aperture for flat-plate and 55 l/m\u00b2 for tube collectors, in dwellings) is the same rule already stated from the binding text by the ACTIVE record lk-f6614c23-766b-4afd-8833-aba406a52c4d (ministerial decree of 20 May 2022, art. 3, 1\u00b0, f), historical, applications before 1 July 2025); this form-based record repeats it, so it is a true duplicate for the threshold that gives this record its kind.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep lk-f6614c23-766b-4afd-8833-aba406a52c4d for the ratio (it can cite the form MVP-01-221219 as corroborating evidence, e7-e9); retire this record as MERGE into it with a successor edge.",
+              "evidenceIds": [
+                "e7",
+                "e8",
+                "e9"
+              ],
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The record joins two independently amendable things: the list of identification, placement and invoice fields the contractor fills in on the solar form (works address, EAN, placement date, final invoice date, number, amount, collector data) and the technical tank-ratio threshold. The form-field part is a different act (completing the certificate) already covered in substance by the solar certificate record lk-8e084d3a-a58f-4474-af32-7be4e493aa65 and, for the other forms, lk-8d665199-220d-43fd-bb11-31e554e87cd8.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Move the form-field content (e1-e6, e10) to the solar certificate record lk-8e084d3a-a58f-4474-af32-7be4e493aa65 (itself to be marked historical) and keep the ratio only in lk-f6614c23-766b-4afd-8833-aba406a52c4d.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e10"
+              ],
+              "rootCause": "COMPOUND"
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation says it was not established whether a solar water heater premium can still be applied for and that no archived legal text names RESCERT. The archived Energiebesluit (versions from 1 January 2026) grants the solar collector premium only for applications filed before 1 July 2025, both for dwellings (art. 6.4.1/1/1, first paragraph, 1\u00b0) and for non-residential buildings (art. 6.4.1/5/1, 1\u00b0), and the archived ministerial decree of 28 December 2018, art. 49, authorises the temporary association RESCert as certification body for the certificates of competence of Energiebesluit art. 8.5.1, \u00a7 1.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State in the surviving record that the solar collector premium is closed to applications from 1 July 2025 under Energiebesluit arts. 6.4.1/1/1, first paragraph, 1\u00b0 and 6.4.1/5/1, 1\u00b0, and that RESCert is the certification body under MD 28 December 2018 art. 49.",
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ac4e416bf384d9dcf3425014",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2db07e3931e6ad7dee495a0c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8117ac544c5f65003cb42028",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-cc2326afa63b911a5eee9200",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 20 May 2022 (last version) art. 3, 1\u00b0: solar collector conditions incl. validator and 40/55 l/m\u00b2 ratio"
+            },
+            {
+              "passageId": "p-813471889569088b03547deb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Energiebesluit art. 6.4.1/1/1 (version from 1 Jan 2026), 1st para 1\u00b0: solar collector premium only for applications before 1 July 2025"
+            },
+            {
+              "passageId": "p-6dcf9f3166849e51f554d76b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Energiebesluit art. 6.4.1/5/1 (version from 1 Jan 2026), 1\u00b0: non-residential solar collector premium only for applications before 1 July 2025"
+            },
+            {
+              "passageId": "p-56b1af6a0d609d6b5c4022f2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 26 June 2025 art. 6: repeal of MD 20 May 2022"
+            },
+            {
+              "passageId": "p-366ffa492b817df8c66ea865",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 26 June 2025 art. 7: MD 20 May 2022 kept for applications before 1 July 2025"
+            },
+            {
+              "passageId": "p-6360c7f32d5c28681fcadee9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 28 Dec 2018 art. 49: RESCert authorised as certification body for certificates of competence"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Quotes match the archived form MVP-01-221219 (read in full). Ratio confirmed against MD 20 May 2022 art. 3, 1\u00b0, f); repeal and transition confirmed in MD 26 June 2025 arts. 6-7; closure of the premium for applications from 1 July 2025 confirmed in the Energiebesluit JSON (art. 6.4.1/1/1 and 6.4.1/5/1, versions from 1 January 2026)."
+        },
+        {
+          "propositionId": "lk-8d665199-220d-43fd-bb11-31e554e87cd8",
+          "inputSha256": "f216dab0bd2ec7bceb3a6cd18538749c96ef7e552e2179d109f60e9c6a8b1106",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "The limitation says the legal basis was not read. The archived ministerial decree of 25 February 2026 (in force 1 March 2026) requires, for each category, that the application form, 'het door de aannemer ingevulde en ondertekende attest', the invoices and other evidence together contain the listed data (e.g. art. 2, 1\u00b0, i) and 2\u00b0, c); art. 3, 1\u00b0 to 7\u00b0; art. 6, 1\u00b0 to 7\u00b0). The duty to fill in and sign is therefore also a premium condition of binding text, not only the form's own statement.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the MD 25 February 2026 provisions as the binding basis and keep the form wording as corroboration.",
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "GRAPH",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "explanation": "lk-e5e9f1d8-48ca-4197-8a46-9dc4526d9a77 states the same fill-in and signature rule for the windows and doors form MVP-03-010326; this record is the better place for it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the windows and doors form (p-866c9b1bb23f9bb972f64283) as further evidence here when lk-e5e9f1d8 is merged into this record."
+            },
+            {
+              "id": "f3",
+              "code": "ACTOR",
+              "severity": "MINOR",
+              "path": "/actor/text",
+              "explanation": "The outer wall form MVP-03-010326 adds that for insulation on the inside of an outer wall the accompanying architect also fills in the certificate (page 1, 'Wie vult dit attest in?'). The actor text names only the contractor.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention that for inside-wall insulation under architect supervision the architect also completes and signs the form.",
+              "evidenceIds": [
+                "e38"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "Form MVP-01-220630 (heat pump in a non-residential building) and the non-residential scope line of the floor form concern applications before 1 March 2026; the limitation says so but the title lists the form without that qualifier.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mark MVP-01-220630 in the title as concerning applications filed before 1 March 2026.",
+              "evidenceIds": [
+                "e22",
+                "e23",
+                "e9"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-137b6716a2c4b691c50b33d8",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b300ee527a0f6db5ae8b17b9",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-17fb2c74c2ca80954a66d410",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68a0f0c9ad02c6908f877225",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-93a40dcfd65f01503833296d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b20f385ec81284552fafe779",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-68d48797b95bb3763f9e7aef",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3d3c499c64e49a15a3e8d0d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-67bcee9e967de2cb27fbc23b",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-b6fdb0fddb664ee916406da7",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-87a40191172b92bfbd487d15",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b092572db96f23784b2c0091",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e5fa3f6a417e2bcaadb01998",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-542f259396ebc80ab4022127",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-090ed91dbb140ed9acb081a2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-fec7157511f2ca759a3d25ba",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9222545c952f7227151e35b2",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0ced43d9ce297f92c3da6053",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4cff94df0f62584029a25609",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2b5aad74b4d1c7bb198e3617",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-c7c5407e7a0b4f80769f3843",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-781e64e75e9b60e55f455f5c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a6a9aa1e1c7f9a95ad00a089",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0606e474f00fe97d63a01b4a",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 2, 1\u00b0, i): file with the certificate filled in and signed by the contractor"
+            },
+            {
+              "passageId": "p-64acc00a6cb6cabdeb957933",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 2, 2\u00b0, c)"
+            },
+            {
+              "passageId": "p-323910925b8c4d43a9782584",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 3, 2\u00b0, i)"
+            },
+            {
+              "passageId": "p-f93bc197723d722760ce2cd6",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 6, 4\u00b0-5\u00b0"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "All quotes checked against the archived forms (first pages read in full with pdftotext) and the floor category page. The record is one rule (the executing contractor fills in and signs the certificate that goes with the application) sourced from several forms; aggregation across forms is acceptable.",
+          "attestation": {
+            "propositionSha256": "f216dab0bd2ec7bceb3a6cd18538749c96ef7e552e2179d109f60e9c6a8b1106",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "A Belgian construction contractor that carries out Mijn VerbouwPremie works in Flanders is the party that fills in and signs these certificates.",
+            "blind": true
+          }
+        },
+        {
+          "propositionId": "lk-8e084d3a-a58f-4474-af32-7be4e493aa65",
+          "inputSha256": "7c3626facdd4efe0dc84e8547e3e4351b89916fa41cd4fd7c24dfe2b5a7b205f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "Title, action and conditions present the solar water heater certificate duty and the RESCERT installer/validation condition as current. The archived Energiebesluit (versions from 1 January 2026) grants the solar collector premium only for applications filed before 1 July 2025, for dwellings (art. 6.4.1/1/1, first paragraph, 1\u00b0) and for non-residential buildings (art. 6.4.1/5/1, 1\u00b0), and the technical rule behind the form (MD 20 May 2022 art. 3, 1\u00b0) was repealed by MD 26 June 2025 art. 6 and kept only for applications before 1 July 2025 (art. 7). The limitation leaves this open although the binding archived text settles it.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mark the record historical: the certificate and its conditions apply to solar collector premium applications filed before 1 July 2025; cite Energiebesluit arts. 6.4.1/1/1, first paragraph, 1\u00b0 and 6.4.1/5/1, 1\u00b0 and MD 26 June 2025 arts. 6-7. Link the validator condition to lk-f6614c23-766b-4afd-8833-aba406a52c4d (MD 20 May 2022 art. 3, 1\u00b0, e)).",
+              "evidenceIds": [
+                "e1",
+                "e4"
+              ],
+              "rootCause": "STALE_VERSION"
+            },
+            {
+              "id": "f2",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/conditions/1",
+              "explanation": "The list of signed declarations omits the form's last two declarations (system test under EN 12976 or EN/TS 12977, EN 12976-1 or Solar Keymark; aperture area under NEN-EN12975) in context passage p-792bb6402300f12f272a423c, and the limitation that the later pages were not read is inaccurate for that passage.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Add the two declarations or say the list is partial."
+            },
+            {
+              "id": "f3",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "'No legal text archived names RESCERT' is incorrect: the archived ministerial decree of 28 December 2018, art. 49, authorises the temporary association RESCert as certification body for the certificates of competence of Energiebesluit art. 8.5.1, \u00a7 1, which MD 20 May 2022 art. 3, 1\u00b0, e) requires of the validator.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the statement and cite MD 28 December 2018 art. 49.",
+              "evidenceIds": [
+                "e4"
+              ],
+              "rootCause": "STALE_NOTE"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-ac4e416bf384d9dcf3425014",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-2db07e3931e6ad7dee495a0c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8117ac544c5f65003cb42028",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-d052d167f57f788fc0a128ed",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-792bb6402300f12f272a423c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "contains the EN 12976 and NEN-EN12975 declarations not in the record"
+            },
+            {
+              "passageId": "p-cc2326afa63b911a5eee9200",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 20 May 2022 (last version) art. 3, 1\u00b0: solar collector conditions incl. validator and 40/55 l/m\u00b2 ratio"
+            },
+            {
+              "passageId": "p-813471889569088b03547deb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Energiebesluit art. 6.4.1/1/1 (version from 1 Jan 2026), 1st para 1\u00b0: solar collector premium only for applications before 1 July 2025"
+            },
+            {
+              "passageId": "p-6dcf9f3166849e51f554d76b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Energiebesluit art. 6.4.1/5/1 (version from 1 Jan 2026), 1\u00b0: non-residential solar collector premium only for applications before 1 July 2025"
+            },
+            {
+              "passageId": "p-56b1af6a0d609d6b5c4022f2",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 26 June 2025 art. 6: repeal of MD 20 May 2022"
+            },
+            {
+              "passageId": "p-366ffa492b817df8c66ea865",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 26 June 2025 art. 7: MD 20 May 2022 kept for applications before 1 July 2025"
+            },
+            {
+              "passageId": "p-6360c7f32d5c28681fcadee9",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 28 Dec 2018 art. 49: RESCert authorised as certification body for certificates of competence"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Quotes match the archived form MVP-01-221219 read in full."
+        },
+        {
+          "propositionId": "lk-acb16a1c-fda4-42a9-82a9-3c17df591dc5",
+          "inputSha256": "0137ba3854f1f641f9f675aab0ee752b725d537a796483f2bee8abb6cff8d5be",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The title states as the declaration that lambda values are determined under NBN B 62-002, ETA or CE marking with DoP, from the 2022 form MVP-01-220523, and the record says the technical ministerial decrees were not read. The archived ministerial decree of 25 February 2026 (in force 1 March 2026; art. 7 repeals MD 26 June 2025, art. 8 keeps it for applications before 1 March 2026) requires for floor and cellar-ceiling insulation that lambda values come from ETA guidelines or the CE marking and DoP only (art. 3, 5\u00b0, b) and e) 8); art. 6, 5\u00b0, g) and j) 17)); NBN B 62-002 is no longer listed. The 2026 outer wall form also drops it. Also from 1 March 2026 the floor premium is no longer available to category 2 owner-occupiers and investors (Energiebesluit art. 6.4.1/1, \u00a7 1 only lists applications until 28 February 2026), which the record does not say.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Read the binding text: Rd \u2265 2 m\u00b2K/W from Energiebesluit art. 6.4.1/1, \u00a7 1, first paragraph, 5\u00b0; existing and finishing layers excluded, lambda per ETA or CE/DoP, premium area never more than the m\u00b2 bought, only (in)directly heated spaces, from MD 25 February 2026 art. 3, 5\u00b0 and art. 6, 5\u00b0 for applications from 1 March 2026; keep the NBN B 62-002 declaration only as the 2022 form's wording for earlier applications.",
+              "evidenceIds": [
+                "e8",
+                "e9"
+              ],
+              "rootCause": "STALE_VERSION"
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/timing/0",
+              "explanation": "The non-residential cut-off and the Rd confirmation rest on the category page; the binding archived texts (Energiebesluit art. 6.4.1/1, \u00a7 1, 5\u00b0 and the MD of 25 February 2026) state the threshold and should lead.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite the binding provisions and keep the category page as corroboration.",
+              "evidenceIds": [
+                "e12",
+                "e13"
+              ],
+              "rootCause": "GUIDANCE_AS_LAW"
+            },
+            {
+              "id": "f3",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "Threshold, lowest-Rd entry rule, lambda declaration and heated-space declaration are bundled; acceptable for a form summary but the threshold could stand alone.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Consider keeping only the Rd threshold and its exclusions here.",
+              "rootCause": "COMPOUND"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68a0f0c9ad02c6908f877225",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-93a40dcfd65f01503833296d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b20f385ec81284552fafe779",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a036445ffee946cadd2507e3",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ea8a47e9bfa7b5c31b0f0cbc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee0484c0498aadce75e02a4a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-6b427b217d5c6782f3c38112",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-33e0bb33e65eb12bc75b0a95",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7d58df3e39354d818e41cebc",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 3, 5\u00b0 a)-d)"
+            },
+            {
+              "passageId": "p-8df5cffd76635044c13ceb83",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 3, 5\u00b0 e)"
+            },
+            {
+              "passageId": "p-f93bc197723d722760ce2cd6",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 6, 5\u00b0 f)-i)"
+            },
+            {
+              "passageId": "p-fddcf9c3f713787d95b6f22f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 6, 5\u00b0 j) and 6\u00b0"
+            },
+            {
+              "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 7 repeal"
+            },
+            {
+              "passageId": "p-785b981678b3fbf508619d1c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 8 transition"
+            },
+            {
+              "passageId": "p-893a202e173824c08b9cbd68",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Energiebesluit art. 6.4.1/1, \u00a7 1, 5\u00b0 Rd 2 m\u00b2K/W"
+            }
+          ],
+          "unreadSources": [
+            "NBN B 62-002 (paid standard, not archived)"
+          ],
+          "notes": "Form MVP-01-220523 read in full; quotes correct."
+        },
+        {
+          "propositionId": "lk-bd49e6fc-5dfe-4bc5-8163-97f4ebc352bd",
+          "inputSha256": "d713eb075a1fe7ce517081c44876b2b869713705fdba3ca18cfaba37a66c7db8",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/limitations/2",
+              "explanation": "The record says 'the category page settles that A+ or better is a premium condition' and treats the guidance page as the source of the label condition. The binding archived ministerial decree of 25 February 2026, art. 2, 2\u00b0, a) (from 1 March 2026) requires a European product label under Delegated Regulation 812/2013 of A+ or better, and art. 2, 2\u00b0, c) 7) and 8) require the label and the external-signal declaration in the file. Guidance is stated as settling the law while the binding text is archived and unread.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite MD 25 February 2026 art. 2, 2\u00b0, a) and c) for the label class and the file contents; keep the category page as corroboration only.",
+              "evidenceIds": [
+                "e2",
+                "e9"
+              ],
+              "rootCause": "GUIDANCE_AS_LAW"
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/timing/0",
+              "explanation": "The timing element gives the form's qualifier that the external-signal control is declared 'only for investments with a final invoice from 2021'. Under the binding Energiebesluit art. 6.4.1/1/1, first paragraph, 5\u00b0 (version from 1 January 2026) the heat pump boiler premium is granted only for a boiler used exclusively for domestic hot water that has a control to raise the hot-water temperature on an external signal, without that qualifier, and MD 25 February 2026 art. 2, 2\u00b0, c) 8) requires the declaration in every file. Presenting the form's 2021 limitation as the timing rule misstates the current condition.",
+              "resolution": "OPEN",
+              "proposedCorrection": "State the external-signal control and domestic-hot-water-only use as conditions of Energiebesluit art. 6.4.1/1/1, first paragraph, 5\u00b0; keep the form's 2021 qualifier only as the form's wording.",
+              "evidenceIds": [
+                "e6",
+                "e7",
+                "e8",
+                "e10"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f3",
+              "code": "COVERAGE",
+              "severity": "MINOR",
+              "path": "/action/text",
+              "explanation": "MD 25 February 2026 art. 2, 2\u00b0, c) also requires the storage volume and the refrigerant type in the file, which the form MVP-03-260301 does not ask; and art. 2, 2\u00b0, b) allows several boilers in a residential or collective building.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Mention the further file data as binding requirements outside the form."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-68d48797b95bb3763f9e7aef",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3d3c499c64e49a15a3e8d0d0",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-67bcee9e967de2cb27fbc23b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-13fc7bd05dac70c3086a316a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-dab1488cfc9e37ef43e08e84",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ff4fad16479b226312a92408",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-64acc00a6cb6cabdeb957933",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 2, 2\u00b0"
+            },
+            {
+              "passageId": "p-813471889569088b03547deb",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Energiebesluit art. 6.4.1/1/1, first paragraph, 5\u00b0"
+            }
+          ],
+          "unreadSources": [
+            "Delegated Regulation (EU) No 812/2013 (not archived)"
+          ],
+          "notes": "Form MVP-03-260301 read in full; quotes correct."
+        },
+        {
+          "propositionId": "lk-cf2200f6-7d31-48af-87e6-c4712ff8743b",
+          "inputSha256": "f17eb4e0beac4b467d859e04bcde09f2aa49d4ea82932f21ff154d6e0db8e3d6",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The ACTIVE record lk-243bac97-6d47-4970-8f25-32ddf403b652 states the same cavity-wall premium rule from the binding ministerial decree of 25 February 2026, art. 3, 2\u00b0 and art. 6, 2\u00b0 (from 1 March 2026): cavity at least 50 mm and fully filled, lambda at most 0.065 W/m.K, no insulation present before, materials, techniques and installers fully meet the STS (STS 71-1, point 5.5 not applying), with a declaration of conformity. This form/guidance-based record is a true duplicate of that rule; the binding archived text confirms every value.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep lk-243bac97-6d47-4970-8f25-32ddf403b652; merge this record into it, adding the form MVP-03-010326 (p-fec7157511f2ca759a3d25ba, p-9222545c952f7227151e35b2) as corroborating evidence for the STS number and facade fields.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5"
+              ],
+              "rootCause": "MISSING_CONTEXT"
+            },
+            {
+              "id": "f2",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The record omits two binding exclusions: insulating common walls of semi-detached or closed buildings does not qualify and only spaces that are directly or indirectly heated after insulation qualify (MD 25 February 2026 art. 3, 2\u00b0, f) and g); art. 6, 2\u00b0, o) and p)); the form's own declaration page also excludes common walls. Lambda determination is ETA or CE/DoP only from 1 March 2026.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Covered by the record to keep (lk-243bac97); if this record is not merged, add the exclusions.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-fec7157511f2ca759a3d25ba",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "same rule as lk-243bac97"
+            },
+            {
+              "passageId": "p-9222545c952f7227151e35b2",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "same rule as lk-243bac97"
+            },
+            {
+              "passageId": "p-263017744f54f92e05f93cdc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-0c842d6a6c51a5f0ac6a079c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-1c2c820fd42a39a1fa200122",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1f320fce421604eae23ac2fc",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-323910925b8c4d43a9782584",
+              "outcome": "DUPLICATE",
+              "note": "MD 25 Feb 2026 art. 3, 2\u00b0: binding text of the same rule (lk-243bac97)"
+            },
+            {
+              "passageId": "p-45779266db614dbeccc59c88",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 6, 2\u00b0"
+            }
+          ],
+          "unreadSources": [
+            "STS 71-1 (not archived)",
+            "Royal decree of 1 February 2018 on technical specifications (not archived)"
+          ],
+          "notes": "Form MVP-03-010326 read in full; quotes correct."
+        },
+        {
+          "propositionId": "lk-e5e9f1d8-48ca-4197-8a46-9dc4526d9a77",
+          "inputSha256": "35922da66b086666cc5daf6c7b85c3b118de8efdaaafaadd319ada15a1763eaa",
+          "digestVersion": "2",
+          "disposition": "MERGE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "GRAPH",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "The rule (the certificate is attached to the Mijn VerbouwPremie application; the contractor who carries out the works fills it in and must sign it, with company name, KBO number and the works address) is the same rule stated by the ACTIVE record lk-8d665199-220d-43fd-bb11-31e554e87cd8 for seven other contractor forms; only the form differs. Keeping a separate record per form duplicates the rule.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Keep lk-8d665199-220d-43fd-bb11-31e554e87cd8 and add the windows and doors form MVP-03-010326 (p-866c9b1bb23f9bb972f64283) and its scope line (houses, flats, apartment buildings) there; retire this record as MERGE.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "AUTHORITY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The binding MD 25 February 2026 (art. 3, 6\u00b0, f) and art. 6, 6\u00b0, l)) requires the glazing file to contain the certificate filled in and signed by the contractor, so the signature is also a condition of binding text.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Cite it in the kept record.",
+              "rootCause": "MISSING_CONTEXT"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-866c9b1bb23f9bb972f64283",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4f456d41d76673748bd4bd5c",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-8df5cffd76635044c13ceb83",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 3, 6\u00b0"
+            },
+            {
+              "passageId": "p-fddcf9c3f713787d95b6f22f",
+              "outcome": "CONTEXT_ONLY",
+              "note": "MD 25 Feb 2026 art. 6, 6\u00b0"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Form MVP-03-010326 (windows and doors) first page read; quotes correct."
+        },
+        {
+          "propositionId": "lk-f10a29b6-c08b-4181-be61-1133674a9dc4",
+          "inputSha256": "1e15e4f70b9ce0f2d312e3f3b28cf04cec1c0717c8b48256bbdc802ca7ef0ecb",
+          "digestVersion": "2",
+          "disposition": "PASS",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/1",
+              "explanation": "The limitation says the current consolidated Energiebesluit was not read and asks to treat the text as 2022 wording. The archived Energiebesluit art. 1.1.1 in its version from 20 July 2026 and its future version from 1 January 2027 keep 23\u00b0/1 eindfactuur, 55\u00b0/1 investeerder and 101\u00b0/1 uniek loket with the same wording.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Replace the limitation with the verified current and future versions (Energiebesluit art. 1.1.1, versions from 20 July 2026 and 1 January 2027).",
+              "rootCause": "STALE_NOTE"
+            },
+            {
+              "id": "f2",
+              "code": "ATOMICITY",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "Three definitions are bundled; acceptable because one article inserts them, but each term could be its own definition record for graph links.",
+              "resolution": "OPEN",
+              "proposedCorrection": "Optional split per defined term."
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-2e21a7090a65871754578c71",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-888bab9fd733ad4cd2047e3a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4b34a0ed3698534a585b1cfa",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-ab2b0e34da3ebb44e6484acf",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Energiebesluit art. 1.1.1 (from 20 July 2026), 23\u00b0/1"
+            },
+            {
+              "passageId": "p-13a618f326bae84e2b8c23e0",
+              "outcome": "CONTEXT_ONLY",
+              "note": "55\u00b0/1"
+            },
+            {
+              "passageId": "p-7896c212c9d2a41d7f633c65",
+              "outcome": "CONTEXT_ONLY",
+              "note": "101\u00b0/1"
+            },
+            {
+              "passageId": "p-92ade6e0e1ac191299f2e668",
+              "outcome": "CONTEXT_ONLY",
+              "note": "art. 1.1.1 future version from 1 Jan 2027, 23\u00b0/1"
+            },
+            {
+              "passageId": "p-a7fb04f81bac8b86c5357a5c",
+              "outcome": "CONTEXT_ONLY",
+              "note": "55\u00b0/1"
+            },
+            {
+              "passageId": "p-96007c69d09fd61d224daf8b",
+              "outcome": "CONTEXT_ONLY",
+              "note": "101\u00b0/1"
+            }
+          ],
+          "unreadSources": [],
+          "notes": "Art. 6 of the 4 February 2022 decree read; definitions confirmed unchanged in the current and future Energiebesluit art. 1.1.1.",
+          "attestation": {
+            "propositionSha256": "1e15e4f70b9ce0f2d312e3f3b28cf04cec1c0717c8b48256bbdc802ca7ef0ecb",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": true,
+            "applicability": "CONFIRMED",
+            "applicabilityBasis": "The final-invoice and investor definitions govern how a Flemish construction contractor's invoices for premium works are read.",
+            "blind": true
+          }
+        }
+      ],
+      "blocked": [
+        {
+          "propositionId": "lk-c8998190-acc5-4661-b8b3-2aec8c54432b",
+          "inputSha256": "3d0c9e4c7d6a6a64766d0f8f3d7421ff469cee47c30304b1c948aae7e7a10f07",
+          "reason": "RECORD_CHANGED_AFTER_CLAIM: the record was corrected on main (commit a0faa17cff, 24 December 2026) after this claim was prepared at digest 4b21d628cf89d871db32f64f0d823cd394c111c3a91716c29ce7f5284be08565, so the Factory refuses a review at either digest (DIGEST_CHANGED). The current digest was read against arts. 5.186-5.188 and 5.190 of the archived Besluit Vlaamse Codex Wonen van 2021: the corrected income limits and the indexation statement match art. 5.187, but the record still joins four independently amendable rules (art. 5.190 \u00a7 1 application after the works at the single window; art. 5.187 income categories 3 and 4; art. 5.188 property conditions; art. 5.190 \u00a7 2 de minimis condition for landlords), a MAJOR ATOMICITY defect calling for SPLIT. Needs a fresh claim at the current digest."
+        },
+        {
+          "propositionId": "lk-d006e1f0-21d3-4a9e-bbf7-74e72565deb3",
+          "inputSha256": "ea972f8fc0a894f7b4dc4d2f7d2cfd1749c42bd38cc110274b83cb62a3bf8b4f",
+          "reason": "RECORD_CHANGED_AFTER_CLAIM: the record was corrected on main (commit a0faa17cff, 24 December 2026) after this claim was prepared at digest 88b215a77736d86bcc54c717e1bff1b435dd13c7a68e9e12d6c84da0fb57097e, so the Factory refuses a review at either digest (DIGEST_CHANGED). The current digest was read against art. 5.53 and 5.54 (versions from 10 October 2026) and arts. 9 and 20 of the amending decree of 4 September 2026: the added transitional rule (24 months and advance after proof of order for earlier applications) is correct, but the record still bundles four independently amendable rules (\u00a7 1 application window and no order before approval, \u00a7 2 payment, \u00a7 3 lapse and recovery, \u00a7 4 once-per-dwelling and five/ten-year bars), a MAJOR ATOMICITY defect calling for SPLIT. Needs a fresh claim at the current digest."
+        }
+      ],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 12.3
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 6.1
+        }
+      ],
+      "notes": "Blind initial review from the prepared bundle and the archived originals in legal-sources (forms read with pdftotext; Codex/Energiebesluit/ministerial decree JSON and HTML read directly). Duplicate search over propositions/ titles and evidence passages, without reading review fields."
+    }
+  },
+  "baseCommit": "95f9fd0e251a6ca70af5ba2b0905d70e855790f2",
+  "createdAt": "2026-12-25T00:31:46Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
