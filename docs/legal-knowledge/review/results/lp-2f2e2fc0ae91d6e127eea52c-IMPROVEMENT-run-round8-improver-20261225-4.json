@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2f2e2fc0ae91d6e127eea52c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-round8-improver-20261225-4",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6facb06e4b30917e2a6bb0aa791926a68caae35c",
+  "startedAt": "2026-12-25T18:59:31Z",
+  "completedAt": "2026-12-25T19:00:07Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+      "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29"
+    },
+    {
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189"
+    }
+  ],
+  "assigned": ["lk-78833604-b92c-4bea-bb04-d39e7627f509"],
+  "items": [
+    {
+      "propositionId": "lk-78833604-b92c-4bea-bb04-d39e7627f509",
+      "inputSha256": "dd981c2ace15ededae2563cf4ddb620fd44cb9777fab4707df0f4f5048fe22cc",
+      "outputSha256": "758c4b1fa04711e7af62df248af99f92da57c323d21dd2a88015212cc164663d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-opus-round8-20261225-e f1] The claim for facts from 1 September 2026 gives one fine range, EUR 2,400 to 24,000, for items 1° to 3° for every employer. That range comes from art. 78 § 2 of the introduction of the new Criminal Code, which concerns the fine as an additional penalty. For a legal person, the usual form of a construction employer, a level 2 main penalty is itself a fine: art. 38 sets it at more than EUR 20,000 up to EUR 360,000 (passage p-257c8a997bf1e58b58c4c415, not cited). The derogation in art. 78 § 1, second paragraph, refers only to the level 1 fine of art. 38. Art. 78 § 6 bars a heavier penalty than the special law provides, and how it applies to legal persons is not stated. The record mentions neither art. 38 nor art. 78 § 6, so it can greatly understate the exposure of a company. The level 1 amounts for failure to notify are not affected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e1"],
+          "proposedCorrection": "State that EUR 2,400 to 24,000 is the fine as an additional penalty under art. 78 § 2. Add that for legal persons the level 2 main penalty is governed by art. 38 (fine of more than EUR 20,000 up to EUR 360,000, or its alternatives), subject to art. 78 § 6 (no heavier penalty than the special law provides), and that the resulting amount for a company was not established. Cite art. 38 and art. 78 § 6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted after reading the archived text. The converted fine limited to the fine beside imprisonment; the level 2 penalties for legal persons and the bar of art. 78 § 6 added.",
+          "resolutionEvidence": ["e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-572192016d78b82a09153180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f6cd773b23bae6b9ca9835e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257c8a997bf1e58b58c4c415",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "The improver session reviewed nothing and attests nothing. The changed records and successors need a fresh independent review. No claim was taken in the shared ledger; at revision 5736 none existed for these records. MINOR remarks on records that passed were not applied."
+}
