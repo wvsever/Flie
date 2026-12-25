@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-8fac266f-4195-4177-9b5c-28e6e38ec183",
   "kind": "threshold",
-  "title": "Sufficient income for a work authorisation: pay not below the guaranteed average minimum monthly income of CAO no. 43",
+  "title": "Sufficient income for a work authorisation (art. 76): pay not below the guaranteed average minimum monthly income of CAO no. 43, without prejudice to the wages due under generally binding collective agreements",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [],
   "evidence": [
@@ -45,6 +45,36 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "7° aan de tewerkstelling onvoldoende inkomsten verbonden zijn die de werknemer in staat stellen te voorzien in zijn behoeften of in de behoeften van die van zijn gezin als bepaald in art. 76, § 1;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-6fe803caa1000b594dfe214a",
+      "versionId": "1535542",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "§ 2. De eerste paragraaf van dit artikel geldt met behoud van de toepassing van de loonvoorwaarden die verschuldigd zijn krachtens door de Koning overeenkomstig de wet van 5 december 1968 betreffende de collectieve arbeidsovereenkomsten en de paritaire comités algemeen verbindend verklaarde collectieve arbeidsovereenkomsten."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-6fe803caa1000b594dfe214a",
+      "versionId": "1535542",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Met toepassing van het eerste lid wordt een toelating tot arbeid voor een middengeschoolde functie uitgereikt op basis van artikel 18, als de werknemer niet ingeschaald wordt als ongeschoolde arbeidskracht."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-e58c01e2e1c031e2bb117e28",
+      "versionId": "1535530",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De weigeringsgrond, vermeld in het eerste lid, 7°, is niet van toepassing op aanvragen van personen als vermeld in artikel 17, eerste lid, 8°, 10°, 11° en 18°."
     }
   ],
   "actor": {
@@ -55,11 +85,24 @@
     "text": "Must pay at least the guaranteed average minimum monthly income of collective agreement no. 43 of 2 May 1988; otherwise the authorisation is refused for insufficient income.",
     "evidenceIds": ["e1", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The minimum applies without prejudice to the wages due under collective agreements declared generally binding, such as sector wages.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "For a middle-skilled function under art. 18, the authorisation is issued if the worker is not graded as an unskilled worker.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Not applicable to seasonal workers; international teachers in part-time work may earn less if they prove sufficient means.",
       "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "The refusal ground of insufficient income does not apply to applications for the persons of art. 17, first paragraph, 8°, 10°, 11° and 18° (art. 12 § 1, second paragraph).",
+      "evidenceIds": ["e7"]
     }
   ],
   "timing": [],
@@ -67,7 +110,8 @@
   "limitations": [
     "Research package rq-eb7cff99f1b4eef8fbf4409ebd2bfd0c; Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreign workers (Codex Vlaanderen consolidated), art. 76, §1 (version 1535542 from 1 January 2026) and art. 12, §1, 7°.",
     "Current applicability and effective period are unverified beyond the publisher's version metadata cited here; the authentic publication (Belgisch Staatsblad) was not read.",
-    "The current GMMI amount was not read. The refusal ground does not apply to some art. 17 categories (art. 12, §1, second paragraph).",
+    "The current GMMI amount was not read.",
+    "LR5 improvement 2026-12-25: the priority of generally binding wages, the rule for middle-skilled functions and the exempt categories added.",
     "No executable rule; empty collections do not imply absence of conditions, exceptions or timing."
   ],
   "review": null,

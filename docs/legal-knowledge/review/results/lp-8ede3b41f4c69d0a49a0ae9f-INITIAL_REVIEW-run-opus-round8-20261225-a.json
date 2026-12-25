@@ -1,0 +1,2236 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8ede3b41f4c69d0a49a0ae9f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round8-20261225-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3f41124255ee1a1a66de39ab021ce41aa4b29a2a",
+  "startedAt": "2026-12-25T18:44:20Z",
+  "completedAt": "2026-12-25T18:49:06Z",
+  "assigned": [
+    "lk-0bea9f61-feeb-4b9b-9993-56e926693db3",
+    "lk-1c250071-45c3-4ed2-aad2-a0613d62aedb",
+    "lk-2e8ca233-8f99-496d-9ed1-d70438bc24a4",
+    "lk-38e32c70-9d3e-4614-bd41-9048e7715486",
+    "lk-4b6391de-c961-49f9-ae17-10b3b3096fb3",
+    "lk-5d86be14-64fb-4375-b5da-d69d005be213",
+    "lk-664bb649-300d-499a-9685-fa9caaaa95c4",
+    "lk-70c30019-1f4d-4324-a0a7-2bdc52999b50",
+    "lk-75196dff-6918-45a3-8d9f-dcc8cfd81037",
+    "lk-7a6d1957-32b5-4f95-a53b-7299cb106de2",
+    "lk-7ca013f2-cf35-4a20-9e32-bd6de5c9f66d",
+    "lk-9f9d1348-0fc6-42ad-85f4-7b93dc691fd6",
+    "lk-a9ecc0de-6601-4f89-b54a-c6af79113d43",
+    "lk-aa5d44a5-ac9e-489c-85bc-5367ac801ff1",
+    "lk-b02e0a43-c235-4a1e-afeb-ab29086ba3eb",
+    "lk-c219461b-29b9-4faf-9f63-2e5488f16231",
+    "lk-e02ecdab-4e06-4f26-92eb-dcc458767edc",
+    "lk-e5d49643-38d4-4629-a05e-38c0e92e45bb",
+    "lk-f0d48652-4746-4452-b14e-03bde36e3f4a",
+    "lk-f3272746-5c56-410e-b1fa-f5e0bb2a0676",
+    "lk-02b118c4-f3e0-44f6-879a-e98464e12257",
+    "lk-068b20f7-a371-4487-a2fa-2fa98fb8615f",
+    "lk-07e4f292-3232-4358-9666-221c0375107d",
+    "lk-1bf78be8-78d0-4610-a7ff-e7d58809e6e4",
+    "lk-22bc2bf4-933e-402d-a2a0-5dcbdc08071d",
+    "lk-317e501f-a6ea-40d1-8053-bbc8ce5c0076",
+    "lk-31d69acb-9e8d-40df-a483-cbb80006aa9d",
+    "lk-e7c82702-07db-4223-82e0-97c8e3f12067",
+    "lk-ecf981d1-26ad-4c74-a78e-e4737ef82808",
+    "lk-16843c81-8e65-4d76-a17c-c969e5dbe2d6",
+    "lk-4c4da517-93e1-4ca3-9b51-0b3d2f9e2794",
+    "lk-92c5d652-19a3-4741-af73-4869294b7791",
+    "lk-92f774dc-840a-4f73-a57e-b7df2c66069e",
+    "lk-a56951f8-8343-4da0-907b-b8aa3523d99e",
+    "lk-bbe3a2c2-0a85-42e5-a910-55b051aa5d37"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bea9f61-feeb-4b9b-9993-56e926693db3",
+      "inputSha256": "17e711523c311cc1f820bb3777221a4ee34b0ea05be747361d6fc1c351ab22c1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim says that terms start the day after service, without exception. Art. 70 § 3 makes that rule yield where the decision states otherwise, and it starts terms in oral security decisions at the moment they are pronounced. The six-month prescription can also be interrupted (Civil Code arts. 2242-2259) and is suspended by bankruptcy or another legal obstacle to recovery (§ 4); neither is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State: terms in written decisions run from the day after service unless the decision says otherwise; terms in oral security decisions run from pronouncement unless otherwise provided; the six-month prescription can be interrupted and suspended as § 4 provides.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "One record combines independently amendable rules of art. 70: the enforceable title and service (§§ 1-2), the start of terms (§ 3), penalty payments and prescription (§ 4), deferral of payment (§ 6) and tolerance after financial restoration (§ 7). The start of terms is already covered, with its exceptions, by lk-068b20f7.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e8"],
+          "proposedCorrection": "Split into enforceable title and service (with the supervisor certification from 8 September 2026), forfeiture and six-month prescription, payment deferral, and tolerance under § 7; refer to lk-068b20f7 for the start of terms.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f3fd5ac9be4d2c37ecd72ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b6e2ac034754267f185ce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216cd9603f11aced4a3bcdc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d24f9e089537595c288e650",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "17e711523c311cc1f820bb3777221a4ee34b0ea05be747361d6fc1c351ab22c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived VCRO art. 6.1.2 and DABM title XVI declare the decree applicable, so a construction company addressed by an environmental or spatial-planning enforcement decision meets these execution rules.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-1c250071-45c3-4ed2-aad2-a0613d62aedb",
+      "inputSha256": "8bca2c28c01229f4630574c8ca7a60eb89f41bf04d7bd3b139577bd04a3c7b70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Two rules of art. 5 § 3 are missing: the rights apply again once the investigation is closed, and where the file went to the public prosecutor or fining authority and secrecy is unclear, the data protection officer may answer only after that authority confirms that an answer does not harm the investigation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both as an exception or condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a27b275d2acb2c0364e7b5eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3af8cefeba3c8616d7a09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c37b7c8906787ad52ca9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-665b60aa73d0560dbef111e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095fc2f3b0ff4fa8a81e3f95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af1a08e60bcb42641274e22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8bca2c28c01229f4630574c8ca7a60eb89f41bf04d7bd3b139577bd04a3c7b70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns a natural person investigated under the decree, for example a manager or worker of a construction company; it does not govern the processing done by the company.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-2e8ca233-8f99-496d-9ed1-d70438bc24a4",
+      "inputSha256": "fe60d5d2a24067ed407fddb67100dbacf0543dc38d37a6e0a56512f35c58bf9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a0a766df7575eab3a9f3d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a52a327e2e055e740903b4bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4afd6041582b60248bdea64e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-249c9a38e80f9c6ad10931bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73c6c9550759491491afee16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-559408acb82ce9be9d284147",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d363b03852ad96e76f9a5866",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fe60d5d2a24067ed407fddb67100dbacf0543dc38d37a6e0a56512f35c58bf9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duties rest on the Flemish entity for Justice and Enforcement and on court registries; a construction company can only consult the database.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-38e32c70-9d3e-4614-bd41-9048e7715486",
+      "inputSha256": "ed4fedd6897bd2c2062e14f5bab08e127860b921b4e4f074005ce38f9a745ed3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation calls art. 3 the key applicability gate for every other proposition on this decree. For chapter 10 (arts. 86-102/2) that is not sufficient: art. 86 also requires the sector regulation to include the chapter 10 articles expressly. The statement that the relevant Flemish rules were not checked can also be updated: the archived VCRO art. 6.1.2, DABM title XVI, heritage decree art. 11.1.1, Vlaamse Codex Wonen art. 1.8 and KLIP decree art. 17/1 contain such declarations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 86 as a second gate for chapter 10 and refer to the archived sector declarations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ef2416e7e6f31b79f75d3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0684d32fe3afaa69f10edd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1c60852399454e8235df631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc4c3214799ac82249bcab5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06c099cbd81d141ef9a4ef00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-615e6116445ffd319de952d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed4fedd6897bd2c2062e14f5bab08e127860b921b4e4f074005ce38f9a745ed3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It decides whether the framework reaches a construction company; the archived VCRO art. 6.1.2 and DABM title XVI show that spatial-planning and environmental enforcement are covered.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-4b6391de-c961-49f9-ae17-10b3b3096fb3",
+      "inputSha256": "71075f37c42b6f0311f2982645123cf1adfd170c04723ac99aff274cd89d3ad2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The maximum three-year transition counted from 8 September 2023 has run out, but the exception still says in the present tense that the 2019 decree stays in force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Word the transition as historical: it could last until about 8 September 2026 at the latest.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9f9fff56f7ca029bfb6bca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88397e6bff2ecebfddbbea12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c38f424da73938e9e06beb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e67641e0c7a5e1220859b1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-647176539fb48398a8497256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-806b8f7e3fd1e29491a72c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d516645df2e616d08448ed08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0209c369ef7cfc46586513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585e991e39697220a145d5a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71075f37c42b6f0311f2982645123cf1adfd170c04723ac99aff274cd89d3ad2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Dates the framework that now governs enforcement of spatial-planning and environmental rules against construction companies.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-5d86be14-64fb-4375-b5da-d69d005be213",
+      "inputSha256": "546331eb70e51da53c00e4ec9f5235f716c6267b9a2d7f7fe77146b12c8277cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor claim lets the criminal or civil court act of its own motion or on claim of the restoration authority or public prosecutor. Art. 56, first paragraph, gives own-motion power and the prosecutor route only to the criminal court; the civil court decides only on the claim of the restoration authority. The quoted evidence does not contain the sentences that make this distinction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State: the criminal court, of its own motion or on claim of the restoration authority or public prosecutor; the civil court, only on claim of the restoration authority. Quote those two sentences.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Penalty payments are attached only on claim of the restoration authority or the public prosecutor and never to payment of money. Restoration terms are granted unless urgency or the nature of the restoration prevents it. Authorisation of ex officio execution is phrased in the text as something the court does (machtigt), not as an option.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add these conditions and separate the authorisation from the powers introduced by \"may\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e06bd1ad32cf94f8da1b7434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6d33471e804527427d7d240",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-915c1e253abc019fcaca8edf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ddca77fe20ffb4df8d6e8d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02073303e0f3578c206f069f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50309828e9d146ff72170dbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08380ff2ac34caa1507df1e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "546331eb70e51da53c00e4ec9f5235f716c6267b9a2d7f7fe77146b12c8277cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that contributed to public damage, for example by unlawful building works, can be ordered to restore under art. 56.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-664bb649-300d-499a-9685-fa9caaaa95c4",
+      "inputSha256": "47a6dfa2abe675641d06ff248e82ebf3f71105551b21d59939781ba89aa4b554",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 26 covers only staff charged with supervision or investigation under regulation to which the decree does not apply. The word \"also\" brings in supervisors under the decree, who fall under art. 25 and act on request.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to the staff of art. 26, or cite art. 25 for the other group with its condition that they are asked to assist.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The statement that the rule matters only to EU-funded projects is not supported: Regulation 2185/96, as described in art. 25, protects the financial interests of the European Communities, which is wider than project funding.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that it matters where the financial interests of the EU are at stake, for example EU-funded projects.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ec853cc9523d0309dd629a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0251011517c47e46ad95d511",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d35d4f0dc8b72cafb56286f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86632dc1df7f9bb0a7ec8abb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9744976da608d3734b4e0d61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4258bcdc6c4fc58beb15e69f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (Euratom, EC) No 2185/96: read only as described in article 25 of the decree"
+      ],
+      "attestation": {
+        "propositionSha256": "47a6dfa2abe675641d06ff248e82ebf3f71105551b21d59939781ba89aa4b554",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "It empowers inspection staff and puts no duty on a construction company; a company could only undergo such an inspection.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-70c30019-1f4d-4324-a0a7-2bdc52999b50",
+      "inputSha256": "555a79bddae602dfb7da1a108d2b3b1693caca80bdc0f463588e5badf6a92ed4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 86 of the decree says that the articles of chapter 10 apply only where the Flemish regulation expressly so provides, even when that regulation has made the decree applicable under article 3. Article 95 is in chapter 10, section 6. The record states the rule without this condition, and its scope limitation names only the article 3 gate. The sector declarations differ: archived VCRO art. 6.1.2 and DABM title XVI include section 6, while Vlaamse Codex Wonen art. 1.8 includes only sections 4, 8 and 11.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add the condition: applies only where the sector regulation, besides declaring the decree applicable (art. 3), expressly includes chapter 10, section 6 (art. 86). Quote article 86 as evidence and extend the scope limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The recovery sentence does not say from whom support is recovered. Under art. 95, second paragraph, it is recovered from offenders liable under art. 47, whoever received the support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add \"from the offenders liable under art. 47\".",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c05c1a4ed7ec821173e8eed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e6d84b6a0d8f39c7d23f1df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04b348dab61a45307585196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b0371b1cc88a36be2b18ea7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30a300d2079118cfa42e711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aae7af6d56836e08dbe999b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "555a79bddae602dfb7da1a108d2b3b1693caca80bdc0f463588e5badf6a92ed4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company liable under art. 47 for spatial-planning damage falls under it, because VCRO art. 6.1.2 includes section 6.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-75196dff-6918-45a3-8d9f-dcc8cfd81037",
+      "inputSha256": "d0085440f4fda7fcb2c75ed2e3b37e69847b26d1472a0bdb0934e2570b1a72ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title ties the new range to offences from 8 September 2026. The sources only give the entry into force of the replaced art. 28; neither art. 28 nor arts. 74 and 87 of the archived amending decree of 5 June 2026 makes the date of the offence the criterion. For an earlier offence sanctioned after that date, the title would point to the old range without support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Title: \"Alternative administrative fine (art. 28 as replaced from 8 September 2026)...\". Add a limitation that the range applicable to offences committed before that date was not established.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6c5e12176069f9491049034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c0612d99b277d19ae818b93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b09a0ea1c2c9e9958bc84619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df4012f8cd51aba53efedf5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fa4d93f669dee9b3ab30735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02073303e0f3578c206f069f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d0085440f4fda7fcb2c75ed2e3b37e69847b26d1472a0bdb0934e2570b1a72ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be fined administratively for an offence under regulation that applies the decree, such as the VCRO; the half range then applies to legal persons unless the sector sets its own range.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-7a6d1957-32b5-4f95-a53b-7299cb106de2",
+      "inputSha256": "920686e562ede225a704743ebb95e2782cbbd79c1032e996fa404f1532f99411",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 86 of the decree says that the articles of chapter 10 apply only where the Flemish regulation expressly so provides, even when that regulation has made the decree applicable under article 3. Article 101 is in chapter 10, section 11. The record states the rule without this condition, and its scope limitation names only the article 3 gate. Archived VCRO art. 6.1.2, DABM title XVI and Vlaamse Codex Wonen art. 1.8 include section 11; KLIP decree art. 17/1 does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition: applies only where the sector regulation, besides declaring the decree applicable (art. 3), expressly includes chapter 10, section 11 (art. 86). Quote article 86 as evidence and extend the scope limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Forfeiture is without prejudice to the duty of the offender to carry out the restoration; the record leaves that out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that the duty to restore continues after forfeiture.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc8ae42aebafa0e0a82f9bce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94133055cea875cb170bf8e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-221df956072b7781f39ef4ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eedf18ece36f7f75b6d1632",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5e7c8d03e91042f982bc4cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da898db09cdc81e9979bea8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "920686e562ede225a704743ebb95e2782cbbd79c1032e996fa404f1532f99411",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company ordered to restore under the VCRO, which includes section 11, can be required to pay this deposit.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-7ca013f2-cf35-4a20-9e32-bd6de5c9f66d",
+      "inputSha256": "7a31b2ee9ceee811a5b4d188f124a1ff7dd26722dc54eba512926a7cc98dfc26",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 86 of the decree says that the articles of chapter 10 apply only where the Flemish regulation expressly so provides, even when that regulation has made the decree applicable under article 3. Article 92 is in chapter 10, section 3. The record states the rule without this condition, and its scope limitation names only the article 3 gate. Archived VCRO art. 6.1.2 and DABM title XVI include section 3; Vlaamse Codex Wonen art. 1.8 and KLIP decree art. 17/1 do not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition: applies only where the sector regulation, besides declaring the decree applicable (art. 3), expressly includes chapter 10, section 3 (art. 86). Quote article 86 as evidence and extend the scope limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The president also reviews whether an extension of the seizure is opportune, may attach conditions to lifting it, and may order security for provisional enforcement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add these elements of art. 92, third and fourth paragraphs.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db060c3ace39ae92b8846fa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ceaa77d5cdd54b35417264e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c89e8626a8a21fb1e03b6bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c2a9e401e4ae6bf946cd424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18103eeb0f6b339a149fa389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-513c53f2f157ada282db8791",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a31b2ee9ceee811a5b4d188f124a1ff7dd26722dc54eba512926a7cc98dfc26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Goods of a construction company can be seized administratively in VCRO or environmental enforcement, both of which include section 3.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-9f9d1348-0fc6-42ad-85f4-7b93dc691fd6",
+      "inputSha256": "8c11bf7a1d0bfd5ad8bd42e208b1cf895df5d8226de55ba68c2ddf3287eb5154",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Arts. 102/1 and 102/2 are in chapter 10, sections 13 and 14. Art. 86 makes them apply only where the sector regulation expressly includes them. Otherwise appeals go to the Council of State (arts. 42, 46, 55, 68 and 74 as amended from 25 January 2026). The archived VCRO art. 6.1.2 (from 1 April 2026), DABM title XVI and heritage decree art. 11.1.1 include section 13 (sanction decisions) but not section 14 (restoration and security decisions, settlements and third parties). The title and action therefore give the wrong court for restoration and security decisions in those fields.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e6", "e7", "e9"],
+          "proposedCorrection": "Add the art. 86 condition per section. State the default route to the Council of State, and that the archived VCRO, DABM and heritage declarations include only section 13. Preferably split into art. 102/1 (sanction decisions) and art. 102/2 (restoration, security, third parties).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Arts. 42, 46, 55, 68 and 74 are recorded as not read, although they are in the archived source and name the Council of State as the ordinary appeal body.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace the limitation with the content of those articles.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cb9e0ade8fef066378ef182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5aec8b3238dc9b8034d15dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec71f1242d7485d1a35855b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-125400aaff108ac588310d42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de20b80e12cfaaa6a38bf060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45aeb58791ac8bec471e11b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1249a19689d019575a3baffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410a85a634f4c9cb1d3673ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59263dca5ee0826c736c3dd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06041d2aba9ef0dad218e3df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41cdbbf4542114e70cf6eb23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-511e1011c504d3e4dd3375f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8c11bf7a1d0bfd5ad8bd42e208b1cf895df5d8226de55ba68c2ddf3287eb5154",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived VCRO art. 6.1.2 and DABM title XVI declare the decree applicable, including section 13, so sanction decisions against a construction company in those fields can be appealed to the Handhavingscollege; section 14 is not included there.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-a9ecc0de-6601-4f89-b54a-c6af79113d43",
+      "inputSha256": "6e72c91c23bc529a64a2155f076fbcc39194fbd1b8f827fffe81e5bf37375075",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7432cb134f24354c686c4277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8035c7a0c613d43de474c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e570d89e0b52a657cfb5da18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0974e224fec88c0b4852769d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff88aa50e8672388f7d47a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec2ea3f18b82c5c9a77a8b6f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e72c91c23bc529a64a2155f076fbcc39194fbd1b8f827fffe81e5bf37375075",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company liable to restore under VCRO or environmental enforcement can receive this summons and must then report with proof.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-aa5d44a5-ac9e-489c-85bc-5367ac801ff1",
+      "inputSha256": "2f52eaa2b1e1709ded967709162e1a9898434c88abc5077c20988194b04f0c81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Independence from ministerial instructions is without prejudice to the general policy lines of the Flemish Government under chapter 8, which bind fining authorities (art. 76). The title states independence without that reservation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the reservation for general policy lines.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-672c70aadc738e22faf25dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd94753833a65dc0cdcb2ba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33bcbc4a1edc14ea385692ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0b08b4c201775fb59dbb648",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-685ad8a0b13adb359343c879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-363040dc4ad0f10449e3b9dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f52eaa2b1e1709ded967709162e1a9898434c88abc5077c20988194b04f0c81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It protects a construction company prosecuted administratively, although the duty itself rests on the fining authority.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-b02e0a43-c235-4a1e-afeb-ab29086ba3eb",
+      "inputSha256": "d9ec39865b2f9ad1536623f00910176086df899bdd1aa77a9a6764c4d69a2a5c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 72 addresses persons who carry out measures imposed on them (de aan hen opgelegde maatregelen). The title and actor speak of any person carrying out imposed measures, which would include a contractor hired by the liable person. That is the most likely reading for a construction company, and the text does not support it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Actor and title: \"Persons on whom public restoration or security measures were imposed and who carry them out\". Add that a contractor executing the works for them is not addressed by this article.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "A certificate is issued only when full execution of the measures can be established; the action presents it as following any check.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that condition.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "lk-22bc2bf4 states the same article in its version from 8 September 2026 with the correct actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Keep this record for the earlier version and link the two, or merge them.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42e7e98cc750760fb126bc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e390b7524cecdf81adb111a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fae33ab16f12c10bd0a8cea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0268b2570f9996d0d2bef281",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d9ec39865b2f9ad1536623f00910176086df899bdd1aa77a9a6764c4d69a2a5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company on which restoration or security measures are imposed, not to one hired only to execute them.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-c219461b-29b9-4faf-9f63-2e5488f16231",
+      "inputSha256": "8b95af43d499a5f55dcc8b9dc0ace94343aaf113876298104238c7fbc7b137e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record says that the police judge rules without hearing. Art. 5 § 2 says \"zonder debat\" and, in the preceding paragraph, lets the judge hear the requester, the fining authority or their lawyers separately. \"Without hearing\" is therefore wrong. That intervening paragraph, with the thirty-day report of the fining authority, is not reflected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say: rules without debate within sixty days of filing; the fining authority may report within thirty days and the judge may hear the parties separately.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The starting points of the fifteen-day appeal period are missing: the day after the sixty-day term expired, or after the day the refusal was received.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add both starting points.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a27b275d2acb2c0364e7b5eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3af8cefeba3c8616d7a09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48c37b7c8906787ad52ca9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-615e6116445ffd319de952d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-665b60aa73d0560dbef111e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-095fc2f3b0ff4fa8a81e3f95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b95af43d499a5f55dcc8b9dc0ace94343aaf113876298104238c7fbc7b137e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company under administrative investigation, for example in environmental enforcement, can ask to see the file under these terms.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-e02ecdab-4e06-4f26-92eb-dcc458767edc",
+      "inputSha256": "b5cffe72293cda8fa87374cc7326211a084b3ef04cc18b3a89403001e3767071",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines four independently amendable rules of art. 71: the duty to tolerate execution (§ 2), access during ex officio execution (§ 1), the legal mortgage (§ 3) and two prescription periods (§ 4). They have different addressees and triggers; the mortgage is filed as a condition of the duty to tolerate, and a Government power as an exception to it. The duty to tolerate is already in lk-07e4f292.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into legal mortgage (§ 3), prescription (§ 4) and ex officio execution with access and removed goods (§ 1); refer to lk-07e4f292 for the duty to tolerate.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The duty to tolerate is without prejudice to third-party opposition or an appeal under arts. 55, 68 or 74, and the prescription periods can be interrupted and suspended under Civil Code arts. 2242-2259. Neither is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add both reservations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-216cd9603f11aced4a3bcdc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d24f9e089537595c288e650",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c17d4a9559bf063e6b0eef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79dd50e49ff4765a29fe9780",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42e7e98cc750760fb126bc5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b5cffe72293cda8fa87374cc7326211a084b3ef04cc18b3a89403001e3767071",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reaches a construction company as debtor of such sums or as holder of rights in the property concerned.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-e5d49643-38d4-4629-a05e-38c0e92e45bb",
+      "inputSha256": "b3a897ea69feca7403598b6e2b64d869e6fb3bc70548ed6433a866a43c76025c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Every paragraph of art. 107 applies \"behoudens andersluidende bepalingen in Vlaamse regelgeving\". The record gives the five-year status by operation of law without this derogation and lists no exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the exception: unless Flemish regulation provides otherwise. Quote the clause.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The second paragraph, under which officials keep their status as judicial police officer, is not covered although the title says \"keep\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add it or remove \"keep\" from the title.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d1df8f6155c7cd5ec8f8c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e67641e0c7a5e1220859b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-647176539fb48398a8497256",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0285498894715760d7c4c60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d516645df2e616d08448ed08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b0209c369ef7cfc46586513",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b3a897ea69feca7403598b6e2b64d869e6fb3bc70548ed6433a866a43c76025c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "It settles the status of officials and bodies; it puts no duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-f0d48652-4746-4452-b14e-03bde36e3f4a",
+      "inputSha256": "4266aefe5dc6ada16bdc8f984c196e817230d120314743442d8574d73ac06251",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record describes a power with an information duty, not a definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Use kind \"reference\", or \"obligation\" for the duty to inform those present.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8822be21cc6903229e7902d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51dccc1fa9d93f0798381866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-071af930883186021b691e8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e960ccfaffdebba088adead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4bec2c05faa1d4a2b178fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-957f74c408f605446d2cb7ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4266aefe5dc6ada16bdc8f984c196e817230d120314743442d8574d73ac06251",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Supervisors can film findings on a site of a construction company under regulation that applies the decree, such as the VCRO.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-f3272746-5c56-410e-b1fa-f5e0bb2a0676",
+      "inputSha256": "4b38b83655b9177cab8595515605e5072c2ef4e6bafce36b485946055b774e5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Both the counting rule and the secured-dispatch rule of art. 7 apply only \"behoudens afwijkende bepalingen\", and the record states no exception. The decree does deviate: art. 67 uses working days, and art. 70 § 3 starts terms of oral security decisions at pronouncement. Applied without the reservation, the record gives wrong dates in those cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add the exception \"unless other provisions deviate\" for the first two paragraphs, with arts. 67 and 70 § 3 as examples.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c37b7c8906787ad52ca9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-125774abeb7cfdeca1bb28ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32192f1329247c675410b099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095fc2f3b0ff4fa8a81e3f95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3af1a08e60bcb42641274e22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ca4d4ec5cc0f8cd2e509dba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b38b83655b9177cab8595515605e5072c2ef4e6bafce36b485946055b774e5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company must count the procedural terms of the decree in this way when it receives enforcement correspondence under the VCRO or environmental rules.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-02b118c4-f3e0-44f6-879a-e98464e12257",
+      "inputSha256": "01bad8da09afd2f8246a9020adbce5b90da216deaf41564b11ef99e5caa8e30c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-04bd25f2032d877f61b04b31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7a7dd562d6e3cdc3af007c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-790c382369af9b32801bcd8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091e9cca1aa871c535b076a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b56b5d72edfc7ea73cd24df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50309828e9d146ff72170dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08380ff2ac34caa1507df1e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e6d8566434fd9247527c89d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Criminal Code articles 666 and 667: content not read"],
+      "attestation": {
+        "propositionSha256": "01bad8da09afd2f8246a9020adbce5b90da216deaf41564b11ef99e5caa8e30c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Supervisors can seal a building site or equipment under regulation that applies the decree, such as the VCRO; breaking the seal is then punishable for anyone on site.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-068b20f7-a371-4487-a2fa-2fa98fb8615f",
+      "inputSha256": "0b626d30e8cbe3de15d04de71faccc8063abb1e4723bcfe2a18f4760a8d302d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not state that the decree binds only for Flemish regulation that a decree has made subject to it (art. 3); it is not a general Flemish rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the article 3 scope condition, as in lk-38e32c70.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6ee49603f7037a448a39498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bf706a9ce3ef1bd89ba182a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76fde7b373d6d95824eda86f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-790c382369af9b32801bcd8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b626d30e8cbe3de15d04de71faccc8063abb1e4723bcfe2a18f4760a8d302d2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company addressed by a sanction, restoration or security decision under the VCRO or environmental rules must count its terms this way.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-07e4f292-3232-4358-9666-221c0375107d",
+      "inputSha256": "30ad2f0b8b99c9c15d42ce0bcc099b0b0eda9c052faa00652d8b1b550f5aee4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record exempts execution from the Flemish permits, authorisations or approvals \"whose breach led to the measures\". Art. 71 § 2, third paragraph, exempts it from those established by the Flemish regulation whose breach led to the measures. The breach concerns the regulation, not a permit; as worded, the exemption would seem to be missing where works were done without any permit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say: \"exempt from the permits, authorisations or approvals established by the Flemish regulation whose breach led to the measures\".",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not state that the decree binds only for Flemish regulation that a decree has made subject to it (art. 3); it is not a general Flemish rule. Sector law can also widen the exemption: archived heritage decree art. 11.1.1 adds the permits of the heritage decree and the VCRO.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the article 3 scope condition, as in lk-38e32c70.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e25b2617549f239ff6b21ecf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14bfaff509c05d9c6c3201d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39aa1121d3c082696012cc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "30ad2f0b8b99c9c15d42ce0bcc099b0b0eda9c052faa00652d8b1b550f5aee4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company as liable person or right holder, and for whether restoration works need a permit under the regulation that was breached.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-1bf78be8-78d0-4610-a7ff-e7d58809e6e4",
+      "inputSha256": "a1f41cc6fd0021d9b897379e70a81b95f4940dd885f68b5a56edc4749c90a0c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 86 of the decree says that the articles of chapter 10 apply only where the Flemish regulation expressly so provides, even when that regulation has made the decree applicable under article 3. Article 97 is in chapter 10, section 8. The record states the rule without this condition, and its scope limitation names only the article 3 gate. The difference is real: archived VCRO art. 6.1.2 includes section 8, while the declaration in DABM title XVI leaves it out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the condition: applies only where the sector regulation, besides declaring the decree applicable (art. 3), expressly includes chapter 10, section 8 (art. 86). Quote article 86 as evidence and extend the scope limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 37 is recorded as not read, but it is in the archived source: it lets the fining authority require supervisors to carry out investigative acts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the limitation with that content.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a30a300d2079118cfa42e711",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aae7af6d56836e08dbe999b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e17dab92953b3ee5ac99154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d08f5c07aaa636206fbd2aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83ba19803b9e74388d65fdb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f21b215b3e469ce6233706a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a1f41cc6fd0021d9b897379e70a81b95f4940dd885f68b5a56edc4749c90a0c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Under VCRO art. 6.1.2, which includes section 8, operational police can act as supervisors on a building site.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-22bc2bf4-933e-402d-a2a0-5dcbdc08071d",
+      "inputSha256": "88fe1a3be7b3a5180e7009ed0b7583dd5416630c2604c1404071e89b8a67f898",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not state that the decree binds only for Flemish regulation that a decree has made subject to it (art. 3); it is not a general Flemish rule. Vlaamse Codex Wonen art. 3.46 separately applies art. 72 to restoration measures claimed under that code.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the article 3 scope condition, as in lk-38e32c70.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef42d8525c8f428ab985cbca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0f80dd9b4b90757b52d7a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a526050367af073544a298e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "88fe1a3be7b3a5180e7009ed0b7583dd5416630c2604c1404071e89b8a67f898",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company on which restoration or security measures are imposed must report their execution; a contractor hired by the liable person is not addressed.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-317e501f-a6ea-40d1-8053-bbc8ce5c0076",
+      "inputSha256": "954fc13bd89de8a9d1e4bc0813a0480d2063eece637d12fc0b1573701f4672d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Under art. 85 § 4 the deed lets the restoration authority act in place of and at the cost of the new holder only on condition that the title against those originally ordered is still enforceable. The record gives the reservation for their obligations but leaves out this condition, which limits the liability of the buyer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add: \"and only while the title against those originally ordered is still enforceable\", and extend the quote.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Under § 5 the separate deed also remains due where the document is only in the measures register and no cancellation certificate is recorded there; under § 3 a certificate of execution under art. 72 counts as a cancellation certificate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both rules and update the limitation that §§ 1-3 were not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not state that the decree binds only for Flemish regulation that a decree has made subject to it (art. 3); it is not a general Flemish rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the article 3 scope condition, as in lk-38e32c70.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-360e0d4e0120116b3c737df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8960c4e4bea1a3b4be146f69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13bbed3c4a08aeb18efa7327",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "954fc13bd89de8a9d1e4bc0813a0480d2063eece637d12fc0b1573701f4672d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on the notary, but a construction company that transfers burdened property bears the cost of the deed, and one that buys it can bear execution costs.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-31d69acb-9e8d-40df-a483-cbb80006aa9d",
+      "inputSha256": "1cc6aa9c2da47ecb8c941660ab0fb3d2df3260f13b5e514f01e0cb647261bb75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The parenthesis \"enforcement officials\" is narrower than the text, which covers all persons who obtain information through powers given by the decree. Art. 83 § 6 refers to the sanction of art. 103 for misuse of register access, which notaries and estate agents also have.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove the parenthesis, or write \"for example enforcement officials\".",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record does not state that the decree binds only for Flemish regulation that a decree has made subject to it (art. 3); it is not a general Flemish rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the article 3 scope condition, as in lk-38e32c70.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f7e8c9a5db3849549205d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091e9cca1aa871c535b076a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b56b5d72edfc7ea73cd24df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1cc6aa9c2da47ecb8c941660ab0fb3d2df3260f13b5e514f01e0cb647261bb75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "It binds persons exercising powers under the decree, not a construction company under supervision.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-e7c82702-07db-4223-82e0-97c8e3f12067",
+      "inputSha256": "739e51162f6cee2fab913fa76c9df8c9356b76934432a52e20cbe91dfa0468b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 3, third paragraph, makes arts. 77-83 apply also to other Flemish regulation where the Flemish Government so decides, so the content of the register depends on which regulation is covered. Art. 83 § 6 makes access depend on a protocol and routes it through the Vastgoedinformatieplatform; a fee may be set. None of this is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add these scope and access conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c53ac3b22389bd15631822f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55ced680ab1dd384d5e7fa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0766a0e528a25932d30fb99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4ac1927a485278f6a9f9980",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "739e51162f6cee2fab913fa76c9df8c9356b76934432a52e20cbe91dfa0468b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on notaries and estate agents; a construction company is concerned only as a party to a property transfer.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-ecf981d1-26ad-4c74-a78e-e4737ef82808",
+      "inputSha256": "8f2d3bf923fe5d832f0de508334f1e2f6bb3e92a62e2bad4f30fad97519111a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/1",
+          "explanation": "The administrative fine of EUR 100 to 10,000 also applies to individually named addressees for as long as the penalty payment imposed on them cannot yet be forfeited under art. 70 § 4 (art. 65 § 4, second paragraph). The record names only persons not individually named and those named without a penalty payment, so it leaves out a group that is liable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add: \"or named, for as long as the penalty payment imposed cannot be forfeited under art. 70 § 4\".",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The breach of a security decision appears only in the title and quantities; the action covers obstruction only. lk-c5cdf1b8 and lk-c615dc04 already treat the two rules separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split along those two records or link them.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation places the supervisory rights in arts. 22 ff.; arts. 22-24 concern the extended search of information systems, while the general rights are in arts. 11-19.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Correct the reference to chapter 2, in particular arts. 11-19.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5091e9cca1aa871c535b076a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b56b5d72edfc7ea73cd24df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e2441a98688c01e8876e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb1acf103baa3cf87667c9b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19c5cce9ecce2079040e4d92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8f2d3bf923fe5d832f0de508334f1e2f6bb3e92a62e2bad4f30fad97519111a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company and its site staff can obstruct a supervisor or disregard a security decision under regulation that applies the decree, such as the VCRO.",
+        "blind": true
+      },
+      "notes": "Compared with the archived source text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-16843c81-8e65-4d76-a17c-c969e5dbe2d6",
+      "inputSha256": "a8f2fcd2751f059aca99229d1e76f136139aca63d47b73441dadf4eb36148003",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The Vlaamse Codex Wonen is archived (flemish-housing-codex-decree-2020-07-17), so the permit can be described: art. 3.2 lets a municipality provide for it by regulation; it requires a conformity certificate of at most one year old for every room, and it is valid for at most five years. The same article lets municipalities set stricter norms for rooms, so 12 m² and 8 m² can be higher locally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Replace the limitation that the decree was not read with these rules, and add stricter municipal norms as a condition.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 12 m² is the total net floor area of the living rooms listed in annex 5, part F (art. 3.2 § 3, second paragraph); the record gives an area without saying how it is measured.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the net floor area basis.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0e6c44e444cbc06b4bfb84f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6baa153717191771d7f9b5ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b9bae56fbcfef0d2afe9129",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-015495651dc021c44ee4da19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c209f147cbf8dea9d09e9b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e632e1d9e44cb9bcaf6e6730",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Besluit Vlaamse Codex Wonen van 2021, annexes 4, 5, 6 and 6/2: technical-report models not read"
+      ],
+      "attestation": {
+        "propositionSha256": "a8f2fcd2751f059aca99229d1e76f136139aca63d47b73441dadf4eb36148003",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that lets or provides rooms to its workers in the Flemish Region meets these minimum areas.",
+        "blind": true
+      },
+      "notes": "Compared with the archived Codex text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-4c4da517-93e1-4ca3-9b51-0b3d2f9e2794",
+      "inputSha256": "52cbd3d10e90a038324aff469b7f8df722d65ed486a91b49b79665b7435c372c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record caps a loan for renovation works at the lender's own estimated cost including VAT. Art. 5.121 caps the loan at a combination of elements: purchase price with taxes and notary costs, the ground-lease fee, the estimated cost of the works increased by notary costs, and certain debts. The works element is one component and omits the notary costs that the quoted text itself adds, so the stated cap is too low.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "State that the cap is the combination of the elements of art. 5.121, in which the works count for the lender's estimated cost including VAT plus notary costs, within the overall limit of the sale value after the works.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.130, first paragraph, last sentence, is missing: no loan can be granted if borrowing the amount for the necessary works would make the borrower insolvent.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add this exclusion.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"Borrow the estimated amount above 1000 euro\" can be read as borrowing only the excess, while the quantities field says that the amount is borrowed when it exceeds 1000 euro.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Align the title with the quantities field.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64afa111a91bbdd89e1196ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c19b2dd832f52fd0c9a128b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13a4aa5a727168f7f926c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed4cf9ee49fe549d2120c0ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "52cbd3d10e90a038324aff469b7f8df722d65ed486a91b49b79665b7435c372c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It binds lender and borrower; a construction company renovating for such a customer is affected through staged payment and the permit condition.",
+        "blind": true
+      },
+      "notes": "Compared with the archived Codex text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-92c5d652-19a3-4741-af73-4869294b7791",
+      "inputSha256": "5d55ad5eb71a59f275fef1e23de35ab4bbffbb9a3ead1b46c52b0405a0b89bd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lets the minister amend the standards as a whole. The minister may amend the description, file composition and specification; the simulation tables can be amended only by the Flemish Government.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Distinguish the two amending authorities.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archive holds the ministerial decree of 12 February 2026 (in force 7 March 2026), which adopts the Bouwtechnisch Bestek Woningbouw under art. 4.2, sixth paragraph; its annex is not reproduced there. The record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Refer to that ministerial decree as the current adoption of the specification and keep the note that its content was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e9a5c9f18c8867ebf9564cec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ed5ad9d6200f2f6d00c4abb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8072e0951114b4ee4f186113",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Bouwtechnisch Bestek Woningbouw, annex to the ministerial decree of 12 February 2026: not reproduced in the archive"
+      ],
+      "attestation": {
+        "propositionSha256": "5d55ad5eb71a59f275fef1e23de35ab4bbffbb9a3ead1b46c52b0405a0b89bd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company tendering for social housing works in Flanders meets this specification through the tender documents.",
+        "blind": true
+      },
+      "notes": "Compared with the archived Codex text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-92f774dc-840a-4f73-a57e-b7df2c66069e",
+      "inputSha256": "2c794d53fc1fc6f04e1c68b23e121c023e00d80e909f7e59a7156e0b2c16bfe1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.57, to which art. 5.57/1 refers, is archived in its version from 10 October 2026. It now names housing companies as initiators, with municipalities and intermunicipal bodies by derogation. The wider group of other subsidised initiators is therefore mainly relevant for subsidies received earlier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add this to the limitation on art. 5.57/1.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-553202c72861a1043052691a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb74967fbce0e7667484523",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c41290035a4a9dad748b593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c926edc3518a97fd59809321",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3112aa998022a9e72a55969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22725e4841b713c078442cf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fcad7aff1d9719bc2bac6c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e3ac1a41a06559145765a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93d9db1f9174cf3be5f710e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2c794d53fc1fc6f04e1c68b23e121c023e00d80e909f7e59a7156e0b2c16bfe1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It limits what a construction company may design or build for the buyer of a social lot, though the norm binds seller and buyer.",
+        "blind": true
+      },
+      "notes": "Compared with the archived Codex text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-a56951f8-8343-4da0-907b-b8aa3523d99e",
+      "inputSha256": "16177ca72916b8a536ca98a7f449e6d117e9e2abae2e476e2c17eebd54b809ee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Annex 24, art. 2, first paragraph, 2°, also forbids the buyer to dispose of the lot and the dwelling, or to grant a right in rem on them, during the same ten-year term. The article also sanctions breach of the occupation and volume-proof duties and disposal before or during construction. The record lists the duties of the buyer without the ban on disposal and does not disclose the gap in its limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the ban on disposal and on granting rights in rem for the ten-year term, and mention the compensation for breach of points 2° and 3° and for disposal before or during construction. Extend the quote in e2.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Personal occupation is met when at least one of the purchasers, or after death an heir who inherited a right in rem, lives there.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add this qualification.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fcad7aff1d9719bc2bac6c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e3ac1a41a06559145765a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93d9db1f9174cf3be5f710e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c926edc3518a97fd59809321",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3112aa998022a9e72a55969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22725e4841b713c078442cf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-088c1ad65b70401dd44a10a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5f8009b4bc4c77ea461464f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04b4f721ad43ef737794386",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16177ca72916b8a536ca98a7f449e6d117e9e2abae2e476e2c17eebd54b809ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duties rest on the buyer; a construction company building for that buyer is affected by the four-year wind-tight date and provisional acceptance.",
+        "blind": true
+      },
+      "notes": "Compared with the archived Codex text of the cited article and its neighbours."
+    },
+    {
+      "propositionId": "lk-bbe3a2c2-0a85-42e5-a910-55b051aa5d37",
+      "inputSha256": "3d6634518a847156cae1131b4487c4c567e2145f3d0c9ab1a9500686f428476d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The record says that the works are due within the term of art. 3.12 § 1, second subparagraph, of the Vlaamse Codex Wonen. The archived code (version from 1 January 2025) sets no term there. The term is in § 2, first subparagraph: at most fifteen days, for urgent works on category III defects found in the conformity examination. The cross-reference in art. 3.18 does not match the current code.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the term from art. 3.12 § 2 (at most fifteen days, urgent works for category III defects), note that the reference in art. 3.18 to § 1 does not match, and cite the archived code.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 3.12 is recorded as not read although the code is archived. It also provides that the mayor may have the works done and recover the costs from the holder of the real right if the term is missed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation and add this consequence.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4fc642ad6abb4195a7759048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c75c6590364b7f0ca3e8dbfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9b750779f7e46269b9923fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d6634518a847156cae1131b4487c4c567e2145f3d0c9ab1a9500686f428476d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is addressed if it must itself carry out the imposed works, for example as owner; as hired contractor it only works within the short term.",
+        "blind": true
+      },
+      "notes": "Compared with the archived Codex text of the cited article and its neighbours."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.7,
+      "detail": "run once by the orchestrator at 3f41124255ee1a1a66de39ab021ce41aa4b29a2a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.5,
+      "detail": "run once by the orchestrator at 3f41124255ee1a1a66de39ab021ce41aa4b29a2a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
