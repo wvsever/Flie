@@ -1,0 +1,740 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T16:00:32Z",
+  "executorCommit": "49bdceb7e7b13b8c6144261ab5cba2f419207bc5",
+  "requestCommit": "6f1c60048be79bd013de3ab1b2cdbdeb30864a57",
+  "resourceUsage": {
+   "processCpuNanoseconds": 179665777,
+   "processPeakRssBytes": 1018212352,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 179665296,
+   "waitedChildCpuNanoseconds": 4081000,
+   "waitedChildPeakRssBytes": 1018212352
+  },
+  "runAttempt": "1",
+  "runId": "51810845232",
+  "startedAt": "2026-12-25T16:00:32Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-f60b4acc-c866-4cca-a271-41bffcf4f9a9",
+ "requestSha256": "01b3d924f9dd56ec52c0cdd70c95e81162282f000b88f29c5420fb3e80fbe2d8",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ba6af2418fd95d3b228db077d1a47ee840d940e0d8d2db307f5f55ce69238fac",
+   "digestVersion": "2",
+   "executorCommit": "49bdceb7e7b13b8c6144261ab5cba2f419207bc5",
+   "mainCommit": "49bdceb7e7b13b8c6144261ab5cba2f419207bc5",
+   "propositionDigests": {
+    "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27": "c283e50ca000219de1a0a3c50b95b0a4955134aa850fad8595d9039cbfca906f",
+    "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef": "a4e2e60f53c46072d6f9814514025a9c0f86232e5669d78f74110ff44b38be9f",
+    "lk-76c807dd-9df4-4d7c-98b5-a226f334174b": "e4e6921b3fab2729368cf3d22b3c121991f8fa78917a17168c30bed5030dc5fa",
+    "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e": "14968cb3a3756cd56ea8a132f434998b1764b4851d9a0b6a99e82a2cae75905a",
+    "lk-8ef552e0-68e2-417e-982f-d0d38536c638": "13ee0506e208474d6fe358eb92eabb7048817e1b7420fee6fad2fa439a8ef6bb",
+    "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9": "9a4f672e1d9b83790781781002935b73b124707b86030d6cef8e885f4003cc50",
+    "lk-cdd56278-f35c-457d-8125-97b9d43531b1": "d6401cb17b11e088d65059bce91bf562fa1d69472f611043d6ab478bdfcfb380"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "53f35bf3703c1f0ee321cf23165393ce219367cbe61cb744ccde4bac846957cd",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "900b243a4becfd078b6f063bf6f12f587f2832104fc98ade49c5ebf0b31bd2b3",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 900b243a4bec; this record has 9a4f672e1d9b",
+      "propositionId": "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9a4f672e1d9b83790781781002935b73b124707b86030d6cef8e885f4003cc50",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4dfcdd07287c93158e825a6c",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-399537f03865a96254ff067e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-1ff815e6ea54b2455ddb6842",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-1ff815e6ea54b2455ddb6842",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+    "valid": true
+   },
+   {
+    "currentDigest": "df4dc70be0335548c43ee380c04486fa8b15040d9f920b103d2a24f99e35de77",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest df4dc70be033; this record has d6401cb17b11",
+      "propositionId": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d6401cb17b11e088d65059bce91bf562fa1d69472f611043d6ab478bdfcfb380",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8a8c23d6a792ded19845b76e",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8965177a059f3d222a656328",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-8965177a059f3d222a656328",
+      "sourceId": "brussels-brudalex-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+    "valid": true
+   },
+   {
+    "currentDigest": "3c9efe77fd8da0a2f5059b548797bf624448029024a2e568cec9011c5b306a58",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 3c9efe77fd8d; this record has a4e2e60f53c4",
+      "propositionId": "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "a4e2e60f53c46072d6f9814514025a9c0f86232e5669d78f74110ff44b38be9f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-7bbc98139f770ebf4aef1ca9",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a054d158df4241ca25d91d1a",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-4636eb36b2602903b8cccd3a",
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-b310428ff76e687f962ed399",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+    "valid": true
+   },
+   {
+    "currentDigest": "f48e3d602ac9ae25554c7db50dcb8aa166b94fea4d864aad19d827d64325021f",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f48e3d602ac9; this record has e4e6921b3fab",
+      "propositionId": "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "e4e6921b3fab2729368cf3d22b3c121991f8fa78917a17168c30bed5030dc5fa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e24",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e25",
+      "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e26",
+      "passageId": "p-a054d158df4241ca25d91d1a",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e27",
+      "passageId": "p-4636eb36b2602903b8cccd3a",
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e28",
+      "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e29",
+      "passageId": "p-b310428ff76e687f962ed399",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+    "valid": true
+   },
+   {
+    "currentDigest": "b2eda0d67a9f05995da3ea93a7cb47cfb66e8d7871085766c3c0f5c858be717c",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest b2eda0d67a9f; this record has 14968cb3a375",
+      "propositionId": "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "14968cb3a3756cd56ea8a132f434998b1764b4851d9a0b6a99e82a2cae75905a",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-f0aae65fc568aab35e5e7188",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-7bbc98139f770ebf4aef1ca9",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-7bbc98139f770ebf4aef1ca9",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-7bbc98139f770ebf4aef1ca9",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-7bbc98139f770ebf4aef1ca9",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-7bbc98139f770ebf4aef1ca9",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-7bbc98139f770ebf4aef1ca9",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-ac52739bd3a3f411b4e55eb5",
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e17",
+      "passageId": "p-ac52739bd3a3f411b4e55eb5",
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e18",
+      "passageId": "p-ac52739bd3a3f411b4e55eb5",
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e19",
+      "passageId": "p-47047d7638a6f757253f78fa",
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e20",
+      "passageId": "p-a054d158df4241ca25d91d1a",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e21",
+      "passageId": "p-4636eb36b2602903b8cccd3a",
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e22",
+      "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e23",
+      "passageId": "p-b310428ff76e687f962ed399",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+    "valid": true
+   },
+   {
+    "currentDigest": "ad49603b39326b6ca95fdd358834714e64b7074e5f86030fbf662802e8d52443",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest ad49603b3932; this record has 13ee0506e208",
+      "propositionId": "lk-8ef552e0-68e2-417e-982f-d0d38536c638",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "13ee0506e208474d6fe358eb92eabb7048817e1b7420fee6fad2fa439a8ef6bb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-77edff6124651ccc0d87333c",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-7bbc98139f770ebf4aef1ca9",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-a054d158df4241ca25d91d1a",
+      "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-4636eb36b2602903b8cccd3a",
+      "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-b310428ff76e687f962ed399",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a354e8a9fef68c3e5fc882bc",
+      "sourceId": "flemish-lez-government-decree-2025-11-28",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-8ef552e0-68e2-417e-982f-d0d38536c638",
+    "valid": true
+   },
+   {
+    "currentDigest": "fd309d91b430401a7393194a905144c7446ee1a0bdd01dae6716e8191e9d3585",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest fd309d91b430; this record has c283e50ca000",
+      "propositionId": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "c283e50ca000219de1a0a3c50b95b0a4955134aa850fad8595d9039cbfca906f",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1a672e2bbb41219d98cbca47",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-ee3b80a37c4f180be215d694",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1a672e2bbb41219d98cbca47",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 7
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 7,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 7,
+   "valid": 7
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "OK"
+}
