@@ -1,0 +1,849 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c5eddfa7da9b9c8be5b18960",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:16:58Z",
+  "completedAt": "2026-12-25T04:31:53Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-enforcement-framework-decree-2023-codex",
+      "sourceSha256": "014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9"
+    },
+    {
+      "sourceId": "flemish-heritage-actor-subsidies-amendment-2026-10-16",
+      "sourceSha256": "90383df1c9fbc47f0ffdd6b7e7918407216ec7a4695b6ee5955f4c79a5b5b735"
+    },
+    {
+      "sourceId": "flemish-heritage-enforcement-amendment-2025-12-12",
+      "sourceSha256": "5537621c31010708299b4f5cfd9116f2908b53b5da8838c0f1da9c711aba0947"
+    },
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    }
+  ],
+  "assigned": [
+    "lk-0b160003-a110-4e16-8016-00000000d420",
+    "lk-0b160003-a110-4e16-8016-00000000d481",
+    "lk-0b160003-a110-4e16-8016-00000000d7a1",
+    "lk-0b160003-a110-4e16-8016-00000000dacd",
+    "lk-0b160003-a110-4e16-8016-00000000dbfb",
+    "lk-0b160003-a110-4e16-8016-00000000dccf",
+    "lk-0b160003-a110-4e16-8016-00000000dcd0",
+    "lk-0b160003-a110-4e16-8016-00000000df0d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d420",
+      "inputSha256": "a804e711e33ba64ecac9c314fde178361d6da57c0852c60efab4881a218780b5",
+      "outputSha256": "2533f7390aac342b1ce4bb56fa47ece3b453ef39f4608216a60a3390259f4186",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The disposal rule only concerns property removed/stored pursuant to art. 71 §1 second paragraph during required ex officio execution. Article 12.6.4 §§1–2 require a custody report, a copy to the person who controlled the property and known different right holder, preservation/return and conditional retention for costs; §3's 14-day clock depends on this copy.",
+          "proposedCorrection": "Add §§1–2 and link Kaderdecreet art. 71. Explicitly identify copy recipients and distinguish timely claim/return from unclaimed disposal; retain the different cost condition for right holders not liable for restoration.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 12.6.4, § 1 (p-888c584b8aa8c1db66b30021), limits the regime to goods removed and stored under article 71, § 1, second paragraph, of the Framework Decree (p-e25b2617549f239ff6b21ecf, 'het meevoeren en opslaan van ter plaatse aanwezige zaken, als de ambtshalve uitvoering dat vereist') and requires a storage report whose copy goes to the person who had the goods under control and, if another and known, the rightholder. § 2 (p-2a8380afe148dd87f508d443) requires custody and return and allows suspension of release until execution and storage costs are paid, or only storage costs where no rightholder is the liable offender or an article 71, § 2, second paragraph, rights holder. These are now conditions with exact quotations e4-e9; the timely claim and return are distinguished from disposal after ninety days.",
+          "resolutionEvidence": [
+            "p-888c584b8aa8c1db66b30021",
+            "p-2a8380afe148dd87f508d443",
+            "p-69c9bbbed96f5ceb486df204",
+            "p-e25b2617549f239ff6b21ecf"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f2] The early-disposal route requires disproportionate storage plus estimated disposal cost relative to value. The absolute 14-day protection runs from provision of the §1 copy; the narrow exception is dangerous substances or substances liable to deteriorate earlier, not every item normally regarded as perishable. Sale is preferred to gratuitous transfer/destruction when possible.",
+          "proposedCorrection": "Encode 90 days from actual removal and 14 days from copy provision separately; qualify earlier deterioration and reasonable identification/notice efforts. No blanket early disposal power.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. § 3, second paragraph, allows earlier disposal only when storage costs plus estimated disposal costs become disproportionately high 'in verhouding tot de waarde van de zaak'; the reasonable efforts concern only 'de voorgenomen eigendomsoverdracht of vernietiging'. The fourteen-day bar runs from the copy of § 1 and its exception is 'gevaarlijke stoffen of eerder aan bederf onderhevige stoffen'. The record now states ninety days from removal and fourteen days from the copy as separate timing entries, the value comparison and the limited notice efforts as an exception, and sale before free transfer or destruction.",
+          "resolutionEvidence": ["p-69c9bbbed96f5ceb486df204", "p-888c584b8aa8c1db66b30021"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 12.6.4, § 3, second paragraph, allows earlier disposal only when storage costs plus the estimated disposal costs become disproportionately high in relation to the value of the item; the record omits 'in relation to the value of the item'. The reasonable efforts to identify and inform the rightholder concern the intended free transfer or destruction, not a sale; the record attaches them to all earlier action.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the value comparison and limit the identification and notice efforts to an intended free transfer or destruction; put the early-disposal rule in exceptions.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "Accepted. The exception now states the comparison 'in verhouding tot de waarde van de zaak' and limits the reasonable identification and notice efforts to an intended free transfer or destruction (§ 3, second paragraph), and is in exceptions.",
+          "resolutionEvidence": ["p-69c9bbbed96f5ceb486df204"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The 14-day bar runs from delivery of the copy of the storage report of § 1 (to the person who had the goods under control and the known rightholder), and the whole regime applies to goods removed and stored under article 71, § 1, second paragraph, of the Flemish Enforcement Framework Decree during ex officio execution. The record says only 'copy delivery' and does not state this scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the storage report copy of § 1 and the article 71, § 1, second paragraph, scope; put the 14-day bar in timing with the dangerous or perishable exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"],
+          "resolutionNote": "Accepted. The fourteen-day bar now runs from the copy of the § 1 storage report, given to the person who had the goods under control and the known rightholder, and is in timing with the exception for dangerous substances or substances that deteriorate earlier; the article 71, § 1, second paragraph, scope is a condition.",
+          "resolutionEvidence": [
+            "p-888c584b8aa8c1db66b30021",
+            "p-2a8380afe148dd87f508d443",
+            "p-69c9bbbed96f5ceb486df204",
+            "p-e25b2617549f239ff6b21ecf"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 12.6.4 applies only to goods removed and stored under the power in article 71, § 1, second paragraph, of the Flemish Enforcement Framework Decree (ex officio execution of a restoration or security measure). The record leaves out that trigger, which is stated in § 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the rule covers goods removed and stored during ex officio execution under article 71, § 1, second paragraph, of the framework decree, and that the 14 days run from delivery of the copy of the custody report of § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The scope of article 71, § 1, second paragraph, of the Framework Decree (ex officio execution) is now a condition with quotations of § 1 and of article 71, § 1 (e4, e9); the fourteen days run from the copy of the § 1 storage report.",
+          "resolutionEvidence": ["p-888c584b8aa8c1db66b30021", "p-e25b2617549f239ff6b21ecf"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f2] The duty to make reasonable efforts to identify and inform the rightholder concerns the intended free transfer or destruction ('voorgenomen eigendomsoverdracht of vernietiging'), not sale; the record attaches it to all earlier action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Limit the reasonable-efforts duty to an intended free transfer or destruction, as in § 3, second paragraph.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Accepted. The reasonable-efforts duty is now limited to the intended free transfer or destruction, as § 3, second paragraph, states ('van de voorgenomen eigendomsoverdracht of vernietiging').",
+          "resolutionEvidence": ["p-69c9bbbed96f5ceb486df204"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-888c584b8aa8c1db66b30021",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a8380afe148dd87f508d443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69c9bbbed96f5ceb486df204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e25b2617549f239ff6b21ecf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: scope, storage report, custody and return added; early-disposal exception and fourteen-day bar corrected.",
+      "unreadSources": [
+        "Framework Decree article 71, § 2, second paragraph (holders of rights): not read for this record."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d481",
+      "inputSha256": "e862cf4bd56da2fba8609f7dc4841da75e5d6dd7bc440ed6f585b989a74fedba",
+      "outputSha256": "92428e98d11a744311d8bf4147b12a6268527271124702e37f9217632ce97d13",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-20261223-rv2d f1] The action says \"60% of annual proceeds\" without saying which proceeds. The text limits it to the proceeds, collected yearly by the Flemish authorities, of the administrative prosecution of the offences and infringements of Articles 11.2.2 and 11.2.4 of the Heritage Decree, Articles 13/1 and 13/2 of the decree of 29 March 2002 on nautical heritage, and Articles 103 and 104 of the framework decree.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add \"of the administrative prosecution of the listed offences and infringements, collected by the Flemish authorities\".",
+          "evidenceIds": ["e1"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. The action now names the proceeds of the administrative prosecution of the offences and infringements of articles 11.2.2 and 11.2.4 of the Immovable Heritage Decree, articles 13/1 and 13/2 of the nautical heritage decree and articles 103 and 104 of the Framework Decree, collected yearly by the Flemish authorities, as article 12.7.1, first paragraph, states.",
+          "resolutionEvidence": ["p-02c51cb94b8fc2381a0d77b9"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The 60% calculation is accurate for annual amounts collected by the Flemish authority after forced recovery costs; the action omits the statutory list of qualifying administrative prosecutions (heritage decree arts. 11.2.2/11.2.4, maritime heritage decree arts. 13/1–13/2, framework arts. 103–104) and does not explicitly identify the underlying PV or report of establishment. Not a general share of enforcement proceeds.",
+          "proposedCorrection": "Keep the percentage and deduction; limit to listed offences/infringements, annual collections and the municipality of establishment with a qualifying report author. Classify as municipal/contextual knowledge, not contractor income or an extra fine.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 12.7.1 limits the share to the proceeds of the administrative prosecution of the listed offences and infringements collected yearly by the Flemish authorities, for the municipality where the establishment took place, on condition that municipal, intermunicipal or local police staff drew up the official report or establishment report. The action, actor, condition and quantity (60% after forced-recovery costs) now say so, and a limitation states that the record creates no fine or payment duty for an offender or contractor.",
+          "resolutionEvidence": ["p-02c51cb94b8fc2381a0d77b9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02c51cb94b8fc2381a0d77b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: listed offences, yearly collection, report condition and proceeds definition stated."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d7a1",
+      "inputSha256": "3bd8bf8c121243dd906557b21b1fbda678be42b1135fc82c9b17639a338dcce0",
+      "outputSha256": "05524494933a47de633934527c050d025c6dc9d95c695f8b61fc637ac0d9d56f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The proposition represents only two of ten mandatory groups in art. 10.3.6. Missing maximum amount, cost eligibility, maximum duration/start date, total budget, participation conditions, criteria, complete application/selection procedure and possible execution/reporting/control/payment rules.",
+          "proposedCorrection": "Represent all mandatory groups and nested items a–e and a–b; preserve optional wording where present. Search existing records before expanding or splitting; retain link to art. 10.3.8 criteria and art. 10.3.13 reporting.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Article 10.3.6, second paragraph, requires the minister to fix 'al de volgende elementen' 1° to 10°, with sub-items a) to e) under 9° and a) and b) under 10° ('de eventuele nadere regels'). The action now lists all ten with exact quotations e5-e19; the links to article 10.3.8 (additional criteria) and article 10.3.13 (final report term) are kept. Existing records were searched: lk-4fbf01be-8364-4297-993d-3db84b8afbc5 states the rate limits and lk-0f770868-0043-49c3-82a0-b54c16805caa the selection date; neither holds the list, so the record was completed, not split.",
+          "resolutionEvidence": ["p-36d769862251ffbb050f7b50"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f2] Art. 10.3.10/1 requires prior advice of the Inspection of Finance for the decision launching the call; art. 30 of BVR 3 April 2026 retains older rules for pre-15 April calls.",
+          "proposedCorrection": "Link the existing prior-control proposition and verify its current digest; distinguish unconditional launch advice from the >EUR 500,000 award advice. Acquire and cite the transitional amending act.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "missingSource": "BVR 3 April 2026, NUMAC 2026003125, arts. 30 and 32; https://refli.be/nl/lex/2026003125 (published statutory text mirror; not found in current generated source registry)",
+          "resolutionNote": "Accepted. The amending decree of 3 April 2026 is archived (flemish-heritage-subsidy-amendment-2026-04-03): article 30 keeps the earlier rules for calls launched before its entry into force and article 32 fixes that at 15 April 2026; this is now a condition with exact quotations. The launch-advice record lk-d76bd5d6-b22a-456b-a46f-b7de8f372739 (article 10.3.10/1, 1°, no amount) and the separate grant-advice record above EUR 500,000 lk-59cfc5fe-cdfa-444f-a809-f1aaa0b321c6 (10.3.10/1, 2°) are named in a limitation; both are ACTIVE on main.",
+          "resolutionEvidence": [
+            "p-7dd6385670316275e32659bc",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-8ea9f458f1f09c736dcf97b5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-20261223-rv16a f1] The record does not say from which calls the text applies. Article 30 of the decree of 3 April 2026 (p-7dd6385670316275e32659bc): 'Op projectoproepen voor een projectsubsidie als vermeld in artikel 10.3.6 [...], die gelanceerd zijn vóór de datum van inwerkingtreding van dit besluit, zijn de regels die golden voorafgaand aan die datum van toepassing.' Article 32 sets that date at 15 April 2026. A call launched now must follow the current text, so the claim itself is right.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: applies to calls launched on or after 15 April 2026 (decree of 3 April 2026, articles 30 and 32).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Condition added: the call is launched on or after 15 April 2026; earlier calls follow the earlier rules (articles 30 and 32 of the decree of 3 April 2026).",
+          "resolutionEvidence": ["p-7dd6385670316275e32659bc", "p-d371d3dc3db90efbb37f2f9c"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 10.3.6, second paragraph, requires the call to fix ten elements (theme, objectives and target group; subsidy rate; maximum amount; eligible costs; duration and latest start; total budget; participation conditions; assessment criteria; application and selection procedure; optional rules on execution, reporting, supervision and payment). The record quotes only 1° and 2°; 'among required elements' signals but does not give the full list.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "List all ten elements or narrow the title to publication plus the first two elements.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "resolutionNote": "Accepted. All ten elements of article 10.3.6, second paragraph, are now listed in the action with exact quotations.",
+          "resolutionEvidence": ["p-36d769862251ffbb050f7b50"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f2] Article 30 of the amending decree of 3 April 2026 keeps the earlier rules for project calls launched before its entry into force on 15 April 2026 (its article 32); the record gives only the publisher start date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that the rule applies to calls launched from 15 April 2026 and that earlier calls follow the earlier rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The transitional rule of article 30 and the date of article 32 of the decree of 3 April 2026 are now a condition; the earlier text is stated as not archived.",
+          "resolutionEvidence": ["p-7dd6385670316275e32659bc", "p-d371d3dc3db90efbb37f2f9c"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 30 of the Flemish Government decree of 3 April 2026 (flemish-heritage-subsidy-amendment-2026-04-03) provides that project calls under article 10.3.6 launched before that decree's entry into force (15 April 2026, article 32) remain governed by the rules that applied before that date. The record states the new rule without this transitional limit and still calls its 15 April 2026 start an unverified publisher date, although the archived amending decree fixes it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the transitional exception: calls launched before 15 April 2026 follow the rules that applied before that date (article 30 of the decree of 3 April 2026); state that article 10.3.6 in this wording applies from 15 April 2026 (article 32).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The transitional exception (article 30) and the start on 15 April 2026 (article 32) of the archived decree of 3 April 2026 are now a condition with exact quotations; a limitation states that article 10.3.6 got this wording from article 7 of that decree and that the earlier text is not archived.",
+          "resolutionEvidence": [
+            "p-7dd6385670316275e32659bc",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-c01efbe3554836f1763655c9"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f2] The article requires the call to set all ten listed elements (also maximum amount, eligible costs, duration and latest start, total budget, participation conditions, assessment criteria, application and selection procedure, and optional rules on reporting and supervision); the record names only theme, objectives, target group and rate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "List all ten mandatory elements of article 10.3.6, second paragraph, or say plainly that the record covers only items 1 and 2.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. All ten mandatory elements are now listed.",
+          "resolutionEvidence": ["p-36d769862251ffbb050f7b50"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01efbe3554836f1763655c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: all ten call elements listed; transitional rule added.",
+      "unreadSources": ["Text of article 10.3.6 in force before 15 April 2026: not archived."]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dacd",
+      "inputSha256": "08bf4e439e688fd9b9daa5a2a8f77e0ee784a178ee2f91e99809fa386c26b194",
+      "outputSha256": "2cb5def5ddb05656689bcabbfa2e73f4220992f990dee05866a6e575e8a60ff1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The minister's discretionary §4 power is accurately paraphrased, but art. 30 of the amending BVR keeps pre-15 April 2026 calls under prior rules. This record lacks that boundary and does not distinguish the ordinary call from the special art. 10.3.19 award-decision route.",
+          "proposedCorrection": "Add the transitional rule and anchor §4 to art. 10.3.2/6 ordinary calls and §2 mandatory report baseline. Distinguish minister's optional further details from a claim that the call itself determines every statutory reporting requirement.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "missingSource": "BVR 3 April 2026, NUMAC 2026003125, arts. 30 and 32; published statutory text mirror https://refli.be/nl/lex/2026003125",
+          "resolutionNote": "Accepted. Condition added from articles 30 and 32 of the archived decree of 3 April 2026 (calls launched before 15 April 2026 follow the earlier rules). The power is tied to the project call and to the final reports of § 2, whose term the call sets (§ 2 quoted as e2); a limitation names the binding rules of §§ 1, 2, 3 and 5 and distinguishes the special subsidy of article 10.3.19, whose payment and reports follow its § 6 with the term in the award decision. The record states only an optional power to set further rules, not that the call determines every reporting requirement.",
+          "resolutionEvidence": [
+            "p-4316a6e3300c809ae3e128b7",
+            "p-b372020f58867e622e9a5aab",
+            "p-7dd6385670316275e32659bc",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-e72595d9cb3b4855121149cf"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-20261223-rv16a f1] The record does not say from which calls the text applies. Article 30 of the decree of 3 April 2026 (p-7dd6385670316275e32659bc): 'Op projectoproepen voor een projectsubsidie als vermeld in artikel 10.3.6 [...], die gelanceerd zijn vóór de datum van inwerkingtreding van dit besluit, zijn de regels die golden voorafgaand aan die datum van toepassing.' Article 32 sets that date at 15 April 2026. The power is used in the call itself, so a new call is always covered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: applies to calls launched on or after 15 April 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Condition added: the call is launched on or after 15 April 2026 (articles 30 and 32 of the decree of 3 April 2026).",
+          "resolutionEvidence": ["p-7dd6385670316275e32659bc", "p-d371d3dc3db90efbb37f2f9c"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 10.3.13 has its present wording from the decree of 3 April 2026 (in force 15 April 2026, article 32); under its article 30 calls launched before that date keep the earlier rules. The record does not say so.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the transitional rule of article 30 of the decree of 3 April 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The transitional rule of article 30 of the decree of 3 April 2026 is now a condition; a limitation states that article 14 of that decree replaced article 10.3.13 and that the earlier text is not archived.",
+          "resolutionEvidence": [
+            "p-7dd6385670316275e32659bc",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-12d1ac7d4085c1d792682275"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 30 of the Flemish Government decree of 3 April 2026 (flemish-heritage-subsidy-amendment-2026-04-03) provides that project calls under article 10.3.6, and so the subsidies granted under them, launched before that decree's entry into force (15 April 2026, article 32) remain governed by the rules that applied before that date. The record states the new rule without this transitional limit and still calls its 15 April 2026 start an unverified publisher date, although the archived amending decree fixes it. For subsidies under such older calls the payment and balance rules of the replaced article 10.3.13 apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that § 4 of article 10.3.13 in this wording applies to subsidies under calls launched from 15 April 2026; calls launched earlier follow the earlier rules (article 30 of the decree of 3 April 2026).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Condition added from articles 30 and 32 of the archived decree of 3 April 2026; a limitation states that the earlier text of article 10.3.13, which would govern subsidies under earlier calls, is not archived (UNKNOWN).",
+          "resolutionEvidence": [
+            "p-7dd6385670316275e32659bc",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-12d1ac7d4085c1d792682275"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4316a6e3300c809ae3e128b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b372020f58867e622e9a5aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca54d8aa75914a4a9fd26891",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16daf121e88784c9277c1ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03782631fcdef38084e23b09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d1ac7d4085c1d792682275",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: transitional rule added; power tied to the call and § 2 reports; article 10.3.19 distinguished.",
+      "unreadSources": ["Text of article 10.3.13 in force before 15 April 2026: not archived."]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dbfb",
+      "inputSha256": "5627b31e514a4eb749fdd64ecf410d63dc8b5e5c7a32993f53fd32bab2a0473d",
+      "outputSha256": "1085770a18ee8f2f8d9e72079ff1a69da04c40f584918ae0864e94d4bf91cc7f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The threshold is exact, but the action is generic and does not identify the specific art. 10.3.19 §1 minister-initiated exceptional, unforeseen or urgent grant. Ordinary call-based launch advice under art. 10.3.10/1 is a different control.",
+          "proposedCorrection": "Anchor the threshold to art. 10.3.19 §§1 and 5, use strict greater-than (not at least), and distinguish this award advice from the ordinary call-launch rule. Do not equate absence of this advice requirement with absence of every financial control.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The title and a condition now name the subsidy of article 10.3.19, § 1 (granted by the minister on his own initiative to exceptional, unforeseen or urgent projects); the action keeps strict 'higher than EUR 500,000' ('hoger is dan'); a limitation distinguishes the call-subsidy advice rules of article 10.3.10/1 and says that other financial controls are UNKNOWN, not absent.",
+          "resolutionEvidence": [
+            "p-9a60d94269add89c9e541fa6",
+            "p-b8fa338279a7a83515644b12",
+            "p-8ea9f458f1f09c736dcf97b5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-20261223-rv16a f1] 'Specific heritage project subsidy' does not identify the scheme. §5 applies only to the subsidy of article 10.3.19 (exceptional, unforeseen or urgent projects). The limitation names the article, so the scope can be found.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the article 10.3.19 subsidy in the title or action.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. The title names the special subsidy of article 10.3.19 for exceptional, unforeseen or urgent projects.",
+          "resolutionEvidence": ["p-9a60d94269add89c9e541fa6", "p-b8fa338279a7a83515644b12"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 10.3.19 concerns project subsidies the minister grants on his own initiative for exceptional, unforeseen or urgent projects (§ 1). The title 'Specific heritage project subsidy' and the action do not name that scope, and the similar EUR 500,000 advice rule for call subsidies is a different provision (article 10.3.10/1, 2°).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the article 10.3.19, § 1, subsidy (exceptional, unforeseen or urgent projects on the minister's initiative) in title and conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted. Title and condition name the article 10.3.19, § 1, subsidy on the minister's initiative; a limitation distinguishes the advice rule of article 10.3.10/1, 2°, for call subsidies (lk-59cfc5fe-cdfa-444f-a809-f1aaa0b321c6).",
+          "resolutionEvidence": [
+            "p-9a60d94269add89c9e541fa6",
+            "p-b8fa338279a7a83515644b12",
+            "p-8ea9f458f1f09c736dcf97b5"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 10.3.19 was inserted by article 16 of the decree of 3 April 2026, which enters into force on 15 April 2026 (article 32); the start date is therefore verifiable from an archived act and need not be left as an unverified publisher date. The rule concerns the special subsidy for exceptional, unforeseen or urgent projects (§ 1), not call subsidies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the in-force date 15 April 2026 with articles 16 and 32 of the decree of 3 April 2026, and name the special subsidy of § 1 in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. A timing entry now states, with exact quotations, that article 16 of the decree of 3 April 2026 inserted article 10.3.19 and that the decree enters into force on 15 April 2026 (article 32); the title names the special subsidy of § 1.",
+          "resolutionEvidence": [
+            "p-1a51062051e48937fcf499a0",
+            "p-d371d3dc3db90efbb37f2f9c",
+            "p-b8fa338279a7a83515644b12"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a60d94269add89c9e541fa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a51062051e48937fcf499a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: article 10.3.19, § 1, scope and start date from the decree of 3 April 2026 added.",
+      "unreadSources": [
+        "Government decree Vlaamse Codex Overheidsfinancien of 17 May 2019: not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dccf",
+      "inputSha256": "4bc9dfe67f95b3f09e1941dcf61d7c9b4f79eddbf522849f61f8f37fdb68af91",
+      "outputSha256": "17ce1393a494007520501da99a23d393f39b0d51ad7265cfd49d4078c0f26d62",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The five-year nonrenewable exception is correct. The actor and 'paragraph 9' are unanchored, and 'suitably knowledgeable' omits the separate necessary qualities condition. §11 derogates from §2 and preserves §9, not all appointment or special police-status prerequisites.",
+          "proposedCorrection": "Identify art. 12.4.1 §11 and both necessary knowledge and qualities; distinguish supervisor and heritage inspector appointment and link §9 exceptions and art. 12.3.1 appointment authority. State that the exception does not itself confer judicial police status or authorize a new five-year term.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted in part. The action now cites § 11, says 'the necessary knowledge and qualities' ('de nodige kennis en eigenschappen'), derogation from § 2 and without prejudice to § 9; a DEPENDS_ON edge links the § 9 start rule lk-2378e5c4-7746-4bef-8c61-ef82401d3720 and a limitation says § 11 does not concern the judicial police training of § 5. The text does not name the appointing authority, so the actor says so; article 12.3.1 was not read and is not cited. 'Non-renewable' already excludes a new five-year term under § 11.",
+          "resolutionEvidence": [
+            "p-176f37940c6bc8c09f702a42",
+            "p-46721395f8e96006163e0385",
+            "p-250dc40266384d8e4073a3c0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-20261223-rv16a f1] The text asks for 'de nodige kennis en eigenschappen'. 'Suitably knowledgeable' covers the knowledge but not the personal qualities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write 'persons who have the necessary knowledge and qualities'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Accepted. 'Suitably knowledgeable' replaced by 'persons who have the necessary knowledge and qualities'.",
+          "resolutionEvidence": ["p-176f37940c6bc8c09f702a42"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] lk-2378e5c4-7746-4bef-8c61-ef82401d3720 lists the same § 11 derogation as one exception to the § 9 start rule. It is not a true duplicate (different main rule), but the records should be linked.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an EXCEPTION_TO or related link between the two records.",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted. lk-2378e5c4-7746-4bef-8c61-ef82401d3720 is not assigned, so it was not edited; this record now has a DEPENDS_ON edge to it (§ 11 applies 'met behoud van de toepassing van paragraaf 9') and an unresolved EXCEPTION_TO reference to the § 2 rule, which no record holds.",
+          "resolutionEvidence": ["p-176f37940c6bc8c09f702a42", "p-46721395f8e96006163e0385"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus claude-w25-rev-b f1] In the version inserted by the decree of 12 December 2025 (in force 6 February 2026) § 11 allowed only appointment as supervisor ('toezichthouder'); the words 'of inspecteur Onroerend Erfgoed' appear only in version 1549970 (publisher start 8 September 2026), whose amending act is not archived. The record should say the inspector part depends on that later version.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the inspector part of § 11 appears from version 1549970 (8 September 2026) and that from 6 February 2026 until then § 11 covered supervisors only.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Accepted. Verified in the archived amending decree of 12 December 2025 (flemish-heritage-enforcement-amendment-2025-12-12): its § 11 reads 'worden aangesteld als toezichthouder voor een niet-verlengbare termijn van vijf jaar', without the inspector. A timing entry quotes it (e2) and a limitation states that the inspector part appears only in Codex version 1549970 (publisher start 2026-09-08), whose amending act is not archived. The 6 February 2026 date appears only in the publisher header of that decree, so it is not stated as verified.",
+          "resolutionEvidence": ["p-f7803da689f4f51ac6950899", "p-176f37940c6bc8c09f702a42"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus claude-w25-rev-b f2] The same § 11 derogation is repeated as an exception inside lk-2378e5c4-7746-4bef-8c61-ef82401d3720 (start of the training requirements). Not a true duplicate, because that record's main rule is § 9, but the two should be linked or the repeated exception removed there.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link this record to lk-2378e5c4 (or to the § 2 training-requirement record) with an EXCEPTION_TO relationship and avoid restating § 11 in two records.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted as far as this record allows. A DEPENDS_ON edge to lk-2378e5c4-7746-4bef-8c61-ef82401d3720 and an unresolved EXCEPTION_TO reference to article 12.4.1, § 2 (no record holds § 2) were added. The repeated exception inside lk-2378e5c4 is in an unassigned record and was not edited; it is reported as a twin.",
+          "resolutionEvidence": ["p-176f37940c6bc8c09f702a42", "p-46721395f8e96006163e0385"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-176f37940c6bc8c09f702a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7803da689f4f51ac6950899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250dc40266384d8e4073a3c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2378e5c4-7746-4bef-8c61-ef82401d3720": "f68e6b9ed365bd144e734a5d50dca77419b0e91f0ebd4198537dffcfb3839184"
+      },
+      "notes": "LR5 improvement 2026-12-25: knowledge and qualities, version history of the inspector part, DEPENDS_ON the § 9 start rule.",
+      "unreadSources": [
+        "Amending act that added 'of inspecteur Onroerend Erfgoed' to article 12.4.1, § 11 (Codex version 1549970, publisher start 2026-09-08): not archived."
+      ]
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dcd0",
+      "inputSha256": "f1484abb62bc410cd3c9e239ab459f50750e0322bae0cc951e3c768e33882cd7",
+      "outputSha256": "33ce464cdf995716a79271122bcfec0a8dbe42696fddf9d6224754b5d9731617",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] §12 accurately makes continuing training mandatory on summons, with operational police exclusion, but the action does not identify the covered §2 topics or expressly include transitional supervisors under KVH art. 107 first paragraph.",
+          "proposedCorrection": "Cite §2 items 1–6, state inclusion of art. 107 first-paragraph supervisors, limit exemption to operational police under Police Function Act art. 2, and distinguish §12 continuing training from §9 initial training on summons.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The action now lists the six subjects of § 2, first paragraph, 1° to 6° with exact quotations; the actor includes the supervisors of article 107, first paragraph, of the Framework Decree; the exemption is limited to operational police staff (article 2 of the Police Function Act) as an exception; a limitation distinguishes the initial training of § 2 and its start under § 9 (lk-2378e5c4) and the summons rule of § 9, third paragraph (lk-d7bae88c).",
+          "resolutionEvidence": [
+            "p-4bfb23d3c2d746b86d67265e",
+            "p-4ef9199cb1359aa130dce4bf",
+            "p-46721395f8e96006163e0385"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4bfb23d3c2d746b86d67265e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7803da689f4f51ac6950899",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: six § 2 subjects listed, article 107 supervisors included, police exclusion as exception."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000df0d",
+      "inputSha256": "73f779dfaed7865078ce504255a44cc43c963ad698dfeadd702cf758b39261d3",
+      "outputSha256": "d13524d0d037e6847e1f2ad1438e080dfd65afd6aaf6c3ca1a5ed76886fe0bdb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] The narrow title/action correctly state the first three of nine mandatory award-decision elements, expressly 'among' minimum elements. The record should prevent a partial list from being retrieved as a complete award-decision checklist and make art. 10.1.44 scope explicit.",
+          "proposedCorrection": "State that this is a partial claim limited to first paragraph items 1–3, not full dossier completeness. Link or assess separately items 4–9 and the amount criteria/adjustment provisions; identify eligible art. 10.1.44 operating subsidies, distinguish special project grants.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. The action now lists all nine minimum elements of article 10.1.48, first paragraph, with exact quotations; a condition identifies the operating subsidy of article 10.1.44 for foundations and associations; a limitation states that the amount criteria (second paragraph), the plan adjustment (third) and the minister's adjustment of amounts (fourth) are not stated here, and that the article 10.1.44 exclusions are not stated. No other record cites article 10.1.48.",
+          "resolutionEvidence": ["p-47d40336cadd2450c2e15833", "p-3528b61912dac75c02e06467"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-20261223-rv16a f1] 'Awarding authority' can be stated exactly: article 10.1.44, first paragraph, gives the power to the minister.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'Minister' and add article 10.1.44 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Actor is now the minister, with article 10.1.44, first paragraph, as evidence e11.",
+          "resolutionEvidence": ["p-3528b61912dac75c02e06467"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] Article 10.1.48, first paragraph, lists nine minimum elements of the award decision; the record states only 1° to 3° and omits period, amount and indexation, eligible costs, reporting, payment and conditions of use.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "List all nine elements or narrow the title.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted. All nine elements are listed.",
+          "resolutionEvidence": ["p-47d40336cadd2450c2e15833"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a f2] The award decision is taken by the minister (article 10.1.44, first paragraph); 'Awarding authority' is vague. The rule exists only from the decree of 16 October 2026 (Codex start 3 December 2026).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the minister as actor and the operating subsidy of article 10.1.44 for foundations and associations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The minister is the actor and the operating subsidy of article 10.1.44 is a condition; a limitation says that the archived decree of 16 October 2026 contains the text and that its entry into force was not verified.",
+          "resolutionEvidence": ["p-3528b61912dac75c02e06467", "p-de65e17b2aa16b7298fa5dfb"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f1] Article 10.1.48 lists nine minimum elements of the award decision (also period, amount and indexation, eligible costs, reporting, supervision and evaluation rules, payment modalities and further conditions) and criteria for fixing the amount; the record names only the first three.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "List all nine minimum elements or state that the record covers only items 1 to 3.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Accepted. All nine minimum elements are listed; the amount criteria are named in a limitation as not covered.",
+          "resolutionEvidence": ["p-47d40336cadd2450c2e15833"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-b f2] The awarding authority is the minister (article 10.1.44, first paragraph).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the minister as the actor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. The minister is named as actor (article 10.1.44, first paragraph).",
+          "resolutionEvidence": ["p-3528b61912dac75c02e06467"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47d40336cadd2450c2e15833",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de65e17b2aa16b7298fa5dfb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-25: nine minimum elements listed; minister as actor; article 10.1.44 scope.",
+      "unreadSources": [
+        "Entry-into-force clause of the government decree of 16 October 2026: not verified."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10029 propositions, worktree at main a96b335ee128 with the eight corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10029 records, 4348 edges, 0 errors, 0 dependency cycles, 63 warnings (one on a changed record: the intended unresolved § 2 reference of lk-0b160003-a110-4e16-8016-00000000dccf)"
+    },
+    {
+      "command": "Factory validate.proposition fr-add912a8-4e2e-41c1-bbc4-ef07feff3548 and validate.history fr-fce4030d-679d-4cd3-85a4-06d8a1bcb3e2",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 8 records at main 4127be30033a, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-c5eddfa7da9b9c8be5b18960, fence 2673 (scope improvement:lp-fabdf23882487482a10651a6), routed by improvement.plan fr-70bf492f-c670-470e-90d8-030682169bba. Findings handled: the published INITIAL_REVIEW results named in the plan (GPT-6.2 chatgpt-p1-016-20261213-1923, Opus claude-20261223-rv2d, claude-20261223-rv16a, claude-w25-rev-a, claude-w25-rev-b); all MAJOR, MINOR and INFO findings resolved, none dismissed. No split, merge or supersession. Twin not edited (outside the package): lk-2378e5c4-7746-4bef-8c61-ef82401d3720 repeats the § 11 derogation as an exception. Gaps: no record states article 12.4.1, § 2, or article 10.1.48, second to fourth paragraphs."
+}
