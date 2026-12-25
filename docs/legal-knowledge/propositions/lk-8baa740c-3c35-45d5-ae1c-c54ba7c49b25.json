@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-8baa740c-3c35-45d5-ae1c-c54ba7c49b25",
   "kind": "obligation",
-  "title": "Sulphur dioxide process monitoring and data retention",
+  "title": "VLAREM II art. 5.7.3.3 (section 5.7.3, rubric 7 installations for the production of sulphur dioxide, sulphur trioxide, sulphuric acid or oleum, version from 7 September 2009): to detect an abnormal increase in sulphur dioxide emissions as soon as possible, suitable process parameters are monitored continuously on the operator's initiative and at the operator's cost; the data are kept for at least three years and held available to the supervising authority",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,27 +15,59 @@
       "versionStart": "2009-09-07",
       "versionEnd": "",
       "quote": "Om een abnormale toename van de emissies van zwaveldioxide zo snel mogelijk vast te stellen, wordt een continue monitoring van geschikte procesparameters uitgevoerd op initiatief en kosten van de exploitant. De gegevens worden voor minstens drie jaar bijgehouden en ter beschikking gehouden van de toezichthoudende overheid."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a139f31467f71f14fda83059",
+      "versionId": "",
+      "versionStart": "2009-09-07",
+      "versionEnd": "",
+      "quote": "§ 1. De bepalingen van deze afdeling zijn van toepas­sing op de in ru­briek 7 van de inde­lingslijst bedoelde inrichtingen voor de produktie van zwavel­dioxyde, zwavel­trioxyde, zwavel­zuur of oleum."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-8baa740c3c3505d5fe1cc54b",
+      "versionId": "",
+      "versionStart": "2009-09-07",
+      "versionEnd": "",
+      "quote": "ART. 5.7.3.3. (vanaf 2009-09-07)"
     }
   ],
   "actor": {
-    "text": "Operator of the installation covered by article 5.7.3.3",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an installation referred to in rubric 7 of the classification list for the production of sulphur dioxide, sulphur trioxide, sulphuric acid or oleum (art. 5.7.3.1 § 1).",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Continuously monitor suitable process parameters at own initiative and expense to detect abnormal sulphur dioxide emission increases; retain data for supervisory inspection.",
+    "text": "Has suitable process parameters monitored continuously, on own initiative and at own cost, to detect an abnormal increase in sulphur dioxide emissions as soon as possible, and keeps the data for at least three years available to the supervising authority.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Section 5.7.3 applies only to the installations referred to in rubric 7 of the classification list for the production of sulphur dioxide, sulphur trioxide, sulphuric acid or oleum (art. 5.7.3.1 § 1).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Continuous monitoring; retain data at least three years.",
+      "text": "Continuous monitoring; data kept for at least three years.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Article version from 7 September 2009.",
+      "evidenceIds": ["e3"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+    "Read in the archived Codex plain-text VLAREM II (flemish-vlarem-ii-1995): arts. 5.7.3.1 and 5.7.3.3 in their versions from 7 September 2009, without end date; the dated copy flemish-vlarem-ii-1995-codex-2026-12-13 lists both in the same open-ended versions and shows them with the same wording. The authentic Belgian Official Gazette text, the VLAREM I wording of rubric 7 and permit conditions were not checked.",
+    "Sources of sulphur dioxide outside the art. 5.7.3.1 § 1 scope, such as combustion plants or building sites, are not covered by this article. Monitoring and retention are kept in one record: the retention concerns the data of that monitoring and has no separate trigger. The article does not say which process parameters are suitable.",
+    "LR5 improvement 2026-12-25: article number, version and the section 5.7.3 scope (art. 5.7.3.1 § 1) added with quotations; actor no longer circular.",
+    "Research proposition, not validated. Empty arrays do not establish the absence of further conditions, exceptions or deadlines. Not legal advice and no executable rule."
   ],
   "review": null
 }
