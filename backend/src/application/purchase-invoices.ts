@@ -1,7 +1,7 @@
 /**
  * Matching a received invoice to its purchase order (BC13, ADR 0086 amendment), for administrators
- * only, as supplier invoices are. A person chooses the order and the quantities; the server
- * compares them with what arrived and with the order's prices. A document stays unapproved until a
+ * only, as supplier invoices are. A person chooses the orders and the quantities; the server
+ * compares them with what arrived and with the orders' prices. A document stays unapproved until a
  * person approves it, with a reason when something differs. Flie pays and books nothing with it.
  */
 import {
@@ -9,7 +9,8 @@ import {
   invoiceDiffers,
   readInvoiceApproval,
   readInvoiceMatch,
-  type InvoiceComparison,
+  type ChosenOrder,
+  type Excess,
   type InvoiceMatchState,
 } from '../domain/purchase-invoices';
 import { isPurchaseId, type DeliveredLine } from '../domain/purchases';
@@ -20,7 +21,7 @@ import { purchaseOrderView, type PurchaseOrderView, type PurchaseStore } from '.
 import { fail, ok, type Result } from './result';
 import type { SupplierInvoiceStore } from './supplier-invoices';
 
-/** One invoice or credit note of an order. */
+/** One invoice or credit note, with what it charges on one of its orders. */
 export interface OrderInvoice {
   readonly invoiceId: string;
   readonly orderId: string;
@@ -39,13 +40,13 @@ export interface OrderInvoice {
 export interface PurchaseInvoiceStore {
   /** The documents matched to these orders, oldest first. */
   ofOrders(orderIds: readonly string[]): Promise<OrderInvoice[]>;
-  match(invoiceId: string): Promise<OrderInvoice | null>;
-  /** Sets the order and quantities and opens it again; false when the version is another. */
+  /** The document on each of its orders, the first chosen order first; empty without one. */
+  match(invoiceId: string): Promise<OrderInvoice[]>;
+  /** Sets the orders and quantities and opens it again; false when the version is another. */
   save(
     match: {
       readonly invoiceId: string;
-      readonly orderId: string;
-      readonly lines: readonly DeliveredLine[];
+      readonly orders: readonly ChosenOrder[];
     },
     version: number,
     actorId: string,
@@ -59,25 +60,40 @@ export interface PurchaseInvoiceStore {
     actorId: string,
     at: string,
   ): Promise<boolean>;
-  /** Takes the document off its order; false when the version is another. */
+  /** Takes the document off its orders; false when the version is another. */
   clear(invoiceId: string, version: number, actorId: string, at: string): Promise<boolean>;
 }
 
 export interface PurchaseInvoiceDeps {
   readonly purchaseInvoices: PurchaseInvoiceStore;
   readonly supplierInvoices: Pick<SupplierInvoiceStore, 'get'>;
-  readonly purchases: Pick<PurchaseStore, 'getOrder'>;
+  readonly purchases: Pick<PurchaseStore, 'getOrders'>;
   readonly clock: { now(): string };
 }
 
 export interface InvoiceMatchView {
   readonly invoice: SupplierInvoice;
-  /** Null until a person chose an order. */
-  readonly match: OrderInvoice | null;
-  readonly order: PurchaseOrderView | null;
-  /** The order's other documents. */
-  readonly others: readonly OrderInvoice[];
-  readonly comparison: InvoiceComparison | null;
+  /** The state of the whole document; null until a person chose an order. */
+  readonly match: Pick<
+    OrderInvoice,
+    'state' | 'reason' | 'approvedByName' | 'approvedAt' | 'version'
+  > | null;
+  readonly orders: readonly {
+    readonly order: PurchaseOrderView;
+    /** What this document charges on it. */
+    readonly lines: readonly DeliveredLine[];
+    /** Lines of which more was invoiced in all than arrived. */
+    readonly excess: readonly Excess[];
+    /** The order's other documents. */
+    readonly others: readonly OrderInvoice[];
+  }[];
+  /** The amount against the prices of all its orders. */
+  readonly amount: {
+    readonly expectedCents: number | null;
+    readonly differs: boolean;
+  } | null;
+  /** Whether approving it now needs a reason. */
+  readonly needsReason: boolean;
 }
 
 const asBody = (raw: unknown): Readonly<Record<string, unknown>> =>
@@ -101,24 +117,40 @@ async function viewOf(
   actor: Actor,
   invoice: SupplierInvoice,
 ): Promise<InvoiceMatchView> {
-  const match = await deps.purchaseInvoices.match(invoice.id);
-  const nothing = { invoice, match: null, order: null, others: [], comparison: null };
-  if (match === null) return nothing;
-  const [order, documents] = await Promise.all([
-    deps.purchases.getOrder(match.orderId),
-    deps.purchaseInvoices.ofOrders([match.orderId]),
+  const nothing = { invoice, match: null, orders: [], amount: null, needsReason: false };
+  const matches = await deps.purchaseInvoices.match(invoice.id);
+  const [head] = matches;
+  if (head === undefined) return nothing;
+  const ids = matches.map((each) => each.orderId);
+  const [found, documents] = await Promise.all([
+    deps.purchases.getOrders(ids),
+    deps.purchaseInvoices.ofOrders(ids),
   ]);
-  if (order === null) return nothing;
-  const others = documents.filter((each) => each.invoiceId !== invoice.id);
-  const delivered = order.deliveries.flatMap((delivery) =>
-    delivery.state === 'recorded' ? delivery.lines : [],
-  );
+  const parts = matches.flatMap(({ orderId, lines }) => {
+    const order = found.find((each) => each.id === orderId);
+    if (order === undefined) return [];
+    const delivered = order.deliveries.flatMap((delivery) =>
+      delivery.state === 'recorded' ? delivery.lines : [],
+    );
+    const others = documents.filter(
+      (each) => each.orderId === orderId && each.invoiceId !== invoice.id,
+    );
+    return [{ lines, order, delivered, others }];
+  });
+  if (parts.length === 0) return nothing;
+  const comparison = compareInvoice(invoice, parts);
+  const { state, reason, approvedByName, approvedAt, version } = head;
   return {
     invoice,
-    match,
-    order: purchaseOrderView(order, actor, true),
-    others,
-    comparison: compareInvoice(match, others, order, delivered),
+    match: { state, reason, approvedByName, approvedAt, version },
+    orders: parts.map(({ lines, order, others }, index) => ({
+      order: purchaseOrderView(order, actor, true),
+      lines,
+      excess: comparison.excess[index] ?? [],
+      others,
+    })),
+    amount: { expectedCents: comparison.expectedCents, differs: comparison.amountDiffers },
+    needsReason: invoiceDiffers(comparison),
   };
 }
 
@@ -131,6 +163,13 @@ export async function readInvoiceOrder(
   return found.ok ? ok(await viewOf(deps, found.value.actor, found.value.invoice)) : found;
 }
 
+/** The same orders, in any order, with the same quantities. */
+const sameOrders = (a: readonly ChosenOrder[], b: readonly ChosenOrder[]): boolean =>
+  a.length === b.length &&
+  a.every((one) =>
+    b.some((other) => other.orderId === one.orderId && sameLines(one.lines, other.lines)),
+  );
+
 const sameLines = (a: readonly DeliveredLine[], b: readonly DeliveredLine[]): boolean =>
   a.length === b.length &&
   a.every(
@@ -139,7 +178,7 @@ const sameLines = (a: readonly DeliveredLine[], b: readonly DeliveredLine[]): bo
       line.quantityThousandths === b[index].quantityThousandths,
   );
 
-/** Chooses the order and what was invoiced of each line. A change opens an approved document again. */
+/** Chooses the orders and what was invoiced of each line. A change opens an approved document again. */
 export async function matchInvoice(
   deps: PurchaseInvoiceDeps,
   actor: Actor | null,
@@ -151,23 +190,25 @@ export async function matchInvoice(
   const { actor: admin, invoice } = found.value;
   const read = readInvoiceMatch(asBody(raw));
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
-  const { orderId, version, lines } = read.value;
-  const order = isPurchaseId(orderId) ? await deps.purchases.getOrder(orderId) : null;
-  if (order === null || order.state === 'cancelled')
-    return fail({ kind: 'invalid', field: 'orderId', reason: 'unknown' });
-  if (lines.some((line) => line.orderLine > order.lines.length))
-    return fail({ kind: 'invalid', field: 'lines', reason: 'order-line' });
+  const { version, orders } = read.value;
+  const ids = orders.map(({ orderId }) => orderId);
+  const known = ids.every(isPurchaseId) ? await deps.purchases.getOrders(ids) : [];
+  for (const { orderId, lines } of orders) {
+    const order = known.find((each) => each.id === orderId);
+    if (order === undefined || order.state === 'cancelled')
+      return fail({ kind: 'invalid', field: 'orderId', reason: 'unknown' });
+    if (lines.some((line) => line.orderLine > order.lines.length))
+      return fail({ kind: 'invalid', field: 'lines', reason: 'order-line' });
+  }
   const current = await deps.purchaseInvoices.match(id);
+  const [head] = current;
   const replay =
-    current?.version === version + 1 &&
-    current.orderId === orderId &&
-    current.state === 'open' &&
-    sameLines(current.lines, lines);
+    head?.version === version + 1 && head.state === 'open' && sameOrders(current, orders);
   if (!replay) {
-    if ((current?.version ?? 0) !== version)
+    if ((head?.version ?? 0) !== version)
       return fail({ kind: 'conflict', reason: 'version-mismatch' });
     const at = new Date(deps.clock.now()).toISOString();
-    const match = { invoiceId: id, orderId, lines };
+    const match = { invoiceId: id, orders };
     if (!(await deps.purchaseInvoices.save(match, version, admin.userId, at)))
       return fail({ kind: 'conflict', reason: 'version-mismatch' });
   }
@@ -188,14 +229,13 @@ export async function decideInvoice(
   if (!read.ok) return fail({ kind: 'invalid', field: read.field, reason: read.reason });
   const { action, version, reason } = read.value;
   const view = await viewOf(deps, admin, invoice);
-  if (view.match === null || view.comparison === null)
-    return fail({ kind: 'conflict', reason: 'no-order' });
+  if (view.match === null) return fail({ kind: 'conflict', reason: 'no-order' });
   const to = action === 'approve' ? 'approved' : 'open';
   if (view.match.version === version + 1 && view.match.state === to && view.match.reason === reason)
     return ok(view);
   if (view.match.version !== version || view.match.state === to)
     return fail({ kind: 'conflict', reason: 'version-mismatch' });
-  if (action === 'approve' && reason === null && invoiceDiffers(view.comparison))
+  if (action === 'approve' && reason === null && view.needsReason)
     return fail({ kind: 'invalid', field: 'reason', reason: 'differs' });
   const at = new Date(deps.clock.now()).toISOString();
   if (!(await deps.purchaseInvoices.decide(id, version, to, reason, admin.userId, at)))
@@ -203,7 +243,7 @@ export async function decideInvoice(
   return ok(await viewOf(deps, admin, invoice));
 }
 
-/** Takes the document off its order, for one matched to the wrong order. */
+/** Takes the document off its orders, for one matched to the wrong order. */
 export async function clearInvoiceOrder(
   deps: PurchaseInvoiceDeps,
   actor: Actor | null,
@@ -213,7 +253,7 @@ export async function clearInvoiceOrder(
   const found = await documentFor(deps, actor, id);
   if (!found.ok) return found;
   const { actor: admin, invoice } = found.value;
-  if ((await deps.purchaseInvoices.match(id)) !== null) {
+  if ((await deps.purchaseInvoices.match(id)).length > 0) {
     const at = new Date(deps.clock.now()).toISOString();
     if (!(await deps.purchaseInvoices.clear(id, version, admin.userId, at)))
       return fail({ kind: 'conflict', reason: 'version-mismatch' });
