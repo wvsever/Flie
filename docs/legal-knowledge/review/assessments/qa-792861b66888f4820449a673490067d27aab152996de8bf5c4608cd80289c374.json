@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-bf1690e5-ed27-46b3-95f9-a8c24bd0545b",
+  "propositionDigest": "3516b416ebcec4eecfec68c555052a6e6a6155112b59f17352b85ebed6b161a5",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+    "flemish-soil-decree-2006": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-rv875v",
+  "resultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+  "resultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "Both duties and the start date are right, but the start subsidy is not stated.",
+      "reviewedScope": "VLAREBO arts. 134 to 139, the amending decree of 16 October 2026 (arts. 23, 24, 68, 69) and art. 84 of the special act",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The start-subsidy route and the filing deadlines are not stated.",
+      "reviewedScope": "VLAREBO arts. 134 to 139, the amending decree of 16 October 2026 (arts. 23, 24, 68, 69) and art. 84 of the special act",
+      "evidenceRefs": ["e3", "p-1dcc6a7498e57c4cd9aaf0db"],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "Every stated claim is covered by a quotation, including the start date.",
+      "reviewedScope": "The claims stated in the record",
+      "evidenceRefs": ["e1", "e2", "e4", "e5", "e6", "e7", "e8"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "Published on 26 November 2026 without another date for art. 23, so binding from 6 December 2026.",
+      "reviewedScope": "Art. 135 as amended, on 25 December 2026",
+      "evidenceRefs": [
+        "e4",
+        "e5",
+        "e6",
+        "p-450400ae5c06d5e58fef07d4",
+        "p-c1ecddcbc5cb8c30c05a264d"
+      ],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "The rule binds a recognised soil remediation organisation that seeks subsidy.",
+      "reviewedScope": "VLAREBO arts. 134 to 139, the amending decree of 16 October 2026 (arts. 23, 24, 68, 69) and art. 84 of the special act",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Construction company",
+        "jurisdiction": "BE-VLG",
+        "facts": ["Is not a recognised soil remediation organisation"]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Two filings with their own trigger and rhythm.",
+      "reviewedScope": "VLAREBO arts. 134 to 139, the amending decree of 16 October 2026 (arts. 23, 24, 68, 69) and art. 84 of the special act",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "lk-f5dd9441 states the earlier wording; no other record states this version.",
+      "reviewedScope": "Records that cite art. 135",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The derogation for the start subsidy is missing.",
+      "reviewedScope": "VLAREBO arts. 134 to 139, the amending decree of 16 October 2026 (arts. 23, 24, 68, 69) and art. 84 of the special act",
+      "evidenceRefs": ["e3", "p-1dcc6a7498e57c4cd9aaf0db"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "IRRELEVANT",
+      "rationale": "Only a recognised soil remediation organisation files these requests; no duty for a construction company follows.",
+      "reviewedScope": "Construction companies in Flanders",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_EXCEPTION"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "findingId": "f6",
+      "subcode": "MISSING_DEPENDENCY"
+    }
+  ]
+}
