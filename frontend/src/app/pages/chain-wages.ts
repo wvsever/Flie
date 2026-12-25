@@ -52,6 +52,11 @@ export interface WageStatementChange {
       body.printing-wages * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-wages:has(.wage-statement)
+        :not(:has(.wage-statement), .wage-statement, .wage-statement *) {
+        display: none;
+      }
       body.printing-wages .wage-statement,
       body.printing-wages .wage-statement * {
         visibility: visible;

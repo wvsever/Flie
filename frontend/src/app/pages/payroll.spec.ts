@@ -44,6 +44,8 @@ describe('Payroll', () => {
     ) ?? null;
 
   afterEach(() => {
+    // The mark for weeks given to payroll asks once the week can be downloaded (ADR 0199).
+    http.match((req) => req.url.startsWith('/api/v1/payroll/given'));
     http.verify();
     fixture.destroy();
   });
@@ -259,6 +261,8 @@ describe('Payroll', () => {
     expect(root.textContent).toContain('File built with');
     const csv = await (written as Blob | null)?.text();
     expect(csv).toContain('"Ana Example","2026-06-04","holiday","EX-200"');
+    // The approved weeks that end in this month can be marked as given (ADR 0199).
+    expect(root.textContent).toContain('Mark as given to payroll: 2');
 
     button?.click();
     await settle(fixture);
@@ -382,6 +386,8 @@ describe('PayrollMappingEditor through the page', () => {
   });
 
   afterEach(() => {
+    // The mark for weeks given to payroll asks once the week can be downloaded (ADR 0199).
+    http.match((req) => req.url.startsWith('/api/v1/payroll/given'));
     http.verify();
     fixture.destroy();
   });

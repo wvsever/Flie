@@ -304,6 +304,16 @@ describe('MaintenanceContracts (BC76)', () => {
     await settle(fixture);
     expect(root.textContent).toContain('This contract asks more.');
     expect(root.querySelector('.paper-doc')?.textContent).toContain('2 months');
+    // The same letter can go by e-mail (ADR 0190), when the company switched that on.
+    http
+      .expectOne('/api/v1/letter-mails?kind=contract-renewal&subjectId=c1')
+      .flush({ enabled: true, from: 'office@example.invalid', suggested: null, mails: [] });
+    await settle(fixture);
+    button(root, 'Send by e-mail').click();
+    await settle(fixture);
+    const text = root.querySelector<HTMLTextAreaElement>('#letter-text')?.value ?? '';
+    expect(text).toContain('It is then renewed by itself for');
+    expect(text).toContain('and never more than two.');
     button(root, 'It renewed').click();
     const put = http.expectOne({ method: 'PUT', url: '/api/v1/maintenance-contracts/c1' });
     const body = put.request.body as MaintenanceContract;

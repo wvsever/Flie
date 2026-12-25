@@ -1509,7 +1509,7 @@ export const pagesFr: PageMessages = {
   'bundle.offline': 'Rien n’a été enregistré : pas de connexion. Réessayez une fois en ligne.',
   'bundle.failed': 'Rien n’a été enregistré, car un fichier n’a pas pu être lu. Réessayez.',
   'handover.notHeld':
-    'Absents de Flie : le dossier d’intervention ultérieure du coordinateur, les plans que personne n’a ajoutés ci-dessus et tout ce qui n’a pas de fichier ici. Ajoutez-les vous-même.',
+    'Absents de Flie : les plans que personne n’a ajoutés ci-dessus et tout ce qui n’a pas de fichier ici. Ajoutez-les vous-même.',
   'handover.open': 'Ouvrir le dossier de réception',
   'handover.photos': 'Photos : {count}',
   'handover.proofs': 'Livraisons, matériaux et photos liés : {count}',
@@ -1759,6 +1759,8 @@ export const pagesFr: PageMessages = {
   'tender.before.debts':
     'Sous-traitants que vous citez : regardez leur dernier contrôle des dettes.',
   'tender.before.debtsLink': 'Ouvrir les contrôles des dettes',
+  'tender.before.ownDebts':
+    'Votre propre entreprise : vérifiez qu’aucune dette de plus de 3 000 € n’est ouverte pour la sécurité sociale, ni pour les impôts, sauf délai de paiement strictement respecté. L’autorité le consulte elle-même ; après son avis, vous avez une seule fois cinq jours ouvrables pour régulariser (loi du 17 juin 2016, art. 68 ; arrêté royal du 18 avril 2017, art. 62 et 63).',
   'tender.before.safety':
     'Plan de sécurité et de santé : regardez si les documents demandent des pièces avec votre prix.',
   'tender.counting':
@@ -3128,12 +3130,15 @@ export const pagesFr: PageMessages = {
   'leaving.absences': 'Absences planifiées après le dernier jour : {days}.',
   'leaving.weeks': 'Semaines avec des heures non approuvées, commençant le : {days}.',
   'leaving.rest': 'Repos compensatoire pas encore accordé, pour le travail du : {days}.',
+  'leaving.notGiven':
+    'Semaines approuvées non marquées comme transmises au service de paie, commençant le : {days}.',
+  'leaving.givenPart': 'semaines transmises au service de paie',
   'leaving.restPart': 'repos compensatoire',
   'leaving.vehicle': 'Véhicule encore attribué : {vehicle}.',
   'leaving.login': 'Le travailleur peut encore se connecter.',
   'leaving.unread': 'N’a pas pu être lu : {parts}.',
   'leaving.openHint':
-    'Flie examine le planning des deux mois suivant le dernier jour, les six dernières semaines d’heures et le repos compensatoire pour le travail des six dernières semaines.',
+    'Flie examine le planning des deux mois suivant le dernier jour, les six dernières semaines d’heures et le repos compensatoire pour le travail des six dernières semaines. Les semaines non transmises au service de paie n’apparaissent qu’à partir de la première semaine marquée dans Export de paie.',
   'leaving.printFacts': 'Imprimer cette page',
   'leaving.certificate': 'Certificat de travail',
   'leaving.certificateHint':
@@ -3543,6 +3548,49 @@ export const pagesFr: PageMessages = {
   'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
   'payroll.kind.construction-catch-up-rest': 'Repos compensatoire construction (CP 124)',
   'payroll.kind.weather-stop': 'Arrêt pour intempéries après le début du travail (construction)',
+  'payrollGiven.title': 'Transmis au service de paie',
+  'payrollGiven.count':
+    '{given} des {total} semaines approuvées de ce fichier sont marquées comme transmises au service de paie.',
+  'payrollGiven.open': 'Non marquées : {names}.',
+  'payrollGiven.changed':
+    'Rouverte après transmission au service de paie : {names}. Le service de paie a peut-être encore les heures précédentes ; signalez ce qui a changé.',
+  'payrollGiven.mark': 'Marquer cette semaine comme transmise',
+  'payrollGiven.markPeriod':
+    'Marquer comme transmises au service de paie : {count} semaines approuvées',
+  'payrollGiven.unmark': 'Retirer la marque',
+  'payrollGiven.marked': 'Marqué comme transmis au service de paie.',
+  'payrollGiven.unmarked': 'La marque est retirée.',
+  'payrollGiven.weekChanged':
+    'Une semaine a été rouverte ou approuvée à nouveau entre-temps ; rien n’a donc été marqué. Rechargez la page et téléchargez à nouveau le fichier.',
+  'payrollGiven.hint':
+    'Appuyez ici après avoir transmis le fichier ; le téléchargement ne marque rien. La page pour un travailleur qui part montre alors les semaines sans marque.',
+  'payrollGiven.periodHint':
+    'Appuyez ici après avoir transmis le fichier. Chaque semaine qui se termine dans cette période est marquée. Une semaine qui continue après est marquée avec le fichier suivant.',
+  'payrollCheck.title': 'Essayer les codes avec un exemple',
+  'payrollCheck.intro':
+    'Flie crée un fichier d’une semaine inventée, avec trois personnes qui n’existent pas et chaque type d’heures. Faites-le lire comme test par votre logiciel ou service de paie, sans payer personne, avant d’envoyer de vraies heures.',
+  'payrollCheck.which': 'Quels codes ?',
+  'payrollCheck.form': 'Les codes du formulaire ci-dessus, pas encore enregistrés',
+  'payrollCheck.broken':
+    'L’exemple de Flie lui-même ne correspond pas. N’utilisez pas ce fichier et signalez l’erreur.',
+  'payrollCheck.shared':
+    'Un seul code pour plusieurs types : {codes}. Le service de paie ne peut pas distinguer ces heures par le code.',
+  'payrollCheck.without':
+    'Sans code : {kinds}. Ces lignes sont dans le fichier avec un code vide. Laissez-les ainsi si vous ne les utilisez jamais.',
+  'payrollCheck.download': 'Télécharger le fichier d’exemple',
+  'payrollCheck.type':
+    'Saisissez ensuite les heures lues par le service de paie pour chaque code, par exemple 36:32 ou 36,53. Flie les compare et ne conserve rien.',
+  'payrollCheck.row': '{code} : {hours} attendues',
+  'payrollCheck.same': 'Identique.',
+  'payrollCheck.different': 'Différent. Vérifiez ce code avec votre service de paie.',
+  'payrollCheck.unreadable': 'Saisissez des heures comme 36:32 ou 36,53.',
+  'payrollCheck.differs': 'Codes avec d’autres heures que l’exemple : {count}.',
+  'payrollCheck.allSame': 'Le service de paie a lu chaque code comme dans l’exemple.',
+  'payrollCheck.progress': '{done} sur {total} comparés et identiques.',
+  'payrollCheck.wholeDay':
+    'Une journée entière de congé vaut 24:00 dans le fichier, avec « yes » dans la colonne whole_day. Si le service de paie y lit 24 heures à payer, demandez-lui comment il veut recevoir les journées entières.',
+  'payrollCheck.limits':
+    'L’exemple montre si les codes et les heures arrivent. Il ne montre pas si la paie est correcte.',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
     'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',
@@ -8198,6 +8246,8 @@ export const pagesFr: PageMessages = {
   'invoices.statement.copy':
     'Copiez le texte dans la remarque de la facture. En cas de doute, demandez à votre comptable.',
   'invoiceVat.title': 'Régime de TVA par ligne',
+  'invoiceVat.before':
+    'Ce que montre la facture {number} du {date} à ce client est déjà rempli. Vérifiez que c’est toujours exact.',
   'invoiceVat.intro':
     'Répondez aux questions sur le client, le bâtiment et les travaux. Flie propose un régime par ligne ; vous le confirmez ou en choisissez un autre.',
   'invoiceVat.choose': 'Choisir',
@@ -9656,8 +9706,43 @@ export const pagesFr: PageMessages = {
   'teamWork.proof.declared': 'Déclaration de travaux : {reference}',
   'teamWork.proof.notRequired': 'Noté comme non requis : {reason}',
   'teamWork.proof.none': 'Aucune preuve notée. Ajoutez la déclaration sur la page du chantier.',
+  'teamWork.statement.title': 'Déclaration pour l’agence d’intérim',
+  'teamWork.statement.hint':
+    'L’agence demande elle-même la dispense pour ses intérimaires. Après le travail, elle a besoin d’une déclaration de votre part, avant d’appliquer la dispense dans sa déclaration fiscale. Elle ne contient que le travail en équipe confirmé ci-dessus. Décochez ce qui ne doit pas y figurer.',
+  'teamWork.statement.warning':
+    'Ne signez que ce que vous pouvez prouver, par exemple qui a travaillé avec qui et à quelle tâche, et conservez cette preuve. Il vous faut aussi une convention écrite avec l’agence sur la dispense. Elle doit fixer qui paie le dommage si vous avez déclaré un travail en équipe sans pouvoir le prouver. Flie ne vérifie pas si cette convention existe.',
+  'teamWork.statement.line': '{date}, {name}, {site} : {hours} heures, {task}',
+  'teamWork.statement.unclear':
+    'Non coché : sans l’intérimaire, cette équipe comptait moins de deux de vos propres personnes. Aucun texte ne dit si cela compte. Demandez à votre service de paie ou à l’agence avant de le cocher.',
+  'teamWork.statement.nothing':
+    'Pas de travail en équipe confirmé pour les intérimaires de cette agence ce mois-ci.',
+  'teamWork.statement.waiting':
+    'Les heures des semaines non approuvées n’y figurent pas : {names}.',
+  'teamWork.statement.noProof':
+    'Aucune déclaration de travaux, ni raison pour laquelle elle n’est pas requise, n’est enregistrée pour : {sites}. L’agence a besoin de cette preuve par chantier.',
+  'teamWork.statement.none': 'aucune déclaration de travaux mentionnée',
+  'teamWork.statement.paper':
+    'Déclaration relative aux travaux immobiliers effectués en équipe sur chantier',
+  'teamWork.statement.between': 'De {company} à {agency}, pour {month}.',
+  'teamWork.statement.declares':
+    '{company} constate que ces intérimaires ont effectivement effectué chez nous, en équipe, les travaux ci-dessous, en tant que travaux immobiliers sur chantier au sens de l’art. 275/5, § 5 du Code des impôts sur les revenus 1992. Les prestations ont été exécutées.',
+  'teamWork.statement.date': 'Date',
+  'teamWork.statement.worker': 'Intérimaire',
+  'teamWork.statement.site': 'Chantier',
+  'teamWork.statement.task': 'Tâche commune',
+  'teamWork.statement.hours': 'Heures',
+  'teamWork.statement.total':
+    '{name} : {team} heures en équipe sur chantier, sur {total} heures enregistrées ce mois-ci chez nous via cette agence.',
+  'teamWork.statement.totalWaiting':
+    'Une partie des heures de ce mois n’est pas encore approuvée et n’est pas comptée.',
+  'teamWork.statement.proof':
+    '{company} confirme être en mesure d’apporter la preuve que, pour ces prestations, les conditions d’application du travail immobilier en équipe sur chantier sont remplies.',
+  'teamWork.statement.made': 'Établie le {date}.',
+  'teamWork.statement.sign': 'Nom et signature pour {company} :',
+  'teamWork.statement.source':
+    'CIR 92, art. 275/5, § 5 ; AR/CIR 92, art. 95 4/2, pour les rémunérations à partir du 1er janvier 2025. L’arrêté n’impose aucune forme et ne mentionne pas de signature ; Flie en ajoute une. La circulaire fiscale de 2021 calcule le tiers des heures par entreprise où l’intérimaire travaille ; le total ne vaut donc ici que pour votre entreprise. Lecture par IA ; aucun juriste ne l’a vérifiée. Flie ne conserve ni n’envoie aucune déclaration.',
   'teamWork.agency':
-    'Pour les intérimaires, c’est l’agence qui demande la dispense. Ils ne figurent pas dans cette liste.',
+    'Pour les intérimaires, c’est l’agence qui demande la dispense. Ils ne figurent pas dans cette liste ; la déclaration dont l’agence a besoin apparaît sur cette page lorsqu’il y a des intérimaires dans le mois.',
   'teamWork.source':
     'CIR 92, art. 275/5, § 5 ; AR/CIR 92, annexe IIIter, V/3 ; cour d’appel d’Anvers, 6 mai 2025, 2023/AR/1570. Non vérifié par un spécialiste. Le salaire horaire minimum de 17,64 € vaut pour 2026 et ne peut pas servir pour 2027 : ce montant est adapté le 1er janvier à l’indice santé de septembre et n’est pas encore publié.',
   'choices.customerPayments.title': 'Paiements des clients',
@@ -12672,7 +12757,7 @@ export const pagesFr: PageMessages = {
     'Votre administrateur doit d’abord configurer la clé qui chiffre les fichiers. D’ici là, rien ne peut être ajouté ici.',
   'documents.none': 'Pas encore de documents.',
   'documents.hint':
-    'Fiches techniques des produits, plans as-built et notices d’entretien. Seuls les administrateurs les voient, et un client seulement ceux que vous partagez.',
+    'Fiches techniques des produits, plans as-built, notices d’entretien et dossier d’intervention ultérieure du coordinateur de sécurité. Seuls les administrateurs les voient, et un client seulement ceux que vous partagez.',
   'documents.kind': 'De quoi il s’agit',
   'documents.kind.product': 'Document de produit',
   'documents.kind.as-built': 'Document as-built',
@@ -12683,7 +12768,8 @@ export const pagesFr: PageMessages = {
   'documents.name': 'Nom du document',
   'documents.nameHint': 'Par exemple le produit, ou ce que montre le plan.',
   'documents.file': 'Fichier',
-  'documents.fileHint': 'Un PDF ou une photo, 5 Mo au plus. Il est conservé chiffré.',
+  'documents.fileHint':
+    'Un PDF ou une photo, 5 Mo au plus. Il est conservé chiffré. Ajoutez un fichier plus lourd en plusieurs parties.',
   'documents.photo': 'Photo',
   'documents.add': 'Ajouter un document',
   'documents.added': 'Document ajouté.',
@@ -12711,6 +12797,78 @@ export const pagesFr: PageMessages = {
     'Les photos, avec le nom et la signature du document. Elles sont conservées chiffrées, et supprimées avec vos anciennes données ou après cinq ans. Si vous désactivez ceci, personne ne peut plus les ouvrir et elles ne disparaissent qu’après ce délai. Retirez-les d’abord si elles doivent partir plus tôt.',
   'choices.signedPaperPhotos.law':
     'Le Code du bien-être au travail demande un permis de feu écrit, pas une photo de celui-ci. Gardez aussi le document. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'handover.state.not-received': 'Non reçu',
+  'documents.kind.post-intervention':
+    'Dossier d’intervention ultérieure du coordinateur de sécurité',
+  'safety.kind.asbestos-training': 'Retrait d’amiante, formation de base (32 heures)',
+  'safety.kind.asbestos-simple-training': 'Amiante, traitements simples uniquement (8 heures)',
+  'safety.kind.asbestos-refresher': 'Amiante, recyclage annuel (8 heures)',
+  'safety.asbestosYear':
+    'Le recyclage est annuel : Flie indique donc un an ; modifiez-le si l’attestation dit autre chose. La personne qui manque un recyclage suit à nouveau la formation de base (code du bien-être au travail, art. VI.3-67 et VI.3-68). L’organisateur doit figurer sur la liste du SPF Emploi. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice':
+    'Aucune notification à l’inspection du travail n’est enregistrée pour votre propre retrait d’amiante sur {site}. Elle se fait au plus tard 15 jours calendrier avant le début (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice-short':
+    'La notification de votre propre retrait d’amiante sur {site} est partie moins de 15 jours calendrier avant le début qu’elle indique, et aucun accord écrit de l’inspection n’est enregistré (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-notice-moved':
+    'La notification de votre propre retrait d’amiante sur {site} indique un autre début que le jour prévu. L’inspection doit être informée d’un changement, avec la raison, dès que possible (code du bien-être au travail, art. VI.3-27, § 2). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-training':
+    'Votre entreprise retire de l’amiante sur {site} et aucune formation pour ce travail n’est enregistrée. La personne qui le fait a d’abord besoin de la formation : vérifiez ou confiez la tâche à une personne formée (code du bien-être au travail, art. VI.3-67). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'ready.code.asbestos-refresher':
+    'Votre entreprise retire de l’amiante sur {site} et la formation enregistrée a expiré. La personne qui manque le recyclage annuel suit à nouveau la formation de base avant ce travail (code du bien-être au travail, art. VI.3-68). Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'officeReminder.asbestosNotice':
+    'Retrait d’amiante « {title} » le {start} : prévenez l’inspection du travail au plus tard le {last}',
+  'officeReminder.asbestosNoticeLate':
+    'Retrait d’amiante « {title} » le {start} : aucune notification enregistrée, le dernier jour était le {last}',
+  'officeReminder.asbestosNoticeMoved':
+    'Retrait d’amiante « {title} » désormais le {start} : signalez le changement à l’inspection du travail',
+  'officeReminder.asbestosNoticesMore':
+    'Encore {count} retraits d’amiante avec une notification en attente',
+  'officeReminder.asbestosTraining':
+    '{count} travailleurs dont la formation à l’amiante se termine bientôt ou est expirée',
+  'officeReminder.asbestosTraining.one':
+    '1 travailleur dont la formation à l’amiante se termine bientôt ou est expirée',
+  'choices.asbestosRemoval.title': 'L’amiante que vous retirez vous-même',
+  'choices.asbestosRemoval.question': 'Votre entreprise retire-t-elle elle-même de l’amiante ?',
+  'choices.asbestosRemoval.on':
+    'Oui : suivre la notification et les formations. Il faut aussi « Amiante : demander avant chaque travail ».',
+  'choices.asbestosRemoval.what':
+    'Sur la page amiante d’un bon de travail : s’il s’agit de votre propre retrait, le dernier jour pour la notification à l’inspection du travail et la notification envoyée. La vérification « Prêt à commencer » et l’Aperçu montrent une notification en attente et les personnes sans formation valable. Désactiver ne supprime rien.',
+  'choices.asbestosRemoval.law':
+    'Code du bien-être au travail, art. VI.3-27, VI.3-28, VI.3-67 et VI.3-68. Flie n’envoie aucune notification, ne vérifie aucun agrément et n’arrête aucun travail. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'asbestosRemoval.title': 'Votre propre retrait d’amiante',
+  'asbestosRemoval.off':
+    'Votre entreprise n’enregistre pas ses propres retraits d’amiante. Un administrateur peut l’activer dans les choix de l’entreprise.',
+  'asbestosRemoval.method': 'Retirez-vous vous-même de l’amiante pour ce travail ?',
+  'asbestosRemoval.methodHint':
+    'Les traitements simples sont ceux du code du bien-être au travail, annexe VI.3-2, A.',
+  'asbestosRemoval.method.none': 'Non, ou pas connu',
+  'asbestosRemoval.method.simple': 'Oui, traitements simples uniquement',
+  'asbestosRemoval.method.other': 'Oui, avec une autre technique',
+  'asbestosRemoval.lastDay':
+    'Prévu le {start} : la notification à l’inspection du travail se fait au plus tard le {last}.',
+  'asbestosRemoval.sentOn': 'Notification envoyée le',
+  'asbestosRemoval.startOn': 'Début indiqué dans la notification',
+  'asbestosRemoval.startHint':
+    'Si le travail change de jour, prévenez l’inspection, puis modifiez ce jour.',
+  'asbestosRemoval.reference': 'Référence de la notification (facultatif)',
+  'asbestosRemoval.agreedOn': 'Accord écrit pour travaux urgents le (facultatif)',
+  'asbestosRemoval.agreedHint':
+    'Des travaux urgents ne peuvent commencer plus tôt qu’avec l’accord écrit de l’inspection.',
+  'asbestosRemoval.sent': 'Notification envoyée le {date}.',
+  'asbestosRemoval.notSent': 'Aucune notification enregistrée.',
+  'asbestosRemoval.issue.missing': 'Aucune notification n’est encore enregistrée.',
+  'asbestosRemoval.issue.late':
+    'Aucune notification n’est enregistrée et le dernier jour est passé. Déplacez le travail, ou demandez un accord écrit à l’inspection s’il est urgent.',
+  'asbestosRemoval.issue.short':
+    'La notification est partie moins de 15 jours calendrier avant le début qu’elle indique, et aucun accord écrit n’est enregistré.',
+  'asbestosRemoval.issue.moved':
+    'La notification indique le {start}, pas le jour prévu. Signalez le changement à l’inspection dès que possible, avec la raison.',
+  'asbestosRemoval.before':
+    'Consultez le comité, ou à défaut les travailleurs, avant d’envoyer la notification. Donnez-en une copie à l’employeur sur place et prévenez vos conseillers en prévention.',
+  'asbestosRemoval.training':
+    'Les personnes qui font ce travail ont suivi la formation de base, et le recyclage chaque année. Enregistrez les deux dans le Dossier.',
+  'asbestosRemoval.source':
+    'Code du bien-être au travail, art. VI.3-27, VI.3-28, VI.3-67 et VI.3-68. Flie n’envoie rien et ne dit pas que le travail peut commencer. Lecture par IA ; aucun juriste ne l’a vérifiée.',
   'choices.publicSiteEvents.title': 'Événements des marchés publics, notés sur le chantier',
   'choices.publicSiteEvents.question':
     'Les chefs d’équipe peuvent-ils noter sur place ce qui peut coûter du temps ou de l’argent dans un marché public ?',
@@ -12906,6 +13064,8 @@ export const pagesFr: PageMessages = {
   'letterMail.error.mail-not-configured': 'Cette installation n’a pas de service d’e-mail.',
   'letterMail.error.site-archived': 'Ce chantier est archivé.',
   'letterMail.error.not-waiting': 'Cette version du devis n’attend plus de réponse.',
+  'letterMail.error.not-renewing':
+    'Ce contrat n’est plus reconduit tacitement, ou le dernier jour pour s’y opposer est passé.',
   'letterMail.error.disputed': 'Le client conteste cette facture : aucun rappel ne part.',
   'letterMail.error.nothing-open': 'Il n’y a plus rien d’ouvert sur cette facture.',
   'letterMail.error.too-many-records': 'Cette facture n’a plus de place pour une note.',
@@ -12945,7 +13105,7 @@ export const pagesFr: PageMessages = {
   'choices.letterMails.off': 'Non : le bureau les imprime ou les copie',
   'choices.letterMails.on': 'Oui : un administrateur relit chaque lettre et l’envoie',
   'choices.letterMails.what':
-    'L’invitation à regarder la rue, les documents sur une plainte, le rappel d’une facture et la question sur un devis. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les rappels et invitations aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
+    'L’invitation à regarder la rue, les documents sur une plainte, le rappel d’une facture, la question sur un devis et le rappel qu’un contrat d’entretien sera reconduit. Par lettre, Flie garde l’adresse, le texte, le jour et si elle est partie. Seuls les administrateurs le voient. Elle disparaît avec le dossier dont elle parle, les rappels et invitations aussi après les années choisies pour les paiements et pour les photos de la rue. Rien ne part tout seul, et seulement si cette installation peut envoyer des e-mails. Si vous choisissez Non plus tard, les lettres sont cachées, pas effacées.',
   'choices.letterMails.law':
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',

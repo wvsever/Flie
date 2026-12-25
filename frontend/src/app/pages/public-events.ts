@@ -62,6 +62,11 @@ const NEW: Readonly<Record<string, string>> = { kind: 'circumstance' };
       body.printing-event * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-event:has(.public-event-letter)
+        :not(:has(.public-event-letter), .public-event-letter, .public-event-letter *) {
+        display: none;
+      }
       body.printing-event .public-event-letter,
       body.printing-event .public-event-letter * {
         visibility: visible;

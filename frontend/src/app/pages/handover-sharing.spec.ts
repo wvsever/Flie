@@ -106,6 +106,38 @@ describe('HandoverSharing (BC40, BC18, ADR 0164)', () => {
     http.expectOne(PATH).flush({ shares: [], receipts: [] });
   });
 
+  it('leaves "not received" out until the office ticks it (ADR 0198)', async () => {
+    const missing: DossierLine = {
+      ...line('documents'),
+      key: 'post-intervention',
+      name: 'post-intervention',
+      state: 'not-received',
+    };
+    fixture.componentRef.setInput('lines', [line('materials'), missing]);
+    await settle(fixture);
+    const tick = async (label: string): Promise<void> => {
+      must(
+        [...root().querySelectorAll('label')]
+          .find((each) => each.textContent.trim() === label)
+          ?.querySelector('input'),
+      ).click();
+      await settle(fixture);
+    };
+    const shared = async (lines: readonly DossierLine[]): Promise<void> => {
+      await click('Share this version');
+      const sent = http.expectOne({ method: 'POST', url: PATH });
+      expect(sent.request.body).toMatchObject({ lines });
+      sent.flush({});
+      await settle(fixture);
+      http.expectOne(PATH).flush({ shares: [], receipts: [] });
+      await settle(fixture);
+    };
+    await tick('Product, as-built and maintenance documents');
+    await shared([line('materials')]);
+    await tick('Post-intervention file of the safety coordinator (Not received)');
+    await shared([line('materials'), missing]);
+  });
+
   it('withdraws a version', async () => {
     await click('Share this version');
     http.expectOne({ method: 'POST', url: PATH }).flush({});

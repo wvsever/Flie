@@ -40,6 +40,11 @@ import { I18n } from '../i18n/i18n.service';
       body.printing-paper * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-paper:has(.paper-doc-now)
+        :not(:has(.paper-doc-now), .paper-doc-now, .paper-doc-now *) {
+        display: none;
+      }
       body.printing-paper .paper-doc-now,
       body.printing-paper .paper-doc-now * {
         visibility: visible;

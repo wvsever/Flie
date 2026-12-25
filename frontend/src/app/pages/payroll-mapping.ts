@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
   input,
@@ -15,10 +16,13 @@ import type { MessageKey } from '../i18n/messages';
 import {
   PAYROLL_KINDS,
   payrollKindLabel,
+  type AgencyPayrollChoice,
   type PayrollKind,
+  type PayrollCodes,
   type PayrollMapping,
 } from '../shared/payroll';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
+import { PayrollMappingCheck } from './payroll-mapping-check';
 
 type Codes = Record<PayrollKind, string>;
 
@@ -42,6 +46,7 @@ function refusalKey(error: ApiError): MessageKey | null {
  */
 @Component({
   selector: 'flie-payroll-mapping',
+  imports: [PayrollMappingCheck],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card" aria-labelledby="payroll-mapping-heading">
@@ -135,6 +140,11 @@ function refusalKey(error: ApiError): MessageKey | null {
           {{ message.text }}
         </p>
       }
+      <flie-payroll-mapping-check
+        [draft]="draft()"
+        [mappings]="mappings()"
+        [agencyWorkers]="agencyWorkers()"
+      />
     </section>
   `,
   styles: `
@@ -153,6 +163,8 @@ export class PayrollMappingEditor {
 
   /** Every version, newest first, as the page loaded them. */
   readonly mappings = input.required<readonly PayrollMapping[]>();
+  /** The company's choice for agency workers, for the columns of the example file. */
+  readonly agencyWorkers = input<AgencyPayrollChoice>('leave-out');
   /** Asks the page to load the versions again after a save or a conflict. */
   readonly changed = output();
 
@@ -160,6 +172,21 @@ export class PayrollMappingEditor {
   protected readonly effectiveFrom = signal('');
   protected readonly formatName = signal('');
   protected readonly codes = signal<Codes>(blankCodes());
+  /** The form as the version it would become, to try before saving it. */
+  protected readonly draft = computed((): PayrollMapping => {
+    const codes = this.codes();
+    return {
+      version: (this.mappings()[0]?.version ?? 0) + 1,
+      effectiveFrom: /^\d{4}-\d{2}-\d{2}$/.test(this.effectiveFrom())
+        ? mondayOf(this.effectiveFrom())
+        : mondayOf(localToday(this.company.timeZone())),
+      formatName: this.formatName().trim(),
+      codes: Object.fromEntries(
+        PAYROLL_KINDS.map((kind) => [kind, codes[kind].trim() || null]),
+      ) as PayrollCodes,
+      createdAt: '',
+    };
+  });
   protected readonly busy = signal(false);
   protected readonly message = signal<{ text: string; error: boolean } | null>(null);
   /** Kept while a save is unanswered, so sending it again cannot make a second version. */

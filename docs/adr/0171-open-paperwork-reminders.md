@@ -57,3 +57,7 @@ Accepted by the agent, for a part the project owner accepted with [BC52](../belg
 - **Not elsewhere:** a site in Brussels or Wallonia, or without a region recorded, gives no reminder.
 - **It says that columns are empty,** never that the company had to keep a register or that a register is complete.
 - **No extra database call:** the count joins the statement that already reads the open paperwork. A test compares it with the browser's `emptyFields`, column by column.
+
+## Amendment, 24 December 2026: own asbestos removal
+
+While `asbestosCheck` and `asbestosRemoval` are on ([ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md)), the Overview names up to five work orders with an open notice, each with its last day, from two weeks before that day. It also counts active workers whose last asbestos training ends within 30 days or has ended. The weekly mail holds one number for both, never a title.

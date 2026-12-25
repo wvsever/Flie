@@ -308,6 +308,10 @@ async function fixture(): Promise<void> {
       at,
       at,
     ),
+    // The company's own asbestos removal on the same order (BC48, ADR 0198).
+    env.DB.prepare(
+      "INSERT INTO work_order_asbestos_removals (work_order_id, method, version, updated_by, updated_at) SELECT work_order_id, 'simple', 1, ?, ? FROM ground_findings WHERE id = 'd0e1f2a3-0000-4000-8000-00000000f001'",
+    ).bind(DEMO.employee, at),
     // The asbestos check on the same order, with what followed a find (BC48, ADR 0096).
     env.DB.prepare(
       "INSERT INTO work_order_asbestos (work_order_id, answer, answered_on, reference, version, updated_by, updated_at) SELECT work_order_id, 'doubt', '2026-06-01', NULL, 1, ?, ? FROM ground_findings WHERE id = 'd0e1f2a3-0000-4000-8000-00000000f001'",
@@ -506,6 +510,7 @@ describe('personal data export', () => {
         'groundFindingsRecorded',
         'groundFindingReports',
         'asbestosAnswers',
+        'asbestosRemovals',
         'asbestosOutcomes',
         'groundFindingPhotos',
         'conditionRounds',

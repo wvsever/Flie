@@ -207,6 +207,7 @@ export interface DemoText {
   readonly sickPayOffice: string;
   /** What the two at the house did together (BC51). */
   readonly teamTask: string;
+  readonly agencyTeamTask: string;
   readonly publicEvents: {
     readonly pipe: string;
     readonly pipeEffect: string;
@@ -636,6 +637,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Eigen cao over het gereedschap van arbeiders (demo)',
     sickPayOffice: 'Vereveningsdienst Voorbeeld (demo)',
     teamTask: 'Samen de dakgoot vernieuwd',
+    agencyTeamTask: 'Samen de gipswanden geplaatst',
     publicEvents: {
       pipe: 'Onder de gevel ligt een niet getekende leiding (demo)',
       pipeEffect: 'De steiger kan drie dagen later geplaatst worden',
@@ -986,6 +988,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     companyAgreement: 'Convention d’entreprise sur l’outillage des ouvriers (démo)',
     sickPayOffice: 'Service de péréquation Exemple (démo)',
     teamTask: 'Remplacé ensemble la gouttière',
+    agencyTeamTask: 'Posé ensemble les cloisons en plâtre',
     publicEvents: {
       pipe: 'Une conduite non dessinée passe sous la façade (démo)',
       pipeEffect: 'L’échafaudage peut être monté trois jours plus tard',
@@ -1375,6 +1378,8 @@ export const ASBESTOS: Record<
   DemoLanguage,
   {
     readonly openTitle: string;
+    /** Own removal work, weeks ahead (ADR 0198). */
+    readonly removalTitle: string;
     readonly title: string;
     readonly description: string;
     readonly note: string;
@@ -1384,6 +1389,7 @@ export const ASBESTOS: Record<
 > = {
   nl: {
     openTitle: 'Dakbedekking van het bijgebouw vernieuwen',
+    removalTitle: 'Asbestcement golfplaten van de berging wegnemen',
     title: 'Oude keuken en ketelkast uitbreken',
     description: 'Kasten, tegels en de plaat achter de ketel. Bouwjaar van de woning: 1968.',
     note: 'Grijze plaat achter de ketel, aan één hoek gebroken. Werk in de keuken stilgelegd.',
@@ -1392,6 +1398,7 @@ export const ASBESTOS: Record<
   },
   fr: {
     openTitle: 'Renouveler la couverture de l’annexe',
+    removalTitle: 'Enlever les plaques ondulées en amiante-ciment de la remise',
     title: 'Démonter l’ancienne cuisine et le placard de la chaudière',
     description: 'Armoires, carrelage et la plaque derrière la chaudière. Maison de 1968.',
     note: 'Plaque grise derrière la chaudière, cassée à un coin. Travail arrêté dans la cuisine.',

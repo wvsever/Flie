@@ -159,6 +159,7 @@ const values = (view: CompanyChoiceValues): CompanyChoiceValues => ({
   pumpingLog: view.pumpingLog,
   signalChecklist: view.signalChecklist,
   signedPaperPhotos: view.signedPaperPhotos,
+  asbestosRemoval: view.asbestosRemoval,
   publicSiteEvents: view.publicSiteEvents,
   workerCatchUp: view.workerCatchUp,
   weatherReturn: view.weatherReturn,

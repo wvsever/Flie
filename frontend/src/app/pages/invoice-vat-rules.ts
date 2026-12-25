@@ -240,11 +240,10 @@ export const confirmedEarlier = (
 ): boolean =>
   vat !== null && Number(localToday(timeZone, new Date(vat.confirmedAt)).slice(0, 4)) < invoiceYear;
 
+export type KnownAnswers = Pick<VatAnswers, 'customer' | 'job' | 'special'>;
+
 /** The answers that confirmed lines already show, so a next line does not ask them again. */
-export function knownAnswers(
-  lines: readonly Pick<InvoiceLine, 'vat'>[],
-): Pick<VatAnswers, 'customer' | 'job' | 'special'> {
-  const given = lines.map((line) => line.vat?.treatment);
+export function knownAnswers(given: readonly VatTreatment[]): KnownAnswers {
   const nothing = { customer: null, job: null, special: null };
   if (given.includes('reverse-charge')) return { ...nothing, customer: 'returns' };
   if (given.includes('rebuild')) return { ...nothing, job: 'rebuild' };

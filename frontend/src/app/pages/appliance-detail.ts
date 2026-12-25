@@ -70,6 +70,11 @@ interface Fact {
       body.printing-appliance * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-appliance:has(.appliance-copy)
+        :not(:has(.appliance-copy), .appliance-copy, .appliance-copy *) {
+        display: none;
+      }
       body.printing-appliance .appliance-copy,
       body.printing-appliance .appliance-copy * {
         visibility: visible;

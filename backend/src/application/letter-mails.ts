@@ -1,8 +1,9 @@
 /**
  * Letters an administrator e-mails from Flie through the installation's mail provider (ADR 0190):
  * the invitation to look at the street (BC54), the papers about a complaint (BC64), the reminder
- * of an invoice (BC66) and the question about a quotation (BC69). Anyone else gets 404. Nothing
- * goes out by itself: a person presses send for one letter to one address. It works only while the
+ * of an invoice (BC66), the question about a quotation (BC69) and the reminder that a maintenance
+ * contract renews (BC76). Anyone else gets 404. Nothing goes out by itself: a person presses send
+ * for one letter to one address. It works only while the
  * company choice `letterMails` is on and a provider is configured. A letter is written down before
  * the provider is called; without an answer nobody claims that it was sent.
  */
@@ -27,7 +28,7 @@ export type LetterState = 'unconfirmed' | 'sent' | 'failed';
 export interface LetterMail extends LetterFields {
   readonly id: string;
   readonly kind: LetterKind;
-  /** The site, complaint, invoice or quotation version it is about. */
+  /** The site, complaint, invoice, quotation version or maintenance contract it is about. */
   readonly subjectId: string;
   readonly provider: string;
   readonly state: LetterState;
@@ -41,7 +42,7 @@ export interface StoredLetterMail extends LetterMail {
 
 /** What decides whether a letter about a record may go now. */
 export interface LetterFacts {
-  /** The site is archived, or the quotation no longer waits for an answer. */
+  /** The site is archived, the quotation no longer waits, or the contract will not renew. */
   readonly closed: boolean;
   /** For an invoice only. */
   readonly disputed: boolean;
@@ -50,8 +51,8 @@ export interface LetterFacts {
 }
 
 export interface LetterMailStore {
-  /** Null when there is no such record. */
-  facts(kind: LetterKind, subjectId: string): Promise<LetterFacts | null>;
+  /** Null when there is no such record. `on` is the company's day. */
+  facts(kind: LetterKind, subjectId: string, on: LocalDate): Promise<LetterFacts | null>;
   /** The address to propose; null when none is certain. `on` is the company's day. */
   suggested(kind: LetterKind, subjectId: string, on: LocalDate): Promise<string | null>;
   /** Newest first. */
@@ -62,11 +63,20 @@ export interface LetterMailStore {
   add(value: StoredLetterMail, actorId: string): Promise<boolean>;
   /**
    * Writes the provider's answer over an unconfirmed letter. A reminder that was sent is recorded
-   * on its invoice in the same step. False when the letter was no longer unconfirmed.
+   * on its invoice or contract in the same step. False when the letter was no longer unconfirmed.
    */
   answer(value: StoredLetterMail, actorId: string): Promise<boolean>;
   remove(id: string, actorId: string, at: string): Promise<boolean>;
 }
+
+/** Why a letter about a closed record does not go. */
+const CLOSED: Readonly<Record<LetterKind, string>> = {
+  'street-invitation': 'site-archived',
+  'after-sales': 'site-archived',
+  'payment-reminder': 'nothing-open',
+  'quotation-question': 'not-waiting',
+  'contract-renewal': 'not-renewing',
+};
 
 export interface LetterMailDeps extends SiteDeps, Pick<CompanyChoicesDeps, 'choices'> {
   readonly letters: LetterMailStore;
@@ -119,9 +129,10 @@ export async function listLetterMails(
   if (subjectId === null || !UUID.test(subjectId)) return fail({ kind: 'not-found' });
   if (!(await currentChoices(deps.choices)).letterMails)
     return ok({ enabled: false, from: null, suggested: null, mails: [] });
-  if ((await deps.letters.facts(kind, subjectId)) === null) return fail({ kind: 'not-found' });
+  const on = await today(deps);
+  if ((await deps.letters.facts(kind, subjectId, on)) === null) return fail({ kind: 'not-found' });
   const [suggested, mails] = await Promise.all([
-    deps.letters.suggested(kind, subjectId, await today(deps)),
+    deps.letters.suggested(kind, subjectId, on),
     deps.letters.list(kind, subjectId),
   ]);
   return ok({ enabled: true, from: deps.mail?.from ?? null, suggested, mails });
@@ -133,22 +144,21 @@ async function mayGo(
   kind: LetterKind,
   subjectId: string,
 ): Promise<Result<MailSender>> {
-  const facts = await deps.letters.facts(kind, subjectId);
+  const facts = await deps.letters.facts(kind, subjectId, await today(deps));
   if (facts === null) return fail({ kind: 'not-found' });
   const choices = await currentChoices(deps.choices);
-  const register =
-    kind === 'street-invitation'
-      ? choices.neighbourPhotos
-      : kind === 'after-sales'
-        ? choices.afterSales
-        : kind === 'quotation-question' || choices.customerPayments;
-  if (!choices.letterMails || !register) return fail({ kind: 'conflict', reason: 'switched-off' });
+  /** The register each letter belongs to. */
+  const registers: Readonly<Record<LetterKind, boolean>> = {
+    'street-invitation': choices.neighbourPhotos,
+    'after-sales': choices.afterSales,
+    'payment-reminder': choices.customerPayments,
+    'quotation-question': true,
+    'contract-renewal': choices.maintenanceRegister,
+  };
+  if (!choices.letterMails || !registers[kind])
+    return fail({ kind: 'conflict', reason: 'switched-off' });
   if (deps.mail === null) return fail({ kind: 'conflict', reason: 'mail-not-configured' });
-  if (facts.closed)
-    return fail({
-      kind: 'conflict',
-      reason: kind === 'quotation-question' ? 'not-waiting' : 'site-archived',
-    });
+  if (facts.closed) return fail({ kind: 'conflict', reason: CLOSED[kind] });
   if (kind === 'payment-reminder') {
     if (facts.disputed) return fail({ kind: 'conflict', reason: 'disputed' });
     if (facts.askableCents <= 0) return fail({ kind: 'conflict', reason: 'nothing-open' });

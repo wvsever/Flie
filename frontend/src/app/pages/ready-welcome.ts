@@ -64,6 +64,15 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
       body.printing-welcome * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-welcome:has(.welcome-statement.printing)
+        :not(
+          :has(.welcome-statement.printing),
+          .welcome-statement.printing,
+          .welcome-statement.printing *
+        ) {
+        display: none;
+      }
       body.printing-welcome .welcome-statement.printing,
       body.printing-welcome .welcome-statement.printing * {
         visibility: visible;

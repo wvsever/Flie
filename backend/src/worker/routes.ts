@@ -491,6 +491,9 @@ export type RouteId =
   | 'payrollMappings.list'
   | 'payrollMappings.create'
   | 'payrollWeek.get'
+  // Weeks given to payroll (BC53, ADR 0199).
+  | 'payrollGiven.read'
+  | 'payrollGiven.mark'
   // Wage categories per worker, from a date (BC35, ADR 0077).
   | 'wageCategories.list'
   | 'wageCategories.add'
@@ -576,6 +579,7 @@ export type RouteId =
   // The asbestos check before a job and a find during it (BC48, ADR 0096): records only.
   | 'workOrder.asbestos.get'
   | 'workOrder.asbestos.put'
+  | 'workOrder.asbestosRemoval.put'
   | 'workOrder.asbestosFinds.create'
   | 'groundFinding.asbestosOutcome'
   | 'worksite.snagLinks.list'
@@ -1511,6 +1515,10 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'workOrder.asbestos.get', PUT: 'workOrder.asbestos.put' },
   },
   {
+    path: '/work-orders/:id/asbestos-removal',
+    methods: { PUT: 'workOrder.asbestosRemoval.put' },
+  },
+  {
     path: '/work-orders/:id/asbestos-finds',
     methods: { POST: 'workOrder.asbestosFinds.create' },
   },
@@ -1775,6 +1783,8 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { GET: 'payrollMappings.list', POST: 'payrollMappings.create' },
   },
   { path: '/payroll/week', methods: { GET: 'payrollWeek.get' } },
+  // The mark that approved weeks were given to payroll (BC53, ADR 0199).
+  { path: '/payroll/given', methods: { GET: 'payrollGiven.read', POST: 'payrollGiven.mark' } },
   {
     path: '/payroll/wage-categories',
     methods: { GET: 'wageCategories.list', POST: 'wageCategories.add' },

@@ -76,6 +76,11 @@ export type ConditionDocument =
       body.printing-condition * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-condition:has(.condition-doc)
+        :not(:has(.condition-doc), .condition-doc, .condition-doc *) {
+        display: none;
+      }
       body.printing-condition .condition-doc,
       body.printing-condition .condition-doc * {
         visibility: visible;

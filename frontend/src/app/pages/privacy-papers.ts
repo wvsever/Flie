@@ -75,6 +75,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
       body.printing-paper * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-paper:has(.privacy-paper)
+        :not(:has(.privacy-paper), .privacy-paper, .privacy-paper *) {
+        display: none;
+      }
       body.printing-paper .privacy-paper,
       body.printing-paper .privacy-paper * {
         visibility: visible;

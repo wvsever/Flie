@@ -25,7 +25,7 @@ The handover dossier named what Flie did not hold: plans, as-built drawings and 
 - The public demo has no key, so it holds no documents.
 - Files count towards the company's storage limit for photos and files.
 - Flie does not read a document. A price or a name in one reaches the customer when the office shares it; the page asks to check first.
-- Not built: the photos and signatures themselves in the dossier, one download of all files, documents per site or per delivery, and the coordinator's post-intervention file.
+- Not built: the photos and signatures themselves in the dossier, one download of all files, and documents per site or per delivery. The coordinator's post-intervention file is a kind of its own since [ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md).
 - Dutch and French texts need a native speaker.
 
 ## Alternatives considered
