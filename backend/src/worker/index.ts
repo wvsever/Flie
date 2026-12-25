@@ -4542,10 +4542,8 @@ const TRAVEL_DAY_HANDLERS = {
 /** Hours with a supplement and own tools per worker, as company choices (BC35, ADR 0118). */
 function payRecordDeps(c: Context): payRecords.PayRecordDeps {
   return {
+    ...c.sites,
     records: new D1PayRecordStore(c.env.DB),
-    store: c.sites.store,
-    clock: c.sites.clock,
-    companyTimeZone: c.sites.companyTimeZone,
     choices: new D1CompanyChoicesStore(c.env.DB),
   };
 }
