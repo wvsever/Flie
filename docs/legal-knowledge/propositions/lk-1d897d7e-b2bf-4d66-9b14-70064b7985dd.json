@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1d897d7e-b2bf-4d66-9b14-70064b7985dd",
   "kind": "exception",
   "title": "Flemish residential renovation obligation (government guidance page): it applies to every notarial transfer of full ownership (sale, exchange, gift, contribution to a legal person), whatever the share, to the establishment or transfer of a building lease or long lease to a third party and to contributions of a branch of activity; it does not apply to transfers of only usufruct or bare ownership, to certain transfers between natural persons who are already co-owners on divorce, end of cohabitation or leaving joint ownership where one keeps the main residence there, to extensions of a lease between the same parties, to inheritance, mergers, absorptions, (partial) divisions and share deals; a running obligation stays in force after an inheritance",
@@ -172,7 +172,8 @@
     "The obligation rests on the new owner or holder of the real right, not on the contractor. For a construction company it matters as context for renovation clients (deadline, target label, proof by a new EPC); Flie should not decide whether a client is subject to it.",
     "The page refers to circular OMG/VEKA 2022/1 for leases, branch contributions and divisions; the circular was not read. The table layout of the page is extracted text; the row labels are reconstructed from the surrounding wording.",
     "Checked by Fable on 10 December 2026 against the saved texts: Energy Decree art. 11.2/2.1 § 1 (flemish-energy-decree-2009, article version from 1 September 2026) confirms the trigger by sale, exchange, gift or contribution to a legal person in full ownership and by establishing or transferring a building lease or long lease, the two exceptions between natural persons who are all already owners where one keeps the main residence, and that an heir or later acquirer must meet a running obligation within the remaining term. It says that a split, merger or takeover of a legal person creates no obligation, but that a running obligation passes to the legal successor. The decree also has exceptions the page does not list: a sale, exchange or gift between spouses or legal cohabitants of part of the residential building where both have and keep their main residence, and an expropriation handled by the federal acquisition committee or the Flemish tax service's property department; Energy Decision art. 9.3.5 (flemish-energy-decree-2010, version from 1 September 2026) further exempts a building lease or long lease on the roof of a residential building. Share deals, lease extensions between the same parties and contributions of a branch of activity are not named in the article; for those the page and the unread circular are the only source.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-24: split into lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3 (binding residential trigger, art. 9.3.4) and the guidance records lk-63f5bee0-c125-4b4d-b117-cc85dde07549, lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721, lk-8fdbf2ea-c553-4192-a898-931dd5a69f8a, lk-c4294ced-f022-4061-a427-399d68f06bed, lk-c4aabd5a-70fe-443d-aced-170b6f44c04c, lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd, after blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found statutory and guidance-only rules in one record; the statutory no-obligation cases and the continuity rules are not repeated because they are held in the successors of lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8. This record keeps its text and history and is no longer current."
   ],
   "secondOpinions": [
     {
@@ -182,5 +183,18 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the residential trigger of Energiebesluit art. 9.3.4, statutory no-obligation cases of Energiedecreet art. 11.2/2.1, § 1, guidance-only readings (any share, usufruct or bare ownership alone, lease extension, branch of activity, inheritance, partial demerger, share deal) and the continuity of a running obligation; blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b found these separate rules of different authority. The statutory cases are held in the successors of lk-37c6c3a9-a922-4718-b153-5e1c4d9d92a8 and merger or absorption in lk-12614894-70fe-418c-9987-c4ed10580a42. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-f84eb84a-d1ce-454f-93b0-032a3184e8b3",
+      "lk-63f5bee0-c125-4b4d-b117-cc85dde07549",
+      "lk-2f745f2c-a366-4144-b4f2-6d6b7b03a721",
+      "lk-8fdbf2ea-c553-4192-a898-931dd5a69f8a",
+      "lk-c4294ced-f022-4061-a427-399d68f06bed",
+      "lk-c4aabd5a-70fe-443d-aced-170b6f44c04c",
+      "lk-25f2682e-c6a2-4bea-b9ec-75eff4c366fd"
+    ]
+  }
 }

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-c4aabd5a-70fe-443d-aced-170b6f44c04c",
+  "kind": "exception",
+  "title": "VEKA guidance pages on the residential and non-residential renovation obligation (not law): a share deal does not trigger the renovation obligation, because only the shareholding of the company changes and its property undergoes no transaction and stays with the same legal person",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-residential-renovation-obligation",
+      "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b",
+      "passageId": "p-35d1243f066e3dcfd751ce15",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "verplichting\ngeldt niet\nBij een share deal is er sprake van een overdracht of verkoop van aandelen.\nEnkel het aandeelhouderschap van een vennootschap verandert. Het vastgoed van de vennootschap ondergaat geen transactie en blijft bij dezelfde rechtspersoon (namelijk de vennootschap in kwestie)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-nonresidential-renovation-obligation",
+      "sourceSha256": "0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0",
+      "passageId": "p-0b622a04a81e93b2c3818fe5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij een share deal is er sprake van een overdracht of verkoop van aandelen.\nEnkel het aandeelhouderschap van een vennootschap verandert. Het vastgoed van de vennootschap ondergaat geen transactie en blijft bij dezelfde rechtspersoon (namelijk de vennootschap in kwestie)."
+    }
+  ],
+  "actor": {
+    "text": "Buyers and sellers of shares in a company that owns a residential or non-residential building or unit.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "According to the pages, treat a transfer or sale of shares as not triggering the renovation obligation for the company's buildings.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Share deal: no obligation, according to the pages.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "The VEKA web pages (flemish-residential-renovation-obligation and flemish-nonresidential-renovation-obligation, text-only snapshots, authority INSTRUCTION) and circular OMG/VEKA 2022/1 (flemish-renovation-obligation-circular-omg-veka-2022-1, authority INSTRUCTION, effect from 1 January 2023) are the administration's explanation, not law; they cannot change what the instruments require. The snapshot dates of the pages were not verified.",
+    "No legal instrument read addresses share deals; the reading follows from the transactions the Energiebesluit names (arts. 9.3.4 and 9.3.1, § 1) and stays the agency's reading.",
+    "LR5 improvement 2026-12-24: split from the compound records lk-1d897d7e-b2bf-4d66-9b14-70064b7985dd and lk-4160b06e-7988-43dd-a4b5-86e905631c13 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the pages' reading on share deals. Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-1d897d7e-b2bf-4d66-9b14-70064b7985dd",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: a share deal does not trigger the renovation obligation, because only the shareholding of the company changes and its property undergoes no transactio"
+    },
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-4160b06e-7988-43dd-a4b5-86e905631c13",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: a share deal does not trigger the renovation obligation, because only the shareholding of the company changes and its property undergoes no transactio"
+    }
+  ]
+}

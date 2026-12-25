@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-23bb58ac643b8e3ea038bcfc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:00:18Z",
+  "completedAt": "2026-12-24T23:10:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-renovation-premiums-decree-2022",
+      "sourceSha256": "6cc8b62869217d132cecd62873420a77de2f548053f529121281b2701157d7b3"
+    },
+    {
+      "sourceId": "flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26",
+      "sourceSha256": "c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef"
+    }
+  ],
+  "assigned": [
+    "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+    "lk-992bb2c9-4ef6-432d-9849-4465359667d6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8",
+      "inputSha256": "120c40b88827a30601d9510bf12212cff7567ca07779cacb81fd47a09a82c5fb",
+      "outputSha256": "b90da4f63477c006f176e7c94cce4ec18c0dd9798f18e6e8bcbc919aa5d664b4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+        "lk-3b55890d-21e2-4d93-9178-207fb56cc615"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently amendable rules with different actors: art. 12, § 1 (the applicant's admissibility conditions for filing: online form, complete art. 13 file, competent administration, within twelve months of the final-settlement invoice) and art. 16 (the administration's ninety-day decision period, the ninety-day completion period with a thirty-day extension on request, suspension and inadmissibility).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (1) art. 12, § 1: the applicant files on pain of inadmissibility via the online form, with a complete file under art. 13, with the competent administration, within twelve months of the invoice date containing the final settlement; and (2) art. 16: the administration notifies its decision within ninety days of receipt; an incomplete file is completed within ninety days (extendable by thirty days on request before expiry), the decision period is suspended meanwhile, otherwise the application is declared inadmissible.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted; rev-b passed the record without addressing atomicity, and the binding text supports rev-a: art. 12, § 1 (chapter V, section 1 'Indiening van de aanvraag') sets the applicant's filing conditions on pain of inadmissibility, while art. 16 (section 3 'Behandeling van de aanvraag') sets the administration's ninety-day decision period and the completion procedure for an incomplete file; the actors and triggers differ and each article can be amended alone. Split into lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a (art. 12, § 1, with the art. 13 last-paragraph rule that a file lacking only the income elements of 2°, c) and 3°, d) is deemed complete) and lk-3b55890d-21e2-4d93-9178-207fb56cc615 (art. 16, now also quoting the suspension sentence of § 2, third paragraph). The original is marked SPLIT and keeps its text; its formal review is set to null because the added limitation changes its digest.",
+          "resolutionEvidence": [
+            "e1",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-b199b9e9b730f60da1ad9d9d",
+            "p-0e29c3f7fb9eea31432ed2f8",
+            "p-38995dfabb56c1b9aa0070b3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e8b69c236978988e8886e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels government decree of 31 March 2022, art. 10, § 3 (income categories), referred to by art. 13, last paragraph: not read.",
+        "Whether the RENOLUTION scheme still accepts applications: no archived source says so."
+      ],
+      "notes": "Arts. 12 to 17 read in the archived Justel text (the extraction renders § and ° as U+FFFD; quotations avoid those characters). No typed edge in the corpus targets this record. Successors carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-992bb2c9-4ef6-432d-9849-4465359667d6",
+      "inputSha256": "ca3e31be8776e99bfacfee25295268dce868552af2b9b2c5fbe46d689fb37369",
+      "outputSha256": "d1c67e52d436362b1a09604c337c7e6092195f31cbde469f36a682d59603dff7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-a f1] The record presents itself as the full set of cavity-wall rules and minimum file content but omits binding parts of art. 2, 2°: point d) (lambda values used are determined per NBN B 62-002, an ETA or the CE marking and DoP) and, in point i), the declarations 7) (lambda determination), 10) (invoices only for (in)directly heated spaces) and 11) (floor plan for buildings other than (new) premium dwellings or residential buildings). A file built from this record would lack required declarations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e9"],
+          "proposedCorrection": "Add condition 2° d) and list items 7), 10) and 11) of 2° i); adjust the title to 'the contractor's signed attestation and evidence state at least the date, material, cost, m² filled, thickness, lambda value, the declarations on lambda determination, STS conformity, previously uninsulated cavity and heated spaces, and for other buildings a floor plan'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviewers agree and the archived Gazette text supports them. Art. 2, 2°, d) (p-e0d82d27d97c82f95c9bc70f) requires the lambda values used for the Rd calculation to be determined under NBN B 62-002 or an ETA, or to appear on the CE marking and DoP; point i) also lists 7) a declaration on that lambda determination (same passage) and 10) a declaration that the invoices concern only directly or indirectly heated spaces and 11) a floor plan for buildings other than (new) premium dwellings, residential buildings or collective residential buildings (p-68bbcc3e8af818211a685ced). Added as condition 2 (e10) and to the action and title (e11, e12); the art. 1, 2° and 3° definitions of directly and indirectly heated spaces (p-caf03d8689a4368b86adcbd1) are quoted (e13) in the heated-spaces condition. A dated LR5 limitation records the change.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-e0d82d27d97c82f95c9bc70f",
+            "p-68bbcc3e8af818211a685ced",
+            "p-caf03d8689a4368b86adcbd1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f2] Limitations 2 and 3 repeat the same STS-garbling note; and the standard limitation calls the Energiebesluit 'Energy Decree'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove the duplicated STS limitation and write 'Energy Order (Energiebesluit) of 19 November 2010'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Limitations 2 and 3 repeated one note; they are replaced by one limitation. The archived extraction renders the full STS reference ('vermeld in artikel 1, 1°, van het koninklijk besluit van 1 februari 2018 betreffende de statuten en de procedure voor de vaststelling van de Technische Specificaties'), so e8 now quotes it in full and the 'garbled character' note is dropped as stale; the royal decree and the STS remain unread. 'Energy Decree' in limitation 0 is now 'Energiebesluit (Flemish Government Energy Order)', distinguishing it from the Energy Decree (Energiedecreet) of 8 May 2009.",
+          "resolutionEvidence": ["e8", "p-e0d82d27d97c82f95c9bc70f"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 2, 2° of the 2025 decree also requires (d) that lambda values be determined under NBN B 62-002, an ETA or the CE marking and DoP, and its list i) requires item 7) a declaration on that lambda determination, item 10) a declaration that the invoices concern only (in)directly heated spaces and item 11) a floor plan for buildings other than (new) premium dwellings and residential buildings; the record presents the cavity-wall rules and the minimum file contents but omits all four, so a contractor relying on it would sign an incomplete attestation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e7"],
+          "proposedCorrection": "Add art. 2, 2°, d) as a condition and items 7), 10) and 11) of art. 2, 2°, i) to the action/title, quoting passages p-e0d82d27d97c82f95c9bc70f and p-68bbcc3e8af818211a685ced.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted; both reviewers agree and the archived Gazette text supports them. Art. 2, 2°, d) (p-e0d82d27d97c82f95c9bc70f) requires the lambda values used for the Rd calculation to be determined under NBN B 62-002 or an ETA, or to appear on the CE marking and DoP; point i) also lists 7) a declaration on that lambda determination (same passage) and 10) a declaration that the invoices concern only directly or indirectly heated spaces and 11) a floor plan for buildings other than (new) premium dwellings, residential buildings or collective residential buildings (p-68bbcc3e8af818211a685ced). Added as condition 2 (e10) and to the action and title (e11, e12); the art. 1, 2° and 3° definitions of directly and indirectly heated spaces (p-caf03d8689a4368b86adcbd1) are quoted (e13) in the heated-spaces condition. A dated LR5 limitation records the change.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-e0d82d27d97c82f95c9bc70f",
+            "p-68bbcc3e8af818211a685ced",
+            "p-caf03d8689a4368b86adcbd1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-b f2] The limitation on the garbled STS reference is repeated twice (limitations 2 and 3).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Remove the duplicated limitation.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Limitations 2 and 3 repeated one note; they are replaced by one limitation. The archived extraction renders the full STS reference ('vermeld in artikel 1, 1°, van het koninklijk besluit van 1 februari 2018 betreffende de statuten en de procedure voor de vaststelling van de Technische Specificaties'), so e8 now quotes it in full and the 'garbled character' note is dropped as stale; the royal decree and the STS remain unread. 'Energy Decree' in limitation 0 is now 'Energiebesluit (Flemish Government Energy Order)', distinguishing it from the Energy Decree (Energiedecreet) of 8 May 2009.",
+          "resolutionEvidence": ["e8", "p-e0d82d27d97c82f95c9bc70f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-caf03d8689a4368b86adcbd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0d82d27d97c82f95c9bc70f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 1 February 2018 on the Technical Specifications and the STS documents (STS 71-1): not archived.",
+        "Flemish Government decree of 4 February 2022 (single desk), art. 3, second paragraph, 7°: archived (flemish-single-desk-premiums-decree-2022-02-04) but not read; only referred to.",
+        "Definitions of 'premiewoning', 'woongebouw' and 'collectief woongebouw' (not in art. 1 of this decree): not looked up."
+      ],
+      "notes": "Art. 1 and art. 2, 2° read in the archived Gazette text of the ministerial decree of 26 June 2025. The 2026 successor rule is lk-243bac97 (not in this package, not edited). No typed edge targets this record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9848 propositions, worktree at main ea13c6262a79 with the 2 corrections and 2 new successor records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9848 records, 4112 edges, 0 errors, 0 dependency cycles, 60 warnings (none on the changed or new records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-06fbf207-c544-4451-b38e-9447fd064a26 and validate.history fr-93d06141-223d-46f3-b3ee-17b877889c39",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 4 records at main 3fe631970ceb, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-23bb58ac643b8e3ea038bcfc, fence 2395 (scope improvement:lp-80dfe7eff8baf20e25d0c296), routed by improvement.plan fr-2371a451-853c-4600-8364-f88d37cab25e. Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all MAJOR and MINOR findings resolved, none dismissed. lk-6b2cdc8b-3156-4b9b-97a3-1d19678902c8 split into lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a (art. 12, § 1) and lk-3b55890d-21e2-4d93-9178-207fb56cc615 (art. 16); lk-992bb2c9-4ef6-432d-9849-4465359667d6 corrected. No typed edge in the corpus points to either assigned record."
+}
