@@ -1,0 +1,2627 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T01:56:02Z",
+  "executorCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "requestCommit": "698a87d078a36e9a73460dacdd8e0bee154197dd",
+  "resourceUsage": {
+   "processCpuNanoseconds": 92251988145,
+   "processPeakRssBytes": 1698508800,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 92251988545,
+   "waitedChildCpuNanoseconds": 30912789000,
+   "waitedChildPeakRssBytes": 1698508800
+  },
+  "runAttempt": "1",
+  "runId": "51704918714",
+  "startedAt": "2026-12-25T01:53:29Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 131179,
+   "path": "responses/fr-9b94932c-9e92-42db-97df-ff356cc1325c/plan.json",
+   "sha256": "316984f34e1227fd6a67c4101b71b88acefd54bd3d552113e4b67d5a18d10cbe"
+  }
+ ],
+ "operation": "remediation.plan",
+ "requestId": "fr-9b94932c-9e92-42db-97df-ff356cc1325c",
+ "requestSha256": "e272a126ff06413d7cfaab5bbb37bf8fa85c08dd0d62331d5bc6afd97d518706",
+ "result": {
+  "counts": {
+   "IMPROVE": 8,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "3ac0ecafb1490dc146f556222b38a1383daff4a80fab21a71d02991a5450751c",
+    "findings": [
+     {
+      "assessmentId": "qa-16f78aa591552b05c8d13581de4201eb502301e74b1b0f71bed980234f58975e",
+      "blockingReasons": [],
+      "finding": {
+       "code": "EXCEPTIONS",
+       "evidenceIds": [
+        "e2",
+        "e3"
+       ],
+       "explanation": "Article 4.6.1 §4, 5° and 6° (p-44849e3efcb7c61a2f614a21) lets the Flemish Utilities Regulator exempt operators of a closed electricity distribution network from exactly these two prohibitions: charging points (article 4.6.4, third subparagraph) and storage (article 4.6.4, second subparagraph). According to §4 the exemption is granted if the network was notified under §1 or authorised under §2. The record states 'must not own, develop, manage or operate' with private charging points for own use as the only exception, so an exempted operator would be told that its storage or charging points are prohibited.",
+       "id": "f1",
+       "path": "/exceptions",
+       "proposedCorrection": "Add the exemption of article 4.6.1 §4, 5° and 6° as an exception to both prohibitions, with its condition (network notified or authorised), and quote p-44849e3efcb7c61a2f614a21.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "e179e90b0cf8e5ac8b906b482ae7b1abe9c08696ff2820fca90dfbe4df7992bb",
+      "observationId": "lf-5538f958a5c492e0c908a45fdb0f715c441d5db242afc7a1d80c0cd19b23364f",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json",
+      "resultSha256": "30924186772ef740a92c554e2e963096e8b1674b976d75206622ac82f86b3397",
+      "subcode": "MISSING_EXCEPTION"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-c9d049a54c39df5bedc0b126551f309d799eb2f48c85d8b43c95f2a28351f928"
+    ],
+    "id": "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+    "openSourceGaps": [
+     "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+     "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.6.4 and 4.6.1 §4",
+     "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17",
+     "Complete semantic corpus comparison",
+     "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures",
+     "Semantic comparison with related propositions",
+     "The act that set the version of 7 June 2021 (not found in the archive)"
+    ],
+    "pinnedDigest": "3ac0ecafb1490dc146f556222b38a1383daff4a80fab21a71d02991a5450751c",
+    "planningOnlyAssessments": [
+     "qa-16f78aa591552b05c8d13581de4201eb502301e74b1b0f71bed980234f58975e",
+     "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+     "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-16f78aa591552b05c8d13581de4201eb502301e74b1b0f71bed980234f58975e",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "The act that set the version of 7 June 2021 (not found in the archive)"
+     },
+     {
+      "assessmentId": "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.6.4 and 4.6.1 §4"
+     },
+     {
+      "assessmentId": "qa-d8f3c1ca9bdbab7b9500a2e420b89aef4eea69365c4a59f9005d37e26d85bb05",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-eb1000dd58c8a210896a5a8cba7ee33d4c27d9dd410db50fd36280cb174b8c99",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison with related propositions"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "6e6a84083b5d7da33ace37c9a38b4c5e717501bf8b40642494373f488fcce358",
+    "findings": [
+     {
+      "assessmentId": "qa-7d0a8a3ae166b0446bb2edef914eb505ae6b10703f2deb1e0a102bbb8cba37da",
+      "blockingReasons": [],
+      "finding": {
+       "code": "CONDITIONS",
+       "evidenceIds": [
+        "e2",
+        "e4",
+        "e5"
+       ],
+       "explanation": "Article 4.1.23 §5, second subparagraph (p-c3f8db692afae375b98edef8) says that the works of §§1 to 3/1 may start only after prior notice by registered letter to the owners, tenants, lessees, domain manager and every other holder of a real right, at least two months before the planned start, except in urgent cases with an imminent safety risk. This applies directly to the rights in this record. The record gives the public-utility decision as the only condition and does not mention the notice in its limitations.",
+       "id": "f1",
+       "path": "/conditions",
+       "proposedCorrection": "Add the condition: prior notice by registered letter to the persons listed, at least two months before the planned start, except for urgency with an imminent safety risk; quote p-c3f8db692afae375b98edef8.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "85f6f8f144259362e67b404d32db6b40ea1e6c92d7a467ae272569c1f6431f22",
+      "observationId": "lf-1152a57128c999f01cef2d97ac6ba009838e87e348c89edbc130258b5fa2fb8c",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+      "resultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+      "subcode": "MISSING_CONDITION"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-47a1764bc5deafdc6455a7e3d0fb2730df3a9d07e89b53fe7c44bcb6fc3646ef"
+    ],
+    "id": "lk-380869e8-7604-4f99-88ca-de90b0932d39",
+    "openSourceGaps": [
+     "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+     "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.1.23 §§3,3/1,5; 4.1.24–25",
+     "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17",
+     "Complete semantic corpus comparison",
+     "Current public-utility determination, private land rights, applicable conditions and separate permits",
+     "Semantic comparison with related propositions",
+     "The act that set the version of 9 April 2022 (not found in the archive)"
+    ],
+    "pinnedDigest": "6e6a84083b5d7da33ace37c9a38b4c5e717501bf8b40642494373f488fcce358",
+    "planningOnlyAssessments": [
+     "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+     "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+     "qa-7d0a8a3ae166b0446bb2edef914eb505ae6b10703f2deb1e0a102bbb8cba37da"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current public-utility determination, private land rights, applicable conditions and separate permits"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current public-utility determination, private land rights, applicable conditions and separate permits"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current public-utility determination, private land rights, applicable conditions and separate permits"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current public-utility determination, private land rights, applicable conditions and separate permits"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current public-utility determination, private land rights, applicable conditions and separate permits"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current public-utility determination, private land rights, applicable conditions and separate permits"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-18220ba3822c47a10855e839bae99f6ccfb8cfc6d466c732634f2ae7fddd43a5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison with related propositions"
+     },
+     {
+      "assessmentId": "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.1.23 §§3,3/1,5; 4.1.24–25"
+     },
+     {
+      "assessmentId": "qa-2abad20d28b2150f6ce532ed07e2d1638370ebad39e0381dc5d232b6b1f01ad4",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison"
+     },
+     {
+      "assessmentId": "qa-7d0a8a3ae166b0446bb2edef914eb505ae6b10703f2deb1e0a102bbb8cba37da",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "The act that set the version of 9 April 2022 (not found in the archive)"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "14bf41779ab78af55871092b6e6d9474c797b3c7512cecdb4eaef49421cebe57",
+    "findings": [
+     {
+      "assessmentId": "qa-5e6427b6a9ef9e1d3425411e7a7b059226ad334f2bd822a5d6a53b20d567819c",
+      "blockingReasons": [],
+      "finding": {
+       "code": "CURRENCY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       "explanation": "The Government has used the power in the third subparagraph. Energy Decision article 7.1.1, in the archived version from 5 July 2024, adapts the maxima. For support to improve the energy and environmental performance of buildings, §2 (p-0adcc1c07d759bae56b9c51c) sets, in derogation from the 50% and 40%, a maximum of 30%, 25% for one type of building element, and 15% or 20% for some investments made to meet Union standards, with increases such as 20 points for small and 10 for medium-sized enterprises. §§3 and 4 (p-a1aa2e84f527437f3e7728db, p-f160816f90d0a736ae0cac30) refer to the EU guidelines for greenhouse gas reduction and for district heating. The record still tells the reader to apply 50% and 40% 'subject to adjustment', and only warns to verify; for building works these are not the applicable ceilings.",
+       "id": "f1",
+       "path": "/quantities/0",
+       "proposedCorrection": "State that the 50% and 40% are the starting ceilings of the decree and that Energy Decision article 7.1.1 adapts them; cite that article and give the building-related ceilings in a linked record.",
+       "resolution": "OPEN",
+       "rootCause": "STALE_VERSION",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "18d6b170ff56795ce08a7c70d017377de05709c523177b83e4ecb154ed0af387",
+      "observationId": "lf-21221ec02c81f9ad497c1b590515ac0127d8718939ac70464a24fd0e90c9c066",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+      "resultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+      "subcode": "OUTDATED_LEGISLATION"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-71a837c3c532fcaba74e52a28c076798716499f0b407186291fd480d72a91685"
+    ],
+    "id": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+    "openSourceGaps": [
+     "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+     "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 8.7.1–8.7.4, especially 8.7.2 §2",
+     "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17",
+     "Complete semantic corpus comparison",
+     "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation",
+     "Semantic comparison with related propositions",
+     "The act that set the version of 10 December 2015 (not found in the archive)"
+    ],
+    "pinnedDigest": "14bf41779ab78af55871092b6e6d9474c797b3c7512cecdb4eaef49421cebe57",
+    "planningOnlyAssessments": [
+     "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+     "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+     "qa-5e6427b6a9ef9e1d3425411e7a7b059226ad334f2bd822a5d6a53b20d567819c"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 8.7.1–8.7.4, especially 8.7.2 §2"
+     },
+     {
+      "assessmentId": "qa-20cca0709c1a4181734a9a2503a01f093a4f04fb64ed0089adf8c4363a59c7e1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-2ae840b0f366ed09831d07adb7905464bac18de6eee25af678b82dfd9cf31435",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison with related propositions"
+     },
+     {
+      "assessmentId": "qa-5e6427b6a9ef9e1d3425411e7a7b059226ad334f2bd822a5d6a53b20d567819c",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "The act that set the version of 10 December 2015 (not found in the archive)"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+    "findings": [
+     {
+      "assessmentId": "qa-258fdece10fc07f448565e55b5700eb0fa42851014883719a0e8783861ba79da",
+      "blockingReasons": [],
+      "finding": {
+       "code": "EXCEPTIONS",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "Art. 4.6.1 § 2, first paragraph, says that the authorisation is deemed tacitly granted if the regulator does not decide in time. The record states the need for a prior authorisation without this rule. A reader would conclude that only an express decision allows construction. The limitation only says to verify it, although the rule stands in the cited passage.",
+       "id": "f1",
+       "path": "/exceptions",
+       "proposedCorrection": "Add an exception with an exact quotation: without a decision within 60 days of receipt (90 days after a reasoned extension) the authorisation is deemed tacitly granted.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "41115cbb0b6e0c5a92f464adf9b2a9ab009ee30a00f8f2c4c414f0753160217f",
+      "observationId": "lf-55ecba5389bf3e43964dcfa6bff5fb31e8ed1e31b5934b1869d6fbe09a72b614",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "resultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+      "subcode": "MISSING_EXCEPTION"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-e65bed6a6fb98c4c15af4fc4aa837473f62311f27d45101aea5465069863e696"
+    ],
+    "id": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+    "openSourceGaps": [
+     "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified.",
+     "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17",
+     "Complete semantic corpus comparison",
+     "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure",
+     "Semantic comparison with related propositions"
+    ],
+    "pinnedDigest": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+    "planningOnlyAssessments": [
+     "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+     "qa-258fdece10fc07f448565e55b5700eb0fa42851014883719a0e8783861ba79da",
+     "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified."
+     },
+     {
+      "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified."
+     },
+     {
+      "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified."
+     },
+     {
+      "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified."
+     },
+     {
+      "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified."
+     },
+     {
+      "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified."
+     },
+     {
+      "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified."
+     },
+     {
+      "assessmentId": "qa-0133b3c28f05499ff9de4ada7f2cbcceebb1803f876219b8b2756a6df07e817f",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-e174b88f1f8792919ce24c9d1851bc73e037cbc471206c6cda510e722e9299ba",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison with related propositions"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "32b95cbf456ec54a9555cb81128459b492e4d8d865ee051f675b1990f6eecc2d",
+    "findings": [
+     {
+      "assessmentId": "qa-b1755498ec45e3a9424456d3938ddbf43e9f2cdb1dcc8de4ef64bd285542e957",
+      "blockingReasons": [],
+      "finding": {
+       "code": "ATOMICITY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+       ],
+       "explanation": "Art. 4.1.27 § 2 holds separate rules with their own actor, trigger and time: the applicant files both applications together (first paragraph); the permit authority asks each domain manager within 10 days (second paragraph); the domain manager decides within 30 days, with one extension of 15 days in one of the two cases (points 1° and 2°), or the authorisation is deemed granted (third paragraph); the authority notifies the applicant (fourth paragraph). The record joins them under three actors.",
+       "id": "f1",
+       "path": "/action",
+       "proposedCorrection": "Split into: joint filing; request to the domain managers within 10 days; decision term with the deemed grant; notification to the applicant.",
+       "resolution": "OPEN",
+       "rootCause": "COMPOUND",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "5de2f578b1247b34588d9c18efec7a2e5c5b7b3aa92aacd8636145fcfb1120ab",
+      "observationId": "lf-972dbee88ccc6156ba66459f8282c51df34394942bafa573bb963d5beb4c8c8e",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "resultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+      "subcode": "NON_ATOMIC"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-0955a14c154723e34087423fbbecf60ccadeac4745e3c3d0de22a369ece76507"
+    ],
+    "id": "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0",
+    "openSourceGaps": [
+     "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+     "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.1.27 §§1–3",
+     "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17",
+     "Complete semantic corpus comparison",
+     "Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure",
+     "Semantic comparison with related propositions"
+    ],
+    "pinnedDigest": "32b95cbf456ec54a9555cb81128459b492e4d8d865ee051f675b1990f6eecc2d",
+    "planningOnlyAssessments": [
+     "qa-b1755498ec45e3a9424456d3938ddbf43e9f2cdb1dcc8de4ef64bd285542e957",
+     "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+     "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-bc8ea18d26c57a9874ae0567da4ebcfc3f50a36ab5564b62768ad48003175ffa",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison with related propositions"
+     },
+     {
+      "assessmentId": "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.1.27 §§1–3"
+     },
+     {
+      "assessmentId": "qa-e5ee7d2b4fa114626be1c24356c0082271c1dd8d5e30cabcfe7e48373fd41ae5",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "aaa349e64f3f8c0632228d603ece6a6684c6bdfa8741ef2d316fe7734e84f514",
+    "findings": [
+     {
+      "assessmentId": "qa-6917e4f07eb44a32db11214a3cf3a0bc52256bdccff1784351004a25ff7dbfaf",
+      "blockingReasons": [],
+      "finding": {
+       "code": "ATOMICITY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       "explanation": "Art. 13.1.5 § 2 has three rules that can change separately: free access to documents on ownership and use (first paragraph); the power to request and use identification numbers (second paragraph, added in 2022); the retention term and the controller (third paragraph, added in 2022). They have different actors and the retention term covers only the data of the second rule.",
+       "id": "f1",
+       "path": "/action",
+       "proposedCorrection": "Split into: document access; use of identification numbers; retention term and controller.",
+       "resolution": "OPEN",
+       "rootCause": "COMPOUND",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "491763279489ddf1b20b806e3cc4ea9939326d963b4e714f2b543df81a9011a3",
+      "observationId": "lf-433d12c86f7e9b75051aa468524a4afcafa9b87f94eb7d545bcc99bc48792d3a",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "resultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+      "subcode": "NON_ATOMIC"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-994dda40aeb15bef47c277d8252f7a7e54ebaf455d11f3561f1be349f0c68b34"
+    ],
+    "id": "lk-ac85b269-8095-40f4-909a-5b347702a908",
+    "openSourceGaps": [
+     "Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments",
+     "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+     "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 13.1.5 §§1–2",
+     "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17",
+     "Complete semantic corpus comparison",
+     "Semantic comparison with related propositions"
+    ],
+    "pinnedDigest": "aaa349e64f3f8c0632228d603ece6a6684c6bdfa8741ef2d316fe7734e84f514",
+    "planningOnlyAssessments": [
+     "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+     "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+     "qa-6917e4f07eb44a32db11214a3cf3a0bc52256bdccff1784351004a25ff7dbfaf"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-1505b116ceb11377ac5faeb1ba4f79da66b844ef8ce3a6d55061afeef68bc5dd",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison with related propositions"
+     },
+     {
+      "assessmentId": "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 13.1.5 §§1–2"
+     },
+     {
+      "assessmentId": "qa-35e694ef4accd13d7ff00a1ebb49e0a2ff75dc8df245e6dc2376c71ace1b3011",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "64b4c07dc3d478abcc07cd8a7abd5529e10c366a8986d04ff73bd2da0782a912",
+    "findings": [
+     {
+      "assessmentId": "qa-7545d56140067f40deea23e97a69cea893316d1bacb403a116824f0f5fbb00da",
+      "blockingReasons": [],
+      "finding": {
+       "code": "ATOMICITY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+       ],
+       "explanation": "The record joins separate rules of § 3: limits on disability data; use of identification numbers; access only for assessment staff, with a list and a duty of confidentiality; security measures and their regular evaluation; and the division of the role of controller. Each has its own object and can change on its own.",
+       "id": "f1",
+       "path": "/action",
+       "proposedCorrection": "Split into disability data, identification numbers, access and confidentiality, security measures, and controllers.",
+       "resolution": "OPEN",
+       "rootCause": "COMPOUND",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "bfd9e2e2cb3e5f0eee9de683c02dd1c5c22ba42c8e42db74a21ba414e385dbbf",
+      "observationId": "lf-167324438fd7fb0233c4636586b93a126fc840d4be3903a698ce807bb7cca2cf",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+      "subcode": "NON_ATOMIC"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-96cb864d127ab9fedb09a1392476d43961a9275a472da369cee166a162e9305e"
+    ],
+    "id": "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5",
+    "openSourceGaps": [
+     "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+     "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 12.6.1 §§2–3",
+     "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17",
+     "Complete semantic corpus comparison",
+     "Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4",
+     "Semantic comparison with related propositions"
+    ],
+    "pinnedDigest": "64b4c07dc3d478abcc07cd8a7abd5529e10c366a8986d04ff73bd2da0782a912",
+    "planningOnlyAssessments": [
+     "qa-7545d56140067f40deea23e97a69cea893316d1bacb403a116824f0f5fbb00da",
+     "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+     "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed."
+     },
+     {
+      "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 12.6.1 §§2–3"
+     },
+     {
+      "assessmentId": "qa-e4602c5109b2e2cf030d94da4979b6fafbac08040afad519cdad2aa6f0570852",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-ec45cae4eb1c687f381fa3ae870a0a4e3878a145c1414d6a817fefd72dd69215",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison with related propositions"
+     }
+    ],
+    "supersededBlockedReviews": []
+   },
+   {
+    "constructionRelevance": "UNKNOWN",
+    "currentDigest": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+    "findings": [
+     {
+      "assessmentId": "qa-f1859ae501c1fe119ed0b290fcc3eb8bee0a0a790f1022d41d4c790b86ad830f",
+      "blockingReasons": [],
+      "finding": {
+       "code": "ATOMICITY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+       ],
+       "explanation": "Art. 4/1.1.13 § 2 holds separate rules with their own actor, trigger and time: the applicant files both applications together (first paragraph); the permit authority asks each domain manager within 10 days (second paragraph); the domain manager decides within 30 days, with one extension of 15 days in one of the two cases (points 1° and 2°), or the authorisation is deemed granted (third paragraph); the authority notifies the applicant (fourth paragraph). The record joins them under three actors.",
+       "id": "f1",
+       "path": "/action",
+       "proposedCorrection": "Split into: joint filing; request to the domain managers within 10 days; decision term with the deemed grant; notification to the applicant.",
+       "resolution": "OPEN",
+       "rootCause": "COMPOUND",
+       "severity": "MAJOR"
+      },
+      "findingId": "f1",
+      "findingSha256": "d04c2cf05ce9f7a03833788b0b074945ab3243607baab7b6637a8c8ffbcdf0e1",
+      "observationId": "lf-509d9d98d73256333f50bf778c6fb6aafdd22e94021248e4563359074c2b559e",
+      "remediationEligible": true,
+      "resultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "resultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+      "subcode": "NON_ATOMIC"
+     }
+    ],
+    "historyReconciliations": [
+     "hr-df59a38afc4d7582b666f7b651d385a1f6215d4ea175da6849fd28d70c3e1a99"
+    ],
+    "id": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6",
+    "openSourceGaps": [
+     "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+     "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4/1.1.13 §§1–3",
+     "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17",
+     "Complete semantic corpus comparison",
+     "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure",
+     "Semantic comparison with related propositions"
+    ],
+    "pinnedDigest": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+    "planningOnlyAssessments": [
+     "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+     "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+     "qa-f1859ae501c1fe119ed0b290fcc3eb8bee0a0a790f1022d41d4c790b86ad830f"
+    ],
+    "reasons": [],
+    "recheckTargets": [],
+    "retrievalPromotionAuthorized": false,
+    "route": "IMPROVE",
+    "sourceBlockerDiagnostics": [],
+    "sourceBlockers": [
+     {
+      "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text."
+     },
+     {
+      "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4/1.1.13 §§1–3"
+     },
+     {
+      "assessmentId": "qa-120f69aedd7ff3efff16a6604c0f263bafa8ab7ea65de36600d38801c26294b1",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Complete semantic corpus comparison"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "OPEN_FINDING_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "f1",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "legalForce",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "applicability",
+      "source": "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "contextCompleteness",
+      "source": "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "correctness",
+      "source": "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "evidenceCompleteness",
+      "source": "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "logicalCompleteness",
+      "source": "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNREAD_SOURCE",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "review",
+      "source": "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "cleaning",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "MISSING_FUTURE_INDUSTRY_APPLICABILITY_EVIDENCE",
+      "openForCorrection": false,
+      "requiresIndependentReview": true,
+      "scope": "employment-agencies",
+      "source": "Sector-specific scenario analysis"
+     },
+     {
+      "assessmentId": "qa-c6077492d998ce1de0c43bf38c8006ae0db185ae595a0db759098098d501f85d",
+      "blocksConstructionCorrection": false,
+      "category": "UNCLASSIFIED_CORE_SOURCE_GAP",
+      "openForCorrection": true,
+      "requiresIndependentReview": true,
+      "scope": "uniqueness",
+      "source": "Semantic comparison with related propositions"
+     }
+    ],
+    "supersededBlockedReviews": []
+   }
+  ],
+  "packages": [
+   {
+    "assessmentAsOf": "2026-12-25",
+    "findingTargets": [
+     {
+      "assessmentIds": [
+       "qa-16f78aa591552b05c8d13581de4201eb502301e74b1b0f71bed980234f58975e"
+      ],
+      "finding": {
+       "code": "EXCEPTIONS",
+       "evidenceIds": [
+        "e2",
+        "e3"
+       ],
+       "explanation": "Article 4.6.1 §4, 5° and 6° (p-44849e3efcb7c61a2f614a21) lets the Flemish Utilities Regulator exempt operators of a closed electricity distribution network from exactly these two prohibitions: charging points (article 4.6.4, third subparagraph) and storage (article 4.6.4, second subparagraph). According to §4 the exemption is granted if the network was notified under §1 or authorised under §2. The record states 'must not own, develop, manage or operate' with private charging points for own use as the only exception, so an exempted operator would be told that its storage or charging points are prohibited.",
+       "id": "f1",
+       "path": "/exceptions",
+       "proposedCorrection": "Add the exemption of article 4.6.1 §4, 5° and 6° as an exception to both prohibitions, with its condition (network notified or authorised), and quote p-44849e3efcb7c61a2f614a21.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "3ac0ecafb1490dc146f556222b38a1383daff4a80fab21a71d02991a5450751c",
+      "observationId": "lf-5538f958a5c492e0c908a45fdb0f715c441d5db242afc7a1d80c0cd19b23364f",
+      "openSourceGaps": [
+       "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+       "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.6.4 and 4.6.1 §4",
+       "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.4 as of 2026-12-17",
+       "Complete semantic corpus comparison",
+       "Current closed-network definition and operator designation, storage and charging exceptions and implementing measures",
+       "Semantic comparison with related propositions",
+       "The act that set the version of 7 June 2021 (not found in the archive)"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "e179e90b0cf8e5ac8b906b482ae7b1abe9c08696ff2820fca90dfbe4df7992bb",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json",
+      "originResultSha256": "30924186772ef740a92c554e2e963096e8b1674b976d75206622ac82f86b3397",
+      "propositionId": "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+      "subcodes": [
+       "MISSING_EXCEPTION"
+      ]
+     },
+     {
+      "assessmentIds": [
+       "qa-7d0a8a3ae166b0446bb2edef914eb505ae6b10703f2deb1e0a102bbb8cba37da"
+      ],
+      "finding": {
+       "code": "CONDITIONS",
+       "evidenceIds": [
+        "e2",
+        "e4",
+        "e5"
+       ],
+       "explanation": "Article 4.1.23 §5, second subparagraph (p-c3f8db692afae375b98edef8) says that the works of §§1 to 3/1 may start only after prior notice by registered letter to the owners, tenants, lessees, domain manager and every other holder of a real right, at least two months before the planned start, except in urgent cases with an imminent safety risk. This applies directly to the rights in this record. The record gives the public-utility decision as the only condition and does not mention the notice in its limitations.",
+       "id": "f1",
+       "path": "/conditions",
+       "proposedCorrection": "Add the condition: prior notice by registered letter to the persons listed, at least two months before the planned start, except for urgency with an imminent safety risk; quote p-c3f8db692afae375b98edef8.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "6e6a84083b5d7da33ace37c9a38b4c5e717501bf8b40642494373f488fcce358",
+      "observationId": "lf-1152a57128c999f01cef2d97ac6ba009838e87e348c89edbc130258b5fa2fb8c",
+      "openSourceGaps": [
+       "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+       "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.1.23 §§3,3/1,5; 4.1.24–25",
+       "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.23 §§3–3/1 as of 2026-12-17",
+       "Complete semantic corpus comparison",
+       "Current public-utility determination, private land rights, applicable conditions and separate permits",
+       "Semantic comparison with related propositions",
+       "The act that set the version of 9 April 2022 (not found in the archive)"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "85f6f8f144259362e67b404d32db6b40ea1e6c92d7a467ae272569c1f6431f22",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+      "originResultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+      "propositionId": "lk-380869e8-7604-4f99-88ca-de90b0932d39",
+      "subcodes": [
+       "MISSING_CONDITION"
+      ]
+     },
+     {
+      "assessmentIds": [
+       "qa-5e6427b6a9ef9e1d3425411e7a7b059226ad334f2bd822a5d6a53b20d567819c"
+      ],
+      "finding": {
+       "code": "CURRENCY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       "explanation": "The Government has used the power in the third subparagraph. Energy Decision article 7.1.1, in the archived version from 5 July 2024, adapts the maxima. For support to improve the energy and environmental performance of buildings, §2 (p-0adcc1c07d759bae56b9c51c) sets, in derogation from the 50% and 40%, a maximum of 30%, 25% for one type of building element, and 15% or 20% for some investments made to meet Union standards, with increases such as 20 points for small and 10 for medium-sized enterprises. §§3 and 4 (p-a1aa2e84f527437f3e7728db, p-f160816f90d0a736ae0cac30) refer to the EU guidelines for greenhouse gas reduction and for district heating. The record still tells the reader to apply 50% and 40% 'subject to adjustment', and only warns to verify; for building works these are not the applicable ceilings.",
+       "id": "f1",
+       "path": "/quantities/0",
+       "proposedCorrection": "State that the 50% and 40% are the starting ceilings of the decree and that Energy Decision article 7.1.1 adapts them; cite that article and give the building-related ceilings in a linked record.",
+       "resolution": "OPEN",
+       "rootCause": "STALE_VERSION",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "14bf41779ab78af55871092b6e6d9474c797b3c7512cecdb4eaef49421cebe57",
+      "observationId": "lf-21221ec02c81f9ad497c1b590515ac0127d8718939ac70464a24fd0e90c9c066",
+      "openSourceGaps": [
+       "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+       "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 8.7.1–8.7.4, especially 8.7.2 §2",
+       "Authentic operative version and amendment/commencement chain of Energiedecreet 8.7.2 §2 as of 2026-12-17",
+       "Complete semantic corpus comparison",
+       "Current state-aid framework, applicable scheme, SME classification and eligible-cost calculation",
+       "Semantic comparison with related propositions",
+       "The act that set the version of 10 December 2015 (not found in the archive)"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "18d6b170ff56795ce08a7c70d017377de05709c523177b83e4ecb154ed0af387",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-b47d1e32d0538a205b78517a-INITIAL_REVIEW-claude-20261224-rv365a.json",
+      "originResultSha256": "48477ae94522695a2aeb92eaeccb954bc839012b846489a9c4e79364d9e469aa",
+      "propositionId": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+      "subcodes": [
+       "OUTDATED_LEGISLATION"
+      ]
+     },
+     {
+      "assessmentIds": [
+       "qa-258fdece10fc07f448565e55b5700eb0fa42851014883719a0e8783861ba79da"
+      ],
+      "finding": {
+       "code": "EXCEPTIONS",
+       "evidenceIds": [
+        "e1"
+       ],
+       "explanation": "Art. 4.6.1 § 2, first paragraph, says that the authorisation is deemed tacitly granted if the regulator does not decide in time. The record states the need for a prior authorisation without this rule. A reader would conclude that only an express decision allows construction. The limitation only says to verify it, although the rule stands in the cited passage.",
+       "id": "f1",
+       "path": "/exceptions",
+       "proposedCorrection": "Add an exception with an exact quotation: without a decision within 60 days of receipt (90 days after a reasoned extension) the authorisation is deemed tacitly granted.",
+       "resolution": "OPEN",
+       "rootCause": "MISSING_CONTEXT",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+      "observationId": "lf-55ecba5389bf3e43964dcfa6bff5fb31e8ed1e31b5934b1869d6fbe09a72b614",
+      "openSourceGaps": [
+       "Authentic amendment chain, art 1.1.3 56°/2 definition, arts 4.1.27–28 and current regulatory conditions not exhaustively verified.",
+       "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.6.1 §2 as of 2026-12-17",
+       "Complete semantic corpus comparison",
+       "Current article 1.1.3 56°/2 criteria, articles 4.1.27–28 and actual regulator authorization/notification procedure",
+       "Semantic comparison with related propositions"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "41115cbb0b6e0c5a92f464adf9b2a9ab009ee30a00f8f2c4c414f0753160217f",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "originResultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+      "propositionId": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f",
+      "subcodes": [
+       "MISSING_EXCEPTION"
+      ]
+     },
+     {
+      "assessmentIds": [
+       "qa-b1755498ec45e3a9424456d3938ddbf43e9f2cdb1dcc8de4ef64bd285542e957"
+      ],
+      "finding": {
+       "code": "ATOMICITY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+       ],
+       "explanation": "Art. 4.1.27 § 2 holds separate rules with their own actor, trigger and time: the applicant files both applications together (first paragraph); the permit authority asks each domain manager within 10 days (second paragraph); the domain manager decides within 30 days, with one extension of 15 days in one of the two cases (points 1° and 2°), or the authorisation is deemed granted (third paragraph); the authority notifies the applicant (fourth paragraph). The record joins them under three actors.",
+       "id": "f1",
+       "path": "/action",
+       "proposedCorrection": "Split into: joint filing; request to the domain managers within 10 days; decision term with the deemed grant; notification to the applicant.",
+       "resolution": "OPEN",
+       "rootCause": "COMPOUND",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "32b95cbf456ec54a9555cb81128459b492e4d8d865ee051f675b1990f6eecc2d",
+      "observationId": "lf-972dbee88ccc6156ba66459f8282c51df34394942bafa573bb963d5beb4c8c8e",
+      "openSourceGaps": [
+       "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+       "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4.1.27 §§1–3",
+       "Authentic operative versions and amendment/commencement chain of Energiedecreet 4.1.27 §2 as of 2026-12-17",
+       "Complete semantic corpus comparison",
+       "Current planning permit decree, §1 municipal ownership exception, domain conditions and §3 implementing procedure",
+       "Semantic comparison with related propositions"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "5de2f578b1247b34588d9c18efec7a2e5c5b7b3aa92aacd8636145fcfb1120ab",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "originResultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+      "propositionId": "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0",
+      "subcodes": [
+       "NON_ATOMIC"
+      ]
+     },
+     {
+      "assessmentIds": [
+       "qa-6917e4f07eb44a32db11214a3cf3a0bc52256bdccff1784351004a25ff7dbfaf"
+      ],
+      "finding": {
+       "code": "ATOMICITY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       "explanation": "Art. 13.1.5 § 2 has three rules that can change separately: free access to documents on ownership and use (first paragraph); the power to request and use identification numbers (second paragraph, added in 2022); the retention term and the controller (third paragraph, added in 2022). They have different actors and the retention term covers only the data of the second rule.",
+       "id": "f1",
+       "path": "/action",
+       "proposedCorrection": "Split into: document access; use of identification numbers; retention term and controller.",
+       "resolution": "OPEN",
+       "rootCause": "COMPOUND",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "aaa349e64f3f8c0632228d603ece6a6684c6bdfa8741ef2d316fe7734e84f514",
+      "observationId": "lf-433d12c86f7e9b75051aa468524a4afcafa9b87f94eb7d545bcc99bc48792d3a",
+      "openSourceGaps": [
+       "Article 11.2.1 §1 scope, current registry access and identification provisions, and current retention amendments",
+       "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+       "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 13.1.5 §§1–2",
+       "Authentic operative version and full amendment/commencement chain of Energiedecreet 13.1.5 §§1–2 as of 2026-12-17",
+       "Complete semantic corpus comparison",
+       "Semantic comparison with related propositions"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "491763279489ddf1b20b806e3cc4ea9939326d963b4e714f2b543df81a9011a3",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-5a9aa3513e4b5c76e7780b21-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "originResultSha256": "af13f413cce99442fec9d5c30cc52c358da969c3f3d8d8341255d89d2009a5e2",
+      "propositionId": "lk-ac85b269-8095-40f4-909a-5b347702a908",
+      "subcodes": [
+       "NON_ATOMIC"
+      ]
+     },
+     {
+      "assessmentIds": [
+       "qa-7545d56140067f40deea23e97a69cea893316d1bacb403a116824f0f5fbb00da"
+      ],
+      "finding": {
+       "code": "ATOMICITY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+       ],
+       "explanation": "The record joins separate rules of § 3: limits on disability data; use of identification numbers; access only for assessment staff, with a list and a duty of confidentiality; security measures and their regular evaluation; and the division of the role of controller. Each has its own object and can change on its own.",
+       "id": "f1",
+       "path": "/action",
+       "proposedCorrection": "Split into disability data, identification numbers, access and confidentiality, security measures, and controllers.",
+       "resolution": "OPEN",
+       "rootCause": "COMPOUND",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "64b4c07dc3d478abcc07cd8a7abd5529e10c366a8986d04ff73bd2da0782a912",
+      "observationId": "lf-167324438fd7fb0233c4636586b93a126fc840d4be3903a698ce807bb7cca2cf",
+      "openSourceGaps": [
+       "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed.",
+       "Authentic amendment and commencement history, complete implementing rules and applicable case-specific conditions have not been independently closed. Scope: 12.6.1 §§2–3",
+       "Authentic operative versions and amendment/commencement chain of Energiedecreet 12.6.1 §3 as of 2026-12-17",
+       "Complete semantic corpus comparison",
+       "Current designated service and allocation under §2, GDPR safeguards, authentic-source access and retention under §4",
+       "Semantic comparison with related propositions"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "bfd9e2e2cb3e5f0eee9de683c02dd1c5c22ba42c8e42db74a21ba414e385dbbf",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "originResultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+      "propositionId": "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5",
+      "subcodes": [
+       "NON_ATOMIC"
+      ]
+     },
+     {
+      "assessmentIds": [
+       "qa-f1859ae501c1fe119ed0b290fcc3eb8bee0a0a790f1022d41d4c790b86ad830f"
+      ],
+      "finding": {
+       "code": "ATOMICITY",
+       "evidenceIds": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+       ],
+       "explanation": "Art. 4/1.1.13 § 2 holds separate rules with their own actor, trigger and time: the applicant files both applications together (first paragraph); the permit authority asks each domain manager within 10 days (second paragraph); the domain manager decides within 30 days, with one extension of 15 days in one of the two cases (points 1° and 2°), or the authorisation is deemed granted (third paragraph); the authority notifies the applicant (fourth paragraph). The record joins them under three actors.",
+       "id": "f1",
+       "path": "/action",
+       "proposedCorrection": "Split into: joint filing; request to the domain managers within 10 days; decision term with the deemed grant; notification to the applicant.",
+       "resolution": "OPEN",
+       "rootCause": "COMPOUND",
+       "severity": "MAJOR"
+      },
+      "inputDigest": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+      "observationId": "lf-509d9d98d73256333f50bf778c6fb6aafdd22e94021248e4563359074c2b559e",
+      "openSourceGaps": [
+       "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text.",
+       "Authentic amendment/commencement history and complete implementing provisions and case-specific scope not fully verified; acquire and reconcile related primary text. Scope: 4/1.1.13 §§1–3",
+       "Authentic operative versions and amendment/commencement chain of Energiedecreet 4/1.1.13 §2 as of 2026-12-17",
+       "Complete semantic corpus comparison",
+       "Current planning and domain authorization law, §1–3, secure delivery and actual public inquiry procedure",
+       "Semantic comparison with related propositions"
+      ],
+      "originFindingId": "f1",
+      "originFindingSha256": "d04c2cf05ce9f7a03833788b0b074945ab3243607baab7b6637a8c8ffbcdf0e1",
+      "originResultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+      "originResultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+      "propositionId": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6",
+      "subcodes": [
+       "NON_ATOMIC"
+      ]
+     }
+    ],
+    "members": [
+     {
+      "digest": "3ac0ecafb1490dc146f556222b38a1383daff4a80fab21a71d02991a5450751c",
+      "id": "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4"
+     },
+     {
+      "digest": "6e6a84083b5d7da33ace37c9a38b4c5e717501bf8b40642494373f488fcce358",
+      "id": "lk-380869e8-7604-4f99-88ca-de90b0932d39"
+     },
+     {
+      "digest": "14bf41779ab78af55871092b6e6d9474c797b3c7512cecdb4eaef49421cebe57",
+      "id": "lk-5047a878-bea0-4798-b485-61fed7cef489"
+     },
+     {
+      "digest": "de33b724d7da9b5395833891cd0dc5f7d125ade2b32bccd99f3ddd77cca52f6f",
+      "id": "lk-9b1d0536-5a8d-4fc7-a3e5-28a1c189ac9f"
+     },
+     {
+      "digest": "32b95cbf456ec54a9555cb81128459b492e4d8d865ee051f675b1990f6eecc2d",
+      "id": "lk-a57ad1e6-aa53-46f2-ade9-900a45b7f4d0"
+     },
+     {
+      "digest": "aaa349e64f3f8c0632228d603ece6a6684c6bdfa8741ef2d316fe7734e84f514",
+      "id": "lk-ac85b269-8095-40f4-909a-5b347702a908"
+     },
+     {
+      "digest": "64b4c07dc3d478abcc07cd8a7abd5529e10c366a8986d04ff73bd2da0782a912",
+      "id": "lk-d099e934-e4b1-4ad0-9bb4-24a4bf31fcf5"
+     },
+     {
+      "digest": "579ebfc6fb4d8017300f1d3fbaedce98f5ee452423c4a203b7ba148e4ff9a54d",
+      "id": "lk-f69cbfb4-241c-4c94-b055-d292c2c26fa6"
+     }
+    ],
+    "packageId": "lp-ea49a038cac9792256ba293e",
+    "protocolVersion": "1.1.0",
+    "scope": "remediation:lp-02d6c3a6c28f7836242cd1ff:2026-12-25:findings:2debada173d9fc40fed1bd7ede6d86786732ef3db4e32d9f10a886c5c7a3f883"
+   }
+  ],
+  "recheckPackages": []
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261224-im365a",
+ "status": "OK"
+}
