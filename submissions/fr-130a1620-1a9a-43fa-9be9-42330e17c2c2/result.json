@@ -1,0 +1,957 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6cbc5f9b82a011a66d6d235a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+  "startedAt": "2026-12-25T18:06:10Z",
+  "completedAt": "2026-12-25T18:12:38Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-21-29-2026-11-03",
+      "sourceSha256": "d42301b3c4702e97d334e02dda9a44e05a7eb50ee02c5f85af7544f52b7e534b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-30-36-2026-11-03",
+      "sourceSha256": "f0e772d5cffcca17f983d25be74b2db848da477811a795824e514ea5b8569fc6"
+    }
+  ],
+  "assigned": [
+    "lk-19fe197a-73fa-4052-b2f2-6faf6cd24217",
+    "lk-393727c5-5856-4a5a-8f89-1f8a4ef2bad0",
+    "lk-7016b71a-2f4a-42a2-af92-000000000014",
+    "lk-7016b71a-2f4a-42a2-af92-000000000015",
+    "lk-7016b71a-2f4a-42a2-af92-000000000016",
+    "lk-7016b71a-2f4a-42a2-af92-000000000075",
+    "lk-7016b71a-2f4a-42a2-af92-000000000076",
+    "lk-7016b71a-2f4a-42a2-af92-000000000077",
+    "lk-7953be96-c2a1-4493-9fe3-1bf7d62ad7b9",
+    "lk-9015a31a-d351-4358-b66c-825f6ded6318",
+    "lk-cfe8dc50-db35-4c86-9f4f-1ce421eb1975",
+    "lk-d1755266-21f6-430e-b7cc-ba24f0f50168"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-19fe197a-73fa-4052-b2f2-6faf6cd24217",
+      "inputSha256": "36e4de736efcaf1a6c41b7f64497a7181834870cb01c74297e1f9778f4ff0a82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "Art. 1.1.2 (Codex copy of 13 December 2026) defines 'code van goede praktijk' as written, publicly accessible rules on building, placing, operating, maintaining and dismantling an installation, including product standards and generally accepted rules of good workmanship, and lists in order of precedence Belgian legislation, Belgian standards, CEN, VITO and ISO standards, rules of recognised inspection bodies or environmental experts, and rules of manufacturers or distributors. The limitation says no code of good practice was read; the archived definition was not used.",
+          "proposedCorrection": "Add the art. 1.1.2 definition of 'code van goede praktijk' (with its precedence list) as a condition or limitation, citing the Codex copy of 13 December 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93aa58bf82172f74882bb71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aef514b6026299a0c0026b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d8fa7bc6ab0389cdf071752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d25580ed3c8f07b72ee4ba64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e1e05f5b24ba14551f84e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4caf786bf97270becf1ac12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945987c178061e6f5023bffc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee20e5ed501a245ef32253b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a7b82c57e34332381c34067",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d8ec3d1a1e46e654697d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3da4e42ba44ebed6afd165d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.2 definition of code van goede praktijk (Codex copy 13 December 2026)"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 October 1991 on steam equipment (koninklijk besluit betreffende de stoomtoestellen): not archived; referred to by art. 5.39.0.2 and rubric 39.",
+        "Belgian Official Gazette text of art. 5.39.0.2: not archived; only the Codex Vlaanderen consolidation was read.",
+        "Art. 5.39.0.1 § 2: archived only as '...'."
+      ],
+      "attestation": {
+        "propositionSha256": "36e4de736efcaf1a6c41b7f64497a7181834870cb01c74297e1f9778f4ff0a82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates fixed steam or hot-water equipment classified under rubric 39 in Flanders (for example a site or yard steam generator above the rubric thresholds); scope, chapter 5.39 limit and the occupational-safety reservation are stated correctly.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.39.0.2, 1° matches the 1995 and 13 December 2026 Codex copies; rubric 39 thresholds and art. 5.39.0.1 checked; no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-393727c5-5856-4a5a-8f89-1f8a4ef2bad0",
+      "inputSha256": "02a17fb229ec3daa357cb3e4523a29bed60f9bcba198dc16ba81eeb4aa3122f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93aa58bf82172f74882bb71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aef514b6026299a0c0026b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d8fa7bc6ab0389cdf071752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d25580ed3c8f07b72ee4ba64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e1e05f5b24ba14551f84e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4caf786bf97270becf1ac12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945987c178061e6f5023bffc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee20e5ed501a245ef32253b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a7b82c57e34332381c34067",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d8ec3d1a1e46e654697d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3da4e42ba44ebed6afd165d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 October 1991 on steam equipment (koninklijk besluit betreffende de stoomtoestellen): not archived; referred to by art. 5.39.0.2 and rubric 39.",
+        "Belgian Official Gazette text of art. 5.39.0.2: not archived; only the Codex Vlaanderen consolidation was read.",
+        "Art. 5.39.0.1 § 2: archived only as '...'."
+      ],
+      "attestation": {
+        "propositionSha256": "02a17fb229ec3daa357cb3e4523a29bed60f9bcba198dc16ba81eeb4aa3122f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates fixed steam or hot-water equipment classified under rubric 39 in Flanders (for example a site or yard steam generator above the rubric thresholds); scope, chapter 5.39 limit and the occupational-safety reservation are stated correctly.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.39.0.2, 2° verified in both Codex copies; scope via art. 5.39.0.1 § 1 and rubric 39; no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000014",
+      "inputSha256": "47461bac5e91251d72f1f129c70bed790b999e2e65dfb310c58d056753bc8580",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 1.1.2 defines 'bedrijfsafvalwater' as all wastewater that is not domestic wastewater, cooling water or dewatering water (bemalingswater), and defines 'openbare riolering'. The record does not state this definition; for construction the exclusion of bemalingswater (pumped groundwater from site dewatering) is a useful negative scenario, and rubric 3 note 2 h) also leaves some dewatering discharges unclassified.",
+          "proposedCorrection": "Add the art. 1.1.2 definition of bedrijfsafvalwater, including the exclusion of domestic wastewater, cooling water and bemalingswater, as a condition with the Codex copy of 13 December 2026 as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01beb889e46389217186c73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbb91123f49de3b3af9b78c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b41eed069b5a47e27bb2daf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-337827fe9dae6d188f07784f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01029e15d16140f16eb77eac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be04d3b20dba75e729fa86ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66200e048a640e2254cbcc43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77c33c10ba9f06c961dc6a53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee58551e5493dd62c3d3d24c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ecd083a4a2928bc193ca3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a21df2a304171c44103cddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd125486a7d3556d02415b21",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.2 definition of bedrijfsafvalwater"
+        },
+        {
+          "passageId": "p-c405b5bbe2091de542d5b089",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.2 definition of bemalingswater"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of art. 5.3.2.2: not archived; only the Codex Vlaanderen consolidation was read.",
+        "Chapters 4.2 and 7.2 general discharge conditions and annex 5.3.2 emission limit values: not read for this record."
+      ],
+      "attestation": {
+        "propositionSha256": "47461bac5e91251d72f1f129c70bed790b999e2e65dfb310c58d056753bc8580",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified rubric 3 discharge of industrial wastewater into the public sewer in Flanders (for example a yard washing area); the rubric 3 scope and the emission-limit reservation are stated correctly.",
+        "blind": true
+      },
+      "notes": "Art. 5.3.2.2 and 5.3.0.1 verified in both Codex copies; section 5.3.2 holds no derogation from art. 5.3.2.2 (art. 5.3.2.4 concerns emission limit values); no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000015",
+      "inputSha256": "248bd048cd6c7101ce6bb1b99ff95b92e3a0f6623656cc19f59c4bf56eaf5a6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Art. 1.1.2 (Codex copy of 13 December 2026) defines 'code van goede praktijk' as written, publicly accessible rules on building, placing, operating, maintaining and dismantling an installation, including product standards and generally accepted rules of good workmanship, and lists in order of precedence Belgian legislation, Belgian standards, CEN, VITO and ISO standards, rules of recognised inspection bodies or environmental experts, and rules of manufacturers or distributors. The limitation says no code of good practice was read; the archived definition was not used.",
+          "proposedCorrection": "Add the art. 1.1.2 definition of 'code van goede praktijk' (with its precedence list) as a condition or limitation, citing the Codex copy of 13 December 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b51862bac06df15f9cb9289",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9706b9a81ae8469647d98d50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c51ab8e48cb5b0274cd3b25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149e0225adb13bd1ac71d973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce077407baa88e74a356b08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71f7b37dbcf6dd2d5f21a8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0205d4e3a8188f227d0ee04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177ef3b38459a606f3451472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9bd884cb76ac9a5eb268ef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1.1.2 definition of code van goede praktijk (Codex copy 13 December 2026)"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of art. 5.9.2.1: not archived; only the Codex Vlaanderen consolidation was read.",
+        "Art. 5.9.1.2 (version from 1 March 2009): archived only as '...'."
+      ],
+      "attestation": {
+        "propositionSha256": "248bd048cd6c7101ce6bb1b99ff95b92e3a0f6623656cc19f59c4bf56eaf5a6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty addresses the operator of a classified animal installation (chapter 5.9); a construction company that builds a stable for a farmer is not the addressee, so the record is not applicable to ordinary construction work.",
+        "blind": true
+      },
+      "notes": "Art. 5.9.2.1 § 1, 5.9.1.1 and 5.9.10.1 verified; art. 5.9.2.1bis is a separate ammonia rule, not an exception; no duplicate active record (other 'duurzame en degelijke materialen' records concern annex 5.28 manure stores)."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000016",
+      "inputSha256": "9d979f9ef77e8c1b6dd7c057607ee0c0d6e7123b591e9a4dfe2f44ad0da4ab6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9706b9a81ae8469647d98d50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c51ab8e48cb5b0274cd3b25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d728504d920e414c530ce438",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149e0225adb13bd1ac71d973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e441ea997c66d07e30e989d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce077407baa88e74a356b08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d72c7e08c0708f8aa9ff89c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71f7b37dbcf6dd2d5f21a8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0205d4e3a8188f227d0ee04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177ef3b38459a606f3451472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9bd884cb76ac9a5eb268ef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250105fbd372b82b61d3b7f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8611463e548640f87050fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c8828b4eef2965779fa72f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e59bf2a03207531bb665cd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of art. 5.9.2.1: not archived; only the Codex Vlaanderen consolidation was read.",
+        "Art. 5.9.1.2 (version from 1 March 2009): archived only as '...'."
+      ],
+      "attestation": {
+        "propositionSha256": "9d979f9ef77e8c1b6dd7c057607ee0c0d6e7123b591e9a4dfe2f44ad0da4ab6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty addresses the operator of a classified animal installation (chapter 5.9); a construction company that builds a stable for a farmer is not the addressee, so the record is not applicable to ordinary construction work.",
+        "blind": true
+      },
+      "notes": "Art. 5.9.2.1 § 2 and the art. 1.1.2 definition 26° mestdicht verified; transition gap in art. 5.9.10.1 correctly stated; no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000075",
+      "inputSha256": "77e029cdd716dfb008c6328492f0fe60b99826112876dbe9410db3fc5dc22f35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2fb1eacb6bff603c5985f7e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ab495ceaf5ab55574f0a13b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc6dae8361fd61befba03b54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-489432249a5562b9000b9e07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fa84675be197fc5334ccb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6942fb1a66f21d939c13b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c08c22d6f7ea1d47f31e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cc7bd580decffd86f33ddef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c8c3e4088f66bbb9c889cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85ed4066c947e53e8adb5d7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88669e4c6c96039907cee8b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b963a884e940e8a68df37c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e124f6fbafc4cc1bfc6c1c48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b795208b3df5d4c73e2e99c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-213af1c792fb42dbff335d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca6e91538f6df65f8d0892a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of art. 5.28.1.2: not archived; only the Codex Vlaanderen consolidation was read.",
+        "Delimitation plans of water catchment areas, protection zones and residential areas: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "77e029cdd716dfb008c6328492f0fe60b99826112876dbe9410db3fc5dc22f35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The prohibition addresses the operator of a mineral fertiliser installation of subrubric 28.1; ordinary construction work does not operate such an installation, so the record is not applicable to a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 5.28.1.1 and 5.28.1.2 §§ 1-2 verified in both Codex copies; both exceptions, the 'less than 100 m' boundary and the first case of the art. 1.1.2 definition of existing installation verified; no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000076",
+      "inputSha256": "22762e0e2b0a80ddba9bf68a9e1b5a18a32091cee6d35eaa373bc8cc556fec96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Composite record of art. 5.36.0.2 § 1 is retained unchanged as SPLIT history with three successors (lk-9015a31a…, lk-7953be96…, lk-cfe8dc50…), each verified against the binding text; its short summary is not wrong for the paragraph as a whole.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92279ebd0cde43d48ec0d600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7129ccafae14db76a2b47a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c6e7add427974e0a8752f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Standard NBN S21-203: not archived.",
+        "Belgian Official Gazette text of art. 5.36.0.2: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "22762e0e2b0a80ddba9bf68a9e1b5a18a32091cee6d35eaa373bc8cc556fec96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified rubric 36 installation in Flanders, such as a store of rubber or rubber articles above 10 tonnes in a room; the record states that scope correctly.",
+        "blind": true
+      },
+      "notes": "Split original kept as history; its quotation matches art. 5.36.0.2 § 1."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000077",
+      "inputSha256": "ae6f9827d1aa397d845486ba096d875406fea4ba8e9be5c8ecbb87db5df79138",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/lifecycle",
+          "explanation": "Composite record of art. 5.39.0.2 1° to 3° is retained unchanged as SPLIT history with three successors (lk-19fe197a…, lk-393727c5…, lk-d1755266…), each verified against the binding text; its short summary is not wrong for the article as a whole.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93aa58bf82172f74882bb71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aef514b6026299a0c0026b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 October 1991 on steam equipment (koninklijk besluit betreffende de stoomtoestellen): not archived; referred to by art. 5.39.0.2 and rubric 39.",
+        "Belgian Official Gazette text of art. 5.39.0.2: not archived; only the Codex Vlaanderen consolidation was read.",
+        "Art. 5.39.0.1 § 2: archived only as '...'."
+      ],
+      "attestation": {
+        "propositionSha256": "ae6f9827d1aa397d845486ba096d875406fea4ba8e9be5c8ecbb87db5df79138",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates fixed steam or hot-water equipment classified under rubric 39 in Flanders (for example a site or yard steam generator above the rubric thresholds); scope, chapter 5.39 limit and the occupational-safety reservation are stated correctly.",
+        "blind": true
+      },
+      "notes": "Split original kept as history; its quotation matches art. 5.39.0.2."
+    },
+    {
+      "propositionId": "lk-7953be96-c2a1-4493-9fe3-1bf7d62ad7b9",
+      "inputSha256": "e816a66e4791171c58249924673a6fa60ff01de7f18653462afbc538c43b430f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-92279ebd0cde43d48ec0d600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7129ccafae14db76a2b47a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c6e7add427974e0a8752f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb45cd283eda9c97502b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a969a7b615e4aa654c03e17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8f4a37d3cee0bcfccd9a14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b336b16847afda14b7141e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945987c178061e6f5023bffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Standard NBN S21-203: not archived.",
+        "Belgian Official Gazette text of art. 5.36.0.2: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "e816a66e4791171c58249924673a6fa60ff01de7f18653462afbc538c43b430f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified rubric 36 installation in Flanders, such as a store of rubber or rubber articles above 10 tonnes in a room; the record states that scope correctly.",
+        "blind": true
+      },
+      "notes": "Second sentence verified; the record correctly leaves open whether it is limited to coverings; no duplicate active record (other 'zelfdovend' records concern chapter 5.17)."
+    },
+    {
+      "propositionId": "lk-9015a31a-d351-4358-b66c-825f6ded6318",
+      "inputSha256": "2291f1c04b6ffca0f1c62ac47939fe8129c6a7363638ce7a5cc40b2092a2ec25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-92279ebd0cde43d48ec0d600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7129ccafae14db76a2b47a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c6e7add427974e0a8752f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb45cd283eda9c97502b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a969a7b615e4aa654c03e17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8f4a37d3cee0bcfccd9a14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b336b16847afda14b7141e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945987c178061e6f5023bffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Standard NBN S21-203: not archived.",
+        "Belgian Official Gazette text of art. 5.36.0.2: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "2291f1c04b6ffca0f1c62ac47939fe8129c6a7363638ce7a5cc40b2092a2ec25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified rubric 36 installation in Flanders, such as a store of rubber or rubber articles above 10 tonnes in a room; the record states that scope correctly.",
+        "blind": true
+      },
+      "notes": "First sentence of art. 5.36.0.2 § 1 verified in both Codex copies; rubric 36.4 thresholds checked in annex 1 (3 November 2026); no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-cfe8dc50-db35-4c86-9f4f-1ce421eb1975",
+      "inputSha256": "88ba3102018112496757f6affb91b80a5e95003c0894e468c938e8eaa229c51a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-92279ebd0cde43d48ec0d600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7129ccafae14db76a2b47a44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c6e7add427974e0a8752f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-440a23799222a08235b5ab85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb45cd283eda9c97502b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a969a7b615e4aa654c03e17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d36e56dc9d1e611c8d8e99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8f4a37d3cee0bcfccd9a14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b336b16847afda14b7141e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945987c178061e6f5023bffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Standard NBN S21-203: not archived.",
+        "Belgian Official Gazette text of art. 5.36.0.2: not archived; only the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "88ba3102018112496757f6affb91b80a5e95003c0894e468c938e8eaa229c51a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a classified rubric 36 installation in Flanders, such as a store of rubber or rubber articles above 10 tonnes in a room; the record states that scope correctly.",
+        "blind": true
+      },
+      "notes": "Third sentence verified; the record correctly marks the object of the certificate as a contextual reading; no duplicate active record found."
+    },
+    {
+      "propositionId": "lk-d1755266-21f6-430e-b7cc-ba24f0f50168",
+      "inputSha256": "7ced3fad0c0fdb68dd81c62b7ea65b9bc105893ca3924eccd97675e33c84d184",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93aa58bf82172f74882bb71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0aef514b6026299a0c0026b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af6cfb3d03e79ae17c7e034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d8fa7bc6ab0389cdf071752",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d25580ed3c8f07b72ee4ba64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e1e05f5b24ba14551f84e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4caf786bf97270becf1ac12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-945987c178061e6f5023bffc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4dac1c096c19567b1e9141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee20e5ed501a245ef32253b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a7b82c57e34332381c34067",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d8ec3d1a1e46e654697d0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3da4e42ba44ebed6afd165d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 October 1991 on steam equipment (koninklijk besluit betreffende de stoomtoestellen): not archived; referred to by art. 5.39.0.2 and rubric 39.",
+        "Belgian Official Gazette text of art. 5.39.0.2: not archived; only the Codex Vlaanderen consolidation was read.",
+        "Art. 5.39.0.1 § 2: archived only as '...'."
+      ],
+      "attestation": {
+        "propositionSha256": "7ced3fad0c0fdb68dd81c62b7ea65b9bc105893ca3924eccd97675e33c84d184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it operates fixed steam or hot-water equipment classified under rubric 39 in Flanders (for example a site or yard steam generator above the rubric thresholds); scope, chapter 5.39 limit and the occupational-safety reservation are stated correctly.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.39.0.2, 3° verified in both Codex copies; no duplicate active record found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 757ddfd45bb0301e9b1e6171706bfc9edaf294bc",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.1
+    }
+  ]
+}
