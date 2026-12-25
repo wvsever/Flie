@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f932b5b1-7b3f-43bb-b5ff-a41e8a146127",
   "kind": "obligation",
   "title": "AI Act affected person's right to individual decision explanation",
@@ -35,6 +35,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Dit artikel is enkel van toepassing voor zover het Unierecht niet anderszins in het in lid 1 bedoelde recht voorziet."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zij is van toepassing met ingang van 2 augustus 2026."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6abc0547ec41fe9c00919b55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2 december 2027 voor wat betreft AI-systemen die op grond van artikel 6, lid 2, en bijlage III als AI-systemen met een hoog risico zijn aangemerkt"
     }
   ],
   "actor": {
@@ -67,14 +87,18 @@
     "Archived consolidated text of 27 July 2026; verify articles 2, 3, 6, 113, annexes, authentic amendments and role-specific applicability. No classification of Flie as a high-risk AI system is inferred.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty claim lists are not proof that no additional conditions or exceptions exist."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
-    "propositionSha256": "6bf6d2cf883650366311fc95282641a2bd082fccf00087ee44909808f8cd3a88",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 86 of the AI Act was read in full and the right to an explanation, its conditions and the exceptions of paragraphs 2 and 3 are stated correctly. It would give a company's workers this right only if the company took decisions about them based on an Annex III high-risk AI system."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-08-02",
+      "evidenceIds": ["e4", "e5"],
+      "note": "General application date of the AI Act (Art. 113, second paragraph). Art. 86 is in Chapter IX, which is not among the parts that Art. 113 lets start on another day. The rules that classify Annex III systems as high-risk (Art. 6(2)) start only on 2 December 2027; whether the right already has effect before then is uncertain, because Art. 113 does not say so."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
