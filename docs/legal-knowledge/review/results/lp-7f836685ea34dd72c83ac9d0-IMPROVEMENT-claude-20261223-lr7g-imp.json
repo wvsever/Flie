@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7f836685ea34dd72c83ac9d0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "6fab345ea7c55a1437c4863555f31b6fd9f4bf50",
+  "startedAt": "2026-12-25T12:00:17Z",
+  "completedAt": "2026-12-25T12:00:17Z",
+  "assigned": [
+    "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+    "lk-52699fd6-9fa2-4721-ba48-77cb25549ed6",
+    "lk-66af3a45-2217-4cda-8790-87cf26131fa3",
+    "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+    "lk-bc2b4cc7-12aa-4476-9e99-acc81be034bf",
+    "lk-d4cec883-2b76-44c4-96ff-937adca08ba1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3b55890d-21e2-4d93-9178-207fb56cc615",
+      "inputSha256": "59c14c62cbc7bdfdcadc4ff27d8a813e4ba635f84277cbff13ca553395900232",
+      "outputSha256": "7fd70c5ab1dd4f896713b7fa5e57e2a215be041f3ceb43c07feadc033d69b809",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as if the premium can be applied for now. The regional site says that at this moment no application with a final invoice of 2025 or 2026 can be filed.",
+          "resolutionNote": "The title states the closure, marked as guidance with its date.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that applications are closed at present, so a contractor could promise a customer a premium for works that are invoiced now.",
+          "resolutionNote": "Added the closure as the first condition, as guidance and not as law, with what it means for this rule.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that no source read tells whether applications are still accepted. The archived guidance page does tell it. A remark on an earlier review was also left in the text.",
+          "resolutionNote": "Replaced by what the page says and does not say, and removed the remark on the earlier review.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "The end was shown as open-ended although the regional site says that no application can be filed at present.",
+          "resolutionNote": "The end is UNKNOWN: no repeal or end date is archived, and guidance does not end a decree. The start date is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no quotation for the closure.",
+          "resolutionNote": "Added e13 (Dutch) and e14 (French); existing evidence is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"],
+          "evidenceIds": ["e13", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-52699fd6-9fa2-4721-ba48-77cb25549ed6",
+      "inputSha256": "0e14e3939b1a3defba63997c4529b9f8b38ff875e610552c6b3683cced081104",
+      "outputSha256": "7ff208333eaeafc8d3e31073b942f66026cb6dad559ed81b465e2575fbac6a6c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as if the premium can be applied for now. The regional site says that at this moment no application with a final invoice of 2025 or 2026 can be filed.",
+          "resolutionNote": "The title states the closure, marked as guidance with its date.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that applications are closed at present, so a contractor could promise a customer a premium for works that are invoiced now.",
+          "resolutionNote": "Added the closure as the first condition, as guidance and not as law, with what it means for this rule.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that no source read tells whether applications are still accepted. The archived guidance page does tell it. A remark on an earlier review was also left in the text.",
+          "resolutionNote": "Replaced by what the page says and does not say, and removed the remark on the earlier review.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "The end was shown as open-ended although the regional site says that no application can be filed at present.",
+          "resolutionNote": "The end is UNKNOWN: no repeal or end date is archived, and guidance does not end a decree. The start date is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no quotation for the closure.",
+          "resolutionNote": "Added e18 (Dutch) and e19 (French); existing evidence is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"],
+          "evidenceIds": ["e18", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-66af3a45-2217-4cda-8790-87cf26131fa3",
+      "inputSha256": "4fd854f8b672ba325db1fe4b09b389949412c4527f0451f2a8b80cd595ef29f8",
+      "outputSha256": "4586af3fe7337778350ff7d8c42cf60f5467bf9971591c4f3d929882898b4920",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as if the premium can be applied for now. The regional site says that at this moment no application with a final invoice of 2025 or 2026 can be filed.",
+          "resolutionNote": "The title states the closure, marked as guidance with its date.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that applications are closed at present, so a contractor could promise a customer a premium for works that are invoiced now.",
+          "resolutionNote": "Added the closure as the first condition, as guidance and not as law, with what it means for this rule.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that no source read tells whether applications are still accepted. The archived guidance page does tell it. A remark on an earlier review was also left in the text.",
+          "resolutionNote": "Replaced by what the page says and does not say, and removed the remark on the earlier review.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "The end was shown as open-ended although the regional site says that no application can be filed at present.",
+          "resolutionNote": "The end is UNKNOWN: no repeal or end date is archived, and guidance does not end a decree. The start date is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no quotation for the closure.",
+          "resolutionNote": "Added e5 (Dutch) and e6 (French); existing evidence is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"],
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-afcdf027-ac1d-4b4c-a9c5-4ce6531af69a",
+      "inputSha256": "40c2ba2c64defcd0fd6a62747e74b919ebebc32d1fa6388b9ca8c9947cc8c4e9",
+      "outputSha256": "ffdf38be210dff5e6b688148d12a7f0c991c18f270748207c92c97c818bfb489",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as if the premium can be applied for now. The regional site says that at this moment no application with a final invoice of 2025 or 2026 can be filed.",
+          "resolutionNote": "The title states the closure, marked as guidance with its date.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that applications are closed at present, so a contractor could promise a customer a premium for works that are invoiced now.",
+          "resolutionNote": "Added the closure as the first condition, as guidance and not as law, with what it means for this rule.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that no source read tells whether applications are still accepted. The archived guidance page does tell it. A remark on an earlier review was also left in the text.",
+          "resolutionNote": "Replaced by what the page says and does not say, and removed the remark on the earlier review.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "The end was shown as open-ended although the regional site says that no application can be filed at present.",
+          "resolutionNote": "The end is UNKNOWN: no repeal or end date is archived, and guidance does not end a decree. The start date is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no quotation for the closure.",
+          "resolutionNote": "Added e13 (Dutch) and e14 (French); existing evidence is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"],
+          "evidenceIds": ["e13", "e14"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record gave the twelve months without saying that they are over for every invoice of 2024 or earlier, the only invoices that the regional site does not exclude.",
+          "resolutionNote": "Added the effect of the twelve months together with the closure.",
+          "resolutionEvidence": ["p-b199b9e9b730f60da1ad9d9d", "p-e69fbd0ab8948ae258fe7f29"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-bc2b4cc7-12aa-4476-9e99-acc81be034bf",
+      "inputSha256": "447cf8034b7d382f8b677fe7146f165281bb8687e839e0a6affac8576481aa7c",
+      "outputSha256": "f8de3d1477f25c6cb74a2bfdb4132cc4d12d9d0ec4b065e516366ee249c98fbe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as if the premium can be applied for now. The regional site says that at this moment no application with a final invoice of 2025 or 2026 can be filed.",
+          "resolutionNote": "The title states the closure, marked as guidance with its date.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that applications are closed at present, so a contractor could promise a customer a premium for works that are invoiced now.",
+          "resolutionNote": "Added the closure as the first condition, as guidance and not as law, with what it means for this rule.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation spoke of a later revision of the premium regime for 2024 to 2026, which no archived text shows.",
+          "resolutionNote": "Replaced by the state of the archived Justel list and by what the regional page says and does not say.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "The end was shown as open-ended although the regional site says that no application can be filed at present.",
+          "resolutionNote": "The end is UNKNOWN: no repeal or end date is archived, and guidance does not end a decree. The start date is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no quotation for the closure.",
+          "resolutionNote": "Added e5 (Dutch) and e6 (French); existing evidence is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"],
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d4cec883-2b76-44c4-96ff-937adca08ba1",
+      "inputSha256": "dfc8278e9f0f6decc78e8a2ba25ca6d3ca396d6f149966561acdea70889ed40c",
+      "outputSha256": "03edcef135e7a51624e23e3f28a31290aadbe4fe70937e3a1eaf27e19f0916c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as if the premium can be applied for now. The regional site says that at this moment no application with a final invoice of 2025 or 2026 can be filed.",
+          "resolutionNote": "The title states the closure, marked as guidance with its date.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that applications are closed at present, so a contractor could promise a customer a premium for works that are invoiced now.",
+          "resolutionNote": "Added the closure as the first condition, as guidance and not as law, with what it means for this rule.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that no source read tells whether applications are still accepted. The archived guidance page does tell it. A remark on an earlier review was also left in the text.",
+          "resolutionNote": "Replaced by what the page says and does not say, and removed the remark on the earlier review.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "resolution": "RESOLVED",
+          "explanation": "The end was shown as open-ended although the regional site says that no application can be filed at present.",
+          "resolutionNote": "The end is UNKNOWN: no repeal or end date is archived, and guidance does not end a decree. The start date is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no quotation for the closure.",
+          "resolutionNote": "Added e5 (Dutch) and e6 (French); existing evidence is unchanged.",
+          "resolutionEvidence": ["p-e69fbd0ab8948ae258fe7f29", "p-a0438d2aed4a3e64ba6d84e2"],
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e69fbd0ab8948ae258fe7f29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0438d2aed4a3e64ba6d84e2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-de5f4662-f9ba-4745-b40d-1ca72475c918 and validate.history fr-e693e192-e01d-4bb0-918c-12ba005b5aa5",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
