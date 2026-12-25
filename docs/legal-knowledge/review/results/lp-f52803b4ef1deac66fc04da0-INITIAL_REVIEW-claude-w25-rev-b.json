@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f52803b4ef1deac66fc04da0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "672642ae5213b4dbbc75035688e2925921de6d76",
+  "startedAt": "2026-12-25T20:45:22Z",
+  "completedAt": "2026-12-25T20:52:22Z",
+  "assigned": [
+    "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e",
+    "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+    "lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f",
+    "lk-c25c1a67-0f33-4547-8a69-18f04a97aa41",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+    "lk-da869569-47a9-4349-a4ba-d0e85838fd20",
+    "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+    "lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5",
+    "lk-e27b644b-d2d5-48c6-ab60-229cafd9633e",
+    "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e",
+      "inputSha256": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Art. 6.2.2.1.2 § 5 sits in section 6.2.2, whose scope article 6.2.2.1.1 § 1 (version from 4 October 2014, current in the archived Codex copy of 13 December 2026) limits the section to the discharge of 'niet-verontreinigd bemalingswater' and only 'in die gemeenten waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld'. The record states the cascade condition, the limits and the 10 m³/h rule without either scope condition and has no relationship to the scope record lk-a0aeede0-3e44-43cd-99b8-f90a41631124, so read alone it extends the limits to polluted unclassified dewatering water and to municipalities without a definitive zoning plan.",
+          "proposedCorrection": "Add a condition quoting art. 6.2.2.1.1 § 1, 4° and its second subparagraph (non-polluted dewatering water; municipalities with a definitively adopted zoning plan) with its own evidence, or add a DEPENDS_ON relationship to lk-a0aeede0-3e44-43cd-99b8-f90a41631124 and say in the title/actor that the limits bind non-polluted dewatering water within section 6.2.2."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says that whether the 8 April 2025 version is still in force on 9 December 2026 was not verified, but the archived Codex consolidation of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) lists art. 6.2.2.1.2 only as '08/04/2025 - ...' with identical § 5 text.",
+          "proposedCorrection": "Replace the unverified-force note with the Codex 13 December 2026 table-of-contents result and the caveat that the Official Gazette text was not read."
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "OPEN",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "The actor is limited to dischargers whose discharge is unclassified, but only the limit list is so qualified ('dat voor de lozing niet ingedeeld is'); the cascade sentence and the 10 m³/h sentence are not, within the section scope.",
+          "proposedCorrection": "Say that the cascade condition and the 10 m³/h rule apply to dewatering-water discharges within section 6.2.2 and that the numeric limits apply to those whose discharge is not classified."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27ddae99831f2ceaf0d166c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)"
+      ],
+      "attestation": {
+        "propositionSha256": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Building-site dewatering by or for a construction company commonly discharges dewatering water whose discharge is not classified.",
+        "blind": false
+      },
+      "notes": "All four quotes match art. 6.2.2.1.2 § 5 in the archived text and in the Codex copy of 13 December 2026 (only version 08/04/2025 - ...). Section scope art. 6.2.2.1.1 read; it is missing here. Attested non-blind: listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-c222253d-cf7f-44b2-bc62-b358df08778e",
+      "inputSha256": "fa759e7110eed66f0a08944e9a36ae38406c0575026605b348dd21f9771523f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f50a3374425bce14aea75a4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91bc893f83584fa577bba9d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a376648d0ab0d76ba372635d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)"
+      ],
+      "attestation": {
+        "propositionSha256": "fa759e7110eed66f0a08944e9a36ae38406c0575026605b348dd21f9771523f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company operates a subrubric 16.4 LPG filling installation; the rule itself was confirmed in the text.",
+        "blind": true
+      },
+      "notes": "Art. 5.16.4.4.7 § 2 (both archived copies), art. 5.16.4.1.1 scope with its tank-lorry exclusion and art. 5.16.4.2.1 read in the Codex copy of 13 December 2026; quotes and the unresolved cross-reference are accurate. No other active record states § 2."
+    },
+    {
+      "propositionId": "lk-c24bbc56-fa7e-45fe-b562-74c835af6f5f",
+      "inputSha256": "ce28a69f4c67ae01ccba72d417b5c0d3b37b3134ae4f56c8ac6c6230ad5e7e75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e4"],
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Art. 5.6.1.1.1 § 2 excludes short-term storage linked to transport (with its port/quay/rail-yard counter-exception), and art. 5.6.1.3.18 § 3 deems the § 1 tanks existing tanks at permit renewal; neither is mentioned. Neither changes the rule for an ordinary depot tank.",
+          "proposedCorrection": "Mention the art. 5.6.1.1.1 § 2 exclusion and the art. 5.6.1.3.18 § 3 deeming rule in a condition or limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092161ec63f90199ddea7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e883cf182650ba895a87cf23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4618df812c03922a2eee3461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2ef5fe76f7d45d0855075e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1961126c2102ffaadb4764c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030301d4f9e9ab5b88e93c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8d08413bff1aae8efb638f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ff62a3fd331e5eebcc43b26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-506eade7d1273ebd5b0ea34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecec0351acc30204b3b3fd4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-894d0923-9d42-41ab-b4b4-16f2cb2c1a56": "ee5cd23164e7b5bda0ed4329b3219109e457d777d72ebe7531f1a4c27d799fe5"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)"
+      ],
+      "attestation": {
+        "propositionSha256": "ce28a69f4c67ae01ccba72d417b5c0d3b37b3134ae4f56c8ac6c6230ad5e7e75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may operate a rubric 6.4 fuel store on its depot or build bunds and tank foundations as contractor.",
+        "blind": false
+      },
+      "notes": "Arts. 5.6.1.1.1, 5.6.1.3.6, 5.6.1.3.17 and 5.6.1.3.18 read in full in the Codex copy of 13 December 2026; quotes, versions and transitional rules accurate. Parallel art. 5.17.4.3.6 record lk-4d26eb44 is a different provision, not a duplicate. Attested non-blind: limitations name earlier Opus initial reviews, including this session name."
+    },
+    {
+      "propositionId": "lk-c25c1a67-0f33-4547-8a69-18f04a97aa41",
+      "inputSha256": "5a654778c96e97615ec4fe5d5f94f8d1e0af48cbafc424ecbec7ae5faa421a75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2f725a91dfe35a4f57c26d2e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)"
+      ],
+      "attestation": {
+        "propositionSha256": "5a654778c96e97615ec4fe5d5f94f8d1e0af48cbafc424ecbec7ae5faa421a75",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that operates a classified installation and must give documents to the authorities.",
+        "blind": false
+      },
+      "notes": "Art. 4.1.5.2 read in the Codex copy of 13 December 2026 (only version 23/02/2017 - ...); quotes accurate. lk-bc5fbe30 states the enforcement-decree infringement row, not the same rule. Attested non-blind: listed in knownReviewExposure."
+    },
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "57a0aa4120d4727fb1bfad302102be10595b515af270a798fcca8d616a304215",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "evidenceIds": ["e2", "e8", "e19"],
+          "resolution": "OPEN",
+          "rootCause": "OVERGENERALISED",
+          "explanation": "The condition says a discharge left unclassified by rubric 3.8 a) to d) 'is reached by the limits of § 5', but § 5 only binds within section 6.2.2, i.e. non-polluted dewatering water (art. 6.2.2.1.1 § 1, 4°, e8, stated in the same record); case b) expressly concerns water with hazardous substances up to ten times the assessment values. The limitations disclose the open point, so the overstatement is bounded.",
+          "proposedCorrection": "Write 'is reached by the limits of § 5 if it is also non-polluted dewatering water within section 6.2.2'."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "explanation": "As a reference record it gathers context from rubric 3, rubric 53 and the integral water policy decree that is largely stated in other active records (lk-a0aeede0, lk-5ab0ef1b, lk-84133a1c, lk-9d8be6a5); acceptable as context, but long and liable to drift from those records.",
+          "proposedCorrection": "Consider trimming restated rule content to pointers to the records that state it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)",
+        "Water-catchment decrees of 1985 (archived, not read for this review; rubric 53 exception applies only outside protection zone type III)"
+      ],
+      "attestation": {
+        "propositionSha256": "57a0aa4120d4727fb1bfad302102be10595b515af270a798fcca8d616a304215",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope context for building-site dewatering discharges, which construction companies regularly carry out or commission.",
+        "blind": true
+      },
+      "notes": "Quotes checked against art. 6.2.2.1.1/6.2.2.1.2, rubric 3 note h) and rubric 3.8 (version 1553162), rubric 53 exception d and the milieutechnische-eenheid note (version 1553171), and art. 2.6.2.1 of the integral water policy decree; current art. 5.53.6.1.1 indeed has no § 2. Dependency digest matches main."
+    },
+    {
+      "propositionId": "lk-da869569-47a9-4349-a4ba-d0e85838fd20",
+      "inputSha256": "31c4f9e6aa7a67d66ae4c2fb811493d10028bfe1f17991aa5cc7966ad6e3e89f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21b3ce47e643b0f82c0add35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f21627c46eacc47da6b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-435c3cb5be66d57deba089f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42198dc15b86f54f16453870",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99891934c77ec615385ddb73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b676a91dc5a6ee89cc2251b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8da3ef28a6ed45f73dcf409a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9277940993c007a797e02c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49efa7a1972290509f95e658",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b380981e-24ca-42cd-a683-95e77faaf170": "9fc9117c7229ee2c07eef530c2a886dec22efb13d4ae544a44ce39e48839adc3",
+        "lk-cd42dfc7-80fe-4766-99e7-b33b77ee6fe5": "272ddab096122686430517e4cccf096e6774bd89aeb83664cfd64e760376a3e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)"
+      ],
+      "attestation": {
+        "propositionSha256": "31c4f9e6aa7a67d66ae4c2fb811493d10028bfe1f17991aa5cc7966ad6e3e89f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Existing underground fuel or dangerous-liquid tanks occur at construction depots.",
+        "blind": true
+      },
+      "notes": "Arts. 5.6.1.2.11 and 5.17.4.2.11 read in full in the Codex copy of 13 December 2026; thresholds, groups and replacement rule accurate; group 3 and group 1 in zones have no exemption, as stated. Not duplicated by lk-afb89ab8/lk-e8b5c100 (other articles)."
+    },
+    {
+      "propositionId": "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+      "inputSha256": "d66d2b00730e5ec1aad35f9de080f35b4f68ce157409e1222ec0504be1095964",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "evidenceIds": ["e10", "e11"],
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "explanation": "The safety-valve interval of § 1, 5° (three years for vacuum-insulated tanks, ten-year readjustment of others) is a separate rule of § 1 and is also stated for art. 5.17.3.1.8 in active record lk-eebadd1d-c24b-4c03-ab25-849e8debb100; here it serves to bound the six-year term, which is acceptable, but it overlaps.",
+          "proposedCorrection": "Keep it as a pointer to lk-eebadd1d (and a § 1, 5° record for art. 5.16.1.8 if one exists) rather than a restated exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44902fa42b579fdec8c3c1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cd7f8a87622a826c1a4ac89",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)"
+      ],
+      "attestation": {
+        "propositionSha256": "d66d2b00730e5ec1aad35f9de080f35b4f68ce157409e1222ec0504be1095964",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fixed LPG or propane tanks at construction depots or site offices fall under these examination terms when classified.",
+        "blind": false
+      },
+      "notes": "Arts. 5.16.1.8 and 5.17.3.1.8 read in full in the Codex copy of 13 December 2026; five/six-year terms, LPG 13,000 l rules and safety-valve intervals accurate and correctly attributed (conform vs overeenkomstig wording). Attested non-blind: listed in knownReviewExposure; limitations also refer to a comparison made at review."
+    },
+    {
+      "propositionId": "lk-e0d5a197-ac7d-4e7d-8423-5c3706e453b5",
+      "inputSha256": "8322a465300a108fa8554d747f42c67a269d5fc1d87d07019ce2a84cd6b8b5a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fd31c82a7a5c35d1e4e534e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da22ed0b9544e428d3702f4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23226341a3f3e74ef99d384",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)"
+      ],
+      "attestation": {
+        "propositionSha256": "8322a465300a108fa8554d747f42c67a269d5fc1d87d07019ce2a84cd6b8b5a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company that builds or installs private heating-oil tanks from 1 January 2025.",
+        "blind": false
+      },
+      "notes": "Annex 5.17.2 points 1 and 6 read in the Codex copy of 13 December 2026; rule and transition accurate; point 6 fourth paragraph (no monitored-penetration rules for private tanks under 5,000 kg) is consistent. Attested non-blind: limitations name earlier blind initial reviews and their finding, including this session name."
+    },
+    {
+      "propositionId": "lk-e27b644b-d2d5-48c6-ab60-229cafd9633e",
+      "inputSha256": "6a94b4d37387abcac43d7aa4e9078c7282d647648a4e7886f899d8e2c11331a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/1",
+          "evidenceIds": ["e2", "e4"],
+          "resolution": "OPEN",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The EXCEPTION_TO target lk-5b2ac537-dbe0-4192-a802-db0b21fcd8be has lifecycle state SPLIT on current main; its active successors are lk-f27039f0-5b21-4326-aae1-00713850c28e (§ 1, limited inspection) and lk-aca556d1-07ca-47a9-8593-559e4cec323b (§ 2, general inspection). The deviation of § 3, first subparagraph, applies to the periods of both §§ 1 and 2, so the exception is attached only to a retired record and is not linked to either active rule it qualifies; limitation 3 also points to the retired record.",
+          "proposedCorrection": "Replace the EXCEPTION_TO edge to lk-5b2ac537 with EXCEPTION_TO edges to lk-f27039f0-5b21-4326-aae1-00713850c28e and lk-aca556d1-07ca-47a9-8593-559e4cec323b, and update limitation 3 accordingly."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20c18d93c7eb9423bb9dad51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ab68ec5b9a37883d709caf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be34f758add79b8a9acbefd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04520f92d1dcb01a7a7d1822",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5b2ac537-dbe0-4192-a802-db0b21fcd8be": "23972c06575c973ffa52259a7a4615d93da06db92ed9839b51c38e045edf785b"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)"
+      ],
+      "attestation": {
+        "propositionSha256": "6a94b4d37387abcac43d7aa4e9078c7282d647648a4e7886f899d8e2c11331a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Classified underground tanks at construction depots are subject to the periodic inspections this exception qualifies.",
+        "blind": false
+      },
+      "notes": "Arts. 5.6.1.2.8 and 5.17.4.2.8 §§ 1-3 read in the Codex copy of 13 December 2026; quotes accurate; the defect is only the stale exception edge. Attested non-blind: limitations state what two earlier initial reviews (including this session name) found."
+    },
+    {
+      "propositionId": "lk-e4f81fa1-0e4f-4cd1-ab67-a54104167f04",
+      "inputSha256": "3eb1b5e2f134c9e7877683778a265bcd03bd90de0da48656b67f9ae4b42a85dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-54ff44ac08f26944db24fb6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed01e47fe7b27bb9dc23111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be669dc62386a80440ae33e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6c3d3674378628b99850d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0a268e1fb586c12b5a395f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f55eb337eb0996be2c044a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58194de3c671807a6bd4c83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9": "f37f66f1bd98728fd77ecc0f0805aab77bd5f31364ee7b223a8ea7a9ef628f32",
+        "lk-5f84b062-f9e1-4feb-a678-7d58a64c0f4a": "c976c0705e4c23e39cc9f3d14fa45def5bb197faa5f327c03a7e56ce2cabd9ac",
+        "lk-6dae2550-2efe-4010-974f-b8bb62fc12a2": "e199cc5ca4fba4ed9bbe2f87d21f5ae1b938fafb43ec674ab4ce7757ae7aba2f"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts (not archived; force rests on the Codex Vlaanderen consolidations)",
+        "VLAREM II annex 5.3.2 points 52 and 53 (archived, not read for this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "3eb1b5e2f134c9e7877683778a265bcd03bd90de0da48656b67f9ae4b42a85dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction depots with permit-imposed hydrocarbon separators or classified tank loading areas are covered.",
+        "blind": false
+      },
+      "notes": "Annex 5.17.7 points 3.1 to 3.4, arts. 4.2.3bis.1 to 4.2.3bis.5, 5.6.1.1.10 and 5.17.4.1.16 read in the Codex copy of 13 December 2026; quotes, routes, exclusions and the 1 January 2028 deadline accurate. Dependency digests match main. Attested non-blind: limitations state earlier initial and final review conclusions, including this session name."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 16.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 5799fa08152963ca262f0f36f023683f9c7cf215",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Blind-bundle review; member and dependency digests recomputed on origin/main 672642ae and equal to the bundle. Law verified against archived flemish-vlarem-ii-1995 passages and the archived Codex consolidation of 13 December 2026, annex 1 rubric sources and the integral water policy decree."
+}
