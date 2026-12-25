@@ -5,6 +5,7 @@ import type { VehicleView, Worksite } from '../api/models';
 import { formatEuro } from '../shared/expense-receipts';
 import { resizeForUpload } from '../shared/photo-resize';
 import { shiftDays } from '../shared/today';
+import { DamageLetter } from './damage-letter';
 import {
   DAMAGE_DAYS,
   DAMAGE_KINDS,
@@ -20,12 +21,12 @@ import { RegisterPage, type Register } from './register-page';
 
 /**
  * A file per damage or theft (BC73, ADR 0139), for administrators: the facts, the policy, the days
- * the insurer waits for, the amounts and photos, and a summary to send along. The page asks not to
+ * the insurer waits for, the amounts and photos, a summary and a letter to send. The page asks not to
  * name suspects or anybody's health. Flie knows no term of a policy and reports nothing itself.
  */
 @Component({
   selector: 'flie-damage-files',
-  imports: [RouterLink, RegisterForm, PrintButton],
+  imports: [RouterLink, RegisterForm, PrintButton, DamageLetter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .photos {
@@ -184,6 +185,15 @@ import { RegisterPage, type Register } from './register-page';
                       }
                       <p class="small">{{ i18n.t('damage.summaryHint') }}</p>
                     </article>
+                    @if (file.closedOn === null) {
+                      <flie-damage-letter
+                        [file]="file"
+                        [policy]="policy(file)"
+                        [items]="items(file)"
+                        [photos]="photos().length"
+                        [today]="today()"
+                      />
+                    }
                   }
                 </div>
                 <div class="row-actions">
@@ -334,10 +344,18 @@ export class DamageFiles extends RegisterPage<DamageFile> {
   protected label(file: DamageFile): string {
     return `${this.i18n.t(`damage.kind.${file.kind}`)}, ${this.date(file.happenedOn)}, ${file.place}`;
   }
+  protected policy(file: DamageFile): CompanyPaper | null {
+    return this.papers().find((paper) => paper.id === file.paperId) ?? null;
+  }
+  protected items(file: DamageFile): string[] {
+    return [
+      this.vehicles().find((vehicle) => vehicle.id === file.vehicleId)?.label,
+      this.tools().find((tool) => tool.id === file.toolId)?.name,
+    ].filter((name) => name !== undefined);
+  }
   protected meta(file: DamageFile): string {
     return [
-      this.papers().find((paper) => paper.id === file.paperId)?.name ??
-        this.i18n.t('damage.noPolicy'),
+      this.policy(file)?.name ?? this.i18n.t('damage.noPolicy'),
       file.claimNumber,
       file.reportedOn === null
         ? null

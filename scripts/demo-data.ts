@@ -1651,7 +1651,8 @@ async function publicContract(): Promise<void> {
     amountCents: 3_250_000,
     lines: [
       { ...gutter, quantityThousandths: 100_000 },
-      { ...scaffold, quantityThousandths: 1_000 },
+      // The authority's record accepted a little less for the scaffold.
+      { ...scaffold, quantityThousandths: 1_000, acceptedCents: 700_000 },
     ],
   });
   await api('admin', 'PUT', `/public-claims/${open}/statement`, {

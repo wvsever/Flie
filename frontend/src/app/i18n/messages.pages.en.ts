@@ -1641,6 +1641,19 @@ export const pagesEn = {
   'claimStatement.signature': 'Name and signature of the contractor:',
   'claimStatement.source':
     'Royal decree of 14 January 2013, art. 95, § 1; no specialist has checked this. The authority checks the statement and may correct it. Your contract documents can ask for another form.',
+  'claimAccepted.title': 'What the authority accepted',
+  'claimAccepted.hint':
+    'The authority can correct your statement. Its written record names the works it accepts and the amount it says is due; it asks you for an invoice for that amount (royal decree of 14 January 2013, art. 95, § 2). Type only the lines it corrected, without VAT. Your claim and its document stay as they are.',
+  'claimAccepted.line': '{name}: claimed {amount}, accepted (€)',
+  'claimAccepted.bad': 'Type an amount, for example 1250.00.',
+  'claimAccepted.less': '{amount} less than claimed',
+  'claimAccepted.more': '{amount} more than claimed',
+  'claimAccepted.same': 'the same as claimed',
+  'claimAccepted.none': 'No correction noted.',
+  'claimAccepted.total':
+    'With the other lines as claimed, {amount} is accepted: {difference}. Compare it with the amount in the record.',
+  'claimAccepted.save': 'Save the corrections',
+  'claimAccepted.saved': 'Corrections saved; the claim itself stays {amount}.',
   'tender.title': 'Public tender',
   'tender.intro':
     'For a quotation you submit to a public authority. Copy the days from the invitation and the letters, and Flie works out the last day for each step. It files no tender, sends nothing and calls no price normal.',
@@ -10685,6 +10698,27 @@ export const pagesEn = {
   'damage.summary': 'Summary for the insurer',
   'damage.summaryHint':
     'Made from what the office typed. Check it before you send it: Flie sends nothing.',
+  'damage.letter.report': 'Letter: report to the insurer',
+  'damage.letter.ask': 'Letter: ask about the claim',
+  'damage.letterHint':
+    'A draft from what you typed in this file. Fill in what is dotted and check it with your policy. Flie sends nothing.',
+  'damage.doc.to': 'To: {name}',
+  'damage.doc.policy': 'Policy number: {number}',
+  'damage.doc.claim': 'Claim number: {number}',
+  'damage.doc.report': 'We report the following to you. {what}: {happened}.',
+  'damage.doc.items': 'Concerned: {names}.',
+  'damage.doc.police': 'Number of the police report: {number}.',
+  'damage.doc.estimated': 'We estimate the damage at {amount}. This is a first estimate.',
+  'damage.doc.photos': 'Photos enclosed: {count}.',
+  'damage.doc.confirm':
+    'Please confirm that you received this report, and tell us the claim number and what else you need from us.',
+  'damage.doc.told': 'On {date} we reported the following to you. {what}: {happened}.',
+  'damage.doc.askNumber': 'We have no claim number yet. Please send it to us.',
+  'damage.doc.askDecision':
+    'Please tell us how far the claim is, what you still need from us, and when we can expect your decision.',
+  'damage.doc.askRest':
+    'You have paid {amount}. Please tell us how you worked out this amount, and whether another payment follows.',
+  'damage.doc.sign': 'For the company:',
   'loads.title': 'Dangerous products in the van',
   'loads.hint': 'What is on board of each vehicle, with a list to print and keep in it.',
   'loads.never':

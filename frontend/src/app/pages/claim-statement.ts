@@ -17,6 +17,7 @@ import type { MessageKey } from '../i18n/messages';
 import { downloadText } from '../shared/download';
 import { afterPaint, holdFocus } from '../shared/focus';
 import { QUOTATION_UNITS } from '../shared/quotations';
+import { ClaimAccepted } from './claim-accepted';
 import { ClaimRecorded } from './claim-recorded';
 import { ClaimStatementPrint } from './claim-statement-print';
 import {
@@ -37,6 +38,7 @@ import {
   type RecordedMaterial,
   type StatementItem,
   type StoredStatement,
+  withCorrections,
 } from './claim-statement-rules';
 import {
   formatMoney,
@@ -83,7 +85,7 @@ const parseQuantity = (text: string): number | null => parseDecimal(text, 3, tru
  */
 @Component({
   selector: 'flie-claim-statement',
-  imports: [ClaimRecorded, ClaimStatementPrint, RouterLink],
+  imports: [ClaimAccepted, ClaimRecorded, ClaimStatementPrint, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .line {
@@ -322,6 +324,13 @@ const parseQuantity = (text: string): number | null => parseDecimal(text, 3, tru
               />
             }
           </section>
+          @if (!dirty()) {
+            <flie-claim-accepted
+              [lines]="stored()"
+              [busy]="busy()"
+              (save)="send($event, claim.amountCents, 'claimAccepted.saved')"
+            />
+          }
         }
         <p class="small muted">{{ i18n.t('claimStatement.source') }}</p>
       } @else if (notice() === null) {
@@ -498,11 +507,15 @@ export class ClaimStatementPage implements OnInit {
     else if (lines.length === 0) this.say(this.i18n.t('claimStatement.empty'));
     else if (lines.length > LINES_PER_STATEMENT) this.say(this.i18n.t('claimStatement.tooMany'));
     else if (total <= 0) this.say(this.i18n.t('claimStatement.tooLow'));
-    else void this.send(lines, total);
+    else void this.send(withCorrections(lines, this.stored()), total);
   }
 
   /** Without lines the statement is removed and the claim keeps its amount. */
-  protected async send(lines: readonly ClaimLine[], amountCents: number): Promise<void> {
+  protected async send(
+    lines: readonly ClaimLine[],
+    amountCents: number,
+    done: MessageKey = 'claimStatement.saved',
+  ): Promise<void> {
     const claim = this.claim();
     if (claim === null || this.busy()) return;
     const restore = holdFocus(() => this.find('.notice'));
@@ -520,7 +533,7 @@ export class ClaimStatementPage implements OnInit {
         text:
           lines.length === 0
             ? this.i18n.t('claimStatement.cleared')
-            : this.i18n.t('claimStatement.saved', { amount: this.money(saved.claim.amountCents) }),
+            : this.i18n.t(done, { amount: this.money(saved.claim.amountCents) }),
         error: false,
       });
     } catch (error: unknown) {
