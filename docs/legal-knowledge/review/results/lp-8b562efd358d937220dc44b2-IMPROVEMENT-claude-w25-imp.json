@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8b562efd358d937220dc44b2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0a134e19173cd49e3bf483114763eb6cc993b9a7",
+  "startedAt": "2026-12-25T03:08:22Z",
+  "completedAt": "2026-12-25T03:14:57Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-road-works-implementing-decree-2019-04-04",
+      "sourceSha256": "a66d566b0e9574c4f771dcd515edf4e4be1da4650d62ac6ceaca314c17d98e70"
+    },
+    {
+      "sourceId": "brussels-roadworks-decree-2019-gazette-annexes",
+      "sourceSha256": "1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4"
+    }
+  ],
+  "assigned": ["lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9952 propositions, worktree at main 0a134e19173c with the correction"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9952 records, 4269 edges, 0 errors, 0 dependency cycles, 60 warnings (none on the changed record)"
+    },
+    {
+      "command": "Factory validate.proposition fr-c4034516-be2e-4079-8b84-21b2cfbdcc89 and validate.history fr-f5087df9-ea4e-4d25-bcda-80c7362afd5f",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 5fff1f372648, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 252eb72de3eb -> 7d4a6765c21c"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-8b562efd358d937220dc44b2, fence 2622 (scope improvement:lp-56419a6382432254f682e71c), routed by improvement.plan fr-144ccbc0-0d68-40a4-8cc9-c6e3bc741e1a. Findings handled: the two Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b; all findings resolved, none dismissed. Narrowed rather than split or merged: the § 1 content duplicates the unassigned ACTIVE record lk-13e180eb-6e26-4309-a46a-b70024a7049e, which was not edited. No typed edge points to lk-9ba98842. Unassigned records whose limitations cite lk-9ba98842 for art. 49, § 1 content it no longer holds (should cite lk-13e180eb): lk-0e1c6e85-7e54-4f77-90bc-cb398cece94f, lk-2517d7ce-33da-46a8-bd10-1651d0206841, lk-378bea2c-8636-49cf-9c7a-1d557e743d79, lk-7aa7d70c-a050-48ae-9bf9-773b039c9872; not edited.",
+  "items": [
+    {
+      "propositionId": "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+      "inputSha256": "252eb72de3eb659c03ee20b0da7d2829adcac3ba45380ab703741e837780d915",
+      "outputSha256": "7d4a6765c21c322439ffd12dc35b61b5418f234159436e4b6c0c2be3fab22e6e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two independently amendable commencement rules: art. 49, par. 1 (the ordinance of 3 May 2018) and art. 49, par. 2 (the decree itself). Par. 1 is already recorded in full as active lk-13e180eb-6e26-4309-a46a-b70024a7049e. This record repeats only part of the par. 1 list ('among others'; items 2°, 3°, 6° and 7° are missing), so the two active records state the same rule differently. The compound shows in applicationFrom: 2020-12-01 is given as the record's start, while the ordinance rule it also states starts on 1 October 2019. The limitation explaining why the record was not split does not remove the compound: par. 1 and par. 2 can each be amended or commenced separately.",
+          "proposedCorrection": "Restrict this record to art. 49, par. 2: the decree enters into force on 1 October 2019; art. 39, par. 1, 1° and 2°, a) on 1 December 2020; arts. 8, 33, 46, par. 2, 2° and Book II, title 4 on a date to be set. Remove the par. 1 claims (e1 to e4 and the first exception) and refer to lk-13e180eb for the ordinance's commencement, with a relationship edge. Then reset applicationFrom to the par. 2 dates.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted (both reviewers agree; rev-a proposed SPLIT, rev-b CORRECT; the fix both propose is a narrowing, since lk-13e180eb-6e26-4309-a46a-b70024a7049e, ACTIVE and outside this package, already holds art. 49, § 1 in full). Verified in the archived Justel text (passage p-3545b53a685f09a3a77e9b16) and the Gazette text of 29 April 2019 (PDF page 19, passage p-0c4d8ab0b61a42375adbc5ae): § 1 governs the ordinance of 3 May 2018 ('L'ordonnance du 3 mai 2018 ... entre en vigueur le 1er octobre 2019'), § 2 the decree itself ('§ 2. Le présent arrêté entre en vigueur le 1er octobre 2019, sauf ...'), a separate rule. The record now holds only § 2: title, actor and action restated for the decree, the ordinance exception and quotations e1 to e4 removed, a dated limitation cross-references lk-13e180eb for § 1. No typed edge added: no DEPENDS_ON or other relation between § 1 and § 2 is stated in the text. applicationFrom reset to the § 2 date 1 October 2019 (e5); the 1 December 2020 start stays in timing (e6).",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-3545b53a685f09a3a77e9b16",
+            "p-0c4d8ab0b61a42375adbc5ae"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus claude-w25-rev-a f2] Same point as for lk-13e180eb: the archived ordinance art. 95 note records an earlier start, 25 March 2019, for ordinance arts. 84-86, 91, 2° and 95 (decree of 14 February 2019, art. 13).",
+          "proposedCorrection": "If any par. 1 content is kept, add that limitation; otherwise leave it to lk-13e180eb.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "No § 1 (ordinance) content is kept after the narrowing, so, as the reviewer proposes for that case, the earlier start of ordinance arts. 84-86, 91, 2° and 95 is left to lk-13e180eb-6e26-4309-a46a-b70024a7049e (where the same remark is recorded as its own review finding). Not re-read here.",
+          "resolutionEvidence": ["e5", "p-3545b53a685f09a3a77e9b16"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two independently amendable commencement rules for two instruments: art. 49, par. 1 (entry into force of the ordinance of 3 May 2018 and its deferred parts) and art. 49, par. 2 (entry into force of the decree of 4 April 2019, the 1 December 2020 date and its deferred parts). The par. 1 part (title, action, exceptions[0], evidence e1-e4) states the same rule as the ACTIVE record lk-13e180eb-6e26-4309-a46a-b70024a7049e, which records par. 1 completely, so this record partially duplicates it while listing only some of the par. 1 exceptions ('among others').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Narrow this record to art. 49, par. 2 (decree commencement 1 October 2019; art. 39, par. 1, 1° and 2°, a) from 1 December 2020; arts. 8, Book II title 4, 33 and 46, par. 2, 2° deferred) and drop the par. 1 claims from title, actor, action and exceptions[0], keeping only a cross-reference to lk-13e180eb-6e26-4309-a46a-b70024a7049e, which keeps par. 1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted (both reviewers agree; rev-a proposed SPLIT, rev-b CORRECT; the fix both propose is a narrowing, since lk-13e180eb-6e26-4309-a46a-b70024a7049e, ACTIVE and outside this package, already holds art. 49, § 1 in full). Verified in the archived Justel text (passage p-3545b53a685f09a3a77e9b16) and the Gazette text of 29 April 2019 (PDF page 19, passage p-0c4d8ab0b61a42375adbc5ae): § 1 governs the ordinance of 3 May 2018 ('L'ordonnance du 3 mai 2018 ... entre en vigueur le 1er octobre 2019'), § 2 the decree itself ('§ 2. Le présent arrêté entre en vigueur le 1er octobre 2019, sauf ...'), a separate rule. The record now holds only § 2: title, actor and action restated for the decree, the ordinance exception and quotations e1 to e4 removed, a dated limitation cross-references lk-13e180eb for § 1. No typed edge added: no DEPENDS_ON or other relation between § 1 and § 2 is stated in the text.",
+          "resolutionEvidence": [
+            "e5",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-3545b53a685f09a3a77e9b16",
+            "p-0c4d8ab0b61a42375adbc5ae"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "[Opus claude-w25-rev-b f2] applicationFrom is set to 2020-12-01, the start of two items of art. 39, whereas the rule recorded (the decree's commencement) applies from 1 October 2019; the note explains this, but the value reads as the record's own start.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "After narrowing to par. 2, set applicationFrom to 2019-10-01 and keep 1 December 2020 as a timing item.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Accepted. Art. 49, § 2 reads 'Le présent arrêté entre en vigueur le 1er octobre 2019' (e5) and '1° Dans l'article 39, § 1er, le point 1° et le point 2°, a), entrent en vigueur le 1er décembre 2020' (e6). applicationFrom is now 2019-10-01 with evidence e5 and a note naming the later and deferred provisions; 1 December 2020 stays a timing item.",
+          "resolutionEvidence": ["e5", "e6", "p-3545b53a685f09a3a77e9b16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commencement decrees of the decree of 4 April 2019 not yet linked on the archived Justel lists: not available.",
+        "Ordinance of 3 May 2018 art. 95 note (earlier start of arts. 84-86, 91, 2° and 95): not re-read; left to lk-13e180eb-6e26-4309-a46a-b70024a7049e."
+      ],
+      "notes": "LR5 improvement 2026-12-25: narrowed to art. 49, § 2 (the decree's own commencement); § 1 is held by lk-13e180eb; applicationFrom set to 1 October 2019."
+    }
+  ]
+}
