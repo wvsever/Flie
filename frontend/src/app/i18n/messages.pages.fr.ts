@@ -12550,6 +12550,10 @@ export const pagesFr: PageMessages = {
   'officeReminder.contract.one':
     '1 contrat avec un client particulier a un dernier jour à respecter',
   'officeReminder.receipts': '{site} : {count} évacuations de déchets sans reçu enregistré',
+  'officeReminder.certificate':
+    '{count} autres attestations de sécurité de travailleurs se terminent bientôt ou viennent d’expirer',
+  'officeReminder.certificate.one':
+    '1 autre attestation de sécurité d’un travailleur se termine bientôt ou vient d’expirer',
   'officeReminder.training':
     '{count} travailleurs dont la formation aux diisocyanates se termine bientôt ou est expirée',
   'officeReminder.training.one':

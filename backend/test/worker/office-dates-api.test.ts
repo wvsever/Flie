@@ -49,6 +49,7 @@ const reminders = async () =>
   json<{
     productsToComplete: number;
     trainingsEnding: number;
+    certificatesEnding: number;
     asbestosNotices: { title: string; moved: boolean }[];
     asbestosTrainings: number;
   }>(await call('/api/v1/office-reminders', { cookie: admin }));
@@ -124,6 +125,38 @@ describe('hazardous products and trainings on the Overview (BC49)', () => {
     expect((await reminders()).trainingsEnding).toBe(1);
     await env.DB.prepare('UPDATE workers SET active = 0 WHERE id = ?').bind(bo).run();
     expect((await reminders()).trainingsEnding).toBe(0);
+  });
+});
+
+describe('other safety qualifications on the Overview (ADR 0171)', () => {
+  const record = (workerId: string, ends: number | null, over: Record<string, unknown> = {}) =>
+    made('POST', '/safety-qualifications', {
+      id: crypto.randomUUID(),
+      workerId,
+      kind: 'forklift',
+      obtainedOn: '2015-01-10',
+      validUntil: ends === null ? null : addDays(today, ends),
+      ...over,
+    });
+
+  it('counts each kind once per worker, from 30 days before its end until 90 after', async () => {
+    const [an = '', bo = ''] = workers;
+    await env.DB.prepare('DELETE FROM safety_qualifications').run();
+    await record(an, 31);
+    await record(an, null, { kind: 'crane' });
+    await record(bo, -91);
+    await training(bo, addDays(today, 5));
+    expect((await reminders()).certificatesEnding).toBe(0);
+    await record(an, 30, { kind: 'first-aid' });
+    await record(an, 10, { kind: 'first-aid' });
+    await record(bo, -90, { kind: 'scaffolding' });
+    await record(bo, 3, { kind: 'other', label: 'Rope work (demo)' });
+    await record(bo, 3, { kind: 'other', label: 'Rail safety (demo)' });
+    expect((await reminders()).certificatesEnding).toBe(4);
+    // A later one of the same kind replaces it.
+    await record(an, 700, { kind: 'first-aid' });
+    await record(bo, 700, { kind: 'other', label: ' rope work (DEMO)' });
+    expect((await reminders()).certificatesEnding).toBe(2);
   });
 });
 
@@ -281,13 +314,21 @@ describe('the weekly office e-mail', () => {
     });
     await use(await product({ sheetUrl: null }));
     await training(workers[0] ?? '', today);
+    await made('POST', '/safety-qualifications', {
+      id: crypto.randomUUID(),
+      workerId: workers[0],
+      kind: 'forklift',
+      obtainedOn: '2020-01-10',
+      validUntil: today,
+    });
     const text = await mail(key(1));
     // The last day to submit, and the last day to report errors ten days before it.
-    expect(text).toContain('5 office dates to look at');
+    expect(text).toContain('6 office dates to look at');
     expect(text).toContain('Dates of public tenders: 2');
     expect(text).toContain('Letters about vehicle fines to answer or pay: 1');
     expect(text).toContain('Hazardous products in use without a sheet');
     expect(text).toContain('Diisocyanate trainings that end or have ended: 1');
+    expect(text).toContain('Other safety certificates that end or ended lately: 1');
     expect(text).not.toMatch(/SYNTH|Example Town|Van 2|foam/);
     await choose({ vehicleLetters: false });
     expect(await mail(key(1))).not.toContain('vehicle fines');

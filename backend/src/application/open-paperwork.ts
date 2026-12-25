@@ -20,6 +20,9 @@ export const RECEIPT_AFTER_DAYS = 7;
 /** A receipt that never came is on the site's own list only after this. */
 export const RECEIPT_UNTIL_DAYS = 365;
 
+/** Someone may stop driving a forklift: a certificate nobody renews is not named for ever. */
+export const CERTIFICATE_UNTIL_DAYS = 90;
+
 /** Own asbestos removal is named from four weeks ahead: two before the notice's last day. */
 export const NOTICE_AHEAD_DAYS = 29;
 
@@ -63,6 +66,11 @@ export interface PaperworkFound {
   readonly productsToComplete: number;
   /** Active workers whose last diisocyanate training ends within 30 days or has ended. */
   readonly trainingsEnding: number;
+  /**
+   * Other safety qualifications of active workers that end within 30 days or ended less than
+   * `CERTIFICATE_UNTIL_DAYS` ago, one per worker and kind.
+   */
+  readonly certificatesEnding: number;
   /** Own asbestos removal planned soon without a notice, or moved since it, soonest first (BC48). */
   readonly asbestosNotices: readonly OpenNotice[];
   /** Active workers whose last asbestos training or refresher ends within 30 days or has ended. */
@@ -100,6 +108,7 @@ export async function openPaperwork(
     contractDates: open.contractDates,
     productsToComplete: open.productsToComplete,
     trainingsEnding: open.trainingsEnding,
+    certificatesEnding: open.certificatesEnding,
     asbestosNotices: removes ? open.asbestosNotices : [],
     asbestosTrainings: removes ? open.asbestosTrainings : 0,
     privacySettingsChanged:

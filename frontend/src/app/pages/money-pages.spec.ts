@@ -506,6 +506,7 @@ describe('OfficeReminder', () => {
         contractDates: 1,
         productsToComplete: 2,
         trainingsEnding: 1,
+        certificatesEnding: 2,
         asbestosNotices: [
           { workOrderId: 'w1', title: 'Boiler', plannedOn: '2026-01-31', moved: false },
           { workOrderId: 'w2', title: 'Roof', plannedOn: '2099-01-31', moved: false },
@@ -530,6 +531,7 @@ describe('OfficeReminder', () => {
       '/sites',
       '/dossier',
       '/dossier',
+      '/dossier',
       '/hazardous-products',
       ...[0, 1, 2, 3, 4].map((index) => `/sites/s${String(index)}`),
       '/sites',
@@ -549,6 +551,7 @@ describe('OfficeReminder', () => {
     expect(text).toContain('1 more asbestos removals with an open notice');
     expect(text).toContain('2 workers whose asbestos training ends soon');
     expect(text).toContain('1 worker whose diisocyanate training ends soon');
+    expect(text).toContain('2 other safety certificates of workers end soon');
     expect(text).toContain('2 hazardous products in use without a safety data sheet');
     expect(text).toContain('Site 0: 2 waste removals without a receipt');
     expect(text).toContain('Site 1: 1 waste removal without a receipt');

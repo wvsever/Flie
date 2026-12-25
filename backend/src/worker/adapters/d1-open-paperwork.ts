@@ -1,4 +1,5 @@
 import {
+  CERTIFICATE_UNTIL_DAYS,
   NOTICE_AHEAD_DAYS,
   RECEIPT_AFTER_DAYS,
   RECEIPT_UNTIL_DAYS,
@@ -64,6 +65,16 @@ const OPEN = `SELECT
      GROUP BY q.worker_id
      HAVING MAX(COALESCE(q.valid_until, '9999-12-31')) <= date(?1, '+30 days'))
   ) AS trainingsEnding,
+  (SELECT COUNT(*) FROM (
+     SELECT 1 FROM safety_qualifications q JOIN workers w ON w.id = q.worker_id
+     -- The trainings with a line of their own.
+     WHERE q.kind NOT IN ('diisocyanate-training', 'asbestos-training', 'asbestos-simple-training',
+         'asbestos-refresher')
+       AND q.withdrawn_on IS NULL AND w.active = 1
+     GROUP BY q.worker_id, q.kind, CASE WHEN q.kind = 'other' THEN lower(trim(q.label)) END
+     HAVING MAX(COALESCE(q.valid_until, '9999-12-31'))
+       BETWEEN date(?1, '-${String(CERTIFICATE_UNTIL_DAYS)} days') AND date(?1, '+30 days'))
+  ) AS certificatesEnding,
   (SELECT json_group_array(json_object('workOrderId', id, 'title', title, 'plannedOn', planned_on,
      'moved', moved)) FROM (
      SELECT o.id, o.title, o.planned_on, r.notice_sent_on IS NOT NULL AS moved
@@ -108,6 +119,7 @@ export function readPaperwork(
     contractDates: Number(row['contractDates'] ?? 0),
     productsToComplete: Number(row['productsToComplete'] ?? 0),
     trainingsEnding: Number(row['trainingsEnding'] ?? 0),
+    certificatesEnding: Number(row['certificatesEnding'] ?? 0),
     asbestosNotices: (
       parse('asbestosNotices') as (Omit<OpenNotice, 'moved'> & { moved: number })[]
     ).map((order) => ({ ...order, moved: order.moved === 1 })),

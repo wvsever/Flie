@@ -42,7 +42,7 @@ Accepted by the agent, for parts the project owner accepted with [BC49](../belgi
 - **Visits are opened in memory with the installation's key** ([ADR 0159](0159-inspection-visits.md)), only for the count and only when this week's e-mail was not sent yet. Without the key, or with another one, they are not counted and the e-mail goes on.
 - **No extra database call:** the three reads join the same batch.
 
-An e-mail a week can come too late for a tender's date or a letter with fifteen days; the Overview shows them at once. Not built: a reminder for other safety qualifications, and one for supervisors.
+An e-mail a week can come too late for a tender's date or a letter with fifteen days; the Overview shows them at once. Not built: a reminder for supervisors. Other safety qualifications followed on 25 December, see below.
 
 ## Amendment, 24 December 2026: contracts with private customers
 
@@ -61,3 +61,13 @@ Accepted by the agent, for a part the project owner accepted with [BC52](../belg
 ## Amendment, 24 December 2026: own asbestos removal
 
 While `asbestosCheck` and `asbestosRemoval` are on ([ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md)), the Overview names up to five work orders with an open notice, each with its last day, from two weeks before that day. It also counts active workers whose last asbestos training ends within 30 days or has ended. The weekly mail holds one number for both, never a title.
+
+## Amendment, 25 December 2026: other safety qualifications
+
+Accepted by the agent. No migration, no new record and no new legal reading.
+
+- **What counts:** every other safety qualification or exemption with a last day, such as a forklift or first-aid certificate, of an active worker: from 30 days before that day until 90 days after it. One per worker and kind; for "other" one per name. A later one of the same kind, or a withdrawal, ends it.
+- **Why it stops after 90 days:** a company may choose not to renew, for example when someone no longer drives a forklift. The dossier still shows that the certificate has ended. The diisocyanate and asbestos trainings keep their own lines, without that limit.
+- **Where:** a number with a link to the dossier on the Overview, for administrators, and a number in the weekly e-mail.
+- **Flie does not say that a renewal is required.** It repeats the last day the office typed.
+- **No extra database call:** the count joins the statement that already reads the open paperwork.

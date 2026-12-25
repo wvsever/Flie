@@ -14723,6 +14723,7 @@ paths:
                     contractDates,
                     productsToComplete,
                     trainingsEnding,
+                    certificatesEnding,
                     asbestosNotices,
                     asbestosTrainings,
                   ]
@@ -14815,6 +14816,10 @@ paths:
                         title: { type: string }
                         plannedOn: { type: string, format: date }
                         moved: { type: boolean }
+                  certificatesEnding:
+                    type: integer
+                    minimum: 0
+                    description: Other safety qualifications of active workers that end within 30 days or ended less than 90 days ago, one per worker and kind.
                   asbestosTrainings:
                     type: integer
                     minimum: 0

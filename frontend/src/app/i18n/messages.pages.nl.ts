@@ -12432,6 +12432,10 @@ export const pagesNl: PageMessages = {
   'officeReminder.contract': '{count} contracten met particuliere klanten hebben een uiterste dag',
   'officeReminder.contract.one': '1 contract met een particuliere klant heeft een uiterste dag',
   'officeReminder.receipts': '{site}: {count} afvalafvoeren zonder geregistreerd ontvangstbewijs',
+  'officeReminder.certificate':
+    '{count} andere veiligheidsattesten van werknemers lopen binnenkort af of zijn pas afgelopen',
+  'officeReminder.certificate.one':
+    '1 ander veiligheidsattest van een werknemer loopt binnenkort af of is pas afgelopen',
   'officeReminder.training':
     '{count} werknemers van wie de opleiding diisocyanaten binnenkort afloopt of afgelopen is',
   'officeReminder.training.one':

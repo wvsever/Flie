@@ -12221,6 +12221,10 @@ export const pagesEn = {
   'officeReminder.contract': '{count} contracts with private customers have a last day to meet',
   'officeReminder.contract.one': '1 contract with a private customer has a last day to meet',
   'officeReminder.receipts': '{site}: {count} waste removals without a receipt recorded',
+  'officeReminder.certificate':
+    '{count} other safety certificates of workers end soon or ended lately',
+  'officeReminder.certificate.one':
+    '1 other safety certificate of a worker ends soon or ended lately',
   'officeReminder.training': '{count} workers whose diisocyanate training ends soon or has ended',
   'officeReminder.training.one': '1 worker whose diisocyanate training ends soon or has ended',
   'officeReminder.products':
