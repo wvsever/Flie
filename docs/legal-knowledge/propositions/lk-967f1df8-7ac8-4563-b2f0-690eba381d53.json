@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
   "kind": "obligation",
-  "title": "RSZ guidance (not law; the royal decree of 16 September 2026 sets 1 January 2027): from 1 April 2027 each person doing works in immovable property at places where the works total EUR 500,000 or more excluding VAT (cleaning excluded) registers their own arrival (IN) and departure (OUT) immediately and on site in Check in and out at work; no advance registration, rest breaks not registered",
+  "title": "RSZ guidance (not law): Check in and out at work (from 1 January 2027 under the royal decree of 16 September 2026; RSZ guidance: from 1 April 2027): each person doing works in immovable property at places where the works total EUR 500,000 or more excluding VAT (cleaning excluded) registers their own arrival (IN) and departure (OUT) immediately and on site; no advance registration, rest breaks not registered",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
   "evidence": [
@@ -345,6 +345,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "30/07/2026 Check in and out at work voor werken in onroerende staat vanaf 1 april 2027"
+    },
+    {
+      "id": "e35",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Treden in werking op 1 januari 2027:"
+    },
+    {
+      "id": "e36",
+      "sourceId": "royal-decree-2026-09-16",
+      "sourceSha256": "50d69f906692890b935be92c04091761c3d97246d4ca56ba362dd00727b2cc35",
+      "passageId": "p-234af3c95525b1b18e73b4d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;"
+    },
+    {
+      "id": "e37",
+      "sourceId": "programme-act-2026",
+      "sourceSha256": "65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd",
+      "passageId": "p-217a232c81a3b94c5be967dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "HOOFDSTUK 1. - Wijzigingen betreffende de verplichte registratie op tijdelijke of mobiele bouwplaatsen"
     }
   ],
   "actor": {
@@ -388,8 +418,12 @@
   ],
   "timing": [
     {
-      "text": "RSZ guidance: from 1 April 2027. The royal decree of 16 September 2026, art. 8 (legislation), sets 1 January 2027; see the limitations.",
-      "evidenceIds": ["e3"]
+      "text": "Legislation: from 1 January 2027, the date on which the royal decree of 16 September 2026, art. 8, puts chapter 1 of title 6 of the Programme Act of 30 May 2026 (mandatory registration on temporary or mobile construction sites) in force. Until 31 December 2026 the current Checkinatwork rules apply (lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426; RSZ guidance on the current service: lk-1ab5af47-da96-4f74-8a42-5f8fe863ee83 and lk-af846e3c-81c1-4ff1-96ce-6b2820d44329).",
+      "evidenceIds": ["e35", "e36", "e37"]
+    },
+    {
+      "text": "RSZ guidance (INSTRUCTION, not law): the registration for works in immovable property applies from 1 April 2027. Guidance does not amend art. 8 of the royal decree; this record chooses no reading beyond using the legal date for its period.",
+      "evidenceIds": ["e3", "e34"]
     },
     {
       "text": "Preparatory texts (not law): in the Social Affairs committee report of 20 March 2026 the minister says the system with check-in and check-out in real time would enter into force on 1 January 2027; the explanatory memorandum to the Programme Act bill (doc 56-1378/001) says the new registration must be made in real time by the person concerned on the site. Neither mentions 1 April 2027.",
@@ -429,5 +463,18 @@
       "result": "docs/legal-knowledge/review/results/lp-55b055ba34870a661780f1d3-FINAL_REVIEW-run-fin-fable-55b055ba-8c27.json"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e35", "e36", "e37", "e3", "e34"],
+      "note": "Future rule until 31 December 2026. The date is that of the royal decree of 16 September 2026, art. 8. RSZ guidance gives 1 April 2027 for the same registration (e3, e34); the conflict is recorded in the limitations and in lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the texts read; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-25"
+  }
 }
