@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-78833604-b92c-4bea-bb04-d39e7627f509",
   "kind": "prohibition",
-  "title": "Flemish penalties for employing a foreign national without permit or card or outside its limits (6 months to 3 years, EUR 300 to 3,000 per worker), and for wilfully not notifying that the employer ended the contract or significantly changed the working conditions (EUR 100 to 1,000); amounts of the Act, to be read under art. 78 of the new Criminal Code for facts from 1 September 2026",
+  "title": "Flemish penalties for employing a foreign national without the required work permit or card or outside its limits (6 months to 3 years, EUR 300 to 3,000 per worker), and for wilfully not notifying that the employer ended the contract or significantly changed the working conditions (EUR 100 to 1,000); amounts of the Act, to be read under art. 78 of the new Criminal Code for facts from 1 September 2026",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [],
   "evidence": [
@@ -185,6 +185,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor de bijzondere wetten en reglementen die geen strafniveau bepalen, is artikel 78, § 1, tweede lid, van het Strafwetboek van 29 februari 2024 van toepassing."
+    },
+    {
+      "id": "e19",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-ee3570c683f925fa933305e7",
+      "versionId": "1532207",
+      "versionStart": "2025-10-01T00:00:00",
+      "versionEnd": "",
+      "quote": "Een arbeidsvergunning en een arbeidskaart worden uitgereikt voor de tewerkstelling van de onderdaan van een derde land die aan een van de volgende voorwaarden voldoet:"
+    },
+    {
+      "id": "e20",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-646a3be8246e447e1298a380",
+      "versionId": "1359058",
+      "versionStart": "2019-01-01T00:00:00",
+      "versionEnd": "",
+      "quote": "zitten de arbeidsvergunning en de arbeidskaart vervat in de gecombineerde vergunning of in een andere verblijfstitel met het oog op werk voor een periode van meer dan negentig dagen"
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-fbed6e0233fbbd314169feed",
+      "versionId": "1359061",
+      "versionStart": "2019-01-01T00:00:00",
+      "versionEnd": "",
+      "quote": "De persoon die conform artikel 16 van rechtswege toegelaten is tot arbeid, is vrijgesteld van aanvraag van toelating tot arbeid."
     }
   ],
   "actor": {
@@ -192,10 +222,14 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Must not let a foreign national work without a work permit or work card or outside their limits or conditions, must return the work card to the worker without charging for it, and must notify the authority in writing when it ends the contract or makes a significant change to the working conditions.",
+    "text": "Must not let a foreign national work without the required work permit or work card or outside their limits or conditions, must return the work card to the worker without charging for it, and must notify the authority in writing when it ends the contract or makes a significant change to the working conditions.",
     "evidenceIds": ["e2", "e3", "e4", "e5"]
   },
   "conditions": [
+    {
+      "text": "Items 1° to 3° are punishable only when the employer acts contrary to the Act and its implementing decrees, so only where a work authorisation was required. The Flemish decree of 7 December 2018 provides the permit and card for third-country nationals (art. 2); persons admitted to work by operation of law under its art. 16 need no application (art. 6). For more than ninety days with main residence in Belgium, the permit and card are contained in the single permit or another residence title for work (art. 3).",
+      "evidenceIds": ["e1", "e19", "e20", "e21"]
+    },
     {
       "text": "Special confiscation may extend to movable goods, and to immovable goods by incorporation or destination, that were the object of the offence or that served or were intended to commit it, even if not owned by the offender.",
       "evidenceIds": ["e7"]
@@ -234,6 +268,7 @@
     "LR5 improvement 2026-12-25: the converted fine limited to the fine beside imprisonment; the level 2 penalties for legal persons and the bar of art. 78 § 6 added.",
     "LR5 improvement 2026-12-25: the possible doubling on a repeat offence (Flemish art. 14) added; the notification offence limited to the acts of the employer; the open point on a fine alone stated. Where the foreign national is not admitted or authorised to stay more than three months, the heavier penalty of art. 12/1 applies (lk-117a0f69-e9a0-4bcc-b968-2650d1b4a468).",
     "LR5 improvement 2026-12-25: the archived legal basis for the multiplication by 8 cited (Act of 5 March 1952, art. 1); the goods open to special confiscation stated in full.",
+    "LR5 improvement 2026-12-25: the condition that an authorisation was required added. Example of persons admitted by operation of law: third-country workers posted by an EEA or Swiss employer who meet all conditions (lk-f7e4af62). Other exemptions in the implementing decrees were not listed.",
     "No executable rule; empty collections do not imply absence of conditions, exceptions or timing."
   ],
   "review": null,
@@ -243,6 +278,14 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-foreign-workers-act-1999-flemish-foreign-workers-government-decree-2018-and-its-amendments-flemish-social-supervision-amendment-2023"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3",
+      "evidenceIds": ["e1", "e2"],
+      "note": "The duty to have a work permit and work card, whose breach is punished here."
     }
   ]
 }
