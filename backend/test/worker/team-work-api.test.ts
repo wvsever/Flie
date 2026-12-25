@@ -96,6 +96,12 @@ describe('team work on site', () => {
     )
       .bind(crypto.randomUUID(), HARBOUR, DEMO.admin)
       .run();
+    // The agency's name goes along, for the statement it needs for its own claim.
+    await env.DB.prepare(
+      'UPDATE employers SET temporary_agency = 1 WHERE id = (SELECT employer_id FROM engagements WHERE worker_id = ?)',
+    )
+      .bind(KIM)
+      .run();
     expect(await month()).toMatchObject({
       month: '2026-06',
       enabled: true,
@@ -106,8 +112,8 @@ describe('team work on site', () => {
         { workerId: SAM, date: '2026-06-02', worksiteId: YARD, minutes: 480 },
       ],
       people: [
-        { workerId: KIM, employer: 'other' },
-        { workerId: ROBIN, employer: 'own' },
+        { workerId: KIM, employer: 'agency', agency: { id: expect.any(String) as unknown } },
+        { workerId: ROBIN, employer: 'own', agency: null },
         { workerId: SAM, employer: 'own' },
       ],
       sites: [

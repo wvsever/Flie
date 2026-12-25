@@ -140,3 +140,11 @@ Two more columns follow at the end, on lines of worked hours: `minutes_20h_22h` 
 - **Unknown stays unknown.** A week approved before this has no night figures. Its cells are empty, not zero; reopening and approving the week again fills them.
 - **The day it started.** Work past midnight counts on the day the session started, as the daily total already does, so the bands never exceed the line's minutes.
 - **Still not built:** site-to-site travel minutes, for which Flie records no times.
+
+## Amendment: trying a mapping with an example (25 December 2026)
+
+Accepted by the agent for [BC35](../belgian-construction/bc35.md). Below the mapping, **Try the codes with an example** makes a file of one invented week, from the codes in the form or a saved version, with the same code that builds the real file.
+
+- Three people who do not exist and every kind of hours. The totals are written down apart from the lines, so a fault in the sums shows.
+- The page names codes used for several kinds and kinds without a code. The office types back what payroll read per code, and the page compares to the minute.
+- Nothing is stored or sent, and nothing holds back the real file. The example shows whether codes and hours arrive, not whether the pay is right.

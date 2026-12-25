@@ -3128,12 +3128,15 @@ export const pagesFr: PageMessages = {
   'leaving.absences': 'Absences planifiées après le dernier jour : {days}.',
   'leaving.weeks': 'Semaines avec des heures non approuvées, commençant le : {days}.',
   'leaving.rest': 'Repos compensatoire pas encore accordé, pour le travail du : {days}.',
+  'leaving.notGiven':
+    'Semaines approuvées non marquées comme transmises au service de paie, commençant le : {days}.',
+  'leaving.givenPart': 'semaines transmises au service de paie',
   'leaving.restPart': 'repos compensatoire',
   'leaving.vehicle': 'Véhicule encore attribué : {vehicle}.',
   'leaving.login': 'Le travailleur peut encore se connecter.',
   'leaving.unread': 'N’a pas pu être lu : {parts}.',
   'leaving.openHint':
-    'Flie examine le planning des deux mois suivant le dernier jour, les six dernières semaines d’heures et le repos compensatoire pour le travail des six dernières semaines.',
+    'Flie examine le planning des deux mois suivant le dernier jour, les six dernières semaines d’heures et le repos compensatoire pour le travail des six dernières semaines. Les semaines non transmises au service de paie n’apparaissent qu’à partir de la première semaine marquée dans Export de paie.',
   'leaving.printFacts': 'Imprimer cette page',
   'leaving.certificate': 'Certificat de travail',
   'leaving.certificateHint':
@@ -3543,6 +3546,49 @@ export const pagesFr: PageMessages = {
   'payroll.kind.rest-day': 'Jour de repos pendant des vacances (CP 124)',
   'payroll.kind.construction-catch-up-rest': 'Repos compensatoire construction (CP 124)',
   'payroll.kind.weather-stop': 'Arrêt pour intempéries après le début du travail (construction)',
+  'payrollGiven.title': 'Transmis au service de paie',
+  'payrollGiven.count':
+    '{given} des {total} semaines approuvées de ce fichier sont marquées comme transmises au service de paie.',
+  'payrollGiven.open': 'Non marquées : {names}.',
+  'payrollGiven.changed':
+    'Rouverte après transmission au service de paie : {names}. Le service de paie a peut-être encore les heures précédentes ; signalez ce qui a changé.',
+  'payrollGiven.mark': 'Marquer cette semaine comme transmise',
+  'payrollGiven.markPeriod':
+    'Marquer comme transmises au service de paie : {count} semaines approuvées',
+  'payrollGiven.unmark': 'Retirer la marque',
+  'payrollGiven.marked': 'Marqué comme transmis au service de paie.',
+  'payrollGiven.unmarked': 'La marque est retirée.',
+  'payrollGiven.weekChanged':
+    'Une semaine a été rouverte ou approuvée à nouveau entre-temps ; rien n’a donc été marqué. Rechargez la page et téléchargez à nouveau le fichier.',
+  'payrollGiven.hint':
+    'Appuyez ici après avoir transmis le fichier ; le téléchargement ne marque rien. La page pour un travailleur qui part montre alors les semaines sans marque.',
+  'payrollGiven.periodHint':
+    'Appuyez ici après avoir transmis le fichier. Chaque semaine qui se termine dans cette période est marquée. Une semaine qui continue après est marquée avec le fichier suivant.',
+  'payrollCheck.title': 'Essayer les codes avec un exemple',
+  'payrollCheck.intro':
+    'Flie crée un fichier d’une semaine inventée, avec trois personnes qui n’existent pas et chaque type d’heures. Faites-le lire comme test par votre logiciel ou service de paie, sans payer personne, avant d’envoyer de vraies heures.',
+  'payrollCheck.which': 'Quels codes ?',
+  'payrollCheck.form': 'Les codes du formulaire ci-dessus, pas encore enregistrés',
+  'payrollCheck.broken':
+    'L’exemple de Flie lui-même ne correspond pas. N’utilisez pas ce fichier et signalez l’erreur.',
+  'payrollCheck.shared':
+    'Un seul code pour plusieurs types : {codes}. Le service de paie ne peut pas distinguer ces heures par le code.',
+  'payrollCheck.without':
+    'Sans code : {kinds}. Ces lignes sont dans le fichier avec un code vide. Laissez-les ainsi si vous ne les utilisez jamais.',
+  'payrollCheck.download': 'Télécharger le fichier d’exemple',
+  'payrollCheck.type':
+    'Saisissez ensuite les heures lues par le service de paie pour chaque code, par exemple 36:32 ou 36,53. Flie les compare et ne conserve rien.',
+  'payrollCheck.row': '{code} : {hours} attendues',
+  'payrollCheck.same': 'Identique.',
+  'payrollCheck.different': 'Différent. Vérifiez ce code avec votre service de paie.',
+  'payrollCheck.unreadable': 'Saisissez des heures comme 36:32 ou 36,53.',
+  'payrollCheck.differs': 'Codes avec d’autres heures que l’exemple : {count}.',
+  'payrollCheck.allSame': 'Le service de paie a lu chaque code comme dans l’exemple.',
+  'payrollCheck.progress': '{done} sur {total} comparés et identiques.',
+  'payrollCheck.wholeDay':
+    'Une journée entière de congé vaut 24:00 dans le fichier, avec « yes » dans la colonne whole_day. Si le service de paie y lit 24 heures à payer, demandez-lui comment il veut recevoir les journées entières.',
+  'payrollCheck.limits':
+    'L’exemple montre si les codes et les heures arrivent. Il ne montre pas si la paie est correcte.',
   'payroll.mappingTitle': 'Correspondance de paie',
   'payroll.mappingIntro':
     'Saisissez le code que votre prestataire de paie utilise pour chaque type d’heures ; Flie ne connaît les codes d’aucun prestataire. Une version enregistrée ne change jamais : pour modifier un code, enregistrez une nouvelle version à partir d’un lundi ultérieur.',
@@ -9656,8 +9702,43 @@ export const pagesFr: PageMessages = {
   'teamWork.proof.declared': 'Déclaration de travaux : {reference}',
   'teamWork.proof.notRequired': 'Noté comme non requis : {reason}',
   'teamWork.proof.none': 'Aucune preuve notée. Ajoutez la déclaration sur la page du chantier.',
+  'teamWork.statement.title': 'Déclaration pour l’agence d’intérim',
+  'teamWork.statement.hint':
+    'L’agence demande elle-même la dispense pour ses intérimaires. Après le travail, elle a besoin d’une déclaration de votre part, avant d’appliquer la dispense dans sa déclaration fiscale. Elle ne contient que le travail en équipe confirmé ci-dessus. Décochez ce qui ne doit pas y figurer.',
+  'teamWork.statement.warning':
+    'Ne signez que ce que vous pouvez prouver, par exemple qui a travaillé avec qui et à quelle tâche, et conservez cette preuve. Il vous faut aussi une convention écrite avec l’agence sur la dispense. Elle doit fixer qui paie le dommage si vous avez déclaré un travail en équipe sans pouvoir le prouver. Flie ne vérifie pas si cette convention existe.',
+  'teamWork.statement.line': '{date}, {name}, {site} : {hours} heures, {task}',
+  'teamWork.statement.unclear':
+    'Non coché : sans l’intérimaire, cette équipe comptait moins de deux de vos propres personnes. Aucun texte ne dit si cela compte. Demandez à votre service de paie ou à l’agence avant de le cocher.',
+  'teamWork.statement.nothing':
+    'Pas de travail en équipe confirmé pour les intérimaires de cette agence ce mois-ci.',
+  'teamWork.statement.waiting':
+    'Les heures des semaines non approuvées n’y figurent pas : {names}.',
+  'teamWork.statement.noProof':
+    'Aucune déclaration de travaux, ni raison pour laquelle elle n’est pas requise, n’est enregistrée pour : {sites}. L’agence a besoin de cette preuve par chantier.',
+  'teamWork.statement.none': 'aucune déclaration de travaux mentionnée',
+  'teamWork.statement.paper':
+    'Déclaration relative aux travaux immobiliers effectués en équipe sur chantier',
+  'teamWork.statement.between': 'De {company} à {agency}, pour {month}.',
+  'teamWork.statement.declares':
+    '{company} constate que ces intérimaires ont effectivement effectué chez nous, en équipe, les travaux ci-dessous, en tant que travaux immobiliers sur chantier au sens de l’art. 275/5, § 5 du Code des impôts sur les revenus 1992. Les prestations ont été exécutées.',
+  'teamWork.statement.date': 'Date',
+  'teamWork.statement.worker': 'Intérimaire',
+  'teamWork.statement.site': 'Chantier',
+  'teamWork.statement.task': 'Tâche commune',
+  'teamWork.statement.hours': 'Heures',
+  'teamWork.statement.total':
+    '{name} : {team} heures en équipe sur chantier, sur {total} heures enregistrées ce mois-ci chez nous via cette agence.',
+  'teamWork.statement.totalWaiting':
+    'Une partie des heures de ce mois n’est pas encore approuvée et n’est pas comptée.',
+  'teamWork.statement.proof':
+    '{company} confirme être en mesure d’apporter la preuve que, pour ces prestations, les conditions d’application du travail immobilier en équipe sur chantier sont remplies.',
+  'teamWork.statement.made': 'Établie le {date}.',
+  'teamWork.statement.sign': 'Nom et signature pour {company} :',
+  'teamWork.statement.source':
+    'CIR 92, art. 275/5, § 5 ; AR/CIR 92, art. 95 4/2, pour les rémunérations à partir du 1er janvier 2025. L’arrêté n’impose aucune forme et ne mentionne pas de signature ; Flie en ajoute une. La circulaire fiscale de 2021 calcule le tiers des heures par entreprise où l’intérimaire travaille ; le total ne vaut donc ici que pour votre entreprise. Lecture par IA ; aucun juriste ne l’a vérifiée. Flie ne conserve ni n’envoie aucune déclaration.',
   'teamWork.agency':
-    'Pour les intérimaires, c’est l’agence qui demande la dispense. Ils ne figurent pas dans cette liste.',
+    'Pour les intérimaires, c’est l’agence qui demande la dispense. Ils ne figurent pas dans cette liste ; la déclaration dont l’agence a besoin apparaît sur cette page lorsqu’il y a des intérimaires dans le mois.',
   'teamWork.source':
     'CIR 92, art. 275/5, § 5 ; AR/CIR 92, annexe IIIter, V/3 ; cour d’appel d’Anvers, 6 mai 2025, 2023/AR/1570. Non vérifié par un spécialiste. Le salaire horaire minimum de 17,64 € vaut pour 2026 et ne peut pas servir pour 2027 : ce montant est adapté le 1er janvier à l’indice santé de septembre et n’est pas encore publié.',
   'choices.customerPayments.title': 'Paiements des clients',

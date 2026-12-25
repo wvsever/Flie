@@ -186,6 +186,8 @@ export const AUDIT_RECORD_TYPES = [
   'project',
   'worksite',
   'assignment',
+  // The mark that weeks were given to payroll (BC53, ADR 0199), while its first week has approvals.
+  'payroll-week',
   'shift',
   'absence',
   'absence-request',

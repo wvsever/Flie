@@ -15854,6 +15854,71 @@ paths:
         '403': { $ref: '#/components/responses/Problem' }
         '404': { $ref: '#/components/responses/Problem' }
         '422': { $ref: '#/components/responses/Problem' }
+  /payroll/given:
+    get:
+      operationId: readPayrollGiven
+      summary: Which approved weeks an administrator marked as given to payroll (administrators, BC53).
+      description: >-
+        One week of everyone (week), or the weeks of one worker (worker, from and to, both Mondays); at most 2,000
+        rows. The mark stands on the approval in force: a week approved again after a correction starts without one,
+        and givenBefore then says when the earlier approval was marked (ADR 0199).
+      parameters:
+        - { name: week, in: query, required: false, schema: { type: string, format: date } }
+        - { name: worker, in: query, required: false, schema: { type: string, format: uuid } }
+        - { name: from, in: query, required: false, schema: { type: string, format: date } }
+        - { name: to, in: query, required: false, schema: { type: string, format: date } }
+      responses:
+        '200':
+          description: The weeks approved at least once.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PayrollGiven' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: markPayrollGiven
+      summary: Mark approved weeks as given to payroll, or take the mark away (administrators, BC53).
+      description: >-
+        Names each approval as the browser read it, at most 2,000. All are marked or none: 409 week-changed when one
+        is reopened or approved again since. The same body again changes nothing and keeps the first date. Flie sends
+        nothing to a payroll office. Audited once as payroll-week.given or payroll-week.not-given with the weeks and
+        the number of approvals, without names.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [given, approvals]
+              properties:
+                given: { type: boolean }
+                approvals:
+                  type: array
+                  minItems: 1
+                  maxItems: 2000
+                  items:
+                    type: object
+                    required: [workerId, weekStart, approvedAt]
+                    properties:
+                      workerId: { type: string, format: uuid }
+                      weekStart: { type: string, format: date }
+                      approvedAt: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Marked, or the mark taken away.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [given, count]
+                properties:
+                  given: { type: boolean }
+                  count: { type: integer }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
   /compliance-policy:
     get:
       operationId: getCompliancePolicy
@@ -24854,6 +24919,31 @@ components:
           properties:
             confirmedAt: { type: string, format: date-time }
             confirmedByName: { type: string }
+    PayrollGiven:
+      type: object
+      required: [since, weeks]
+      properties:
+        since:
+          type: [string, 'null']
+          format: date
+          description: The earliest week marked for anyone; null while the company does not use the mark.
+        weeks:
+          type: array
+          items:
+            type: object
+            required: [workerId, weekStart, approvedAt, givenAt, givenBefore]
+            properties:
+              workerId: { type: string, format: uuid }
+              weekStart: { type: string, format: date }
+              approvedAt:
+                type: [string, 'null']
+                format: date-time
+                description: The approval in force; null while the week is reopened.
+              givenAt: { type: [string, 'null'], format: date-time }
+              givenBefore:
+                type: [string, 'null']
+                format: date-time
+                description: The last mark on an approval that was reopened since.
     TeamWorkMonth:
       type: object
       required: [month, enabled, timeZone, sessions, people, days, sites, waiting]
@@ -24878,11 +24968,18 @@ components:
           type: array
           items:
             type: object
-            required: [workerId, workerName, employer, startsOn, endsOn]
+            required: [workerId, workerName, employer, agency, startsOn, endsOn]
             properties:
               workerId: { type: string, format: uuid }
               workerName: { type: string }
               employer: { type: [string, 'null'], enum: [own, agency, other, null] }
+              agency:
+                type: [object, 'null']
+                description: The temporary agency, for the statement it needs for its own claim; null for others.
+                required: [id, name]
+                properties:
+                  id: { type: string, format: uuid }
+                  name: { type: string }
               startsOn: { type: string, format: date }
               endsOn: { type: [string, 'null'], format: date }
         days: { type: array, items: { $ref: '#/components/schemas/TeamWorkDay' } }

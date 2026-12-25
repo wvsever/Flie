@@ -181,7 +181,8 @@ const SECTIONS: readonly Section[] = [
     name: 'timesheetApprovals',
     by: 'worker',
     sql: `SELECT a.id, a.week_start AS weekStart, a.sequence, a.revision, a.snapshot, ua.display_name AS approvedBy,
-            a.approved_at AS approvedAt, ur.display_name AS reopenedBy, a.reopened_at AS reopenedAt, a.reopen_reason AS reopenReason
+            a.approved_at AS approvedAt, ur.display_name AS reopenedBy, a.reopened_at AS reopenedAt, a.reopen_reason AS reopenReason,
+            a.payroll_given_at AS givenToPayrollAt
           FROM timesheet_approvals a LEFT JOIN users ua ON ua.id = a.approved_by LEFT JOIN users ur ON ur.id = a.reopened_by
           WHERE a.worker_id = ?1 ORDER BY a.week_start, a.sequence`,
   },

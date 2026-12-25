@@ -81,6 +81,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
   'wage-category': 'SELECT 1 FROM wage_categories r WHERE r.id = a.resource_id',
+  'payroll-week': 'SELECT 1 FROM timesheet_approvals r WHERE r.week_start = a.resource_id',
   'team-work-day': 'SELECT 1 FROM team_work_days r WHERE r.id = a.resource_id',
   'travel-day': 'SELECT 1 FROM travel_days r WHERE r.id = a.resource_id',
   'supplement-hours': 'SELECT 1 FROM supplement_hours r WHERE r.id = a.resource_id',
