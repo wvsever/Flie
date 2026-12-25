@@ -1,0 +1,856 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-302e1230db706dd5b64fbfa5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-im365a"
+  },
+  "baseCommit": "726c20695c3f1d61bc45541da464e5dbe41ed2e1",
+  "startedAt": "2026-12-25T02:02:17Z",
+  "completedAt": "2026-12-25T02:02:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    },
+    {
+      "sourceId": "arei-amendment-royal-decree-2026-07-20-gazette",
+      "sourceSha256": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "sourceSha256": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa"
+    },
+    {
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9"
+    },
+    {
+      "sourceId": "flemish-air-quality-decree-2026-10-01",
+      "sourceSha256": "858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f"
+    },
+    {
+      "sourceId": "flemish-energy-premiums-amendment-ministerial-decree-2022-06-29",
+      "sourceSha256": "1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5"
+    },
+    {
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-air-quality-amendment-decree-2026-10-01",
+      "sourceSha256": "2e85b545ac33a24b4d6c681ba9a01021047b8abdcf256e86823bb11d1c76594c"
+    }
+  ],
+  "assigned": [
+    "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c",
+    "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+    "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+    "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+    "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+    "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+    "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06e60156-3f1a-4bd5-ad5b-ccb2483a0d1c",
+      "inputSha256": "84ae0d0b738a0850c458cc9da9d2373c1013021a97b999f452555d66cac7c8e5",
+      "outputSha256": "1aaac58d86122010ce2559913238944861399c0984dd1dc4323b54f4a4b6fb80",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Articles 3–7 separately delegate grant/refusal, financial commitment/liquidation, inadmissibility/merits refusal, confirmation of infringements and control/restitution conditions, and execution of restitution, each including related correspondence. Articles 4–7 expressly have no amount limitation; Article 11 permits written subdelegation under the 1999 decree with immediate communication to named ministers and Court of Audit; Article 8 replacement and Article 9 signature formulas are distinct. The combined rule loses these distinctions and Article 6 control modalities. Article 14 gives 4 April 2019 but publication occurred later; authentic temporal legal effect not independently established.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "Split delegated decisions and financial/control powers, include corresponding no-amount-limit clauses, substitution/signature and written subdelegation conditions, preserve ministerial evocation; verify authority and temporal basis.",
+          "resolution": "RESOLVED",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into grant or refusal (arts. 3 and 5), commitment and payment (art. 4), infringements, control and repayment conditions (art. 6) and recovery (art. 7). Arts. 8 to 12 are conditions or an exception in each. The later publication of 17 May 2021 is in the note on the start date.",
+          "resolutionEvidence": [
+            "p-6c8fe7553485afb497c37a37",
+            "p-2ab4bbef3a0bc34d9536efa4",
+            "p-38e1f34dccaab145f18c3283",
+            "p-3ae87e5cc3a63808568a17ee",
+            "p-61e0b2fe9401e92b4d4c3984",
+            "p-1df1cf17a6d90d8a1cdb4b28",
+            "p-0751ae05edb8f84ad187c0db",
+            "p-1b75a4eea255ee87f4f2f51e",
+            "p-fe2aa46caee05496187bbdf7",
+            "p-c6ee3ae67817e82cdcc296f0",
+            "p-757c592bf15353b75c1f9f09",
+            "p-1d1b5280e369e0b2e0b13704",
+            "p-1bf95df9c7645498b0f1d041"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-06aee4b10f5bce32eee578cc7a765b32625c304f22e481ea733fb491fdaaa329",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-327055e4715097b06a57986e-INITIAL_REVIEW-gpt62-lr7c-20261220-1723.json",
+          "originResultSha256": "cc6335a089176ede46c1e93b7734b173076d1e3911fd6b91ae43b239e8818630",
+          "originFindingId": "f1",
+          "originFindingSha256": "2364d65e5139eee33f280885d42af1271a12645893b35fd7cc15968e5c6eee54",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25428e904880ffac285b217c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-757c592bf15353b75c1f9f09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "14 February 2019 Brussels Government decree on the flat-rate compensation for businesses affected by public road works",
+        "Authentic 2025 delegation and 25 March 2025 subdelegation, their repeal/commencement and relationship to 2019; operative 14 February 2019 compensation decree and bilingual 2019 text.",
+        "Authentic bilingual Gazette and publication/effect chain including 2018 ordinance Articles 84–86, February 2019 compensation decree, 1999 delegation decree and later amendments.",
+        "Brussels ordinance articles 84–86, decree of 14 February 2019, later amendments and current authentic consolidation",
+        "Corpus-wide canonical comparison.",
+        "Corpus-wide semantic duplicate review",
+        "Exhaustive semantic overlap comparison not completed",
+        "Later amendments or replacement of the ministerial decree of 4 April 2019"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: chatgpt-20261220-1731-8c4f f1: OPEN. The decree of 18 June 2025 is still not archived. Each new record says that current force is UNKNOWN and gives the end date the status UNKNOWN. chatgpt-20261220-1731-8c4f f2: RESOLVED. Each new record states the written sub-delegation of art. 11 and the authorities that must be told, the signature formula of art. 9, and the absence of an amount limit where arts. 4 to 7 say so. claude-20261224-rv832b f1: RESOLVED. lk-10c88563-4a14-41fc-a328-04c11ca6f543 states the power to set the control arrangements and the conditions for repayment (art. 6). claude-20261224-rv832b f2: RESOLVED. The outdated note is gone. The new records use the archived arts. 84 and 86 of the ordinance, and name only the decree of 14 February 2019 as missing. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-683f8345-7219-4faf-9907-2b8b9d22f592",
+        "lk-657fc575-791b-4d14-9267-03a23e128dfa",
+        "lk-10c88563-4a14-41fc-a328-04c11ca6f543",
+        "lk-a3b802ef-1f73-4246-a2e8-dea784f72702"
+      ]
+    },
+    {
+      "propositionId": "lk-12e9d80a-49c7-4539-a84b-0984bdae25ad",
+      "inputSha256": "79c054d81983c8020d8a81d41d8d80571381b23ffd4c681f7d49de9dbd74336d",
+      "outputSha256": "f1d3236a9d064bfdaf61a1c8dbd1bff1687459f16ea5427873450e9b152e9fb8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "The record joins four rules: the entry into force (art. 50); the old rules for premiums requested from the network operators before 1 July 2022 (art. 46, first paragraph); no second premium for investments that already got one (art. 46, second paragraph); the old rules for renovation allowances requested before that date (art. 47). They concern different premiums, conditions and effects.",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Split into entry into force, the two transition rules and the rule against a second premium.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into four records: art. 50, art. 46 first paragraph, art. 47 and art. 46 second paragraph.",
+          "resolutionEvidence": [
+            "p-e8e046a2d64c8cee7989f67d",
+            "p-cdda53bcce9fe3086e8230d2",
+            "p-953f616ce88b177c22846374",
+            "p-1697e59ffd9b2af88223e8f9",
+            "p-e0426e206c5b8e46200ec9d7"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-80f3e037e18e78d51b030b66d48f04e678c133be4cc673cc4df199c814d3975a",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+          "originResultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+          "originFindingId": "f1",
+          "originFindingSha256": "da1883589584137d7258fda4006b36e791df60e551c7fd2b44e94f23455bab95",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-250dde50cbb83633d5dc0fbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1697e59ffd9b2af88223e8f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0426e206c5b8e46200ec9d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdda53bcce9fe3086e8230d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953f616ce88b177c22846374",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Energy minister decision commencing arts. 11 and 21; preserved Energy Decision transition rules and subsequent consolidation"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Source gaps closed by reading: \"Full relevant proposition comparison\": Compared with the related records: no other record cites arts. 46 or 47; lk-b1d68f6f cites art. 50 only for the start of its own rule. None states the same rule. This is a comparison of records, not a legal source. Other review remarks: gpt-lr7-energy-13-20261217 f1: RESOLVED. Split into entry into force, two transition rules and the rule against a second premium. The start of arts. 11 and 21 is now shown by arts. 1 and 7 of the ministerial decree of 29 June 2022. Arts. 12.3.7 and 12.3.27 are named; which text of art. 12.3.7 is meant is stated as UNKNOWN. claude-20261224-rv365b f2: RESOLVED. lk-e6ebc07a-ea42-4097-a8cb-4217393b1ea0 gives 1 July 2022 for arts. 11 and 21 and quotes arts. 1 and 7 of the ministerial decree of 29 June 2022. claude-20261224-rv365b f3: RESOLVED. lk-5572140c-b222-44ef-94a8-91695ede766a quotes the whole sentence and names the renovation allowance. lk-cf9eb3f8-e3fa-4f09-b692-e27f442c74d0 names arts. 12.3.7 and 12.3.27 of the Energiebesluit. claude-20261224-rv365b f4: RESOLVED. The new records quote the readable text \"vóór 1 juli 2022\". The limitation on lost symbols is gone. claude-20261224-rv365b f5: RESOLVED. The archived later versions were read. The records warn that the premium rules changed again from 1 July 2025 and 1 January 2026, and name the later rules on using an invoice twice (Energiebesluit art. 6.4.1/6, § 7; Besluit Vlaamse Codex Wonen art. 5.194). The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-e6ebc07a-ea42-4097-a8cb-4217393b1ea0",
+        "lk-cf9eb3f8-e3fa-4f09-b692-e27f442c74d0",
+        "lk-33fbaa35-bc2b-482c-9164-0c8da5cb8375",
+        "lk-5572140c-b222-44ef-94a8-91695ede766a"
+      ]
+    },
+    {
+      "propositionId": "lk-40607c35-6cd6-4774-9450-860dff434c8e",
+      "inputSha256": "de231ec776f3e74df4a283fd1711929a830ab9ec675a8d39a8f7b6d5d50337b0",
+      "outputSha256": "7ea03d2f6f4a1fbe1b3283f5aac9f4593bd4eed6a9472a2af62f34c1d9b6ae63",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "explanation": "The record gives 1 January 2030 as the attainment date for the table 1 values without the derogation that applies to PM10 and PM2.5. Article 2.5.2.3.2, sixth paragraph, lets that date be postponed under article 2.5.2.4.1/1: for a specific zone the Flemish Minister may postpone it to 1 January 2040 (site-specific dispersion, orography, unfavourable climate, transboundary contributions, or replacement of a considerable part of household heating) or to 1 January 2035 (projections), with one further postponement of at most two years after the second kind, all subject to an air quality roadmap drawn up by 31 December 2028 and the other conditions of paragraphs 2 and 3. Both articles are in the cited decree (arts. 14 and 21; passages p-f02fc436399ae77cc42e4a90, p-2348d2295bdd2d5fe87eaf70, p-f336c767941fd9c75cf0cfea, p-c7e1742c350b913bf23817ed). The general note that empty arrays prove nothing does not disclose this.",
+          "id": "f1",
+          "path": "/exceptions",
+          "proposedCorrection": "Add the postponement as an exception to the 1 January 2030 date, with exact quotations from articles 2.5.2.3.2 and 2.5.2.4.1/1, and say that it concerns table 1 only.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "lk-4ef48495-6fdf-40d6-ab30-c0a06ad01ab5 states the postponement with quotations of art. 2.5.2.3.2, sixth paragraph, and art. 2.5.2.4.1/1, §§ 1 to 3. lk-738d1016-0a2a-4291-b746-90fd9f2dd2f5 says that it does not cover table 2.",
+          "resolutionEvidence": [
+            "p-f02fc436399ae77cc42e4a90",
+            "p-abe61b33f1ef1f0216e24513",
+            "p-a5ae1b8e5433ad8f0388f712",
+            "p-b6421ecf9b4749c9fd9549ba",
+            "p-8e4e9c2364a21f1ef45e9a50",
+            "p-d94155f88de956bb924113cc",
+            "p-7ee85cd1a6cdf5056db532c5",
+            "p-51de493f733ea03a4772a511",
+            "p-2348d2295bdd2d5fe87eaf70",
+            "p-f336c767941fd9c75cf0cfea",
+            "p-c7e1742c350b913bf23817ed",
+            "p-cc3dc3d73a9979fa634a0a95",
+            "p-fd32e1b8adcf9b0c9c06a273",
+            "p-045547985e3d7e305a6b281d",
+            "p-3b8c9b1ab66197682e0e280e",
+            "p-174b689b379f7c67c2f1555e",
+            "p-851fce94a7bf3246faa99108",
+            "p-34ff4f1999c948f908f13343",
+            "p-bc4cc69ded4a1e3280a5ed36"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-482a5b9f8c8fa88bbf1b0169ccb03bf3c30f90f9789f3a850f970db396de753e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+          "originResultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+          "originFindingId": "f1",
+          "originFindingSha256": "87a2df84b26e4865cec7343486a20ac837cc88860c3bea2bfb7e7e1eebfc8e7d",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6421ecf9b4749c9fd9549ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e4e9c2364a21f1ef45e9a50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851fce94a7bf3246faa99108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ff4f1999c948f908f13343",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045547985e3d7e305a6b281d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02fc436399ae77cc42e4a90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abe61b33f1ef1f0216e24513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5ae1b8e5433ad8f0388f712",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d94155f88de956bb924113cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee85cd1a6cdf5056db532c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51de493f733ea03a4772a511",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2348d2295bdd2d5fe87eaf70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f336c767941fd9c75cf0cfea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e1742c350b913bf23817ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc3dc3d73a9979fa634a0a95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd32e1b8adcf9b0c9c06a273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b8c9b1ab66197682e0e280e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-174b689b379f7c67c2f1555e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc4cc69ded4a1e3280a5ed36",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Actual actor, site and activity facts.",
+        "Authentic Gazette page of 1 December 2026 (NUMAC 2026008291): only the Codex text was read; a correction or erratum was not checked.",
+        "Authentic annex table layout and current attainment derogations not verified.",
+        "Current provision-level amendment and commencement verification.",
+        "Independent semantic duplicate inventory",
+        "Official annex table layout, DABM binding effect, current VLAREM II and occupational limits.",
+        "Remaining material context excerpts, complete amendment chain and actual current application have not been independently reviewed.",
+        "Whether any zone has a postponement decision: not found in the material read, UNKNOWN."
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Source gaps closed by reading: \"Related proposition comparison.\": Compared with the related records: lk-2093728b (alert thresholds and short-term action plans), lk-2865ad83 (which annexes hold the air standards), lk-95df0a2e (dust deposition), lk-b6d9ee0b (asbestos fibres) and lk-ac5fdc0b (definition of air). None states the same rule. This is a comparison of records, not a legal source. Other review remarks: chatgpt-20261217-agent14-env f1: OPEN. The values are now also quoted from the Justel copy of the decree, which gives the same rows in clear order (25 and 45 µg/m³, at most 18 times). The postponement rules of art. 2.5.2.4.1/1 are stated, and both records say that these are not contractor limits. Still open: the page of the Belgian Official Gazette is not archived. gpt62-20261217-agent14-env f2: OPEN. Split by date into lk-4ef48495-6fdf-40d6-ab30-c0a06ad01ab5 (table 1) and lk-738d1016-0a2a-4291-b746-90fd9f2dd2f5 (table 2). Both say that these are zone standards, not site emission or worker limits. PM10 and PM2.5 stay together because they stand in one table with one date and one kind of norm. The Justel copy confirms the order of the rows. Still open: the page of the Belgian Official Gazette is not archived. claude-20261224-rv832b f1: RESOLVED. lk-4ef48495-6fdf-40d6-ab30-c0a06ad01ab5 states the postponement for a specific zone as an exception: to 1 January 2040 or 1 January 2035, one last extension of at most two years after the second kind, and the conditions of § 2 and § 3 (art. 2.5.2.4.1/1). claude-20261224-rv832b f2: RESOLVED. Both records state arts. 2.5.2.3.5 (natural sources) and 2.5.2.3.6 (sand and salt on roads in winter, PM10 only), with quotations. claude-20261224-rv832b f3: RESOLVED. Split into lk-4ef48495-6fdf-40d6-ab30-c0a06ad01ab5 (table 1) and lk-738d1016-0a2a-4291-b746-90fd9f2dd2f5 (table 2). The two pollutants stay together per table: one date and one kind of norm. claude-20261224-rv365c f2: RESOLVED. Both records now state and quote art. 2.5.2.3.2 (whole zones), art. 2.5.2.3.1, § 1 (levels already below stay below), and arts. 2.5.2.3.5 and 2.5.2.3.6. claude-20261224-rv365c f3: RESOLVED. Both records give 11 December 2026 as the start (arts. 28 and 42). The note on future versions and the status wording are gone. The note that the Gazette page and later corrections were not checked stays. claude-20261224-rv365c f4: RESOLVED. Split after all, because only table 1 can be postponed: lk-4ef48495-6fdf-40d6-ab30-c0a06ad01ab5 and lk-738d1016-0a2a-4291-b746-90fd9f2dd2f5. Each record explains why the two pollutants stay together. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-4ef48495-6fdf-40d6-ab30-c0a06ad01ab5",
+        "lk-738d1016-0a2a-4291-b746-90fd9f2dd2f5"
+      ]
+    },
+    {
+      "propositionId": "lk-49b2896c-7f49-4c48-bef4-d61bb7fe8ea1",
+      "inputSha256": "297fa90b8ea1732dd6522b0bf6beaf07d1a32bfe390c9cfcca3b4ecbbf11ee69",
+      "outputSha256": "a3e2c39112cd7753741fc448cd8d9d78d7f89da6551abdf3b9aee1092ee41645",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "explanation": "The record says article 25 'revises specified calculations'. Compared with Book 3 as archived, the calculation clauses keep the same values, such as the one-fifth rule for bolts in single shear; only the Dutch wording and the table number change.",
+          "id": "f1",
+          "path": "/action/text",
+          "proposedCorrection": "Replace 'revises specified calculations and wording' by 'replaces the Dutch wording of the calculation clauses without changing their values'.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISREAD_TEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "lk-5a867730-84f6-43e3-a71b-56fa6905115d says that the Dutch wording changes and the values stay the same, with the old and new text quoted for the values it names (art. 25, 13°, 16° and 17°).",
+          "resolutionEvidence": [
+            "p-871f20b189d407abda5374df",
+            "p-9e962b10a4ccd34d25c23d69",
+            "p-f3582fc9841b941f41f82390",
+            "p-023941382c71827971e97f83",
+            "p-e93ce65b2ae657aaaaac973b",
+            "p-22a5f98a03a3ce1da345486c",
+            "p-d98e891945eb14fc361af3fe",
+            "p-f1bda12a9359f6a1d3da64a0",
+            "p-1a4fe1b060e63b59645a28b7"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "explanation": "Article 25 also repeals point d.7.2, under which the Minister set the calculation method for lattice supports of high-voltage lines of the second category. This is the substantive half of the same change as the removed exception, but the record names it only in a limitation.",
+          "id": "f2",
+          "path": "/action/text",
+          "proposedCorrection": "Add the repeal of d.7.2 and its content to the action, with evidence.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "lk-6e6f697a-a84c-4a5f-b608-ac1331eb2997 states the removed exception and the repeal of d.7.2 with its content (art. 25, 2° and 18°; Book 3, d.7.2).",
+          "resolutionEvidence": [
+            "p-871f20b189d407abda5374df",
+            "p-9e962b10a4ccd34d25c23d69",
+            "p-f3582fc9841b941f41f82390",
+            "p-023941382c71827971e97f83",
+            "p-e93ce65b2ae657aaaaac973b",
+            "p-22a5f98a03a3ce1da345486c",
+            "p-d98e891945eb14fc361af3fe",
+            "p-f1bda12a9359f6a1d3da64a0",
+            "p-1a4fe1b060e63b59645a28b7"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-d26d7a6cb97363d2cf46c352ed530630e7baf35a1b3ed3b9fb52fab4fdd5437c",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+          "originResultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+          "originFindingId": "f1",
+          "originFindingSha256": "ec2e65bd485ea09277c41ca21003a64f849383cd69faeaefcd93745f7cb18096",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-f3111ae0fa63985c0962588db26e2d780312b2472a826ada9d12afcb4657382e",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+          "originResultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+          "originFindingId": "f2",
+          "originFindingSha256": "25f50194710506d1fbda36d05d9bfb116c01147e3a33282e115d8ea2da973bd7",
+          "improvementFindingId": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-871f20b189d407abda5374df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e962b10a4ccd34d25c23d69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3582fc9841b941f41f82390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e93ce65b2ae657aaaaac973b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1bda12a9359f6a1d3da64a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a4fe1b060e63b59645a28b7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+        "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: claude-20261224-rv832b f3: RESOLVED. The scope of art. 17 is now a separate condition that cites art. 17. The action cites only art. 25 and the old text. claude-20261224-rv832b f4: RESOLVED. Split into the change of substance, the wording changes, and the removed title with the new table number. claude-20261224-rv832b f5: RESOLVED. All three records give 1 October 2026 as the start (art. 36, with the Gazette of 10 August 2026). The note that this must be verified is gone. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-6e6f697a-a84c-4a5f-b608-ac1331eb2997",
+        "lk-5a867730-84f6-43e3-a71b-56fa6905115d",
+        "lk-403c9fcd-f68c-4af1-9ca3-02558fa4e928"
+      ]
+    },
+    {
+      "propositionId": "lk-6733a4fd-805b-458e-82de-a9de4349f4d0",
+      "inputSha256": "b778ed79991a4b647816b98d834cb7309206ca97a18971fd889554100915b83b",
+      "outputSha256": "1394c31eeabe33b866db76013103f56236a90eb498b632e3447ddb0a3d1ac55a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "explanation": "The record says \"a minimum of 1.25\" without saying of what, and leaves the pronoun \"hij\" unresolved. The archived Book 3 text of d.10 (before the amendment) defines it in the preceding paragraph, which article 28 does not change: the stability coefficient against overturning is the ratio between the sum of the counteracting moments and the overturning moment. The counteracting moments come from the weight of the whole and the reactions of the ground. A bare number is not a usable threshold.",
+          "id": "f1",
+          "path": "/quantities/0/text",
+          "proposedCorrection": "State that the stability coefficient against overturning must be at least 1.25, give its definition with a quotation from passage p-5cdbb51bf76a0e6569c83a70, and name the wind load force meant.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The record says what must be at least 1.25, quotes the definition (Book 3, d.10) and names the wind load: normal maximum force or reduced force.",
+          "resolutionEvidence": [
+            "p-b6db403200fb7de955e2c989",
+            "p-023941382c71827971e97f83",
+            "p-5cdbb51bf76a0e6569c83a70",
+            "p-e93ce65b2ae657aaaaac973b",
+            "p-22a5f98a03a3ce1da345486c",
+            "p-d98e891945eb14fc361af3fe",
+            "p-c75010924bcb5af24624f945",
+            "p-5cfe9a0ecc7596d79f15260d"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "explanation": "The record speaks of overhead line supports in general. Article 17, which the record quotes as e2 but does not use, limits points d.1 to d.10 to supports of low-voltage overhead lines and high-voltage overhead lines of the 1st category. New supports, and changes to existing supports, of 2nd category high-voltage lines follow the rules of good workmanship; existing 2nd category supports may follow those of the time of their installation.",
+          "id": "f2",
+          "path": "/actor/text",
+          "proposedCorrection": "State the scope and the exclusion of 2nd category high-voltage lines, with e2 and the two following paragraphs of article 17 as evidence.",
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "severity": "MAJOR",
+          "resolutionNote": "The three paragraphs of art. 17 are quoted. The quantity is limited to low voltage and high voltage of the first category.",
+          "resolutionEvidence": [
+            "p-b6db403200fb7de955e2c989",
+            "p-023941382c71827971e97f83",
+            "p-5cdbb51bf76a0e6569c83a70",
+            "p-e93ce65b2ae657aaaaac973b",
+            "p-22a5f98a03a3ce1da345486c",
+            "p-d98e891945eb14fc361af3fe",
+            "p-c75010924bcb5af24624f945",
+            "p-5cfe9a0ecc7596d79f15260d"
+          ]
+        },
+        {
+          "code": "TIME",
+          "explanation": "The record gives no date and leaves commencement open, although the archive settles it. Article 36: the decree enters into force on the first day of the second month after the month of publication. The archived Gazette pages are dated 10 August 2026, so that day is 1 October 2026. The Justel header \"Inwerkingtreding : 10 augustus 2026\" is publisher metadata and cannot displace article 36. Without the date a reader cannot tell which text applies.",
+          "id": "f3",
+          "path": "/timing",
+          "proposedCorrection": "Add the timing: in force from 1 October 2026, with quotations of article 36 and the publication date, and note that the Justel header differs. Drop the open remark in the limitations.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "severity": "MAJOR",
+          "resolutionNote": "The start date of 1 October 2026 is in the timing and the validity, with quotations of art. 36 and the Gazette date. The different Justel date is explained and the open remark is gone.",
+          "resolutionEvidence": [
+            "p-b6db403200fb7de955e2c989",
+            "p-023941382c71827971e97f83",
+            "p-5cdbb51bf76a0e6569c83a70",
+            "p-e93ce65b2ae657aaaaac973b",
+            "p-22a5f98a03a3ce1da345486c",
+            "p-d98e891945eb14fc361af3fe",
+            "p-c75010924bcb5af24624f945",
+            "p-5cfe9a0ecc7596d79f15260d"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-da9f3fdee6f70e9211ab566c711d6dd1ce498d114531c5d5cb528972f6e12e5b",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+          "originResultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+          "originFindingId": "f2",
+          "originFindingSha256": "87c4a375bafec731a09e7711844b7badf45a0b124a8c23244bf4bac497da91b7",
+          "improvementFindingId": "f1"
+        },
+        {
+          "observationId": "lf-dab30ac497b956e42ca652196dcc13f059773549ace56298ea2e69e9e319f7eb",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+          "originResultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+          "originFindingId": "f3",
+          "originFindingSha256": "af6e7d02f62a5791c714764c4a2c7d8bff25d254667fd5d99a457acbf5506f6e",
+          "improvementFindingId": "f2"
+        },
+        {
+          "observationId": "lf-ef629df4d9aae49f88270fbe85a89faf72fd2277bfe4e6faa143077a70dbc678",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-ff7c1c2398598e2f720da849-INITIAL_REVIEW-claude-20261224-rv365c.json",
+          "originResultSha256": "e23b7f82691f118c9e2f0773f0d10fa3e743b9440bb3adafec3250b765f24ec2",
+          "originFindingId": "f1",
+          "originFindingSha256": "1aebf503da058dcb0647788a1ba9b50b450f13c9ab2140f3fe98fbe929243354",
+          "improvementFindingId": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6db403200fb7de955e2c989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cdbb51bf76a0e6569c83a70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e93ce65b2ae657aaaaac973b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c75010924bcb5af24624f945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cfe9a0ecc7596d79f15260d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+        "Official consolidated Book 3 after 1 October 2026: not archived; any erratum to the decree: not found, UNKNOWN.",
+        "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: gpt62-lr7-agent19-20261217 f2: RESOLVED. Book 3 (version 05) is archived. The record names the stability coefficient against overturning and quotes its definition and the counteracting moments from point d.10; art. 28 does not change those paragraphs. claude-20261223-rev832 f2: RESOLVED. The title, action and quantity say that the stability coefficient must be at least 1.25. The greatest overturning moment is a condition, not the quantity. claude-20261224-rv832b f1: RESOLVED. The coefficient is named and defined as the sum of the counteracting moments divided by the overturning moment, with a quotation from Book 3, d.10. claude-20261224-rv832b f2: RESOLVED. The title, action and quantity say that 1.25 stays and that the minimum of 1.00 for exceptional maximum force is dropped, with the old paragraph quoted. claude-20261224-rv832b f3: RESOLVED. The scope of art. 17 is a condition: low voltage and high voltage of the first category. Second-category lines follow good workmanship, with separate wording for existing supports. claude-20261224-rv832b f4: RESOLVED. The record gives 1 October 2026 as the start (art. 36, with the Gazette of 10 August 2026). The old note is gone, and the different date on the Justel page is explained. claude-20261224-rv365c f4: RESOLVED. The record says that 1.25 is unchanged and 1.00 is dropped, and mentions the changed Dutch wording of the first paragraph (art. 28, 1°). claude-20261224-rv365c f5: RESOLVED. The actor field now describes the amending decree and its technical rule, and says that the article names no person. The unread list keeps the earlier wording of the gaps that remain."
+    },
+    {
+      "propositionId": "lk-90619c70-a9c9-454c-afb2-0fc26dcd3739",
+      "inputSha256": "facfe4f89fefc4ec81924873d946078d3646c9721563e59b97e73b91e7cb8f05",
+      "outputSha256": "decd49cad19d811e1dcb7661184a34941bdc9d7564ce4a577455bec5874cfccc",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "explanation": "The value 1.45 is given for the listed conductors without the scope set by article 17: the rules in points d.1 to d.10 apply to low voltage and high voltage of the first category, while the second category follows good workmanship. Neither the text nor a limitation mentions this, so the value looks general.",
+          "id": "f1",
+          "path": "/quantities/0",
+          "proposedCorrection": "Add the scope of article 17 to the action and the quantity, with evidence from that article.",
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "severity": "MAJOR",
+          "resolutionNote": "The scope of art. 17 (low voltage and high voltage of the first category) is in the action, a condition and the quantity, with its evidence.",
+          "resolutionEvidence": [
+            "p-1733c44866731c63e4306ee3",
+            "p-023941382c71827971e97f83",
+            "p-e93ce65b2ae657aaaaac973b",
+            "p-22a5f98a03a3ce1da345486c",
+            "p-d98e891945eb14fc361af3fe",
+            "p-ad0eb3901db285a83294aee8",
+            "p-6fb4b40ba18b0e7e8222144c",
+            "p-5cfe9a0ecc7596d79f15260d",
+            "p-6f4c67393bf7676b404aa15d"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-e3b52fc22eee735f4632b11636081abe84fb5ba94717e53017dc8f29466e4c9f",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+          "originResultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+          "originFindingId": "f1",
+          "originFindingSha256": "5a6544a3c0e43f926c35082bf37c392dc89668e968c37a1d3cd8f9e13de2f64a",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1733c44866731c63e4306ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-023941382c71827971e97f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e93ce65b2ae657aaaaac973b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a5f98a03a3ce1da345486c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98e891945eb14fc361af3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad0eb3901db285a83294aee8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fb4b40ba18b0e7e8222144c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cfe9a0ecc7596d79f15260d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f4c67393bf7676b404aa15d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic consolidated AREI Book 3 chapter 7.1, with referenced tables and definitions",
+        "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Other review remarks: claude-20261224-rv832b f2: RESOLVED. The actor field now describes the amending decree and its technical rule, and says that the article names no person. claude-20261224-rv832b f3: RESOLVED. The text says that 1.45 already applied and that the separate rule for Z-shaped closed cables ends, and it names points 1° and 4° of art. 23. Added from the source: the lower values of old table 7.6 were only for exceptional maximum wind, and art. 20 now requires only normal maximum and reduced wind. claude-20261224-rv832b f4: RESOLVED. The record gives 1 October 2026 as the start (art. 36, with the Gazette of 10 August 2026). The old note is gone. The unread list keeps the earlier wording of the gaps that remain."
+    },
+    {
+      "propositionId": "lk-a182b388-ef01-4da4-a88a-b2e55afbbdb6",
+      "inputSha256": "620f2dde1f56ccf0c8c5b1199e8e37bec638308649de29539df539c0203b92d4",
+      "outputSha256": "f9f7444a47e6212048120f8d480683d91d0e92ab8d4b2751f343df685972321d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "explanation": "Art. 4 has separate duties and rights with their own actor and trigger: acknowledgement (§ 1); overview or refusal (§ 2); appeal by the applicant and the decision on it (§ 3); payment (§ 4, first paragraph); keeping payment proofs (§ 4, second paragraph). § 2 and § 4 were amended separately from the rest in 2025. The record joins all of them under two actors.",
+          "id": "f1",
+          "path": "/action",
+          "proposedCorrection": "Split into acknowledgement, decision term, appeal and its decision, payment term, and keeping of payment proofs.",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "severity": "MAJOR",
+          "resolutionNote": "Split into acknowledgement, overview or refusal, appeal, appeal against silence, decision on appeal, payment, and proofs of payment. The appeal is split further because the actor and the starting point differ.",
+          "resolutionEvidence": [
+            "p-9d167620e95f83a986da6e62",
+            "p-6f4848c2cc4d55170fd4bb4f",
+            "p-e8e046a2d64c8cee7989f67d",
+            "p-0022a405b68319ea46e11655",
+            "p-37b28655a808fcbd443e7d0f"
+          ]
+        }
+      ],
+      "findingMappings": [
+        {
+          "observationId": "lf-80351e5741274e2acfab0669dfb04ecf623f629d6c1eec791a9050e080586a2d",
+          "originResultReference": "docs/legal-knowledge/review/results/lp-7e5c80c9fbc317b8709d9ec6-INITIAL_REVIEW-claude-20261224-rv365b.json",
+          "originResultSha256": "67440c60c969f0c952b6fb260201a781814dba490d6af55e31ba7c6cb164c5e1",
+          "originFindingId": "f1",
+          "originFindingSha256": "1c4a55331e7b13ed62f4db6c598c5de8903259ddca80cbe779fff45d4aec7dac",
+          "improvementFindingId": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d167620e95f83a986da6e62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f4848c2cc4d55170fd4bb4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0022a405b68319ea46e11655",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b28655a808fcbd443e7d0f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Art. 1 applicable premium categories, amendment of 23 May 2025 and later consolidated text/transition chain",
+        "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules",
+        "Flemish Government decree of 23 May 2025 (dossier 2025-05-23/10), arts. 34 to 36 and transition rules: not archived; it set the six- and ten-month terms and may limit them to certain applications"
+      ],
+      "notes": "Each finding was checked against the archived text before the change. Source gaps closed by reading: \"Full relevant proposition comparison\": Compared with the related records: no other record cites art. 4; lk-42f2777e holds art. 3 (the application). None states the same rule. This is a comparison of records, not a legal source. Other review remarks: gpt-lr7-energy-13-20261217 f1: RESOLVED. Split into seven records with their own actor and trigger. lk-f63f2b2d-84d3-44ed-933e-ef8fca417844 states the duty to show the proofs immediately at simple request (art. 4, § 4). claude-20261224-rv365b f2: RESOLVED. Both starting points are stated: receipt of the application (§ 1) and receipt of the overview or refusal (§ 3). claude-20261224-rv365b f3: RESOLVED. lk-0278c67e-50ae-4705-bddc-3bce656a4326 quotes the appeal against a refusal. lk-0d81391b-96f8-4ad0-a5ab-cbafe2471fdb quotes the three-month term for all three kinds of appeal, including silence (art. 4, § 3). claude-20261224-rv365b f4: OPEN. The records with the six- and ten-month terms start on 1 July 2025 on the basis of the publisher note, and say that it is UNKNOWN whether the terms cover older applications. The decree of 23 May 2025 is still not archived. The unread list keeps the earlier wording of the gaps that remain.",
+      "successorIds": [
+        "lk-50ded502-5b39-452b-b084-31268d12d1c6",
+        "lk-8dabebc2-248f-4677-99ea-5bae7f1b2b69",
+        "lk-0278c67e-50ae-4705-bddc-3bce656a4326",
+        "lk-815ee910-ae5e-40dc-aa7d-4e9971d87268",
+        "lk-0d81391b-96f8-4ad0-a5ab-cbafe2471fdb",
+        "lk-2e1297a7-414a-498e-b80d-5e9cf9056100",
+        "lk-f63f2b2d-84d3-44ed-933e-ef8fca417844"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Factory validate.proposition (schema, evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "fr-85d90616-da06-4642-a6ad-bb920aa5c4c4, fr-ee600300-d4b1-4577-a75a-0951a0c03b77, fr-b02148a8-c518-4717-b270-c22f200fc6ba, fr-99718b06-8f93-482a-a494-a4704678c400; all 27 records valid"
+    },
+    {
+      "command": "Factory validate.proposition (graph)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "fr-85d90616-da06-4642-a6ad-bb920aa5c4c4, fr-ee600300-d4b1-4577-a75a-0951a0c03b77, fr-b02148a8-c518-4717-b270-c22f200fc6ba, fr-99718b06-8f93-482a-a494-a4704678c400; all 27 records valid"
+    },
+    {
+      "command": "Factory validate.history",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "fr-1333d815-4c5b-40f5-a95c-de08a70fc647, fr-6654809d-b5a4-4f95-990b-568d6fa33be5, fr-59d912f1-35f7-4119-8c4d-98f45f1b56d3, fr-72a000a2-93e1-4eaa-8569-5ca7968bbceb; all 27 records valid"
+    }
+  ],
+  "remediationClaim": {
+    "fence": 2562,
+    "findingTargetsSha256": "ede56cc559a950c13d7dee9604f91dccd24ae5bd9722dedb4a1d657bc2fef16d"
+  },
+  "notes": "Corrections by a session that wrote these revisions and may not review them."
+}

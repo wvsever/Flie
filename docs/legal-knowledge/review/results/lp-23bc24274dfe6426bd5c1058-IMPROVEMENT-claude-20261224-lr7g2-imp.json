@@ -1,0 +1,592 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-23bc24274dfe6426bd5c1058",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7g2-imp"
+  },
+  "baseCommit": "f9564329391dbf2d6a84cb96e855003cd31c2045",
+  "startedAt": "2026-12-25T01:23:03Z",
+  "completedAt": "2026-12-25T01:23:03Z",
+  "assigned": [
+    "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+    "lk-24408323-d8ea-4863-bf50-2b201af34679",
+    "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5",
+    "lk-70c8b821-a27d-49c7-8788-86fe44aad10c",
+    "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+    "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+    "lk-a4b22e9a-3809-4d73-8ef9-d658e546e175",
+    "lk-f838fc1a-9be7-4798-aa47-1a8415c9ec61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+      "inputSha256": "9ddc4ae0ef4d890f8fc622604785e1517fefdc9be15750ad731a4778e76f326c",
+      "outputSha256": "ae59d75cef05b17c1f18e79530597036c49463d5287448e4583c9d8a2e3899e3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/4/text",
+          "explanation": "Part one was given without the special rule of art. 68, third paragraph, for white-collar workers above EUR 32,254 on 31 December 2013.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Rule added; the remark that it is not described is removed.",
+          "resolutionEvidence": ["p-685c522352731d4143c80b7f"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The one-week counter-notice was given for every contract, while contracts started before 1 August 2026 keep the 2013 rows.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both sets of rows stated; limitation corrected.",
+          "resolutionEvidence": ["p-d3c8f9a36e52ed883cc9a477", "p-143605cc87fbda2795384171"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/5/text",
+          "explanation": "The no-harm proof of art. 126, third paragraph, was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-de9dc74577365114457ab1a0"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "Found while editing: action and quantities gave the rows below six months, and the scale above 17 years, without their start dates.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Start dates, older rows and the 52-week cap added; art. 37/3 added as a condition; outdated limitations merged.",
+          "resolutionEvidence": [
+            "p-32fa47e567caad6a41a17bc4",
+            "p-127dbfd51e6ad65aef7922ea",
+            "p-c31e1b75796fc2a909e390ed",
+            "p-1f301fb5cb41c4ecdc16a91e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-685c522352731d4143c80b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c8f9a36e52ed883cc9a477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-143605cc87fbda2795384171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fa47e567caad6a41a17bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-127dbfd51e6ad65aef7922ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31e1b75796fc2a909e390ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f301fb5cb41c4ecdc16a91e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-24408323-d8ea-4863-bf50-2b201af34679",
+      "inputSha256": "702bb65ddd369ed33bb94581083d6d9f6bb20de32557a864b7a50de56442e6b7",
+      "outputSha256": "3844e7d917be2a24a0a06fc65c1be007feb031911b910d59e1a15600dd0c4d79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/-",
+          "explanation": "The record said that annex X.3-1 could not be read, while the consolidation of the federal employment service in the archive gives it and names ordinary construction work such as demolition, scaffolds and excavators.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition with the entries for construction added, action adjusted, limitation rewritten; the source is marked as not authentic.",
+          "resolutionEvidence": [
+            "p-eb43e31686870724a6db1dc1",
+            "p-a624577783e15c305b2f1183",
+            "p-8ddb64c9959bfcfe38614d74",
+            "p-73812d556f501f3f4f0d3b2a",
+            "p-45e9f78a9168c4659e976519"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eb43e31686870724a6db1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a624577783e15c305b2f1183",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ddb64c9959bfcfe38614d74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73812d556f501f3f4f0d3b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45e9f78a9168c4659e976519",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5",
+      "inputSha256": "c8368eeeea24af1d61158d1cc4882af97b84d828e8486335d40600647f884ff9",
+      "outputSha256": "f783a670454fd50aef987a79a08f97bf4f5822b0d697b18b94b65a594775f92d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "The conditions for every case were given as arts. 7 and 8 only, without the safety certificate of art. 3 and the normal functions and activity of art. 9.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Separate condition lists them, with the description duty of art. 14.",
+          "resolutionEvidence": [
+            "p-502fe3da9537254ce449a857",
+            "p-885245650cdeb31b65484f99",
+            "p-31d75e5b863cdd6875d7c201"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "The inflow limits of arts. 26 and 27 of agreement no. 108 were missing for case 3.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-eb644c969871ccb5b7e2fd5b", "p-3ae28d2b76f9698c8c773bc2"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/-",
+          "explanation": "Found while editing: the list of cases in which no agency worker may be used left out the ban on asbestos demolition and removal (Code, art. X.2-16).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception added with a reference to lk-b775567a.",
+          "resolutionEvidence": ["p-c5017784164864b3b219f11c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-885245650cdeb31b65484f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb644c969871ccb5b7e2fd5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ae28d2b76f9698c8c773bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5017784164864b3b219f11c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-70c8b821-a27d-49c7-8788-86fe44aad10c",
+      "inputSha256": "b15da56ebeaa4978fa8a5b15dcfb0333e8cd7b772ae03e09d01c215ae049e3a5",
+      "outputSha256": "92f0e6a78a58594e55cc14ebe3c13bd8639498ec5d5cc53b5be597c0245c748f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The definition of overtime left out the second half of art. 30, 2°: work above the lower limit of a collective agreement is overtime too.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception, title and quantity corrected; quote e5 completed.",
+          "resolutionEvidence": [
+            "p-fdb0b025ce4eb15762f41169",
+            "p-1457fc4996abf1e76d9c1b92",
+            "p-0eee8e198ce7f5e34d6a54a9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "40 hours a week was given without the reduction to 38 hours reported by the archived official guidance.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition, title and quantity mention it as guidance; the Act of 10 August 2001 is marked as not read.",
+          "resolutionEvidence": ["p-5096c8720dbebb96c8c05841"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The guidance on higher limits by royal decree was not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added as website information not checked in the archive.",
+          "resolutionEvidence": ["p-5159e3ed5a47f964ed97d39d"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/-",
+          "explanation": "Found while editing: the extra hours for construction under royal decree no. 213 derogate only from art. 19, and art. 27 caps work for an unforeseen necessity.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition on construction and the cap added.",
+          "resolutionEvidence": [
+            "p-02f08231cffd1fe35e64f302",
+            "p-20dca576856104e5d0c74265",
+            "p-5ba80df940dd8236e42b830c",
+            "p-9d7c01af376eb7e157d3a945"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5096c8720dbebb96c8c05841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02f08231cffd1fe35e64f302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d7c01af376eb7e157d3a945",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+      "inputSha256": "6f12a628777f63a2d4c262758e31946c244f268b14932762e29c711ed7ec577b",
+      "outputSha256": "c9fad66c83ee49f25175a878bf8c30676f012e7d8cda23954e0622f01a080336",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3/text",
+          "explanation": "The record said only that the wage of a minor cannot be assigned for a credit debt; the Code also excludes seizure.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception, title and action corrected; quotes e48 and e49 run to the end of the sentence.",
+          "resolutionEvidence": ["p-fcc6e0a24c80aca99337e212", "p-70470f4fbc7fa899e3ac5861"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. 1412, 1°, also names arts. 1280 and 1288 of the Judicial Code.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Both added.",
+          "resolutionEvidence": ["p-c2d1848bb1cfd535734573e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9d60611f-e0dc-492d-9e4f-2109e5797208",
+      "inputSha256": "89bc49d5c778b9f39ddfeee106e69ca07b56572bb4961b732a8716e03d5edd8a",
+      "outputSha256": "74fcfb4a65f39f2d79a400c70d8a761e1bcc493dbd57a001eb26af9fc1889688",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The record stated as settled that art. 12 covers every cause of temporary unemployment, although it applies in accordance with agreement no. 53, which is not archived.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Marked UNKNOWN with both readings; the definition in agreement no. 53 is given as website information not checked in the archive.",
+          "resolutionEvidence": ["p-8948372cbdd1714f4734e43e", "p-5e0009738bd8d8dac917098e"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Agreement no. 53 was presented as holding rules on agency work.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed from the exception; its art. 2 is described in the limitation as website information.",
+          "resolutionEvidence": ["p-eddb7dfe007bab49258fe4d4", "p-b9d68836c526187c0ac97194"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e0009738bd8d8dac917098e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddb7dfe007bab49258fe4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d68836c526187c0ac97194",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a4b22e9a-3809-4d73-8ef9-d658e546e175",
+      "inputSha256": "6e191fe74b97b683a440a142398ff163d3116048d56c62e72cd5eba0192d5707",
+      "outputSha256": "60541cd95bc7527991bd87d75640b52da8622cea8ff0ce8e9fe9f75238ff3fb4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/-",
+          "explanation": "Art. 9, in the same chapter of conditions for the user, was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition added, action adjusted; the sanction condition says that art. 9 is not named in art. 15.",
+          "resolutionEvidence": ["p-885245650cdeb31b65484f99"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The status of the royal decree of 29 January 2007 was not mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Limitation added; the regional situation is given as secondary information not checked in the archive.",
+          "resolutionEvidence": ["p-258fb3e61696574336d6bee5"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The 30bis text is archived, and the tax withholding is now in art. 55 of the Recovery Code.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition gives both withholdings; the limitation says what remains unverified.",
+          "resolutionEvidence": [
+            "p-07a31f6a647d23be01194a45",
+            "p-0efd8e5d3aecc5d521db4e14",
+            "p-09cd636441a49a7fcd17daae",
+            "p-b369cdfc92fec052536787f2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-885245650cdeb31b65484f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-258fb3e61696574336d6bee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b369cdfc92fec052536787f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f838fc1a-9be7-4798-aa47-1a8415c9ec61",
+      "inputSha256": "7bba8340fc48b759d6c1c17ceeb366a3997d2ab4e3504e4656312ab03b325624",
+      "outputSha256": "231d0cfd841e016e806da1d8ff02c61980ecfb3e879ae61ecabcdf6b68e91b77",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record said that the list is not the one for art. 30bis. Art. 30bis, § 3, seventh paragraph, has the King draw up the list, and the Report to the King and the original art. 26, § 1, name that paragraph.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action states that the list was made under art. 30bis and that the wider definition in the Act prevails.",
+          "resolutionEvidence": [
+            "p-2e81f493b150b2b7a3791242",
+            "p-8587f78c7a21df03d57c618d",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b5514dc807f32bfd18592e47"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title repeated the wrong denial.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title names art. 30bis as the basis and the subsistence fund as the difference.",
+          "resolutionEvidence": [
+            "p-2e81f493b150b2b7a3791242",
+            "p-8587f78c7a21df03d57c618d",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b5514dc807f32bfd18592e47"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/-",
+          "explanation": "The debts to a subsistence fund and the debtor test were not set out in relation to the list.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception states both and refers to lk-78ea0afe and lk-d2d29385.",
+          "resolutionEvidence": [
+            "p-2e81f493b150b2b7a3791242",
+            "p-8587f78c7a21df03d57c618d",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b5514dc807f32bfd18592e47"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation told the reader not to use the list for withholding and joint liability.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "It now says that the list alone does not decide, and on which texts the link with art. 30bis rests.",
+          "resolutionEvidence": [
+            "p-2e81f493b150b2b7a3791242",
+            "p-8587f78c7a21df03d57c618d",
+            "p-8ab81a58ecbbef32588927c8",
+            "p-b5514dc807f32bfd18592e47"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8587f78c7a21df03d57c618d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab81a58ecbbef32588927c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5514dc807f32bfd18592e47",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-88df7c23-e0a3-45bc-b725-0a83801fcede and validate.history fr-4f241398-cd75-4b0d-b58f-3f135f1edf41",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "LR7-G follow-up: mistakes found by re-reading approved P0 records against the archived texts, each confirmed by a second reading before correction. Wording that would show earlier reviewers' conclusions was removed from limitations."
+}

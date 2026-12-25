@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-82e6b049-e698-4c19-bf6b-0bcfd063666d",
+  "kind": "financial",
+  "title": "Flemish Energy Decision, art. 7.1.1 §2, sixth paragraph: the support ceiling for building improvement can be 15 or 5 percentage points higher for investments in assisted areas under article 107(3)(a) or (c) of the EU Treaty",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0adcc1c07d759bae56b9c51c",
+      "versionId": "1508312",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "§2. In afwijking van artikel 8.7.2, § 2, eerste en tweede lid van het Energiedecreet van 8 mei 2009, kunnen de tegemoetkomingen voor de verbetering van de energie- en milieuprestaties van gebouwen die ter uitvoering van titel VIII van het voormelde decreet worden toegekend maximaal 30% van de in aanmerking komende kosten bedragen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0adcc1c07d759bae56b9c51c",
+      "versionId": "1508312",
+      "versionStart": "2024-07-05",
+      "versionEnd": "",
+      "quote": "De steunintensiteit kan met 15 procentpunten worden verhoogd voor investeringen in steungebieden die voldoen aan de voorwaarden van artikel 107, lid 3, punt a), van het Verdrag betreffende de werking van de Europese Unie, en met 5 procentpunten voor investeringen in steungebieden die voldoen aan de voorwaarden van artikel 107, lid 3, punt c), van het voormelde verdrag."
+    }
+  ],
+  "actor": {
+    "text": "Authority that grants support to an enterprise under title VIII of the Energy Decree",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "May raise the support percentage by 15 percentage points for an investment in an assisted area under article 107(3)(a) of the Treaty on the Functioning of the European Union, or by 5 percentage points in an assisted area under article 107(3)(c).",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "The support is granted under title VIII of the Energy Decree for improving the energy and environmental performance of buildings.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The investment is made in an assisted area that meets the conditions of article 107(3)(a) or (c) of the Treaty.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "15 percentage points more in areas under article 107(3)(a).",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "5 percentage points more in areas under article 107(3)(c).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Which places in Flanders are assisted areas is UNKNOWN here: the regional aid map is not archived.",
+    "The text says \"can\": the increase is a possibility for the authority, not a right of the enterprise.",
+    "This is a ceiling for the authority, not a premium that an enterprise can claim. The rules of each support scheme set the real amount and conditions (article 8.7.1). Other energy premiums, outside title VIII, have their own rules.",
+    "The text does not say whether this increase can be combined with the other increases of §2, or whether it can also be added to the lower ceilings of the second and third paragraphs. This is UNKNOWN.",
+    "Article 8.7.4 makes the Government limit support so that, together with public support under other rules, it stays within the maxima of article 8.7.2. The text does not say in so many words that the adapted maxima of the Energy Decision count here.",
+    "The start date is the version date of the archived Codex Vlaanderen text of the Energy Decision. A later Codex copy, for the version valid on 7 January 2027, shows the same article from 5 July 2024 with no end date. The act that set this version was not checked.",
+    "Split on 24 December 2026 from lk-5047a878-bea0-4798-b485-61fed7cef489; this record states only the increase of 15 or 5 percentage points for investments in assisted areas.",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-07-05",
+      "evidenceIds": ["e2"],
+      "note": "Start of the archived Codex Vlaanderen version of Art. 7.1.1 of the Energy Decision, the latest version start among the quoted passages. An earlier version may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived text shows no end date; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-5047a878-bea0-4798-b485-61fed7cef489",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: the increase of 15 or 5 percentage points for investments in assisted areas."
+    }
+  ],
+  "review": null
+}
