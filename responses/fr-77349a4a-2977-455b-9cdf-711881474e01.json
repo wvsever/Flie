@@ -1,0 +1,70 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T13:11:00Z",
+  "executorCommit": "50a8115df319aca1bd0c891cb6ed0744579c738e",
+  "requestCommit": "d872f5506541a2e3292651854972726af7cc8fd3",
+  "resourceUsage": {
+   "processCpuNanoseconds": 2145633848,
+   "processPeakRssBytes": 314773504,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 2145633286,
+   "waitedChildCpuNanoseconds": 7124874000,
+   "waitedChildPeakRssBytes": 314773504
+  },
+  "runAttempt": "1",
+  "runId": "51790066231",
+  "startedAt": "2026-12-25T13:10:37Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.claim",
+ "requestId": "fr-77349a4a-2977-455b-9cdf-711881474e01",
+ "requestSha256": "5c8293a9aa304f5749fd069091606a6459126a36f2fb3ae0b7bfb462387571fb",
+ "result": {
+  "claim": {
+   "attempt": 1,
+   "expiresAt": "2026-12-25T17:10:38Z",
+   "fence": 2899,
+   "members": [
+    {
+     "digest": "8c5fe61edec25b2b5a80aacfa0c1b476393de463a097d1752d08f70babec4c79",
+     "id": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f"
+    },
+    {
+     "digest": "c789c4bc5ad483962d760e5b6639df2c9e1d5664a4d5b15de5b519100cb8627b",
+     "id": "lk-7016b71a-2f4a-42a2-af92-000000000111"
+    },
+    {
+     "digest": "d3afe3c3f8320d3c34d7480d3793e074370005ad920a8970d9b665fd30c46512",
+     "id": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702"
+    },
+    {
+     "digest": "8ae49b199ededb3c1557ba0919d38cd477b5dd82d14753fcce25dc5382430ab9",
+     "id": "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984"
+    }
+   ],
+   "packageId": "lp-5bcbffefed1ec380091fdf5b",
+   "role": "IMPROVER",
+   "session": "claude-20261223-recopy1",
+   "state": "CLAIMED"
+  },
+  "evidenceBindingBlockers": [
+   {
+    "code": "PASSAGE_UNVERIFIED",
+    "evidenceId": "e17",
+    "passageId": "p-4c0298685057ec030ad75702",
+    "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "sourceId": "ovam-vlarem-i-annex1-2015-05-31"
+   }
+  ],
+  "fence": 2899,
+  "leaseUsable": true,
+  "replayed": false,
+  "revision": 5463,
+  "waitingReviews": {}
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-recopy1",
+ "status": "OK"
+}
