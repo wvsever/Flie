@@ -1,6 +1,6 @@
-# LR7-G: scenario audits, 23 and 24 December 2026
+# LR7-G: scenario audits and end tests, 23 to 25 December 2026
 
-Status: LR7-G stays open. The [second audit](#second-audit-24-december-2026) of 24 December 2026 (400 P0 records, `main` at `1d035a24`) found 5.3% to 7.3% material defects, well above the target of less than 1%. The first audit of 23 December 2026 (40 records, `main` at `a6e52ca9`) was too small to show this; four of its coverage scenarios failed. The sections before the second audit describe the first one. [Quality contract](quality-dimensions.md) · [Retrieval modes](lr7-e-retrieval.md) · [Remediation and AUDIT-05](lr7-d-remediation.md).
+Status: the P0 accuracy work of LR7 ends with the [second end test](#end-tests-24-and-25-december-2026) of 25 December 2026: 1 of 400 records had a serious mistake, at most 1 allowed. **That figure is a lower bound, not a proven rate below 1%**: a targeted search showed that the general reading used in the end tests misses most omissions of a special rule. The first end test failed (3 of 400), and the [second audit](#second-audit-24-december-2026) had found 5.3% to 7.3% material defects before the corrections. The first audit of 23 December 2026 (40 records) was too small to show this; four of its coverage scenarios failed. The sections before the second audit describe the first one. [Quality contract](quality-dimensions.md) · [Retrieval modes](lr7-e-retrieval.md) · [Remediation and AUDIT-05](lr7-d-remediation.md).
 
 This is a diagnostic. It is not a Factory review, attestation, finding closure or legal validation, and it changes no proposition. No Factory claim was taken for it.
 
@@ -60,7 +60,36 @@ Recurring causes:
 - A remark says that a royal decree making an agreement generally binding is not archived, although it now is, so the date of general binding force is missing.
 - A rule that has ended is described as current, because the consolidated text still prints it (association work, the mobility allowance of 2018).
 
-Corrections go through Factory improver claims and need two independent blind reviews each. The first 363 corrected records are on `main` (PRs 1453, 1462 and 1464). They include records outside the sample that shared a mistake. This page does not claim a new defect rate after the corrections: that needs a fresh sample, drawn after the reviews of the corrected records.
+Corrections go through Factory improver claims and need two independent blind reviews each. The first 363 corrected records are on `main` (PRs 1453, 1462 and 1464). They include records outside the sample that shared a mistake. The [end tests](#end-tests-24-and-25-december-2026) sampled the records again after the corrections.
+
+## End tests, 24 and 25 December 2026
+
+The owner decided on 24 December 2026 how LR7 ends: only mistakes that could mislead an employer are corrected, and a last sample is drawn. If the first sample fails, one targeted round and one new sample follow, the measured rate is recorded and the work stops, whatever the result.
+
+The rules were fixed before each draw. Two readers read each record against its cited articles and their neighbours, without seeing each other's findings or earlier reviews. A third reader, who did not know who made a claim, decided every reported serious mistake from the archived text. Serious means that following the record would give a construction employer a wrong duty, person, amount, date or exception, or that it shows repealed law as current. At most 1 of 400 records could have one.
+
+| | [First end test](lr7-g/end-test-1.json) | [Second end test](lr7-g/end-test-2.json) |
+| --- | --- | --- |
+| Date and `main` | 24 December 2026, `e035a736` | 25 December 2026, `a7fa2c33` |
+| Approved P0 records, sample | 1,269, sample 400 | 1,257, sample 400 |
+| Both readers found nothing | 356 | 368 |
+| One or both readers made only a remark | 41 | 31 |
+| Reported and confirmed serious mistakes | 3 reported, 3 confirmed | 1 reported, 1 confirmed |
+| Rate | 0.75% (95% interval 0.26% to 2.18%) | 0.25% (95% interval 0.04% to 1.40%) |
+| Result | Failed | Passed |
+
+Each of the four mistakes was reported as serious by only one of its two readers; in the second test the other reader made it a remark. In the first test the records were `lk-4a87503f`, `lk-70c8b821` and `lk-c13ab6a3`, in the second `lk-372be03f`, which gives the flat 90% deduction for holiday taken with a new employer without the compulsory correction in December or at the end of the contract.
+
+### What the targeted round showed
+
+The three mistakes of the first test had one cause: the record gives a general rule and leaves out a special rule in another article. Between the tests, 30 readers searched all 1,269 records for that one type. It led to 96 corrected records, and the correctors rated 94 of these mistakes serious. Of those 94, 35 were in the first sample of 400, where the general reading had confirmed 3.
+
+- By the correctors' rating, at least 35 of 400 records (8.8%) had a serious mistake during the first test, not 0.75%. That rating was made by the session that corrected the record, not by a third reader, so the two figures are not measured in the same way.
+- The second test uses the same general reading. A pass therefore shows only that few mistakes of the kind that this reading finds are left. It does not show that fewer than 1% of the P0 records have a serious mistake.
+- Of the 96 corrected records, 88 passed both independent reviews at once. The other 8 still had a serious mistake; they were corrected again, with one related record, and then passed both reviews.
+- A later search for another single type of mistake may find more. The end tests do not rule that out.
+
+The population of the second test leaves out records without two passed reviews at the draw, such as the 9 records corrected last. By chance 121 records are in both samples. Remarks that would not mislead an employer are listed in the two files and were not corrected.
 
 ## Limits
 
@@ -69,7 +98,8 @@ Corrections go through Factory improver claims and need two independent blind re
 - The second candidate shows that a first reading misses defects, so the true rate may be higher than reported.
 - Even with no defects at all, about 400 records would be needed before the upper bound falls below 1%.
 - In the second audit the first reader missed eight material defects that were found only because other records had the same mistake. The true rate may therefore be higher.
-- Both samples cover P0 only and exclude records that are not factory-ready. The scenarios were chosen by hand and give no rate.
+- The readers and reviewers of the end tests are sessions of one model family, not lawyers. The tests measure agreement with the archived texts and give no legal advice.
+- All samples cover P0 only and exclude records that are not factory-ready. The scenarios were chosen by hand and give no rate.
 
 ## Run it again
 
@@ -79,4 +109,4 @@ python3 scripts/legal-factory.py scenario-audit --as-of 2026-12-23 --sample 40 -
 python3 scripts/legal-factory.py scenario-audit --as-of 2026-12-24 --audit audit-2026-12-24.json
 ```
 
-The first command checks the [scenarios](lr7-g/scenarios.json) and safety rules and reports the [audit judgments](lr7-g/audit-2026-12-23.json); it fails when a safety scenario or rule fails, not on a coverage gap. It also names sampled records that changed after the audit. The second draws a sample. The third reports the second audit. `scripts/test-legal-scenario-audit.py` tests the tool on synthetic records in CI; CI does not run the audit on the corpus.
+The first command checks the [scenarios](lr7-g/scenarios.json) and safety rules and reports the [audit judgments](lr7-g/audit-2026-12-23.json); it fails when a safety scenario or rule fails, not on a coverage gap. It also names sampled records that changed after the audit. The second draws a sample. The third reports the second audit. The end-test files have their own format and are not read by this command. `scripts/test-legal-scenario-audit.py` tests the tool on synthetic records in CI; CI does not run the audit on the corpus.
