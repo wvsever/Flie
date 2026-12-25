@@ -1,0 +1,254 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T05:18:38Z",
+  "executorCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "requestCommit": "01bc9ca989cb33477f344bc2e91256da81e2c699",
+  "resourceUsage": {
+   "processCpuNanoseconds": 701276250,
+   "processPeakRssBytes": 978329600,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 701276250,
+   "waitedChildCpuNanoseconds": 12192000,
+   "waitedChildPeakRssBytes": 978329600
+  },
+  "runAttempt": "1",
+  "runId": "51730601677",
+  "startedAt": "2026-12-25T05:18:37Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-d1dfe195-40c5-4764-bd1a-998846b65dbe",
+ "requestSha256": "d366250412ddf39f08bf28763cc32c6135e412b8f32067d312dad7508049e44f",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "49502de8bcf178d0f62c9a0f11903ed9849d2e70d7e50a77b6e1b2abc630a825",
+   "digestVersion": "2",
+   "executorCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+   "mainCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+   "propositionDigests": {
+    "lk-4585fe5e-378c-4f4b-80b4-01b43155bd29": "466a4a3c0789817d988ebbe2134e41e85ca325e8205813798b094e4ab6ebbaac",
+    "lk-49859f35-9d34-49b2-938e-2713be68ba41": "b402d066979fae4ecdb3f9107bad658c79498dc84432e0f6c78010f58b42fbae",
+    "lk-efea4d7b-4465-4963-80d7-16e3825658c2": "1bc21f6a311ef25fb5d662ea50a9113480d47a81627dc04f702b1858ecc38164",
+    "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed": "c7268ef0c124416edbd47b79d105add9bc6bd3d972a2f7df6b6952104b06d5fe"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "68867fb50970ddb4d6912256cf42ed10154d71acf11e04743594f0a519492645",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "88c721318f118d4b178d84060842737e12afd69ee4e6f61ed492b4c86e88c27e",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 88c721318f11; this record has b402d066979f",
+      "propositionId": "lk-49859f35-9d34-49b2-938e-2713be68ba41",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b402d066979fae4ecdb3f9107bad658c79498dc84432e0f6c78010f58b42fbae",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1459c0367d2506cff31218ce",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1459c0367d2506cff31218ce",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8570c1348485bbb5715fb9ec",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8570c1348485bbb5715fb9ec",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fddcf9c3f713787d95b6f22f",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-648b5d0470274538d4c83dad",
+      "sourceId": "flemish-energy-decree-2010",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-a736bdfcb1d95dad4cb74267",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-a736bdfcb1d95dad4cb74267",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-a736bdfcb1d95dad4cb74267",
+      "sourceId": "mvp-contractor-information-sheet",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-37f9873a98d50f618aeeaf7b",
+      "sourceId": "mvp-guidance-windows-doors",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-37f9873a98d50f618aeeaf7b",
+      "sourceId": "mvp-guidance-windows-doors",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-404256a5f613849e7f17f9b9",
+      "sourceId": "mvp-guidance-windows-doors",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-404256a5f613849e7f17f9b9",
+      "sourceId": "mvp-guidance-windows-doors",
+      "valid": true
+     },
+     {
+      "evidenceId": "e14",
+      "passageId": "p-404256a5f613849e7f17f9b9",
+      "sourceId": "mvp-guidance-windows-doors",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-49859f35-9d34-49b2-938e-2713be68ba41",
+    "valid": true
+   },
+   {
+    "currentDigest": "5afad7baab9985ebca8345ea09f5d4ddf9c8cef8985276b24e07ca538bc44099",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 5afad7baab99; this record has 1bc21f6a311e",
+      "propositionId": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "1bc21f6a311ef25fb5d662ea50a9113480d47a81627dc04f702b1858ecc38164",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2512de123ec4d9030f21e1d1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2512de123ec4d9030f21e1d1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-2512de123ec4d9030f21e1d1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-efea4d7b-4465-4963-80d7-16e3825658c2",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "c7268ef0c124416edbd47b79d105add9bc6bd3d972a2f7df6b6952104b06d5fe",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2512de123ec4d9030f21e1d1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-2512de123ec4d9030f21e1d1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-ffc6108c-e5db-4fe7-8c93-cb5faa8502ed",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "466a4a3c0789817d988ebbe2134e41e85ca325e8205813798b094e4ab6ebbaac",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2512de123ec4d9030f21e1d1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8e046f08c9b193c525444bec",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4585fe5e-378c-4f4b-80b4-01b43155bd29",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
