@@ -3183,3 +3183,48 @@ Original acquisition: [Actions run 51607541663](https://github.com/wvsever/Flie/
 |---|---|---|---|---|---|---|
 | `subsistence-funds-act-1958-01-07` | [Act of 7 January 1958 on subsistence funds, NUMAC 1958010703, Dutch Justel consolidated text: arts. 1 to 25, updated to 10 November 2022](https://www.ejustice.just.fgov.be/eli/wet/1958/01/07/1958010703/justel) | browser | LEGISLATION | VERIFIED | 44255 | `789308e62ddcc8e464c4f56cad7f618a6c7e02d5983e9e07888216f1303ef536` |
 | `flemish-language-decree-1973-07-19` | [Flemish decree of 19 July 1973 on the use of languages between employers and employees and in company documents required by law, Codex document 1000236, annotated: arts. 1 to 16](https://codex.vlaanderen.be/PrintDocument.ashx?id=1000236&geannoteerd=true&print=false) | browser | LEGISLATION | VERIFIED | 65465 | `1ab038afe28f51967d3880bb4f9d60a347e0f0c40e0f358f15cc9d083718ac21` |
+
+## Reviewed acquisition batch 2026-12-23 (run 51321866917)
+
+Original acquisition: [Actions run 51321866917](https://github.com/wvsever/Flie/actions/runs/51321866917). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `ovam-vlarem-i-annex1-2015-05-31` | [VLAREM I, annex 1: list of installations considered a nuisance, unofficial EMIS consolidation of 31 May 2015 published by OVAM, historical](https://ovam.vlaanderen.be/documents/177281/310282/Bijlage%2B1%2Bvan%2BVLAREM_versie%2B31mei2015.pdf/006cc23d-b3a3-a794-c0aa-a41b4b3b3a5c?download=true) | browser | LEGISLATION | SECONDARY_SOURCE | 1390778 | `56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8` |
+
+## Reviewed acquisition batch 2026-12-23 (run 51323438008)
+
+Original acquisition: [Actions run 51323438008](https://github.com/wvsever/Flie/actions/runs/51323438008). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `flemish-expropriation-decree-2017-codex` | [Flemish Expropriation Decree of 24 February 2017, NUMAC 2017040219, Codex document 1028180, not annotated: arts. 1 to 125](https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1028180) | browser | LEGISLATION | VERIFIED | 178766 | `758ece2ed276adaf253b754fe592577fc395ff56fd5cfda5d26f7ba1dbccb456` |
+
+## Reviewed acquisition batch 2026-12-25 (run 51748257695)
+
+Original acquisition: [Actions run 51748257695](https://github.com/wvsever/Flie/actions/runs/51748257695). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2025004846-gazette-article` | [Brussels ministerial decree of 18 June 2025 delegating powers and signatures under arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, NUMAC 2025004846, Gazette text](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-07-01&numac=2025004846) | browser | LEGISLATION | VERIFIED | 16536 | `d7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075` |
+| `be-2024011752-gazette-article` | [Flemish Government decree of 6 December 2024 amending VLAREBO, the decree of 12 December 2008 on title XVI of the decree of 5 April 1995, and VLAREL, NUMAC 2024011752, Gazette text](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-01-13&numac=2024011752) | browser | LEGISLATION | VERIFIED | 42853 | `f58c4c90c0d2662f10b8e5e69de02fb0504d0504f9ca942b59150fab2ccc1aa8` |
+| `brussels-planning-code-cobat-2004-recopy-2026-12` | [Brussels Planning Code (BWRO/CoBAT) of 9 April 2004, Justel consolidated text, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/ordonnantie/2004/04/09/2004A31182/justel) | browser | LEGISLATION | VERIFIED | 1173858 | `bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d` |
+
+## Reviewed acquisition batch 2026-12-25 (run 51748974891)
+
+Original acquisition: [Actions run 51748974891](https://github.com/wvsever/Flie/actions/runs/51748974891). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `breyne-act-1971-recopy-2026-12` | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/wet/1971/07/09/1971070904/justel) | browser | LEGISLATION | VERIFIED | 38837 | `4ef78c9ae5dfc66e6e98cf50336c49ec829e285962455d012be1996bbc1dfa9d` |
+| `economic-law-code-2013-recopy-2026-12` | [Code of Economic Law of 28 February 2013, Justel consolidated text, new copy with readable characters, without the annex to book XIV and four images](https://www.ejustice.just.fgov.be/eli/wet/2013/02/28/2013A11134/justel) | browser | LEGISLATION | VERIFIED | 6686054 | `6844be59ba3f345f350f409604ddee0bd827b25046963be128ccca1990f21cc1` |
+| `royal-decree-2023-04-07-recopy-2026-12` | [Royal decree of 7 April 2023 on basic safety training for temporary or mobile construction sites, Justel text, new copy with readable characters](https://www.ejustice.just.fgov.be/eli/besluit/2023/04/07/2023201732/justel) | browser | LEGISLATION | VERIFIED | 23380 | `2f4e2c7f1a12624803609a5849b369b0f793da084910afe389d6ce9e25d67a72` |
+
+## Reviewed acquisition batch 2026-12-25 (run 51759607901)
+
+Original acquisition: [Actions run 51759607901](https://github.com/wvsever/Flie/actions/runs/51759607901). Source archive review only; legal force remains independently unverified.
+
+| File id | Source | How | Authority | Status | Bytes | SHA-256 |
+|---|---|---|---|---|---|---|
+| `be-2011035991-gazette-article` | [Flemish decree of 18 November 2011 amending the Energy Decree of 8 May 2009 (energy performance of buildings), NUMAC 2011035991, original Dutch Gazette page: arts. 1 to 30, without the formula image in point 2.1.3 of the annex](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-12-15&numac=2011035991) | browser | LEGISLATION | VERIFIED | 63653 | `733504de11f98c1203e66325cd2b83ced6c3f32b848bfa2796ef0542c270d218` |
+| `be-2025203331-gazette-article` | [Notice adapting on 1 January 2026 the wage amounts of the Employment Contracts Act of 3 July 1978 (art. 131), NUMAC 2025203331, original Dutch Gazette page](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-11-13&numac=2025203331) | browser | LEGISLATION | VERIFIED | 11396 | `6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e` |

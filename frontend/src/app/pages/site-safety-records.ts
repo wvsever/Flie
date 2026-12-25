@@ -255,7 +255,13 @@ export class SiteSafetyRecords {
 
   /** The company's own review day has come; Flie sets no period itself. */
   protected reviewDue(record: SiteSafetyRecord): boolean {
-    return record.reviewOn !== null && record.reviewOn <= this.today();
+    if (record.reviewOn === null || record.reviewOn > this.today()) return false;
+    // A later assessment of the same subject takes its place.
+    const subject = (one: SiteSafetyRecord): string => one.subject.trim().toLowerCase();
+    return !(this.records() ?? []).some(
+      (one) =>
+        one.kind === record.kind && one.doneOn > record.doneOn && subject(one) === subject(record),
+    );
   }
 
   protected details(record: SiteSafetyRecord): string {

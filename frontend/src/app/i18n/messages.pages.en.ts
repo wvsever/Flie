@@ -1621,6 +1621,7 @@ export const pagesEn = {
   'claimStatement.document': 'Claim with detailed statement',
   'claimStatement.saveFirst': 'Save your changes to print the statement.',
   'claimStatement.print': 'Print',
+  'claimStatement.download': 'Download as CSV',
   'claimStatement.to': 'To: {authority}',
   'claimStatement.reference': 'Contract reference: {reference}',
   'claimStatement.column.listed': 'Listed',
@@ -4317,6 +4318,10 @@ export const pagesEn = {
   'fire.risksSentOn': 'Our risks sent to the customer on',
   'fire.informationReceivedOn': 'Customer’s safety information received on',
   'fire.crewToldOn': 'Passed on to the crew on',
+  'fire.tellCrew': 'Write this to the crew',
+  'fire.tellCrewHint':
+    'Opens the site’s crew messages with a first line. Add the customer’s instructions there, send it, then fill in the day above. Save this page first.',
+  'fire.crewMessage': '{work}: safety and fire instructions from the customer:\n',
   'fire.signedOn': 'Signed fire permission received on',
   'fire.signedInfoOn': 'Signed sheet received on',
   'fire.validFrom': 'Valid from',
@@ -6412,6 +6417,14 @@ export const pagesEn = {
   'equipment.result.clear': 'No remarks',
   'equipment.result.remarks': 'Remarks to deal with',
   'equipment.result.out-of-use': 'Not to be used',
+  'equipment.tool': 'From the tools list (optional)',
+  'equipment.noTool': 'Not from the list',
+  'equipment.toolHint':
+    'Fills in the name, number and site. The next day of the report then goes to the tools list too.',
+  'equipment.savedTool':
+    'Inspection recorded. The tools list has the report’s next day, unless there is a later report.',
+  'equipment.savedToolFailed':
+    'Inspection recorded, but the tools list couldn’t be changed. Change the next inspection there yourself.',
   'equipment.site': 'Site (optional)',
   'equipment.noSite': 'No site',
   'equipment.reference': 'Where the report is kept (optional)',
@@ -6960,6 +6973,10 @@ export const pagesEn = {
     'Two kinds of work from the same article. For the same time, only one supplement counts (art. 4).',
   'payRecords.note.over-half':
     'Together more than 50%. For the same time, supplements for special work stop at 50% of the normal wage (art. 4).',
+  'payRecords.note.longer-than-approved':
+    'Longer than the approved time that started on this day. Check both.',
+  'payRecords.note.none-approved':
+    'No approved time started on this day. Approve the week first, or check the day.',
   'payRecords.hoursSource':
     'Agreement of 12 June 2014 (no. 123049/CO/124), read on 23 December 2026. Flie calculates no pay and does not compare these hours with the approved time. Not validated by a specialist: ask your social secretariat.',
   'payRecords.toolsTitle': 'Own tools',
@@ -8308,6 +8325,8 @@ export const pagesEn = {
   'invoices.quotedOtherUnit':
     'An earlier version of this line was billed in another unit. That quantity is not counted here.',
   'invoices.quotedQuantityHint': 'Empty bills the quantity not billed yet.',
+  'invoices.billedBothWays':
+    'This project bills both a part of the contract value and lines of a quotation. Check that the same work isn’t billed twice.',
   'invoices.overQuoted':
     'This is {over} more than was quoted. You can still bill it; check what you agreed with the customer.',
   'invoices.quotedAllBilled': 'The quoted quantity is billed. Type a quantity to bill more.',
@@ -11908,6 +11927,12 @@ export const pagesEn = {
   'visitsBy.finishNamed': 'Done: {text}',
   'visitsBy.addPhotoNamed': 'Add a photo: {text}',
   'records.error.notLifted': 'First note when the order to stop the work was lifted.',
+  'officeReminder.declaration':
+    'The last day to declare what you owe after a creditor’s claim is {day}',
+  'officeReminder.declarationPassed':
+    'The last day to declare what you owe after a creditor’s claim was {day}',
+  'officeReminder.maintenance': 'Maintenance: {count} jobs to do, the first by {day}',
+  'officeReminder.maintenance.one': 'Maintenance: 1 job to do by {day}',
   'officeReminder.inspection': 'Inspection: something is due by {day}',
   'officeReminder.inspectionPassed': 'Inspection: something was due by {day}',
   'visitsBy.confirmOpen':
@@ -12223,6 +12248,11 @@ export const pagesEn = {
   'officeReminder.term.one': '1 term you gave a subcontractor or supplier has passed',
   'officeReminder.contract': '{count} contracts with private customers have a last day to meet',
   'officeReminder.contract.one': '1 contract with a private customer has a last day to meet',
+  'officeReminder.toilets':
+    '{site}: {people} people planned together on {day}. The sector agreement then asks for more: toilets {toilets}, urinals {urinals}',
+  'officeReminder.review': '{site}: {count} risk assessments to look at again',
+  'officeReminder.review.one': '{site}: 1 risk assessment to look at again',
+  'officeReminder.reviewMore': '{count} more sites with a risk assessment to look at again',
   'officeReminder.receipts': '{site}: {count} waste removals without a receipt recorded',
   'officeReminder.pollution':
     '{site}: pollution we caused on {day}, and telling the authority or the client isn’t noted yet. Report at once; this page says whom to tell.',
