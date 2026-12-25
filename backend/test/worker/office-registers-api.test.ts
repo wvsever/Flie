@@ -164,6 +164,7 @@ describe('office registers', () => {
 
   it.each([
     '/company-papers',
+    '/company-paper-copies',
     '/office-tasks',
     '/office-ticks',
     '/tools',
@@ -202,7 +203,9 @@ describe('office registers', () => {
       'order',
     ],
     ['/company-papers', { ...PAPER, endsOn: '2027-02-30' }, 'endsOn', 'date'],
-    ['/company-papers', { ...PAPER, sentOn: addDays(today, 1) }, 'sentOn', 'not-after-today'],
+    ['/company-papers', { ...PAPER, closedOn: addDays(today, 1) }, 'closedOn', 'not-after-today'],
+    ['/company-paper-copies', { paperId: NOWHERE }, 'sentTo', 'required'],
+    ['/company-paper-copies', { paperId: NOWHERE, sentTo: 'A' }, 'reference', 'unknown'],
     ['/company-papers', { ...PAPER, replacesId: NOWHERE }, 'reference', 'unknown'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2 }, 'dueDay', 'required'],
     ['/office-tasks', { name: 'A', firstYear: 2026, dueMonth: 2, dueDay: 30 }, 'dueDay', 'date'],
@@ -259,6 +262,23 @@ describe('company papers and the office year', () => {
     ]);
     expect((await api('PUT', path, { ...lease, closedOn: today })).status).toBe(200);
     expect((await due())['papers']).toBe(0);
+  });
+
+  it('keeps every copy of a paper, which go with the paper', async () => {
+    const paper = await add('/company-papers', PAPER);
+    for (const sentTo of ['Architect (demo)', 'Client (demo)'])
+      await add('/company-paper-copies', { paperId: paper.id, sentTo, sentOn: today });
+    const copies = (await list('/company-paper-copies')).records;
+    expect(copies.map((copy) => copy['sentTo']).sort()).toEqual([
+      'Architect (demo)',
+      'Client (demo)',
+    ]);
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'company-paper-copy.added' LIMIT 1",
+    ).first<{ metadata: string }>();
+    expect(JSON.parse(audit?.metadata ?? '')).toEqual({ paperId: paper.id, sentOn: today });
+    expect((await api('DELETE', `/company-papers/${paper.id}`)).status).toBe(200);
+    expect(await count('company_paper_copies')).toBe(0);
   });
 
   it('ticks a line once a year, and a task of the company stops asking once ticked', async () => {
@@ -436,6 +456,50 @@ describe('company papers and the office year', () => {
     expect(await count()).toBe(4);
     const overview = await call('/api/v1/office-reminders', { cookie: admin });
     expect(await json(overview)).toMatchObject({ publicLetters: 4 });
+    await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
+    expect(await count()).toBe(0);
+  });
+
+  it('counts an advance asked for 30 days ago that did not come', async () => {
+    const PROJECT = '7b4e3f6d-9a5c-4d2e-8f3b-4c5d6e7f8a01';
+    const count = async () =>
+      (await new D1OfficeMailLog(env.DB).open('2026-01-05', today)).counts.publicAdvances;
+    const contract = await call(`/api/v1/projects/${PROJECT}/public-contract`, {
+      method: 'PUT',
+      cookie: admin,
+      body: {
+        version: 0,
+        authority: 'Town (synthetic)',
+        guaranteeBasisPoints: 500,
+        warrantyMonths: 12,
+        processingDays: 30,
+      },
+    });
+    expect(contract.status).toBe(200);
+    await env.DB.prepare(
+      `INSERT INTO public_advances (project_id, excluded_kind, vat, own_set_off, updated_at)
+       VALUES (?, 0, '21', 0, '2026-01-01T00:00:00Z')`,
+    )
+      .bind(PROJECT)
+      .run();
+    const set = (askedOn: string, receivedOn: string | null) =>
+      env.DB.prepare(
+        `UPDATE public_advances SET asked_on = ?1, received_on = ?2,
+           received_cents = CASE WHEN ?2 IS NULL THEN NULL ELSE 100000 END`,
+      )
+        .bind(askedOn, receivedOn)
+        .run();
+    // Not asked for yet: nothing to wait for.
+    expect(await count()).toBe(0);
+    await set(addDays(today, -29), null);
+    expect(await count()).toBe(0);
+    await set(addDays(today, -30), null);
+    expect(await count()).toBe(1);
+    const overview = await call('/api/v1/office-reminders', { cookie: admin });
+    expect(await json(overview)).toMatchObject({ publicAdvances: 1 });
+    await set(addDays(today, -30), today);
+    expect(await count()).toBe(0);
+    await set(addDays(today, -30), null);
     await env.DB.prepare(`UPDATE projects SET state = 'archived' WHERE id = ?`).bind(PROJECT).run();
     expect(await count()).toBe(0);
   });

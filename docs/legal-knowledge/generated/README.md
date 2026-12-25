@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1423. Passage ranges: 178960.
+Sources: 1427. Passage ranges: 179074.
 
 ## Extraction status
 
-- EXTRACTED: 1392
+- EXTRACTED: 1396
 - EXTRACTED_WITH_GAPS: 17
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -292,6 +292,8 @@ Sources: 1423. Passage ranges: 178960.
 | [Brugel decision 380 of 26 February 2026 on an amendment of the technical regulation for the Brussels electricity distribution grid](sources/brugel-decision-380-2026-electricity-technical-regulation-amendment.md) | VERIFIED | EXTRACTED | 31 |
 | [Brugel decision 414 of 20 October 2026 approving the proposed amendment of the technical regulation for the Brussels gas distribution grid, with the text of the amended regulation and its annexes; the amendments enter into force on 1 January 2027](sources/brugel-decision-414-2026-gas-technical-regulation.md) | FUTURE_EFFECTIVE | EXTRACTED_WITH_GAPS | 576 |
 | [Brugel decision 80 of 5 December 2018 approving the electricity and gas technical regulations proposed by Sibelga](sources/brugel-decision-80-2018-technical-regulations.md) | VERIFIED | EXTRACTED_WITH_GAPS | 913 |
+| [Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, French), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)](sources/brussels-renolution-premiums-guidance-2026-12-fr.md) | VERIFIED | EXTRACTED | 27 |
+| [Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, Dutch), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)](sources/brussels-renolution-premiums-guidance-2026-12-nl.md) | VERIFIED | EXTRACTED | 27 |
 | [Check inhoudingsplicht, the online check of FOD Financien and RSZ whether an invoice must be withheld for a contractor (not law)](sources/check-inhoudingsplicht-service.md) | VERIFIED | EXTRACTED | 2 |
 | [Circular 2018/C/73 on the exemption from paying over payroll withholding tax for shift work, specific measure for immovable works, FisconetPlus (not law)](sources/circular-2018-c-73-withholding-exemption-construction-shift-work.md) | VERIFIED | EXTRACTED | 11 |
 | [Circular 2020/C/38 on the exemption from paying over payroll withholding tax for undertakings doing immovable works in team work on site, FisconetPlus (not law)](sources/circular-2020-c-38-withholding-exemption-construction-teams.md) | VERIFIED | EXTRACTED | 38 |
@@ -500,6 +502,7 @@ Sources: 1423. Passage ranges: 178960.
 | [Royal decree of 31 May 1999 amending the royal decree of 11 March 1993 concerning child labour, NUMAC 1999012464](sources/be-1999012464-gazette-article.md) | VERIFIED | EXTRACTED | 18 |
 | [Royal decree of 1 July 2006 implementing articles 9ter and 9quater of the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2006022715](sources/be-2006022715-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
 | [Royal decree of 30 April 2007 amending the Dimona decree of 5 November 2002, NUMAC 2007022691, Gazette 5 June 2007](sources/be-2007022691-gazette-article.md) | VERIFIED | EXTRACTED | 34 |
+| [Flemish decree of 18 November 2011 amending the Energy Decree of 8 May 2009 (energy performance of buildings), NUMAC 2011035991, original Dutch Gazette page: arts. 1 to 30, without the formula image in point 2.1.3 of the annex](sources/be-2011035991-gazette-article.md) | VERIFIED | EXTRACTED | 57 |
 | [Act of 11 November 2013 introducing a new social and fiscal scheme for occasional workers in the hotel and catering sector, NUMAC 2013206335](sources/be-2013206335-gazette-article.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 21 December 2013 amending the royal decree of 27 December 2007, NUMAC 2013207188, original Dutch Gazette article](sources/be-2013207188-original.md) | VERIFIED | EXTRACTED | 9 |
 | [Act of 1 December 2016 amending the royal decree of 5 November 2002 introducing immediate employment declaration, NUMAC 2016206136](sources/be-2016206136-gazette-article.md) | VERIFIED | EXTRACTED | 8 |
@@ -510,6 +513,7 @@ Sources: 1423. Passage ranges: 178960.
 | [Royal decree of 3 October 2024 amending Books 1, 2 and 3 of the electrical installations rules (AREI/RGIE), NUMAC 2024009613, original Dutch Gazette page: arts. 1 to 62 without the annex (new chapter 7.1 of Book 1)](sources/be-2024009613-gazette-article.md) | VERIFIED | EXTRACTED | 195 |
 | [Flemish Government decree of 6 December 2024 amending VLAREBO, the decree of 12 December 2008 on title XVI of the decree of 5 April 1995, and VLAREL, NUMAC 2024011752, Gazette text](sources/be-2024011752-gazette-article.md) | VERIFIED | EXTRACTED | 56 |
 | [Brussels ministerial decree of 18 June 2025 delegating powers and signatures under arts. 84 to 86 of the ordinance of 3 May 2018 on works on the public road, NUMAC 2025004846, Gazette text](sources/be-2025004846-gazette-article.md) | VERIFIED | EXTRACTED | 13 |
+| [Notice adapting on 1 January 2026 the wage amounts of the Employment Contracts Act of 3 July 1978 (art. 131), NUMAC 2025203331, original Dutch Gazette page](sources/be-2025203331-gazette-article.md) | VERIFIED | EXTRACTED | 3 |
 | [The Belgian act transposing Directive (EU) 2024/2853 on liability for defective products (transposition deadline 9 December 2026), presumably amending Civil Code Book 6, arts. 6.41 to 6.53](sources/belgian-product-liability-transposition-2024-2853.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text](sources/breyne-act-1971.md) | VERIFIED | EXTRACTED | 32 |
 | [Act of 9 July 1971 on house building and the sale of dwellings to be built or under construction (Breyne Act), Justel consolidated text, new copy with readable characters](sources/breyne-act-1971-recopy-2026-12.md) | VERIFIED | EXTRACTED | 32 |

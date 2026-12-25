@@ -7,6 +7,8 @@ import { localToday, shiftDays } from '../shared/today';
 import { settle } from '../testing/settle';
 import { CompanyPapers } from './company-papers';
 import { DamageFiles } from './damage-files';
+import { DamageLetter } from './damage-letter';
+import type { CompanyPaper, DamageFile } from './office-rules';
 import { OfficeDue } from './office-due';
 import { OfficeYear } from './office-year';
 import { Tools } from './tools';
@@ -72,8 +74,6 @@ const PAPER = {
   endsOn: shiftDays(TODAY, 90),
   noticeBy: shiftDays(TODAY, 10),
   keptAt: 'Green binder',
-  sentTo: null,
-  sentOn: null,
   closedOn: null,
   replacesId: null,
 };
@@ -157,6 +157,38 @@ describe('office pages', () => {
     expect(page.root.querySelector('[role="alert"]')?.textContent).toContain('Someone else');
   });
 
+  it('names who had the renewed paper, and notes their copy of the new one', async () => {
+    const answers: Record<string, unknown> = {
+      '/company-papers': list(PAPER, { ...PAPER, id: 'p2', replacesId: 'p1' }),
+      '/company-paper-copies': list(
+        { id: 'c1', version: 1, paperId: 'p1', sentTo: 'Architect (demo)', sentOn: TODAY },
+        { id: 'c2', version: 1, paperId: 'p1', sentTo: 'Client (demo)', sentOn: null },
+        { id: 'c3', version: 1, paperId: 'p2', sentTo: 'client (demo) ', sentOn: null },
+      ),
+    };
+    const page = await render(CompanyPapers, answers);
+    expect(page.root.textContent).toContain('Had the paper before this one: Architect (demo).');
+    expect(page.root.textContent).not.toContain('before this one: Client');
+    await page.press('Copy sent today to Architect (demo)');
+    const sent = page.http.expectOne({ method: 'POST', url: '/api/v1/company-paper-copies' });
+    expect(sent.request.body).toMatchObject({
+      paperId: 'p2',
+      sentTo: 'Architect (demo)',
+      sentOn: TODAY,
+    });
+    sent.flush({});
+    await page.answer();
+    expect(page.root.querySelector('[role="status"]')?.textContent).toContain('Saved.');
+    // Another copy is typed under its paper.
+    await page.press('Note a copy: Yard lease (demo)');
+    page.type('copy-sentTo', 'Bank (demo)');
+    page.fixture.detectChanges();
+    page.root.querySelector('#copy-sentTo')?.closest('form')?.dispatchEvent(new Event('submit'));
+    expect(
+      page.http.expectOne({ method: 'POST', url: '/api/v1/company-paper-copies' }).request.body,
+    ).toMatchObject({ paperId: 'p2', sentTo: 'Bank (demo)', sentOn: TODAY });
+  });
+
   it('ticks a line of the office year, and marks an own line that is due', async () => {
     const page = await render(OfficeYear, {
       '/office-tasks': list({
@@ -212,6 +244,45 @@ describe('office pages', () => {
       dayCostCents: null,
       worksiteId: 's1',
     });
+  });
+
+  it('lists what is at one place to tick, and warns about a tool left at a closed site', async () => {
+    const tool = (id: string, name: string, over: object) => ({
+      ...DIGGER,
+      id,
+      name,
+      identifier: null,
+      hireEndsOn: null,
+      nextInspectionOn: null,
+      ...over,
+    });
+    const page = await render(Tools, {
+      ...LOOKUPS,
+      '/worksites': { worksites: [{ id: 's1', label: 'Harbour', state: 'archived' }] },
+      '/tools': list(
+        tool('t1', 'Digger', {}),
+        tool('t2', 'Laser', { worksiteId: null, vehicleId: 'v1' }),
+        tool('t3', 'Old drill', { goneOn: TODAY }),
+        tool('t4', 'Ladder', { worksiteId: null }),
+      ),
+    });
+    expect(badges(page.root)).toEqual(['Still at a closed site']);
+    const options = [...page.root.querySelectorAll('#tool-check-place option')].map((one) =>
+      one.textContent.trim(),
+    );
+    // A place without tools is not offered, and what is gone is not counted.
+    expect(options).toEqual([
+      'Choose a place',
+      'Harbour (1)',
+      'Van 1 (1)',
+      'no site or vehicle (1)',
+    ]);
+    page.type('tool-check-place', 's1');
+    await settle(page.fixture);
+    const sheet = page.root.querySelector('flie-tool-place-list .print-sheet')?.textContent ?? '';
+    expect(sheet).toContain('Digger');
+    expect(sheet).not.toContain('Old drill');
+    expect(sheet).not.toContain('Laser');
   });
 
   it('says that things handed over are not recorded while the choice is off', async () => {
@@ -308,6 +379,78 @@ describe('office pages', () => {
     );
     expect(sheet?.textContent).toContain('€1,200.00');
     expect(sheet?.textContent).not.toContain('Tell the insurer by');
+    const letter = page.root.querySelector('.office-paper')?.textContent ?? '';
+    expect(letter).toContain('Two drills');
+    expect(letter).toContain('Photos enclosed: 1.');
+    // No policy chosen: the insurer and the number stay open.
+    expect(letter).toContain('Policy number: …');
+  });
+
+  it('writes the report to the insurer first, and a question about the claim after it', () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    const fixture = TestBed.createComponent(DamageLetter);
+    const file: DamageFile = {
+      id: 'd1',
+      version: 1,
+      kind: 'theft',
+      happenedOn: '2026-12-01',
+      happenedAt: '07:15',
+      place: 'Harbour',
+      description: 'Two drills',
+      worksiteId: null,
+      vehicleId: null,
+      toolId: 't1',
+      paperId: 'p1',
+      policeReference: 'PV 12 (demo)',
+      claimNumber: null,
+      reportBy: null,
+      reportedOn: null,
+      answerBy: null,
+      estimatedCents: null,
+      ownShareCents: 25_000,
+      paidCents: null,
+      closedOn: null,
+    };
+    const policy: CompanyPaper = {
+      id: 'p1',
+      version: 1,
+      kind: 'insurance',
+      name: 'Tools policy',
+      otherParty: 'Insurer (demo)',
+      reference: 'POL-1',
+      startsOn: null,
+      endsOn: null,
+      noticeBy: null,
+      keptAt: null,
+      closedOn: null,
+      replacesId: null,
+    };
+    const text = (changes: Partial<DamageFile> = {}): string => {
+      fixture.componentRef.setInput('file', { ...file, ...changes });
+      fixture.componentRef.setInput('policy', policy);
+      fixture.componentRef.setInput('items', ['Drill set']);
+      fixture.componentRef.setInput('photos', 0);
+      fixture.componentRef.setInput('today', '2026-12-02');
+      fixture.detectChanges();
+      return (
+        (fixture.nativeElement as HTMLElement).querySelector('.office-paper')?.textContent ?? ''
+      );
+    };
+    const report = text();
+    for (const part of ['Insurer (demo)', 'POL-1', '07:15', 'Drill set', 'PV 12 (demo)'])
+      expect(report).toContain(part);
+    // Nothing empty is mentioned, and the own share is not the insurer's news.
+    for (const part of ['estimate', 'Photos', '250']) expect(report).not.toContain(part);
+
+    const ask = text({ reportedOn: '2026-12-02' });
+    expect(ask).toContain('We have no claim number yet.');
+    expect(ask).toContain('when we can expect your decision');
+    const paid = text({ reportedOn: '2026-12-02', claimNumber: 'C-9', paidCents: 50_000 });
+    expect(paid).toContain('Claim number: C-9');
+    expect(paid).toContain('You have paid €500.00.');
+    expect(paid).not.toContain('no claim number');
   });
 
   it('lists a van’s products per unit, with what the sheet lacks, and nothing for an empty van', async () => {

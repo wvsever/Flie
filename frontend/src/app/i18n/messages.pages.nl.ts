@@ -1624,6 +1624,15 @@ export const pagesNl: PageMessages = {
   'claimStatement.kind.item': 'Post van de opmetingsstaat',
   'claimStatement.kind.order': 'Bijkomend werk op schriftelijk bevel',
   'claimStatement.kind.proposed': 'Werk aan een voorgestelde prijs, nog niet aanvaard',
+  'claimStatement.kind.revision': 'Prijsherziening',
+  'claimStatement.revisionHint':
+    'Alleen als je opdracht een herzieningsclausule heeft. Vul de coëfficiënt p in die de formule geeft; Flie heeft geen indexcijfers en gaat niet na of een herziening verschuldigd is.',
+  'claimStatement.revisionFactor': 'Herzieningscoëfficiënt (bijvoorbeeld 1,0345)',
+  'claimStatement.revisionBase':
+    'Bedrag waarop hij geldt (€), als dat niet het totaal van de regels hierboven is',
+  'claimStatement.revisionCalculator':
+    'De rekenhulp voor prijsherziening openen in een nieuw tabblad',
+  'claimStatement.revisionLine': 'Prijsherziening van {base} met coëfficiënt {factor}',
   'claimStatement.description': 'Omschrijving',
   'claimStatement.unit': 'Eenheid',
   'claimStatement.price': 'Eenheidsprijs zonder btw (€)',
@@ -1662,6 +1671,19 @@ export const pagesNl: PageMessages = {
   'claimStatement.signature': 'Naam en handtekening van de aannemer:',
   'claimStatement.source':
     'Koninklijk besluit van 14 januari 2013, art. 95, § 1; geen specialist heeft dit nagekeken. De overheid kijkt de staat na en kan hem verbeteren. Je opdrachtdocumenten kunnen een andere vorm vragen.',
+  'claimAccepted.title': 'Wat de overheid aanvaardde',
+  'claimAccepted.hint':
+    'De overheid kan je staat verbeteren. Haar proces-verbaal vermeldt welke werken zij aanvaardt en welk bedrag volgens haar verschuldigd is; zij vraagt je een factuur voor dat bedrag (koninklijk besluit van 14 januari 2013, art. 95, § 2). Vul alleen de regels in die zij verbeterde, zonder btw. Je schuldvordering en het document blijven zoals ze zijn.',
+  'claimAccepted.line': '{name}: gevraagd {amount}, aanvaard (€)',
+  'claimAccepted.bad': 'Vul een bedrag in, bijvoorbeeld 1250,00.',
+  'claimAccepted.less': '{amount} minder dan gevraagd',
+  'claimAccepted.more': '{amount} meer dan gevraagd',
+  'claimAccepted.same': 'evenveel als gevraagd',
+  'claimAccepted.none': 'Geen verbetering genoteerd.',
+  'claimAccepted.total':
+    'Met de andere regels zoals gevraagd is {amount} aanvaard: {difference}. Vergelijk dit met het bedrag in het proces-verbaal.',
+  'claimAccepted.save': 'Verbeteringen opslaan',
+  'claimAccepted.saved': 'Verbeteringen opgeslagen; de schuldvordering zelf blijft {amount}.',
   'tender.title': 'Openbare aanbesteding',
   'tender.intro':
     'Voor een offerte die u bij een overheid indient. Neem de dagen over uit de uitnodiging en de brieven, en Flie berekent voor elke stap de laatste dag. Flie dient geen offerte in, verstuurt niets en noemt geen enkele prijs normaal.',
@@ -7696,6 +7718,8 @@ export const pagesNl: PageMessages = {
   'weatherStop.crewAbsent': 'Wie werkte niet',
   'weatherStop.recordAbsent': 'Dag registreren',
   'weatherStop.absentWorked': 'er is die dag tijd geregistreerd, kijk dit na',
+  'timesheets.weatherDay':
+    'Geregistreerd als niet gewerkt door het weer: {days}. Er is die dag ook tijd geregistreerd. Kijk dit na voor je goedkeurt.',
   'weatherStop.absentHint':
     'Een dag waarop iemand niet moest komen of niet kon beginnen, wordt als hele dag geregistreerd, zonder verloren uren. Flie beslist niet of die dag betaald wordt of tijdelijke werkloosheid is, en stuurt geen mededeling naar de RVA.',
   'weatherStop.error.choiceOff':
@@ -7777,6 +7801,17 @@ export const pagesNl: PageMessages = {
   'priceRevision.same': 'De prijs verandert niet.',
   'priceRevision.weights': 'De twee gewichten zijn samen meer dan 1. Kijk ze na in uw contract.',
   'priceRevision.incomplete': 'Vul de prijs, beide gewichten en de indexwaarden die meetellen in.',
+  'priceRevision.line.link': 'Een prijsherziening voor deze factuur berekenen',
+  'priceRevision.line.title': 'Op de ontwerpfactuur zetten',
+  'priceRevision.line.notDraft': 'Dit is geen ontwerpfactuur meer, dus er kan niets meer bij.',
+  'priceRevision.line.nothing':
+    'Zodra de berekening een verschil geeft, kun je het hier toevoegen.',
+  'priceRevision.line.amount': 'Toe te voegen regel: {amount}, exclusief btw',
+  'priceRevision.line.hint':
+    'Voegt één regel toe met alleen het verschil. De prijs zelf moet al op deze of een vroegere factuur staan. Kijk daarna de btw op de factuur na.',
+  'priceRevision.line.add': 'Aan het ontwerp toevoegen',
+  'priceRevision.line.text': 'Prijsherziening: {worked}',
+  'priceRevision.line.short': 'Prijsherziening volgens het contract',
   'priceRevision.note.contract':
     'Alleen uw contract zegt of de prijs wordt herzien, met welke formule en op welke datums. Een andere formule geeft een ander resultaat. De herziene prijs wordt één keer afgerond, op de cent; uw contract kan anders afronden.',
   'priceRevision.note.public':
@@ -9832,6 +9867,9 @@ export const pagesNl: PageMessages = {
   'followUps.validUntil': 'De prijs geldt tot en met',
   'followUps.askAgainOn': 'Opnieuw navragen op',
   'followUps.askIn': 'Over {days} dagen',
+  'followUps.holdsFor': 'Prijs geldt tot {days} dagen na verzending',
+  'followUps.lostHint':
+    'Bedragen zijn inclusief btw en tellen de nieuwste versie van elke offerte.',
   'followUps.reason': 'Waarom ging ze verloren?',
   'followUps.reason.none': 'Geen reden opgegeven',
   'followUps.reason.price': 'Prijs',
@@ -10656,6 +10694,13 @@ export const pagesNl: PageMessages = {
   'companyPapers.noticeShown': 'opzeggen tegen {date}',
   'companyPapers.keptShown': 'ligt: {place}',
   'companyPapers.sentShown': 'Kopie gestuurd naar {to} op {date}',
+  'companyPapers.sentToHint': 'Het bedrijf of kantoor volstaat; geen privéadres.',
+  'companyPapers.sentNoDay': 'Kopie gestuurd naar {to}',
+  'companyPapers.hadOld': 'Had het vorige papier: {to}. Nog geen kopie van dit papier genoteerd.',
+  'companyPapers.sentToday': 'Vandaag gestuurd',
+  'companyPapers.sentTodayTo': 'Kopie vandaag gestuurd naar {to}',
+  'companyPapers.addCopy': 'Kopie noteren',
+  'companyPapers.removeCopy': 'De kopie naar {to} verwijderen',
   'companyPapers.copies': 'Wie een kopie van uw verzekering vraagt',
   'companyPapers.copies.tenYear':
     'Woningen met tienjarige aansprakelijkheid: het attest gaat naar de klant en de architect voor het werk begint.',
@@ -10760,6 +10805,14 @@ export const pagesNl: PageMessages = {
   'tools.hireSoon': 'Huur eindigt binnenkort',
   'tools.inspectionPassed': 'Keuringsdag voorbij',
   'tools.inspectionSoon': 'Keuring binnenkort',
+  'tools.siteClosed': 'Nog op een afgesloten werf',
+  'tools.check.title': 'Nakijken wat er is',
+  'tools.check.hint':
+    'Een lijst per werf of voertuig om af te drukken en ter plaatse aan te vinken. Pas daarna het register aan; wat je op papier aanvinkt, verandert niets in Flie.',
+  'tools.check.choose': 'Kies een plaats',
+  'tools.check.sheet': '{company}: {place}, {date}',
+  'tools.check.there': 'Aanwezig',
+  'tools.check.remark': 'Opmerking',
   'tools.hireShown': 'huur eindigt op {date}',
   'tools.inspectionShown': 'keuring tegen {date}',
   'workerItems.title': 'Materiaal aan werknemers',
@@ -10855,7 +10908,29 @@ export const pagesNl: PageMessages = {
     'Hoogstens 20, zonder herkenbare mensen. Ze blijven zolang het dossier blijft.',
   'damage.summary': 'Samenvatting voor de verzekeraar',
   'damage.summaryHint':
-    'Gemaakt van wat het kantoor intypte. Kijk na voor u het verstuurt: Flie verstuurt niets.',
+    'Gemaakt van wat het kantoor intypte. Kijk het na voor je het verstuurt: Flie verstuurt niets.',
+  'damage.letter.report': 'Brief: aangifte bij de verzekeraar',
+  'damage.letter.ask': 'Brief: vraag over het schadedossier',
+  'damage.letterHint':
+    'Een ontwerp met wat je in dit dossier typte. Vul de stippellijnen in en leg de brief naast je polis. Flie verstuurt niets.',
+  'damage.doc.to': 'Aan: {name}',
+  'damage.doc.policy': 'Polisnummer: {number}',
+  'damage.doc.claim': 'Nummer van het schadedossier: {number}',
+  'damage.doc.report': 'Wij melden u het volgende. {what}: {happened}.',
+  'damage.doc.items': 'Het gaat om: {names}.',
+  'damage.doc.police': 'Nummer van het proces-verbaal: {number}.',
+  'damage.doc.estimated': 'Wij schatten de schade op {amount}. Dit is een eerste schatting.',
+  'damage.doc.photos': 'Foto’s als bijlage: {count}.',
+  'damage.doc.confirm':
+    'Wilt u bevestigen dat u deze aangifte ontving, en ons het nummer van het schadedossier meedelen en wat u nog van ons nodig hebt?',
+  'damage.doc.told': 'Op {date} meldden wij u het volgende. {what}: {happened}.',
+  'damage.doc.askNumber':
+    'Wij hebben nog geen nummer van het schadedossier. Wilt u ons dat bezorgen?',
+  'damage.doc.askDecision':
+    'Wilt u ons laten weten hoever het dossier staat, wat u nog van ons nodig hebt en wanneer wij uw beslissing mogen verwachten?',
+  'damage.doc.askRest':
+    'U betaalde {amount}. Wilt u ons laten weten hoe u aan dit bedrag komt en of er nog een betaling volgt?',
+  'damage.doc.sign': 'Voor de onderneming:',
   'loads.title': 'Gevaarlijke producten in de bestelwagen',
   'loads.hint': 'Wat er in elk voertuig ligt, met een lijst om af te drukken en erin te leggen.',
   'loads.never':
@@ -12496,6 +12571,10 @@ export const pagesNl: PageMessages = {
     '{count} bemalingen van vorig jaar: ga na wie voor 15 maart de aangifte indient',
   'officeReminder.pumping.one':
     '1 bemaling van vorig jaar: ga na wie voor 15 maart de aangifte indient',
+  'officeReminder.publicAdvances':
+    '{count} voorschotten op overheidsopdrachten zijn 30 dagen of langer geleden gevraagd en nog niet ontvangen',
+  'officeReminder.publicAdvances.one':
+    '1 voorschot op een overheidsopdracht is 30 dagen of langer geleden gevraagd en nog niet ontvangen',
   'officeReminder.publicLetters':
     '{count} brieven bij overheidsopdrachten moeten snel weg, of zijn te laat',
   'officeReminder.publicLetters.one':
@@ -13024,4 +13103,15 @@ export const pagesNl: PageMessages = {
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',
   'followUps.mailSubject': 'Onze offerte: {title}',
+  'apprentices.siteNote':
+    'Dit is een hulp op basis van de gepubliceerde planning, alleen voor jouw werven. Spreek met kantoor af wat er moet veranderen.',
+  'choices.apprenticeSiteNotes.title': 'Meldingen over leerlingen voor werfleiders',
+  'choices.apprenticeSiteNotes.question':
+    'Mogen werfleiders de meldingen over leerlingen en jonge werknemers op hun eigen werven zien?',
+  'choices.apprenticeSiteNotes.on': 'Ja, voor vandaag en morgen',
+  'choices.apprenticeSiteNotes.what':
+    'Niets nieuws. Een werfleider ziet in de controle Klaar om te starten alleen de melding, zoals een schooldag, geen begeleider op de werf of te lange uren voor een minderjarige. Uit een melding kan blijken dat iemand minderjarig is. De verjaardag, de schooldagen, de begeleider en de overeenkomst blijven bij kantoor. Dit werkt alleen zolang je leerlingen noteert.',
+  'choices.apprenticeSiteNotes.law':
+    'De Arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Zeg de betrokkenen wie deze meldingen ziet. Flie waarschuwt alleen en blokkeert niets. Een AI-lezing; geen jurist keek ze na.',
+  'choices.apprenticeSiteNotes.link': 'Open de leerlingen en jonge werknemers',
 };

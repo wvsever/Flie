@@ -1642,6 +1642,15 @@ export const pagesFr: PageMessages = {
   'claimStatement.kind.item': 'Poste du métré',
   'claimStatement.kind.order': 'Travaux supplémentaires sur ordre écrit',
   'claimStatement.kind.proposed': 'Travaux à un prix proposé, pas encore accepté',
+  'claimStatement.kind.revision': 'Révision des prix',
+  'claimStatement.revisionHint':
+    'Uniquement si votre marché contient une clause de révision. Indiquez le coefficient p que donne sa formule ; Flie n’a pas d’indices et ne vérifie pas si une révision est due.',
+  'claimStatement.revisionFactor': 'Coefficient de révision (par exemple 1,0345)',
+  'claimStatement.revisionBase':
+    'Montant concerné (€), si ce n’est pas le total des lignes ci-dessus',
+  'claimStatement.revisionCalculator':
+    'Ouvrir le calculateur de révision des prix dans un nouvel onglet',
+  'claimStatement.revisionLine': 'Révision des prix de {base} au coefficient {factor}',
   'claimStatement.description': 'Description',
   'claimStatement.unit': 'Unité',
   'claimStatement.price': 'Prix unitaire hors TVA (€)',
@@ -1680,6 +1689,19 @@ export const pagesFr: PageMessages = {
   'claimStatement.signature': 'Nom et signature de l’entrepreneur :',
   'claimStatement.source':
     'Arrêté royal du 14 janvier 2013, art. 95, § 1er ; aucun spécialiste n’a vérifié ceci. L’autorité vérifie l’état et peut le corriger. Vos documents du marché peuvent demander une autre forme.',
+  'claimAccepted.title': 'Ce que l’autorité a accepté',
+  'claimAccepted.hint':
+    'L’autorité peut corriger votre état. Son procès-verbal mentionne les travaux qu’elle accepte et le montant qu’elle estime dû ; elle vous demande une facture de ce montant (arrêté royal du 14 janvier 2013, art. 95, § 2). Indiquez seulement les lignes corrigées, hors TVA. Votre déclaration et son document restent inchangés.',
+  'claimAccepted.line': '{name} : demandé {amount}, accepté (€)',
+  'claimAccepted.bad': 'Indiquez un montant, par exemple 1250,00.',
+  'claimAccepted.less': '{amount} de moins que demandé',
+  'claimAccepted.more': '{amount} de plus que demandé',
+  'claimAccepted.same': 'autant que demandé',
+  'claimAccepted.none': 'Aucune correction notée.',
+  'claimAccepted.total':
+    'Avec les autres lignes telles que demandées, {amount} est accepté : {difference}. Comparez avec le montant du procès-verbal.',
+  'claimAccepted.save': 'Enregistrer les corrections',
+  'claimAccepted.saved': 'Corrections enregistrées ; la déclaration elle-même reste à {amount}.',
   'tender.title': 'Marché public : la soumission',
   'tender.intro':
     'Pour un devis que vous remettez à une autorité publique. Recopiez les jours de l’invitation et des lettres, et Flie calcule le dernier jour pour chaque étape. Flie ne dépose aucune offre, n’envoie rien et ne dit d’aucun prix qu’il est normal.',
@@ -7768,6 +7790,8 @@ export const pagesFr: PageMessages = {
   'weatherStop.crewAbsent': 'Qui n’a pas travaillé',
   'weatherStop.recordAbsent': 'Enregistrer la journée',
   'weatherStop.absentWorked': 'du temps a été enregistré ce jour-là, à vérifier',
+  'timesheets.weatherDay':
+    'Enregistré comme non travaillé à cause des intempéries : {days}. Du temps est aussi enregistré ce jour-là. Vérifiez avant d’approuver.',
   'weatherStop.absentHint':
     'Un jour où quelqu’un a été prévenu de ne pas venir ou n’a pas pu commencer est enregistré comme journée entière, sans heures perdues. Flie ne décide pas si ce jour est payé ou relève du chômage temporaire, et n’envoie aucune communication à l’ONEM.',
   'weatherStop.error.choiceOff':
@@ -7850,6 +7874,17 @@ export const pagesFr: PageMessages = {
   'priceRevision.weights': 'Les deux poids dépassent 1 ensemble. Vérifiez-les dans votre contrat.',
   'priceRevision.incomplete':
     'Indiquez le prix, les deux poids et les valeurs des indices qui comptent.',
+  'priceRevision.line.link': 'Calculer une révision de prix pour cette facture',
+  'priceRevision.line.title': 'L’ajouter au projet de facture',
+  'priceRevision.line.notDraft': 'Ce n’est plus un projet de facture : rien ne peut y être ajouté.',
+  'priceRevision.line.nothing':
+    'Dès que le calcul donne une différence, vous pouvez l’ajouter ici.',
+  'priceRevision.line.amount': 'Ligne à ajouter : {amount}, hors TVA',
+  'priceRevision.line.hint':
+    'Ajoute une seule ligne avec la différence. Le prix lui-même doit déjà figurer sur cette facture ou sur une précédente. Vérifiez ensuite la TVA sur la facture.',
+  'priceRevision.line.add': 'Ajouter au projet',
+  'priceRevision.line.text': 'Révision de prix : {worked}',
+  'priceRevision.line.short': 'Révision de prix selon le contrat',
   'priceRevision.note.contract':
     'Seul votre contrat dit si le prix est révisé, avec quelle formule et à quelles dates. Une autre formule donne un autre résultat. Le prix révisé est arrondi une seule fois, au cent ; votre contrat peut arrondir autrement.',
   'priceRevision.note.public':
@@ -9922,6 +9957,9 @@ export const pagesFr: PageMessages = {
   'followUps.validUntil': 'Le prix vaut jusqu’au',
   'followUps.askAgainOn': 'Relancer le',
   'followUps.askIn': 'Dans {days} jours',
+  'followUps.holdsFor': 'Prix valable {days} jours après l’envoi',
+  'followUps.lostHint':
+    'Les montants sont TVA comprise et comptent la dernière version de chaque devis.',
   'followUps.reason': 'Pourquoi a-t-il été perdu ?',
   'followUps.reason.none': 'Aucune raison indiquée',
   'followUps.reason.price': 'Prix',
@@ -10750,6 +10788,14 @@ export const pagesFr: PageMessages = {
   'companyPapers.noticeShown': 'résilier au plus tard le {date}',
   'companyPapers.keptShown': 'se trouve : {place}',
   'companyPapers.sentShown': 'Copie envoyée à {to} le {date}',
+  'companyPapers.sentToHint': 'L’entreprise ou le bureau suffit ; pas d’adresse privée.',
+  'companyPapers.sentNoDay': 'Copie envoyée à {to}',
+  'companyPapers.hadOld':
+    'Avait le document précédent : {to}. Aucune copie de celui-ci n’est encore notée.',
+  'companyPapers.sentToday': 'Envoyée aujourd’hui',
+  'companyPapers.sentTodayTo': 'Copie envoyée aujourd’hui à {to}',
+  'companyPapers.addCopy': 'Noter une copie',
+  'companyPapers.removeCopy': 'Supprimer la copie envoyée à {to}',
   'companyPapers.copies': 'Qui demande une copie de votre assurance',
   'companyPapers.copies.tenYear':
     'Logements avec responsabilité décennale : l’attestation va au client et à l’architecte avant le début des travaux.',
@@ -10854,6 +10900,14 @@ export const pagesFr: PageMessages = {
   'tools.hireSoon': 'La location se termine bientôt',
   'tools.inspectionPassed': 'Jour de contrôle passé',
   'tools.inspectionSoon': 'Contrôle proche',
+  'tools.siteClosed': 'Encore sur un chantier clôturé',
+  'tools.check.title': 'Vérifier ce qui s’y trouve',
+  'tools.check.hint':
+    'Une liste par chantier ou véhicule à imprimer et à cocher sur place. Corrigez ensuite le registre ; ce que vous cochez sur papier ne change rien dans Flie.',
+  'tools.check.choose': 'Choisissez un lieu',
+  'tools.check.sheet': '{company} : {place}, {date}',
+  'tools.check.there': 'Présent',
+  'tools.check.remark': 'Remarque',
   'tools.hireShown': 'la location se termine le {date}',
   'tools.inspectionShown': 'contrôle au plus tard le {date}',
   'workerItems.title': 'Matériel remis aux travailleurs',
@@ -10950,6 +11004,29 @@ export const pagesFr: PageMessages = {
   'damage.summary': 'Résumé pour l’assureur',
   'damage.summaryHint':
     'Établi d’après ce que le bureau a saisi. Vérifiez-le avant de l’envoyer : Flie n’envoie rien.',
+  'damage.letter.report': 'Lettre : déclaration à l’assureur',
+  'damage.letter.ask': 'Lettre : question sur le sinistre',
+  'damage.letterHint':
+    'Un projet établi d’après ce que vous avez saisi dans ce dossier. Complétez les pointillés et comparez avec votre police. Flie n’envoie rien.',
+  'damage.doc.to': 'À : {name}',
+  'damage.doc.policy': 'Numéro de police : {number}',
+  'damage.doc.claim': 'Numéro du sinistre : {number}',
+  'damage.doc.report': 'Nous vous déclarons ce qui suit. {what} : {happened}.',
+  'damage.doc.items': 'Sont concernés : {names}.',
+  'damage.doc.police': 'Numéro du procès-verbal : {number}.',
+  'damage.doc.estimated':
+    'Nous estimons les dommages à {amount}. Il s’agit d’une première estimation.',
+  'damage.doc.photos': 'Photos jointes : {count}.',
+  'damage.doc.confirm':
+    'Veuillez confirmer la réception de cette déclaration et nous communiquer le numéro du sinistre ainsi que ce qu’il vous faut encore de notre part.',
+  'damage.doc.told': 'Le {date}, nous vous avons déclaré ce qui suit. {what} : {happened}.',
+  'damage.doc.askNumber':
+    'Nous n’avons pas encore de numéro de sinistre. Veuillez nous le communiquer.',
+  'damage.doc.askDecision':
+    'Veuillez nous dire où en est le dossier, ce qu’il vous faut encore de notre part et quand nous pouvons attendre votre décision.',
+  'damage.doc.askRest':
+    'Vous avez payé {amount}. Veuillez nous dire comment vous avez calculé ce montant et si un autre paiement suivra.',
+  'damage.doc.sign': 'Pour l’entreprise :',
   'loads.title': 'Produits dangereux dans la camionnette',
   'loads.hint': 'Ce qui se trouve dans chaque véhicule, avec une liste à imprimer et à y garder.',
   'loads.never':
@@ -12615,6 +12692,10 @@ export const pagesFr: PageMessages = {
     '{count} pompages de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
   'officeReminder.pumping.one':
     '1 pompage de l’année passée : vérifiez qui introduit la déclaration avant le 15 mars',
+  'officeReminder.publicAdvances':
+    '{count} avances sur des marchés publics ont été demandées il y a 30 jours ou plus et ne sont pas reçues',
+  'officeReminder.publicAdvances.one':
+    '1 avance sur un marché public a été demandée il y a 30 jours ou plus et n’est pas reçue',
   'officeReminder.publicLetters':
     '{count} lettres pour des marchés publics doivent partir bientôt, ou sont en retard',
   'officeReminder.publicLetters.one':
@@ -13154,4 +13235,15 @@ export const pagesFr: PageMessages = {
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',
   'followUps.mailSubject': 'Notre devis : {title}',
+  'apprentices.siteNote':
+    'Ceci est une aide basée sur le planning publié, pour vos chantiers uniquement. Convenez avec le bureau de ce qu’il faut changer.',
+  'choices.apprenticeSiteNotes.title': 'Remarques sur les apprentis pour les chefs de chantier',
+  'choices.apprenticeSiteNotes.question':
+    'Les chefs de chantier peuvent-ils voir les remarques sur les apprentis et les jeunes travailleurs de leurs propres chantiers ?',
+  'choices.apprenticeSiteNotes.on': 'Oui, pour aujourd’hui et demain',
+  'choices.apprenticeSiteNotes.what':
+    'Rien de nouveau. Dans le contrôle Prêt à commencer, un chef de chantier voit uniquement la remarque, par exemple un jour d’école, pas de tuteur sur le chantier ou des heures trop longues pour un mineur. Une remarque peut révéler qu’une personne est mineure. L’anniversaire, les jours d’école, le tuteur et le contrat restent au bureau. Cela ne fonctionne que si vous notez les apprentis.',
+  'choices.apprenticeSiteNotes.law':
+    'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Dites aux personnes concernées qui voit ces remarques. Flie avertit seulement et ne bloque rien. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.apprenticeSiteNotes.link': 'Ouvrir les apprentis et jeunes travailleurs',
 };

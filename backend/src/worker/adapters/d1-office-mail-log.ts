@@ -11,6 +11,7 @@ import { OFFICE_DUE } from './d1-office-register-store';
 import type { Row as StoredRow } from './d1-records';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
 import { toTender, type TenderRow } from './d1-tender-store';
+import { PUBLIC_ADVANCES_WAITING } from './public-advances-waiting';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
 import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
 
@@ -54,7 +55,8 @@ const PAPERS_DUE = `SELECT
      OR (provisional = 1 AND date(valid_until, '-3 months', '-30 days') <= ?1)
   ) AS recognitions,
   ${PUMPING_RETURNS_DUE} AS pumping,
-  ${PUBLIC_LETTERS_DUE} AS publicLetters`;
+  ${PUBLIC_LETTERS_DUE} AS publicLetters,
+  ${PUBLIC_ADVANCES_WAITING} AS publicAdvances`;
 
 /** As many tenders as the Overview reads, latest last day first. */
 const TENDERS = 'SELECT * FROM quotation_tenders ORDER BY closes_on DESC, quotation_id LIMIT 500';

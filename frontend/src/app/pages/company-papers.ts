@@ -1,14 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { MessageKey } from '../i18n/messages';
-import { PAPER_KINDS, paperMark, type CompanyPaper, type Mark } from './office-rules';
+import {
+  PAPER_KINDS,
+  paperMark,
+  stillWithOld,
+  type CompanyPaper,
+  type Mark,
+  type PaperCopy,
+} from './office-rules';
 import { RegisterForm, type FieldValues, type FormField } from './register-form';
-import { RegisterPage } from './register-page';
+import { RegisterPage, type Register } from './register-page';
 
 /**
  * The company's own papers with an end or notice day (BC67, ADR 0137), for administrators:
- * insurance, leases, recognition and contracts, where each is kept and to whom a copy went. The
- * office types the days from the paper; Flie works out no term and gives no notice itself.
+ * insurance, leases, recognition and contracts, where each is kept and to whom copies went. After a
+ * renewal it names who had the old one. The office types the days from the paper; Flie works out no
+ * term, gives no notice and sends no copy itself.
  */
 @Component({
   selector: 'flie-company-papers',
@@ -65,8 +73,44 @@ import { RegisterPage } from './register-page';
                     }
                   </span>
                   <span class="row-meta">{{ details(line.paper) }}</span>
-                  @if (line.paper.sentTo !== null || line.paper.sentOn !== null) {
-                    <span class="row-meta">{{ copies(line.paper) }}</span>
+                  @for (copy of line.copies; track copy.id) {
+                    <span class="row-meta">
+                      {{ copyText(copy) }}
+                      <button
+                        type="button"
+                        class="link-button"
+                        [disabled]="busy()"
+                        [attr.aria-label]="i18n.t('companyPapers.removeCopy', { to: copy.sentTo })"
+                        (click)="remove(copy, copyText(copy), copyPath)"
+                      >
+                        {{ i18n.t('office.remove') }}
+                      </button>
+                    </span>
+                  }
+                  @for (to of line.waiting; track to) {
+                    <span class="row-meta">
+                      {{ i18n.t('companyPapers.hadOld', { to }) }}
+                      <button
+                        type="button"
+                        class="link-button"
+                        [disabled]="busy()"
+                        [attr.aria-label]="i18n.t('companyPapers.sentTodayTo', { to })"
+                        (click)="addCopy(line.paper, { sentTo: to, sentOn: today() })"
+                      >
+                        {{ i18n.t('companyPapers.sentToday') }}
+                      </button>
+                    </span>
+                  }
+                  @if (copying() === line.paper.id) {
+                    <flie-register-form
+                      prefix="copy"
+                      [fields]="copyFields()"
+                      [value]="newCopy()"
+                      [busy]="busy()"
+                      [cancellable]="true"
+                      (saved)="addCopy(line.paper, $event)"
+                      (cancelled)="copying.set(null)"
+                    />
                   }
                 </div>
                 <div class="row-actions">
@@ -81,6 +125,16 @@ import { RegisterPage } from './register-page';
                       {{ i18n.t('companyPapers.renew') }}
                     </button>
                   }
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    [disabled]="busy()"
+                    [attr.aria-label]="i18n.t('companyPapers.addCopy') + ': ' + line.paper.name"
+                    [attr.aria-expanded]="copying() === line.paper.id"
+                    (click)="startCopy(line.paper)"
+                  >
+                    {{ i18n.t('companyPapers.addCopy') }}
+                  </button>
                   <button
                     type="button"
                     class="btn btn-secondary"
@@ -172,8 +226,6 @@ export class CompanyPapers extends RegisterPage<CompanyPaper> {
       type: 'date',
     },
     { name: 'keptAt', label: 'companyPapers.keptAt', type: 'text', max: 100 },
-    { name: 'sentTo', label: 'companyPapers.sentTo', type: 'text', max: 160 },
-    { name: 'sentOn', label: 'companyPapers.sentOn', type: 'date', max: this.today() },
     {
       name: 'closedOn',
       label: 'companyPapers.closedOn',
@@ -182,11 +234,35 @@ export class CompanyPapers extends RegisterPage<CompanyPaper> {
       max: this.today(),
     },
   ]);
+  protected readonly copyPath = '/company-paper-copies';
+  private readonly copies = signal<readonly PaperCopy[]>([]);
+  /** The paper a copy is being typed for. */
+  protected readonly copying = signal<string | null>(null);
+  protected readonly newCopy = signal<FieldValues>({});
+  protected readonly copyFields = computed((): FormField[] => [
+    {
+      name: 'sentTo',
+      label: 'companyPapers.sentTo',
+      hint: 'companyPapers.sentToHint',
+      type: 'text',
+      max: 160,
+      required: true,
+    },
+    { name: 'sentOn', label: 'companyPapers.sentOn', type: 'date', max: this.today() },
+  ]);
   private readonly marked = computed(() =>
-    this.records().map((paper) => ({
-      paper,
-      mark: paperMark(paper, this.records(), this.today()),
-    })),
+    this.records().map((paper) => {
+      const mark = paperMark(paper, this.records(), this.today());
+      return {
+        paper,
+        mark,
+        copies: this.copies().filter((copy) => copy.paperId === paper.id),
+        waiting:
+          mark === 'closed' || mark === 'renewed' || mark === 'ended'
+            ? []
+            : stillWithOld(paper, this.copies()),
+      };
+    }),
   );
   protected readonly past = computed(
     () => this.marked().filter(({ mark }) => mark === 'closed' || mark === 'renewed').length,
@@ -226,10 +302,28 @@ export class CompanyPapers extends RegisterPage<CompanyPaper> {
       .filter((part) => part !== null)
       .join(' · ');
   }
-  protected copies(paper: CompanyPaper): string {
-    return this.i18n.t('companyPapers.sentShown', {
-      to: paper.sentTo ?? '…',
-      date: paper.sentOn === null ? '…' : this.date(paper.sentOn),
+  protected override async load(): Promise<void> {
+    const [copies] = await Promise.all([
+      this.api.get<Register<PaperCopy>>(this.copyPath),
+      super.load(),
+    ]);
+    this.copies.set(copies.records);
+  }
+  protected copyText({ sentTo, sentOn }: PaperCopy): string {
+    return sentOn === null
+      ? this.i18n.t('companyPapers.sentNoDay', { to: sentTo })
+      : this.i18n.t('companyPapers.sentShown', { to: sentTo, date: this.date(sentOn) });
+  }
+  protected startCopy(paper: CompanyPaper): void {
+    this.message.set(null);
+    this.newCopy.set({ sentOn: this.today() });
+    this.copying.set(paper.id);
+  }
+  protected addCopy(paper: CompanyPaper, fields: FieldValues): Promise<void> {
+    return this.run(async () => {
+      await this.store(this.copyPath, null, { ...fields, paperId: paper.id });
+      this.copying.set(null);
+      return 'office.saved';
     });
   }
   protected change(paper: CompanyPaper): void {

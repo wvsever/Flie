@@ -1596,6 +1596,13 @@ export const pagesEn = {
   'claimStatement.kind.item': 'Item of the priced list',
   'claimStatement.kind.order': 'Extra work on a written order',
   'claimStatement.kind.proposed': 'Work at a proposed price, not accepted yet',
+  'claimStatement.kind.revision': 'Price revision',
+  'claimStatement.revisionHint':
+    'Only when your contract has a revision clause. Type the coefficient p that its formula gives; Flie holds no index values and does not check whether a revision is due.',
+  'claimStatement.revisionFactor': 'Revision coefficient (for example 1.0345)',
+  'claimStatement.revisionBase': 'Amount it applies to (€), when not the total of the lines above',
+  'claimStatement.revisionCalculator': 'Open the price revision calculator in a new tab',
+  'claimStatement.revisionLine': 'Price revision of {base} at coefficient {factor}',
   'claimStatement.description': 'Description',
   'claimStatement.unit': 'Unit',
   'claimStatement.price': 'Unit price without VAT (€)',
@@ -1634,6 +1641,19 @@ export const pagesEn = {
   'claimStatement.signature': 'Name and signature of the contractor:',
   'claimStatement.source':
     'Royal decree of 14 January 2013, art. 95, § 1; no specialist has checked this. The authority checks the statement and may correct it. Your contract documents can ask for another form.',
+  'claimAccepted.title': 'What the authority accepted',
+  'claimAccepted.hint':
+    'The authority can correct your statement. Its written record names the works it accepts and the amount it says is due; it asks you for an invoice for that amount (royal decree of 14 January 2013, art. 95, § 2). Type only the lines it corrected, without VAT. Your claim and its document stay as they are.',
+  'claimAccepted.line': '{name}: claimed {amount}, accepted (€)',
+  'claimAccepted.bad': 'Type an amount, for example 1250.00.',
+  'claimAccepted.less': '{amount} less than claimed',
+  'claimAccepted.more': '{amount} more than claimed',
+  'claimAccepted.same': 'the same as claimed',
+  'claimAccepted.none': 'No correction noted.',
+  'claimAccepted.total':
+    'With the other lines as claimed, {amount} is accepted: {difference}. Compare it with the amount in the record.',
+  'claimAccepted.save': 'Save the corrections',
+  'claimAccepted.saved': 'Corrections saved; the claim itself stays {amount}.',
   'tender.title': 'Public tender',
   'tender.intro':
     'For a quotation you submit to a public authority. Copy the days from the invitation and the letters, and Flie works out the last day for each step. It files no tender, sends nothing and calls no price normal.',
@@ -7553,6 +7573,8 @@ export const pagesEn = {
   'weatherStop.crewAbsent': 'Who did not work',
   'weatherStop.recordAbsent': 'Record the day',
   'weatherStop.absentWorked': 'time was recorded that day, check',
+  'timesheets.weatherDay':
+    'Recorded as not worked because of the weather: {days}. There is also time that day, so check it before you approve.',
   'weatherStop.absentHint':
     'A day on which someone was told not to come or could not start is recorded as a whole day, without hours lost. Flie does not decide whether that day is paid or is temporary unemployment, and sends no notice to the RVA.',
   'weatherStop.error.choiceOff':
@@ -7633,6 +7655,16 @@ export const pagesEn = {
   'priceRevision.same': 'The price does not change.',
   'priceRevision.weights': 'The two weights together are more than 1. Check them in your contract.',
   'priceRevision.incomplete': 'Fill in the price, both weights and the index values that count.',
+  'priceRevision.line.link': 'Work out a price revision for this invoice',
+  'priceRevision.line.title': 'Put it on the draft invoice',
+  'priceRevision.line.notDraft': 'This is not a draft invoice any more, so nothing can be added.',
+  'priceRevision.line.nothing': 'Once the calculation gives a difference, you can add it here.',
+  'priceRevision.line.amount': 'Line to add: {amount}, excluding VAT',
+  'priceRevision.line.hint':
+    'Adds one line with the difference only. The price itself must already be on this or an earlier invoice. Check the VAT on the invoice afterwards.',
+  'priceRevision.line.add': 'Add to the draft',
+  'priceRevision.line.text': 'Price revision: {worked}',
+  'priceRevision.line.short': 'Price revision under the contract',
   'priceRevision.note.contract':
     'Only your contract says whether the price is revised, with which formula and on which dates. Another formula gives another result. The revised price is rounded once, to the cent; your contract may round differently.',
   'priceRevision.note.public':
@@ -9660,6 +9692,8 @@ export const pagesEn = {
   'followUps.validUntil': 'The price holds until',
   'followUps.askAgainOn': 'Ask again on',
   'followUps.askIn': 'In {days} days',
+  'followUps.holdsFor': 'Price holds {days} days after sending',
+  'followUps.lostHint': 'Amounts include VAT and count each quotation’s newest version.',
   'followUps.reason': 'Why was it lost?',
   'followUps.reason.none': 'No reason given',
   'followUps.reason.price': 'Price',
@@ -10470,6 +10504,13 @@ export const pagesEn = {
   'companyPapers.noticeShown': 'notice by {date}',
   'companyPapers.keptShown': 'kept: {place}',
   'companyPapers.sentShown': 'Copy sent to {to} on {date}',
+  'companyPapers.sentToHint': 'The company or office is enough; no private address.',
+  'companyPapers.sentNoDay': 'Copy sent to {to}',
+  'companyPapers.hadOld': 'Had the paper before this one: {to}. No copy of this one noted yet.',
+  'companyPapers.sentToday': 'Sent today',
+  'companyPapers.sentTodayTo': 'Copy sent today to {to}',
+  'companyPapers.addCopy': 'Note a copy',
+  'companyPapers.removeCopy': 'Remove the copy sent to {to}',
   'companyPapers.copies': 'Who asks for a copy of your insurance',
   'companyPapers.copies.tenYear':
     'Homes with ten-year liability: the certificate goes to the client and the architect before the work starts.',
@@ -10574,6 +10615,14 @@ export const pagesEn = {
   'tools.hireSoon': 'Hire ends soon',
   'tools.inspectionPassed': 'Inspection day passed',
   'tools.inspectionSoon': 'Inspection soon',
+  'tools.siteClosed': 'Still at a closed site',
+  'tools.check.title': 'Check what is there',
+  'tools.check.hint':
+    'A list per site or vehicle to print and tick on the spot. Correct the register afterwards; nothing ticked on paper changes Flie.',
+  'tools.check.choose': 'Choose a place',
+  'tools.check.sheet': '{company}: {place}, {date}',
+  'tools.check.there': 'There',
+  'tools.check.remark': 'Remark',
   'tools.hireShown': 'hire ends on {date}',
   'tools.inspectionShown': 'inspection by {date}',
   'workerItems.title': 'Things handed to workers',
@@ -10669,6 +10718,27 @@ export const pagesEn = {
   'damage.summary': 'Summary for the insurer',
   'damage.summaryHint':
     'Made from what the office typed. Check it before you send it: Flie sends nothing.',
+  'damage.letter.report': 'Letter: report to the insurer',
+  'damage.letter.ask': 'Letter: ask about the claim',
+  'damage.letterHint':
+    'A draft from what you typed in this file. Fill in what is dotted and check it with your policy. Flie sends nothing.',
+  'damage.doc.to': 'To: {name}',
+  'damage.doc.policy': 'Policy number: {number}',
+  'damage.doc.claim': 'Claim number: {number}',
+  'damage.doc.report': 'We report the following to you. {what}: {happened}.',
+  'damage.doc.items': 'Concerned: {names}.',
+  'damage.doc.police': 'Number of the police report: {number}.',
+  'damage.doc.estimated': 'We estimate the damage at {amount}. This is a first estimate.',
+  'damage.doc.photos': 'Photos enclosed: {count}.',
+  'damage.doc.confirm':
+    'Please confirm that you received this report, and tell us the claim number and what else you need from us.',
+  'damage.doc.told': 'On {date} we reported the following to you. {what}: {happened}.',
+  'damage.doc.askNumber': 'We have no claim number yet. Please send it to us.',
+  'damage.doc.askDecision':
+    'Please tell us how far the claim is, what you still need from us, and when we can expect your decision.',
+  'damage.doc.askRest':
+    'You have paid {amount}. Please tell us how you worked out this amount, and whether another payment follows.',
+  'damage.doc.sign': 'For the company:',
   'loads.title': 'Dangerous products in the van',
   'loads.hint': 'What is on board of each vehicle, with a list to print and keep in it.',
   'loads.never':
@@ -12283,6 +12353,10 @@ export const pagesEn = {
     '{count} pumping jobs of last year: check who files the return before 15 March',
   'officeReminder.pumping.one':
     '1 pumping job of last year: check who files the return before 15 March',
+  'officeReminder.publicAdvances':
+    '{count} advances on public contracts were asked for 30 days ago or more and are not received',
+  'officeReminder.publicAdvances.one':
+    '1 advance on a public contract was asked for 30 days ago or more and is not received',
   'officeReminder.publicLetters':
     '{count} letters on public works contracts must go out soon, or are late',
   'officeReminder.publicLetters.one':
@@ -12802,4 +12876,15 @@ export const pagesEn = {
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',
   'followUps.mailSubject': 'Our quotation: {title}',
+  'apprentices.siteNote':
+    'This is a help from the published plan, for your sites only. Agree with the office on what to change.',
+  'choices.apprenticeSiteNotes.title': 'Notes about apprentices for supervisors',
+  'choices.apprenticeSiteNotes.question':
+    'May supervisors see the notes about apprentices and young workers at their own sites?',
+  'choices.apprenticeSiteNotes.on': 'Yes, for today and tomorrow',
+  'choices.apprenticeSiteNotes.what':
+    'Nothing new. A supervisor sees only the note in the check Ready to start, such as a school day, no mentor on site, or hours that are too long for a minor. A note can show that somebody is a minor. The birthday, the school days, the mentor and the agreement stay with the office. This works only while you record apprentices.',
+  'choices.apprenticeSiteNotes.law':
+    'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Tell the people concerned who sees these notes. Flie only warns and blocks nothing. An AI reading; no lawyer checked it.',
+  'choices.apprenticeSiteNotes.link': 'Open the apprentices and young workers',
 } as const;

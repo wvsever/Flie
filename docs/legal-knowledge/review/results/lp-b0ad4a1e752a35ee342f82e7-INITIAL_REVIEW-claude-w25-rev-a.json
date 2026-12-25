@@ -1,0 +1,582 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b0ad4a1e752a35ee342f82e7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2e2b3e5ec43de28cb9d24b4bd2b230f57edf676b",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:35:35Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    }
+  ],
+  "assigned": [
+    "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
+    "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+    "lk-2120cfb3-6ecb-476a-ba64-ad80b8d51c1d",
+    "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
+    "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+    "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+    "lk-27e88419-b2eb-4cd2-adae-86f2c9e62d16",
+    "lk-291f901e-b886-4f8f-befb-11ffb8d51c0f",
+    "lk-2d1c489e-e4e6-4196-ac7d-95aac9e62d07"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
+      "inputSha256": "09ac71eba2d1e458fe52af75a4822c6442c124a9ddf6e310d8c620224ec9b992",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.41.1.5 sits in Afdeling 5.41.1 of Chapter 5.41 (Textiel), which art. 5.41.1.1 limits to installations in rubric 41 of the classification list; the record states the scope only through the article number.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the prohibition applies to operators of textile installations in rubric 41 (art. 5.41.1.1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f30ead0ad14996071444017",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0738024aea3cd3244d4e5b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1059ffa8e836be16653402cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0de547f9b1d0c81f70dad503",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "09ac71eba2d1e458fe52af75a4822c6442c124a9ddf6e310d8c620224ec9b992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provision governs textile installations under rubric 41 (Chapter 5.41), which a Belgian construction company does not ordinarily carry out; read against the in-force codex text of 13 December 2026.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 5.41.1.5 § 4, version in force since 1 March 2009 and unchanged in the codex of 13 December 2026. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-2004d9b3-c754-40de-aca5-6af1a7c49b23",
+      "inputSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 6.5.3.4 is in Afdeling 6.5.3 (storage installations with underground tanks) of Chapter 6.5, which art. 6.5.1.1 (version from 1 January 2025) limits to private storage installations whose heating-oil tank holds less than 5,000 kg and serves heating of a building used mainly as a dwelling; the record states a general rule for any tank at uplift risk.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit actor and conditions to underground tanks of private heating-oil storage installations under 5,000 kg within Chapter 6.5 (art. 6.5.1.1, Afdeling 6.5.3); keep the uplift-risk condition.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2004d9b3c754b0decca56af1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca022fc51bd765aac53b02b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91057adae2f9b9b56b24f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d33015d5fba66adff4d74f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "617f317d9964b023c01230773c9dff0ef7fb6161beff8267c0c25d5193683224",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Chapter 6.5 covers private heating-oil tanks under 5,000 kg for mainly residential buildings, not a construction company's own operations; a contractor installing such tanks is affected only as installer.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 6.5.3.4 (from 1 March 2009, unchanged in the 13 December 2026 codex). Art. 6.5.3.1 was replaced from 1 January 2025 but 6.5.3.4 was not amended."
+    },
+    {
+      "propositionId": "lk-2120cfb3-6ecb-476a-ba64-ad80b8d51c1d",
+      "inputSha256": "3587955f85ed27c34e5bf66e7b2eff2b278ff5226e944044eca617855bb6c66d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.9.11.1 is in Afdeling 5.9.11 (additional conditions on manure treatment and/or processing at stables) of Chapter 5.9, which art. 5.9.1.1 limits to installations in subrubrics 9.1 to 9.9 and attached manure stores (28.2); the record applies the register duty to any operator treating or processing manure, including stand-alone rubric 28 installations governed elsewhere.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to operators of animal-housing installations (subrubrics 9.1-9.9) that treat and/or process manure at the stables (Afdeling 5.9.11, art. 5.9.1.1).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2120cfb36ecbd76aaa64ad80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82124ce2dc331af7452ea7c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d552c45d03d3b6d875316c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1f4d7ddbbcae6c739923629",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bf18e1778c4fdf6867f2e9e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3587955f85ed27c34e5bf66e7b2eff2b278ff5226e944044eca617855bb6c66d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provision governs livestock installations that treat or process manure at stables, which a Belgian construction company does not ordinarily carry out; read against the in-force codex text of 13 December 2026.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 5.9.11.1 (from 1 March 2009, unchanged in the 13 December 2026 codex). No active duplicate found."
+    },
+    {
+      "propositionId": "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
+      "inputSha256": "412d3eca7865d50dd50ce65e0413b72e22e9c80a86bbcb453d9775149ad175bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.32.6.1 makes Afdeling 5.32.6 apply only to installations in subrubric 32.6 of the classification list (model-aircraft take-off and landing terrains); the record states the ban for any party operating model aircraft.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to operators of model-aircraft terrains classified under subrubric 32.6 (art. 5.32.6.1).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the ban 'archived', but art. 5.32.6.3 is still in force in the codex of 13 December 2026 (original version, no start date in the codex).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'Archived' from the title and record the version as the original text still in force.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-220ba3edd12c3a323fa017a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53fc571570c220c1f8f84a0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31a049f4069572aeab43f106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49374e7318ce6456d3db230f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 December 1972 on regional plans, Forest Decree of 13 July 1990 and Nature Conservation Act of 12 July 1973: not read; they define the protected areas."
+      ],
+      "attestation": {
+        "propositionSha256": "412d3eca7865d50dd50ce65e0413b72e22e9c80a86bbcb453d9775149ad175bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provision governs classified model-aircraft terrains (subrubric 32.6), which a Belgian construction company does not ordinarily carry out; read against the in-force codex text of 13 December 2026.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 5.32.6.3. The areas are defined by the royal decree of 28 December 1972, the Forest Decree of 13 July 1990 and the Nature Conservation Act of 12 July 1973, which were not read."
+    },
+    {
+      "propositionId": "lk-23094e71-cba3-420e-b667-b22bb8d51c27",
+      "inputSha256": "3f637b1043483b7c0e143a4693c80389c1d8d50e7f337fe6ef7c5feaaf7ba164",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines two rules with different actors: paragraphs 1-2 of art. 2.3.1bis/1 designate the guideline values of annex 2.3.1bis/1 as basic environmental quality standards for water sediments and say they are not soil-remediation criteria or targets, while paragraph 3 is a separate duty of the Flemish Government to evaluate and adjust the standards at least at each river-basin plan revision. The timing entry belongs only to the second rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) a definition of the water-sediment basic quality standards and their non-remediation status (e1, e2) and (b) a Flemish Government evaluation duty with its own timing (e3).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor 'party assessing water sediment quality' is not in the text; the designation has no addressee, and the evaluation duty falls on the Flemish Government.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Use no private actor for the definition and the Flemish Government for the evaluation duty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23094e71cba3420ea667b22b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3d40c90cd82269f0c755a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5b2d4253c9ab4500d4cfbaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5478194bf7edd03783da9bf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c99aa98c897ba16c4f53659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81dafd99be0255975f368b79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3f637b1043483b7c0e143a4693c80389c1d8d50e7f337fe6ef7c5feaaf7ba164",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A quality-standard designation and a government evaluation task; neither sets a duty for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 2.3.1bis/1 is unchanged since 21 January 2011 in the 13 December 2026 codex; the annex of sediment values was replaced on 22 May 2023 (values not reviewed). DABM arts 2.2.3 § 4 and 2.2.4 confirm the referenced concepts."
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b08",
+      "inputSha256": "e9eaedbf396874af0452ed184515641ab6fe9c489ae8b67a3a55778a00c581aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The quoted point 6.1 is in annex 4.4.5, part B.II (fibre-counting method) for measuring asbestos emissions to air; the same leak-test rule appears at B.I point 7.1 for the gravimetric method. The record does not say which method or annex part it covers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 4.4.5, part B.II, point 6.1 (fibre-counting method), note the identical B.I point 7.1, and link to the provision that requires one of the two methods for asbestos emission measurement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304fc4986021f55039ae74ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4c909977092b751b0f9f821",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbb1420acf837981a7d65ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b27c7dba1bec3020ed6690c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e9eaedbf396874af0452ed184515641ab6fe9c489ae8b67a3a55778a00c581aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A technical sampling specification for asbestos emission measurement from installation stacks, not a demolition or worksite rule for a construction company.",
+        "blind": true
+      },
+      "notes": "Annex 4.4.5 is the original text, still in force in the 13 December 2026 codex. The 1 % leak-loss limit and wording match. Separate from lk-26697241-2698-43d3-ade2-bc06a7c49b09 (different point)."
+    },
+    {
+      "propositionId": "lk-26697241-2698-43d3-ade2-bc06a7c49b09",
+      "inputSha256": "5b6f55fc52029411fb27efd81812c2de4af10e52df800519df846b2028ca3ed3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Point 6.3 belongs to annex 4.4.5, part B.II (fibre-counting method); the 100-600 fibres/mm² loading applies only when that method is used, while the gravimetric method (B.I 7.3) uses a weighing-based duration rule. The record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the rule applies to sampling under the fibre-counting method of annex 4.4.5, part B.II.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26697241269883d3ade2bc06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304fc4986021f55039ae74ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d933bc60009bab031c911f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4c909977092b751b0f9f821",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b27c7dba1bec3020ed6690c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5b6f55fc52029411fb27efd81812c2de4af10e52df800519df846b2028ca3ed3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A technical sampling specification for asbestos emission measurement from installation stacks, not a construction-company duty.",
+        "blind": true
+      },
+      "notes": "Annex 4.4.5 B.II point 6.3, still in force in the 13 December 2026 codex. The quantity 100 à 600 countable fibres per mm² matches."
+    },
+    {
+      "propositionId": "lk-27e88419-b2eb-4cd2-adae-86f2c9e62d16",
+      "inputSha256": "56ad49064e94b5e4001a61ba7ed27bfe897ee85960076adcb9b4592dcf7eb631",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the derogation 'archived', but art. 5.2.5.3.1 is in force unchanged since 25 July 2009 in the 13 December 2026 codex.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'Archived' from the title.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27e88419b2eb1cd22dae86f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dc65ca762d819d0660b58fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f9540d15d9cedbbc9d285a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e9ccdbc3482429f339e048",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "56ad49064e94b5e4001a61ba7ed27bfe897ee85960076adcb9b4592dcf7eb631",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The provision governs landfill acceptance of dredged material, which a Belgian construction company does not ordinarily carry out; read against the in-force codex text of 13 December 2026.",
+        "blind": true
+      },
+      "notes": "Both cumulative conditions, the threefold maximum and the four excluded parameters (DOC, TOC, pH, LOI) match art. 5.2.5.3.1. The landfill-wide threefold rule elsewhere in VLAREM II is a separate provision, not a duplicate."
+    },
+    {
+      "propositionId": "lk-291f901e-b886-4f8f-befb-11ffb8d51c0f",
+      "inputSha256": "b90ff730ea6dda6070e55f277563a0335ae7bf5026ec299d4bc9907eaa384397",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 4.4.5.5 is in Afdeling 4.4.5 (winter-smog periods). The 'concerned operators' are first-class installations above the emission thresholds of art. 4.4.5.1. The record does not mention the winter-smog context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the winter-smog section context and refer to art. 4.4.5.1 for the operators concerned.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-291f901eb8866f8f2efb11ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e310820b4179fae3552c400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80247a0dbdb50fba90773656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ca1dfd2e8d66f27330c037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eb7ff5a5c16ae26f5531115",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b90ff730ea6dda6070e55f277563a0335ae7bf5026ec299d4bc9907eaa384397",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A notification duty of the regional enforcement department towards large first-class emitters; a construction company is not the addressee.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 4.4.5.5 (from 21 May 2008, unchanged in the 13 December 2026 codex)."
+    },
+    {
+      "propositionId": "lk-2d1c489e-e4e6-4196-ac7d-95aac9e62d07",
+      "inputSha256": "d04f748e5f6385abb96040df51a3d5ecb7eb84f7d095fb1837a49be19c03222d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d1c489ee4e671969c7d95aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15f6785ada33ae872280542f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd78b4a4489c53a25b36bde0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db45183dea6a1df78ade146",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Directive 87/217/EEC (current EU status): not archived or not read; not material to the Flemish duty as worded."
+      ],
+      "attestation": {
+        "propositionSha256": "d04f748e5f6385abb96040df51a3d5ecb7eb84f7d095fb1837a49be19c03222d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A reporting duty of OVAM to the European Commission; no duty for a construction company.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 2.6.0.2 (from 21 May 2008, unchanged in the 13 December 2026 codex). The three-yearly timing correctly attaches to the implementation report only. Current status of Directive 87/217/EEC not verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run by the remote factory executor at 2e2b3e5ec43de28cb9d24b4bd2b230f57edf676b"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 9.9,
+      "detail": "run by the remote factory executor at 2e2b3e5ec43de28cb9d24b4bd2b230f57edf676b"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

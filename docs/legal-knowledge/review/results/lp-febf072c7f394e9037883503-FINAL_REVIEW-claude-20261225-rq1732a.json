@@ -1,0 +1,873 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-febf072c7f394e9037883503",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rq1732a"
+  },
+  "baseCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-25T08:54:45Z",
+  "completedAt": "2026-12-25T09:00:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "sourceSha256": "dd566fbdbf6d393a0998ce9aafb996005cd044c03428aefefdaef56f46d42dba"
+    },
+    {
+      "sourceId": "brussels-lez-postponement-ordinance-2024-10-17",
+      "sourceSha256": "d065abcae519197d9e5ff7b7802de65b1f6d14269576dbee4992c223d401b115"
+    },
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    },
+    {
+      "sourceId": "constitutional-court-2025-174",
+      "sourceSha256": "6d4b952ffc668d3c988fc5fe28363b410acfc8f41e7ef8622951399e73d8ce89"
+    }
+  ],
+  "assigned": [
+    "lk-023ac60b-e625-4a63-b283-42f4746ff94f",
+    "lk-0ab0bfaa-9cee-40e7-86a7-0d0755f808f0",
+    "lk-14f48186-3d96-4960-8e1f-f030e843d6c8",
+    "lk-1846c63d-bf60-4aad-995c-900348398241",
+    "lk-6daa3bbe-c924-4b9d-a4bc-a60324da2c54",
+    "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+    "lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6",
+    "lk-cdba411a-ac3d-4b70-8c73-1912f4bbbe26",
+    "lk-f291ba49-bb11-4dea-a56b-bbdba7ea242d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-023ac60b-e625-4a63-b283-42f4746ff94f",
+      "inputSha256": "58b958f708d923146844902a79f11f43580bde0413330e5e000c2c616c0dbf90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "\"Lay out or change the profile of a road\" is one reading of \"aanleg of het profiel van een weg wijzigen\" (2°/1). Read literally, the Dutch text covers changing the layout or the profile of a road. The authentic French text is not archived, so which reading is right stays UNKNOWN.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"change the layout or profile of a road\", or state the ambiguity in the limitations until the French text is archived.",
+          "evidenceIds": ["e3"],
+          "rootCause": "TRANSLATION",
+          "missingSource": "French text of CoBAT art. 98 § 1, 2°/1"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The Government's list of works that need no permit because of their minor importance (art. 98 § 2) appears only in the limitations. It decides whether a small job needs a permit and is a separate record, lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82, without a link.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name § 2 as an exception and link that record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7eb1199216a753d7f235b582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ebc83d321beb25e785d3f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d27c977a2832a0bf3b76b3ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adbdf462562092fc5e906909",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["French text of CoBAT art. 98 (not archived)"],
+      "attestation": {
+        "propositionSha256": "58b958f708d923146844902a79f11f43580bde0413330e5e000c2c616c0dbf90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2019-09-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-0ab0bfaa-9cee-40e7-86a7-0d0755f808f0",
+      "inputSha256": "e66260a9a9cecc6e2859fcc24e53a6a70fd2eee6f2edd0bb057ee570bfed2ea4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says \"or a sum of money instead\". The text allows money instead of or in addition to the works (\"in de plaats van of als aanvulling op\"). The action has it right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write \"or a sum of money instead of or in addition to them\".",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "§ 1, second paragraph lets the authorities also make the permit depend on the free transfer of ownership of roads, green spaces and similar goods. The record leaves this out without saying so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the transfer of ownership, or name it in the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-adbdf462562092fc5e906909",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b08f6d9f35ba75000d0b13d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a28efb6188f1464ccc075eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e66260a9a9cecc6e2859fcc24e53a6a70fd2eee6f2edd0bb057ee570bfed2ea4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2010-05-19 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-14f48186-3d96-4960-8e1f-f030e843d6c8",
+      "inputSha256": "6ee84310ea8fe829cf8a7ed72d5cb38f06567596f30b35460706d8622405d176",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "explanation": "The compensation of art. 247 is a consequence of the suspension or lapse, not a condition for it. It has its own actor (the Government) and proof.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move it to a consequence or a separate record at the next change."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-725393f63737a115a2e2d6b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a9105c87b7c77cfb1a4db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb315d43a5e8faecf09c0c46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5890565f28d0e208021f5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f9d7dd184854ffa8b4e337b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba07a35df2e7beff7df81491",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea2542d610460097593de8f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd356074a94e32e196a4d7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6ee84310ea8fe829cf8a7ed72d5cb38f06567596f30b35460706d8622405d176",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2004-06-05 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-1846c63d-bf60-4aad-995c-900348398241",
+      "inputSha256": "832b5b217ee1036bfee7e9352285a103466d38b7da1c124a5e56f1d5ea94b9b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-88820ae825fec67b1aa6d638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a4cff3653c13acc403a7fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86422369fef190411ea81fc5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "832b5b217ee1036bfee7e9352285a103466d38b7da1c124a5e56f1d5ea94b9b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building projects in the Brussels-Capital Region that need or hold an urban planning permit, or concern protected property, within the conditions stated. Start date 2019-09-01 is supported by the archived text. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-6daa3bbe-c924-4b9d-a4bc-a60324da2c54",
+      "inputSha256": "d779575d67a9fe17c9bee46777694042f77b810ffb3d7db753010b3600c14963",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 5 § 2 names the nature, type or use of the vehicle and also socio-economic criteria. The title leaves out the last ground.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add \"and socio-economic criteria\" to the title.",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none."
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ad6382c8ce2c216485d577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "d779575d67a9fe17c9bee46777694042f77b810ffb3d7db753010b3600c14963",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms whose vehicles use the Brussels low-emission zone. The archived copy is consolidated to 9 July 2026; the record has no structured start date. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+      "inputSha256": "c036550322d96afd60d30abe13fe6f2ff205915be851918746c90f4b95196ae7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6824bbe639d1df3c541d2474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-550b20685396844a876f436d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059115d72cf63d9696d7f169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0201175b6ba69f80658a85c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1477b75a5bf145cb2606f0dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81a1b3e07d000963097c155b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d13143edbf86ea94470ccf25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-877546c31862994a74bdc3ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499b552dfe31a0d2e8662ddf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d255a26f8fabfe444bfeeb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55525d5a8dae4508ffb033e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a3e5b300cb4a38a3d961ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1f8558cdecd411b99ba9a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395aca3b886c5ccf844cb3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2958b4db38b046a869fd0928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ab5d3f1932a75eddede661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b0173257b0f9dd44e7abae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c036550322d96afd60d30abe13fe6f2ff205915be851918746c90f4b95196ae7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms whose vehicles use the Brussels low-emission zone. The archived copy is consolidated to 9 July 2026; the record has no structured start date. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-aa61d969-30ad-4aec-8338-6f8ca0e23ea6",
+      "inputSha256": "91e14bc22a3b7a38c10c9521cf3662beda8da1ba44556ba2b2555c72c4906d44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record states the same registration duty, late registration and five-year validity as lk-718fea07-0cac-4ef0-92d0-582f1ce95273, and part of lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93, without a link.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Link the records or merge the overlapping ones."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record names the fine for incorrect information but not the amounts. Art. 3.4.1/1, §§ 4 and 6 of the archived Code sets EUR 150 for not registering and EUR 25 for incorrect information. The first is the consequence of the main duty and is missing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the two amounts with a quotation from the Code, or refer to the record that states them.",
+          "evidenceIds": ["e11"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none."
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-756546e065983f62f9a84f8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-376702a5e35ed2a1a0106489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b82fa335a36bfda09cac26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "91e14bc22a3b7a38c10c9521cf3662beda8da1ba44556ba2b2555c72c4906d44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms whose vehicles use the Brussels low-emission zone. The archived copy is consolidated to 9 July 2026; the record has no structured start date. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-cdba411a-ac3d-4b70-8c73-1912f4bbbe26",
+      "inputSha256": "c45ddf90bc163c140dfef0e14cb2d92d0d240b290a34285cc94fe21b6d16045a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 3 of the decree treats hybrid vehicles like other motor vehicles for the access criteria. The record names only zero-emission vehicles and the fuels of the table, so a hybrid could be misread as exempt.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the rule for hybrid vehicles from art. 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none."
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c28df3c770d3515c0e11235b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c92ddc9bf5e3fe842256af00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-877546c31862994a74bdc3ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499b552dfe31a0d2e8662ddf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d255a26f8fabfe444bfeeb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55525d5a8dae4508ffb033e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a3e5b300cb4a38a3d961ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1f8558cdecd411b99ba9a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395aca3b886c5ccf844cb3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2958b4db38b046a869fd0928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ab5d3f1932a75eddede661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b0173257b0f9dd44e7abae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c45ddf90bc163c140dfef0e14cb2d92d0d240b290a34285cc94fe21b6d16045a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms whose vehicles use the Brussels low-emission zone. The archived copy is consolidated to 9 July 2026; the record has no structured start date. Later amendments outside the archive were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-f291ba49-bb11-4dea-a56b-bbdba7ea242d",
+      "inputSha256": "e8ae640086739ccd358bcfce802404259e0820f15bde85477bd5eb7dd39f0958",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Since the quotations were moved to the new copy, each pair of quotations points to the same passage of the same source with the same text. The timing item and the first limitation still say that two archived copies are quoted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep one quotation per pair, renumber the evidence references and say that one archived copy (brussels-lez-decree-2018-consolidated-2026-11) is quoted.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "The record has no structured validity period. The start dates appear only as amendment marks in the passages or in the text of the timing items.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add legalValidity from the amendment marks of the quoted articles; keep UNKNOWN where the text gives none."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The decree of 17 September 2026 (brussels-lez-amendment-2026-09-17) changes only the name of the authority to the tax department of Atlas.brussels, on the date the minister sets or at the latest on 1 January 2027. It is archived, but the record says it was not checked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the rename and its start date in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fcd60803821c02055d9771a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d38834dddedde8f7220c418e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44d840455479b30ef6a4024d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff56aae6c4aafceb5a2d174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc9059583bcdf96a96d108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a349373cc0624f3992e882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c92ddc9bf5e3fe842256af00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2990ba9189feb9dae10cdd1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2870a172cbab2cf97a27f60d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa4990fe358c97d792fb51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-877546c31862994a74bdc3ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499b552dfe31a0d2e8662ddf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d255a26f8fabfe444bfeeb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55525d5a8dae4508ffb033e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a3e5b300cb4a38a3d961ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1f8558cdecd411b99ba9a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-395aca3b886c5ccf844cb3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2958b4db38b046a869fd0928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ab5d3f1932a75eddede661",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b0173257b0f9dd44e7abae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e8ae640086739ccd358bcfce802404259e0820f15bde85477bd5eb7dd39f0958",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to building firms whose vehicles use the Brussels low-emission zone. The archived copy is consolidated to 9 July 2026; the record has no structured start date. Later amendments outside the archive were not checked."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at b52a12575c4cbe4143df14732ad8348bc4f14f62",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 10.0
+    }
+  ]
+}

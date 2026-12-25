@@ -10,6 +10,10 @@ Closing report for [issue #832](https://github.com/wvsever/Flie/issues/832), a h
 - **Temporal assessments:** of the 36 current records, 2 have an assessment that is valid today, both in the AREI group. For the others the coverage of later amendments stays UNKNOWN. Nothing is claimed as temporally restored.
 - **Claims and publications:** the reviews and corrections are on main through [PR #1658](https://github.com/wvsever/Flie/pull/1658), [PR #1664](https://github.com/wvsever/Flie/pull/1664) and the Factory's bulk publications.
 
+## Later on 25 December
+
+The Brussels ministerial decree of 18 June 2025 on the delegation of powers (NUMAC 2025004846) is now archived ([PR #1730](https://github.com/wvsever/Flie/pull/1730)). The four records split from `lk-06e60156` use it since [PR #1739](https://github.com/wvsever/Flie/pull/1739). They were reviewed again by independent sessions and are ready; the table below shows their new digests. Whether the decree of 4 April 2019 still applies stays UNKNOWN.
+
 ## Blockers named in the issue
 
 - **AREI Book 3:** version 05 of Book 3 (28 October 2024) and the Gazette copy of the royal decree of 20 July 2026 are now archived. The current records cite only these and the Justel text of that decree, not the unrelated Sibelga proposal.
@@ -21,7 +25,7 @@ Closing report for [issue #832](https://github.com/wvsever/Flie/issues/832), a h
 ## Sources still missing
 
 - The royal decree of 5 March 2023 that changed AREI Book 3 (NUMAC 2023041114), and an official consolidated Book 3 with the text from 1 October 2026.
-- The Brussels ministerial decree of 18 June 2025 on the delegation of powers (NUMAC 2025004846), the sub-delegation act of 25 March 2025 and the Brussels Government decree of 14 February 2019.
+- The Brussels sub-delegation act of 25 March 2025 and the Brussels Government decree of 14 February 2019.
 - The Flemish Government decree of 23 May 2025 and the ministerial decree of 28 June 2022 on the single desk for premiums.
 - For the Cyber Resilience Act: Implementing Regulation (EU) 2025/2392, Directive (EU) 2019/944 and Regulation (EU) 2025/327, which the issue lists as leads.
 
@@ -31,10 +35,10 @@ A later correction of these records should start from these sources and from the
 
 | Original record | Current record | Digest (first 16) |
 | --- | --- | --- |
-| lk-06e60156 | [lk-10c88563](../propositions/lk-10c88563-4a14-41fc-a328-04c11ca6f543.json) | `50babc865f9a1bde` |
-| lk-06e60156 | [lk-657fc575](../propositions/lk-657fc575-791b-4d14-9267-03a23e128dfa.json) | `b401e802ae17cbb7` |
-| lk-06e60156 | [lk-683f8345](../propositions/lk-683f8345-7219-4faf-9907-2b8b9d22f592.json) | `7525da8aadf5c350` |
-| lk-06e60156 | [lk-a3b802ef](../propositions/lk-a3b802ef-1f73-4246-a2e8-dea784f72702.json) | `da038f65d8fa80a3` |
+| lk-06e60156 | [lk-10c88563](../propositions/lk-10c88563-4a14-41fc-a328-04c11ca6f543.json) | `75e6e40db8b0a7ce` |
+| lk-06e60156 | [lk-657fc575](../propositions/lk-657fc575-791b-4d14-9267-03a23e128dfa.json) | `d2b2336ad19a096a` |
+| lk-06e60156 | [lk-683f8345](../propositions/lk-683f8345-7219-4faf-9907-2b8b9d22f592.json) | `a1d868cfc0b05297` |
+| lk-06e60156 | [lk-a3b802ef](../propositions/lk-a3b802ef-1f73-4246-a2e8-dea784f72702.json) | `d3afe3c3f8320d3c` |
 | lk-12e9d80a | [lk-33fbaa35](../propositions/lk-33fbaa35-bc2b-482c-9164-0c8da5cb8375.json) | `ab26def856685cbf` |
 | lk-12e9d80a | [lk-5572140c](../propositions/lk-5572140c-b222-44ef-94a8-91695ede766a.json) | `ece29dcdeabc055a` |
 | lk-12e9d80a | [lk-cf9eb3f8](../propositions/lk-cf9eb3f8-e3fa-4f09-b692-e27f442c74d0.json) | `82f960a316208648` |

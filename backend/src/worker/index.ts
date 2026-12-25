@@ -2044,6 +2044,7 @@ const SITE_PERMIT_HANDLERS = {
           contractChecks: new D1ContractCheckStore(c.env.DB),
           facilities: new D1SiteFacilitiesStore(c.env.DB),
           devices: new D1InstalledDeviceStore(c.env.DB),
+          apprentices: apprenticeStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),
@@ -2406,6 +2407,7 @@ const damageDeps = (c: Context): damagePhotos.DamagePhotoDeps => ({
 });
 
 const companyPapersRoutes = registerRoutes(REGISTERS.companyPapers);
+const paperCopiesRoutes = registerRoutes(REGISTERS.paperCopies);
 const officeTasksRoutes = registerRoutes(REGISTERS.officeTasks);
 const officeTicksRoutes = registerRoutes(REGISTERS.officeTicks);
 const toolsRoutes = registerRoutes(REGISTERS.tools);
@@ -2419,6 +2421,10 @@ const OFFICE_HANDLERS = {
   'companyPapers.add': companyPapersRoutes.add,
   'companyPaper.update': companyPapersRoutes.update,
   'companyPaper.remove': companyPapersRoutes.remove,
+  'paperCopies.list': paperCopiesRoutes.list,
+  'paperCopies.add': paperCopiesRoutes.add,
+  'paperCopy.update': paperCopiesRoutes.update,
+  'paperCopy.remove': paperCopiesRoutes.remove,
   'officeTasks.list': officeTasksRoutes.list,
   'officeTasks.add': officeTasksRoutes.add,
   'officeTask.update': officeTasksRoutes.update,

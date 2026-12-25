@@ -194,3 +194,4 @@ Each entry has its own page. The links below keep older links to this page worki
 - <a id="d-3def2b35-d131-48b7-b208-45b7d5a2c762"></a>[The handover files in one download (BC40)](decisions/d-3def2b35-d131-48b7-b208-45b7d5a2c762.md)
 - <a id="d-82a90380-c58e-47e8-8544-f36d59e9b0b6"></a>[Later orders of a prevention measure (BC59)](decisions/d-82a90380-c58e-47e8-8544-f36d59e9b0b6.md)
 - <a id="d-0cdcccba-5c45-4c74-927d-14e8b5072258"></a>[Weeks marked as given to payroll (BC53)](decisions/d-0cdcccba-5c45-4c74-927d-14e8b5072258.md)
+- <a id="d-e2ab258f-3076-46be-8dd6-7ca3e82b48ef"></a>[Notes about apprentices for supervisors (BC75)](decisions/d-e2ab258f-3076-46be-8dd6-7ca3e82b48ef.md)

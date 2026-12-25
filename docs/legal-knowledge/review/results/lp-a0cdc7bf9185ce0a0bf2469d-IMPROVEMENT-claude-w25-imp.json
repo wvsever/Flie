@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a0cdc7bf9185ce0a0bf2469d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "startedAt": "2026-12-25T16:36:32Z",
+  "completedAt": "2026-12-25T16:57:47Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-permit-free-acts-decree-2010-07-16",
+      "sourceSha256": "6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688"
+    },
+    {
+      "sourceId": "flemish-rainwater-decree-2023",
+      "sourceSha256": "c9b2685c07804f4f0a04c41dcb3782c9c9b29e55c5dc5eb90617d749cbdd91f0"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": [
+    "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+    "lk-b3170017-b064-48d7-94f1-e17330faafda",
+    "lk-ce1a3fe0-ac98-414a-abb3-9a49f2d7da90",
+    "lk-f5f2c746-fa6a-48d0-97b0-02ea5da6f597"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e8a6068-877a-4b31-9d1f-92be269b39e1",
+      "inputSha256": "08980f0f6bf06b7f7a59a4c31174e291b2d48a6c7bb4cd828bfe4304b2dd39bc",
+      "outputSha256": "71fd0b706c40f4612bc891871286f86adec84eca05a077ffbe22ac990989ba35",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW f1] True duplicate: the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1 with art. 4.4), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2 with art. 4.4) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3 with art. 4.4) state the same three exemptions of the permit-free acts decree, with the same distances, areas, heights and art. 4.4 conditions, and additionally the delimited seaport values that this record omits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "proposedCorrection": "Mark this record MERGED into lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb (keep those three), with MERGED_FROM back-edges; keep this record's text and history.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Left OPEN, the duplicate is confirmed: arts. 4.1, 4.2 and 4.3, each read with art. 4.4 (p-236bb62c07b42eac8ea5d508, p-f9d51ed3810aca06b209473a, p-e586142a503bf3c9bab36661, p-8480e827bb4a07e1d8e9a372), are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) on main 63ad4761, which also hold the delimited seaport values, so a narrowed record would add nothing. A MERGED lifecycle was tried locally: legal-factory.py graph then reports 3 LIFECYCLE_MISMATCH errors ('successor ... lacks the MERGED_FROM back-edge to this record') for the three survivors, which are not assigned to this package and were not edited. The merge is reported for a session that may edit the survivors. This round only reworded the record's improvement limitation to state the legal content without review provenance."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW f2] The record joins three separately amendable exemptions (art. 4.1 constructions, art. 4.2 pavements, art. 4.3 buildings) with distinct triggers and limits in one record; this is resolved by the merge into the three atomic records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "proposedCorrection": "Resolve through the merge in f1; do not keep a compound successor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Left OPEN, the duplicate is confirmed: arts. 4.1, 4.2 and 4.3, each read with art. 4.4 (p-236bb62c07b42eac8ea5d508, p-f9d51ed3810aca06b209473a, p-e586142a503bf3c9bab36661, p-8480e827bb4a07e1d8e9a372), are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) on main 63ad4761, which also hold the delimited seaport values, so a narrowed record would add nothing. A MERGED lifecycle was tried locally: legal-factory.py graph then reports 3 LIFECYCLE_MISMATCH errors ('successor ... lacks the MERGED_FROM back-edge to this record') for the three survivors, which are not assigned to this package and were not edited. The merge is reported for a session that may edit the survivors. This round only reworded the record's improvement limitation to state the legal content without review provenance."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW f3] Many quotations contain U+FFFD replacement characters where the archived passages read the degree sign (for example '1� het betreft' against '1° het betreft' in p-236bb62c07b42eac8ea5d508), so the quotes are not exact copies of the passage text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "proposedCorrection": "Moot after the merge; otherwise re-copy the quotations from the passages.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Left OPEN: moot once the record is merged; the quotations were not re-copied this round."
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW f1] This record restates the exemptions of arts. 4.1, 4.2 and 4.3 of the permit-free acts decree, read with art. 4.4. The ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) state the same rules from the same Justel text, including the 1 March 2026 wording of arts. 4.1, 5°, 4.2, 4° and 4.3, 5°, so this record is a true duplicate. The record has no relationship to those three records.",
+          "proposedCorrection": "Merge into lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb and keep those three records. Mark this record MERGED and add MERGED_FROM back-edges on the surviving records.",
+          "resolutionNote": "Left OPEN, the duplicate is confirmed: arts. 4.1, 4.2 and 4.3, each read with art. 4.4 (p-236bb62c07b42eac8ea5d508, p-f9d51ed3810aca06b209473a, p-e586142a503bf3c9bab36661, p-8480e827bb4a07e1d8e9a372), are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) on main 63ad4761, which also hold the delimited seaport values, so a narrowed record would add nothing. A MERGED lifecycle was tried locally: legal-factory.py graph then reports 3 LIFECYCLE_MISMATCH errors ('successor ... lacks the MERGED_FROM back-edge to this record') for the three survivors, which are not assigned to this package and were not edited. The merge is reported for a session that may edit the survivors. This round only reworded the record's improvement limitation to state the legal content without review provenance."
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW f2] The record joins three exemptions (constructions, pavements and buildings) that have different triggers and limits. The merge into the three atomic records resolves this as well.",
+          "proposedCorrection": "No separate edit is needed; this is resolved by the merge in f1.",
+          "resolutionNote": "Left OPEN, the duplicate is confirmed: arts. 4.1, 4.2 and 4.3, each read with art. 4.4 (p-236bb62c07b42eac8ea5d508, p-f9d51ed3810aca06b209473a, p-e586142a503bf3c9bab36661, p-8480e827bb4a07e1d8e9a372), are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) on main 63ad4761, which also hold the delimited seaport values, so a narrowed record would add nothing. A MERGED lifecycle was tried locally: legal-factory.py graph then reports 3 LIFECYCLE_MISMATCH errors ('successor ... lacks the MERGED_FROM back-edge to this record') for the three survivors, which are not assigned to this package and were not edited. The merge is reported for a session that may edit the survivors. This round only reworded the record's improvement limitation to state the legal content without review provenance."
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a FINAL_REVIEW f1] True duplicate. Arts. 4.1 (constructions), 4.2 (pavements) and 4.3 (buildings), each read with art. 4.4, are already stated in full in the ACTIVE atomic records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81, lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 and lk-31630df3-35b1-4391-8b50-b49eca2651cb, which also carry the delimited-seaport values that this record omits. This record restates the same three exemptions (non-seaport branch only). It also joins three independently amendable exemptions in one record, so it cannot stand as an atomic record. The archived Justel text of arts. 4.1 to 4.4 (p-236bb62c07b42eac8ea5d508, p-f9d51ed3810aca06b209473a, p-e586142a503bf3c9bab36661, p-8480e827bb4a07e1d8e9a372) matches the non-seaport values stated here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "proposedCorrection": "Merge into the three surviving records, keeping lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3); record MERGED_INTO edges here and MERGED_FROM back-edges there.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Left OPEN, the duplicate is confirmed: arts. 4.1, 4.2 and 4.3, each read with art. 4.4 (p-236bb62c07b42eac8ea5d508, p-f9d51ed3810aca06b209473a, p-e586142a503bf3c9bab36661, p-8480e827bb4a07e1d8e9a372), are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) on main 63ad4761, which also hold the delimited seaport values, so a narrowed record would add nothing. A MERGED lifecycle was tried locally: legal-factory.py graph then reports 3 LIFECYCLE_MISMATCH errors ('successor ... lacks the MERGED_FROM back-edge to this record') for the three survivors, which are not assigned to this package and were not edited. The merge is reported for a session that may edit the survivors. This round only reworded the record's improvement limitation to state the legal content without review provenance."
+        },
+        {
+          "id": "f7",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e5", "e8", "e12"],
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW f1] True duplicate: the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), each read with art. 4.4, state the same exemptions of chapter 4 of the vrijstellingsbesluit, and also the delimited-seaport values that this record leaves out. Checked against arts. 4.1 to 4.4 of the archived Justel text (updates to 26 November 2026; points 4.1, 5°, 4.2, 4° and 4.3, 5° as replaced from 1 March 2026), whose wording this record otherwise reproduces correctly.",
+          "proposedCorrection": "Merge into the three atomic records: keep lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3); mark this record MERGED with MERGED_FROM back-edges on the kept records.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "resolutionNote": "Left OPEN, the duplicate is confirmed: arts. 4.1, 4.2 and 4.3, each read with art. 4.4 (p-236bb62c07b42eac8ea5d508, p-f9d51ed3810aca06b209473a, p-e586142a503bf3c9bab36661, p-8480e827bb4a07e1d8e9a372), are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) on main 63ad4761, which also hold the delimited seaport values, so a narrowed record would add nothing. A MERGED lifecycle was tried locally: legal-factory.py graph then reports 3 LIFECYCLE_MISMATCH errors ('successor ... lacks the MERGED_FROM back-edge to this record') for the three survivors, which are not assigned to this package and were not edited. The merge is reported for a session that may edit the survivors. This round only reworded the record's improvement limitation to state the legal content without review provenance."
+        },
+        {
+          "id": "f8",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus claude-w25-rev-b FINAL_REVIEW f2] The record joins three separate exemptions (arts. 4.1, 4.2 and 4.3), each with its own conditions; the merge into the atomic records resolves this.",
+          "resolution": "OPEN",
+          "resolutionNote": "Left OPEN, the duplicate is confirmed: arts. 4.1, 4.2 and 4.3, each read with art. 4.4 (p-236bb62c07b42eac8ea5d508, p-f9d51ed3810aca06b209473a, p-e586142a503bf3c9bab36661, p-8480e827bb4a07e1d8e9a372), are stated in the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3) on main 63ad4761, which also hold the delimited seaport values, so a narrowed record would add nothing. A MERGED lifecycle was tried locally: legal-factory.py graph then reports 3 LIFECYCLE_MISMATCH errors ('successor ... lacks the MERGED_FROM back-edge to this record') for the three survivors, which are not assigned to this package and were not edited. The merge is reported for a session that may edit the survivors. This round only reworded the record's improvement limitation to state the legal content without review provenance."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-236bb62c07b42eac8ea5d508",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d51ed3810aca06b209473a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e586142a503bf3c9bab36661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8480e827bb4a07e1d8e9a372",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Duplicate left unmerged (survivors not assigned; MERGED fails the graph without their back-edges). The improvement limitation was reworded to describe the legal content and the cross-references only, and the closing research line no longer names a reviewer; no claim changed."
+    },
+    {
+      "propositionId": "lk-b3170017-b064-48d7-94f1-e17330faafda",
+      "inputSha256": "3cf322cccec0b5366e567327e8e73bfc43316ebad6b0345291f007e45883e9e6",
+      "outputSha256": "574ed0ba20587e9cf8af003ac92d65f3391aed7d7538d6835aefa4af18d41293",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-b1a79bf0-c812-4947-a35a-66dd0c16a242",
+        "lk-08aff406-6eec-4f1f-bf5c-979358ea661a",
+        "lk-923916d3-1c1d-45a3-8efd-84206f066fb6",
+        "lk-050d8ead-6b38-4bad-b54c-e650ac2e9efd",
+        "lk-4c9a7bb6-6600-41a1-b2a4-cfea8322e376"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW f1] The record joins three amending articles of the Rainwater Regulation 2023 (art. 13 on art. 2.1, 8°, 9° and 11°; art. 14 on art. 3.1, 8°; art. 16 on art. 5.2, 3°) and five amended exemption points with different triggers (uncovered constructions and outbuildings at dwellings, driveways at dwellings, at non-dwelling buildings and at agricultural buildings), plus their replacement by the decree of 7 June 2024. Each amended point is separately amendable (the 2024 decree replaced them by three different articles 3, 5 and 10) and has its own trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e8", "e10", "e12"],
+          "proposedCorrection": "Split into one historical record per amended exemption point (at least: art. 2.1, 8°; art. 2.1, 9°; art. 2.1, 11°; art. 3.1, 8°; art. 5.2, 3°), each with its 2023 wording, its application from 2 October 2023 and its replacement from 24 August 2024.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: arts. 13, 14 and 16 of the rainwater regulation (p-4dc82e955b7e7db11736821e, p-8faf2910091eda98ca68b45c, p-ed6c05103523fcca6b93f65d) change five points with different subjects (chapter 2 dwellings, chapter 3 other buildings, art. 5.2 agricultural areas), and the Justel notes show them replaced by three different articles (3, 5 and 10) of BVR 2024-06-07/26 (p-198352833445d4dccfdc8429, p-965aafa027f24637f6687283, p-efbc60f7dbbe2ee54ad7eb1a). Split into lk-b1a79bf0-c812-4947-a35a-66dd0c16a242 (art. 2.1, 8°), lk-08aff406-6eec-4f1f-bf5c-979358ea661a (art. 2.1, 9°), lk-923916d3-1c1d-45a3-8efd-84206f066fb6 (art. 2.1, 11°), lk-050d8ead-6b38-4bad-b54c-e650ac2e9efd (art. 3.1, 8°) and lk-4c9a7bb6-6600-41a1-b2a4-cfea8322e376 (art. 5.2, 3°), each with its 2023 wording, the scope of its chapter or of art. 5.2 (chapter headings p-91c8550c557307ad162ee341 and p-2c42d51a7592efffe0efb834; art. 5.2 introductory words), application from 2 October 2023 (art. 22) and replacement from 24 August 2024 (exclusive). The original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "p-4dc82e955b7e7db11736821e",
+            "p-8faf2910091eda98ca68b45c",
+            "p-ed6c05103523fcca6b93f65d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW f2] The current wording is said to be recorded in lk-44311a43-16ed-4519-bd6e-ccdd6460d09f and lk-fb7f3634-2929-4dc1-a733-20ca35877d34, but both are SPLIT records, not ACTIVE ones.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Point to the ACTIVE successors (for example lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b for art. 2.1, 9°) in the successor records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Resolved in the successors: the art. 2.1 successors point to the ACTIVE current-wording records lk-066c797f-b3a8-4191-98f5-20db1a5a77a1 (8°), lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b (9°) and lk-6de3eaea-96eb-485b-ad8a-5be9359918e4 (11°); no ACTIVE record of the current art. 3.1, 8°, or art. 5.2, 3°, was found, so those successors name none. The original keeps its historical limitation.",
+          "resolutionEvidence": ["p-db62df27f549c3d1595f9a97"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW f3] The actor is described as everyone who laid such works between 2 October 2023 and 23 August 2024; the regulation's transitional rule (art. 21, read only through lk-af24bb53 title) excludes permit-exempt acts started before 2 October 2023, which the record does not mention.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the transitional limit or a reference to the record stating arts. 21-22.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved in the successors: each states art. 21, second paragraph (p-4d314f3b8558fb42708b064a, 'Dit besluit is niet van toepassing op van vergunning vrijgestelde handelingen die voor de datum van de inwerkingtreding van dit besluit zijn aangevat.') in its title, actor, timing and legalValidity.transitional, and has a DEPENDS_ON edge to lk-af24bb53-dc42-4d59-bed9-dac3b857de36 (arts. 21-22).",
+          "resolutionEvidence": ["p-4d314f3b8558fb42708b064a"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7", "e9", "e11"],
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW f1] The record joins three amending articles (arts. 13, 14 and 16 of the 2023 rainwater regulation) that changed five separately amendable exemption points of the permit-free acts decree: art. 2.1, 8° (uncovered constructions), 9° (driveways) and 11° (outbuildings) for dwellings, art. 3.1, 8° for other buildings and art. 5.2, 3° for agricultural buildings. These points have different subjects and areas of application. The record also adds the replacement wording of 2024 for each point. Each point can be and was amended separately, so the record states several rules.",
+          "proposedCorrection": "Split into one historical record per amended exemption point: art. 2.1, 8°; art. 2.1, 9°; art. 2.1, 11°; art. 3.1, 8°; and art. 5.2, 3°. Each record should give the 2023 wording, valid from 2 October 2023 until 24 August 2024, and point to the current-wording record. Alternatively, keep one record per amending article.",
+          "resolutionNote": "Accepted: arts. 13, 14 and 16 of the rainwater regulation (p-4dc82e955b7e7db11736821e, p-8faf2910091eda98ca68b45c, p-ed6c05103523fcca6b93f65d) change five points with different subjects (chapter 2 dwellings, chapter 3 other buildings, art. 5.2 agricultural areas), and the Justel notes show them replaced by three different articles (3, 5 and 10) of BVR 2024-06-07/26 (p-198352833445d4dccfdc8429, p-965aafa027f24637f6687283, p-efbc60f7dbbe2ee54ad7eb1a). Split into lk-b1a79bf0-c812-4947-a35a-66dd0c16a242 (art. 2.1, 8°), lk-08aff406-6eec-4f1f-bf5c-979358ea661a (art. 2.1, 9°), lk-923916d3-1c1d-45a3-8efd-84206f066fb6 (art. 2.1, 11°), lk-050d8ead-6b38-4bad-b54c-e650ac2e9efd (art. 3.1, 8°) and lk-4c9a7bb6-6600-41a1-b2a4-cfea8322e376 (art. 5.2, 3°), each with its 2023 wording, the scope of its chapter or of art. 5.2 (chapter headings p-91c8550c557307ad162ee341 and p-2c42d51a7592efffe0efb834; art. 5.2 introductory words), application from 2 October 2023 (art. 22) and replacement from 24 August 2024 (exclusive). The original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "p-4dc82e955b7e7db11736821e",
+            "p-8faf2910091eda98ca68b45c",
+            "p-ed6c05103523fcca6b93f65d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW f2] Art. 21 of the rainwater regulation says that the regulation does not apply to permit-exempt acts started ('aangevat') before 2 October 2023. The record frames the actor by when works were laid and does not cite this transitional rule (stated in lk-af24bb53-dc42-4d59-bed9-dac3b857de36).",
+          "proposedCorrection": "Add art. 21, second sentence, as the transitional condition: the 2023 conditions applied to permit-exempt acts started from 2 October 2023.",
+          "resolutionNote": "Resolved in the successors: each states art. 21, second paragraph (p-4d314f3b8558fb42708b064a, 'Dit besluit is niet van toepassing op van vergunning vrijgestelde handelingen die voor de datum van de inwerkingtreding van dit besluit zijn aangevat.') in its title, actor, timing and legalValidity.transitional, and has a DEPENDS_ON edge to lk-af24bb53-dc42-4d59-bed9-dac3b857de36 (arts. 21-22).",
+          "resolutionEvidence": ["p-4d314f3b8558fb42708b064a"]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus claude-20261224-lr7-dates-157 FINAL_REVIEW f1] The transitional rule in art. 21, second paragraph, of the regulation (passage p-4d314f3b8558fb42708b064a) is missing: the new rules do not cover permit-exempt works that began before 2 October 2023. A reader could apply the 2023 conditions to works already under way on that date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 21, second paragraph, transitional rule as timing or as an exception, with its quote.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved in the successors: each states art. 21, second paragraph (p-4d314f3b8558fb42708b064a, 'Dit besluit is niet van toepassing op van vergunning vrijgestelde handelingen die voor de datum van de inwerkingtreding van dit besluit zijn aangevat.') in its title, actor, timing and legalValidity.transitional, and has a DEPENDS_ON edge to lk-af24bb53-dc42-4d59-bed9-dac3b857de36 (arts. 21-22).",
+          "resolutionEvidence": ["p-4d314f3b8558fb42708b064a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4dc82e955b7e7db11736821e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8faf2910091eda98ca68b45c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed6c05103523fcca6b93f65d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d314f3b8558fb42708b064a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79831a29e6baba146fb84b03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38265b790236627d547b1344",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-965aafa027f24637f6687283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9395120f0315534306b1017",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efbc60f7dbbe2ee54ad7eb1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c8550c557307ad162ee341",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish government decree of 7 June 2024 (BVR 2024-06-07/26): not archived; its articles and dates were read only in the Justel amendment notes of the exemption decree.",
+        "Wording of arts. 2.1, 3.1 and 5.2 of the exemption decree as a whole, and of arts. 1.2 to 1.6, 2.2 and 3.2, as they stood from 2 October 2023 to 23 August 2024: not archived (only the current Justel consolidation)."
+      ],
+      "notes": "LR5 improvement 2026-12-25: split into five historical records, one per amended exemption point; new records carry review null and no secondOpinions."
+    },
+    {
+      "propositionId": "lk-ce1a3fe0-ac98-414a-abb3-9a49f2d7da90",
+      "inputSha256": "ef47aa74fcc40ff427c3507bb93ae62cc0189ca6f21f13d68c3620f7b70125cc",
+      "outputSha256": "28b0f99b69e7fcf5f47a97132e76f20a52d9e32c11765a58ac091674678eb862",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-20261224-lr7-dates-153 FINAL_REVIEW f1] Art. 23 of the amending decree of 7 June 2024 (read in the official Codex Vlaanderen data) puts only its art. 2, 1°, and art. 17, 1° and 2°, into force on 1 January 2025; art. 17, 3° to 7°, took effect on 24 August 2024. Item 14° of art. 10 was added by art. 17, 7°, so the exemption applies from 24 August 2024 and not from 1 January 2025. Title, timing, start date and note repeat the single Justel date of marker (5). The record thus denies the exemption for works between 24 August and 31 December 2024 and suggests that a permit was needed then.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Change 1 January 2025 to 24 August 2024 in the title, timing, start date (2024-08-24) and note, after archiving the decree of 7 June 2024; say that Justel gives one date for marker (5) while art. 23 of the decree splits it.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "EXTRACTION",
+          "missingSource": "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26), arts. 17 and 23; not archived; Codex Vlaanderen document 1040022",
+          "resolutionNote": "Bounded: the archived Justel copy gives 1 January 2025 for marker (5), BVR 2024-06-07/26, art. 17, which added item 14° (e3, p-d8980cd901f08830c10c119d), and 24 August 2024 for art. 3 of the same decree (new e4, p-198352833445d4dccfdc8429). The decree of 7 June 2024 and its commencement article are not archived (the only archived decree of that date, flemish-materials-regulation-amendment-decree-2024-06-07, amends VLAREMA), and the archived Codex copy of the exemption decree holds only the art. 10 version from 1 March 2026, so 24 August 2024 cannot be verified from the archive. The title no longer states 1 January 2025 as the start; the timing and legalValidity.applicationFrom (now UNKNOWN) say the start date is not confirmed and why. Archiving BVR 2024-06-07/26 would settle it.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "p-d8980cd901f08830c10c119d",
+            "p-198352833445d4dccfdc8429"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-768bbeec3c015f9fc1e3feaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8980cd901f08830c10c119d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 7 June 2024 (BVR 2024-06-07/26), arts. 17 and 23: not archived; not read."
+      ],
+      "notes": "Start date recorded as UNKNOWN with the reason; the improvement limitation of 2026-12-23 reworded without review provenance."
+    },
+    {
+      "propositionId": "lk-f5f2c746-fa6a-48d0-97b0-02ea5da6f597",
+      "inputSha256": "00aeb6beb337e94d82fe2a7e30ffd481f853569f2c902c7eff0533c14e0cbbf1",
+      "outputSha256": "00aeb6beb337e94d82fe2a7e30ffd481f853569f2c902c7eff0533c14e0cbbf1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-a20daeca-8965-4eaf-9400-b242c1aea9a9",
+        "lk-a900ae0d-4d91-4278-9e7c-d9091ceb5cd1",
+        "lk-8a705f70-1398-421c-ada9-9292e6d58b94",
+        "lk-fa4d4d97-5af2-4f57-91cd-4002fc2871df"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "explanation": "[GPT-6.2 chatgpt-20261220-1723-lr7c-c8e2 INITIAL_REVIEW f1] Archived art. 7.3.1.2 §1 expressly covers preceding calendar-year waste and raw materials; raw-material producers who do not operate a permitted waste treatment installation are specified. §2 requires separate annual totals by operating site including dealer/broker, omitted from the proposition's grouping list. Art. 7.2.1.1 distinguishes monthly producer updates from each working day for processors; identification forms must be supplemented for movements not requiring a form OR for which producer makes own arrangements. Art. 7.2.2.2 outgoing materials register is updated daily and excludes materials used in originating installation. The retrieved §1 does not itself establish a reporting deadline/channel.",
+          "proposedCorrection": "Split OVAM selection, waste reporting, producer and processor registers, and raw-material reporting; add missing grouping and form supplementation conditions, actor restrictions and separate update frequencies. Establish actual filing deadline/channel from applicable provisions.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Bounded: the split is made as proposed (see the ATOMICITY findings). The separate totals now include the waste dealer or broker (lk-8a705f70, quoting § 2 in full); the identification-form register is supplemented for movements without a form or for which the producer makes its own arrangements (lk-a20daeca); the raw-material report is limited to producers that do not operate a permitted waste-processing installation (lk-fa4d4d97); the producer's register is updated at least monthly, while the processor's working-day register is a different actor's duty and is named only as a limitation; the outgoing materials register is updated daily and excludes raw materials used in the installation where they arose (lk-fa4d4d97, p-23d331ae3f2101e937914c33). The channel is art. 7.3.1.3 (p-2a7154da6bcfd9ef254918fd): the report 'kan verlopen' through the integrated annual environmental report for the date set in arts. 2 and 3 of the decree of 2 April 2004, which is not archived; the date stays unknown and is said to be unknown.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e7",
+            "e8",
+            "p-0974d73ba79a90f7f55ed581",
+            "p-2a7154da6bcfd9ef254918fd",
+            "p-23d331ae3f2101e937914c33"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW f1] The record joins separately amendable rules with different actors and triggers: OVAM's yearly statistical selection and its publication by 31 December (VLAREMA art. 7.3.1.1, version from 1 June 2012); the scope and content of the report of selected producers of business waste (art. 7.3.1.2, § 2) and of raw-material producers (§ 3); and the duty of every producer of business waste that is not a processor to keep a register of produced waste updated at least monthly (art. 7.2.1.1, version from 1 April 2024), which applies whether or not the producer is selected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into: (a) art. 7.2.1.1 register of produced waste (content, monthly update, identification forms as register); (b) art. 7.3.1.1 OVAM selection and publication; (c) art. 7.3.1.2 § 2 report scope for selected waste producers; (d) art. 7.3.1.2 § 3 report scope for raw-material producers. Keep this record's history.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Accepted: art. 7.2.1.1 binds every producer of business waste that is not a waste processor (p-1bcebd656296a752d99ffe6a) without selection, art. 7.3.1.1 binds OVAM (p-887ef9ee5f3af76f8174bb5e), and art. 7.3.1.2 sets two reports with different actors and content (§ 1, first paragraph, and § 2 for selected producers of business waste; § 1, second paragraph, and § 3 for producers of raw materials; p-0974d73ba79a90f7f55ed581, p-086a1962ebaf67669092cecd, p-976cba86a900beab8310240b). Split into lk-a20daeca-8965-4eaf-9400-b242c1aea9a9 (register with items 1° to 9°, monthly update, identification forms and the five-year retention of art. 7.2.3.1), lk-a900ae0d-4d91-4278-9e7c-d9091ceb5cd1 (OVAM selection and publication), lk-8a705f70-1398-421c-ada9-9292e6d58b94 (report of selected producers of business waste, with art. 7.3.1.3, first paragraph) and lk-fa4d4d97-5af2-4f57-91cd-4002fc2871df (report of producers of raw materials, with art. 7.3.1.3, second paragraph). The original is marked SPLIT and keeps its text; its digest is unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "e8",
+            "p-1bcebd656296a752d99ffe6a",
+            "p-887ef9ee5f3af76f8174bb5e",
+            "p-0974d73ba79a90f7f55ed581"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus claude-w25-rev-a INITIAL_REVIEW f2] The limitation says the reporting deadline and channel are in art. 7.3.1.2 § 1; § 1 states only who reports and for which calendar year. The channel and date are in art. 7.3.1.3 (version from 8 April 2024), which refers to arts. 2 and 3 of the decree of 2 April 2004 on the integrated annual environmental report.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Refer to art. 7.3.1.3 for the channel and the date in the successor records.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Resolved in the successors: the reporting channel and date reference are taken from art. 7.3.1.3 (p-2a7154da6bcfd9ef254918fd) in lk-8a705f70-1398-421c-ada9-9292e6d58b94 and lk-fa4d4d97-5af2-4f57-91cd-4002fc2871df; § 1 is cited only for who reports and for which calendar year. The original keeps its historical limitation.",
+          "resolutionEvidence": ["p-2a7154da6bcfd9ef254918fd"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e8"],
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW f1] The record joins three rules with different actors and triggers. VLAREMA art. 7.3.1.1 is OVAM's yearly selection and publication duty. Art. 7.3.1.2 §§ 2-3 sets the scope and content of the report for selected waste producers and for raw-material producers. Art. 7.2.1.1 obliges every producer of business waste that is not a waste processor to keep a register of produced waste, updated at least monthly, whether or not it is selected. The register duty applies without selection, so combining it with the reporting rules mixes unconditional and conditional obligations.",
+          "proposedCorrection": "Split into: (1) the art. 7.2.1.1 register of produced waste (actor, content items 1° to 9°, monthly update, identification forms usable as the register); (2) the art. 7.3.1.2 § 2 content of the business-waste report for selected producers; (3) the art. 7.3.1.2 § 3 raw-material report; and (4) OVAM's art. 7.3.1.1 selection and publication by 31 December, as a condition or a separate authority record.",
+          "resolutionNote": "Accepted: art. 7.2.1.1 binds every producer of business waste that is not a waste processor (p-1bcebd656296a752d99ffe6a) without selection, art. 7.3.1.1 binds OVAM (p-887ef9ee5f3af76f8174bb5e), and art. 7.3.1.2 sets two reports with different actors and content (§ 1, first paragraph, and § 2 for selected producers of business waste; § 1, second paragraph, and § 3 for producers of raw materials; p-0974d73ba79a90f7f55ed581, p-086a1962ebaf67669092cecd, p-976cba86a900beab8310240b). Split into lk-a20daeca-8965-4eaf-9400-b242c1aea9a9 (register with items 1° to 9°, monthly update, identification forms and the five-year retention of art. 7.2.3.1), lk-a900ae0d-4d91-4278-9e7c-d9091ceb5cd1 (OVAM selection and publication), lk-8a705f70-1398-421c-ada9-9292e6d58b94 (report of selected producers of business waste, with art. 7.3.1.3, first paragraph) and lk-fa4d4d97-5af2-4f57-91cd-4002fc2871df (report of producers of raw materials, with art. 7.3.1.3, second paragraph). The original is marked SPLIT and keeps its text; its digest is unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "e8",
+            "p-1bcebd656296a752d99ffe6a",
+            "p-887ef9ee5f3af76f8174bb5e",
+            "p-0974d73ba79a90f7f55ed581"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "explanation": "[Opus claude-w25-rev-b INITIAL_REVIEW f2] The phrase 'every producer of business waste that is not a processor for the register' is garbled. The text says that the producer of business waste that is not a waste processor keeps a register of produced waste.",
+          "proposedCorrection": "Write: 'every producer of business waste that is not a waste processor (for the register of produced waste)'.",
+          "resolutionNote": "Resolved in lk-a20daeca-8965-4eaf-9400-b242c1aea9a9, whose actor reads 'Every producer of business waste that is not a waste processor.' as art. 7.2.1.1, first paragraph, says (e1).",
+          "resolutionEvidence": ["e5", "p-1bcebd656296a752d99ffe6a"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "[Opus opus-20261214-rv1 INITIAL_REVIEW f1] The bundle context (p-2f2263cf8b0863d7091434ac) shows that the registers of art. 7.2.1.1 are kept for five years; the record does not mention the retention period, which matters for a register Flie might help draft.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved in lk-a20daeca-8965-4eaf-9400-b242c1aea9a9: art. 7.2.3.1 (p-2f2263cf8b0863d7091434ac, version from 1 June 2012) is quoted; the register is kept for five years and is open for inspection at the operating site.",
+          "resolutionEvidence": ["p-2f2263cf8b0863d7091434ac"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-887ef9ee5f3af76f8174bb5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0974d73ba79a90f7f55ed581",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-086a1962ebaf67669092cecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cba86a900beab8310240b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a7154da6bcfd9ef254918fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bcebd656296a752d99ffe6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f2263cf8b0863d7091434ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23d331ae3f2101e937914c33",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish government decree of 2 April 2004 introducing the integrated annual environmental report (arts. 2 and 3, reporting date): not archived; not read.",
+        "VLAREMA art. 6.1.1.2 (identification-form exemptions) and art. 7.2.2.1 (material code list): not read."
+      ],
+      "notes": "Split into four records; the original's digest is unchanged (only schemaVersion 1.2.0 and lifecycle SPLIT, which the digest leaves out), so its formal review still binds. New records carry review null and no secondOpinions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10231 propositions, worktree at main 63ad4761 with 4 changed members and 9 new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10231 records, 4608 edges, 0 errors, 71 warnings, 0 dependency cycles"
+    },
+    {
+      "command": "Factory validate.proposition fr-08f4208d-f693-4245-9871-c185613bab68 and validate.history fr-fbcd2369-2b38-44e4-8285-8b7cff477e86",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "OK, allValid true for 13 records at main 63ad4761, 0 errors; expectedDigests matched the starting digests; history requires the IMPROVEMENT chain for the 3 changed digests, 9 new records"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-a0cdc7bf9185ce0a0bf2469d, fence 2981 (scope improvement:lp-5030bf0af882eb5b38a7915e), routed by improvement.plan fr-7fdb0a53-a9db-4a7f-9655-bf2ad2ce5602. Split originals with typed edges from other records: lk-feffdfbb-7ec8-4a0a-9106-19cd653c4d56 (not assigned) DEPENDS_ON lk-f5f2c746 and should point to lk-a900ae0d-4d91-4278-9e7c-d9091ceb5cd1 and lk-8a705f70-1398-421c-ada9-9292e6d58b94; no record has a typed edge to lk-b3170017. Unmerged duplicate: lk-2e8a6068 duplicates the ACTIVE records lk-c17b50d2-b4b1-440b-9288-16437ee1fc81 (art. 4.1), lk-4c39e6ff-56bd-426d-91a1-82819e4a0ff6 (art. 4.2) and lk-31630df3-35b1-4391-8b50-b49eca2651cb (art. 4.3), which need MERGED_FROM back-edges before it can be marked MERGED. Twins with the same start-date question as lk-ce1a3fe0 (Justel marker (5), BVR 2024-06-07/26, art. 17, recorded as KNOWN 2025-01-01): lk-9214f558-c222-4ede-8c17-1455dd1f06da (art. 10, 1°), lk-fd967c51-b2ef-42fc-8552-d8fd70f9b79e (2°), lk-a99f1e06-3e86-4de6-9cff-a07a4f45d14a (4°) and lk-22df8b82-6cba-4e30-8224-e28cde55b19d (13°), not edited."
+}

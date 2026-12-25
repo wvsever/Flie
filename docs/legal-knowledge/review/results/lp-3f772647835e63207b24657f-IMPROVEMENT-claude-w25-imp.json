@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3f772647835e63207b24657f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "startedAt": "2026-12-25T16:36:33Z",
+  "completedAt": "2026-12-25T16:43:54Z",
+  "assigned": [
+    "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+    "lk-42232b72-8cac-4a4b-a0f8-6d76d4e5f6a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2df7698c-0dd5-43da-acfc-6c6ac3d4e5f6",
+      "inputSha256": "417b51fed1baf301a37c93912440f90e00452163e0ad8148f66e6351bbbcf763",
+      "outputSha256": "83fff8a2e5b2e20bbb16c8125191f7fbc8d69b11f61e33b30f46ad6040bb3cda",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0",
+          "explanation": "[claude-w25-rev-a f1] The EXCEPTION_TO relationship targets lk-dedd4148-b177-461e-9a75-4565f64faa8e, which is no longer active: its lifecycle state is SPLIT (successors lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 and lk-f38892ba-f78b-4ede-9c7c-35de470f567c, split 23 December 2026). The art. 9.2.10/2 user display duty from which art. 12.3.23 derogates is now stated by the active record lk-c4ff7902, so the exception is bound to a retired record and is lost for the active rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Retarget EXCEPTION_TO to lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (and consider lk-f38892ba for the owner's copy duty, since art. 12.3.23 refers to 'de verplichting, vermeld in artikel 9.2.10/2' as a whole); update the improvement limitation that names lk-dedd4148.",
+          "rootCause": "OTHER",
+          "resolutionNote": "EXCEPTION_TO now targets the ACTIVE record lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (art. 9.2.10/2, user's display duty, 'De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad ... op'); art. 12.3.23 lets the EPC for public buildings be used 'om te voldoen aan de verplichting, vermeld in artikel 9.2.10/2'. No edge to lk-f38892ba (owner's copy duty) was added: art. 12.3.23 does not say that duty is met with the EPC for public buildings, and the relationship note records that this stays unknown. A dated limitation names the change; the 2026-12-16 line is kept as history.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "p-2df7698c0dd533daccfc6c6a",
+            "p-817b2f4ff9f0fcb02cfaf197"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0/target",
+          "explanation": "[claude-w25-rev-b f1] The EXCEPTION_TO relationship targets lk-dedd4148-b177-461e-9a75-4565f64faa8e, whose lifecycle state is SPLIT (successors lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 and lk-f38892ba-f78b-4ede-9c7c-35de470f567c). Art. 12.3.23 derogates from the user's display duty of art. 9.2.10/2 ('om te voldoen aan de verplichting'), which is now stated by the ACTIVE record lk-c4ff7902; the exception is therefore linked to an inactive record and is missing from the active rule's graph, and no current dependency digest can be bound.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Retarget the EXCEPTION_TO relationship to lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (user's display duty, art. 9.2.10/2, first and third paragraphs) and update the note and the LR5 limitation that names lk-dedd4148.",
+          "rootCause": "OTHER",
+          "resolutionNote": "EXCEPTION_TO now targets the ACTIVE record lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (art. 9.2.10/2, user's display duty, 'De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad ... op'); art. 12.3.23 lets the EPC for public buildings be used 'om te voldoen aan de verplichting, vermeld in artikel 9.2.10/2'. No edge to lk-f38892ba (owner's copy duty) was added: art. 12.3.23 does not say that duty is met with the EPC for public buildings, and the relationship note records that this stays unknown. A dated limitation names the change; the 2026-12-16 line is kept as history.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "p-2df7698c0dd533daccfc6c6a",
+            "p-817b2f4ff9f0fcb02cfaf197"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0",
+          "evidenceIds": ["e1", "e4"],
+          "explanation": "[claude-w25-rev-a f1] The EXCEPTION_TO relationship targets lk-dedd4148-b177-461e-9a75-4565f64faa8e, whose lifecycle state is SPLIT (LR7-D correction of 23 December 2026: 'must not be used'); the art. 9.2.10/2 display duty from which art. 12.3.23 derogates is now stated in the active successor lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (first and third paragraphs), with the owner's copy duty in lk-f38892ba-f78b-4ede-9c7c-35de470f567c. The exception therefore points at a retired record and a dependency digest cannot bind a current rule.",
+          "proposedCorrection": "Retarget EXCEPTION_TO to lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (and, if art. 12.3.23's 'de verplichting, vermeld in artikel 9.2.10/2' is read to cover the second paragraph too, add lk-f38892ba-f78b-4ede-9c7c-35de470f567c); update the limitation that names lk-dedd4148.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "EXCEPTION_TO now targets the ACTIVE record lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (art. 9.2.10/2, user's display duty, 'De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad ... op'); art. 12.3.23 lets the EPC for public buildings be used 'om te voldoen aan de verplichting, vermeld in artikel 9.2.10/2'. No edge to lk-f38892ba (owner's copy duty) was added: art. 12.3.23 does not say that duty is met with the EPC for public buildings, and the relationship note records that this stays unknown. A dated limitation names the change; the 2026-12-16 line is kept as history.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "p-2df7698c0dd533daccfc6c6a",
+            "p-817b2f4ff9f0fcb02cfaf197"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships/0",
+          "explanation": "[claude-w25-rev-b f1] The EXCEPTION_TO relationship targets lk-dedd4148-b177-461e-9a75-4565f64faa8e, which on current main has lifecycle state SPLIT (successors lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 and lk-f38892ba-f78b-4ede-9c7c-35de470f567c). The art. 9.2.10/2 first-paragraph display duty from which art. 12.3.23 derogates is now stated in the ACTIVE record lk-c4ff7902, so the exception is attached to a retired record and is not linked to the rule in force; the limitation that names lk-dedd4148 is stale for the same reason.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Retarget the EXCEPTION_TO relationship (and the limitation text) to lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75, which states the user's display duty of art. 9.2.10/2, first paragraph; keep lk-dedd4148 only as history.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "EXCEPTION_TO now targets the ACTIVE record lk-c4ff7902-a8d4-4ee0-8076-005c8f37bc75 (art. 9.2.10/2, user's display duty, 'De gebruiker van een publiek gebouw met een bruikbare vloeroppervlakte van minstens 250 m2 hangt het voorblad ... op'); art. 12.3.23 lets the EPC for public buildings be used 'om te voldoen aan de verplichting, vermeld in artikel 9.2.10/2'. No edge to lk-f38892ba (owner's copy duty) was added: art. 12.3.23 does not say that duty is met with the EPC for public buildings, and the relationship note records that this stays unknown. A dated limitation names the change; the 2026-12-16 line is kept as history.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e4",
+            "p-2df7698c0dd533daccfc6c6a",
+            "p-817b2f4ff9f0fcb02cfaf197"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/3",
+          "explanation": "[run-lr5-opus-w22-0833-fa f1] The derogated art. 9.2.10/2 duty is quoted in its version from 7 September 2023, but the transitional window ran from 1 January 2023; the version in force from 1 January 2023 to 6 September 2023 is not archived, so the record should say the duty is quoted in its later wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation that the art. 9.2.10/2 wording in force between 1 January and 6 September 2023 is not archived and the quoted version starts on 7 September 2023.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "New dated limitation: art. 9.2.10/2 is quoted (e4) only in archived version 1483140 from 7 September 2023; any earlier wording, including for 1 January to 6 September 2023, is not archived and stays unknown. The archived Codex JSON holds a single version of art. 9.2.10/2, and the consolidation valid on 7 January 2027 shows the same version from 07/09/2023.",
+          "resolutionEvidence": ["e4", "p-817b2f4ff9f0fcb02cfaf197"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2df7698c0dd533daccfc6c6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and later corrections (only the archived Codex consolidations were read)"
+      ]
+    },
+    {
+      "propositionId": "lk-42232b72-8cac-4a4b-a0f8-6d76d4e5f6a7",
+      "inputSha256": "91086f89fe4a9b2376b060b1b1a72abd1c89fe12944f17b04312ad395037cdb9",
+      "outputSha256": "4692dfa7924a323c2bd2526dd13d3dec17093a180f253c08af8729dacb1b6b23",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[chatgpt-p1012-20261214-1952 f1] Article 6.4.2 §6 correctly limits the award to once per EAN, but only within the historical compensation scheme in §1. §2 imposes cumulative criteria including the 1 March 2021 customer status, commissioning during 2006–2020, aggregate capacity at most 10 kVA per EAN, injection and separate metering. §3 requires registration before 1 January 2023.",
+          "proposedCorrection": "Link the historical award scope and eligibility, including the registration cutoff and article 7.13.1 calculation dependency. Do not treat this as an open subsidy or use a per-installation rather than per-EAN denominator.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now names art. 6.4.2, § 6, first paragraph (version 1449251 from 1 July 2022, closed premium). Conditions quote § 1 (e2: the operators' public service obligation to give the premium to network users with an installation of at most 10 kVA), § 2, 1° and 3° (e3, e4; full list via DEPENDS_ON lk-fe8a217b) and § 3 (e5: registration 'uiterlijk voor 1 januari 2023', 'op straffe van onontvankelijkheid'); timing and legalValidity (until 2023-01-01 exclusive) rest on § 3; the art. 7.13.1, first paragraph reference is stated with e6 and DEPENDS_ON lk-89b6c972. The record states only the per-EAN calculation and single award; amounts are not restated.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-399cfd02e9f07ed9acdaea90",
+            "p-867211b9b699b7721d8e0776",
+            "p-0594c8c73e1e78cbcd78d7f9",
+            "p-42232b728cac8a4be0f86d76"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[run-lr5-opus-w22-ae41-b f1] The rule is not addressed to the claimant. The premium is a public service obligation of the electricity distribution network operators (par. 1), and par. 6 sets how it is calculated and that it is awarded only once per EAN. The calculation also takes art. 7.13.1, first paragraph (commissioning date) into account.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'electricity distribution network operator (awarding); applicant per EAN'. Note the art. 7.13.1 reference and the registration deadline before 1 January 2023 (par. 3).",
+          "resolutionNote": "Actor is now the electricity distribution system operator, on which § 1 imposes the financial public service obligation ('Aan de elektriciteitsdistributienetbeheerders wordt een financiële openbaredienstverplichting opgelegd om netgebruikers ... een premie te geven'); the network user (applicant) meeting § 2 and § 3 is named as beneficiary. The art. 7.13.1 reference (e6) and the § 3 deadline (e5) are stated.",
+          "resolutionEvidence": ["e1", "e2", "e5", "p-399cfd02e9f07ed9acdaea90", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-w25-rev-a f1] The record states only the first two sentences of art. 6.4.2, § 6 and gives no scope: it does not say that the premium is a public service obligation of the electricity distribution system operators towards network users with a decentralised production installation of at most 10 kVA commissioned 2006-2020 that still had the annulled compensation scheme on 28 February 2021 (§§ 1-2), nor that the application had to be filed before 1 January 2023 on pain of inadmissibility (§ 3). Its limitation 'Historical application window ended' rests on no evidence, and the reference to art. 7.13.1, first paragraph (commissioning date = first AREI inspection report) is dropped. A reader cannot tell which premium, which installation or which period the per-EAN rule governs.",
+          "proposedCorrection": "Title the record as Energiebesluit art. 6.4.2, § 6, first paragraph (version 1449251 from 1 July 2022; closed premium); add conditions with evidence from § 1 (p-399cfd02e9f07ed9acdaea90) and § 2 (p-867211b9b699b7721d8e0776), cite the § 3 deadline before 1 January 2023 (p-0594c8c73e1e78cbcd78d7f9) or link lk-fe8a217b-4f6c-4e21-b7d9-08ac35e1f692, and state that the calculation per EAN takes account of art. 7.13.1, first paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now names art. 6.4.2, § 6, first paragraph (version 1449251 from 1 July 2022, closed premium). Conditions quote § 1 (e2: the operators' public service obligation to give the premium to network users with an installation of at most 10 kVA), § 2, 1° and 3° (e3, e4; full list via DEPENDS_ON lk-fe8a217b) and § 3 (e5: registration 'uiterlijk voor 1 januari 2023', 'op straffe van onontvankelijkheid'); timing and legalValidity (until 2023-01-01 exclusive) rest on § 3; the art. 7.13.1, first paragraph reference is stated with e6 and DEPENDS_ON lk-89b6c972. The record states only the per-EAN calculation and single award; amounts are not restated.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "p-399cfd02e9f07ed9acdaea90",
+            "p-867211b9b699b7721d8e0776",
+            "p-0594c8c73e1e78cbcd78d7f9",
+            "p-42232b728cac8a4be0f86d76"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "[claude-w25-rev-a f2] 'Eligible claimant' is not the addressee of § 6: the premium is calculated and granted by the distribution system operator (§ 1 public service obligation); the network user (aanvrager) is the beneficiary.",
+          "proposedCorrection": "Actor: the electricity distribution system operator, which calculates and grants the premium per EAN number, once per EAN; beneficiary: the network user that applied under § 3.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor is now the electricity distribution system operator, on which § 1 imposes the financial public service obligation ('Aan de elektriciteitsdistributienetbeheerders wordt een financiële openbaredienstverplichting opgelegd om netgebruikers ... een premie te geven'); the network user (applicant) meeting § 2 and § 3 is named as beneficiary.",
+          "resolutionEvidence": ["e1", "e2", "e5", "p-399cfd02e9f07ed9acdaea90"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[claude-w25-rev-b f1] The record names 'Eligible claimant under article 6.4.2 premium' as the actor of 'Premium calculated and awarded only once per EAN'. Under § 1 the premium is a public-service obligation of the electricity distribution system operators, which grant and calculate it; § 6 binds the calculating and granting operator and limits what a network user can receive. The claimant does not calculate or award anything, and the record does not say who the eligible network users are (§ 2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the provision as impersonal or binding the electricity distribution system operator that grants the premium under § 1 (financial public-service obligation), and identify the beneficiary as the network user meeting § 2 (offtaker on 1 March 2021 at an access point with a decentralised installation of at most 10 kVA commissioned 2006-2020); quote § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor is now the electricity distribution system operator, on which § 1 imposes the financial public service obligation ('Aan de elektriciteitsdistributienetbeheerders wordt een financiële openbaredienstverplichting opgelegd om netgebruikers ... een premie te geven'); the network user (applicant) meeting § 2 and § 3 is named as beneficiary. § 2 eligibility is stated in the conditions (e3, e4).",
+          "resolutionEvidence": ["e1", "e2", "e5", "p-399cfd02e9f07ed9acdaea90", "e3", "e4"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[claude-w25-rev-b f2] 'Historical' and 'application window ended' are asserted without evidence; § 3 requires registration before 1 January 2023 on pain of inadmissibility.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Quote § 3 (registration via the operator's web application before 1 January 2023) and add legalValidity with the closed window.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The closed window now rests on § 3 (e5, quoted: registration 'uiterlijk voor 1 januari 2023', on pain of inadmissibility), in timing and in legalValidity.applicationUntil (2023-01-01, exclusive).",
+          "resolutionEvidence": ["e5", "p-0594c8c73e1e78cbcd78d7f9"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[claude-w25-rev-b f3] § 6 calculates the premium per EAN 'rekening houdende met artikel 7.13.1, eerste lid' (commissioning date is the date of the first AREI inspection report; an extension takes the date of the original part); the record omits this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7.13.1, first paragraph reference to the calculation per EAN, and name art. 6.4.2 § 6 in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Action and title name the calculation per EAN 'rekening houdende met artikel 7.13.1, eerste lid'; e6 quotes art. 7.13.1, first paragraph, in its only archived version (1527313, from 19 June 2025), and a limitation says the wording in force at the time of calculation is not archived.",
+          "resolutionEvidence": ["e1", "e6", "p-f95007a6ebb61a4c924a33ae"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42232b728cac8a4be0f86d76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399cfd02e9f07ed9acdaea90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-867211b9b699b7721d8e0776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0594c8c73e1e78cbcd78d7f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f95007a6ebb61a4c924a33ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02183b57d97204c6c5b205ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-886ea914eefae506e5bfbc0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9122edc8b557fa5722f97876",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and later corrections (only the archived Codex consolidations were read)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10222 propositions; corpus-wide version warnings only, none on the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10222 records, 4594 edges, 0 errors, 0 dependency cycles"
+    },
+    {
+      "command": "validate.proposition fr-049b63cd-94dc-467f-8f3c-ec1f975afc8d and validate.history fr-2a270bf1-949a-49af-94cb-826e6c9df612",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for both records with expectedDigests; history requires an IMPROVEMENT chain from the starting digests"
+    }
+  ],
+  "notes": "Findings-only improvement routed by improvement.plan fr-2bb50849-b91d-41a7-84fc-6d5f01a7214f (scope improvement:lp-f75578072944576bcbd94668); two records edited, no splits or merges. Findings copied from the published results named in the plan."
+}

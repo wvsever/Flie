@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d0b8edc960b3863d230ab9b0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "startedAt": "2026-12-25T16:36:28Z",
+  "completedAt": "2026-12-25T16:44:05Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    },
+    {
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b"
+    }
+  ],
+  "assigned": ["lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684"],
+  "items": [
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "63683778857c2542dcc0ed2b0004e2006ee16856022a20e4b55cff6e11ed31f4",
+      "outputSha256": "7905c4cf165fc87bf93cf20e5c2270e983ef42439bb7430b8680bcf41acb3420",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e5"],
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: the active record lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 states the same five-year bar of art. 6.4.1/6, § 3, third paragraph (same actor, same action, same wording from art. 23 of the decree of 4 February 2022, p-4acd3ff82dcc79a686f5f91f) from 1 July 2022 with applicationUntil UNKNOWN, and its own note says the words are unchanged in the 2025 and 2027 versions; it therefore covers this record's whole period (1 July 2025 to 31 December 2026). This record acknowledges the overlap as open. The unchanged rule is additionally split by version into lk-8048817a-c9b4-48ef-9994-c50111bec685 from 1 January 2027.",
+          "proposedCorrection": "Keep lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 as the single statement of the five-year bar: merge lk-8048817a-c9b4-48ef-9994-c50111bec685 into it (applicationUntil OPEN_ENDED, version 1545978 evidence already present), add the 2022 wording (p-4acd3ff82dcc79a686f5f91f, p-e8e046a2d64c8cee7989f67d) so applicationFrom can be 1 July 2022 as for the sibling § 5 records, and remove the five-year sentence from lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 by splitting that compound record (ten-year bar and grouping of works kept there).",
+          "rootCause": "COMPOUND",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Verified, not edited away here. The five-year sentence of art. 6.4.1/6, § 3, third paragraph, is the same in art. 23 of the decree of 4 February 2022 (p-4acd3ff82dcc79a686f5f91f, in force 1 July 2022 under art. 50, 2°, p-e8e046a2d64c8cee7989f67d), in version 1527401 (e1, 1 July 2025 to 31 December 2026) and in version 1545978 (e5, from 1 January 2027). The overlap for 1 July 2025 to 31 December 2026 exists because lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 (ACTIVE, not in this package) gives the 2022 wording an UNKNOWN end; this record is the version-specific statement for version 1527401, which both reviews name as the record to keep. The proposed merge could not be carried out within this package: merging lk-8048817a-c9b4-48ef-9994-c50111bec685 into this record and splitting the five-year bar out of lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 both require edits to unassigned records, and a MERGED_FROM back-edge may not be added to an unassigned record. Extending this record back to 1 July 2022 and to OPEN_ENDED alone was not done, because without those edits it would add overlap with both records (2022-2025 and from 2027) instead of removing it. Kept as an explicit cross-reference in /limitations/6 (now stating the legal content only) and reported for a package on lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 and lk-8048817a-c9b4-48ef-9994-c50111bec685.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "p-4acd3ff82dcc79a686f5f91f",
+            "p-e8e046a2d64c8cee7989f67d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "[Opus claude-w25-rev-b f1] Active lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 still states the same five-year bar from the 2022 wording of § 3 with applicationUntil UNKNOWN, so for 1 July 2025 to 31 December 2026 the rule is stated twice. The defect lies in that compound record (outside this package), which should be split and bounded; this record, as the version-specific statement, is the one to keep. Disclosed in the record itself, hence not blocking here.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "In a package on lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250, split the five-year bar out and bound it to 30 June 2025 (or merge it into this record), keeping this record for version 1527401.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same overlap as f1: verified that lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 states the identical 2022 sentence (p-4acd3ff82dcc79a686f5f91f) with applicationUntil UNKNOWN; the fix lies in that unassigned record. This record stays bounded to version 1527401 and keeps the cross-reference in /limitations/6.",
+          "resolutionEvidence": ["e1", "p-4acd3ff82dcc79a686f5f91f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 are not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: limitation lines 6 and 7 restated to describe only legal content, cross-references and the change made; one dated limitation line added. Rule, evidence, timing and dates unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10222 propositions, worktree at main 63ad47618106 with the correction; the EMPTY version-status warning on this record is unchanged (evidence not edited)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10222 records, 4592 edges, 0 errors, 0 dependency cycles, 70 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-72ebaaf8-788f-4efc-8bf6-c37f6f68e88d and validate.history fr-8e9e5a0d-6307-43d1-9ea9-f86993b8687a",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 63ad47618106, 0 errors; expectedDigests matched; history requires this IMPROVEMENT chain 63683778857c -> 7905c4cf165f"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-d0b8edc960b3863d230ab9b0, fence 2983 (scope improvement:lp-2e5f15e5eb8eae25a6663d4b), routed by improvement.plan fr-f5866c90-8369-4546-989e-496cb26e2a47. Findings handled: the published FINAL_REVIEW results lp-2e5f15e5eb8eae25a6663d4b-FINAL_REVIEW-claude-w25-rev-a.json (f1, MAJOR, MERGE) and -rev-b.json (f1, MINOR), copied here as f1 and f2. Overlap with unassigned lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 (same five-year bar, 2022 wording, end UNKNOWN) reported, not edited."
+}

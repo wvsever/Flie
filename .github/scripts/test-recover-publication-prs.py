@@ -142,6 +142,38 @@ class RecoveryTest(unittest.TestCase):
         self.assertTrue(wake.dispatch_allowed([own], now, "7"))
         self.assertFalse(wake.dispatch_allowed([own, dict(row, id=8)], now, "7"))
 
+    def test_bulk_wake_backs_off_after_repeated_failures(self):
+        import datetime
+        spec = importlib.util.spec_from_file_location(
+            "bulk_wake", pathlib.Path(__file__).resolve().parents[2] / "scripts/legal-factory-bulk-wake.py")
+        wake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wake)
+        now = datetime.datetime(2026, 12, 20, 17, 0, tzinfo=datetime.timezone.utc)
+
+        def run(minutes, conclusion="failure"):
+            created = now - datetime.timedelta(minutes=minutes)
+            return {"display_title": wake.RUN_TITLE, "event": "workflow_dispatch", "head_branch": "main",
+                    "status": "completed", "conclusion": conclusion,
+                    "created_at": created.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        self.assertEqual(wake.FAILURE_STREAK, 3)
+        self.assertEqual(wake.FAILURE_WINDOW_SECONDS, 1800)
+        # Fewer than three consecutive failures still continue the chain.
+        self.assertTrue(wake.dispatch_allowed([run(5), run(10)], now))
+        self.assertTrue(wake.dispatch_allowed([run(5)], now, current_failed=True))
+        # Three failures within 30 minutes back off, whether or not the asking run is one of them.
+        self.assertFalse(wake.dispatch_allowed([run(5), run(10), run(15)], now))
+        self.assertFalse(wake.dispatch_allowed([run(5), run(10)], now, current_failed=True))
+        # A success or cancellation in between resets the streak; old failures fall out of the window.
+        self.assertTrue(wake.dispatch_allowed([run(5), run(10, "success"), run(15)], now, current_failed=True))
+        self.assertTrue(wake.dispatch_allowed([run(5), run(10, "cancelled"), run(15)], now))
+        self.assertTrue(wake.dispatch_allowed([run(5), run(10), run(31)], now))
+        self.assertTrue(wake.dispatch_allowed([run(10), run(20)], now + datetime.timedelta(minutes=11),
+                                              current_failed=True))
+        # Order of the API rows does not matter; non-bulk failures do not count.
+        self.assertFalse(wake.dispatch_allowed([run(15), run(5), run(10)], now))
+        self.assertTrue(wake.dispatch_allowed(
+            [run(5), dict(run(10), display_title="Legal factory requests (publication)"), run(15)], now))
+
     def test_bulk_plan_asks_for_a_follow_up_only_while_reviews_remain(self):
         import tempfile
         scripts = pathlib.Path(__file__).resolve().parents[2] / "scripts"
@@ -173,7 +205,8 @@ class RecoveryTest(unittest.TestCase):
         health = types.SimpleNamespace(
             BULK_SESSION="flie-bulk-publication", valid_ids=set, prefetch_blobs=lambda *_: None,
             staged_report=lambda *_: {"classified": 1}, bulk_publication_settings=dict,
-            review_publication_plan=lambda *_, **__: dict(plan))
+            review_publication_plans=lambda *_, **__: (
+                [dict(plan)], {"trigger": "WAIT", "submissionRequestIds": [], "deferredSubmissions": []}))
         for now_main, published, admitted in ((HEAD, False, 0), (MAIN, True, 0), (MAIN, False, 1)):
             store = mock.Mock()
             store.names.side_effect = lambda kind: [RID] if kind == "submissions" else []
@@ -193,11 +226,12 @@ class RecoveryTest(unittest.TestCase):
                         mock.patch.object(cli, "fetch_request_tip", return_value=None), \
                         mock.patch.object(cli, "step_summary"), \
                         mock.patch.object(cli.remote, "remote_branch_tip", return_value=now_main), \
-                        mock.patch.object(cli, "persist_bulk_request", return_value=BASE) as persist:
+                        mock.patch.object(cli, "persist_bulk_requests", return_value=BASE) as persist:
                     self.assertEqual(cli.cmd_bulk_plan(
                         types.SimpleNamespace(lane="publication", remote="origin", main="main")), 0)
                 self.assertEqual(persist.call_count, admitted)
-                # Nothing is left after the admitted batch, so only a superseded plan asks for another run.
+                # Nothing is left after the admitted batch, so only a plan still superseded after its
+                # re-planning attempts asks for another run.
                 self.assertEqual(output.read_text(), "" if admitted else "bulk_more=1\n")
 
     def test_recovery_window_always_holds_the_newest_requests(self):
@@ -215,6 +249,14 @@ class RecoveryTest(unittest.TestCase):
         commits = [{"commit": {"message": "Bulk publication request r07\n\nbody"}}, {"commit": {"message": "other"}}]
         with mock.patch.object(recover, "api", return_value=commits):
             self.assertEqual(recover.newest_bulk_requests("o/r", "a" * 40), ["r07"])
+
+    def test_newest_requests_include_every_request_of_a_shared_commit(self):
+        ids = [f"fr-{n}0000000-0000-4000-8000-000000000000" for n in (1, 2, 3)]
+        commits = [{"commit": {"message": f"Bulk publication request {ids[0]}"}},
+                   {"commit": {"message": f"Bulk publication requests (2)\n\n{ids[1]}\n{ids[2]}\n"}},
+                   {"commit": {"message": ""}}]
+        with mock.patch.object(recover, "api", return_value=commits):
+            self.assertEqual(recover.newest_bulk_requests("o/r", "a" * 40), ids)
 
     def test_exact_content_classification(self):
         base = {"a": OLD, "b": None}

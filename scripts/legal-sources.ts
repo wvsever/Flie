@@ -13551,6 +13551,28 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '2f4e2c7f1a12624803609a5849b369b0f793da084910afe389d6ce9e25d67a72',
     recopyOf: 'royal-decree-2023-04-07',
   },
+  {
+    id: 'be-2011035991-gazette-article',
+    title:
+      'Flemish decree of 18 November 2011 amending the Energy Decree of 8 May 2009 (energy performance of buildings), NUMAC 2011035991, original Dutch Gazette page: arts. 1 to 30, without the formula image in point 2.1.3 of the annex',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2011-12-15&numac=2011035991',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '733504de11f98c1203e66325cd2b83ced6c3f32b848bfa2796ef0542c270d218',
+  },
+  {
+    id: 'be-2025203331-gazette-article',
+    title:
+      'Notice adapting on 1 January 2026 the wage amounts of the Employment Contracts Act of 3 July 1978 (art. 131), NUMAC 2025203331, original Dutch Gazette page',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2025-11-13&numac=2025203331',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6208fcdcbbcb4076e76e25bdbba370311bcddbb98ee35dbfe4c41d18f14ff93e',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
@@ -16132,6 +16154,28 @@ const SOURCES: readonly LegalSource[] = [
       pages: '239-266',
     },
   },
+  {
+    id: 'brussels-renolution-premiums-guidance-2026-12-nl',
+    title:
+      'Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, Dutch), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)',
+    url: 'https://be.brussels/nl/huisvesting/bouwen-en-verbouwen/premies-belastingen-en-financiering-van-renovaties',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e8116783ece43dd780794b13dc16b848871255d37a342352d812e544fbb23679',
+  },
+  {
+    id: 'brussels-renolution-premiums-guidance-2026-12-fr',
+    title:
+      'Brussels-Capital Region page on premiums, taxes and financing for renovation (be.brussels, French), read on 25 December 2026: no government decision on RENOLUTION premiums for 2025 or 2026 and no application possible for final invoices dated 2025 or 2026 (guidance, not law)',
+    url: 'https://be.brussels/fr/logement/construction-et-renovation/primes-fiscalite-et-financement-la-renovation',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4c9d0f3a3275448799c3d07d43680b2207123c260dbc85371ea60e627ee94b44',
+  },
 ];
 
 const folder = join(repoRoot, 'legal-sources');
@@ -16501,9 +16545,22 @@ function isChallenge(headers: Headers, bytes: Uint8Array, type: string): boolean
 /**
  * A CAPTCHA page holds the word and no article. The site key a page carries in its script
  * settings for a form further down (vlaanderen.be's `MTCAPTCHA_SITE_KEY`) is not a check.
+ * Nor is a reCAPTCHA script that the page keeps switched off (`type="text/plain"`) until the
+ * visitor accepts cookies, as be.brussels does for its contact form, with the same settings and
+ * the form's error label repeated in the page data. Any other mention still counts.
  */
 function looksLikeCaptcha(text: string): boolean {
-  const rest = text.replace(/\b\w*CAPTCHA_SITE_KEY\b/gi, '');
+  let rest = text.replace(/\b\w*CAPTCHA_SITE_KEY\b/gi, '');
+  const switchedOff = /<script id="recaptcha"(?=[^>]*\stype="text\/plain")[^>]*>/gi;
+  if (switchedOff.test(rest)) {
+    rest = rest
+      .replace(switchedOff, '')
+      .replace(
+        /\\"id\\":\\"recaptcha\\",\\"data-src\\":\\"https:\/\/www\.google\.com\/recaptcha\/api\.js\?render=[\w-]+\\"/g,
+        '',
+      )
+      .replace(/\\"recaptcha\\":\{\\"message\\"/g, '');
+  }
   return /captcha/i.test(rest) && !/\bArt(?:\.|ikel|icle)\s*1\b/.test(rest);
 }
 

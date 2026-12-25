@@ -1,0 +1,2320 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9eb98e79b68f2939ce0403b8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "27e8723a93b5b89f03bee97183f2be023825ce92",
+  "startedAt": "2026-12-25T09:51:44Z",
+  "completedAt": "2026-12-25T09:51:44Z",
+  "assigned": [
+    "lk-05e13421-2d95-43d6-b079-5b9c7dbbafec",
+    "lk-411cbcdb-2ab4-4ace-9993-939465682534",
+    "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+    "lk-45dadece-c42c-4810-a4fe-ee13c329d676",
+    "lk-553b0ce3-5ec0-4172-9992-f0d113488c79",
+    "lk-6b9fca99-f4a7-44e2-9b5e-c069549b3e2d",
+    "lk-7744aaaf-b632-45fc-9a44-7bb043f1da3f",
+    "lk-8573a605-2360-453e-92a8-30007df87feb",
+    "lk-910c345d-ab13-491f-a033-b7c545c75b20",
+    "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+    "lk-99d01b58-b224-45b1-9a64-326855c98f37",
+    "lk-9bc5aa37-7f28-447a-b5ea-d66c161ef621",
+    "lk-a21925a2-16fa-4f75-b2ac-449fba1c1880",
+    "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+    "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+    "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810",
+    "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6",
+    "lk-db8e482f-172c-4c85-912d-74f7118d2ea9",
+    "lk-f65e4d8c-fec2-4c84-a17d-d7b6acddbd2f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05e13421-2d95-43d6-b079-5b9c7dbbafec",
+      "inputSha256": "74836a17460a82778fbc732079b0f428c1c065c53efa550bf77fd849ad4dcd84",
+      "outputSha256": "a14502dae00222a1436addddc8cc99e6b3dd3b343d1268842a2739efc2d45304",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule or did not give the period, although the decree of 26 June 2025 is repealed from 1 March 2026.",
+          "resolutionNote": "The title now says that the rule is historical and gives the application dates.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates. The rule holds only for premium applications made from 1 July 2025 up to and including 28 February 2026.",
+          "resolutionNote": "Added the start, the exclusive end of 1 March 2026, the repeal and the transitional rule.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period stood only in a limitation, or without its start.",
+          "resolutionNote": "Moved to the timing, with quotations.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "There was no quotation for the start or the repeal in the evidence.",
+          "resolutionNote": "Added arts. 7 and 8 of the 2025 decree and arts. 7 to 9 of the 2026 decree, and the quotations for the other additions.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": ["e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations called the Energiebesluit \"Energy Decree\", repeated the dates and did not clearly name the record that holds the current rule.",
+          "resolutionNote": "Corrected the name, removed the repetition and process notes, and named the record for applications from 1 March 2026.",
+          "resolutionEvidence": ["p-5a4c2e1b8e259c7b110d8d88"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The list of data for the file was incomplete: date, material, cost, area, thickness, two declarations and the floor plan for other buildings were missing.",
+          "resolutionNote": "Added with quotations.",
+          "resolutionEvidence": ["p-f17fbb8c135a9fc34ddc1a14"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action did not say what must be proved about the architect or contractor, and that it is a condition for the premium only.",
+          "resolutionNote": "Reworded; the certificate is placed in the Energiebesluit, not the Energy Decree.",
+          "resolutionEvidence": ["p-f17fbb8c135a9fc34ddc1a14"]
+        },
+        {
+          "id": "f8",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-f17fbb8c135a9fc34ddc1a14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-411cbcdb-2ab4-4ace-9993-939465682534",
+      "inputSha256": "f14e5113697712ab5a64d3c7f6f88e84140679f3f64baed8b516701cfcadbf92",
+      "outputSha256": "0f363fb4fb656d5f83c73f6538817a92a8f8386597b53be3d09b0c0127dc9684",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule or did not give the period, although the decree of 26 June 2025 is repealed from 1 March 2026.",
+          "resolutionNote": "The title now says that the rule is historical and gives the application dates.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates. The rule holds only for premium applications made from 1 July 2025 up to and including 28 February 2026.",
+          "resolutionNote": "Added the start, the exclusive end of 1 March 2026, the repeal and the transitional rule.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period stood only in a limitation, or without its start.",
+          "resolutionNote": "Moved to the timing, with quotations.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "There was no quotation for the start or the repeal in the evidence.",
+          "resolutionNote": "Added arts. 7 and 8 of the 2025 decree and arts. 7 to 9 of the 2026 decree, and the quotations for the other additions.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": ["e7", "e8", "e11", "e12"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations called the Energiebesluit \"Energy Decree\", repeated the dates and did not clearly name the record that holds the current rule.",
+          "resolutionNote": "Corrected the name, removed the repetition and process notes, and named the record for applications from 1 March 2026.",
+          "resolutionEvidence": ["p-5a4c2e1b8e259c7b110d8d88"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only: the certificate as proof stood apart as a condition.",
+          "resolutionNote": "Joined with the rule.",
+          "resolutionEvidence": ["p-ace72fba864192dc52b19ca2"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "The proof moved to the action; the context was shortened. The rule on major energy renovations stays under the exceptions.",
+          "resolutionEvidence": ["p-557acfb0c41390f261f225fb", "p-dd3bb0c56b72dfd753577538"]
+        },
+        {
+          "id": "f8",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Reworded in plain language.",
+          "resolutionEvidence": ["p-dd3bb0c56b72dfd753577538"]
+        },
+        {
+          "id": "f9",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-ace72fba864192dc52b19ca2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ace72fba864192dc52b19ca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd3bb0c56b72dfd753577538",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-441c3765-7ee3-4612-8430-c707b0b82b43",
+      "inputSha256": "5a516d263e9387d5a8e0c0387a42f678e0eb28af1e97e7eec109143b1975fb78",
+      "outputSha256": "fd6d375ed31a7687d520ffa913bcc301450b713ef19429f3aa0ad8641b73dbdd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although art. 1 lets the fee regulation apply only from 1 January 2026 up to and including 31 December 2027.",
+          "resolutionNote": "Added the start of 1 January 2026 and the exclusive end of 1 January 2028.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that the rule holds only for 2026 and 2027.",
+          "resolutionNote": "The period and the main content are now in the title.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period of art. 1 was not stated in the timing.",
+          "resolutionNote": "Added the period with its quotation.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The dates and the additions needed quotations.",
+          "resolutionNote": "Added exact quotations; existing evidence IDs are kept.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"],
+          "evidenceIds": ["e9"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not warn about the time after 2027 and held a note about the review process.",
+          "resolutionNote": "Added the warning, removed the process note and kept or reworded the points of substance.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what the grounds are: the reference to vehicles admitted through registration or an LEZ permission was missing, and it did not say which proof is always required.",
+          "resolutionNote": "The three grounds, the persons who may ask and the proof are now stated separately.",
+          "resolutionEvidence": ["p-8133de885031ad9e15c7c310", "p-6a022cc548459e00d17749a7"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action spoke of \"specified\" cases without naming them.",
+          "resolutionNote": "Reworded and linked to the listed grounds.",
+          "resolutionEvidence": ["p-8133de885031ad9e15c7c310"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8133de885031ad9e15c7c310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a022cc548459e00d17749a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-45dadece-c42c-4810-a4fe-ee13c329d676",
+      "inputSha256": "280bf0e8c5812b8bfe398b424c60e0ffe3fda839bf1c3ceb0317b7e0db27bdde",
+      "outputSha256": "e25efabd3af072da28aa649e06fd7c61a3658da9cda8fd88c3833d3ce2c29037",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule or did not give the period, although the decree of 26 June 2025 is repealed from 1 March 2026.",
+          "resolutionNote": "The title now says that the rule is historical and gives the application dates.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates. The rule holds only for premium applications made from 1 July 2025 up to and including 28 February 2026.",
+          "resolutionNote": "Added the start, the exclusive end of 1 March 2026, the repeal and the transitional rule.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period stood only in a limitation, or without its start.",
+          "resolutionNote": "Moved to the timing, with quotations.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "There was no quotation for the start or the repeal in the evidence.",
+          "resolutionNote": "Added arts. 7 and 8 of the 2025 decree and arts. 7 to 9 of the 2026 decree, and the quotations for the other additions.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": ["e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations called the Energiebesluit \"Energy Decree\", repeated the dates and did not clearly name the record that holds the current rule.",
+          "resolutionNote": "Corrected the name, removed the repetition and process notes, and named the record for applications from 1 March 2026.",
+          "resolutionEvidence": ["p-5a4c2e1b8e259c7b110d8d88"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The content of the file stood only in the title.",
+          "resolutionNote": "Listed as a condition with the existing quotations.",
+          "resolutionEvidence": ["p-e0cbd2f9ada39bae404b3a39"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only: it did not say that this is a condition for a premium.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-37878ed823efdd760310a14c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0cbd2f9ada39bae404b3a39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37878ed823efdd760310a14c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-553b0ce3-5ec0-4172-9992-f0d113488c79",
+      "inputSha256": "235c536ead97331ce0845f3dcd41b81802b7029110a31a84fd566d15f5ca5370",
+      "outputSha256": "9042f1ccd4777f821c35d40ff7b1a3d02cc29a70c3b1a4bf97d2ba4ec66e45a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates.",
+          "resolutionNote": "Added the start of 1 January 2026 and an open end, because the yearly duty and the standing line of art. 15, 3° go on after 2026.",
+          "resolutionEvidence": ["p-6a080ea8daa2cd7883ff72ac", "p-a4d1fdd4892b6b8aa632da3f"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that the hours for 2027 and later are not set. Art. 11, 2° sets 6 hours a year and art. 15, 3° sets at least 6 hours of free content from 2019. An employer could think that the duty stops after 2026.",
+          "resolutionNote": "Removed that sentence; it now says only that mandatory content for 2027 must still be checked.",
+          "resolutionEvidence": ["p-6a080ea8daa2cd7883ff72ac", "p-a4d1fdd4892b6b8aa632da3f"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say what applies from 1 January 2027.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-6a080ea8daa2cd7883ff72ac", "p-a4d1fdd4892b6b8aa632da3f"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The number of hours and the power of the minister to set mandatory content were missing.",
+          "resolutionNote": "Added with quotations.",
+          "resolutionEvidence": ["p-6a080ea8daa2cd7883ff72ac", "p-a4d1fdd4892b6b8aa632da3f"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "Only distance learning was described; the other activities that count were missing.",
+          "resolutionNote": "Added with a quotation.",
+          "resolutionEvidence": ["p-6a080ea8daa2cd7883ff72ac"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The carry-over of surplus hours stood under the timing.",
+          "resolutionNote": "Moved here.",
+          "resolutionEvidence": ["p-6a080ea8daa2cd7883ff72ac"]
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title put the hours of 2024 and 2026 in one row.",
+          "resolutionNote": "Rewritten around the yearly duty.",
+          "resolutionEvidence": ["p-6a080ea8daa2cd7883ff72ac", "p-a4d1fdd4892b6b8aa632da3f"]
+        },
+        {
+          "id": "f8",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "Past and present years stood in one row.",
+          "resolutionNote": "Separated; no figure changed.",
+          "resolutionEvidence": ["p-a4d1fdd4892b6b8aa632da3f"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 15, 3° and the list of activities were not quoted.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-6a080ea8daa2cd7883ff72ac", "p-a4d1fdd4892b6b8aa632da3f"],
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e10",
+            "e11",
+            "e12",
+            "e13"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a080ea8daa2cd7883ff72ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d1fdd4892b6b8aa632da3f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6b9fca99-f4a7-44e2-9b5e-c069549b3e2d",
+      "inputSha256": "1e44330f162a21ca8bed8d9723f307beeba4e965586660ba155e1b7d7e2e751a",
+      "outputSha256": "e747c3464a4cfc47302d6d3579af12881150072a4a103823573384691e56f5e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule or did not give the period, although the decree of 26 June 2025 is repealed from 1 March 2026.",
+          "resolutionNote": "The title now says that the rule is historical and gives the application dates.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates. The rule holds only for premium applications made from 1 July 2025 up to and including 28 February 2026.",
+          "resolutionNote": "Added the start, the exclusive end of 1 March 2026, the repeal and the transitional rule.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period stood only in a limitation, or without its start.",
+          "resolutionNote": "Moved to the timing, with quotations.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "There was no quotation for the start or the repeal in the evidence.",
+          "resolutionNote": "Added arts. 7 and 8 of the 2025 decree and arts. 7 to 9 of the 2026 decree, and the quotations for the other additions.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": ["e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations called the Energiebesluit \"Energy Decree\", repeated the dates and did not clearly name the record that holds the current rule.",
+          "resolutionNote": "Corrected the name, removed the repetition and process notes, and named the record for applications from 1 March 2026.",
+          "resolutionEvidence": ["p-5a4c2e1b8e259c7b110d8d88"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The content of the file was not listed as a condition and the floor-plan condition did not say for which buildings it holds.",
+          "resolutionNote": "Listed and reworded with quotations.",
+          "resolutionEvidence": ["p-68bbcc3e8af818211a685ced", "p-f17fbb8c135a9fc34ddc1a14"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only: it did not say that this is a condition for a premium.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-68bbcc3e8af818211a685ced"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bbcc3e8af818211a685ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f17fbb8c135a9fc34ddc1a14",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7744aaaf-b632-45fc-9a44-7bb043f1da3f",
+      "inputSha256": "4354c6ae363285c9b5725d623526a8f02f131b067f9a799e54f99959681ba41c",
+      "outputSha256": "6da4651339982ec089a4a25cd6dda70bb07401a2d53c378ea26e2d095be29b0f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates.",
+          "resolutionNote": "Added the start of 1 January 2026 and an open end for the yearly duty.",
+          "resolutionEvidence": [
+            "p-43fbc8b3e5e09fe4e6911dd3",
+            "p-397e078a91d393f898d43184",
+            "p-95dc99b46995205b12f443dd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the split with only free content ends on 31 December 2026 while the yearly duty goes on.",
+          "resolutionNote": "Added what applies from 1 January 2027 and what is not known.",
+          "resolutionEvidence": ["p-43fbc8b3e5e09fe4e6911dd3", "p-397e078a91d393f898d43184"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not limit the 2026 split and listed too many details.",
+          "resolutionNote": "Rewritten; the split is limited to 2026.",
+          "resolutionEvidence": ["p-43fbc8b3e5e09fe4e6911dd3", "p-397e078a91d393f898d43184"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "Past and present figures stood in one row and the yearly total was missing.",
+          "resolutionNote": "Separated by year; no figure changed.",
+          "resolutionEvidence": ["p-43fbc8b3e5e09fe4e6911dd3", "p-397e078a91d393f898d43184"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "That the minister sets the split each year stood only in a condition.",
+          "resolutionNote": "Moved to the action.",
+          "resolutionEvidence": ["p-43fbc8b3e5e09fe4e6911dd3"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The rule that only hours of teaching or exchange count was missing.",
+          "resolutionNote": "Added; the split moved to the action.",
+          "resolutionEvidence": ["p-0f8695e5cedf1d316d766af8"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The carry-over of surplus hours (art. 33) stood only in a limitation as \"not part\" of the record.",
+          "resolutionNote": "Added with a quotation.",
+          "resolutionEvidence": ["p-b094fb799588a8da8fa9c855"]
+        },
+        {
+          "id": "f8",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The description of the expert had no quotation, and common parts of buildings were missing.",
+          "resolutionNote": "Added a quotation from the declaration on honour of annex 28 and the common parts.",
+          "resolutionEvidence": ["p-93fbae5e484d31e138fcf1f2"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 33 was not quoted.",
+          "resolutionNote": "Added.",
+          "resolutionEvidence": ["p-b094fb799588a8da8fa9c855"],
+          "evidenceIds": ["e12"]
+        },
+        {
+          "id": "f10",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations were long and spoke about the package.",
+          "resolutionNote": "Shortened; the open points are kept.",
+          "resolutionEvidence": ["p-397e078a91d393f898d43184"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43fbc8b3e5e09fe4e6911dd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-397e078a91d393f898d43184",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95dc99b46995205b12f443dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f8695e5cedf1d316d766af8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b094fb799588a8da8fa9c855",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93fbae5e484d31e138fcf1f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8573a605-2360-453e-92a8-30007df87feb",
+      "inputSha256": "5d9c3329778972876de17ce71c8ed0b85af3f3ff4311786f38574b6a2abca9a0",
+      "outputSha256": "5d9c3329778972876de17ce71c8ed0b85af3f3ff4311786f38574b6a2abca9a0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-930c1f07-587e-4bb0-bc29-66f785d041d9",
+        "lk-5db1e461-55a2-4c75-9a20-827d81df9be9",
+        "lk-11bf393c-b725-4c53-b050-41230876b7d1",
+        "lk-7fe79637-f68b-4f63-8e9b-a0bbda69e187",
+        "lk-bf26c826-f563-4391-bec1-8a9a22fab90f"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "One record held five windows with different periods: one ended on 31 December 2025, one ends on 31 December 2026, one on 31 December 2027, and two start in 2028 and 2031. One pair of dates cannot cover them.",
+          "resolutionNote": "One record per window, each with its own start and exclusive end.",
+          "resolutionEvidence": ["p-8bac1e2c7da0d0152cb8be41", "p-1ad9a08bd98f2cbf3bf19d37"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title put past, present and future windows in one sentence, so an employer could request a permission for a vehicle that no longer qualifies.",
+          "resolutionNote": "Each successor says in its title when it holds and whether it has practical effect.",
+          "resolutionEvidence": ["p-8bac1e2c7da0d0152cb8be41", "p-1ad9a08bd98f2cbf3bf19d37"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8bac1e2c7da0d0152cb8be41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad9a08bd98f2cbf3bf19d37",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-910c345d-ab13-491f-a033-b7c545c75b20",
+      "inputSha256": "2308b08952673bd33da3daf6ac96a69c8fa976c2230936a38ef48b0140b31bc9",
+      "outputSha256": "ab421d20941242e0005face5bbf272c222c92d193cd70cf7c5170f017f4ec949",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although art. 1 lets the fee regulation apply only from 1 January 2026 up to and including 31 December 2027.",
+          "resolutionNote": "Added the start of 1 January 2026 and the exclusive end of 1 January 2028.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that the rule holds only for 2026 and 2027.",
+          "resolutionNote": "The period and the main content are now in the title.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period of art. 1 was not stated in the timing.",
+          "resolutionNote": "Added the period with its quotation.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The dates and the additions needed quotations.",
+          "resolutionNote": "Added exact quotations; existing evidence IDs are kept.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"],
+          "evidenceIds": ["e2", "e3"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not warn about the time after 2027 and held a note about the review process.",
+          "resolutionNote": "Added the warning, removed the process note and kept or reworded the points of substance.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The record listed no condition, although only certain vehicles can get a permission and its end date is limited.",
+          "resolutionNote": "Added both points, with a quotation from the LEZ regulation.",
+          "resolutionEvidence": ["p-0cce1677d77bfe637d8cc2b1", "p-8db8190a6341970ad632f4d4"]
+        },
+        {
+          "id": "f7",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The amounts were rows without the vehicle categories, and did not say that VAT is excluded.",
+          "resolutionNote": "Each amount now stands with its length, category and \"excluding VAT\". No amount changed.",
+          "resolutionEvidence": ["p-86854c5b78ba029076c088af", "p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f8",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Reworded in plain language.",
+          "resolutionEvidence": ["p-86854c5b78ba029076c088af"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cce1677d77bfe637d8cc2b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db8190a6341970ad632f4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-96b6f07d-9c18-43cc-b5e3-5b1e6940592b",
+      "inputSha256": "c036550322d96afd60d30abe13fe6f2ff205915be851918746c90f4b95196ae7",
+      "outputSha256": "7ff1e89543c203b15b1fe4c8da299a326b78e30b5994d1803b52f7766b1a1746",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates. The rule has applied in this wording since 11 July 2022, while the date of 31 December 2026 in the record belongs to another rule.",
+          "resolutionNote": "Added the start and an open end, with a note that separates the two dates.",
+          "resolutionEvidence": ["p-550b20685396844a876f436d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The admission until 31 December 2026 stood beside the transition rule without saying what it means after that day. An employer could think that the criteria or the warning rule change on 1 January 2027.",
+          "resolutionNote": "Past periods are marked as past; the text now says that this date concerns access, that it changed nothing according to the Court, and that the next step in the archived table is 2028.",
+          "resolutionEvidence": [
+            "p-499b552dfe31a0d2e8662ddf",
+            "p-dd1f8558cdecd411b99ba9a9",
+            "p-3929148ea663350266c4f04d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action only said \"not fined during the transition period\". That a warning follows, and that a tolerance period of three months then runs, stood in the timing and a limitation.",
+          "resolutionNote": "The action states the warning and the three months.",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b", "p-6824bbe639d1df3c541d2474"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not name the warning or the tolerance period.",
+          "resolutionNote": "Rewritten.",
+          "resolutionEvidence": ["p-550b20685396844a876f436d", "p-6824bbe639d1df3c541d2474"]
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "\"Keepers\" is not in the text; the Code speaks of drivers and/or owners.",
+          "resolutionNote": "Corrected.",
+          "resolutionEvidence": ["p-81a1b3e07d000963097c155b"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "Three quotations (e4, e6, e12) held a replacement sign where the archive now has \"§\" or \"°\", and the start had no quotation.",
+          "resolutionNote": "Copied these three again from the archive and added two quotations.",
+          "resolutionEvidence": [
+            "p-550b20685396844a876f436d",
+            "p-499b552dfe31a0d2e8662ddf",
+            "p-3929148ea663350266c4f04d"
+          ],
+          "evidenceIds": ["e4", "e6", "e8", "e12", "e17", "e18"]
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations said the decree of 17 September 2026 was not checked, and held remarks about earlier reviews.",
+          "resolutionNote": "Named the record on that decree, removed the remarks and kept the open points.",
+          "resolutionEvidence": ["p-d6673322309b70091fe89726"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-550b20685396844a876f436d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-499b552dfe31a0d2e8662ddf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd1f8558cdecd411b99ba9a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3929148ea663350266c4f04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81a1b3e07d000963097c155b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6824bbe639d1df3c541d2474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6673322309b70091fe89726",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-99d01b58-b224-45b1-9a64-326855c98f37",
+      "inputSha256": "84585e2bc13a4b2fd71fb557ef65d18bcf4a658e6a80cd83180244bd26815fa9",
+      "outputSha256": "f53f1bb8958abc716a6a44cad1a620e4ab8a11a74712102f30345fc78d0375f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title read as a current rule or did not give the period, although the decree of 26 June 2025 is repealed from 1 March 2026.",
+          "resolutionNote": "The title now says that the rule is historical and gives the application dates.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates. The rule holds only for premium applications made from 1 July 2025 up to and including 28 February 2026.",
+          "resolutionNote": "Added the start, the exclusive end of 1 March 2026, the repeal and the transitional rule.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period stood only in a limitation, or without its start.",
+          "resolutionNote": "Moved to the timing, with quotations.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "There was no quotation for the start or the repeal in the evidence.",
+          "resolutionNote": "Added arts. 7 and 8 of the 2025 decree and arts. 7 to 9 of the 2026 decree, and the quotations for the other additions.",
+          "resolutionEvidence": [
+            "p-46afd83410b5a3d2fc87313c",
+            "p-5a4c2e1b8e259c7b110d8d88",
+            "p-785b981678b3fbf508619d1c",
+            "p-2c44e5eada698716c7a4b1b3"
+          ],
+          "evidenceIds": ["e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations called the Energiebesluit \"Energy Decree\", repeated the dates and did not clearly name the record that holds the current rule.",
+          "resolutionNote": "Corrected the name, removed the repetition and process notes, and named the record for applications from 1 March 2026.",
+          "resolutionEvidence": ["p-5a4c2e1b8e259c7b110d8d88"]
+        },
+        {
+          "id": "f6",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The figures stood in one row without the type of heat pump or power class.",
+          "resolutionNote": "One row per type with its classes; no figure changed.",
+          "resolutionEvidence": ["p-ac4ba102efbf7ce21290d173"]
+        },
+        {
+          "id": "f7",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The figures for air-to-air heat pumps without a label were missing: the record only pointed to annex 2.",
+          "resolutionNote": "Added the 160% and 137% minimums and the method, with quotations.",
+          "resolutionEvidence": ["p-057d70cc8161df5b2bdd5efd"]
+        },
+        {
+          "id": "f8",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The title said \"from 12 kW\" and the condition \"12 to 70 kW\", while the table says \"above 12 kW\" and does not literally cover exactly 12 kW.",
+          "resolutionNote": "Classes given as printed and the gap stated; the package-label condition for hybrids added.",
+          "resolutionEvidence": ["p-ac4ba102efbf7ce21290d173", "p-057d70cc8161df5b2bdd5efd"]
+        },
+        {
+          "id": "f9",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only: it did not say that this is a condition for a premium.",
+          "resolutionNote": "Reworded, with art. 3, 1°, e) as evidence.",
+          "resolutionEvidence": ["p-d745bfdae347ea85bedc3c90"]
+        },
+        {
+          "id": "f10",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The cited table does not name the buildings.",
+          "resolutionNote": "Replaced by art. 3, 1°, e).",
+          "resolutionEvidence": ["p-d745bfdae347ea85bedc3c90"],
+          "evidenceIds": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057d70cc8161df5b2bdd5efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9bc5aa37-7f28-447a-b5ea-d66c161ef621",
+      "inputSha256": "9e91c7056621b73e91418a49231b57f745540c40fae49d601b4b34b882b42c2d",
+      "outputSha256": "42936be5346049fdcab18456e0ae27bb32a2410eb6636a66c5cfd77bbb1b2711",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although art. 1 lets the fee regulation apply only from 1 January 2026 up to and including 31 December 2027.",
+          "resolutionNote": "Added the start of 1 January 2026 and the exclusive end of 1 January 2028.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that the rule holds only for 2026 and 2027.",
+          "resolutionNote": "The period and the main content are now in the title.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period of art. 1 was not stated in the timing.",
+          "resolutionNote": "Added the period with its quotation.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The dates and the additions needed quotations.",
+          "resolutionNote": "Added exact quotations; existing evidence IDs are kept.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"],
+          "evidenceIds": ["e10"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not warn about the time after 2027 and held a note about the review process.",
+          "resolutionNote": "Added the warning, removed the process note and kept or reworded the points of substance.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The presumed consent was mentioned but not explained.",
+          "resolutionNote": "Stated and quoted.",
+          "resolutionEvidence": ["p-b48969c10da09deadf9e68e5"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only: the requirements were called \"cumulative\" but not named.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-b48969c10da09deadf9e68e5", "p-9c7b7e0d84b6e567eb498bd1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b48969c10da09deadf9e68e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c7b7e0d84b6e567eb498bd1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a21925a2-16fa-4f75-b2ac-449fba1c1880",
+      "inputSha256": "c2d57a22c3211378f5d96633c1ba7fe5feb18e0665d400510f493d8d1e2c09e1",
+      "outputSha256": "913c07f1422f17a765c4bed755309984e4796bfab8bcbde6a9b304ebd254fdd3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although art. 1 lets the fee regulation apply only from 1 January 2026 up to and including 31 December 2027.",
+          "resolutionNote": "Added the start of 1 January 2026 and the exclusive end of 1 January 2028.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that the rule holds only for 2026 and 2027.",
+          "resolutionNote": "The period and the main content are now in the title.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period of art. 1 was not stated in the timing.",
+          "resolutionNote": "Added the period with its quotation.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The dates and the additions needed quotations.",
+          "resolutionNote": "Added exact quotations; existing evidence IDs are kept.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"],
+          "evidenceIds": ["e1", "e2", "e4", "e5"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not warn about the time after 2027 and held a note about the review process.",
+          "resolutionNote": "Added the warning, removed the process note and kept or reworded the points of substance.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that the fee concerns only vehicles without access under the Flemish order.",
+          "resolutionNote": "Actor reworded after art. 1.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action listed what the articles do instead of the rule.",
+          "resolutionNote": "Reworded; the service and the VAT sentence are quoted.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d", "p-c22d4a76358daa1a6d0cbf04"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c22d4a76358daa1a6d0cbf04",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b9ab44fa-4a51-4b0d-9790-adfd8ae4279a",
+      "inputSha256": "06ca8bd621567e128a9cce4763cb36ef853363e28c6bebb8c750f005c109eadf",
+      "outputSha256": "a3c9296d7bffaec6a8a9cab813dcc0dcea0ae88fb41d128db990e92a55c0de61",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that it cannot be told whether the municipal mechanism still exists. The archive holds the decree that repealed both the municipal requirements and the municipal fine.",
+          "resolutionNote": "The action states the repeal and that the ordinary VEKA fine of § 1 stays.",
+          "resolutionEvidence": [
+            "p-7290577e856361081e169ea1",
+            "p-61b8dbdc8b4a93c6aa994ba0",
+            "p-d585148ae49f7f284f987a81",
+            "p-eb735dff3d0219c2414ba433"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates.",
+          "resolutionNote": "Added the start of 30 March 2017, the day on which the repeal took effect.",
+          "resolutionEvidence": [
+            "p-7290577e856361081e169ea1",
+            "p-61b8dbdc8b4a93c6aa994ba0",
+            "p-d585148ae49f7f284f987a81",
+            "p-eb735dff3d0219c2414ba433"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title described combined sanctions \"without current text\" and did not say that they ended.",
+          "resolutionNote": "The title states the repeal and its date.",
+          "resolutionEvidence": [
+            "p-7290577e856361081e169ea1",
+            "p-61b8dbdc8b4a93c6aa994ba0",
+            "p-d585148ae49f7f284f987a81",
+            "p-eb735dff3d0219c2414ba433"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The effect of the paragraph was given as UNKNOWN for all files.",
+          "resolutionNote": "Limited the UNKNOWN to older files and added the outdated point number.",
+          "resolutionEvidence": ["p-4f9ca1989185ff075b43f210", "p-fb6a1a2525d03ee23247fc14"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The repeal date was missing.",
+          "resolutionNote": "Added with quotations.",
+          "resolutionEvidence": [
+            "p-7290577e856361081e169ea1",
+            "p-61b8dbdc8b4a93c6aa994ba0",
+            "p-d585148ae49f7f284f987a81",
+            "p-eb735dff3d0219c2414ba433"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The declarant who bears the fine was not named and the municipality was, although it no longer has this power.",
+          "resolutionNote": "Corrected.",
+          "resolutionEvidence": ["p-fb6a1a2525d03ee23247fc14"]
+        },
+        {
+          "id": "f7",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only: the amount was not tied to § 2.",
+          "resolutionNote": "Reworded; the amount is unchanged.",
+          "resolutionEvidence": ["p-3a5dd6497585204cfd8687e7"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The repealing decree was not quoted.",
+          "resolutionNote": "Added the four passages that prove the repeal and its date, and § 1.",
+          "resolutionEvidence": [
+            "p-7290577e856361081e169ea1",
+            "p-61b8dbdc8b4a93c6aa994ba0",
+            "p-d585148ae49f7f284f987a81",
+            "p-eb735dff3d0219c2414ba433"
+          ],
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f9",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "A limitation said that the repealing act is not archived. That is wrong.",
+          "resolutionNote": "Removed it, together with the remark about earlier reviews, and stated what is really missing.",
+          "resolutionEvidence": [
+            "p-7290577e856361081e169ea1",
+            "p-61b8dbdc8b4a93c6aa994ba0",
+            "p-d585148ae49f7f284f987a81",
+            "p-eb735dff3d0219c2414ba433"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7290577e856361081e169ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61b8dbdc8b4a93c6aa994ba0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d585148ae49f7f284f987a81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb735dff3d0219c2414ba433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f9ca1989185ff075b43f210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6a1a2525d03ee23247fc14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a5dd6497585204cfd8687e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b9b3730c-564c-44cb-9e4b-50804032b2ec",
+      "inputSha256": "7a5c02793b4b36e8df38ba631991ed733f60d715c63dba562c4fe67e4394fc56",
+      "outputSha256": "d7b7428cd8a0eb8df617ba0c8c7d1fbedd2430898032aafd1f7a875700a2de9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although the rule started on 1 July 2022 and ended for applications from 1 July 2025.",
+          "resolutionNote": "Added both dates, the repeal and the transitional rule.",
+          "resolutionEvidence": [
+            "p-953f616ce88b177c22846374",
+            "p-56b1af6a0d609d6b5c4022f2",
+            "p-366ffa492b817df8c66ea865",
+            "p-46afd83410b5a3d2fc87313c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The period stood in the middle of a long title.",
+          "resolutionNote": "The title starts with the period and is shorter.",
+          "resolutionEvidence": [
+            "p-56b1af6a0d609d6b5c4022f2",
+            "p-366ffa492b817df8c66ea865",
+            "p-46afd83410b5a3d2fc87313c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The end stood only in a limitation, and the open start of the 2024 table was not bounded.",
+          "resolutionNote": "Added the end, and the days up to and from which each table certainly applied.",
+          "resolutionEvidence": [
+            "p-56b1af6a0d609d6b5c4022f2",
+            "p-366ffa492b817df8c66ea865",
+            "p-46afd83410b5a3d2fc87313c",
+            "p-84b6c25ce6ec732945340123",
+            "p-216fc9b6b8b337109ab5a7f8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The two tables did not say for which period each one holds.",
+          "resolutionNote": "Each table now has its period. No figure changed.",
+          "resolutionEvidence": ["p-3fcb11d03e76e14679ede163", "p-953f616ce88b177c22846374"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The certificate of art. 8.5.1 was placed in the Energy Decree; it is in the Energiebesluit.",
+          "resolutionNote": "Corrected the name.",
+          "resolutionEvidence": ["p-8d1089a366c1b0afc842a037"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "The rule that a solar thermal system does not count for a hybrid package was missing.",
+          "resolutionNote": "Added with a quotation.",
+          "resolutionEvidence": ["p-308926deec9f2c2b40dc6607"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Reworded: it is a condition for a premium.",
+          "resolutionEvidence": ["p-8d1089a366c1b0afc842a037"]
+        },
+        {
+          "id": "f8",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The end date had no quotation.",
+          "resolutionNote": "Added arts. 6 to 8 of the decree of 26 June 2025 and two other quotations.",
+          "resolutionEvidence": [
+            "p-56b1af6a0d609d6b5c4022f2",
+            "p-366ffa492b817df8c66ea865",
+            "p-46afd83410b5a3d2fc87313c"
+          ],
+          "evidenceIds": ["e18", "e19", "e20"]
+        },
+        {
+          "id": "f9",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations held process notes and did not name the later records.",
+          "resolutionNote": "Removed the notes and named the records for the later periods.",
+          "resolutionEvidence": [
+            "p-56b1af6a0d609d6b5c4022f2",
+            "p-366ffa492b817df8c66ea865",
+            "p-46afd83410b5a3d2fc87313c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-953f616ce88b177c22846374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56b1af6a0d609d6b5c4022f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84b6c25ce6ec732945340123",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216fc9b6b8b337109ab5a7f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fcb11d03e76e14679ede163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d1089a366c1b0afc842a037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-308926deec9f2c2b40dc6607",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c28f33ef-a8e3-40c3-839f-f2b9c196a810",
+      "inputSha256": "f7a3a51be7acd25d30c1949fced1574a24d495df8c051b6e22df184cc217d517",
+      "outputSha256": "4ba587274f5b8a3144a703f9c9b55694d6d7c6ffd9afd1bd8e32bf6a87ed0b60",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although art. 1 lets the fee regulation apply only from 1 January 2026 up to and including 31 December 2027.",
+          "resolutionNote": "Added the start of 1 January 2026 and the exclusive end of 1 January 2028.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that the rule holds only for 2026 and 2027.",
+          "resolutionNote": "The period and the main content are now in the title.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period of art. 1 was not stated in the timing.",
+          "resolutionNote": "Added the period with its quotation.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The dates and the additions needed quotations.",
+          "resolutionNote": "Added exact quotations; existing evidence IDs are kept.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"],
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not warn about the time after 2027 and held a note about the review process.",
+          "resolutionNote": "Added the warning, removed the process note and kept or reworded the points of substance.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The conditions per group were missing: which municipal regulations count for sales vehicles, the bodies behind emergency vehicles, and the age and licence for ceremonial vehicles. An employer could think that any work vehicle of these kinds qualifies.",
+          "resolutionNote": "Each group now has its own condition with a quotation.",
+          "resolutionEvidence": ["p-0cce1677d77bfe637d8cc2b1", "p-86854c5b78ba029076c088af"]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The action did not say that the list is what decides.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-0cce1677d77bfe637d8cc2b1"]
+        },
+        {
+          "id": "f8",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-0cce1677d77bfe637d8cc2b1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cce1677d77bfe637d8cc2b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86854c5b78ba029076c088af",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-cbce2db6-cbc0-43f5-b9d8-20838ff28ac6",
+      "inputSha256": "b641532fcc9bc8a43fea65147206826d957faefccfdbc2ac852c7493eb4b1492",
+      "outputSha256": "552ffda6e752dce4f15c6834d6f65c9ced1cd78e5595a06c4a58a96ce5bae08a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although art. 1 lets the fee regulation apply only from 1 January 2026 up to and including 31 December 2027.",
+          "resolutionNote": "Added the start of 1 January 2026 and the exclusive end of 1 January 2028.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that the rule holds only for 2026 and 2027.",
+          "resolutionNote": "The period and the main content are now in the title.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The dates and the additions needed quotations.",
+          "resolutionNote": "Added exact quotations; existing evidence IDs are kept.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"],
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not warn about the time after 2027 and held a note about the review process.",
+          "resolutionNote": "Added the warning, removed the process note and kept or reworded the points of substance.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The record referred to time limits in the LEZ regulation without stating them, although that regulation is archived.",
+          "resolutionNote": "Added the limits for the permission, the day pass and late registration. The period of art. 1 is stated as well.",
+          "resolutionEvidence": [
+            "p-72bb52474262069199763a8c",
+            "p-ac3123306a4e33e25b073f9e",
+            "p-0fa8b0a513bf78ba52e6b3cf",
+            "p-b582b21e4753162338ff70e6"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "\"Plate holder, driver or applicable access applicant\" did not show that all of them are liable.",
+          "resolutionNote": "Reworded after art. 9.",
+          "resolutionEvidence": ["p-352af652db8dc45425ac221d"]
+        },
+        {
+          "id": "f7",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "The meaning of joint and several liability was not explained.",
+          "resolutionNote": "Explained in plain words.",
+          "resolutionEvidence": ["p-352af652db8dc45425ac221d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72bb52474262069199763a8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac3123306a4e33e25b073f9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fa8b0a513bf78ba52e6b3cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b582b21e4753162338ff70e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-352af652db8dc45425ac221d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-db8e482f-172c-4c85-912d-74f7118d2ea9",
+      "inputSha256": "6e9072ca95a1a2a32b082913ba40ebba816dc2391767c84bc026c9f03e187fa5",
+      "outputSha256": "93158c829d983fbeff9bcbb7eefa0f785f2c109922d71203facf91c001de39bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although art. 1 lets the fee regulation apply only from 1 January 2026 up to and including 31 December 2027.",
+          "resolutionNote": "Added the start of 1 January 2026 and the exclusive end of 1 January 2028.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that the rule holds only for 2026 and 2027.",
+          "resolutionNote": "The period and the main content are now in the title.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period of art. 1 was not stated in the timing.",
+          "resolutionNote": "Added the period with its quotation.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The dates and the additions needed quotations.",
+          "resolutionNote": "Added exact quotations; existing evidence IDs are kept.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"],
+          "evidenceIds": ["e8"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not warn about the time after 2027 and held a note about the review process.",
+          "resolutionNote": "Added the warning, removed the process note and kept or reworded the points of substance.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The mass and seat limits that art. 3 gives for each category were missing.",
+          "resolutionNote": "Added with quotations.",
+          "resolutionEvidence": ["p-368b586e36a1599b62874a00", "p-aea498f7f7111420d5ba8503"]
+        },
+        {
+          "id": "f7",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Reworded.",
+          "resolutionEvidence": ["p-368b586e36a1599b62874a00"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-368b586e36a1599b62874a00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aea498f7f7111420d5ba8503",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f65e4d8c-fec2-4c84-a17d-d7b6acddbd2f",
+      "inputSha256": "609f211545d6c2e9e218afa495537a0e9807e01500652da03114f3ba246b54b0",
+      "outputSha256": "a4dd628b66d203ac75e12485ffd30519129ea9cd42d1a7a040865547478cd644",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The record had no dates, although art. 1 lets the fee regulation apply only from 1 January 2026 up to and including 31 December 2027.",
+          "resolutionNote": "Added the start of 1 January 2026 and the exclusive end of 1 January 2028.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title did not show that the rule holds only for 2026 and 2027.",
+          "resolutionNote": "The period and the main content are now in the title.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "resolution": "RESOLVED",
+          "explanation": "The period of art. 1 was not stated in the timing.",
+          "resolutionNote": "Added the period with its quotation.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The dates and the additions needed quotations.",
+          "resolutionNote": "Added exact quotations; existing evidence IDs are kept.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"],
+          "evidenceIds": ["e11"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not warn about the time after 2027 and held a note about the review process.",
+          "resolutionNote": "Added the warning, removed the process note and kept or reworded the points of substance.",
+          "resolutionEvidence": ["p-48b447cdbbf192925474d73d"]
+        },
+        {
+          "id": "f6",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The three events that can fix the reference date were not named.",
+          "resolutionNote": "Named, with the proof that is needed.",
+          "resolutionEvidence": ["p-67c12f165b9ca6bba5b3f8d4", "p-fe9d8f384b4f4ee8a5a9dcf1"]
+        },
+        {
+          "id": "f7",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Reworded in plain language.",
+          "resolutionEvidence": ["p-67c12f165b9ca6bba5b3f8d4"]
+        },
+        {
+          "id": "f8",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "Wording only.",
+          "resolutionNote": "Formula unchanged, written more clearly.",
+          "resolutionEvidence": ["p-fe9d8f384b4f4ee8a5a9dcf1"]
+        },
+        {
+          "id": "f9",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The quotation cited for the actor did not name the persons.",
+          "resolutionNote": "Added the quotation that does.",
+          "resolutionEvidence": ["p-67c12f165b9ca6bba5b3f8d4"],
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48b447cdbbf192925474d73d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c12f165b9ca6bba5b3f8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d8f384b4f4ee8a5a9dcf1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-cdc49976-db36-4311-abce-537063220894 and validate.history fr-db287ec4-e0dd-4e5d-84cb-1440d1756064",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}

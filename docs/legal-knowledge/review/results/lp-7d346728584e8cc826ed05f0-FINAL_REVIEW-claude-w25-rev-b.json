@@ -1,0 +1,567 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7d346728584e8cc826ed05f0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "a1e375f364ef201d015b6f6a1c66078b04528960",
+  "startedAt": "2026-12-25T16:14:14Z",
+  "completedAt": "2026-12-25T16:18:18Z",
+  "assigned": [
+    "lk-112b7dcf-75cc-4a1b-a262-d2dfc206dcae",
+    "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60",
+    "lk-2f13166b-45b8-43ee-9d52-a518c56edefe",
+    "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+    "lk-423d6b5b-467b-4378-9b87-5bdb2f73fc94",
+    "lk-440f909f-6cb9-4470-8f39-052bc6265508",
+    "lk-4488faed-6ddf-419f-8640-2fe9a905bd79",
+    "lk-65ee9c0f-be0c-494f-b3ff-5a2e35012c30",
+    "lk-9cf7ce52-8790-449f-9351-044013058f72",
+    "lk-9dcc3186-d579-43aa-b2e5-99e8648be050",
+    "lk-a514d3fa-6242-49b9-b932-9462eef38539"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-112b7dcf-75cc-4a1b-a262-d2dfc206dcae",
+      "inputSha256": "23c80a4520e5c3104cbce1b26eb7251dd0b6f6e091b9694b46d4ac15c5a9ecd1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 3, third paragraph, first sentence excludes works on buildings whose total publicly accessible area is below 150 m2 without restricting that sentence to non-art. 4/5 buildings; its interaction with art. 4 § 1 is not mentioned. Not blocking: the limitation already confines the rule to the scope of arts. 2 to 10.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the scope limitation that art. 3, third paragraph (passage p-3a3f6534…) excludes buildings with less than 150 m2 publicly accessible area and that its application to art. 4 buildings is not settled in the text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3 scope and 150 m2 exclusion"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them."
+      ],
+      "attestation": {
+        "propositionSha256": "23c80a4520e5c3104cbce1b26eb7251dd0b6f6e091b9694b46d4ac15c5a9ecd1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders carrying out permit- or notification-bound works on publicly accessible buildings in Flanders are bound by the regulation through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Verified against the full archived Codex HTML (geldt op 07/12/2026): art. 4 § 1 in its 31/03/2011 version, art. 1 1° and 21° definitions, arts. 2, 3, 11, 33, 38; no later amendment of art. 4 listed. Atomic; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-2dffccb9-02ac-4e59-8bfc-46670e4b1c60",
+      "inputSha256": "9857fc73361a34480f918a8f862cacf6e61baa2637ae63b28430a4bd1293e212",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 3, third paragraph excludes works on buildings with a total publicly accessible area below 150 m2 and, except for art. 4 and 5 buildings, keeps only art. 10 § 1 (with arts. 12-14, 16, 18, 19, 22-25 and 33) applicable to their access; art. 10 § 2 (the path from own parking) is therefore not applicable to such small buildings. The record states the § 2 parking-path duty without this limit, so it overstates the duty for small publicly accessible buildings with their own parking.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception (citing the art. 3 passage p-3a3f6534a82398851bd1e4ce): for buildings with a total publicly accessible area below 150 m2, other than art. 4 and 5 buildings, only § 1 applies and the § 2 parking-path duty does not; link the art. 3 record lk-8a8d40fb-3a0a-48a4-8680-c70fe01b6a4d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90f8705c877880c34acf2e13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c73fd46a998767f32527b15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd18d83ac8d215753e56ce20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2044f0c61efd9cf1de57ad8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3 third paragraph keeps only art. 10 § 1 for buildings below 150 m2"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b975175c-0947-4605-a972-0fb8f089dc99": "9a7e958b9e834939ac8d6c66f7701126b95f6e7326fbdf9d36d7ec5a625c7653"
+      },
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them.",
+        "Flemish government decree of 29 April 1997 on pedestrian ways (algemene bouwverordening wegen voor voetgangersverkeer): not archived; only its exclusion is relied on."
+      ],
+      "notes": "Quotations of art. 10 §§ 1-2 match the archived text; art. 9 dependency digest checked at origin/main."
+    },
+    {
+      "propositionId": "lk-2f13166b-45b8-43ee-9d52-a518c56edefe",
+      "inputSha256": "491f67d21623d6b6432b692e6110469095efd2750ed898d31c7f05262c697a9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfb4534860a7539f4c902a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07fe64a6637a6adf5c32b65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed61e8530f5bd640a702a7b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them."
+      ],
+      "attestation": {
+        "propositionSha256": "491f67d21623d6b6432b692e6110469095efd2750ed898d31c7f05262c697a9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders carrying out permit- or notification-bound works on publicly accessible buildings in Flanders are bound by the regulation through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Compound original retained as SPLIT history; its quotations and statements match arts. 4 §§ 1-3 and 32, and the four successors cover all its content. No further atomicity action needed."
+    },
+    {
+      "propositionId": "lk-33c871f6-53f9-4d7a-9acf-0db1e10da82c",
+      "inputSha256": "d312b81fe89f227884ba0d722099907be01c4c6b13316d64846dcb00ce68a0a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d162f367b04abe444413af8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial designation of the areas under art. 5.53.6.1/2.2, second paragraph: not archived; whether any area is designated is unknown.",
+        "Belgian Official Gazette texts of the amending decree of 21 June 2024 were not compared; archived Codex consolidations only."
+      ],
+      "attestation": {
+        "propositionSha256": "d312b81fe89f227884ba0d722099907be01c4c6b13316d64846dcb00ce68a0a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that builds or operates a gravity drainage of subrubric 53.3 on Flemish land is the operator of a classified activity bound by VLAREM II.",
+        "blind": true
+      },
+      "notes": "Checked against flemish-vlarem-ii-1995 and the Codex consolidation of 13 December 2026: art. 5.53.6.1/2.1-2.3 unchanged since 6 October 2024, chapter scope art. 5.53.1.1 § 1 (rubric 53), annex 1 subrubric 53.3 in the 2026-11-03 and 2027-09-26 versions. Atomic; no active duplicate found."
+    },
+    {
+      "propositionId": "lk-423d6b5b-467b-4378-9b87-5bdb2f73fc94",
+      "inputSha256": "29b88c97558880a803ebe6decb4c83e23595a1375a126377cc676f3092192630",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bec8aba7c02d88314b89a6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810cfa1fc32597900b8093c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f561bdab6903847be5c6061d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them."
+      ],
+      "attestation": {
+        "propositionSha256": "29b88c97558880a803ebe6decb4c83e23595a1375a126377cc676f3092192630",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders carrying out permit- or notification-bound works on publicly accessible buildings in Flanders are bound by the regulation through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Art. 28 (31/03/2011 version) quoted exactly; draairuimte defined in art. 1 27° (150 cm). Scope arts. 2-10 and deviation art. 33 noted in limitations. No active duplicate."
+    },
+    {
+      "propositionId": "lk-440f909f-6cb9-4470-8f39-052bc6265508",
+      "inputSha256": "a3a5cf3855fa78de513cc16bfc9f5ea9e410250020bb9df54410ef1a2ba3b345",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8eb700680193220d0870d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68bbf34722ac16e9d3759fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ae632584b3dad89292cb6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d5ade63fb89a6a55777762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d162f367b04abe444413af8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-33691ffe-4944-446a-9ff3-45331b83ccfe": "1bd22ec3abc438603e6ea70bb8e81372e19a9218786c53314437b6d2d5193647"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette texts of the amending decree of 21 June 2024 were not compared; archived Codex consolidations only."
+      ],
+      "attestation": {
+        "propositionSha256": "a3a5cf3855fa78de513cc16bfc9f5ea9e410250020bb9df54410ef1a2ba3b345",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that builds or operates a gravity drainage of subrubric 53.3 on Flemish land is the operator of a classified activity bound by VLAREM II.",
+        "blind": true
+      },
+      "notes": "Art. 5.53.6.1/2.3 and art. 5.53.3.1 (26/11/2022 version) match the Codex consolidation of 13 December 2026; the derogation covers only the meter duty. EXCEPTION_TO target digest checked at origin/main."
+    },
+    {
+      "propositionId": "lk-4488faed-6ddf-419f-8640-2fe9a905bd79",
+      "inputSha256": "2e69a5c7d32da44bc124fc1fadf1f764c5eb92ff65adcb963760c427b3c3e89b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them."
+      ],
+      "attestation": {
+        "propositionSha256": "2e69a5c7d32da44bc124fc1fadf1f764c5eb92ff65adcb963760c427b3c3e89b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders carrying out permit- or notification-bound works on publicly accessible buildings in Flanders are bound by the regulation through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Art. 4 § 2 (31/03/2011 version) quoted completely including its upper-floor exception; the art. 18 lift derogation is correctly referenced. The 2009 explanatory report describes the older 3-10 accommodation wording and does not govern."
+    },
+    {
+      "propositionId": "lk-65ee9c0f-be0c-494f-b3ff-5a2e35012c30",
+      "inputSha256": "76cd720bb52877ab12ca7d31b0b55fbc3235c7bbac9baeedb8128de919581e02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bec8aba7c02d88314b89a6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810cfa1fc32597900b8093c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f561bdab6903847be5c6061d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them."
+      ],
+      "attestation": {
+        "propositionSha256": "76cd720bb52877ab12ca7d31b0b55fbc3235c7bbac9baeedb8128de919581e02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders carrying out permit- or notification-bound works on publicly accessible buildings in Flanders are bound by the regulation through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Compound original retained as SPLIT history; content matches arts. 28 and 29 and both successors cover it."
+    },
+    {
+      "propositionId": "lk-9cf7ce52-8790-449f-9351-044013058f72",
+      "inputSha256": "5a77db6d1265fbf680dc0a1923f6984a1fe2acf1243ea7882fca0b0fd6f40514",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfb4534860a7539f4c902a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07fe64a6637a6adf5c32b65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed61e8530f5bd640a702a7b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-a514d3fa-6242-49b9-b932-9462eef38539": "2104e9d8b8b45e0afc117719ba1c87c10eafb200cf7f5d4c5023024e1394895c"
+      },
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them."
+      ],
+      "attestation": {
+        "propositionSha256": "5a77db6d1265fbf680dc0a1923f6984a1fe2acf1243ea7882fca0b0fd6f40514",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders carrying out permit- or notification-bound works on publicly accessible buildings in Flanders are bound by the regulation through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Art. 32 (31/03/2011 version) quoted exactly; 'dit hoofdstuk' is chapter III; art. 27 parking norms read. Dependency digest on art. 4 § 3 record checked."
+    },
+    {
+      "propositionId": "lk-9dcc3186-d579-43aa-b2e5-99e8648be050",
+      "inputSha256": "3f3664185bc59b6b08528b090eb3b2c2f1e46835e0161bfcb9e10afaf156b2b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-810cfa1fc32597900b8093c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f561bdab6903847be5c6061d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them."
+      ],
+      "attestation": {
+        "propositionSha256": "3f3664185bc59b6b08528b090eb3b2c2f1e46835e0161bfcb9e10afaf156b2b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders carrying out permit- or notification-bound works on publicly accessible buildings in Flanders are bound by the regulation through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Art. 29 (31/03/2011 version) quoted exactly; the reading of the seat bands is flagged as interpretation in the limitations. No active duplicate."
+    },
+    {
+      "propositionId": "lk-a514d3fa-6242-49b9-b932-9462eef38539",
+      "inputSha256": "2104e9d8b8b45e0afc117719ba1c87c10eafb200cf7f5d4c5023024e1394895c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "As for art. 4 § 1: art. 3, third paragraph, first sentence (below 150 m2 publicly accessible area, regulation not applicable) is not mentioned and its application to art. 4 buildings is not settled by the text. Not blocking.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention art. 3, third paragraph (p-3a3f6534…) in the scope limitation as an unresolved interaction.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3f6534a82398851bd1e4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551ae266cc159814a4e1040d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3184c503b3c59c8b09e0be15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e2d38f245e10de83fc363a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e12dbf0bda2ff645617d8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca9febd024cd0b9146580a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Flemish Spatial Planning Code (VCRO) and Environmental Permit Decree: not archived/read; the regulation's references to the stedenbouwkundige vergunning are read through them."
+      ],
+      "attestation": {
+        "propositionSha256": "2104e9d8b8b45e0afc117719ba1c87c10eafb200cf7f5d4c5023024e1394895c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders carrying out permit- or notification-bound works on publicly accessible buildings in Flanders are bound by the regulation through the permit (art. 11).",
+        "blind": true
+      },
+      "notes": "Art. 4 § 3 (31/03/2011 version) matches, including 'in die zin dat de genoemde accommodaties alle moeten voldoen'; rounding up is correctly attributed to the 2009 explanatory report, not the text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a1e375f364ef201d015b6f6a1c66078b04528960",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a1e375f364ef201d015b6f6a1c66078b04528960",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.9
+    }
+  ],
+  "notes": "Blind final review of improved and split records; sources read in full from the archived Codex texts at origin/main aac12ffec912989d252e7c5acbae255b0a00fb6e (sources and these records unchanged since the prepared base)."
+}

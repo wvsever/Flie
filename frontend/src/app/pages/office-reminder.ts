@@ -41,6 +41,8 @@ interface OfficeReminders {
   readonly pumpingReturns?: number;
   /** Absent in an answer from before its count was added (BC43). */
   readonly publicLetters?: number;
+  /** Absent in an answer from before it (BC81). */
+  readonly publicAdvances?: number;
   /** The open paperwork (ADR 0171), absent in an answer from before it. */
   readonly wasteReceipts?: readonly SiteRemovals[];
   /** Absent in an answer from before it (BC52). */
@@ -205,6 +207,7 @@ export class OfficeReminder implements OnInit {
         }),
       })),
       ...counted('officeReminder.publicLetters', found.publicLetters ?? 0, '/sites'),
+      ...counted('officeReminder.publicAdvances', found.publicAdvances ?? 0, '/sites'),
       ...counted('officeReminder.late', found.lateInvoices, '/invoices/payments'),
       ...counted('officeReminder.notSent', found.invoicesNotSent ?? 0, '/invoices'),
       ...counted(

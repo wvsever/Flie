@@ -26,6 +26,12 @@ test('company papers, the office year and the reminder on the Overview', async (
   await expect(list).toContainText('Notice day soon');
   await expectNoAxeViolations(page);
 
+  await page.getByRole('button', { name: 'Note a copy: Yard lease (demo)' }).click();
+  await list.getByLabel('Copy sent to').fill('Example Bank (demo)');
+  await expectNoAxeViolations(page);
+  await list.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(list).toContainText('Copy sent to Example Bank (demo) on');
+
   await page.goto('/');
   await expect(page.locator('[data-office-due]')).toContainText(
     'Company papers that end or need notice: 1',
@@ -36,6 +42,9 @@ test('company papers, the office year and the reminder on the Overview', async (
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(list.getByRole('listitem')).toHaveCount(1);
   await expect(list).not.toContainText('Notice day soon');
+  await page.getByRole('button', { name: 'Copy sent today to Example Bank (demo)' }).click();
+  await expect(list).toContainText('Copy sent to Example Bank (demo) on');
+  await expect(list).not.toContainText('Had the paper before this one');
 
   await page.getByRole('link', { name: 'The office year' }).click();
   await page.getByRole('button', { name: 'Tick Prevention action plan for next year' }).click();
@@ -59,6 +68,10 @@ test('a hired machine, and things handed to a worker once the company turns it o
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('article', { name: 'Still on hire' })).toContainText(
     '2 days: €290.00',
+  );
+  await page.getByLabel('Where', { exact: true }).selectOption('');
+  await expect(page.getByRole('article', { name: 'Check what is there' })).toContainText(
+    'Mini digger (demo)',
   );
   await expectNoAxeViolations(page);
 
@@ -91,10 +104,13 @@ test('a theft with a photo and a summary, and the products on board of a van', a
   await page
     .getByLabel('Add a photo')
     .setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: PNG });
-  await expect(page.getByRole('status')).toContainText('Photo saved.');
+  await expect(page.getByRole('status').filter({ hasText: 'Photo saved.' })).toBeVisible();
   const sheet = page.getByRole('article', { name: 'Summary for the insurer' });
   await expect(sheet.getByRole('img')).toHaveCount(1);
   await expect(sheet).toContainText('Two drills gone.');
+  const letter = page.getByRole('article', { name: 'Letter: report to the insurer' });
+  await expect(letter).toContainText('Two drills gone.');
+  await expect(letter).toContainText('Photos enclosed: 1.');
   await expectNoAxeViolations(page);
 
   const made = await page.evaluate(async () => {

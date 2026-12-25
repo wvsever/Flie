@@ -131,6 +131,9 @@ describe('public contracts', () => {
       unitPriceCents: 4_250,
       listedThousandths: 120_000,
       quantityThousandths: 60_500,
+      revisionFactor: null,
+      revisionBaseCents: null,
+      acceptedCents: null as number | null,
     };
     const extra = {
       ...item,
@@ -139,6 +142,14 @@ describe('public contracts', () => {
       listedThousandths: null,
       description: 'Order 3: extra downpipe',
       quantityThousandths: -1_000,
+    };
+    const revision = {
+      ...extra,
+      kind: 'revision',
+      description: 'Price revision',
+      unit: 'lump-sum',
+      revisionFactor: 98_765,
+      revisionBaseCents: 252_875,
     };
     const save = (over: Record<string, unknown> = {}, cookie = admin) =>
       put(
@@ -168,6 +179,11 @@ describe('public contracts', () => {
       [[{ ...item, quantityThousandths: 0 }], 'quantityThousandths', 'range'],
       [[{ ...item, unit: 'furlong' }], 'unit', 'unknown'],
       [[{ ...item, kind: 'gift' }], 'kind', 'unknown'],
+      [[{ ...revision, revisionFactor: null }], 'revisionFactor', 'range'],
+      [[{ ...revision, revisionBaseCents: 0 }], 'revisionBaseCents', 'range'],
+      [[{ ...item, revisionFactor: 100_000 }], 'revisionFactor', 'not-a-revision'],
+      [[revision, revision], 'kind', 'twice'],
+      [[{ ...item, acceptedCents: 0.5 }], 'acceptedCents', 'range'],
       [Array.from({ length: 301 }, () => extra), 'lines', 'too-many'],
       [null, 'lines', 'required'],
     ] as const)
@@ -181,10 +197,20 @@ describe('public contracts', () => {
     const missing = `${claimPath(crypto.randomUUID())}/statement`;
     expect((await put(missing, { version: 1, amountCents: 1, lines: [] })).status).toBe(404);
 
+    // What the authority accepted instead, also nothing at all; the claim keeps its amount.
+    const corrected = [
+      { ...item, acceptedCents: 200_000 },
+      { ...extra, acceptedCents: 0 },
+    ];
+    expect((await save({ version: 2, lines: corrected })).status).toBe(200);
+    expect(await statements()).toEqual([{ claimId: id, lines: corrected }]);
+    expect((await read()).claims).toMatchObject([{ amountCents: 252_875, version: 3 }]);
+
     // The statement goes with its claim, and an empty one removes it.
-    expect((await save({ version: 2, lines: [] })).status).toBe(200);
+    expect((await save({ version: 3, lines: [] })).status).toBe(200);
     expect(await statements()).toEqual([]);
-    expect((await save({ version: 3 })).status).toBe(200);
+    expect((await save({ version: 4, lines: [item, revision] })).status).toBe(200);
+    expect(await statements()).toEqual([{ claimId: id, lines: [item, revision] }]);
     expect((await call(claimPath(id), { method: 'DELETE', cookie: admin })).status).toBe(200);
     const left = await env.DB.prepare('SELECT COUNT(*) AS n FROM public_claim_lines').first();
     expect(left).toEqual({ n: 0 });
