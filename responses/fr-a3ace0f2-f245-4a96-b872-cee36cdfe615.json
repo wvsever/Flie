@@ -1,0 +1,149 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T22:27:31Z",
+  "executorCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+  "requestCommit": "ec254e66e955f3b89a4a7471b9c98ad3f0d7e1cf",
+  "resourceUsage": {
+   "processCpuNanoseconds": 165624306,
+   "processPeakRssBytes": 1052762112,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 165624035,
+   "waitedChildCpuNanoseconds": 4199000,
+   "waitedChildPeakRssBytes": 1052762112
+  },
+  "runAttempt": "1",
+  "runId": "51857229500",
+  "startedAt": "2026-12-25T22:27:31Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-a3ace0f2-f245-4a96-b872-cee36cdfe615",
+ "requestSha256": "234373a9c45d1ed73b7061458b82d95adccf0a97b8f533d7388995b78b59d902",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "f38c8effbacddce5055b13baaf6f199b0c910a7981a94551391b219b6cd19e59",
+   "digestVersion": "2",
+   "executorCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+   "mainCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+   "propositionDigests": {
+    "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93": "9cf85231a379b061e670fc8100ec3631ff3566d365be47436bd42a68a7dd86fa"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "077ffd2969869d9322a4c5f96b0988b51e7d855b00c53775284e0c71c26f042e",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 0e399c6dbbf4; main is babb8865b7ee",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "40c0fa80849b853395a264ce7e0015350c59948e2231bba28f1c4796d12b1383",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 40c0fa80849b; this record has 9cf85231a379",
+      "propositionId": "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "9cf85231a379b061e670fc8100ec3631ff3566d365be47436bd42a68a7dd86fa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dae1a769b48a1d947ffd58bf",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dae1a769b48a1d947ffd58bf",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dae1a769b48a1d947ffd58bf",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dae1a769b48a1d947ffd58bf",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1ded4343fc036942bf8fe52d",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-e503f007db3deec9a824c91f",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-376702a5e35ed2a1a0106489",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e15",
+      "passageId": "p-376702a5e35ed2a1a0106489",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     },
+     {
+      "evidenceId": "e16",
+      "passageId": "p-376702a5e35ed2a1a0106489",
+      "sourceId": "brussels-lez-decree-2018-consolidated-2026-11",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-2db8a480-5cf3-4ba9-9b41-527c78ed2f93",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
