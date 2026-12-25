@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff",
   "kind": "definition",
   "title": "Vlaanderen guidance (not law): an EPC for a non-residential unit is valid for at most five years and lapses when the unit changes destination or a new EPC is filed; protected buildings have no exemption from the general EPC duty; a new unit with a valid EPC Bouw may use it for the EPC duty, but meeting new-build requirements does not show the minimum label, which can only be shown from usage data",
@@ -85,7 +85,8 @@
   "limitations": [
     "flemish-nonresidential-energy-guidance is a text-only snapshot of a Vlaanderen.be web page (authority INSTRUCTION): government guidance, not a legal instrument. It cannot change what the law requires; the snapshot date and whether the page was changed since were not verified.",
     "The heritage exemptions differ by duty: no exemption from the general EPC duty here, but protected buildings are exempt from parts of the renovation obligation (see the measures proposition). The underlying Energiebesluit articles were not read.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-24: split into lk-f74b7d65-ac71-43b7-b744-d7ac449a9895 (validity of the EPC NR, Energiebesluit art. 9.2.6, § 4) and lk-fa710dd1-de81-4f31-94ea-a18eec06d186 (general EPC NR duty of art. 9.2.6/2, whose last paragraph allows a valid EPC at construction covering the whole unit to be used), after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-064b84e099103c11a888727f) found that this guidance summary joined three rules and stated guidance where the binding text is archived: the five years are the validity of the EPC for non-residential buildings, while the EPC for small non-residential buildings is valid for ten years (art. 9.2.7/1, § 4, lk-4084abca-a8a8-4b7d-a185-d121e5313972); and contrary to the guidance remark, the holder of a valid EPC at construction that shows the E-level requirement is met and covers the whole large unit is exempt from the label duties during its validity (art. 9.2.6/3, last paragraph, held in lk-25e7344b-1f73-48fa-a24c-fd4d617273ec). The heritage remark is kept as a limitation of lk-fa710dd1-de81-4f31-94ea-a18eec06d186. This record keeps its text and history and should not be used on its own."
   ],
   "secondOpinions": [
     {
@@ -101,14 +102,13 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
-    "propositionSha256": "27eb6c974f0f8828c41d4ff8598f30869bcff802f8fb6f97f450a7c7683e9606",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the guidance page was read in full; the five-year validity, the two lapse grounds, the absence of a heritage exemption from the EPC duty and the EPC Bouw remark match the page. It is guidance, and concerns a company as owner of non-residential premises."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Guidance summary joining EPC validity, the absence of a heritage exemption and the use of an EPC at construction; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, 24 December 2026) found it compound and partly contrary to the archived Energiebesluit. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-f74b7d65-ac71-43b7-b744-d7ac449a9895",
+      "lk-fa710dd1-de81-4f31-94ea-a18eec06d186"
+    ]
   }
 }
