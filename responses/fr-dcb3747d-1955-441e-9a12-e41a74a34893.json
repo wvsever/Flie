@@ -1,0 +1,79 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T10:02:34Z",
+  "executorCommit": "14626cdbc2c0716a546e979459fecbcba315f720",
+  "requestCommit": "793b90d0e9f26a7190ad4fce36fe47529e77841f",
+  "resourceUsage": {
+   "processCpuNanoseconds": 18750647545,
+   "processPeakRssBytes": 960974848,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 18750647114,
+   "waitedChildCpuNanoseconds": 2667468000,
+   "waitedChildPeakRssBytes": 960974848
+  },
+  "runAttempt": "1",
+  "runId": "51766968856",
+  "startedAt": "2026-12-25T10:02:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1331,
+   "path": "responses/fr-dcb3747d-1955-441e-9a12-e41a74a34893/queue.json",
+   "sha256": "69267a8a52dd54a014540b93de0ed92bb25434c3f6cb4369b2bf8e7a2bd3ad7c"
+  }
+ ],
+ "operation": "packages.find",
+ "requestId": "fr-dcb3747d-1955-441e-9a12-e41a74a34893",
+ "requestSha256": "a3ab2d3b0dc781c8968ad1faab73242aa08e5e2b0f7a4ecebdec55fea40a1f37",
+ "result": {
+  "hint": "use claims.claim with REVIEWER and this response as queueRequestId; discovery is not approval",
+  "items": [
+   {
+    "digest": "d3afe3c3f8320d3c34d7480d3793e074370005ad920a8970d9b665fd30c46512",
+    "factoryReady": false,
+    "finalReviewResults": [],
+    "findingResolutionTargets": [],
+    "formalStatus": "PROPOSED",
+    "id": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+    "improvements": [
+     {
+      "resultReference": "docs/legal-knowledge/review/results/lp-a7b174623c943a162b6c3931-IMPROVEMENT-claude-20261225-im365s.json",
+      "resultSha256": "7738733ff19352185a4e5eb993403c152b7fe79c4358065939fe47b20eaad618"
+     }
+    ],
+    "priority": "P2",
+    "reasons": []
+   }
+  ],
+  "itemsTruncated": false,
+  "matchedPropositions": 1,
+  "packages": [
+   {
+    "findingResolutionTargets": [],
+    "improvements": [
+     {
+      "resultReference": "docs/legal-knowledge/review/results/lp-a7b174623c943a162b6c3931-IMPROVEMENT-claude-20261225-im365s.json",
+      "resultSha256": "7738733ff19352185a4e5eb993403c152b7fe79c4358065939fe47b20eaad618"
+     }
+    ],
+    "members": [
+     {
+      "digest": "d3afe3c3f8320d3c34d7480d3793e074370005ad920a8970d9b665fd30c46512",
+      "id": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702"
+     }
+    ],
+    "packageId": "lp-25c2d2e4fe13da9e160e7330",
+    "priority": "P2",
+    "protocolVersion": "1.1.0",
+    "scope": "final-review:3b05949f3fca1bcfd2b88a7d46eaa50c156ab1f0f29e5137483411b9fe634a81",
+    "size": 1
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261225-sb832a",
+ "status": "OK"
+}
