@@ -100,7 +100,7 @@ test('a theft with a photo and a summary, and the products on board of a van', a
   await page
     .getByLabel('Add a photo')
     .setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: PNG });
-  await expect(page.getByRole('status')).toContainText('Photo saved.');
+  await expect(page.getByRole('status').filter({ hasText: 'Photo saved.' })).toBeVisible();
   const sheet = page.getByRole('article', { name: 'Summary for the insurer' });
   await expect(sheet.getByRole('img')).toHaveCount(1);
   await expect(sheet).toContainText('Two drills gone.');
