@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-cd341b92-185c-4512-a33d-6ec338d6e3e3",
+  "propositionDigest": "aaf14060267dbaca8420f9421efe8c12b85b92ca1f6ad23eafe529e670d3a655",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+    "flemish-soil-decree-2006": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-rv875v",
+  "resultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+  "resultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "The general statement is right, but it shows only three of fourteen cumulative conditions.",
+      "reviewedScope": "VLAREBO arts. 200, 202, 204, 205 and 207",
+      "evidenceRefs": ["e1", "e2", "e3", "e4", "p-15e4d207450cb8abac0a457b"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Condition 14°, the proof rules and the art. 205 undertakings are missing.",
+      "reviewedScope": "VLAREBO arts. 200, 202, 204, 205 and 207",
+      "evidenceRefs": ["p-15e4d207450cb8abac0a457b", "p-3bb82f807dc8a41ac4a0ea77"],
+      "missingSources": [
+        "Flemish Government decree of 6 December 2024 amending VLAREBO (not archived)"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Conditions 1° to 13° are quoted; 14° and the proof rules are not.",
+      "reviewedScope": "VLAREBO arts. 200, 202, 204, 205 and 207",
+      "evidenceRefs": ["e1", "e20", "p-15e4d207450cb8abac0a457b"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The consolidation shows this version from 23 January 2025 without an end, but the amending act was not read.",
+      "reviewedScope": "VLAREBO arts. 200, 202, 204, 205 and 207",
+      "evidenceRefs": ["e1"],
+      "missingSources": [
+        "Flemish Government decree of 6 December 2024 amending VLAREBO (not archived)"
+      ]
+    },
+    "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "The conditions bind an organisation that seeks or holds this recognition.",
+      "reviewedScope": "VLAREBO arts. 200, 202, 204, 205 and 207",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Construction company",
+        "jurisdiction": "BE-VLG",
+        "facts": ["Does not seek recognition as a soil management organisation"]
+      }
+    },
+    "atomicity": {
+      "value": "ATOMIC",
+      "rationale": "One cumulative recognition test for one actor.",
+      "reviewedScope": "VLAREBO arts. 200, 202, 204, 205 and 207",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record cites art. 202 as its rule.",
+      "reviewedScope": "Records that cite art. 202",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The cumulative list is not carried into the conditions field.",
+      "reviewedScope": "VLAREBO arts. 200, 202, 204, 205 and 207",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "INDIRECT",
+      "rationale": "Contractors do not have to meet these conditions, but art. 200 makes the party carrying out the works report soil transport to a recognised organisation.",
+      "reviewedScope": "Construction companies in Flanders",
+      "evidenceRefs": ["e1", "p-25f01f101b82cc522e5f68f3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONDITION"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_EXCEPTION"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INCORRECT_SCOPE"
+    }
+  ]
+}
