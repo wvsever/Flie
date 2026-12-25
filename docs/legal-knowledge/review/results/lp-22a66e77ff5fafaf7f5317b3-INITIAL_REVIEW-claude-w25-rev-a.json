@@ -1,0 +1,639 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-22a66e77ff5fafaf7f5317b3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:57:37Z",
+  "completedAt": "2026-12-25T00:05:25Z",
+  "assigned": [
+    "lk-0390e07c-5232-4cca-9e3f-e27be4a882da",
+    "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+    "lk-42c30640-9b6a-449e-963c-26a169f598cd",
+    "lk-47456ae6-6bf0-4a48-90cd-ce4974ee86a6",
+    "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4",
+    "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+    "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72",
+    "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+    "lk-a8e1f0cf-754f-4a0c-947f-44834ae814a9",
+    "lk-c9cb0632-ec43-47af-bb9a-64318653bf61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0390e07c-5232-4cca-9e3f-e27be4a882da",
+      "inputSha256": "319a1a68c16060afb1b407bc9ac3c7dd002c06a8dd98881520bdd20eb39c4af0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.4.7 sits in Onderafdeling 3 'Verplichtingen aangestelde erkende archeoloog - Archeologisch vooronderzoek met ingreep in de bodem' of Afdeling 4 (permit-related investigation before the permit application); the duty-holder is the recognised archaeologist appointed by the initiator, not any person carrying out the investigation. The parallel rule for the deferred route is art. 5.4.15 (execution per the archeologienota of which akte was taken).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the recognised archaeologist appointed by the initiator (scope Afdeling 4, Onderafdeling 3, pre-permit route with a toelating under art. 5.4.6) and note that art. 5.4.15 governs the deferred route.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa4777b5085532e6885425d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78768a8689465dd99a200a69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Onroerenderfgoeddecreet and its amending decrees: not archived; the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "319a1a68c16060afb1b407bc9ac3c7dd002c06a8dd98881520bdd20eb39c4af0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction initiator whose permit application requires an archaeologienota must have its appointed archaeologist follow this execution rule before works start.",
+        "blind": true
+      },
+      "notes": "Quote matches Codex art. 5.4.7 version 1349472 (from 1 April 2019, no later or future version). Read arts. 5.1.1-5.1.4, 5.3.1 heading, 5.4.5, 5.4.6 (toelating, 15-day deemed approval), 5.4.12-5.4.19. No duplicate ACTIVE record found (lk-519ad82b covers art. 5.4.15)."
+    },
+    {
+      "propositionId": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
+      "inputSha256": "6d43f545b157e70347a6012e0e9914bb2fe360715d4659eab5a57a88ab3f4c6f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The same sheet section (passage p-80f5a5893488f50f5bd450a2) states 'U bent als aannemer verplicht het aannemersattest te ondertekenen of af te stempelen, anders is het niet geldig', and the binding ministerial decree of 25 February 2026 (art. 2, 1°, i); art. 3, 1°, h) etc.) requires the file to contain 'het door de aannemer ingevulde en ondertekende attest'. The record tells the contractor only to fill in and hand over the certificate, omitting the signature or stamp on which its validity depends.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add to the action or a condition: the contractor must sign or stamp the certificate, otherwise it is not valid (sheet, guidance); the binding decree requires a certificate filled in and signed by the contractor. Cite passage p-80f5a5893488f50f5bd450a2 and, for the binding rule, art. 2-3 of the ministerial decree of 25 February 2026.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Quote e2 stops at 'maar'; the clause supporting 'the contractor may support the customer' ('waarbij u uw klant kunt ondersteunen') is not quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 to include 'waarbij u uw klant kunt ondersteunen'.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab7db4e0789ee47e0ddde69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac76564cedcc262e0f06524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "signature or stamp required, otherwise the certificate is not valid"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Besluit Vlaamse Codex Wonen van 2021 (archived as flemish-housing-code-government-decree-2021) and the BVR of 4 February 2022 on the single desk (art. 3, second paragraph, 7°): not read for this record.",
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; the Codex consolidation (no future versions listed) was read."
+      ],
+      "attestation": {
+        "propositionSha256": "6d43f545b157e70347a6012e0e9914bb2fe360715d4659eab5a57a88ab3f4c6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors carrying out renovation works for Mijn VerbouwPremie applicants must supply this certificate.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled as agency guidance (INSTRUCTION). Quotes verified against the archived sheet (PDF pages 2-4) and full pdftotext reading. Footnote 3 ('Enkel vereist bij een aanvraag MVP, niet bij een aanvraag MVL') verified. No duplicate ACTIVE record found."
+    },
+    {
+      "propositionId": "lk-42c30640-9b6a-449e-963c-26a169f598cd",
+      "inputSha256": "5e59ae8d8e4662e8a9a753a34c3b3e1e07314c0f60c55d599b9fdc39b09ce96b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 6.4.4, § 1 lists 1° (toelating) and 2° (prior notification for protected town or village views) as separate bars without an 'of'; the split between them comes from the implementing Onroerenderfgoedbesluit art. 6.3.12 (version from 1 January 2023): town-view acts visible from the public road are notified to the college, forwarded and treated as a toelating, may start only after the toelating, and full or partial demolition or (re)building in a town view needs a toelating. The record's 'permission or ... prior notification' may read as notification replacing permission.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "State that § 1, 1° and 2° are both bars, and that the implementing decree (art. 6.3.12) sets the notification route and its 30-day/toelating mechanics; keep the demolition/building exception requiring a toelating.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8a4a3d264a87226098f1907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b4bff087e168931329fbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d70a887ea9bba5ba202708",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Onroerenderfgoeddecreet and its amending decrees: not archived; the Codex Vlaanderen consolidation was read.",
+        "Amending decree that produced Codex version 1546587 of art. 6.4.4 (from 23 July 2026): not identified or read; only the consolidated text was read."
+      ],
+      "attestation": {
+        "propositionSha256": "5e59ae8d8e4662e8a9a753a34c3b3e1e07314c0f60c55d599b9fdc39b09ce96b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works on or in protected monuments, sites or town views without an environmental permit require this heritage authorisation or notification.",
+        "blind": true
+      },
+      "notes": "Verified art. 6.4.4 version 1546587 (from 23 July 2026, no future version) incl. §§ 2-3, art. 6.4.5 version 1501691, 6.4.3, 6.4.6, 6.4.7 and implementing decree arts. 6.2.4, 6.2.6, 6.2.7, 6.3.1, 6.3.12. Lists in the implementing decree are held in separate records (e.g. lk-fc4916c8, lk-72eadc8c); no true duplicate."
+    },
+    {
+      "propositionId": "lk-47456ae6-6bf0-4a48-90cd-ce4974ee86a6",
+      "inputSha256": "49d159faae96d821ddcdca4b4513aa1e3278301e6081260eb13fde55afbaf5c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e4c3a4f87020307858e646a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "General quote and consumer-information rules (outside the archived set for this record): not read; the record bounds itself to the sheet.",
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; the Codex consolidation (no future versions listed) was read."
+      ],
+      "attestation": {
+        "propositionSha256": "49d159faae96d821ddcdca4b4513aa1e3278301e6081260eb13fde55afbaf5c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors quoting renovation works for Mijn VerbouwLening or Mijn VerbouwPremie customers.",
+        "blind": true
+      },
+      "notes": "All quotes verified against PDF page 1-2 of the sheet; guidance status and non-statutory nature stated in limitations. Invoice content is held separately (lk-adcaecd9). No duplicate found."
+    },
+    {
+      "propositionId": "lk-48fa3b47-2d7b-48cf-835a-8be8b71e26a4",
+      "inputSha256": "e93805a854cdffe7af36efde92e1af51fc382fa367275feb1ac1cb75f270aa7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The decree provides routes by which the toelating arises without a separate decision: art. 5.4.6, § 2 (deemed approved after 15 days), art. 5.4.13, last paragraph (akte of the archeologienota counts as toelating for the intrusive investigation) and art. 5.4.17, fourth paragraph (akte of the nota counts as toelating for the excavation to the extent the permitted works match).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition listing these deemed-toelating routes, citing arts. 5.4.6 § 2, 5.4.13 and 5.4.17.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-969d98eb88b14458c4603427",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Onroerenderfgoeddecreet and its amending decrees: not archived; the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "e93805a854cdffe7af36efde92e1af51fc382fa367275feb1ac1cb75f270aa7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies digging on sites under archaeological procedures must not carry out archaeological investigation or excavation without the toelating.",
+        "blind": true
+      },
+      "notes": "Art. 5.1.3 version 1349464 (from 1 April 2019, no future version) verified; neighbouring arts. 5.1.1, 5.1.2, 5.1.4 read; the record correctly limits the prohibition to the archaeological purpose. No duplicate found."
+    },
+    {
+      "propositionId": "lk-496e5b3c-98a7-422e-bb49-086c469c521a",
+      "inputSha256": "7b6af4a47f36e98002a3a12b348c5b864243a2825531cdbb93711406f5501b23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record combines the validator certificate requirement (art. 2, 1°, g-h) with the file-content list (i) and cuts the list at item 9 of 16; this is disclosed ('partial checklist') and items 10-16 are cross-referenced, so it is a justified non-split, but a consumer may still read 1-9 as complete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Consider separating g-h (validator competence) from i) and holding items 1-16 together, or keep the explicit partial-list warning in the title.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "BVR of 4 February 2022 on the single desk, art. 3, second paragraph, 7° (referenced in art. 2, 1°, i): archived as flemish-single-desk-premiums-decree-2022-02-04 but not read.",
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; the Codex consolidation (no future versions listed) was read."
+      ],
+      "attestation": {
+        "propositionSha256": "7b6af4a47f36e98002a3a12b348c5b864243a2825531cdbb93711406f5501b23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heat-pump installers whose customers apply for the Mijn VerbouwPremie energy premium must supply these data and use a certified validator.",
+        "blind": true
+      },
+      "notes": "Art. 2 version 1539776 read in full (1° a-i items 1-16, 2°); Energiebesluit art. 6.4.1/1/1 (version from 1 January 2026, heat pumps in first paragraph 2°-4°, ministerial empowerment) and art. 8.5.1 § 1 (voluntary certificates, 6° and 7°, version from 8 January 2026) verified."
+    },
+    {
+      "propositionId": "lk-4baedb0c-4cdc-44a7-a8c0-112f40c34b72",
+      "inputSha256": "5d4ad55aa8a1b8bd11246ae2091cb4ba05776552e6b000287e9087eaadeea500",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 5.4.16 also sets the minimum content of the nota (1°-5°) and what it may provide (phasing, exempted parcel parts), and implementing decree art. 5.4.9 adds further items; the record does not say these are out of scope. The follow-up (art. 5.4.17 akte within 15 days, deemed akte) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the nota content (art. 5.4.16, second and third paragraphs; Onroerenderfgoedbesluit art. 5.4.9) and the akte procedure of art. 5.4.17 are outside this record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f334df279dbd3f3f7469f33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5851df158ca50db84d3e2603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c935197ffa0a20ffb6494412",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Onroerenderfgoeddecreet and its amending decrees: not archived; the Codex Vlaanderen consolidation was read."
+      ],
+      "attestation": {
+        "propositionSha256": "5d4ad55aa8a1b8bd11246ae2091cb4ba05776552e6b000287e9087eaadeea500",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to construction initiators using the deferred archaeology route for a permit application.",
+        "blind": true
+      },
+      "notes": "Art. 5.4.16 version 1349480 (from 1 April 2019) is in Onderafdeling 7 (procedure when intrusive investigation before the permit application is impossible or undesirable), so 'deferred' is correct. Related lk-e0c76551 covers art. 5.4.8, a distinct rule; no duplicate."
+    },
+    {
+      "propositionId": "lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1",
+      "inputSha256": "a4b3ff5ff2c858829969fb639e7f8e004ba3842985cf1ea239a66a2c62d098bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 2, 1°, b) requires the common control to select the generator or generators with the best efficiency ('die de opwekker of opwekkers met het beste rendement selecteert'); quote e2 and the action stop at 'gemeenschappelijke regeling'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 and the hybrid condition with the best-efficiency selection requirement.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "For air-to-air units above 12 kW the annex defines Ns by footnote ** as COP/2.5 (COP at 6 °C wet bulb outside, 20 °C inside, EN 14511), and the 160 % minimum uses Ns per Regulation (EU) 206/2012; the record presents both as seasonal efficiency ηs without these definitions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e12"],
+          "proposedCorrection": "State the footnote ** definition (Ns = COP/2.5 per EN 14511) and that the 160 % minimum uses Regulation (EU) 206/2012; footnote * uses Regulation 813/2013.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 2, 1°, a)-f) are bundled; they share one actor, trigger (premium application) and consequence (technical eligibility), so this is a justified non-split, and atomic records for c)-d) and e) exist (lk-6f2f05d8, lk-2012e33e) that depend on this record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "No split required; keep the relationship to the atomic records consistent if this record changes.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7797db7034d65a09fb7ba485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulations (EU) 626/2011, 813/2013 and 206/2012 referenced by annex 1: not archived.",
+        "Amendments to Regulation (EU) 811/2013: not checked.",
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; the Codex consolidation (no future versions listed) was read."
+      ],
+      "attestation": {
+        "propositionSha256": "a4b3ff5ff2c858829969fb639e7f8e004ba3842985cf1ea239a66a2c62d098bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heat-pump installers whose customers apply for Mijn VerbouwPremie must meet these technical requirements.",
+        "blind": true
+      },
+      "notes": "Annex 1 table (version 1539784) read in full: air-to-air row is A+ (≤ 12 kW), 137 % (> 12 kW), 137 % (> 70 kW), as recorded. Art. 2, 1°, c) proof rule and d) derogation verified."
+    },
+    {
+      "propositionId": "lk-a8e1f0cf-754f-4a0c-947f-44834ae814a9",
+      "inputSha256": "9233af993b1917d5792af7a429a8e8970deb80dc3bcb816d87a597af5b195da0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc7c9fee2e9b01a0c8fd64f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree of 26 June 2025 (archived as flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26): not re-read for this record; only the 2026 decree's repeal and transitional articles were relied on.",
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; the Codex consolidation (no future versions listed) was read."
+      ],
+      "attestation": {
+        "propositionSha256": "9233af993b1917d5792af7a429a8e8970deb80dc3bcb816d87a597af5b195da0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors must apply the technical rules matching the customer's premium application date.",
+        "blind": true
+      },
+      "notes": "Arts. 7, 8 and 9 (versions from 1 March 2026, no future versions) and the preamble verified; the preamble is correctly used as explanation only. Art. 5 (agency interpretation guidelines) confirmed. lk-f7d95e47 covers the 2025 decree's own transition; no duplicate."
+    },
+    {
+      "propositionId": "lk-c9cb0632-ec43-47af-bb9a-64318653bf61",
+      "inputSha256": "0f248730115290d10a97dacc8a4959346b85fdb6ee013d63336386415a2a37d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The heat pump guidance page lists, for geothermal heat pumps, 'lijst van gecertificeerde installateurs voor ondiepe geothermische systemen of lijst van gecertificeerde installateurs (RESCert) voor warmtepompen'; quote e12 stops before the alternative, which matches decree art. 2, 1°, h) (6° or 7°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Extend e12 with the alternative heat-pump RESCert list for geothermal heat pumps.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 160 % minimum is a derogation from the A+ label requirement of annex row 3 for air-to-air units without a label for the indoor/outdoor combination; the wording 'above 12 kW ... 137%, and 160% where no combined label exists' can read as applying above 12 kW.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "Say that 160 % ≤ Ns replaces the A+ label (≤ 12 kW) where no combination label exists.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17a9caa4c2727b2d91e48879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab7db4e0789ee47e0ddde69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d9ab76b87a7c7c2a095898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff0e18942ace00ab83b606d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac76564cedcc262e0f06524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "No archived legal text names RESCert (the record says so).",
+        "Authentic Belgian Official Gazette text of the ministerial decree of 25 February 2026 and any later amendment: not archived; the Codex consolidation (no future versions listed) was read."
+      ],
+      "attestation": {
+        "propositionSha256": "0f248730115290d10a97dacc8a4959346b85fdb6ee013d63336386415a2a37d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heat-pump installers whose customers apply for Mijn VerbouwPremie.",
+        "blind": true
+      },
+      "notes": "Guidance kept distinct from binding art. 2 and annex 1; binding text leads. The sheet's broader 'warmtepomp mag actief koelen' line is not stated as law. Overlapping form-based records (lk-99bd0fe1, lk-5d754906) rest on a different instrument; no true duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ],
+  "notes": "Blind initial review against the archived Codex Vlaanderen texts and agency sheets; no other review results or second opinions read."
+}
