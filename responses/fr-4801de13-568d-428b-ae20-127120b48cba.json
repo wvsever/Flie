@@ -1,0 +1,104 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T16:55:37Z",
+  "executorCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+  "requestCommit": "c958997b48564a747ef77ccbcd714ccc41783d60",
+  "resourceUsage": {
+   "processCpuNanoseconds": 652826142,
+   "processPeakRssBytes": 1013895168,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 652826022,
+   "waitedChildCpuNanoseconds": 3569000,
+   "waitedChildPeakRssBytes": 1013895168
+  },
+  "runAttempt": "1",
+  "runId": "51817777330",
+  "startedAt": "2026-12-25T16:55:36Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-4801de13-568d-428b-ae20-127120b48cba",
+ "requestSha256": "33a79bcf9cdb9da7b0b371f98575ee013f6984778d65a6c6c6d9fa6c82e72318",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "c92adbb637c441fdf697c9424f26a4615bd1422ecc06c1dcb80adc6a892738ef",
+   "digestVersion": "2",
+   "executorCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+   "mainCommit": "63ad476181068da9dcf3aa9ad21b80de0c6aab3d",
+   "propositionDigests": {
+    "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15": "56874b96a812f632104df689ac57cb397816f77135b149f4c7e91713d085bcaa"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "14d2198b53262cfb653e2b5d91ac5751f5ab28099541c296523911bc21199f13",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "f2220499c4fc289b80d5020f881f2df5f40959b106e42525fb7a1e34603fb3c8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest f2220499c4fc; this record has 56874b96a812",
+      "propositionId": "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "56874b96a812f632104df689ac57cb397816f77135b149f4c7e91713d085bcaa",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-783ef937ceb5564dc2b2c54b",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e6602274ca4bd4c996879389",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-daba1ad11a1c421daa62aa5a",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-783ef937-ceb5-464d-a2b2-c54ba7c49b15",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
