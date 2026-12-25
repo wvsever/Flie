@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-944c00f4-88be-46b8-856d-595269f0a9cd",
   "kind": "threshold",
   "title": "VLAREMA art. 5.3.21.1 §§ 1-2 (version from 23 July 2026): underground non-pressure PVC pipes of 110 to 400 mm diameter for rain and waste water, tendered by municipal, provincial or Flemish authorities, may be used from 1 January 2027 only if they contain at least 5% post-consumer recycled PVC (10% from 1 January 2030), proven by certification; pipes already in use before 1 January 2027 are not covered and pipes from stock bought before the ban may be put into use until 31 December 2029",
@@ -110,14 +110,18 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8e8ebd24f12313c3ff7939eba9297c4289c6e39da07cf3948ac60d3e2c0d3ef6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Recycled-content rule for plastic pipes (art. 5.3.21.1) matches the text."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e1", "e2"],
+      "note": "VLAREMA art. 5.3.21.1, § 1, prohibits these pipes from 1 January 2027 and sets the first minimum content (5%) from that day. The article has been in the archived text since 23 July 2026, but the ban did not apply yet on 24 December 2026. The 10% level follows on 1 January 2030."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The ban has no end date in the archived text. The exception for existing stock ends on 31 December 2029 (art. 5.3.21.1, § 2). Later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
