@@ -7874,6 +7874,17 @@ export const pagesFr: PageMessages = {
   'priceRevision.weights': 'Les deux poids dépassent 1 ensemble. Vérifiez-les dans votre contrat.',
   'priceRevision.incomplete':
     'Indiquez le prix, les deux poids et les valeurs des indices qui comptent.',
+  'priceRevision.line.link': 'Calculer une révision de prix pour cette facture',
+  'priceRevision.line.title': 'L’ajouter au projet de facture',
+  'priceRevision.line.notDraft': 'Ce n’est plus un projet de facture : rien ne peut y être ajouté.',
+  'priceRevision.line.nothing':
+    'Dès que le calcul donne une différence, vous pouvez l’ajouter ici.',
+  'priceRevision.line.amount': 'Ligne à ajouter : {amount}, hors TVA',
+  'priceRevision.line.hint':
+    'Ajoute une seule ligne avec la différence. Le prix lui-même doit déjà figurer sur cette facture ou sur une précédente. Vérifiez ensuite la TVA sur la facture.',
+  'priceRevision.line.add': 'Ajouter au projet',
+  'priceRevision.line.text': 'Révision de prix : {worked}',
+  'priceRevision.line.short': 'Révision de prix selon le contrat',
   'priceRevision.note.contract':
     'Seul votre contrat dit si le prix est révisé, avec quelle formule et à quelles dates. Une autre formule donne un autre résultat. Le prix révisé est arrondi une seule fois, au cent ; votre contrat peut arrondir autrement.',
   'priceRevision.note.public':
@@ -10886,6 +10897,14 @@ export const pagesFr: PageMessages = {
   'tools.hireSoon': 'La location se termine bientôt',
   'tools.inspectionPassed': 'Jour de contrôle passé',
   'tools.inspectionSoon': 'Contrôle proche',
+  'tools.siteClosed': 'Encore sur un chantier clôturé',
+  'tools.check.title': 'Vérifier ce qui s’y trouve',
+  'tools.check.hint':
+    'Une liste par chantier ou véhicule à imprimer et à cocher sur place. Corrigez ensuite le registre ; ce que vous cochez sur papier ne change rien dans Flie.',
+  'tools.check.choose': 'Choisissez un lieu',
+  'tools.check.sheet': '{company} : {place}, {date}',
+  'tools.check.there': 'Présent',
+  'tools.check.remark': 'Remarque',
   'tools.hireShown': 'la location se termine le {date}',
   'tools.inspectionShown': 'contrôle au plus tard le {date}',
   'workerItems.title': 'Matériel remis aux travailleurs',

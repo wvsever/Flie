@@ -246,6 +246,45 @@ describe('office pages', () => {
     });
   });
 
+  it('lists what is at one place to tick, and warns about a tool left at a closed site', async () => {
+    const tool = (id: string, name: string, over: object) => ({
+      ...DIGGER,
+      id,
+      name,
+      identifier: null,
+      hireEndsOn: null,
+      nextInspectionOn: null,
+      ...over,
+    });
+    const page = await render(Tools, {
+      ...LOOKUPS,
+      '/worksites': { worksites: [{ id: 's1', label: 'Harbour', state: 'archived' }] },
+      '/tools': list(
+        tool('t1', 'Digger', {}),
+        tool('t2', 'Laser', { worksiteId: null, vehicleId: 'v1' }),
+        tool('t3', 'Old drill', { goneOn: TODAY }),
+        tool('t4', 'Ladder', { worksiteId: null }),
+      ),
+    });
+    expect(badges(page.root)).toEqual(['Still at a closed site']);
+    const options = [...page.root.querySelectorAll('#tool-check-place option')].map((one) =>
+      one.textContent.trim(),
+    );
+    // A place without tools is not offered, and what is gone is not counted.
+    expect(options).toEqual([
+      'Choose a place',
+      'Harbour (1)',
+      'Van 1 (1)',
+      'no site or vehicle (1)',
+    ]);
+    page.type('tool-check-place', 's1');
+    await settle(page.fixture);
+    const sheet = page.root.querySelector('flie-tool-place-list .print-sheet')?.textContent ?? '';
+    expect(sheet).toContain('Digger');
+    expect(sheet).not.toContain('Old drill');
+    expect(sheet).not.toContain('Laser');
+  });
+
   it('says that things handed over are not recorded while the choice is off', async () => {
     const page = await render(WorkerItems, {
       '/workers': { workers: [] },

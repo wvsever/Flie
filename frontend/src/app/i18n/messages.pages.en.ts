@@ -7655,6 +7655,16 @@ export const pagesEn = {
   'priceRevision.same': 'The price does not change.',
   'priceRevision.weights': 'The two weights together are more than 1. Check them in your contract.',
   'priceRevision.incomplete': 'Fill in the price, both weights and the index values that count.',
+  'priceRevision.line.link': 'Work out a price revision for this invoice',
+  'priceRevision.line.title': 'Put it on the draft invoice',
+  'priceRevision.line.notDraft': 'This is not a draft invoice any more, so nothing can be added.',
+  'priceRevision.line.nothing': 'Once the calculation gives a difference, you can add it here.',
+  'priceRevision.line.amount': 'Line to add: {amount}, excluding VAT',
+  'priceRevision.line.hint':
+    'Adds one line with the difference only. The price itself must already be on this or an earlier invoice. Check the VAT on the invoice afterwards.',
+  'priceRevision.line.add': 'Add to the draft',
+  'priceRevision.line.text': 'Price revision: {worked}',
+  'priceRevision.line.short': 'Price revision under the contract',
   'priceRevision.note.contract':
     'Only your contract says whether the price is revised, with which formula and on which dates. Another formula gives another result. The revised price is rounded once, to the cent; your contract may round differently.',
   'priceRevision.note.public':
@@ -10603,6 +10613,14 @@ export const pagesEn = {
   'tools.hireSoon': 'Hire ends soon',
   'tools.inspectionPassed': 'Inspection day passed',
   'tools.inspectionSoon': 'Inspection soon',
+  'tools.siteClosed': 'Still at a closed site',
+  'tools.check.title': 'Check what is there',
+  'tools.check.hint':
+    'A list per site or vehicle to print and tick on the spot. Correct the register afterwards; nothing ticked on paper changes Flie.',
+  'tools.check.choose': 'Choose a place',
+  'tools.check.sheet': '{company}: {place}, {date}',
+  'tools.check.there': 'There',
+  'tools.check.remark': 'Remark',
   'tools.hireShown': 'hire ends on {date}',
   'tools.inspectionShown': 'inspection by {date}',
   'workerItems.title': 'Things handed to workers',
