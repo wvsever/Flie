@@ -1,9 +1,33 @@
-import type { OfficeReminderStore } from '../../application/office-reminders';
+import {
+  PLAN_AHEAD_DAYS,
+  type OfficeReminderStore,
+  type PlannedSite,
+} from '../../application/office-reminders';
 import { HELD_INVOICE_CENTS, OPEN_INVOICE_CENTS } from './d1-customer-payment-store';
 import { UNANSWERED } from './d1-follow-up-store';
 import { paperworkStatements, readPaperwork } from './d1-open-paperwork';
 import { OPEN_DOCUMENT_CENTS } from './d1-settlement-store';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
+import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
+
+/**
+ * How many people the draft plans together per day in the coming weeks, on active Belgian sites
+ * with a facilities card (BC80, ADR 0149). Nothing for a company recorded under another committee
+ * than 124, whose rules give no numbers. ?1 is today.
+ */
+const PLANNED_SITES = `(SELECT json_group_array(json_object('worksiteId', id,
+    'worksiteLabel', label, 'others', others, 'planned', json(planned))) FROM (
+  SELECT s.id, s.label, COALESCE(f.other_workers, 0) AS others,
+    json_group_array(json_object('date', d.day, 'workers', d.people) ORDER BY d.day) AS planned
+  FROM site_facilities f JOIN worksites s ON s.id = f.worksite_id
+  JOIN (SELECT worksite_id, shift_date AS day, COUNT(DISTINCT worker_id) AS people FROM shifts
+        WHERE shift_date BETWEEN ?1 AND date(?1, '+${String(PLAN_AHEAD_DAYS)} days')
+        GROUP BY worksite_id, shift_date) d ON d.worksite_id = s.id
+  WHERE s.state = 'active' AND s.country = 'BE'
+    AND COALESCE((SELECT c.committee FROM joint_committees c
+      WHERE c.staff_group = 'manual' AND c.starts_on <= ?1
+      ORDER BY c.starts_on DESC LIMIT 1), '124') LIKE '124%'
+  GROUP BY s.id ORDER BY s.label COLLATE NOCASE, s.id))`;
 
 /** The Overview's counts about money (BC66, BC69, BC70, BC77), and the open paperwork (ADR 0171), read together. */
 export class D1OfficeReminderStore implements OfficeReminderStore {
@@ -29,24 +53,24 @@ export class D1OfficeReminderStore implements OfficeReminderStore {
              AS supplierInvoicesDue,
            (SELECT json_group_array(b.claim_by ORDER BY b.claim_by) FROM bankruptcy_files b
             WHERE b.claim_by <= ?4 AND b.entered_on IS NULL AND b.closed_on IS NULL) AS claimDays,
-           -- Above 10 m³ per hour into a public sewer, in Flanders or a region nobody recorded, during last year.
-           (SELECT count(*) FROM pumping_jobs j JOIN worksites s ON s.id = j.worksite_id
-            WHERE (s.region IS NULL OR s.region = 'flanders') AND j.route IN ('sewer-plant', 'sewer')
-              AND j.litres_per_hour > 10000 AND j.started_on < substr(?1, 1, 4) || '-01-01'
-              AND (j.stopped_on IS NULL OR substr(j.stopped_on, 1, 4) >= substr(?1, 1, 4) - 1)
-              AND COALESCE(j.return_checked_year, 0) < substr(?1, 1, 4) - 1) AS pumpingReturns,
+           ${PUMPING_RETURNS_DUE} AS pumpingReturns,
+           (SELECT count(*) FROM maintained_appliances) AS maintainedAppliances,
+           ${PLANNED_SITES} AS plannedSites,
            ${PUBLIC_LETTERS_DUE} AS publicLetters`,
         )
         .bind(days.today, days.invoicesSince, days.dueUntil, days.claimsUntil),
       ...paperworkStatements(this.db, days.today),
     ]);
-    const row = money?.results[0] as (Record<string, number> & { claimDays: string }) | undefined;
+    const row = money?.results[0] as
+      (Record<string, number> & { claimDays: string; plannedSites: string }) | undefined;
     return {
       lateInvoices: row?.['lateInvoices'] ?? 0,
       quotationsToAsk: row?.['quotationsToAsk'] ?? 0,
       supplierInvoicesDue: row?.['supplierInvoicesDue'] ?? 0,
       claimDays: JSON.parse(row?.claimDays ?? '[]') as string[],
       pumpingReturns: row?.['pumpingReturns'] ?? 0,
+      plannedSites: JSON.parse(row?.plannedSites ?? '[]') as PlannedSite[],
+      maintainedAppliances: row?.['maintainedAppliances'] ?? 0,
       publicLetters: row?.['publicLetters'] ?? 0,
       paperwork: readPaperwork(open, holds),
     };

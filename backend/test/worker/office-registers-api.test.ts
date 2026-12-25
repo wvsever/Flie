@@ -378,6 +378,15 @@ describe('company papers and the office year', () => {
     expect(after.inspections).toBe(0);
     await choose({ equipmentRegister: true });
     expect((await counts()).inspections).toBe(1);
+    // The tools list holds the same day for it, so it is counted there and not twice.
+    await add('/tools', {
+      ...DRILL,
+      name: 'hoist',
+      identifier: 'h2',
+      nextInspectionOn: addDays(today, 30),
+    });
+    const { inspections, tools } = await counts();
+    expect([inspections, tools - after.tools]).toEqual([0, 1]);
     expect(after.recognitions - before.recognitions).toBe(2);
   });
 

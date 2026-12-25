@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2",
   "kind": "obligation",
-  "title": "Mijn VerbouwPremie contractor information sheet (published 1 June 2026): for most categories of works the contractor fills in a contractor certificate after the works and hands it to the customer; the certificate is filled in by the contractor who carries out the works, which may be a subcontractor; other proof such as product labels or reports is the customer's responsibility, and the certificates are required only for a premium application, not for a renovation loan application",
+  "title": "Mijn VerbouwPremie contractor information sheet (published 1 June 2026): for most categories of works the contractor fills in a contractor certificate after the works, signs or stamps it (otherwise it is not valid) and hands it to the customer; the certificate is filled in by the contractor who carries out the works, which may be a subcontractor; other proof such as product labels or reports is the customer's responsibility, with which the contractor may help, and the certificates are required only for a premium application, not for a renovation loan application",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
   "evidence": [
@@ -24,7 +24,7 @@
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Soms zijn ook andere bewijsstukken (bv. labels, rapporten) nodig, die de verantwoordelijkheid zijn van uw klant, maar"
+      "quote": "Soms zijn ook andere bewijsstukken (bv. labels, rapporten) nodig, die de verantwoordelijkheid zijn van uw klant, maar\nwaarbij u uw klant kunt ondersteunen."
     },
     {
       "id": "e3",
@@ -95,6 +95,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "aannemersattest i.v.m. plaatsing nieuwe dak- of zoldervloerisolat ie3:"
+    },
+    {
+      "id": "e10",
+      "sourceId": "mvp-contractor-information-sheet",
+      "sourceSha256": "96b5ee5d2631e49507f359486a979dae5e4012c301f4448eeb6d30e84c6ed9b0",
+      "passageId": "p-80f5a5893488f50f5bd450a2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U bent als aannemer verplicht het aannemersattest te ondertekenen of af te stempelen, anders is het niet geldig."
+    },
+    {
+      "id": "e11",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-0606e474f00fe97d63a01b4a",
+      "versionId": "1539776",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "i) het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken"
+    },
+    {
+      "id": "e12",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-64acc00a6cb6cabdeb957933",
+      "versionId": "1539776",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "c) het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken"
     }
   ],
   "actor": {
@@ -102,8 +132,8 @@
     "evidenceIds": ["e3"]
   },
   "action": {
-    "text": "After the works, fills in the contractor certificate for the category of works and gives it to the customer, who adds it to the premium application.",
-    "evidenceIds": ["e1", "e5"]
+    "text": "After the works, fills in the contractor certificate for the category of works, signs or stamps it (the sheet says it is otherwise not valid) and gives it to the customer, who adds it to the premium application.",
+    "evidenceIds": ["e1", "e5", "e10"]
   },
   "conditions": [
     {
@@ -113,6 +143,10 @@
     {
       "text": "Other proof (labels, reports) is the customer's responsibility; the contractor may support the customer.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Law, for heat pumps and heat pump boilers only: the ministerial decree of 25 February 2026, art. 2, 1°, i) and 2°, c), lists the certificate 'door de aannemer ingevulde en ondertekende' (filled in and signed by the contractor) among the documents of the premium file. The binding requirements for the other categories of works were not read for this record.",
+      "evidenceIds": ["e11", "e12"]
     }
   ],
   "exceptions": [
@@ -126,7 +160,8 @@
   "limitations": [
     "Source: Flemish 'Informatieblad aannemers' for Mijn VerbouwPremie (MVP) and Mijn VerbouwLening (MVL), quotes, invoices and certificates, marked 'gepubliceerd op 1-jun-26', as archived (SHA-256 96b5ee5d…ed9b0). It is agency guidance (INSTRUCTION), not law; the binding conditions are in the Energiebesluit of 19 November 2010 (archived as flemish-energy-decree-2010), the Besluit Vlaamse Codex Wonen van 2021 and the ministerial decrees, and the guidance itself points to the agency web pages for the most recent information. Whether the sheet is still current on 9 December 2026 was not verified.",
     "The sheet links to separate certificate forms by URL. Follow-up 10 December 2026: the forms for roof, floor and outer-wall insulation, heat pumps (residential and non-residential), heat pump boilers, asbestos roof removal, windows and doors and solar water heaters are archived (mvp-contractor-certificate-*, separate propositions); they were not compared with the sheet's links.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-25: added the sheet's statement that the contractor must sign or stamp the certificate or it is not valid (guidance), with the binding cross-reference to the signed contractor certificate of the ministerial decree of 25 February 2026, art. 2, 1°, i) and 2°, c) (heat pumps and heat pump boilers, version from 1 March 2026), and completed quotation e2, after two LR5 initial reviews (one MAJOR finding)."
   ],
   "secondOpinions": [
     {

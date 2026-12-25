@@ -29,6 +29,7 @@ interface Reminders {
   privacySettingsChanged: boolean;
   termsPassed: number;
   contractDates: number;
+  assessmentsToReview: { worksiteId: string; count: number }[];
 }
 
 let admin = '';
@@ -137,6 +138,34 @@ describe('open paperwork on the Overview', () => {
     await region('flanders');
     await choose({ wasteRegister: false });
     expect((await reminders()).wasteRegister).toEqual([]);
+  });
+
+  it('counts assessments to look at again per active site, until a later one replaces them', async () => {
+    const assess = (subject: string, doneOn: string, reviewOn: string | null) =>
+      made('POST', `/worksites/${HARBOUR}/safety-records`, {
+        id: crypto.randomUUID(),
+        kind: 'risk-assessment',
+        subject,
+        reference: null,
+        doneOn,
+        reviewOn,
+      });
+    await env.DB.prepare('DELETE FROM site_safety_records').run();
+    const before = addDays(today, -40);
+    await assess('Roof (demo)', before, today);
+    await assess('Trench (demo)', before, addDays(today, -3));
+    await assess('Crane (demo)', before, addDays(today, 1));
+    await assess('Lift (demo)', before, null);
+    const due = (count: number) => [
+      { worksiteId: HARBOUR, worksiteLabel: expect.any(String) as string, count },
+    ];
+    expect((await reminders()).assessmentsToReview).toEqual(due(2));
+    await assess(' roof (DEMO)', today, null);
+    expect((await reminders()).assessmentsToReview).toEqual(due(1));
+    await env.DB.prepare("UPDATE worksites SET state = 'archived' WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    expect((await reminders()).assessmentsToReview).toEqual([]);
   });
 
   it('lists open privacy requests and undecided incidents, only while the log is kept', async () => {

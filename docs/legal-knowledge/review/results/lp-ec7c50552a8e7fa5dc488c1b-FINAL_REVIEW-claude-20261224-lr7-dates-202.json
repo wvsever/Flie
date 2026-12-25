@@ -1,0 +1,1766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ec7c50552a8e7fa5dc488c1b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-202"
+  },
+  "baseCommit": "03d77ed1972f9c7b7ed03b4d3e96bda38e0fedc3",
+  "startedAt": "2026-12-25T07:26:30Z",
+  "completedAt": "2026-12-25T07:40:45Z",
+  "assigned": [
+    "lk-26e23584-94ec-4cf6-a04c-af585374b4ab",
+    "lk-2a6e913a-fe01-4e3d-84bb-299d11ed6b00",
+    "lk-2dee69d0-8d62-4ea4-87e1-1817bb5d8192",
+    "lk-3fe2170f-fd01-45c7-bdfa-58b8ffb0d40f",
+    "lk-5e9f9405-72d9-4bc9-ad38-8c5ab5d8ce59",
+    "lk-737b051b-8de5-4804-84c8-c66cc06bf473",
+    "lk-8a597ddc-82d9-44c1-b009-7c657ea19ef4",
+    "lk-8b273089-e7b2-4dd2-a23b-de248cf6a789",
+    "lk-e14008f6-e857-4755-bb49-f61d6567a982",
+    "lk-e5e17a16-fb69-4a32-9547-d3ce53bc262a",
+    "lk-e79dfb09-4500-4353-9a5f-ac5a85a125a4",
+    "lk-e9dedc08-1130-4333-abc7-d584374248db",
+    "lk-ea55c739-28c0-4845-8c6a-e9726c630be5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-26e23584-94ec-4cf6-a04c-af585374b4ab",
+      "inputSha256": "8ba21316defb3d8a2ea648ccaee6d43e4297fcfb5f3d23de9b6e2064a58c95ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record says the agreement was made generally binding and gives the Gazette date of 20 September 2022, but not from when. Under art. 32 of the Act of 5 December 1968 the decree cannot go back more than one year, so the agreement, in force since 1 January 2021, is generally binding only from 20 September 2021.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: 'Under art. 32 of the Act of 5 December 1968 it is generally binding only from 20 September 2021.'",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e19", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd5aae6591be0008cf22eafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b681dc62ee6d4de741d1815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdfa9a81c3ca9ce69f90e45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33516a311fb5fc5763025bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3abb538ec35981f5437222c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b9e124ac837140486b62231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040cca4c52c98578a77ea196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975c09c8986947738398f133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231dfe8a48c62a2a560c95d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bce7ab4ee4b5f48ba717d3d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-790fd65d65861e4d6c11b67f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3d0cbb4f3121e966ef1f69e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc15dd9001cfcc88ad9f7d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81de14b4343547a1d5163fa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410a1f8e4460fff1ea4b5e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d64f5e0a3db32280761db97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0d59ff182cf08b5e3cfd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bfb6d98de4a02b9f4b16762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8220d9e19788b00445e04ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f270dfdf7203208cea3a5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a77e2baf103be1ce379f10a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fad9b5dc70a699a64b67a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ecfac934007872177af1199",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French Gazette text of the 1 May 2022 decree",
+        "Constructiv's payment rules for the art. 27 and art. 28 premiums"
+      ],
+      "notes": "Checked chapter 5 of agreement 169183/CO/124 in the Gazette annex of 20 September 2022: art. 12 (18 months, full-time, open-ended), art. 13 (no compulsory schooling, not older than 26, at most 12 months as a worker in PC 124), art. 19 (IA with construction training, otherwise I), art. 27 (EUR 1,000, contracts of 2021 and 2022, seventh month), art. 28 (EUR 700 after a year) and art. 34. The odd Dutch reference to '27 en 27bis' in art. 29 is really there, and the record leaves it open. Only the date of general binding force is missing.",
+      "attestation": {
+        "propositionSha256": "8ba21316defb3d8a2ea648ccaee6d43e4297fcfb5f3d23de9b6e2064a58c95ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Growth-job contracts concluded by PC 124 employers in 2021 and 2022; the agreement expired on 31 December 2022 but keeps working for contracts then running (art. 34, second paragraph). The record says it is historical and points to the 2023 agreement.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2a6e913a-fe01-4e3d-84bb-299d11ed6b00",
+      "inputSha256": "84ded0ef040e49b4fc33cec39fd2b24f999eb5c5b1d70d2cedcad42650c893ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "For art. 13, § 1, the record names the article but not what changed. The erratum adds the condition that the young person has successfully completed the first training year; the uncorrected Dutch body leaves that condition out.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the correction inserts 'die met succes zijn eerste opleidingsjaar heeft voltooid'.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e70c505d1ebf27a9aeb4366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56375bf9e2c1c74657e012ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17462de56474b17cf070df18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc40ce24092c291da26dd52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c92c18ff1920566e9a21bf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adfc99af00704334efd41c91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cebf55e7cf24a249ca03bea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e3e2857f626a447929f0a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c54ba54530c301a1630269e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Date of the registry's decision on the erratum: not legible in the scan"],
+      "notes": "Laid the erratum page beside the body of the deposited agreement. The body of art. 13, § 1, lacks the words about completing the first year, and art. 48, § 2, says 'zes weken' without 'meer dan'; the erratum supplies both. It also turns the second French chapter 4 into chapter 5 and deletes 'Section 1' in chapter 2 of title IV. The Gazette annex of 27 August 2024 prints the corrected art. 13 and 'meer dan 6 weken', heads the master-mentor chapter 'CHAPITRE V' and has no section heading before art. 63.",
+      "attestation": {
+        "propositionSha256": "84ded0ef040e49b4fc33cec39fd2b24f999eb5c5b1d70d2cedcad42650c893ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Text correction of PC 124 agreement 181689/CO/124. The corrected provisions sit in the fixed-term parts, which art. 82, § 1, as replaced on 5 February 2026, keeps in force until 31 December 2026; they are still current today.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2dee69d0-8d62-4ea4-87e1-1817bb5d8192",
+      "inputSha256": "0b28d28287c136a9b2bb5b7b514d50317c54781ccfcefe79d6c2eb982b580024",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58891b24c28186e374293b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6612c2d5ba609ca04a2348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 3 October 2022, arts. 50 to 54: not archived. The FPS Employment page read on 25 December 2026 names five days from 2024 as the general rule and other rules by sector agreement, but nothing about 2030"
+      ],
+      "notes": "Last step of the growth path in art. 17, § 2: 'vanaf 1 januari 2030' five days. Compared with the deposited text and the Gazette annex. Art. 82, § 2, places art. 17 in the open-ended part, so an open end date is right. The words 'a year' are not printed at this step, unlike the title suggests, but follow from the calendar-year logic of § 1 and art. 50, § 3, of the Act, to which the agreement refers.",
+      "attestation": {
+        "propositionSha256": "0b28d28287c136a9b2bb5b7b514d50317c54781ccfcefe79d6c2eb982b580024",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Will concern full-time workers of PC 124 firms with at least 20 workers from 1 January 2030. The record does not present it as current. Either side can end art. 17 with six months' notice before then, which its limitations mention.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3fe2170f-fd01-45c7-bdfa-58b8ffb0d40f",
+      "inputSha256": "6181107fa964593b37f5403b691a98b1348d52e7d827d106980a2c683376027b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58891b24c28186e374293b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6612c2d5ba609ca04a2348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments of the Act of 3 October 2022 that may apply by 2029; the Act itself is missing from the archive"
+      ],
+      "notes": "Art. 17, § 2, gives 4.5 days for the period 1 January to 31 December 2029; start 2029-01-01 and exclusive end 2030-01-01 follow. The pro-rata rule for part-timers and incomplete years (art. 50, § 3, of the Act) and the preference for weekday training are quoted correctly. Extension agreement 198497 replaces only art. 82, § 1, and therefore leaves this step untouched.",
+      "attestation": {
+        "propositionSha256": "6181107fa964593b37f5403b691a98b1348d52e7d827d106980a2c683376027b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Future step, calendar year 2029, for full-time workers in PC 124 undertakings employing 20 or more workers. It has not started, and title and dates make that plain.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-5e9f9405-72d9-4bc9-ad38-8c5ab5d8ce59",
+      "inputSha256": "bcd38312427ab87644dea3b39d0a37dd45d4741bcf817a4723a6ba2d6c18af4e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58891b24c28186e374293b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6612c2d5ba609ca04a2348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The text of arts. 50 and 53 of the Act of 3 October 2022 (not archived; only the FPS Employment page about it was read)"
+      ],
+      "notes": "The step that applies today. Art. 17, § 2, of the 26 June 2023 agreement sets three days from 1 January to 31 December 2026, between 2.5 and 3.5 days. Because this one is current I also searched for changes to the Act: the FPS Employment page on the individual training right still names the Act of 3 October 2022 and says that sector agreements may set other rules; it reports no repeal. The archived Act of 18 May 2026 repeals chapter 7 of the 2022 Act, not chapter 12, which holds this right.",
+      "attestation": {
+        "propositionSha256": "bcd38312427ab87644dea3b39d0a37dd45d4741bcf817a4723a6ba2d6c18af4e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "In force for calendar year 2026: full-time workers of PC 124 employers with at least 20 workers, generally binding under the decree published on 27 August 2024. Workers in smaller firms fall outside art. 17, § 1.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-737b051b-8de5-4804-84c8-c66cc06bf473",
+      "inputSha256": "2646a1db536b2fb7a1c97c6dc6647683d51b47695ebbc0732ed0201b70561817",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7d4bc7190bf0c91070f635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3eed337f04bd3aa4ff9d02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89fee623eeb0e1e808d5d714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-283e85980cab99394e63c678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5548ed66abf404f0b8428dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ad716e96479a11d93bdd36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bf6ce8ecb5e36c7e7c84d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bb3fc7e19ea5a678ab2894b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86f75e7dcc79f7413bc9d9f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b22febeb043c218a2e1546",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24b23a8c81657e7e781024c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc40ce24092c291da26dd52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9d4826d1a2f37afe8341660",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90cae342e61b52a5dee69dbb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Payment rules of Constructiv's management committee under art. 28, second paragraph",
+        "Constructiv's annual report 2025, cited in the limitations, was not reopened"
+      ],
+      "notes": "Art. 14 of the training agreement promises an extra premium after one year in the BIB scheme to a young person who had a premium under art. 13, and leaves the amount to chapter 5 of the risk-groups agreement. Art. 28 there gives EUR 700, art. 29 caps it to available means. Linking the two is an interpretation, and the record says so. Agreement 195667 (art. 3) and agreement 198497 (art. 4, § 2) both end on 31 December 2026. Art. 34, second paragraph, which protects running contracts, is correctly in the transitional text.",
+      "attestation": {
+        "propositionSha256": "2646a1db536b2fb7a1c97c6dc6647683d51b47695ebbc0732ed0201b70561817",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Young workers in PC 124 with a growth-job contract after a recognised three-year alternating training. Paid by Constructiv, so it is no employer duty. Both agreements run through 31 December 2026.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8a597ddc-82d9-44c1-b009-7c657ea19ef4",
+      "inputSha256": "4500a4e5a0a4b67046991387d6232c7e561b1127072137ed7219054b0b93f834",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58891b24c28186e374293b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6612c2d5ba609ca04a2348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Art. 53, § 2, of the 2022 Act on sector growth paths, relied on by the agreement but not in the archive"
+      ],
+      "notes": "Four days in 2028 is what the fourth indent of art. 17, § 2, says, in both the deposited copy and the Gazette version. The validity 2028-01-01 to 2029-01-01 (exclusive) is consistent with the neighbouring steps of 3.5 and 4.5 days. General binding force from 27 August 2023 is a correct use of art. 32, and plays no part for a period starting in 2028.",
+      "attestation": {
+        "propositionSha256": "4500a4e5a0a4b67046991387d6232c7e561b1127072137ed7219054b0b93f834",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Planned entitlement for 2028 in PC 124 companies reaching the threshold of 20 workers, counted by the rules of art. 50, § 2, of the Act, to which art. 17, § 1, refers. Not yet applicable.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-8b273089-e7b2-4dd2-a23b-de248cf6a789",
+      "inputSha256": "fe7e0abdd2e5ffd2bd86bf8dce80db7e588eb52562f7eb703ef8d715c44696e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58891b24c28186e374293b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6612c2d5ba609ca04a2348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gazette notices after 5 February 2026 were not searched for a termination of art. 17",
+        "Act of 3 October 2022: no archived copy"
+      ],
+      "notes": "Read the 2027 indent: three and a half days from 1 January to 31 December 2027. This step starts one week from now. I checked in particular whether it survives the expiry of the training agreement on 31 December 2026: it does, since art. 82, § 2, concludes chapter 1 of title III for an indefinite period and agreement 198497 repeats that reservation in the new art. 82, § 1.",
+      "attestation": {
+        "propositionSha256": "fe7e0abdd2e5ffd2bd86bf8dce80db7e588eb52562f7eb703ef8d715c44696e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "From 1 January 2027, full-time workers with PC 124 employers of at least 20 workers. No notice of termination of art. 17 is in the archived texts I read.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e14008f6-e857-4755-bb49-f61d6567a982",
+      "inputSha256": "a2247cc812162beecfa292281164b847466e5ae0d0761bed0ce75c9085d210c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58891b24c28186e374293b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6612c2d5ba609ca04a2348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "How unused days of 2023 to 2025 carry over depends on the Act of 3 October 2022, which is not archived"
+      ],
+      "notes": "First step: 2.5 days a year from 1 January 2023 to 31 December 2025, art. 17, § 2, first indent. Exclusive end 2026-01-01 is right. Here the difference between start and general binding force matters: the agreement was published on 27 August 2024, so employers outside the signatory organisations are bound by the decree only from 27 August 2023, and the record says this in timing and in the validity note.",
+      "attestation": {
+        "propositionSha256": "a2247cc812162beecfa292281164b847466e5ae0d0761bed0ce75c9085d210c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Past entitlement of full-time workers at PC 124 firms with 20 or more workers, 2023 to 2025. The title carries the period and the limitations list the step that followed on 1 January 2026.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e5e17a16-fb69-4a32-9547-d3ce53bc262a",
+      "inputSha256": "133f80e142c0d301b2698d49b4854e201a7ae9031bb90128002f8550fcc81252",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa46cbee50d2ae885929526b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf39f09ed427c49b601cdcd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dde4b794acaa9f932734d747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c56e65ae6cf9d2cbfbdb2c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30926d0d57a846bf15aa443",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b7e2af6ff3ae44ea396e65a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d4bc7190bf0c91070f635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3eed337f04bd3aa4ff9d02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89fee623eeb0e1e808d5d714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-283e85980cab99394e63c678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-111b0a2835a309c10601b91a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d443e34da35e0c67f7cf9ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a14d2850dd43e079fe9cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4646ed262f868bd208eb6a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-822cbb11aab28b48b6016b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b22febeb043c218a2e1546",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24b23a8c81657e7e781024c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-348d93cc279a971b078d3810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52b6dec0c4696a11a3c567a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acc77c030c96fadb81cc4ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e13060f2a3238e254e3f4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7895989651c844a32b896aa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54cf18bd56f48578d23a0006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65c1d07edcbe73d640c3d66d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c7805e72dcf562ed0f384d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-510004ed0c6a21c0c2078ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-716b5626e4992c22b9b423c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b214824d56bee09f12edd1bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a2f984b91859ddad67bdafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d53eb93eaaca4b4d8f34df91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16b4a3361fcc2a71681672f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caa7f428c03d0b47c716371a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6631ec8f40c1d033e4fe3c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d68839f36f579d443862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a474c81f35e3a57cc450f0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e96fa22b6ab8798c2662104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ce2cba87c5ff006130c095f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68804330f526c7afae3fcf4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498ad707767bf5c378b9f4f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5ee6f54185391632d41e809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc40ce24092c291da26dd52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Management committee's definition of 'successfully completed' (art. 15)",
+        "Constructiv's annual report 2025, mentioned in the limitations",
+        "Amendments of the decree of 19 February 2013 after 6 May 2014"
+      ],
+      "notes": "Arts. 11, 12, § 2, and 13, § 3, all grant the same EUR 700 on hiring under a BIB contract, payable at the earliest at the end of the first quarter after hiring; art. 15 limits it to available means. Arts. 12 and 13 of agreement 181718 give the 18 months, the age limit and the 12-month limit. On age, the agreement says 'niet ouder dan 26 jaar', Constructiv's page 'minder dan 27 jaar' and the interim report 'jonger dan 27'; the record labels the last two as guidance. The under-26 limits in the royal decrees of 19 February and 26 November 2013 concern the funded project, and the record keeps them out of the conditions.",
+      "attestation": {
+        "propositionSha256": "133f80e142c0d301b2698d49b4854e201a7ae9031bb90128002f8550fcc81252",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Young people hired by a PC 124 firm under a growth-job contract after a recognised alternating training of at least one year; valid until 31 December 2026 through agreements 198497 and 195667. The payer is Constructiv, not the employer.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e79dfb09-4500-4353-9a5f-ac5a85a125a4",
+      "inputSha256": "be12e08d116da7dc492b7ab2268340ab2444a8503663ed082e1ca1191c54f176",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record mentions the annex of art. 49 only as the start of the payment period. It leaves out the requirements of the track itself: at least 80 hours over 12 months (art. 46), a mentor with a recognised pedagogical training of at least 8 hours, a certificate of experience or a pedagogical diploma (art. 47), and an annex signed by employer, worker and Constructiv within 30 days of the start (art. 49).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition with the requirements of arts. 46, 47 and 49, or refer to the record that holds them.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d87d4aada5ae01d33d9bd49d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d31e7c07ee34d06eeeadc61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a293d3b0c9d6abdd33584d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4916a697ae1524159d220e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5548ed66abf404f0b8428dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ad716e96479a11d93bdd36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bf6ce8ecb5e36c7e7c84d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb6f9b06cf3b552c9993be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b36aa9abe8b2f8d01317d50b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8e2ed747542323c4706280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3af220cdf5396c6fc0236d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8068c2dc14a2949aa9da50f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc40ce24092c291da26dd52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25ced9cd9132df652cf7c6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a94dd69d9d4f1ec3f394453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7635140a570fbebcfed27eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca304a997dca7daff3ae5a48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-381facbd2526f592906fc688",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c11c245fd0ffe5975492a2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e18c42587ddaa2f9ade6ebe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e3e2857f626a447929f0a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c54ba54530c301a1630269e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Constructiv's application form and budget for the mentor premium"],
+      "notes": "Art. 55 pays EUR 1,000 a year per master-mentor, at the earliest in the 13th month after the annex of art. 49, pro rata when the worker leaves early, and not together with the EUR 1,000 of art. 27 of the risk-groups agreement. That art. 27 indeed covers only contracts of 2023 and 2024. Art. 56, § 2, excludes employers in debt to Constructiv, and the record is right that its reach over art. 55 is not explicit. The interim report's remark that a firm doing both actions gets two premiums concerns 2022, under the earlier agreement.",
+      "attestation": {
+        "propositionSha256": "be12e08d116da7dc492b7ab2268340ab2444a8503663ed082e1ca1191c54f176",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers whose skilled worker, or in the cases of art. 47, § 2, the employer, acts as master-mentor. Fixed-term part, extended to 31 December 2026, so still open today.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e9dedc08-1130-4333-abc7-d584374248db",
+      "inputSha256": "0f27346830ba267e94bab932dcace2bbd01d6869417216986464880f9680fdc3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "Conversion into an equivalent benefit needed more than the January deadline. Art. 9 of the 2023 agreement requires the written agreement of the union delegation or, without one, notice to the chair of PC 124.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the written agreement of the union delegation or the notice to the chair (art. 9).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ede5a0255c31b9a7998f1d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b919cb7c294c935b78f4f332",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b5eac86861813ca585da0f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ea2a4498700484299dfdf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab4817b012e34dacb7443158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd02a9367621b1d1f7cb9244",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f5f1553fec815a47af6ab8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80309bb56400d815c1c068ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28311c79025ee52a5fd76aec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc753975eb51a3289d19163a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28af610c7b3ce185411d1c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b010d23c7acd569b3a72f127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60a9023b1c6a9e53ba90be9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cce5f283d164755dde683a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dbb14e86194f571c99da733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e15e6f136771be92bc1f1948",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28cdbb386474b982a4f02e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e269330f656a9aa3a3456a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad9befa4d3d5d6c21d82601c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01269a6685de20e2bb76ca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97d87831ac965dcc3634b940",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2904324fdd116c37300531ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aef368af39e64e11e8635bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98b78b49996861d63907eb1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08c6b750217c7bf3f02bbd94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e7594336ed309f25dd010b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed716953e3c81368f579bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0c0932186699d55cc274b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a88e9c550f8ef739d31f61a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ff802cbccae0be6559a8738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070263b7ddaf80b02f649dce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "National agreement no. 98, art. 6, § 3, for the assimilated days: not opened for this record",
+        "Limitation period for claiming a missed grant"
+      ],
+      "notes": "Art. 18 of agreement 199088 orders one more grant in May 2026 for 1 April 2025 to 31 March 2026. Amount and calculation come from the 2023 agreement: art. 3 (EUR 115), art. 4 (one-twelfth per full month, calendar-day ratio for part months, assimilated days), art. 5 (part-time), art. 6 (cheques of at most EUR 10) and art. 7 (electronic). All agree with the Gazette of 7 October 2024. The erratum reference to art. 17 and the April/May mismatch in art. 14 are also correctly noted. The conversion option is described a little too briefly.",
+      "attestation": {
+        "propositionSha256": "0f27346830ba267e94bab932dcace2bbd01d6869417216986464880f9680fdc3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers and their manual workers; a one-off duty of May 2026, now past, though the record says that a missed grant remains owed. It does not cover white-collar staff.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ea55c739-28c0-4845-8c6a-e9726c630be5",
+      "inputSha256": "79b9e872b15fda8c9d0040374856450cd78f1a0e41f55cef97042004c3a61566",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "On how the 2023 agreement could end, the record quotes the indefinite term and the six months' notice from art. 14, but not the words between them: it can at any time be adapted to provisions of other agreements concluded in the joint committee ('met dien verstande dat ze te allen tijde kan worden aangepast aan bepalingen van andere ... collectieve arbeidsovereenkomsten'). That clause is an argument that a later agreement could change it without notice. It does not settle the position of non-members, so the 'unknown' stays right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the adaptation clause of art. 14 and say that it does not settle whether the binding decree lost its effect.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e31", "e32"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52d8dcbaa9b4068ee33f9e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ea2a4498700484299dfdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab4817b012e34dacb7443158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-647fbb9024f784c915911cd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e80f050e6ad9a880abbbc8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35679c5a8d7c9f05b2ecb99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c98342b93d743b467cc51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ede5a0255c31b9a7998f1d27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b919cb7c294c935b78f4f332",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b5eac86861813ca585da0f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1947da78afec2c870728e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eec5075ba403689eb191ed54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd02a9367621b1d1f7cb9244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b091c15fbf32185936574f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ff802cbccae0be6559a8738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e64f2b303cd1218bcf6c32ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e4b22bcc9d54648c854b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c2d9a5af38a3a91bca6f70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bb5229775520e720cd4d5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba2670475c88fdb75e3ad84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cce5f283d164755dde683a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dbb14e86194f571c99da733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e15e6f136771be92bc1f1948",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60a9023b1c6a9e53ba90be9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01269a6685de20e2bb76ca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97d87831ac965dcc3634b940",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2904324fdd116c37300531ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070263b7ddaf80b02f649dce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Any decree making 199088/CO/124 generally binding or repealing the one of 12 September 2024: none archived",
+        "Case law on ending a generally binding agreement by a later agreement"
+      ],
+      "notes": "Arts. 3, 17, 18 and 19 of the 19 March 2026 agreement end 181687 on 31 March 2026. Then I tested the claim about whom this binds against arts. 19, 23, 24, 26, 31 and 33 of the Act of 5 December 1968: members of signatory organisations certainly, others not shown, because the decree of 12 September 2024 has not been repealed in the archive. That caution is justified. Fifteen days after the notice of 23 April 2026 is 8 May 2026. Art. 20 gives the EUR 1.00 for firms that keep a converted benefit. One clause of art. 14 that bears on the open question is missing.",
+      "attestation": {
+        "propositionSha256": "79b9e872b15fda8c9d0040374856450cd78f1a0e41f55cef97042004c3a61566",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers and manual workers from 1 April 2026, students and flexi-job workers excepted by art. 1. Certain for employers bound under art. 19 of the 1968 Act; for the rest the record states 'unknown', which matches the texts.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run by the remote factory executor at 03d77ed1972f9c7b7ed03b4d3e96bda38e0fedc3"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "run by the remote factory executor at 03d77ed1972f9c7b7ed03b4d3e96bda38e0fedc3"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "cao-deposit-notice-2026-04-23",
+      "sourceSha256": "40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990"
+    },
+    {
+      "sourceId": "collective-agreements-act-1968",
+      "sourceSha256": "9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30"
+    },
+    {
+      "sourceId": "constructiv-bib-growth-jobs-page",
+      "sourceSha256": "8dde461aed0434c91b1e028090b77a2bc94714151526ba7b09afad14b4b9ac14"
+    },
+    {
+      "sourceId": "diverse-provisions-act-2006-12-27-i",
+      "sourceSha256": "36ad5bace2d3e0a1edc4590b6aedeb4f7157e3124f3bff786592effc1b593cae"
+    },
+    {
+      "sourceId": "labour-act-2026-05-18",
+      "sourceSha256": "0ce6e433680781543e3b2572df924956d0786eef7401280037275ebeaeb90303"
+    },
+    {
+      "sourceId": "pc124-cao-2021-12-16-risk-groups",
+      "sourceSha256": "dc4750d835dd9b0c15408ac3ca5f9b902985244f5e40d4f6ee335e51935f1132"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-eco-cheques",
+      "sourceSha256": "c1a6802a9c7dcf4af7c0a467b23dbf2a2222daddab018d31ec18283a2b3edf94"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-risk-groups",
+      "sourceSha256": "a17b77a91c0bd31612cf8640d2690d9be109302687258b24b5419bb79c4e1913"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-training-employment",
+      "sourceSha256": "6efd83702ffddf84169be63ba7bcacec3cc5a72a23b91f737848cac46aefaed0"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12",
+      "sourceSha256": "16c114d016ba544fa39837ce770cc5626c79669fc34bb82c0084a9cc2c1ac483"
+    },
+    {
+      "sourceId": "pc124-cao-2025-09-25-risk-groups-extension",
+      "sourceSha256": "a55ad9b4e3df8a12b76efac377fcb75f6023618fb2d715092dc08f418092f2e8"
+    },
+    {
+      "sourceId": "pc124-cao-2026-03-19-meal-vouchers",
+      "sourceSha256": "3e1442dfc22e0a858d9633169863af4b34865d068dda684cbc09f0b01e225077"
+    },
+    {
+      "sourceId": "pc124-cao-2026-07-02-meal-vouchers",
+      "sourceSha256": "b4c0cad4ecb9c9edfbcddd88b619a674e767f6c3ae67dd7854d2bbbb33ce85a2"
+    },
+    {
+      "sourceId": "pc124-eco-cheques-binding-royal-decree-2024-09-12",
+      "sourceSha256": "ed69dc976843598ea64fe012286caf985562faa893cbd95cd188258f85b2a9c7"
+    },
+    {
+      "sourceId": "pc124-extension-cao-2025-07-03-binding-2026-01-11",
+      "sourceSha256": "101f0a452e1fd7354e086ef59932fc476b5b7d244ac4dea7ea35b348e9d04723"
+    },
+    {
+      "sourceId": "pc124-extension-cao-2025-12-11-binding-2026-03-30",
+      "sourceSha256": "af8c17d369ce9a0bbf9697e3fabc85f593794c4b134a2e954007b6f992d3f9eb"
+    },
+    {
+      "sourceId": "pc124-risk-groups-binding-royal-decree-2022-05-01",
+      "sourceSha256": "4f12360a4c97fa2dec926f1d90e88479d6f6ce4e5ce561edae60d97c0d9d52ed"
+    },
+    {
+      "sourceId": "pc124-risk-groups-cao-binding-2024-01-25",
+      "sourceSha256": "bc56b6d544ca594740df4d0d01405d765bf3b126f863121e4f91c3c3f419673e"
+    },
+    {
+      "sourceId": "pc124-risk-groups-extension-cao-2025-09-25-binding-2026-01-23",
+      "sourceSha256": "ebf7345c94a1c24eccf47438882fd398d8ad31dc496c7515c939e85098956c6b"
+    },
+    {
+      "sourceId": "pc124-risk-groups-project-2022-2023-interim-report",
+      "sourceSha256": "fad2693d28eefd92e56707e29737470cafa9a088a9489d522889cb14841f3805"
+    },
+    {
+      "sourceId": "pc124-training-extension-cao-2026-02-05-binding-2026-08-27",
+      "sourceSha256": "3e53597a502caa627de9ba6a4e763945bdd237f76057f24909e2020b3bf1edbd"
+    },
+    {
+      "sourceId": "research-risk-groups-royal-decree-2013-02-19-art-189-4",
+      "sourceSha256": "095c0b5a1ab1a765cbe6ad832e47cf0bd34329c04895ec876eb49fede47d2626"
+    },
+    {
+      "sourceId": "risk-groups-royal-decree-2013-11-26-art-191-3",
+      "sourceSha256": "2004a9fc63e65e5e5c9e7ad0de33fc4af30513102e291fabd65a03c26f0ef658"
+    }
+  ]
+}
