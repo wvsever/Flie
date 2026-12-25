@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f765182f-6f7b-4930-b588-161199192f4a",
   "kind": "obligation",
   "title": "Electrical installations at gas installations and stores (VLAREM II art. 5.16.1.5 §§ 1-3 and 5.17.3.1.5 § 2): electrical installations, appliances and lighting meet the Code of Well-being at Work and the AREI, in particular the articles on spaces where an explosive atmosphere can form; the installation meets the royal decree of 26 March 2003 on workers exposed to explosive atmospheres; with GHS02 gases, tanks, metal supports, flanged pipe sections and all metal parts are kept at the same electrical potential by effective conductors or an equivalent system accepted by an environmental expert; the operator keeps each electrical inspection certificate and any zoning plan until the certificate of the second following inspection is available",
@@ -131,16 +131,18 @@
     "Source: VLAREM II (Flemish government decree of 1 June 1995), Codex Vlaanderen open data converted to plain text. Force (phase-2 follow-up of 2026-12-09): the Codex Vlaanderen consolidation on 9 December 2026 shows the cited versions of art. 5.16.1.5 and 5.17.3.1.5 (from 1 June 2015) as current, with no later or future version; the Official Gazette amending decrees were not read.",
     "Art. 5.17.3.1.5 §§ 1, 3 and 4 (same wording as art. 5.16.1.5) were read but only § 2 is an assigned passage of this batch; § 4 is cited from art. 5.16.1.5 (context passage p-a732b6a0e8dee6ec7d6c2189). The AREI and the royal decree of 26 March 2003 themselves were not read here.",
     "For Flie: the electrical inspection certificate and zoning plan could be stored as dated documents of the depot with a reminder before the next inspection; Flie must not judge AREI conformity.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-25: split into lk-f51d4aae-173d-469a-9f58-68b2b561dcc1, lk-a20e0bcc-f28f-4382-961a-133198557bbd, lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246, lk-968f587f-38f2-4304-9bf1-ee3089524766 (§ 1, § 2, § 3 and § 4, each citing both articles directly) after the initial reviews of package lp-5fed78d81b16cb4a460c9bd2. The original text is kept for history."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7",
-    "propositionSha256": "c0b8884c3caa118b423ed00d0eeb8554ff3a4b8c6e81b89fef7d4653a1781305",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read VLAREM II art. 5.16.1.5 §§ 1-4 and art. 5.17.3.1.5 (version from 1 June 2015); conformity with the Code of Well-being at Work, the AREI and the royal decree of 26 March 2003, the equipotential bonding with GHS02 gases, the expert's power to allow other systems and the keeping of inspection certificates and zoning plans are quoted as stated. It applies to a company operating a gas installation or gas store at its depot in Flanders and fits the electrical-inspection entry."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four duties of arts. 5.16.1.5 and 5.17.3.1.5 (conformity with the Code of Well-being at Work and the AREI, conformity with the royal decree of 26 March 2003, equipotential bonding with GHS02 gases, keeping certificates and zoning plan); blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (SPLIT) asked for separate records. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-f51d4aae-173d-469a-9f58-68b2b561dcc1",
+      "lk-a20e0bcc-f28f-4382-961a-133198557bbd",
+      "lk-fe61ccf5-cf4c-4b77-9dc5-101ec04dc246",
+      "lk-968f587f-38f2-4304-9bf1-ee3089524766"
+    ]
   }
 }

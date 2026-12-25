@@ -12,6 +12,7 @@ import type { Row as StoredRow } from './d1-records';
 import { D1InspectionVisitStore } from './d1-inspection-visit-store';
 import { toTender, type TenderRow } from './d1-tender-store';
 import { PUBLIC_LETTERS_DUE } from './public-letters-due';
+import { PUMPING_RETURNS_DUE } from './pumping-returns-due';
 
 interface Row {
   id: string;
@@ -52,6 +53,7 @@ const PAPERS_DUE = `SELECT
    WHERE valid_until < ?1
      OR (provisional = 1 AND date(valid_until, '-3 months', '-30 days') <= ?1)
   ) AS recognitions,
+  ${PUMPING_RETURNS_DUE} AS pumping,
   ${PUBLIC_LETTERS_DUE} AS publicLetters`;
 
 /** As many tenders as the Overview reads, latest last day first. */
