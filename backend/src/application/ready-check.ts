@@ -32,6 +32,9 @@
  * site without a region, whose equipment has no day the network operator was told.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
+import { apprenticeDayNotes, type ApprenticeDayNote } from '../domain/apprentice-day';
+import type { Apprentice } from '../domain/apprentices';
+import type { OfficeRecordStore } from './office-records';
 import {
   isActiveOn,
   isLocalDate,
@@ -92,6 +95,7 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly facilities: Pick<SiteFacilitiesStore, 'firstAid'>;
   readonly devices: Pick<InstalledDeviceStore, 'untoldOn'>;
   readonly asbestos: Pick<AsbestosCheckStore, 'removalsOn'>;
+  readonly apprentices: Pick<OfficeRecordStore<Apprentice>, 'list'>;
 }
 
 /**
@@ -279,6 +283,11 @@ export interface ReadyCheckAnswer {
   readonly flexiJobs?: true;
   /** Administrators only, while the company keeps apprentices: read `/apprentices` too (BC75). */
   readonly apprentices?: true;
+  /**
+   * Supervisors only, while the company chose it: the day's notes about apprentices at their own
+   * sites (BC75, ADR 0144 amendment). Never the record behind a note.
+   */
+  readonly apprenticeNotes?: readonly ApprenticeDayNote[];
   /**
    * Marked orders near a transport pipeline from that day on, up to PIPELINE_LOOKAHEAD_DAYS ahead
    * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
@@ -684,6 +693,9 @@ export async function readyCheckInputs(
       : {}),
     ...(admin && choices.flexiJobs ? { flexiJobs: true as const } : {}),
     ...(admin && choices.apprentices ? { apprentices: true as const } : {}),
+    ...(!admin && choices.apprentices && choices.apprenticeSiteNotes
+      ? { apprenticeNotes: apprenticeDayNotes(await deps.apprentices.list(), shifts, date) }
+      : {}),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
     fireWorks: fireWorks.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({

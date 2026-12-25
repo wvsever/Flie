@@ -3156,6 +3156,7 @@ async function companyChoices(): Promise<{
     leaveBalance: true,
     trainingRecords: true,
     apprentices: true,
+    apprenticeSiteNotes: true,
     version: 0,
   });
 }

@@ -12809,4 +12809,15 @@ export const pagesEn = {
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',
   'followUps.mailSubject': 'Our quotation: {title}',
+  'apprentices.siteNote':
+    'This is a help from the published plan, for your sites only. Agree with the office on what to change.',
+  'choices.apprenticeSiteNotes.title': 'Notes about apprentices for supervisors',
+  'choices.apprenticeSiteNotes.question':
+    'May supervisors see the notes about apprentices and young workers at their own sites?',
+  'choices.apprenticeSiteNotes.on': 'Yes, for today and tomorrow',
+  'choices.apprenticeSiteNotes.what':
+    'Nothing new. A supervisor sees only the note in the check Ready to start, such as a school day, no mentor on site, or hours that are too long for a minor. A note can show that somebody is a minor. The birthday, the school days, the mentor and the agreement stay with the office. This works only while you record apprentices.',
+  'choices.apprenticeSiteNotes.law':
+    'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Tell the people concerned who sees these notes. Flie only warns and blocks nothing. An AI reading; no lawyer checked it.',
+  'choices.apprenticeSiteNotes.link': 'Open the apprentices and young workers',
 } as const;

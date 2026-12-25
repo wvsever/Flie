@@ -13162,4 +13162,15 @@ export const pagesFr: PageMessages = {
     'Aucune loi ne le demande. Le premier rappel à un consommateur peut partir par e-mail : les quatorze jours commencent alors le lendemain de l’envoi (art. XIX.2 CDE). Lu par une IA ; aucun juriste ne l’a vérifié.',
   'choices.letterMails.link': 'Ouvrir les devis sans réponse',
   'followUps.mailSubject': 'Notre devis : {title}',
+  'apprentices.siteNote':
+    'Ceci est une aide basée sur le planning publié, pour vos chantiers uniquement. Convenez avec le bureau de ce qu’il faut changer.',
+  'choices.apprenticeSiteNotes.title': 'Remarques sur les apprentis pour les chefs de chantier',
+  'choices.apprenticeSiteNotes.question':
+    'Les chefs de chantier peuvent-ils voir les remarques sur les apprentis et les jeunes travailleurs de leurs propres chantiers ?',
+  'choices.apprenticeSiteNotes.on': 'Oui, pour aujourd’hui et demain',
+  'choices.apprenticeSiteNotes.what':
+    'Rien de nouveau. Dans le contrôle Prêt à commencer, un chef de chantier voit uniquement la remarque, par exemple un jour d’école, pas de tuteur sur le chantier ou des heures trop longues pour un mineur. Une remarque peut révéler qu’une personne est mineure. L’anniversaire, les jours d’école, le tuteur et le contrat restent au bureau. Cela ne fonctionne que si vous notez les apprentis.',
+  'choices.apprenticeSiteNotes.law':
+    'La loi sur le travail protège les travailleurs de moins de 18 ans par des journées plus courtes et plus de repos (art. 31 à 34ter). Dites aux personnes concernées qui voit ces remarques. Flie avertit seulement et ne bloque rien. Lecture par IA ; aucun juriste ne l’a vérifiée.',
+  'choices.apprenticeSiteNotes.link': 'Ouvrir les apprentis et jeunes travailleurs',
 };

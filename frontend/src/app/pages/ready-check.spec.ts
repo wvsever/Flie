@@ -257,6 +257,29 @@ describe('ReadyCheckSection', () => {
     http.verify();
   });
 
+  it('shows a supervisor the notes about apprentices the server gives (ADR 0144)', async () => {
+    const { fixture, http, root, open } = await render();
+    await open();
+    http.expectOne(`/api/v1/ready-check?date=${TOMORROW}`).flush({
+      ...readyAnswer({
+        date: TOMORROW,
+        plan: 'published',
+        shifts: [shift('w1', 'Noa (synthetic)', 's1', 'Harbour Lane', TOMORROW)],
+        workers: [worker('w1', 'Noa (synthetic)', 'domestic')],
+        worksites: [worksite('s1', 'Harbour Lane')],
+      }),
+      apprenticeNotes: [{ workerId: 'w1', kind: 'mentor-absent' }],
+    });
+    http
+      .expectOne(`/api/v1/compliance?date=${TOMORROW}`)
+      .flush(compliance([site('s1', 'Harbour Lane', 'd1')]));
+    await settle(fixture);
+    expect(root.querySelector('[data-apprentice-notes]')?.textContent).toContain(
+      'Noa (synthetic): the mentor is not planned on the same site on',
+    );
+    http.verify();
+  });
+
   it('tells the company to declare when it is the posted worker’s employer, and asks for an A1 apart', async () => {
     const { fixture, http, root, open } = await render();
     await open();
