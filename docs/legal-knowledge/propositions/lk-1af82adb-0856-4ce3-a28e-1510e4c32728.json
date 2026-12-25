@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-1af82adb-0856-4ce3-a28e-1510e4c32728",
+  "kind": "financial",
+  "title": "Walloon decree of 30 April 2009 on road and watercourse works, art. 48: an administrative fine unpaid after one month may be taken by the manager from the guarantee of art. 29, with only a notice to the offender",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "walloon-road-works-decree-2009",
+      "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b",
+      "passageId": "p-22df2cc6f787a7f6672aa139",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas de non-paiement de l'amende administrative dans un délai d'un mois à dater de la décision du gestionnaire ou à dater de la décision du tribunal de première instance passée en force de chose jugée, le gestionnaire peut prélever, de plein droit, son montant sur la garantie visée à l'article 29, sans autre formalité que d'en avertir le contrevenant"
+    },
+    {
+      "id": "e2",
+      "sourceId": "walloon-road-works-decree-2009",
+      "sourceSha256": "95ff8cdfcbf863a5e355169fa4a37418ebaff69f666347419ff473bc2c2b899b",
+      "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les articles 12 à 25, 29 à 42, 45 à 49, 2° et 50 à 51 entrent en vigueurle 1er avril 2018"
+    }
+  ],
+  "actor": {
+    "text": "The offender; the manager collects.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Pay within one month, failing which the fine may be taken from the guarantee.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "One month from the manager's decision or from the final court decision.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The article entered into force on 1 April 2018.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "One month.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Art. 47, § 4, counts the month for payment from receipt of the decision, art. 48 from the decision itself; the difference is not resolved here.",
+    "Read in the archived French text of Wallex, a consolidation whose current version Wallex shows in force from 1 January 2021. It is not the Official Gazette, contains typing slips and marks removed words with \"(...)\"; later amendments and the original wording were not checked.",
+    "Works exempt from programming, coordination or authorisation are listed in the technical regulation of 20 March 2015, which has its own records; whether a given site is exempt was not assessed. Flie does not use the Walloon exchange platform; this is a reminder, not a filing.",
+    "Art. 52 (as amended by the decrees of 21 December 2016 and 30 November 2017) sets the entry into force at 1 April 2018; inline Wallex notes at some articles still say 1 December 2017. The later text of art. 52 is followed.",
+    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and not an executable rule."
+  ],
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2018-04-01",
+      "evidenceIds": ["e2"],
+      "note": "Entry into force of the article under art. 52 of the decree; later amendments of its wording are not dated here."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; amendments after the archived version were not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-49dc55a3-2f58-4ef8-8eae-37d1c6a65337",
+      "evidenceIds": ["e1"],
+      "note": "The fine is the one of art. 47."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-e5b75822-e7e5-4040-942f-1c93e5c5bc73",
+      "evidenceIds": ["e1"],
+      "note": "That record holds the guarantee."
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-24",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "de5cde18c9349bbeb24c9ac5490914f98bc7be92d05ce81f62e128debf1fb8ee",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Title and claims compared with the full article and the surrounding provisions.",
+    "digestVersion": "2",
+    "sessionId": "run-opus-walloon-road-20261224-a",
+    "reviewedAt": "2026-12-24T17:33:53Z",
+    "result": "docs/legal-knowledge/review/results/lp-43584a6087511c9a656ebba9-INITIAL_REVIEW-run-opus-walloon-road-20261224-a.json"
+  }
+}

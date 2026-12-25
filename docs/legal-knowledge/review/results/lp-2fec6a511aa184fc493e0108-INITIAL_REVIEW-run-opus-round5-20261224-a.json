@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2fec6a511aa184fc493e0108",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round5-20261224-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "749f2ba77c92301215c16efa25caa7871092a93f",
+  "startedAt": "2026-12-24T19:10:58Z",
+  "completedAt": "2026-12-24T19:14:49Z",
+  "assigned": [
+    "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+    "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+    "lk-1cc7208b-0c66-46c5-bc27-59950387edfb",
+    "lk-2f057a14-ad03-4f80-b323-e5e89264c686",
+    "lk-3459d0d1-d124-4857-805d-04dd4a606238",
+    "lk-45146358-23e0-40cc-ad6a-a7ae8603c83e",
+    "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+    "lk-7acab53e-2b8d-4824-9529-89c8ae6429cc",
+    "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+    "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
+    "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+    "lk-cfa6e094-5bfe-4dd4-a89d-3f39c243dee8",
+    "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+    "lk-d2a99271-c504-44ba-baf7-724a0c5115a6",
+    "lk-d5dbf86c-0ac1-4e4e-a5a2-e3eba5189fa6",
+    "lk-d74b5936-bea3-4b9c-a074-37391c18fbd0",
+    "lk-e2677e02-7bf0-48e3-92d2-237e10295b5e",
+    "lk-f2b5e5d4-b0a1-4378-ba16-d18a0c2dd4cd",
+    "lk-fabccf74-5ee0-4e2e-9851-61c11a3a5342",
+    "lk-ffee1d46-d531-4b4d-be68-60103ecb03df"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09ea4aa7-ed48-443a-baf9-a782fb419b48",
+      "inputSha256": "3242246128584c9e86d1bee0361ff3a256b440e00394b93e3c612becb36ae83b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The title and claims state the tank duty without the scope exclusion of art. 4, first and second paragraphs: the regulation does not apply where the rainwater infiltrates on own land in an unpaved zone of at least a quarter of the draining surface without a drainage system other than gutters and downpipes. The exception that the authority may grant on a reasoned request (art. 12) is missing too. Neither the limitations nor a relationship points to them, so the record read alone makes a tank compulsory where the regulation does not apply.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception for the art. 4 exclusion and one for the art. 12 exception on reasoned request, both quoted from the regulation, and add DEPENDS_ON lk-278071f6-16fb-4e55-9016-5439013ddf0f (scope, art. 4).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the difference between exceeded and started blocks should be recorded in the open-question register. It is recorded there: docs/open-questions-details.md, row 51.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Refer to the existing register entry instead.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-984a8ea5d8c4c9b46133884a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-369c0c446e7550f408167c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de0c7644818d7838b39f2f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab73f9f7ede5f66384a3de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a6d41f43628ca1f7ebce54c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15410bb370483c5cba08d1ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Technical background document to the Rainwater Regulation 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3242246128584c9e86d1bee0361ff3a256b440e00394b93e3c612becb36ae83b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors building, converting or extending apartment buildings in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 7 § 2 itself is rendered correctly and the \"exceeded\" versus \"started\" block conflict is disclosed with the article as default. The scope exclusion is missing."
+    },
+    {
+      "propositionId": "lk-18dc1643-adc0-430d-93fb-4587b50b8433",
+      "inputSha256": "95b744be4f19e774a6c5a0de67b75258913c42d0b08fd155ee29095ff727289a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title gives \"in force from 2 October 2023\" for the whole rule, including the rule on public domain. Art. 22, second paragraph, applies the obligations on public domain only to environmental permit applications filed from 7 January 2025, except public domain that is part of an application for subdividing land. Art. 21 also leaves out applications, notifications and exempt acts from before 2 October 2023. The record mentions neither.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the title and to timing that on public domain the obligations apply to permit applications filed from 7 January 2025 (except public domain in a subdivision application), quote art. 22, and link lk-af24bb53-dc42-4d59-bed9-dac3b857de36 and the scope record lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77c0ef9e8592b31b2bf060e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a7a414670d1896b5cdad735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c8bfc5127ad0734c6b1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b88b1fea646c38550a49a2e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80f7293c32cac4ca86e5134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b966857a560e7c6807187f90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II rules on combined discharge on public domain (not re-read here)"
+      ],
+      "attestation": {
+        "propositionSha256": "95b744be4f19e774a6c5a0de67b75258913c42d0b08fd155ee29095ff727289a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors laying drainage for buildings and on public domain in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 6 is rendered correctly, including the special meaning of existing buildings. The date for public domain is wrong."
+    },
+    {
+      "propositionId": "lk-1cc7208b-0c66-46c5-bc27-59950387edfb",
+      "inputSha256": "0a763d6ab7b9e30c0c982794799c3817193f348f06b834b11fc66f1c2e811c8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d1698d4893cc97fd2612452",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd3b0dc342eb58dc77ccffc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc63f370024689ea734e31c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45a7b0b7bebea39aa2e4355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Addendum RH and VLAREM II section 5.53 (not read)"],
+      "attestation": {
+        "propositionSha256": "0a763d6ab7b9e30c0c982794799c3817193f348f06b834b11fc66f1c2e811c8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's construction dewatering does not count toward this threshold; the study is needed for large extractions or permanent dewatering in a project file.",
+        "blind": true
+      },
+      "notes": "R53A question 15 and R53B question 18 read in full; thresholds, documents and the uncounted dewatering match, and the question list confirms that question 18 is for rubric 53.5."
+    },
+    {
+      "propositionId": "lk-2f057a14-ad03-4f80-b323-e5e89264c686",
+      "inputSha256": "38477f2c8a11f307405b2c948485b9361cb03058fa9b007a29a8ed7940812d52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 2C and the test values of art. 4.2.9.1, § 3, 4°, of VLAREM II (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "38477f2c8a11f307405b2c948485b9361cb03058fa9b007a29a8ed7940812d52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor or dewatering firm that discharges pumped site water ticks one of these options in the file.",
+        "blind": true
+      },
+      "notes": "The four alternatives match the form and were compared with rubric 3.8 in the archived annex 1 (version from 3 November 2026); the omitted words on the duration of the works are disclosed."
+    },
+    {
+      "propositionId": "lk-3459d0d1-d124-4857-805d-04dd4a606238",
+      "inputSha256": "a9ad8e4b19d954164f4921856d49bbba38ca598d6542e1abd40f1dc01c41e136",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title gives the 0.5 m definition for the whole addendum. It is the definition of question 1 for test and temporary dewatering; for permanent dewatering (question 3) the form defines the maximum lowering as the intended lowering. Only the actor field shows the limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write \"for test and temporary dewatering (question 1)\" in the title before the 0.5 m definition.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation cites art. 1.1.2 of VLAREM II in a version shown as ending on 10 December 2026. The archive now holds the version from 12 December 2026 with the same definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Refer to the version of art. 1.1.2 from 12 December 2026, as lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088 now does.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a19a08ff843ac755c309566",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II subsection 5.53.6.1 on the duties during the works (only art. 5.53.6.1.3 to 1.6 read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a9ad8e4b19d954164f4921856d49bbba38ca598d6542e1abd40f1dc01c41e136",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors who notify or apply for a temporary site dewatering fill in the form with these definitions.",
+        "blind": true
+      },
+      "notes": "Definitions match question 1 and the text after question 5."
+    },
+    {
+      "propositionId": "lk-45146358-23e0-40cc-ad6a-a7ae8603c83e",
+      "inputSha256": "bc4de59dfd23ed7fe8179a2e5a6b7141f742f49da632450488f574310c393d37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f66fb89900e310db76464ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c699d55b97d636f784c199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85c7c8de13fcf7dbe9bfb1d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10df3a5c3d9334df2a754865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e2e3be5445b3e86ee7e848",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4c217994722083135499f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2b826da31c506156d875fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Technical background document to the Rainwater Regulation 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "bc4de59dfd23ed7fe8179a2e5a6b7141f742f49da632450488f574310c393d37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Paving contractors in Flanders use this to judge whether gravel or permeable paving can be left out of the draining surface.",
+        "blind": true
+      },
+      "notes": "Clearly labelled as the non-binding report; the 2% and 0.5% figures, the foundation remark and the gravel remark match. The binding rule is referred to art. 8 § 2."
+    },
+    {
+      "propositionId": "lk-64bda19d-db4b-4e80-b55f-9c710b10de4e",
+      "inputSha256": "1241bce027fc4e78e680d5bbeccead4d6d8e0c1bcd9c25a4e5ba2a2187930cf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "\"Extensions fall under it regardless\" repeats the report without the exclusion of art. 4, first paragraph (rainwater that infiltrates on own land without a drainage system). \"Only if\" also leaves out art. 4, 3° (laying drainage where rainwater used to infiltrate).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add \"subject to the scope of art. 4\" to the action and link lk-278071f6-16fb-4e55-9016-5439013ddf0f.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f66fb89900e310db76464ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c699d55b97d636f784c199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85c7c8de13fcf7dbe9bfb1d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e2e3be5445b3e86ee7e848",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c217994722083135499f52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2b826da31c506156d875fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17d2b85b00990a34e6b78f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8a47cc8e4e4852933e7840c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da557c0e46e3344e6ad37b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23e3f63568f9f8939ad78680",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Technical background document to the Rainwater Regulation 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1241bce027fc4e78e680d5bbeccead4d6d8e0c1bcd9c25a4e5ba2a2187930cf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation contractors need this definition to know whether a conversion brings the rainwater duties with it.",
+        "blind": true
+      },
+      "notes": "Definition and report examples match."
+    },
+    {
+      "propositionId": "lk-7acab53e-2b8d-4824-9529-89c8ae6429cc",
+      "inputSha256": "2254e9379c828287ffa9c088df2d6eb22ce2003cc6c262d9ce917ffe5a5017a6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The form says \"op een afstand van minder dan 20 meter\". The title and claims say \"within 20 m\" and \"20 m distance\", which does not show that exactly 20 m is outside.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write \"less than 20 m\" in the title, condition and quantity.",
+          "rootCause": "TRANSLATION",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a19a08ff843ac755c309566",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866069a63e559d5b7a456a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f502453b0b7e5f00cb55615d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Code or guidance on settlement calculation (not archived)"],
+      "attestation": {
+        "propositionSha256": "2254e9379c828287ffa9c088df2d6eb22ce2003cc6c262d9ce917ffe5a5017a6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the file for a temporary site dewatering, which a contractor or its dewatering firm prepares.",
+        "blind": true
+      },
+      "notes": "Question 6 and the question list read in full; content and the exclusion of test dewatering match."
+    },
+    {
+      "propositionId": "lk-8141dc2e-5450-4b7b-8cd9-d7a557e5002e",
+      "inputSha256": "baa08828d3283d293dda784b9f9b073b4ec1b57f93fe5d09c30efb416a219520",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The form lists question 15 only for \"een lozing van bemalingswater (indelingsrubriek 3.8)\", and question 11 sends an unclassified discharge to question 12 instead. Title, actor and conditions present the concentrations and the Wezertool calculation as due for every discharge of dewatering water above the flows. A discharge above 2,500 m³ per day without hazardous substances above the test values is not classified in rubric 3.8 and does not answer question 15.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the condition \"only where the discharge is classified in rubric 3.8 (question 11 answered yes)\" to title, actor and conditions, quoting the question list in p-ad48a4af4c997e9ac0b3dca8, and link lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d1698d4893cc97fd2612452",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 2C and the test values of art. 4.2.9.1, § 3, 4°, of VLAREM II (not read)",
+        "Water Code art. 1.7.2.5.4, § 4 (not read)",
+        "VMM Wezertool manual (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "baa08828d3283d293dda784b9f9b073b4ec1b57f93fe5d09c30efb416a219520",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors whose dewatering discharge is classified in rubric 3.8 and who must add the impact calculation.",
+        "blind": true
+      },
+      "notes": "Flow thresholds, the six-month step and the deterioration test match question 15."
+    },
+    {
+      "propositionId": "lk-9357d3ca-2b90-4708-91bf-53b088598a04",
+      "inputSha256": "6b763c0917f54ae43905402fcf51b131ad317c57f2915f8ed45093c72790d2c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The last limitation is an older version of the third one. It says arts. 8 and 9 are in another batch and that the figures match except for one difference, while the third limitation cites the records on those articles and names two differences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Delete the last limitation.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76849167ca202f83d6c86e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f4c4da3c6656edeb33363b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740e8953309035019e1cdb5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff03da5f38063fdd9f952554",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Form questions 1 to 18 on the draining surface (only 19 to 21 read)"],
+      "attestation": {
+        "propositionSha256": "6b763c0917f54ae43905402fcf51b131ad317c57f2915f8ed45093c72790d2c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors and designers who fill in the rainwater addendum for a Flemish building project.",
+        "blind": true
+      },
+      "notes": "Questions 22 to 28 match and the differences with arts. 8, 9 and 12 of the regulation are stated correctly."
+    },
+    {
+      "propositionId": "lk-97593bd2-9af9-49e3-bf11-6beece4b87f2",
+      "inputSha256": "9e33d1d683a8036ab3c437cd66bd65c59a13c6c24167beefaa62e026d7cc7e02",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The title says the dewatering file states the minimum flow to be returned underground and its quality, and the actor is any applicant or notifier for a dewatering. Question 7 asks for question 9 only when water is returned underground and for question 10 only when it is put to use, and the question list leaves both out for a test dewatering (rubric 53.1.1°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit actor and title to temporary and permanent dewatering (rubrics 53.2 and 53.5) and add the conditions \"question 9 only where water is returned underground\" and \"question 10 only where it is put to use\", quoting p-1e1387f6ab0fb476f20e5e6d and p-ad48a4af4c997e9ac0b3dca8.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The first condition lists the quality of the aquifer and of the water, the surroundings and the expected effects, but quote e2 starts after that sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 with the sentence \"De studie bevat minstens de volgende gegevens: ...\".",
+          "rootCause": "EXTRACTION",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e1387f6ab0fb476f20e5e6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREM II art. 5.53.6.1/1.3 (not re-read)"],
+      "attestation": {
+        "propositionSha256": "9e33d1d683a8036ab3c437cd66bd65c59a13c6c24167beefaa62e026d7cc7e02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors whose dewatering water is returned underground or put to use.",
+        "blind": true
+      },
+      "notes": "The adjustment options, the study and the Q2 request match questions 9 and 10."
+    },
+    {
+      "propositionId": "lk-cfa6e094-5bfe-4dd4-a89d-3f39c243dee8",
+      "inputSha256": "91aed4beadf8d5672226e1bfebc34e18b6693162a327c67a470028a82c122455",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6432ef009f6f7db2fb976c9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3fe57da0147dcb09d52659d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-983eb3a03edf19a897a14af6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57e01124d1daf884e9b36514",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7f85be27beaafdecef4ff23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fc6d698147274b9ffa259d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e901ca6de65d3720504d90cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be0c2ed5a4484493760d1af9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "91aed4beadf8d5672226e1bfebc34e18b6693162a327c67a470028a82c122455",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors building ramps at publicly accessible buildings in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 19 §§ 7 and 9 match. Wheel guard and handrail stay together as the side protection of one ramp in one article version. The report says art. 19 only targets ramps steeper than 4%; §§ 7 and 9 do not say so."
+    },
+    {
+      "propositionId": "lk-d1e6c969-e8e8-4461-8b9c-0a19970c4f5c",
+      "inputSha256": "610f70a720c611b4f3f7474b6c59465f2728aa6f97947d2621b5fd84fe4a9ddd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two duties with different actors and triggers: the operator's ban on discharging into the public sewer (a rule of VLAREM II art. 5.53.6.1.3 § 5 that the form restates and lk-a1f28b26 already holds) and the applicant's duty to list discharge points and add a Q2 request.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split: keep one record on the file contents of questions 13 and 14 and the Q2 request (applicant or notifier), and leave the ban to lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd, or keep it as a separate record that points to that one as the legal rule.",
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "\"Each discharge point is listed\" has no condition. The form asks question 14 only for a discharge classified in rubric 3.8; an unclassified discharge answers question 12 and, for the public sewer, question 13.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add \"only where the discharge is classified in rubric 3.8\" to the title and the condition, quoting the question list in p-ad48a4af4c997e9ac0b3dca8.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The form leaves out the first sentence of art. 5.53.6.1.3 § 5: discharge into the public sewer is allowed only if no other way is possible under the best available techniques. Read alone, the record suggests that the sewer is free beyond 200 m.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the limitations that VLAREM II sets this stricter rule and that it prevails.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf41269b50a6c999837ff4ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ceb41955f3238539e2dced1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f971b702be55614b33177a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d1698d4893cc97fd2612452",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Q2 addendum (not read)"],
+      "attestation": {
+        "propositionSha256": "610f70a720c611b4f3f7474b6c59465f2728aa6f97947d2621b5fd84fe4a9ddd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors that discharge pumped site water and to those who file the dewatering addendum.",
+        "blind": true
+      },
+      "notes": "Compared with VLAREM II art. 5.53.6.1.3 § 5 in the archived Codex text."
+    },
+    {
+      "propositionId": "lk-d2a99271-c504-44ba-baf7-724a0c5115a6",
+      "inputSha256": "be62def7a82b931f421d1e7c424b8f9a78ffc67c049c00f0d08aa77cde5c9442",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The tank duty is stated without the scope exclusion of art. 4, first and second paragraphs (rainwater that infiltrates on own land in an unpaved zone of at least a quarter of the draining surface, without a drainage system other than gutters and downpipes), and without the exception that the authority may grant under art. 12. Nothing in the limitations or relationships points to them. The gap matters here because sheds and carports fall under § 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both exceptions with quotes from arts. 4 and 12, and add DEPENDS_ON lk-278071f6-16fb-4e55-9016-5439013ddf0f (scope, art. 4).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The article sends the water to infiltration or buffering when there are no use possibilities \"en ook in de toekomst redelijkerwijze niet beschikbaar zullen zijn\". The exception and the title leave out the part on the future.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add \"and none can reasonably be expected in the future\".",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b09ec17a05dacada80469ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-369c0c446e7550f408167c35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df3d7900a5b86d2279d7853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed50eab1dbd29b558e4d7ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab73f9f7ede5f66384a3de0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29e80eb3963dfdedeb182dc0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Technical background document to the Rainwater Regulation 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "be62def7a82b931f421d1e7c424b8f9a78ffc67c049c00f0d08aa77cde5c9442",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors building or converting warehouses, workshops and other buildings without dwellings in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 7 § 3 figures and the 10,000 litre step match."
+    },
+    {
+      "propositionId": "lk-d5dbf86c-0ac1-4e4e-a5a2-e3eba5189fa6",
+      "inputSha256": "8cdbb738b2d08d69093e901c373b90f0c12a9bec237eefb6fc28d4a40dbcb0b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43046c98a50e0bbc25850a4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaf3dd69575808fc19c0dff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eeef70caba07efda00c8bdc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8cdbb738b2d08d69093e901c373b90f0c12a9bec237eefb6fc28d4a40dbcb0b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Shell and finished corridor widths matter to structural and finishing contractors on publicly accessible buildings in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 15 read in full; all three pairs of widths, the narrowing lengths and the turning spaces match, and the 1 March 2010 version is unchanged in the consolidation."
+    },
+    {
+      "propositionId": "lk-d74b5936-bea3-4b9c-a074-37391c18fbd0",
+      "inputSha256": "1e8a970d4a3a46bfe946a0383509e57eb2ed28d62236c7c5826eb204552cbe08",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two articles with separate triggers and results are in one record: art. 29/1 (works on changing rooms or cubicles, 4% and at least one, with its own limit for small works) and art. 29/2 (works on toilets or showers, one per sanitary block). Each can be amended alone, and the 4% limit has no counterpart in art. 29/2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Split into one record on art. 29/1 and one on art. 29/2, each with its own exception for mixed zones.",
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f06e1162a7e6fdb8df7d8e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ced3cdbb51348764a7e4a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb054a572a94415f41e95eab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-993e580853760d429472f999",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e8a970d4a3a46bfe946a0383509e57eb2ed28d62236c7c5826eb204552cbe08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors working on changing rooms, toilets or showers open to the public in Flanders.",
+        "blind": true
+      },
+      "notes": "The figures and cross-references match arts. 29/1 and 29/2; the odd reference to \"paragraaf 1\" is disclosed."
+    },
+    {
+      "propositionId": "lk-e2677e02-7bf0-48e3-92d2-237e10295b5e",
+      "inputSha256": "5b4a990622470f8c82c5280fdcc13c975016ef3559475c22ce47c31e0eb40071",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52b89a573b309ed7743d6623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fc6d698147274b9ffa259d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e901ca6de65d3720504d90cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5b4a990622470f8c82c5280fdcc13c975016ef3559475c22ce47c31e0eb40071",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors on publicly accessible buildings in Flanders, including industrial and craft buildings with a public part.",
+        "blind": true
+      },
+      "notes": "Art. 18 read in full; the 18 cm and 2 cm limits, the three combinations and both lift deviations match, and the limitations say that the deviations are not automatic."
+    },
+    {
+      "propositionId": "lk-f2b5e5d4-b0a1-4378-ba16-d18a0c2dd4cd",
+      "inputSha256": "c55532685c0b859b182663be2fadc7d9258294fbc4f579e22346a8f271d50bb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "In the title the exception \"where this would cause a structural problem on upper floors\" follows both the turning space and the headroom. Art. 12 § 2, second paragraph, attaches it to the headroom only, as the exceptions field says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Put the exception directly after the 2.30 m headroom and state the turning space in its own clause.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82fa4e06d601d5d004ae96de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd2b2a01e9c6829db9a980cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54181fcdf5d108857aeda95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b5707db738cedf97d192f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9407f0e8cf610a47a1957f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7a1f926ff3dc7c40f21ce6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ef0e44ff55c68c369ffa050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d217b58a290960f84f697ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40e10803913d8acf2bec4341",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c654d07146d207e486a0db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da6db485e37da0a5fae38768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efc8c720e803139757ee2654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56a614f8e0bedbd1cd591f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a891e3cde5901ec7f88917b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42a7b46ac1307b435ce22da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd66f4bffcc67de75d633cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c76b3c25d6654fc2586c7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c55532685c0b859b182663be2fadc7d9258294fbc4f579e22346a8f271d50bb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Finished headroom and door height matter to every contractor on a publicly accessible building in Flanders.",
+        "blind": true
+      },
+      "notes": "2.30 m, 150 cm and 2.09 m match; art. 17 of the decree of 18 February 2011 confirms 2.09 m."
+    },
+    {
+      "propositionId": "lk-fabccf74-5ee0-4e2e-9851-61c11a3a5342",
+      "inputSha256": "b78dddcfec84cd93fe3f377d81ce27e5724eb15a80efed78b83a8ff13cd25315",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 13 (marking the route for blind and partially sighted people) and art. 14 (width of walkways) are separate duties with separate subjects, triggers and version dates (31 March 2011 and 1 March 2010).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Split into one record on art. 13 and one on art. 14.",
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Actor and action speak of outdoor paths. Art. 14 covers every walkway that is not between inner walls; the report says these are mostly, not only, access paths.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Write \"walkways not between inner walls\" in actor and action, as the title does.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34b5707db738cedf97d192f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9407f0e8cf610a47a1957f01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73efe75f1a3a58af36fa16d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43046c98a50e0bbc25850a4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efaf3dd69575808fc19c0dff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Decree of 29 April 1997 on pedestrian ways (not read)"],
+      "attestation": {
+        "propositionSha256": "b78dddcfec84cd93fe3f377d81ce27e5724eb15a80efed78b83a8ff13cd25315",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors laying access paths and guidance lines at publicly accessible buildings in Flanders.",
+        "blind": true
+      },
+      "notes": "The content of arts. 13 and 14 is rendered correctly, apart from the point on outdoor paths."
+    },
+    {
+      "propositionId": "lk-ffee1d46-d531-4b4d-be68-60103ecb03df",
+      "inputSha256": "4b7cdd07ecf587718a896b3c6a7dfa80eb7f0ec3b630a0b746a6adf8b30224dd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three articles are in one record: turning spaces on both sides of doors (art. 24), the free strip beside the handle of manual doors (art. 25) and the outward opening of doors to adapted facilities (art. 26). They have different triggers, exceptions and version dates; the stairwell exception does not apply to art. 26.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Split into three records, one for each article.",
+          "rootCause": "COMPOUND",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ff963a30fc70ab59fab7c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f0b0050e99b656bfede429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97773d873b07a3ac9032c856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12237fb7ea97c76d13f6a4f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96a3e864a565cd357fe57997",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bdd125452110a1e7d48877e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45938b6880e000dde2527907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d67f15a0aea1c61bae839947",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42a7b46ac1307b435ce22da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bd66f4bffcc67de75d633cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c76b3c25d6654fc2586c7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b7cdd07ecf587718a896b3c6a7dfa80eb7f0ec3b630a0b746a6adf8b30224dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors and door installers on publicly accessible buildings in Flanders.",
+        "blind": true
+      },
+      "notes": "Arts. 24 to 26 match, and the 45 cm shell and 50 cm finished values are confirmed by art. 20 of the decree of 18 February 2011 and its report."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.5,
+      "detail": "run once by the orchestrator at c7e45ea69b75cc99b91a7947b9d0218729ea2b4c for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.4,
+      "detail": "run once by the orchestrator at c7e45ea69b75cc99b91a7947b9d0218729ea2b4c for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 25
+  }
+}

@@ -2,16 +2,16 @@
 
 [Back to the proposition index](../../propositions/README.md)
 
-## UNKNOWN (195)
+## UNKNOWN (216)
 
-### No register link (195)
+### No register link (216)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
 | [lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7](../../propositions/lk-d7991d4e-dce3-4ba3-a820-8cf50775e7c7.json) | 1978 Act repealed the earlier employment-contract, employee, representative… | PROPOSED | ACTIVE |
 | [lk-dd622376-ff6d-4f26-9bfd-058d765434db](../../propositions/lk-dd622376-ff6d-4f26-9bfd-058d765434db.json) | Accessibility requirements for services (Book VIII Title 5, from 28 June 2025) cover… | PROPOSED | ACTIVE |
 | [lk-c18485ea-b514-499d-a2e3-f6f1db5676ea](../../propositions/lk-c18485ea-b514-499d-a2e3-f6f1db5676ea.json) | Accessibility requirements for services do not apply where they would fundamentally alter… | PROPOSED | ACTIVE |
-| [lk-a99add41-c04a-4106-b282-ef247833f08b](../../propositions/lk-a99add41-c04a-4106-b282-ef247833f08b.json) | Act of 15 May 2024 art. 182: electronic presence registration at removals workplaces | PROPOSED | ACTIVE |
+| [lk-a99add41-c04a-4106-b282-ef247833f08b](../../propositions/lk-a99add41-c04a-4106-b282-ef247833f08b.json) | Act of 15 May 2024 art. 182: electronic presence registration at removals workplaces… | PROPOSED | ACTIVE |
 | [lk-f2675dda-baf9-4612-a238-8fd0d2d118bc](../../propositions/lk-f2675dda-baf9-4612-a238-8fd0d2d118bc.json) | Act of 15 May 2024 art. 183: data recorded by removals presence registration | PROPOSED | ACTIVE |
 | [lk-2d92d993-d419-43b2-9f92-53cc9d051e5f](../../propositions/lk-2d92d993-d419-43b2-9f92-53cc9d051e5f.json) | Act of 15 May 2024 art. 189 § 2: removals time registration at start, correction within 8… | PROPOSED | ACTIVE |
 | [lk-b376fa89-d726-4be2-8c0c-f0529ad3a5e0](../../propositions/lk-b376fa89-d726-4be2-8c0c-f0529ad3a5e0.json) | Act of 15 May 2024 art. 192: contractor provides and every chain party uses the removals… | PROPOSED | ACTIVE |
@@ -19,10 +19,9 @@
 | [lk-c219461b-29b9-4faf-9f63-2e5488f16231](../../propositions/lk-c219461b-29b9-4faf-9f63-2e5488f16231.json) | Administrative investigation is secret; access request answered within sixty days, appeal… | PROPOSED | ACTIVE |
 | [lk-ad211fc2-a6b4-4f4b-b70a-0a309448f87d](../../propositions/lk-ad211fc2-a6b4-4f4b-b70a-0a309448f87d.json) | Administrative restoration procedure: notice by secured dispatch, thirty days for defence… | PROPOSED | ACTIVE |
 | [lk-de435268-4c6b-456c-b1cb-b5b45d35e8d8](../../propositions/lk-de435268-4c6b-456c-b1cb-b5b45d35e8d8.json) | Administrative sanction register holds identity and decision data, deleted after ten… | PROPOSED | ACTIVE |
-| [lk-2c646927-3d97-4588-bb72-4c4d832e8508](../../propositions/lk-2c646927-3d97-4588-bb72-4c4d832e8508.json) | Alternative administrative fine for offences (version before 8 September 2026): up to EUR… | PROPOSED | ACTIVE |
 | [lk-75196dff-6918-45a3-8d9f-dcc8cfd81037](../../propositions/lk-75196dff-6918-45a3-8d9f-dcc8cfd81037.json) | Alternative administrative fine for offences from 8 September 2026: half the criminal… | PROPOSED | ACTIVE |
 | [lk-7ca013f2-cf35-4a20-9e32-bd6de5c9f66d](../../propositions/lk-7ca013f2-cf35-4a20-9e32-bd6de5c9f66d.json) | Appeal against administrative seizure to the president of the court of first instance in… | PROPOSED | ACTIVE |
-| [lk-c9d1660e-b82c-4df5-8607-a93484c6fab9](../../propositions/lk-c9d1660e-b82c-4df5-8607-a93484c6fab9.json) | Appeal against refusal or withdrawal of a Flemish work permit or card: within one month… | PROPOSED | ACTIVE |
+| [lk-c9d1660e-b82c-4df5-8607-a93484c6fab9](../../propositions/lk-c9d1660e-b82c-4df5-8607-a93484c6fab9.json) | Appeal against refusal or withdrawal of a Flemish work authorisation: by the worker for… | PROPOSED | ACTIVE |
 | [lk-9f9d1348-0fc6-42ad-85f4-7b93dc691fd6](../../propositions/lk-9f9d1348-0fc6-42ad-85f4-7b93dc691fd6.json) | Appeals to the Handhavingscollege against sanction, restoration and security decisions… | PROPOSED | ACTIVE |
 | [lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff](../../propositions/lk-c5a5dab6-9d33-4218-ae06-a957fdbe6aff.json) | Arbitrary dismissal of a blue-collar worker: six months' wage, burden of proof on… | PROPOSED | ACTIVE |
 | [lk-16843c81-8e65-4d76-a17c-c969e5dbe2d6](../../propositions/lk-16843c81-8e65-4d76-a17c-c969e5dbe2d6.json) | Besluit Vlaamse Codex Wonen art. 3.2 §§ 1, 3 and 4 (version from 8 January 2024): Flemish… | PROPOSED | ACTIVE |
@@ -32,7 +31,7 @@
 | [lk-bbe3a2c2-0a85-42e5-a910-55b051aa5d37](../../propositions/lk-bbe3a2c2-0a85-42e5-a910-55b051aa5d37.json) | Besluit Vlaamse Codex Wonen van 2021, art. 3.18 (unfit and uninhabitable dwellings… | PROPOSED | ACTIVE |
 | [lk-92f774dc-840a-4f73-a57e-b7df2c66069e](../../propositions/lk-92f774dc-840a-4f73-a57e-b7df2c66069e.json) | Besluit Vlaamse Codex Wonen van 2021, art. 5.223, second subparagraph (version from 25… | PROPOSED | ACTIVE |
 | [lk-c6131cee-2f87-427a-a4c2-ec3e2164d4d3](../../propositions/lk-c6131cee-2f87-427a-a4c2-ec3e2164d4d3.json) | C4 unemployment certificate handed by the employer at contract end serves as a benefit… | PROPOSED | ACTIVE |
-| [lk-8f265af6-6cb0-4886-81ef-917736f32785](../../propositions/lk-8f265af6-6cb0-4886-81ef-917736f32785.json) | Cars bought, leased or hired before 1 January 2026 keep a transitional deductibility rate… | PROPOSED | ACTIVE |
+| [lk-8f265af6-6cb0-4886-81ef-917736f32785](../../propositions/lk-8f265af6-6cb0-4886-81ef-917736f32785.json) | Cars bought, leased or hired before 1 January 2026 keep a transitional deductibility rate… | PROPOSED | SPLIT |
 | [lk-e70fd8e3-1f72-4a5f-8508-878574acdf2f](../../propositions/lk-e70fd8e3-1f72-4a5f-8508-878574acdf2f.json) | Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 2, 34.… | PROPOSED | ACTIVE |
 | [lk-0eb2d1f2-3bc9-4192-bf8f-5d5755b8e8a9](../../propositions/lk-0eb2d1f2-3bc9-4192-bf8f-5d5755b8e8a9.json) | Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 40, §… | PROPOSED | ACTIVE |
 | [lk-7b7d082d-fbab-44af-8479-800fb6efc718](../../propositions/lk-7b7d082d-fbab-44af-8479-800fb6efc718.json) | Code of the public road (royal decree of 3 June 2024, in force 1 June 2027), art. 7, § 3… | PROPOSED | ACTIVE |
@@ -60,11 +59,20 @@
 | [lk-0bea9f61-feeb-4b9b-9993-56e926693db3](../../propositions/lk-0bea9f61-feeb-4b9b-9993-56e926693db3.json) | Enforcement decisions executed only after service of the enforceable title; terms run… | PROPOSED | ACTIVE |
 | [lk-e20dc300-d250-4af5-a823-ba43df539275](../../propositions/lk-e20dc300-d250-4af5-a823-ba43df539275.json) | Enforcement proceeds go to the collecting authority and are earmarked for enforcement or… | PROPOSED | ACTIVE |
 | [lk-e02ecdab-4e06-4f26-92eb-dcc458767edc](../../propositions/lk-e02ecdab-4e06-4f26-92eb-dcc458767edc.json) | Everyone must tolerate execution of restoration and security measures; legal mortgage… | PROPOSED | ACTIVE |
-| [lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9](../../propositions/lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9.json) | Final restoration measures changed only if ineffective, outdated or circumstances… | PROPOSED | ACTIVE |
+| [lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9](../../propositions/lk-54c4cbd5-6d6e-4f8f-96f2-c5cbed3e26c9.json) | Final restoration measures changed only if ineffective, outdated or circumstances… | PROPOSED | SPLIT |
 | [lk-c665e799-5a6b-4af5-bf73-86690e1351ed](../../propositions/lk-c665e799-5a6b-4af5-bf73-86690e1351ed.json) | Fining authority decides within 180 days of notifying prosecution; payment term in the… | PROPOSED | ACTIVE |
 | [lk-aa5d44a5-ac9e-489c-85bc-5367ac801ff1](../../propositions/lk-aa5d44a5-ac9e-489c-85bc-5367ac801ff1.json) | Fining authority independent of the minister and may not sanction facts it investigated… | PROPOSED | ACTIVE |
 | [lk-fd37d9d1-637b-4ab7-9126-85a0f4c76337](../../propositions/lk-fd37d9d1-637b-4ab7-9126-85a0f4c76337.json) | Fixed-duration work authorisation from 1 January 2026: labour-market test with… | PROPOSED | ACTIVE |
 | [lk-def20d5d-a469-4ad2-bf0d-3bf8b7baa1f5](../../propositions/lk-def20d5d-a469-4ad2-bf0d-3bf8b7baa1f5.json) | Flemish code of conduct for temporary work agencies: clear distinction of activities… | PROPOSED | ACTIVE |
+| [lk-6142f52c-9acf-487e-9a35-3f3a34b086ee](../../propositions/lk-6142f52c-9acf-487e-9a35-3f3a34b086ee.json) | Flemish enforcement decree art. 103: persons who obtain information through their powers… | PROPOSED | ACTIVE |
+| [lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18](../../propositions/lk-c5cdf1b8-5037-4f59-9128-a905f3ce4f18.json) | Flemish enforcement decree art. 104, first paragraph: preventing supervisors from… | PROPOSED | ACTIVE |
+| [lk-19c45514-4f95-44f9-9623-12566348beed](../../propositions/lk-19c45514-4f95-44f9-9623-12566348beed.json) | Flemish enforcement decree art. 51: administratively imposed public restoration measures… | PROPOSED | ACTIVE |
+| [lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0](../../propositions/lk-7cc670dd-4345-4c12-a648-dbfe6bfbdaf0.json) | Flemish enforcement decree art. 59 § 1: where a claim to restore private damage is… | PROPOSED | ACTIVE |
+| [lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12](../../propositions/lk-9eb3f3e0-7489-40fe-ab2b-99a7ba09eb12.json) | Flemish enforcement decree art. 59 § 2: a public restoration measure in a final decision… | PROPOSED | ACTIVE |
+| [lk-db838fb0-2e22-4568-9299-9f87b45c3612](../../propositions/lk-db838fb0-2e22-4568-9299-9f87b45c3612.json) | Flemish enforcement decree art. 85 § 1: summonses seeking public restoration measures… | PROPOSED | ACTIVE |
+| [lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37](../../propositions/lk-18b4daa6-c8b1-4170-92cf-d43b20e1da37.json) | Flemish enforcement decree art. 85 § 4: on a transfer of a real right the notary records… | PROPOSED | ACTIVE |
+| [lk-b15bcd95-535b-48bd-ac98-e3e40787157f](../../propositions/lk-b15bcd95-535b-48bd-ac98-e3e40787157f.json) | Flemish enforcement decree arts. 18 and 19: supervisors may enter any place day or night… | PROPOSED | ACTIVE |
+| [lk-c615dc04-f69a-4b37-bee7-8ee3d2a69988](../../propositions/lk-c615dc04-f69a-4b37-bee7-8ee3d2a69988.json) | Flemish enforcement decree arts. 65 § 4 and 104, third paragraph: disregarding an… | PROPOSED | ACTIVE |
 | [lk-09282ccc-7808-48e1-ba61-06e4f3a1f61f](../../propositions/lk-09282ccc-7808-48e1-ba61-06e4f3a1f61f.json) | Flemish enforcement documents made only electronically with qualified e-signature, kept… | PROPOSED | ACTIVE |
 | [lk-c4d3f2fb-6464-4c41-9dc6-cdd8c2ac6947](../../propositions/lk-c4d3f2fb-6464-4c41-9dc6-cdd8c2ac6947.json) | Flemish enforcement framework art. 28: default alternative administrative fine is half… | PROPOSED | ACTIVE |
 | [lk-7738c1bc-ba8a-48e8-b288-e8bfab5a883e](../../propositions/lk-7738c1bc-ba8a-48e8-b288-e8bfab5a883e.json) | Flemish enforcement framework arts. 103 and 104: penalty ranges replaced by level 2… | PROPOSED | ACTIVE |
@@ -76,7 +84,7 @@
 | [lk-317e501f-a6ea-40d1-8053-bbc8ce5c0076](../../propositions/lk-317e501f-a6ea-40d1-8053-bbc8ce5c0076.json) | Flemish enforcement: separate notarial deed on definitive public remedial measures when… | PROPOSED | ACTIVE |
 | [lk-31d69acb-9e8d-40df-a483-cbb80006aa9d](../../propositions/lk-31d69acb-9e8d-40df-a483-cbb80006aa9d.json) | Flemish enforcement: strict confidentiality for persons obtaining information under the… | PROPOSED | ACTIVE |
 | [lk-068b20f7-a371-4487-a2fa-2fa98fb8615f](../../propositions/lk-068b20f7-a371-4487-a2fa-2fa98fb8615f.json) | Flemish enforcement: when time limits in sanction, remedial and security decisions start… | PROPOSED | ACTIVE |
-| [lk-842279bd-850a-4375-a146-ceba09eb904b](../../propositions/lk-842279bd-850a-4375-a146-ceba09eb904b.json) | Flemish flat-rate fee for combined-procedure work authorisation applications: at most EUR… | PROPOSED | ACTIVE |
+| [lk-842279bd-850a-4375-a146-ceba09eb904b](../../propositions/lk-842279bd-850a-4375-a146-ceba09eb904b.json) | Flemish fee for work authorisation applications in the combined procedure: due for every… | PROPOSED | ACTIVE |
 | [lk-acf16f9b-c8c9-4fc7-bdda-984b6aec4bd9](../../propositions/lk-acf16f9b-c8c9-4fc7-bdda-984b6aec4bd9.json) | Flemish Housing Code art. 1.8: framework enforcement decree applies to housing quality… | PROPOSED | ACTIVE |
 | [lk-3bee567f-d9da-48e5-9662-4a802f68d611](../../propositions/lk-3bee567f-d9da-48e5-9662-4a802f68d611.json) | Flemish Housing Code arts. 3.34 to 3.36: housing offences move to level 2/level 1 (EUR… | PROPOSED | ACTIVE |
 | [lk-664bb649-300d-499a-9685-fa9caaaa95c4](../../propositions/lk-664bb649-300d-499a-9685-fa9caaaa95c4.json) | Flemish inspection staff may use the decree's powers to assist OLAF | PROPOSED | ACTIVE |
@@ -84,13 +92,26 @@
 | [lk-78833604-b92c-4bea-bb04-d39e7627f509](../../propositions/lk-78833604-b92c-4bea-bb04-d39e7627f509.json) | Flemish penalties for employing a foreign national without permit or card or outside its… | PROPOSED | ACTIVE |
 | [lk-4507ce66-a324-4708-b30a-779fc487d6cf](../../propositions/lk-4507ce66-a324-4708-b30a-779fc487d6cf.json) | Flemish work authorisation reform of 28 November 2025: in force 1 January 2026… | PROPOSED | ACTIVE |
 | [lk-e5d49643-38d4-4629-a05e-38c0e92e45bb](../../propositions/lk-e5d49643-38d4-4629-a05e-38c0e92e45bb.json) | For up to five years, officials previously competent keep or obtain supervisor, fining or… | PROPOSED | ACTIVE |
-| [lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3](../../propositions/lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3.json) | Foreign Workers Act (Flemish variant): employer needs a prior work permit and the worker… | PROPOSED | ACTIVE |
-| [lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb](../../propositions/lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb.json) | Foreign Workers Act arts. 2 and 3: foreign national, third-country national, and… | PROPOSED | ACTIVE |
+| [lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3](../../propositions/lk-c92d2df9-666f-4952-84e5-181f4fa8ddb3.json) | Foreign Workers Act (Flemish variant): employer needs a prior work permit and the worker… | PROPOSED | SPLIT |
+| [lk-85725166-d918-4cf5-b130-1879661daa97](../../propositions/lk-85725166-d918-4cf5-b130-1879661daa97.json) | Foreign Workers Act art. 4 (Flemish variant): an employer who wants to employ a foreign… | PROPOSED | ACTIVE |
+| [lk-bee6f095-281a-404c-abcb-fe60eac26c79](../../propositions/lk-bee6f095-281a-404c-abcb-fe60eac26c79.json) | Foreign Workers Act art. 5 (Flemish variant): a foreign worker needs a prior work card… | PROPOSED | ACTIVE |
+| [lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb](../../propositions/lk-f83b6408-acd2-46d5-8d23-a0a96c390bdb.json) | Foreign Workers Act of 30 April 1999 arts. 2 and 3, for the regional variants still in… | PROPOSED | ACTIVE |
 | [lk-1c250071-45c3-4ed2-aad2-a0613d62aedb](../../propositions/lk-1c250071-45c3-4ed2-aad2-a0613d62aedb.json) | GDPR data-subject rights may be restricted during a Flemish enforcement investigation… | PROPOSED | ACTIVE |
 | [lk-7a6d1957-32b5-4f95-a53b-7299cb106de2](../../propositions/lk-7a6d1957-32b5-4f95-a53b-7299cb106de2.json) | Guarantee deposit for restoration equal to estimated execution cost or financial… | PROPOSED | ACTIVE |
+| [lk-2c646927-3d97-4588-bb72-4c4d832e8508](../../propositions/lk-2c646927-3d97-4588-bb72-4c4d832e8508.json) | Historical (8 September 2023 to 7 September 2026, replaced from 8 September 2026)… | PROPOSED | ACTIVE |
 | [lk-d98dd94e-8c3a-4991-8b73-efc786f4b246](../../propositions/lk-d98dd94e-8c3a-4991-8b73-efc786f4b246.json) | Homework contract in writing per worker by the start of work, with mandatory particulars… | PROPOSED | ACTIVE |
 | [lk-0ab56994-b2e9-4902-aa2b-036ece46cf95](../../propositions/lk-0ab56994-b2e9-4902-aa2b-036ece46cf95.json) | Homeworkers: bad-weather and technical-cause suspension rules do not apply; wage… | PROPOSED | ACTIVE |
 | [lk-104eab6d-777e-4524-929b-019f3676ff49](../../propositions/lk-104eab6d-777e-4524-929b-019f3676ff49.json) | Incomplete work authorisation application: the authority tells the applicant in writing… | PROPOSED | ACTIVE |
+| [lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b](../../propositions/lk-957f63b6-ea62-4d72-b0a0-3fd8c836424b.json) | ITC 1992 art. 550, fifth paragraph, a): electricity costs of a plug-in hybrid bought… | PROPOSED | ACTIVE |
+| [lk-997fd237-071c-4dd4-b27a-1b3f316551a1](../../propositions/lk-997fd237-071c-4dd4-b27a-1b3f316551a1.json) | ITC 1992 art. 550, fifth paragraph, b), only for taxable periods starting from 1 January… | PROPOSED | ACTIVE |
+| [lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58](../../propositions/lk-8b9d0a23-0530-4a95-8ff3-5f53b8cecf58.json) | ITC 1992 art. 550, fifth paragraph, c): costs other than electricity, petrol and diesel… | PROPOSED | ACTIVE |
+| [lk-64395198-ff1a-4756-92a3-2a572d84805d](../../propositions/lk-64395198-ff1a-4756-92a3-2a572d84805d.json) | ITC 1992 art. 550, first and fourth paragraphs, only for taxable periods starting from 1… | PROPOSED | ACTIVE |
+| [lk-721a06a2-a02c-4532-875d-0a28bc4ade88](../../propositions/lk-721a06a2-a02c-4532-875d-0a28bc4ade88.json) | ITC 1992 art. 550, first and second paragraphs: car costs for vehicles bought, leased or… | PROPOSED | ACTIVE |
+| [lk-5e1340aa-ccf4-414d-87b2-84c34978b92d](../../propositions/lk-5e1340aa-ccf4-414d-87b2-84c34978b92d.json) | ITC 1992 art. 550, fourth paragraph, only for taxable periods starting from 1 January… | PROPOSED | ACTIVE |
+| [lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3](../../propositions/lk-9dcc1211-b620-4c89-826f-6cfaf8cfa7d3.json) | ITC 1992 art. 550, fourth paragraph, starting later: only for taxable periods starting… | PROPOSED | ACTIVE |
+| [lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d](../../propositions/lk-ebb58ef3-1284-4a70-be39-f07bf1cf3a5d.json) | ITC 1992 art. 550, seventh paragraph: petrol or diesel costs of a plug-in hybrid bought… | PROPOSED | ACTIVE |
+| [lk-ce619912-632c-4173-b639-e89a0cecab6e](../../propositions/lk-ce619912-632c-4173-b639-e89a0cecab6e.json) | ITC 1992 art. 550, sixth paragraph: for a plug-in hybrid with a battery below 0.5 kWh per… | PROPOSED | ACTIVE |
+| [lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa](../../propositions/lk-dccc40e7-d435-4c2b-b31e-3ae88f5069aa.json) | ITC 1992 art. 550, third paragraph: car costs for vehicles bought, leased or hired before… | PROPOSED | ACTIVE |
 | [lk-38e32c70-9d3e-4614-bd41-9048e7715486](../../propositions/lk-38e32c70-9d3e-4614-bd41-9048e7715486.json) | Kaderdecreet Vlaamse Handhaving applies only to Flemish regulation that a decree declares… | PROPOSED | ACTIVE |
 | [lk-4b6391de-c961-49f9-ae17-10b3b3096fb3](../../propositions/lk-4b6391de-c961-49f9-ae17-10b3b3096fb3.json) | Kaderdecreet Vlaamse Handhaving of 14 July 2023 in force 8 September 2023; repeals the… | PROPOSED | ACTIVE |
 | [lk-e817091c-7afe-4f7b-af6d-6b1fa089c1df](../../propositions/lk-e817091c-7afe-4f7b-af6d-6b1fa089c1df.json) | KB/WIB 92 annex IIIter VIII/1 (RD 20 December 2024 art. 3): nominative list for… | PROPOSED | ACTIVE |
@@ -101,9 +122,10 @@
 | [lk-e5ff0a6d-2ede-4f55-a65b-a6f5fc89d632](../../propositions/lk-e5ff0a6d-2ede-4f55-a65b-a6f5fc89d632.json) | Movable cultural heritage decree art. 24: offences become level 2 (EUR 800,000 maximum)… | PROPOSED | ACTIVE |
 | [lk-70c30019-1f4d-4324-a0a7-2bdc52999b50](../../propositions/lk-70c30019-1f4d-4324-a0a7-2bdc52999b50.json) | No premiums or subsidies for restoring public damage one is liable for; paid support may… | PROPOSED | ACTIVE |
 | [lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7](../../propositions/lk-a0ce1f03-a664-4254-b8e1-29f54c81d0d7.json) | Notice of administrative prosecution by secured dispatch: thirty days for written defence… | PROPOSED | ACTIVE |
-| [lk-346b55f3-7e10-4449-9834-6ef55c25bb11](../../propositions/lk-346b55f3-7e10-4449-9834-6ef55c25bb11.json) | Obstructing supervisors and breaching enforcement confidentiality are punishable… | PROPOSED | ACTIVE |
+| [lk-346b55f3-7e10-4449-9834-6ef55c25bb11](../../propositions/lk-346b55f3-7e10-4449-9834-6ef55c25bb11.json) | Obstructing supervisors and breaching enforcement confidentiality are punishable… | PROPOSED | SPLIT |
 | [lk-f8a1e099-a184-455e-a6ac-10dcbe2654f3](../../propositions/lk-f8a1e099-a184-455e-a6ac-10dcbe2654f3.json) | Offender without Belgian residence or seat must consign the administrative fine or have… | PROPOSED | ACTIVE |
 | [lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f](../../propositions/lk-59b78cb2-e3dc-435a-b53e-6259366f6c2f.json) | Offenders jointly and severally liable to restore public damage in full, in kind or by… | PROPOSED | ACTIVE |
+| [lk-4f64fcb9-614f-4765-abc3-cad3037673c0](../../propositions/lk-4f64fcb9-614f-4765-abc3-cad3037673c0.json) | Onroerenderfgoedbesluit art. 12.6.3 and annex, chapter 1 (version from 6 February 2026)… | PROPOSED | ACTIVE |
 | [lk-1bf78be8-78d0-4610-a7ff-e7d58809e6e4](../../propositions/lk-1bf78be8-78d0-4610-a7ff-e7d58809e6e4.json) | Operational police staff are supervisors under the decree by operation of law | PROPOSED | ACTIVE |
 | [lk-b02e0a43-c235-4a1e-afeb-ab29086ba3eb](../../propositions/lk-b02e0a43-c235-4a1e-afeb-ab29086ba3eb.json) | Persons carrying out restoration or security measures must report it immediately; only… | PROPOSED | ACTIVE |
 | [lk-47e99d3d-f61d-4b59-adf3-4bcdb2745214](../../propositions/lk-47e99d3d-f61d-4b59-adf3-4bcdb2745214.json) | Pharmacist working in a public pharmacy presumed employed under a white-collar contract | PROPOSED | ACTIVE |
@@ -118,7 +140,7 @@
 | [lk-bd3d8983-6617-4d0a-a4d8-91190be86b56](../../propositions/lk-bd3d8983-6617-4d0a-a4d8-91190be86b56.json) | Renewal or modification of a work authorisation: apply at least two months before expiry… | PROPOSED | ACTIVE |
 | [lk-ac315892-9e8e-406e-a92d-c57f3a969635](../../propositions/lk-ac315892-9e8e-406e-a92d-c57f3a969635.json) | Researchers and postdoctoral researchers: hosting agreement conditions and documents the… | PROPOSED | ACTIVE |
 | [lk-a9ecc0de-6601-4f89-b54a-c6af79113d43](../../propositions/lk-a9ecc0de-6601-4f89-b54a-c6af79113d43.json) | Restoration authority may first summon an offender to regularise within a set term; the… | PROPOSED | ACTIVE |
-| [lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f](../../propositions/lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f.json) | Restoration claims affecting real estate must be transcribed in the mortgage register… | PROPOSED | ACTIVE |
+| [lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f](../../propositions/lk-5e79b77f-b0c8-4b2a-9e26-6427841de80f.json) | Restoration claims affecting real estate must be transcribed in the mortgage register… | PROPOSED | SPLIT |
 | [lk-689dbf5e-1db4-4953-bec8-ad4d5f257c41](../../propositions/lk-689dbf5e-1db4-4953-bec8-ad4d5f257c41.json) | Restoration settlement (herstelschikking): conditions, up to 50% discount on… | PROPOSED | ACTIVE |
 | [lk-2ad6b17c-5804-448a-9e69-3363f7b84e33](../../propositions/lk-2ad6b17c-5804-448a-9e69-3363f7b84e33.json) | Retention periods for personal data processed under the enforcement decree set in… | PROPOSED | ACTIVE |
 | [lk-d08d8035-8b0d-407c-83f9-fdc3155c5ddb](../../propositions/lk-d08d8035-8b0d-407c-83f9-fdc3155c5ddb.json) | Right to impose public restoration measures prescribes five years after the authority… | PROPOSED | ACTIVE |
@@ -185,7 +207,6 @@
 | [lk-4715eb9e-85de-4b88-b8b4-b65a408a056c](../../propositions/lk-4715eb9e-85de-4b88-b8b4-b65a408a056c.json) | Supervisors (toezichthouders): who may be appointed, judicial police status, training… | PROPOSED | ACTIVE |
 | [lk-135869ca-8725-4822-a46c-ca9c96366458](../../propositions/lk-135869ca-8725-4822-a46c-ca9c96366458.json) | Supervisors may check goods and works, take samples and require the holder's technical… | PROPOSED | ACTIVE |
 | [lk-c6d7afb8-e732-4c0c-88b3-7192ef0f294b](../../propositions/lk-c6d7afb8-e732-4c0c-88b3-7192ef0f294b.json) | Supervisors may demand immediate production of documents and data without warning, take… | PROPOSED | ACTIVE |
-| [lk-b15bcd95-535b-48bd-ac98-e3e40787157f](../../propositions/lk-b15bcd95-535b-48bd-ac98-e3e40787157f.json) | Supervisors may enter any place day or night, but inhabited spaces and IT systems need… | PROPOSED | ACTIVE |
 | [lk-f0d48652-4746-4452-b14e-03bde36e3f4a](../../propositions/lk-f0d48652-4746-4452-b14e-03bde36e3f4a.json) | Supervisors may record findings audiovisually; those present are informed unless… | PROPOSED | ACTIVE |
 | [lk-78a2daf9-fe94-4cc2-a977-91b88fc2759d](../../propositions/lk-78a2daf9-fe94-4cc2-a977-91b88fc2759d.json) | Supervisors' vehicle powers; a legal-person registration holder must name the usual… | PROPOSED | ACTIVE |
 | [lk-44b5b3d0-265e-4798-a231-f0f9134975a7](../../propositions/lk-44b5b3d0-265e-4798-a231-f0f9134975a7.json) | Third-country national authorised for at most 90 days must apply under chapter 9 to… | PROPOSED | ACTIVE |

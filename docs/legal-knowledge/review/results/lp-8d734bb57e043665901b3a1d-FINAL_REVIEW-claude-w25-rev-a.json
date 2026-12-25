@@ -1,0 +1,508 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8d734bb57e043665901b3a1d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "0743492453f8c94287aad392ea9893963c451736",
+  "startedAt": "2026-12-24T03:16:25Z",
+  "completedAt": "2026-12-24T03:21:24Z",
+  "assigned": [
+    "lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e",
+    "lk-1d9be1b2-6f99-488f-800f-fcf7f7354251",
+    "lk-273488b2-e463-4484-85b6-daf04dc5887d",
+    "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+    "lk-3c832af6-c6b5-44f2-9569-ebdc49b9eabc",
+    "lk-815cb006-c17d-4baf-b8bb-92787a73684e",
+    "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+    "lk-dc842b32-fd3e-4308-b671-1444d5b69e64"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02b74c1b-ab44-4f4e-bd2a-d72ad9dcb26e",
+      "inputSha256": "6d1bb1dae02005d5bb55b97e3de841a4ab14c67ff89c6c518bc1d3e9c8cce2ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Whether an item is 'EEA' at all depends on art. 1.2.1 § 2, 23° (version from 23 July 2026, passage p-873fb0821dd13c858368ac09): equipment dependent on electric currents or electromagnetic fields designed for use with a voltage rating not exceeding 1000 V AC and 1500 V DC. The record leaves the definitions unread; the voltage boundary is a scope limit worth one sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation quoting the EEA definition of art. 1.2.1 § 2, 23°, including the 1000 V AC / 1500 V DC boundary.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-269e5311950169d74869f1b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e6e53a96c51f31501956aeb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-193e116f8440408c8b4db640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9d9f71132d2f65ab94518fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6ac685a02d8fcff48aa766a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b48e87ddf5243640a29ed79a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9d4d2c74ca966eba96fb16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6d1bb1dae02005d5bb55b97e3de841a4ab14c67ff89c6c518bc1d3e9c8cce2ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Take-back scope of discarded EEA such as PV panels, lighting and electric tools that a construction or installation company holds, supplies or installs in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 3.4.4.1 §§ 1-3 read in full in the only archived version (1249471, no end date, no future version); art. 3.2.1.1 read; the 5 June 2026 amending decree amends only art. 3.4.4.11 in this section. Start dates, § 2, 2° conjunctive condition and § 3 exclusions match the text. No active duplicate found (lk-6a423174 is the art. 3.4.4.4 financing rule)."
+    },
+    {
+      "propositionId": "lk-1d9be1b2-6f99-488f-800f-fcf7f7354251",
+      "inputSha256": "550f2d102794625cab61b8f01ba94cce442f85d08aa6ba0086ea60ee19c6563c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Holder status depends on art. 1.2.1 § 2, 63° and 64° (version from 23 July 2026, passage p-0356f74ee647624047d716e0): 'pcb's' are mixtures above 0.005 % by weight, and a device that contains or has contained PCBs and is not cleaned is a PCB-containing device, with devices that may contain PCBs presumed to be such unless the contrary can reasonably be assumed. The record states the holder definition (40°) but not this presumption, which can make a company a holder of an untested device.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a condition or limitation quoting art. 1.2.1 § 2, 63° and 64° (PCB threshold 0.005 % and the presumption for devices that may contain PCBs).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bd2265465864ebf8c63819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a3d93033e508f43fe5eac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95f3e2616b1a54dab182fd4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 9 July 1986 on PCB/PCT substances and Flemish government decree of 17 March 2000 (PCB removal plan), referred to in art. 5.2.8.4 § 1, 1°: not archived, not read.",
+        "Omgevingshandhavingsbesluit of 23 May 2025 annex 1 art. 24 (infringement listing mentioned in a limitation): not read in this review; no claim depends on it."
+      ],
+      "attestation": {
+        "propositionSha256": "550f2d102794625cab61b8f01ba94cce442f85d08aa6ba0086ea60ee19c6563c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or keeps PCB-containing transformers or capacitors in Flanders is a holder under art. 1.2.1 § 2, 40°.",
+        "blind": false
+      },
+      "notes": "Art. 5.2.8.4 read in full (single version 1191420 from 1 June 2012, no end date, no future version; not amended by the 5 June 2026 decree); labelling duty, power-capacitor rule and optional '< 0,05 %' label match § 1, 3°. Arts. 5.2.8.1-5.2.8.3, 5.2.8.5, 5.2.8.6 read as context. Atomic; no active duplicate (lk-6faaf053 is the SPLIT original)."
+    },
+    {
+      "propositionId": "lk-273488b2-e463-4484-85b6-daf04dc5887d",
+      "inputSha256": "a1809905d2ce33023dbc58abec09110fb475cee963fe7a89703fc8922942a55e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the demolition certificate of art. 4.3.5 §§ 2-3 is in lk-60643400-7e62-4f74-84bf-e408f16e89f6, but that record is now in lifecycle state SPLIT; the active record for §§ 2-3 is its successor lk-603d6b11-2227-4e87-a454-747a986b4232.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Point the limitation to lk-603d6b11-2227-4e87-a454-747a986b4232.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34cd0b34f2846e73073c99e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d36d7d7d0e10300824aebc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a835f8c9af82e0e3fa81124b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d20245a7032a40666e3a4b65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bffe2a427e8157e565a5fa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d32bc8301177d22b5707f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1b318abc-476d-4c28-a902-0282c603ec68": "b561c8c6bca45c726dc551691c6fe1a6ad2064c7922d5005020c8ff2421e4af8"
+      },
+      "unreadSources": [
+        "Ministerial standard procedure for the traceability system (VLAREMA art. 4.3.5 § 3): not archived; the five-working-day period is correctly stated only as required content of that procedure."
+      ],
+      "attestation": {
+        "propositionSha256": "a1809905d2ce33023dbc58abec09110fb475cee963fe7a89703fc8922942a55e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a contractor carrying out permitted demolition, renovation or dismantling works of art. 4.3.3 § 1 in Flanders whose rubble goes to a recycled-aggregates plant.",
+        "blind": true
+      },
+      "notes": "Art. 4.3.5 read in full (single version 1499355 from 8 April 2024, no end date, no future version) and art. 4.3.3 (1512908) and 4.3.3/1 read; the 5 June 2026 decree does not amend them. Rubble-fraction rule, 'conform verklaard' plan, conformity-declaration exception and the separate optional permit for other material match § 1. DEPENDS_ON lk-1b318abc bound at its current digest. No active duplicate."
+    },
+    {
+      "propositionId": "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
+      "inputSha256": "26556a93409dbad2b873782a4ebfeb70fb8885042b93f9f8b332628020b53fcd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ba4fac81b153dd72a1dfaca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc71289d54a6887fa5d70a19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-867f74acdd7bc689d2ffdc24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e18ce4fe9471b877a7668d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "26556a93409dbad2b873782a4ebfeb70fb8885042b93f9f8b332628020b53fcd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Carrier registration in Flanders concerns a construction company that professionally carries waste on behalf of third parties.",
+        "blind": true
+      },
+      "notes": "Split original kept as history (lifecycle SPLIT, four successors present and active on main, remaining rules covered by lk-98967093). Its quotations match arts. 6.1.2.1 (1499491), 6.1.2.2 (1333899), 6.1.2.3 (1333900), 1.2.1 § 2, 85° and 6.1.1.2 § 1, 5°-7° (versions from 23 July 2026) and Materials Decree art. 3, 4° (1548713); the 5 June 2026 decree changes only art. 6.1.1.2 § 3. The compound nature is already resolved by the split; no new finding."
+    },
+    {
+      "propositionId": "lk-3c832af6-c6b5-44f2-9569-ebdc49b9eabc",
+      "inputSha256": "2c2cd0b24487ff261d33b0a8416c9cd468c530bfa7bc0cf77e8d3996b5fa40b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-483a7feb88a9f61dad92e702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6903efacd8a7d94611490d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Omgevingshandhavingsbesluit annex on the competences of the remediation authorities (mentioned in a limitation): not read in this review; no claim depends on it."
+      ],
+      "attestation": {
+        "propositionSha256": "2c2cd0b24487ff261d33b0a8416c9cd468c530bfa7bc0cf77e8d3996b5fa40b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The litter ban applies to anyone, including a construction company and its workers on Flemish sites and roads.",
+        "blind": false
+      },
+      "notes": "Section 4.6 ('Verbod op sluikstorten en zwerfvuil') and art. 4.6.2 read (single version 1431637, no future version); definition 91° read in art. 1.2.1 (1546414). No exception in the section. Atomic; no active duplicate (lk-65e84a79 is the SPLIT original)."
+    },
+    {
+      "propositionId": "lk-815cb006-c17d-4baf-b8bb-92787a73684e",
+      "inputSha256": "8975ec3f4f78cf2520f7008b9dcd547fe4402354e70de7ab930f382891b13780",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Holder status depends on art. 1.2.1 § 2, 63° and 64° (version from 23 July 2026, passage p-0356f74ee647624047d716e0): 'pcb's' are mixtures above 0.005 % by weight, and a device that contains or has contained PCBs and is not cleaned is a PCB-containing device, with devices that may contain PCBs presumed to be such unless the contrary can reasonably be assumed. The record states the holder definition (40°) but not this presumption, which can make a company a holder of an untested device.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a condition or limitation quoting art. 1.2.1 § 2, 63° and 64° (PCB threshold 0.005 % and the presumption for devices that may contain PCBs).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bd2265465864ebf8c63819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a3d93033e508f43fe5eac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95f3e2616b1a54dab182fd4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 9 July 1986 on PCB/PCT substances and Flemish government decree of 17 March 2000 (PCB removal plan), referred to in art. 5.2.8.4 § 1, 1°: not archived, not read.",
+        "Omgevingshandhavingsbesluit of 23 May 2025 annex 1 art. 24 (infringement listing mentioned in a limitation): not read in this review; no claim depends on it."
+      ],
+      "attestation": {
+        "propositionSha256": "8975ec3f4f78cf2520f7008b9dcd547fe4402354e70de7ab930f382891b13780",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or keeps PCB-containing devices in Flanders is a holder under art. 1.2.1 § 2, 40°.",
+        "blind": false
+      },
+      "notes": "Art. 5.2.8.4 § 1, 1°-2° and § 2 read in the single version 1191420; data items a)-e), the earlier-notification condition, change notification and the three-month written report match. One duty group (notification and its updates) of one actor; no active duplicate."
+    },
+    {
+      "propositionId": "lk-cfb5da7d-439d-4166-b14e-2e74e35d5dfd",
+      "inputSha256": "3c648fb9e8cdaf4e62d88a79bd623fee7faf703643f94f2d9906906c7f16de44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Holder status depends on art. 1.2.1 § 2, 63° and 64° (version from 23 July 2026, passage p-0356f74ee647624047d716e0): 'pcb's' are mixtures above 0.005 % by weight, and a device that contains or has contained PCBs and is not cleaned is a PCB-containing device, with devices that may contain PCBs presumed to be such unless the contrary can reasonably be assumed. The record states the holder definition (40°) but not this presumption, which can make a company a holder of an untested device.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a condition or limitation quoting art. 1.2.1 § 2, 63° and 64° (PCB threshold 0.005 % and the presumption for devices that may contain PCBs).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3111f2c840b02baaa6de3ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9542163719486bb27636377c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa31101884c11e8409b33408",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bd2265465864ebf8c63819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873fb0821dd13c858368ac09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a3d93033e508f43fe5eac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95f3e2616b1a54dab182fd4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 9 July 1986 on PCB/PCT substances and Flemish government decree of 17 March 2000 (PCB removal plan), referred to in art. 5.2.8.4 § 1, 1°: not archived, not read.",
+        "Omgevingshandhavingsbesluit of 23 May 2025 annex 1 art. 24 (infringement listing mentioned in a limitation): not read in this review; no claim depends on it."
+      ],
+      "attestation": {
+        "propositionSha256": "3c648fb9e8cdaf4e62d88a79bd623fee7faf703643f94f2d9906906c7f16de44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that owns or keeps PCB-containing devices in Flanders is a holder under art. 1.2.1 § 2, 40°.",
+        "blind": false
+      },
+      "notes": "Art. 5.2.8.4 § 1, 4°-5° read in the single version 1191420; the limitation on art. 5.2.8.5 § 1 and § 3 (version 1431641: immediate taking out of use, six months, demolition executor) matches the text. No active duplicate."
+    },
+    {
+      "propositionId": "lk-dc842b32-fd3e-4308-b671-1444d5b69e64",
+      "inputSha256": "94f986db7d8a0790448a8c9f8c2297a393ca81c24cc339f5dd1822b77d09a8d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd6903efacd8a7d94611490d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77b86ac4a5256143eb42db1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483a7feb88a9f61dad92e702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e5fa9937a4ce347a11bc178",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0356f74ee647624047d716e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Omgevingshandhavingsbesluit annex on the competences of the remediation authorities (mentioned in a limitation): not read in this review; no claim depends on it."
+      ],
+      "attestation": {
+        "propositionSha256": "94f986db7d8a0790448a8c9f8c2297a393ca81c24cc339f5dd1822b77d09a8d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The fly-tipping ban applies to anyone, including a construction company and its workers on Flemish sites and roads.",
+        "blind": false
+      },
+      "notes": "Art. 4.6.1 read (single version 1431636, no future version) with definition 77°/2 (1546414), which carries the intent element 'bewust ontwijken'. Materials Decree art. 12 § 1 (general ban on abandoning waste) is a separate rule, not a duplicate. Atomic; no active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0743492453f8c94287aad392ea9893963c451736",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ],
+  "notes": "Blind false for the members listed in knownReviewExposure; their digest-bearing limitations name earlier reviews. All texts verified in the archived Codex consolidation flemish-vlarema-2012 (and flemish-materials-decree-2011), including future versions and the archived amending decree of 5 June 2026."
+}

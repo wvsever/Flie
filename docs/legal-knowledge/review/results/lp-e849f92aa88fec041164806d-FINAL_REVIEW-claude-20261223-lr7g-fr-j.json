@@ -1,0 +1,798 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e849f92aa88fec041164806d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-fr-j"
+  },
+  "baseCommit": "e89ac8b43572e521f22434ac7658e7ec19df8146",
+  "startedAt": "2026-12-23T20:20:39Z",
+  "completedAt": "2026-12-23T20:25:42Z",
+  "assigned": [
+    "lk-06319986-d9d2-478e-9801-56031a7073cc",
+    "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+    "lk-47371b15-8c5c-471f-9bbb-6e3bedd9fb17",
+    "lk-478cb13e-325a-4d0c-8934-898d5b272530",
+    "lk-548d6bf0-d7a2-4387-b677-1254587288a7",
+    "lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7",
+    "lk-846e5e0e-67fc-4a53-9eba-8320ae359c37",
+    "lk-c9a2b9dc-5a00-4aac-96f6-ca67f22cc222",
+    "lk-cc43b985-4ed8-4f02-b8c7-d4ff3bfe4fa7",
+    "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+    "lk-fe0bb588-3d85-4855-8405-cecc7ad414fc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06319986-d9d2-478e-9801-56031a7073cc",
+      "inputSha256": "8990891a3a176e88cbe18bffdfe08e3fbf257361a2877b05ff902ea08391436b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-874708e72f4ec2427d98fd3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "Quotes, frequency, form and the two alternative admission grounds match art. 3 in Dutch and in the bilingual Gazette.",
+      "attestation": {
+        "propositionSha256": "8990891a3a176e88cbe18bffdfe08e3fbf257361a2877b05ff902ea08391436b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the Institute, but the admission rule decides whether a worker of a construction company may sit the Brussels examination.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0bbbee60-3d35-464b-b883-64106c39d2f8",
+      "inputSha256": "73027347b33bd99eeab8b44530703ca5e5156d96f650d1b554b06a74133e2caa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0/text",
+          "explanation": "The title, action and timing say that a new permit can be issued when the running permit expires. That is only the Dutch reading ('bij het verstrijken van de vergunning'). The French text of art. 13ter, § 3 reads 'à l'expiration du permis et de sa prolongation': after the permit and its extension have expired. The limitation says that no reading is chosen, but the operative fields choose one. It also says that the French text is not archived. It is archived and registered: brussels-air-climate-energy-code-2013-fr, p-b9624af50e97b094757a5d41. Under the French reading a holder must first use the extension route; under the record the holder could wait for the first expiry.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Quote the French text of art. 13ter, § 3. State both readings in title, action and timing without choosing one, and remove the statement that the French text is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e8"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4/text",
+          "explanation": "The record requires an assessment only for more than ten additional spaces. The cited passage p-5369be22c8aada4a914f7689 says more. New art. 62, § 3, 4° of the ordinance of 5 June 1997 requires, for an extension with a derogation, an evaluation by a recognised or registered person of the reasons, effects and mitigating measures. New art. 48, § 1, second paragraph requires an impact report for a permit application with a derogation. Neither is limited to more than ten spaces in its first sentence. The Brussels environment administration (web page, guidance) also requires an assessment for 3 to 10 spaces, which the applicant may prepare. The record would lead a holder to file an incomplete application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add arts. 48, § 1 and 62, § 3, 4° as inserted by art. 4.1.1, §§ 8 and 9: a derogation request needs an assessment also up to ten spaces. Record that the texts and the guidance differ on who may prepare it, and correct /quantities/0.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e15", "e16", "e17"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/16/quote",
+          "explanation": "Quote e17 contains two replacement characters (U+FFFD) where the archived text has the paragraph sign.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace both characters with '§'.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c25bc039f1a61bd5adcbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5312be34b6f182cdafe1106a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2064ac05f420f5837e3ff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4e081732cb1019a5445fade",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5369be22c8aada4a914f7689",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ec4ac65c5f1e8d077a3f5cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97c4c86e8bb8712b1f6f278e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0d15aa179e2104c5b1ce900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6b368c2336eddcb6e1385f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9624af50e97b094757a5d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-440a7abdd1dc5ac721240cee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ordinance of 5 June 1997 on environmental permits, consolidated text (arts. 13ter, 48 and 62 as they stand today): not archived, and Justel answered with a bot test.",
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "The extension route, the charge, the scope exclusions and the start date match. Compared with the archived French text.",
+      "attestation": {
+        "propositionSha256": "73027347b33bd99eeab8b44530703ca5e5156d96f650d1b554b06a74133e2caa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies to a company that holds an older Brussels permit for an office car park with at least three excess spaces.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-47371b15-8c5c-471f-9bbb-6e3bedd9fb17",
+      "inputSha256": "2a5865b6e5aff1d610a2bc32af679d8805dcf5a4506190f4bd4e143957f300e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed7438cc9a2dff968acef61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "70 % and 20 working days match art. 4 in Dutch and French.",
+      "attestation": {
+        "propositionSha256": "2a5865b6e5aff1d610a2bc32af679d8805dcf5a4506190f4bd4e143957f300e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the Institute; it concerns a construction worker who passed the Brussels examination.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-478cb13e-325a-4d0c-8934-898d5b272530",
+      "inputSha256": "6ab1f3106354be0107ae603f813d7e1ed0e9374ee4da8e92649fc36f8e824f39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9548939a016bd318fac66902",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c63b938fd01460c91772054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c25bc039f1a61bd5adcbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5312be34b6f182cdafe1106a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e429e9799c94a226938d932b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97c4c86e8bb8712b1f6f278e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f38ddc269d0f31c37a106d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0adc82dcd5a69454e34f92e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec4ac65c5f1e8d077a3f5cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2959f57087e412cacb45f3bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7815f896f8bb96b4612a6ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae5c5c91d5582b8be0be9b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230b467ff4b6eb6a6b4466e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc6b6b5e6ab53b9cbd7c32c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e0361630066555ee7d9d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6b368c2336eddcb6e1385f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "Compared with the archived French text (same content). Constitutional Court judgment 170/2014 (read in part, with the operative part) rejected the actions against arts. 2.3.51 to 2.3.62. The Brussels tax and environment web pages give the same base amounts and the 10 % rise over 15 years. Art. 2.3.62 (tax procedure code) is also not covered by the record.",
+      "attestation": {
+        "propositionSha256": "6ab1f3106354be0107ae603f813d7e1ed0e9374ee4da8e92649fc36f8e824f39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies to a company that holds the permit for, or unlawfully keeps, excess office parking spaces in Brussels; spaces exclusively for craft, industry or storage are outside.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-548d6bf0-d7a2-4387-b677-1254587288a7",
+      "inputSha256": "20bb14de5ca36fda107a3eac946c20fdcf1700a2bdeb56effaae285dac97b542",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-874708e72f4ec2427d98fd3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c69e80e0b357dccf5427faa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88df21327b582f3c6df7a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac447c49f46d5cd9ecf1655d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "10 working days match art. 3, § 2, second paragraph, in Dutch and French; admission is kept separate.",
+      "attestation": {
+        "propositionSha256": "20bb14de5ca36fda107a3eac946c20fdcf1700a2bdeb56effaae285dac97b542",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the Institute; it concerns a construction worker who applies for the Brussels examination.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-56b11ba1-2693-472c-b1f0-2b1478bbe8d7",
+      "inputSha256": "ba9047bf5dc54f1a38d2a61b479625a896546d81f09bd84c65a2d5918b9e0329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The last paragraph of art. 15, § 4 puts the period totals in the single receipts book or, as the case may be, in the centralisation book. Taxable persons with several business seats must keep that book (art. 14, § 2, 3°, last paragraph). The record does not say where the totals go or name the centralisation book.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add that the period totals go in the single receipts book or, with several business seats, in the centralisation book.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e340f117f31188450091c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01e5c7df24997a8d99795fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399ff3d2e901e953c78d07f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd84332dfad42fd30e11b317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d83d3a509d91fbc955463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a7f7a2563a5a89ec905d164",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "Threshold, date and the rule for the daily global entry match. The archived French Fisconet text (version from 10 January 2026) says the same.",
+      "attestation": {
+        "propositionSha256": "ba9047bf5dc54f1a38d2a61b479625a896546d81f09bd84c65a2d5918b9e0329",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Conditional: applies to a construction company that sells goods or services for which no invoice is required and none was issued.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-846e5e0e-67fc-4a53-9eba-8320ae359c37",
+      "inputSha256": "b90e5660e211cc98c9d0faaeca7d878e05d322fbd50722e80be68598f2f35277",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "Art. 19, § 1 allowed an application after the activity only if the training body could show that art. 8, § 1, 1° to 6° had been complied with. The historical exception leaves this condition out. The route is closed, so no current duty is affected.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add: 'if the training body could show that the conditions of art. 8, § 1, 1° to 6° were met'.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b942d8ef2f499bf175b2c02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d66bb05626f50432bce7a6c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a557871ab94d662b4160d69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "Art. 9, §§ 1 and 2 match the record.",
+      "attestation": {
+        "propositionSha256": "b90e5660e211cc98c9d0faaeca7d878e05d322fbd50722e80be68598f2f35277",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the training body; the certificate and the full-attendance condition affect a construction worker who follows continuing training.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c9a2b9dc-5a00-4aac-96f6-ca67f22cc222",
+      "inputSha256": "886869581c7c47cf5a64065cc48817980c954c2d8acc61e8d270fd3e5e591981",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8eb81eccb9cea10ef83fe3c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75afc7f5ea0733a8392447ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b942d8ef2f499bf175b2c02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09771de859b43a1d18bf4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-905cd498eaf74c25dfce5462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "Dutch '3 duur' and French '3 heures' are both shown. French 'plus d'une journée' has the same sense as the Dutch 'langer dan een volledige dag'.",
+      "attestation": {
+        "propositionSha256": "886869581c7c47cf5a64065cc48817980c954c2d8acc61e8d270fd3e5e591981",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A condition for recognition of an activity organised by a training body; it sets no duty or right for a construction company or its worker.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cc43b985-4ed8-4f02-b8c7-d4ff3bfe4fa7",
+      "inputSha256": "b3fc7088031601d76fc9e86c4508769e584c87317a2466888c09f2c153f4821d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "The start date of 1 January 2023 is that of art. 15, § 3. The exception quoted from art. 14, § 4 (art. 56ter) has its present wording only since 1 January 2025 (royal decree of 15 December 2024, art. 4, Justel note 6 in p-14927676543e80804e3e7051). The record does not say so.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the 2023 date to art. 15, § 3 and add that the present wording of the art. 14, § 4 exception applies from 1 January 2025.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e340f117f31188450091c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01e5c7df24997a8d99795fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399ff3d2e901e953c78d07f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a7f7a2563a5a89ec905d164",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "Items a) to f) match; the archived French Fisconet text says the same.",
+      "attestation": {
+        "propositionSha256": "b3fc7088031601d76fc9e86c4508769e584c87317a2466888c09f2c153f4821d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company registered for VAT keeps books of incoming and outgoing invoices.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+      "inputSha256": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-31293cb56a0fcef6f956d237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "The language difference (20 dagen / 20 jours ouvrables) is real in the Gazette and is left open. The limitations mention earlier reviews of the predecessor record, not a conclusion on this text.",
+      "attestation": {
+        "propositionSha256": "3b9c43c3475f56286c2b5fe2e402a1a3f10d8a1457cccd51eadb5e41fa3b6788",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Indirect: the duty binds the training body, but attendance, validity and the two attempts affect a construction worker who follows the training.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fe0bb588-3d85-4855-8405-cecc7ad414fc",
+      "inputSha256": "b0b7cfd68d1470b5b36caca8fc6f8a873c6b92b86df5fc04550425fe6006f01c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e340f117f31188450091c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01e5c7df24997a8d99795fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-399ff3d2e901e953c78d07f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a7f7a2563a5a89ec905d164",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel answered with a bot test on 2026-12-23, so amendments made after the archived copy could not be checked there."
+      ],
+      "notes": "Matches art. 15, § 2; the archived French Fisconet text says the same. The paper-only rules are correctly limited to paper books.",
+      "attestation": {
+        "propositionSha256": "b0b7cfd68d1470b5b36caca8fc6f8a873c6b92b86df5fc04550425fe6006f01c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company registered for VAT keeps VAT accounts based on supporting documents.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run by the remote factory executor at e89ac8b43572e521f22434ac7658e7ec19df8146"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.8,
+      "detail": "run by the remote factory executor at e89ac8b43572e521f22434ac7658e7ec19df8146"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a"
+    },
+    {
+      "sourceId": "brussels-air-climate-energy-code-2013-fr",
+      "sourceSha256": "1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a"
+    },
+    {
+      "sourceId": "brussels-phytolicence-training-decree-2017-03-31",
+      "sourceSha256": "7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a"
+    },
+    {
+      "sourceId": "flemish-lez-annex-gazette-2017-05-09",
+      "sourceSha256": "2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53"
+    },
+    {
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474"
+    },
+    {
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32"
+    },
+    {
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472"
+    }
+  ]
+}

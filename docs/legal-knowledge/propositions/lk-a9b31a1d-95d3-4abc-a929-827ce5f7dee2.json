@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-a9b31a1d-95d3-4abc-a929-827ce5f7dee2",
+  "kind": "prohibition",
+  "title": "VLAREMA art. 5.3.13.2 (version from 3 June 2023): without prejudice to art. 5.3.13.1, waste producers may not use non-transparent waste bags when offering business residual waste in containers, from 1 January 2022 for bags with a content above 60 litres and from 1 January 2023 for all bags; the prohibition does not apply to waste bags used on ships or for risk or non-risk medical waste",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-c76c5fb466405c4563607efc",
+      "versionId": "1472037",
+      "versionStart": "2023-06-03",
+      "versionEnd": "",
+      "quote": "Onverminderd de bepaling in art. 5.3.13.1, is het vanaf 1 januari 2022 verboden voor afvalstoffenproducenten om niet-transparante afvalzakken te gebruiken bij het aanbieden van bedrijfsrestafval in containers. Tot 1 januari 2023 geldt dit verbod enkel voor afvalzakken met een inhoud groter dan 60 liter, daarna voor alle afvalzakken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-c76c5fb466405c4563607efc",
+      "versionId": "1472037",
+      "versionStart": "2023-06-03",
+      "versionEnd": "",
+      "quote": "Het eerste lid geldt niet voor afvalzakken die gebruikt worden op schepen en niet voor afvalzakken die gebruikt worden voor risicohoudend of niet-risicohoudend medisch afval."
+    }
+  ],
+  "actor": {
+    "text": "The waste producer that offers business residual waste (bedrijfsrestafval) in containers.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Does not use non-transparent waste bags when offering business residual waste in containers.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Not applicable to waste bags used on ships, nor to waste bags used for risk or non-risk medical waste.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "From 1 January 2022 for bags with a content above 60 litres; from 1 January 2023 for all bags.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "60 litres (threshold until 1 January 2023).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 5.3.13.2 is shown in a single version 'vanaf 2023-06-03' (Codex version 1472037) with no end date, and the consolidation lists no future version of it; the archived VLAREMA amending decree of 5 June 2026 (flemish-vlarema-amendment-decree-2026-06-05, from 23 July 2026) does not amend it. Amendments after the archive date were not verified.",
+    "The article applies without prejudice to art. 5.3.13.1 (recycled content of plastic waste bags, lk-825e1ab0-a5af-4e6f-956c-5b0a9c0c0b4d). A non-transparent bag found by the collector counts as a non-conformity (see the proposition on arts. 5.5.3.5/1 and 5.5.4.3/1 in the same research batch).",
+    "For Flie: at most an office reminder or a field on the site record, kept as the company's own unvalidated record; never a block on workers, and Flie must not decide that the rule applies or is met.",
+    "LR5 improvement 2026-12-24: split from the compound record lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d, which two blind Opus initial reviews (claude-w25-rev-a and -b, package lp-5bd9dad0b4a14ad01db49aaa) found joined two prohibitions of different articles with different actors, dates and exceptions. This record states art. 5.3.13.2 only; quotations re-checked against the archived text.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-16b4eac0-d906-4943-bedf-1ff5b7e1555d",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Atomic successor: art. 5.3.13.2 (transparent bags for business residual waste offered in containers)."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2023-06-03",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Start of the archived Codex Vlaanderen version of VLAREMA art. 5.3.13.2. The two starting dates in the article, 1 January 2022 and 1 January 2023, had both passed. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

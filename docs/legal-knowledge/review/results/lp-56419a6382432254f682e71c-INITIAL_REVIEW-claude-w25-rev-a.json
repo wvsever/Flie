@@ -1,0 +1,573 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56419a6382432254f682e71c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "ea13c6262a7943e897a756a37853b492066cda4e",
+  "startedAt": "2026-12-24T23:57:37Z",
+  "completedAt": "2026-12-25T00:05:07Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018",
+      "sourceSha256": "4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb"
+    }
+  ],
+  "assigned": [
+    "lk-13e180eb-6e26-4309-a46a-b70024a7049e",
+    "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+    "lk-2a87b1a9-dcc4-4628-807a-84245eb11c35",
+    "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+    "lk-adc7b0c5-d352-47ac-82ce-c7950679437f",
+    "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+    "lk-afe43b6f-01e9-4c94-866f-5a2b578bd34b",
+    "lk-ba18c6a4-7756-431e-a216-e2fc795e10c7",
+    "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+    "lk-eb38a7bb-5d31-48ee-99b3-8de4dd9a837f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-13e180eb-6e26-4309-a46a-b70024a7049e",
+      "inputSha256": "99a0cb2f2de7358002d8e8a49e7d76e3685210c07b3554a26b7f27aeffb2c5ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "evidenceIds": ["e2"],
+          "explanation": "Art. 49, par. 1 is quoted correctly in both columns, including the 'livre VI'/'Boek V' and the 3° wording differences. But the archived Justel Dutch text of the ordinance (art. 95 note, passage p-9fa5b573c948299ee2a1d3ec) records that arts. 84, 85, 86, 91, 2° and 95 were put in force earlier, on 25 March 2019, by the Government decree of 14 February 2019, art. 13. For those articles, 1 October 2019 is not the start date. Also, the third limitation calls the art. 95 note 'not archived', although it is in the archived ordinance text.",
+          "proposedCorrection": "Add a limitation: per the Justel note under ordinance art. 95 (archived), arts. 84-86, 91, 2° and 95 started on 25 March 2019 under the decree of 14 February 2019, art. 13 (that decree is not archived). Reword the 'not archived' remark about the art. 95 note.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa835f8a2b7d16e6e1a3db11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fa5b573c948299ee2a1d3ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available.",
+        "Brussels Government decree of 14 February 2019 (flat-rate compensation for traders), art. 13, which according to the Justel note set an earlier commencement for ordinance arts. 84-86, 91, 2° and 95: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "99a0cb2f2de7358002d8e8a49e7d76e3685210c07b3554a26b7f27aeffb2c5ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": false
+      },
+      "notes": "Checked against the Gazette bilingual text and the Justel French text of art. 49, par. 1 (identical), the whole decree, and the ordinance art. 95 note. All seven deferred items and the French/Dutch numbering issue are correct. No other active record states par. 1 alone; lk-9ba98842 overlaps it (finding there)."
+    },
+    {
+      "propositionId": "lk-22eb521c-3aed-40cf-ba36-641d8dc01eea",
+      "inputSha256": "74e45d44e566b5dd8f536bb6174e164d126619b29f4ddd360233fff470998dfa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d56568041a2ddd1d46127620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ba0fad098a0c94bdefe2224",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc4387c6c884ff5acf503195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 3 and 4 of the decree (Gazette 29 April 2019, image pages): only an unproofread OCR copy is archived; not read for this item.",
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available."
+      ],
+      "attestation": {
+        "propositionSha256": "74e45d44e566b5dd8f536bb6174e164d126619b29f4ddd360233fff470998dfa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": false
+      },
+      "notes": "Art. 38, par. 1 matches the Gazette and Justel texts. The art. 3 derogation exists only through an authorisation, and art. 10, par. 1, 2° makes art. 38 compliance a condition of the exemption; both are correctly stated. The 'voirie'/'rijbaan' difference is recorded. Art. 38 is not deferred by art. 49. No duplicate."
+    },
+    {
+      "propositionId": "lk-2a87b1a9-dcc4-4628-807a-84245eb11c35",
+      "inputSha256": "964cfdfd3b081349e74cab2c5ab30d66b11f607b109ce10ae2f40231558fce2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5890ac06eba668a44e6d8d03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-652246d115230c01f58d55da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a120525edae776bfdc9b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea182ef7feb53ac1c6b58435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available.",
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime, listed as implementing decrees of the decree of 4 April 2019): not archived, not read; their duration and effect on permit procedures are unknown here."
+      ],
+      "attestation": {
+        "propositionSha256": "964cfdfd3b081349e74cab2c5ab30d66b11f607b109ce10ae2f40231558fce2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": false
+      },
+      "notes": "Art. 19, pars. 1 and 2 match both texts item by item. The limitation records that the coordination-report item depends on the deferred coordination title. Art. 19 is not deferred. No duplicate."
+    },
+    {
+      "propositionId": "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+      "inputSha256": "252eb72de3eb659c03ee20b0da7d2829adcac3ba45380ab703741e837780d915",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "The record joins two independently amendable commencement rules: art. 49, par. 1 (the ordinance of 3 May 2018) and art. 49, par. 2 (the decree itself). Par. 1 is already recorded in full as active lk-13e180eb-6e26-4309-a46a-b70024a7049e. This record repeats only part of the par. 1 list ('among others'; items 2°, 3°, 6° and 7° are missing), so the two active records state the same rule differently. The compound shows in applicationFrom: 2020-12-01 is given as the record's start, while the ordinance rule it also states starts on 1 October 2019. The limitation explaining why the record was not split does not remove the compound: par. 1 and par. 2 can each be amended or commenced separately.",
+          "proposedCorrection": "Restrict this record to art. 49, par. 2: the decree enters into force on 1 October 2019; art. 39, par. 1, 1° and 2°, a) on 1 December 2020; arts. 8, 33, 46, par. 2, 2° and Book II, title 4 on a date to be set. Remove the par. 1 claims (e1 to e4 and the first exception) and refer to lk-13e180eb for the ordinance's commencement, with a relationship edge. Then reset applicationFrom to the par. 2 dates.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Same point as for lk-13e180eb: the archived ordinance art. 95 note records an earlier start, 25 March 2019, for ordinance arts. 84-86, 91, 2° and 95 (decree of 14 February 2019, art. 13).",
+          "proposedCorrection": "If any par. 1 content is kept, add that limitation; otherwise leave it to lk-13e180eb.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fa5b573c948299ee2a1d3ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available."
+      ],
+      "attestation": {
+        "propositionSha256": "252eb72de3eb659c03ee20b0da7d2829adcac3ba45380ab703741e837780d915",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": false
+      },
+      "notes": "Every quotation is accurate and the par. 2 content is correct. The defect is the compound with par. 1, which is a partial duplicate of lk-13e180eb."
+    },
+    {
+      "propositionId": "lk-adc7b0c5-d352-47ac-82ce-c7950679437f",
+      "inputSha256": "4d6ffa74e64fcc64a222df93846af7fb831554a301c04c3218986b9ff4c2e37a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9c14daf0807501e45b8d666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a9e5b525b0c717925ff43bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available."
+      ],
+      "attestation": {
+        "propositionSha256": "4d6ffa74e64fcc64a222df93846af7fb831554a301c04c3218986b9ff4c2e37a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": false
+      },
+      "notes": "Art. 42 matches the French and Dutch texts: 30 working days after validation, then an automatic flat 15 % surcharge. Ordinance arts. 69-70 (archived, read in full text) give the trigger and the Government's power to set the reimbursement terms. Art. 42 is not deferred. No duplicate."
+    },
+    {
+      "propositionId": "lk-ae7bda90-71ef-4cf4-aadd-7320459958d5",
+      "inputSha256": "75d3438a068ca72177077211667ff3cf8374dbda8d8659ba5ff42caae14d31d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-681c50a4a9f7b687ecc81a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-558dac9ec1ffc68b3dac5726",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available."
+      ],
+      "attestation": {
+        "propositionSha256": "75d3438a068ca72177077211667ff3cf8374dbda8d8659ba5ff42caae14d31d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": false
+      },
+      "notes": "Art. 36 matches both texts. The record correctly leaves unsettled whether the ten-working-day lapse ('cette exigence'/'deze eis') covers only the opinion requirement; the ordinance art. 53/54 scope and the art. 3 derogation are recorded. Art. 36 is not deferred. No duplicate."
+    },
+    {
+      "propositionId": "lk-afe43b6f-01e9-4c94-866f-5a2b578bd34b",
+      "inputSha256": "cd70241fc81b1daa58b0c01d16411ef044a6350d780b656a40c5187c9b6b9cb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e2"],
+          "explanation": "The decree's Book III executes Book III of the ordinance. Under ordinance art. 53, that Book does not apply, unless stated otherwise, to sites exempt from both the execution permit and particular execution conditions. Art. 54 puts its duties on the lead impetrant of a coordinated site, and art. 55 makes all impetrants of one site jointly liable. The record states the actor as 'impetrants' without these scope and actor rules. Neither text says whether art. 53 also limits decree art. 25, so this is a missing limitation, not a wrong rule.",
+          "proposedCorrection": "Add a limitation naming ordinance arts. 53-55 (passages p-94b97f2d540930087f62017f and p-f2a90b4dc1681f077459cdb6), as sibling records lk-22eb521c and lk-ae7bda90 already do. Say that their effect on decree art. 25 is not stated in either text, and that the coordination title is not in force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29de35a79bb893bb79193cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available."
+      ],
+      "attestation": {
+        "propositionSha256": "cd70241fc81b1daa58b0c01d16411ef044a6350d780b656a40c5187c9b6b9cb9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": true
+      },
+      "notes": "Art. 25 matches both texts; it is a single general duty and is not deferred. No duplicate: ordinance art. 63, par. 1 (lk-3008a560) is a different site-management rule."
+    },
+    {
+      "propositionId": "lk-ba18c6a4-7756-431e-a216-e2fc795e10c7",
+      "inputSha256": "f447279da7c744b9813b59fbca5ae07f1e2898e7858ce268d8d99d167002dbf9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3604488a2211f9f6d1f152ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d773254bb67ab25b2378959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cca836b5a026bc74a530ca3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beb6e2c8a3e25ba1809cd722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 3 and 4 of the decree (Gazette 29 April 2019, image pages): only an unproofread OCR copy is archived; not read for this item.",
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available.",
+        "Special-powers decrees 2020/002, 2020/034 and 2020/048 (temporary permit regime, listed as implementing decrees of the decree of 4 April 2019): not archived, not read; their duration and effect on permit procedures are unknown here."
+      ],
+      "attestation": {
+        "propositionSha256": "f447279da7c744b9813b59fbca5ae07f1e2898e7858ce268d8d99d167002dbf9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": false
+      },
+      "notes": "Art. 22 matches the French text item by item, and the art. 3 derogation is correctly stated. The Dutch column of item 2° reads 'opgelegde' by the applicant ('verzoeker') where the French reads imposed (by the permit); this does not affect the record, which follows the French. Art. 22 is not deferred. No duplicate."
+    },
+    {
+      "propositionId": "lk-bda88f6e-c65f-4d2e-a5aa-3cf8a4d7828e",
+      "inputSha256": "72f1e9840134a1202c7b29f9645b00628cd13d058594e85161fa6dc2de48ebca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a2a07d7d8478d7442d84e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20593c0c10ea16f25e8dde37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available.",
+        "Consumer price index series and values: not archived; resulting indexed amounts unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "72f1e9840134a1202c7b29f9645b00628cd13d058594e85161fa6dc2de48ebca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": true
+      },
+      "notes": "Ordinance art. 81, par. 8 (Dutch Justel text, read in full with pars. 1-9) and decree art. 44 support the indexation formula. The base is the decree's publication month, April 2019. These are administrative fines, so the Criminal Code Book I surcharge reading does not apply. Its only relationship is SPLIT_FROM, so no dependency digest is needed. The split parent lk-9fea7664 is SPLIT, not active, so it is no duplicate."
+    },
+    {
+      "propositionId": "lk-eb38a7bb-5d31-48ee-99b3-8de4dd9a837f",
+      "inputSha256": "ccecfebeb77a2656c7cde57e74f6373b50217608bee08ee85698e0f1aa507567",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0da4c91b12d19f9941dbdb11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-411b7fe409af21d55216db6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commencement decrees after the archived Justel lists (brussels-road-works-implementing-decree-2019-04-04-implementing-decrees-list, brussels-public-road-works-ordinance-2018-implementing-decrees-list): any decree not yet linked by Justel was not available."
+      ],
+      "attestation": {
+        "propositionSha256": "ccecfebeb77a2656c7cde57e74f6373b50217608bee08ee85698e0f1aa507567",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the Brussels ordinance on works on the public road, which binds every impetrant (any person carrying out a site on a Brussels public road or for whose account it is carried out), including construction contractors working on Brussels roads.",
+        "blind": false
+      },
+      "notes": "Art. 23, par. 2 matches both texts. Only the taxi directorate is named, unlike art. 19, and the record notes this. Art. 23 is not deferred. No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at ea13c6262a7943e897a756a37853b492066cda4e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  },
+  "notes": "Blind review of the prepared bundle. Eight members were in knownReviewExposure and are attested blind false; the law was still verified independently. Read in full: the Justel French decree of 4 April 2019, the Justel Dutch ordinance of 3 May 2018 (relevant books and the art. 95 note), and both Justel implementing-decree lists. Member digests checked equal at the base commit and at origin/main c2c0247."
+}

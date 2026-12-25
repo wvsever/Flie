@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a61230f30236804325eeee80",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "752622393c7e8d013cf6aebdf30a762fe7cbedf1",
+  "startedAt": "2026-12-24T09:36:56Z",
+  "completedAt": "2026-12-24T09:46:24Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-integral-water-policy-decree-2018-codified",
+      "sourceSha256": "76e52dc62ff41050b554d537b6277b8e9291a1d29ef796b6159426599924a70b"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03",
+      "sourceSha256": "5cbc5a7e5bee32c2d504e5284f6ea469c39f781f32949f499944866f0be4a024"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-46-56-2026-11-03",
+      "sourceSha256": "c3b13b986381d673371c4328efeace20561d813e593c7530adde4fa54c98bde0"
+    }
+  ],
+  "assigned": [
+    "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+    "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+    "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c6609597-61d5-4679-a3d0-26f2ce7bc3ac",
+      "inputSha256": "e22d8e924b7575360fa905fdabff2408bb501726e9b0b103d281db2a03eae81a",
+      "outputSha256": "1a6a02b6602509f7269c3f80908a698856513de8467b7ad2c0fc8de8838636c7",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus claude-w25-rev-a f1] The record's purpose is to state which dewatering discharges the § 5 limits reach ('dewatering water whose discharge is not classified'), yet it names only rubric 3 note h (dewatering exempted in rubric 53) and calls it unresolved whether discharge from a dewatering classified under subrubric 53.2 falls under the limits. The same archived rubric 3 text (version from 3 November 2026) answers this: rubric 3.8 classifies the discharge of dewatering water from a dewatering classified in rubric 53.1, 1°, 53.2 or 53.5 and lists four cases that are not classified (no annex 2C substances above the assessment values; none above ten times those values at most 1000 m³/day for at most six months; not potentially polluted water at most 1000 m³/day for at most six months; not potentially polluted water at most 1000 m³/day for public line infrastructure for the duration of the works). Those excepted discharges are 'voor de lozing niet ingedeeld' and so meet the § 5 limits, while a discharge classified under 3.8 is not reached by § 5, second subparagraph. For a construction site, where most dewaterings are classified under 53.2, this is the main route into the limits; omitting it and calling the point unresolved misstates the scope.",
+          "proposedCorrection": "Add rubric 3.8 (passage p-ab5c9999bcfb83604d2c17bd in flemish-vlarem-ii-1995, or the rubric 3 per-rubric source flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03, passage p-038ce67f10dff6c94c3455a6) as scope context, preferably by reference to lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506: discharges of dewatering water from a 53.1, 1°, 53.2 or 53.5 dewatering that fall within the 3.8 exceptions are not classified and are bound by the § 5 limits; discharges classified under 3.8 follow their own permit/sectoral regime. Replace the 'unresolved scope' sentence accordingly and keep only what really stays open (for example how 'potentially polluted' is assessed).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Rubric 3.8 in the per-rubric source flemish-vlarem-ii-annex-1-rubrics-2-3-2026-11-03 (version 1553162, from 3 November 2026, passage p-038ce67f10dff6c94c3455a6) reads 'Het lozen van bemalingswater, afkomstig van een bemaling, ingedeeld in rubriek 53.1, 1°, 53.2 of 53.5.' and 'De volgende inrichtingen zijn niet ingedeeld in deze rubriek:' followed by cases a) to d), quoted as e16-e21. A new condition states rubric 3.8 and its four unclassified cases as scope context with a reference to lk-5ab0ef1b-ca7f-434b-b934-b3ceeb890506 (which states its classes): such a discharge, unless another subrubric of rubric 3 classifies it, is dewatering water 'dat voor de lozing niet ingedeeld is' (e2) and is reached by the § 5 limits; a discharge classified under 3.8 is not. The 'unresolved scope' limitation is replaced: what stays open is whether another subrubric (such as 3.4) can classify a discharge 3.8 leaves unclassified ('niet ingedeeld in deze rubriek' is limited to 3.8), whether water within exception a) or b) is 'niet-verontreinigd bemalingswater' under art. 6.2.2.1.1 § 1, 4°, and the case assessment of 'potentieel verontreinigd bemalingswater' (defined in art. 1.1.2, read in the Codex copy of 13 December 2026). Title and quantities updated.",
+          "resolutionEvidence": [
+            "e2",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-038ce67f10dff6c94c3455a6"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-a f2] The section 6.2.2 scope (non-polluted dewatering water, municipalities with a definitively adopted zoning plan) and rubric 3 note h are already stated in the ACTIVE scope record lk-a0aeede0-3e44-43cd-99b8-f90a41631124, and the water-policy-decree context is held in lk-84133a1c-d40c-4a0c-886d-54385754537d; this reference record repeats them rather than linking them.",
+          "proposedCorrection": "Link these context items to lk-a0aeede0-3e44-43cd-99b8-f90a41631124 and lk-84133a1c-d40c-4a0c-886d-54385754537d instead of restating them, or note the overlap explicitly.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted as a cross-reference. The section 6.2.2 scope condition and the rubric 3 note 2 h) condition now name lk-a0aeede0-3e44-43cd-99b8-f90a41631124, where both are also stated (its e5, e7 and e12 quote the same passages), and the water-policy-decree condition names lk-84133a1c-d40c-4a0c-886d-54385754537d, which states art. 2.6.2.1 as a rule. The context items stay, labelled, because the scope of the § 5 limits is what this reference record is for; no typed relationship was added.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e14", "e15"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus claude-w25-rev-b f1] The section 6.2.2 scope statement (art. 6.2.2.1.1 § 1, 4°, and the zoning-plan condition) and rubric 3 note 2 h) are also stated in lk-a0aeede0-3e44-43cd-99b8-f90a41631124. This record is now a context reference rather than a second rule statement, so this is overlap and not a true duplicate. A cross-reference would avoid restating them in two places.",
+          "proposedCorrection": "Name lk-a0aeede0-3e44-43cd-99b8-f90a41631124 in the section 6.2.2 scope condition, or link it with a relationship.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same point as f2: the section 6.2.2 scope condition and the rubric 3 note 2 h) condition now name lk-a0aeede0-3e44-43cd-99b8-f90a41631124.",
+          "resolutionEvidence": ["e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-070110455d009df6ac93da7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6faa975d393413120da213da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb5ff32856e85da5a15671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038ce67f10dff6c94c3455a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-616080d736b9a0de54f47319",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638b4e6340bf9254e701d353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e00d013f49a9c02a4fff279b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-7b940a3b-d70e-4225-92d9-29eb66c0892e": "45ef672dc0222bdc4afa2be510c7ce127be0a8fa571994511b7f9131099cc9aa"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995, flemish-vlarem-ii-1995-codex-2026-12-13 and the per-rubric annex 1 sources) were used.",
+        "Water-catchment decrees of 1985 (flemish-water-catchment-activities-decree-1985, flemish-water-catchment-delineation-decree-1985): not read for dewatering.",
+        "Conditions for a discharge classified under rubric 3.8 (sectoral conditions or permit): not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: rubric 3.8 added as scope context of the § 5 limits; open scope points narrowed; cross-references to lk-a0aeede0, lk-84133a1c and lk-5ab0ef1b."
+    },
+    {
+      "propositionId": "lk-c4fa447f-4bf6-4289-adaa-a61a01c827da",
+      "inputSha256": "58a42d9a4684640535b10482f60e2d7f1136d7b2ec03b6db4677d4afaff7eecf",
+      "outputSha256": "1403c8b7e3978bef497884a6c9257a776bde8eca418a03b4107169fa0a30f373",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 4.1.9.5.1 § 1, 3° b) to d) (information on documents that third-party undertakings must publish with their permit applications where management has a right of inspection, the information needed to give opinions with full knowledge, and any voluntary EMAS participation) are also operator duties towards the committee. The record says they were read but not claimed, yet calls itself the content statement of § 1; a reader could take the action list as complete.",
+          "proposedCorrection": "Add § 1, 3° b) to d) to the action with quotations, or say in the title and action that they are left out on purpose and are covered nowhere else.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Art. 4.1.9.5.1 § 1, 3°, b) to d) (passage p-c50ed17d8818122bccfaa0d7) is quoted as e11 and added to the title and the action, so the action now covers § 1, 1° to 6°; the limitation that said b) to d) were read but not claimed is corrected. The currency limitation now states that the Codex copy of 13 December 2026 lists arts. 4.1.9.1.1 and 4.1.9.5.1 only as 03/11/2026 - ... with the same text.",
+          "resolutionEvidence": ["e9", "e11", "p-c50ed17d8818122bccfaa0d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92e4f4bb2c0fe93befa13ff2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c50ed17d8818122bccfaa0d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeec1c90943cadc8ea8659ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995, flemish-vlarem-ii-1995-codex-2026-12-13 and the per-rubric annex 1 sources) were used.",
+        "Federal labour law on setting up a committee for prevention and protection at work: outside the record's claim, not read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: § 1, 3°, b) to d) quoted and added; currency limitation updated."
+    },
+    {
+      "propositionId": "lk-ce444134-b877-4b7b-aeb2-b5e804bf0cc8",
+      "inputSha256": "adf08568c5efd532917abe44387cdc92e8759619f13354b1f83f9250fd7513e6",
+      "outputSha256": "d1ccf2fb3006fc74c4710f8bc54457ce407f3af026e66b057ea8d01bd6e82b45",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus claude-w25-rev-b f1] Art. 6.5.5.5 also puts certificate duties on a different actor, the recognised technician or environmental expert: from 1 March 2009 for buried tanks, with reasons when a tank is filled, and from 1 October 2019 for removed above-ground tanks. Both are triggered by the same decommissioning and give evidence of it, so keeping them here is defensible. A separate certificate record would be cleaner if the minister sets the certificate's content.",
+          "proposedCorrection": "Optionally state the technician's certificate duties in their own record linked to this one; otherwise explain in the limitations why they are kept here.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Resolved by the reviewer's second option: a limitation now explains why the technician's or expert's certificate duties stay in this record (art. 6.5.5.5 ties them to the same decommissioning and they attest that it followed the rules of the trade) and notes the minister's power over the certificate's content and form ('De Vlaamse minister kan de verdere minimaal vereiste inhoud en de vorm van het attest vaststellen'), also raised in the notes of claude-w25-rev-a. No split: the reviewer called keeping them here defensible. The currency limitation now reflects the Codex copy of 13 December 2026.",
+          "resolutionEvidence": ["e3", "e5", "p-a430c144d87dbdee2cd50dd1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a430c144d87dbdee2cd50dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic texts of VLAREM II and its amending decrees: not read; the archived Codex Vlaanderen consolidations (flemish-vlarem-ii-1995, flemish-vlarem-ii-1995-codex-2026-12-13 and the per-rubric annex 1 sources) were used.",
+        "Ministerial decree on the content and form of the decommissioning certificate: not archived/read."
+      ],
+      "notes": "LR5 improvement 2026-12-24: limitations only (why the certificate duties stay here, ministerial power, currency)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9463 propositions, worktree at main 752622393c7e with the three corrections"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 9463 records, 3569 edges, 0 errors, 30 warnings (none on the assigned records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-0c095f3f-6462-47ec-a02d-edb50c37b489",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 20ee02a0698d; only INFO DIFFERS_FROM_MAIN"
+    },
+    {
+      "command": "Factory validate.history fr-56731b8b-4a39-403e-abb9-84da59b2fe1f",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true; IMPROVEMENT_CHAIN_REQUIRED warnings name the inputSha256 -> outputSha256 used here"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-a61230f30236804325eeee80, fence 1773 (scope improvement:lp-814a9c83130b05e2c1a6a6e0), routed by improvement.plan fr-0094364f-2282-4f64-b125-884f64f4adb2. Findings handled: the FINAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b of lp-814a9c83130b05e2c1a6a6e0 (one MAJOR, four MINOR), all resolved. Twin defect reported, not edited: unassigned lk-7b940a3b-d70e-4225-92d9-29eb66c0892e reads § 5 as applying 'only to non-classified dewatering' and does not mention rubric 3.8."
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
   "kind": "obligation",
   "title": "VLAREM II art. 5.16.3.3, § 3, 1°-3° (version from 1 January 2026): operations on refrigeration installations or heat pumps where refrigerant may escape are done by competent refrigeration technicians; the necessary precautions are taken so that escaping refrigerant does not hinder the neighbourhood or pollute the environment; installations are maintained to EN 378 or an equivalent code of good practice and regularly examined by a competent technician, leaks are repaired immediately followed by a new leak-tightness check, and results are entered in a register available to the supervising official; the permit may set the modalities and frequency of the examinations",
@@ -137,7 +137,8 @@
     "§§ 6 to 8 add the 14-day repair deadline, leak-loss limits and logbook (separate propositions). Under § 5 (p-407d00c046de4acd9048f66a) they apply to installations with a nominal refrigerant charge of 3 kg or more of ozone-depleting substances, and to installations with fluorinated greenhouse gases of 5 t CO2-eq or more; labelled hermetically sealed installations below 10 t CO2-eq (fluorinated gases) or 6 kg (ozone-depleting substances) are excluded.",
     "§ 3, 1° to 3°, is kept in one record: it is one maintenance paragraph for the same operator and installation, points 2° and 3° concern the same examinations, and art. 6.8.1.2 refers to the three points together. § 3, 4° (inspection of air-conditioning systems above 70 kW) is not covered here.",
     "LR5 improvement 2026-12-23 (review findings of claude-20261223-rv947): added the equivalent code of good practice, moved the precautions from the conditions to the action, stated the extension to non-classified installations and the 3 kg threshold of § 5, and replaced the reference to the split record lk-14e59202-e1ac-4b42-819b-5a57e5f78cdd. It also answers the earlier findings of run-lr5-opus-w16-b729-a and -b. This revision is not yet independently reviewed.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-23: split into lk-ebbd5fa3-d8d5-4f94-8d49-4c1e14a4137a (1°, competent technicians), lk-213879b6-8348-4722-913d-feef0068fe50 (2°, precautions), lk-07171c69-110c-40e4-ab0c-69b5fa1d6882 (2° and 3°, maintenance, examination, register and permit power) and lk-e1c76e6c-6418-4b95-a4e4-be8e5675d508 (2°, repair and new check when a leak is found). The earlier reason for keeping § 3, 1° to 3°, together no longer applies. This record keeps its original text, evidence and history and is no longer the current statement; use the successors."
   ],
   "secondOpinions": [
     {
@@ -153,5 +154,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining rules of VLAREM II art. 5.16.3.3, § 3, 1° to 3°, with different triggers that can be amended separately; found by the final review of claude-20261223-fr947 (23 December 2026). Original text kept unchanged.",
+    "successorIds": [
+      "lk-ebbd5fa3-d8d5-4f94-8d49-4c1e14a4137a",
+      "lk-213879b6-8348-4722-913d-feef0068fe50",
+      "lk-07171c69-110c-40e4-ab0c-69b5fa1d6882",
+      "lk-e1c76e6c-6418-4b95-a4e4-be8e5675d508"
+    ]
+  }
 }

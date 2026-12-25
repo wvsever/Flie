@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-77eba064-8a55-49b9-bd5f-371e62b8cabf",
   "kind": "obligation",
   "title": "ORES gas connection regulation (2014), section III.b: the meter is supplied, installed and owned by the GRD; in new buildings or buildings undergoing major renovation within the meaning of art. 26 § 3 of the Walloon gas decree that are occupied by several URDs, meters are individual (unless derogations under art. 26 § 3) and grouped, save exceptions; the meter room must meet legal rules, standards and prescriptions and stay dry, ventilated and unobstructed; the URD or owner keeps the seals and reports damage or anomalies to the GRD promptly; where the building is not near the public-domain boundary the GRD may, in compliance with arts. 61 § 1 and 95 § 4 of the R.T. Gaz, have the meter placed in an outside cabinet at the boundary at the URD's or owner's cost",
@@ -107,6 +107,7 @@
     "'URD' (utilisateur du réseau de distribution) is the network user whose internal installation is connected, normally the building owner or occupant; a construction company is the URD only for its own premises and otherwise acts for the URD or owner, so the duties fall on the client unless the contract transfers them.",
     "What counts as 'major renovation' follows art. 26 § 3 of the Walloon gas decree of 19 December 2002, which was not read; arts. 61 § 1 and 95 § 4 of the R.T. Gaz, which condition the outside cabinet, were not read either. p-172fe6b82095732212ead192 is a context passage.",
     "For Flie: a renovation or new-build project could carry a checklist item 'meter room per GRD prescriptions' entered by the company; Flie must not certify the room.",
+    "LR5 improvement 2026-12-24: split into lk-49a8f8ff-493b-4d3d-8696-fe8efaafe4ae (individual grouped meters in new or majorly renovated multi-URD buildings); lk-239e9eba-5734-4b50-8b69-d1774fe71e7f (meter room conditions); lk-c0491758-37ec-49e4-b2c9-866f2ac9575a (custody of seals and prompt reporting); lk-0ca82e02-574d-427f-a45f-a8f6fcb2e1bb (outside cabinet at the boundary). This record keeps its original meaning and history and is no longer the record to cite.",
     "Research proposition reviewed by Opus against the saved texts, not validated: not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -117,14 +118,15 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
-    "propositionSha256": "30db9d5faac63af35c0c69ec0cf5bfb0d33a2ba3d32788ec4c423452b0922859",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): section III.b of the 2014 ORES regulation supports the claim; the longer quote and the outside-cabinet wording now include the condition 'dans le respect des articles 61, §1 et 95, §4 du R.T. Gaz', as the text says. Operator conditions, not law; the duties fall mainly on the network user or owner."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining independently amendable rules with different actors or triggers; two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-49a8f8ff-493b-4d3d-8696-fe8efaafe4ae",
+      "lk-239e9eba-5734-4b50-8b69-d1774fe71e7f",
+      "lk-c0491758-37ec-49e4-b2c9-866f2ac9575a",
+      "lk-0ca82e02-574d-427f-a45f-a8f6fcb2e1bb"
+    ]
   }
 }

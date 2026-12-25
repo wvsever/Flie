@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-cc3354e1-195f-4160-a50d-8cbcbf9072e3",
+  "propositionDigest": "ed615b9c6fbf2a52e1e5d9110908f1200f70907dc2c3dc570b89c1b4205a6c5f",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-environment-technical-amending-decree-2026-10-16": "8116c7de8d0bc6f71ce7c1b3c91f00b5ccc51cca805234c4d0710c9b6b66f5fd",
+    "flemish-soil-decree-2006": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+    "flemish-vlarebo-2007": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad",
+    "special-act-institutional-reform-1980-08-08": "66234c75f267d54160af07d88269af9e0117eb27b7faa297ea892ad29e1f5ffc"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-25",
+  "reviewerSession": "claude-20261225-rv875v",
+  "resultReference": "docs/legal-knowledge/review/results/lp-9b0235315953234b79933a2a-INITIAL_REVIEW-claude-20261225-rv875v.json",
+  "resultSha256": "f40d8ee9431fe862fddb1c69d71d632a36962ee006c9a9426a6e32d1f166095f",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "PARTIALLY_CORRECT",
+      "rationale": "OVAM's duty is right; the minister's power is wrongly filed as an exception.",
+      "reviewedScope": "VLAREBO arts. 153 to 157 and 236, and Soil Decree arts. 124 to 128",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The ninety-day term, the notice and the appeal are not mentioned.",
+      "reviewedScope": "VLAREBO arts. 153 to 157 and 236, and Soil Decree arts. 124 to 128",
+      "evidenceRefs": [
+        "p-dd6ce39a0164560391ab8aec",
+        "p-472561104d8a5a07286a7248",
+        "p-84f8ee8d30090de187bffe15"
+      ],
+      "missingSources": []
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The whole of art. 156 is quoted and covers every stated claim.",
+      "reviewedScope": "The claims stated in the record",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "In force since 1 June 2008 under art. 236; the archived consolidation shows no later version or end of art. 156.",
+      "reviewedScope": "Art. 156 on 25 December 2026",
+      "evidenceRefs": ["e1", "p-b2fec9a6ae9ef50980dfefdd"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "NOT_APPLICABLE",
+      "rationale": "The rule binds OVAM and empowers the minister.",
+      "reviewedScope": "VLAREBO arts. 153 to 157 and 236, and Soil Decree arts. 124 to 128",
+      "evidenceRefs": ["e1"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Construction company",
+        "jurisdiction": "BE-VLG",
+        "facts": ["Did not commission or carry out a waterbed investigation"]
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "A duty of OVAM and a separate power of the minister.",
+      "reviewedScope": "VLAREBO arts. 153 to 157 and 236, and Soil Decree arts. 124 to 128",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNIQUE",
+      "rationale": "No other record cites art. 156.",
+      "reviewedScope": "Records that cite art. 156",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The enforcement power is modelled as an exception and OVAM's assessment is not shown as the trigger.",
+      "reviewedScope": "VLAREBO arts. 153 to 157 and 236, and Soil Decree arts. 124 to 128",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "It is a rule for the authority. It gives background for dredging or bank works where a waterbed investigation is under way.",
+      "reviewedScope": "Construction companies in Flanders",
+      "evidenceRefs": ["e1", "p-84f8ee8d30090de187bffe15"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "NON_ATOMIC"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "MISSING_CONDITION"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INCORRECT_TIMING"
+    },
+    {
+      "findingId": "f5",
+      "subcode": "MISSING_CONTEXT"
+    }
+  ]
+}

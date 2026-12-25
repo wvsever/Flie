@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-96c7aa97-fd92-41a0-bea2-b958ab4000ec",
+  "kind": "financial",
+  "title": "COBRACE art. 2.5.3: whoever files an approval application under the ordinance pays a file fee of 50 euro, due on the date of filing",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-75a9a8b0d5369ea352cf3ece",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Elke natuurlijke of rechtspersoon die een erkenningsaanvraag bedoeld in onderhavige ordonnantie indient, moet een dossierrecht betalen"
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-75a9a8b0d5369ea352cf3ece",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bedrag van het dossierrecht bedoeld in het eerste lid is vastgelegd op [1 50]1 euro voor een erkenningsaanvraag."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-75a9a8b0d5369ea352cf3ece",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het dossierrecht bedoeld in het eerste lid is verschuldigd op de datum waarop de natuurlijke of rechtspersoon de erkenningsaanvraag indient."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-air-climate-energy-code-2013",
+      "sourceSha256": "3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a",
+      "passageId": "p-75a9a8b0d5369ea352cf3ece",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<ORD 2018-07-23/10, art. 22, 007; Inwerkingtreding : 01-11-2018>"
+    }
+  ],
+  "actor": {
+    "text": "Every natural or legal person who files an approval application under the ordinance.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Pay the file fee.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Due on the date on which the application is filed.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The amount was set by the ordinance of 23 July 2018, in force 1 November 2018.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "50 euro per approval application.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Ordinance of 2 May 2013 holding the Brussels Code of Air, Climate and Energy Management (COBRACE / BWLKE), Dutch text updated to 28 March 2025 (source brussels-air-climate-energy-code-2013, SHA-256 3ecf26ae…), art. 2.5.3. Later amendments and whether this wording is in force on 23 December 2026 were not verified. The equally authentic French text of the same provisions (source brussels-air-climate-energy-code-2013-fr) was read alongside and says the same. Justel amendment markers such as '[3 … ]3' are part of the quoted text.",
+    "Whether the amount is indexed is not stated in the article.",
+    "Split on 23 December 2026 from lk-a2c661ce-ce3d-4db1-a43d-12c133e06830; this record states only the file fee for an approval application (art. 2.5.3).",
+    "Research proposition, not validated, not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "authorityType": "LEGISLATION",
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-11-01",
+      "evidenceIds": ["e4"],
+      "note": "Start of the amount of 50 euro in Art. 2.5.3 of the Brussels Code of Air, Climate and Energy Management, set by the Ordinance of 23 July 2018 from 1 November 2018. The duty to pay a file fee is older."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-a2c661ce-ce3d-4db1-a43d-12c133e06830",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the file fee for an approval application (art. 2.5.3)."
+    }
+  ],
+  "review": null
+}

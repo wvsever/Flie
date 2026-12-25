@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fdeb92af5eb973fc7a347cf6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "1ff93b67c13b4629059aa84c5377893bc3684525",
+  "startedAt": "2026-12-25T05:12:36Z",
+  "completedAt": "2026-12-25T05:19:15Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": ["lk-7f187cb1-0c3c-45c1-84be-444ed249ec66"],
+  "items": [
+    {
+      "propositionId": "lk-7f187cb1-0c3c-45c1-84be-444ed249ec66",
+      "inputSha256": "7ea64c792d501a4474d94fa4860e49b8cfc4edae8ff358c15aa5f9a4ffc2253e",
+      "outputSha256": "35eb16ea62df7bfc714f8cff642f2d2f13bd05d1bcde76fcca5987f6c7ae51df",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-w25-rev-a f1] The record has no exceptions. VLAREBO art. 21, second paragraph (Codex version 1494946, from 12 February 2024, the only archived version) excludes from the risk-installation list installations closed before 11 February 1946, temporary and mobile or movable installations or activities (DABM art. 5.1.1, 11° and 10°), functional paving with distinguishable waste on existing soil, and installations within soil-remediation works whose conformity certificate counts as notification or permit; Annex I footnote (4) further imports the VLAREM I (31 May 2015) rubric notes and exceptions. A reader of this record would treat every pesticide-manufacturing installation begun before 1 June 2015 as category B without these binding scope exclusions; the twin Annex I row records carry them.",
+          "resolution": "RESOLVED",
+          "missingSource": "flemish-vlarebo-2007 art. 21 (version 1494946), passage p-b564b7b32e629bfb1133cd69; Annex I footnote (4), passage p-403138232dbe0e5bd7f90790",
+          "proposedCorrection": "Add evidence quotes from p-b564b7b32e629bfb1133cd69 (art. 21, first paragraph 1° and 2°, and second paragraph 1° to 5°) and p-403138232dbe0e5bd7f90790 (footnote (4)); add the five art. 21 exclusions as exceptions and the footnote (4) import as an UNKNOWN exception (VLAREM I list not archived); add the condition that installations begun after 31 May 2015 fall under column 8 of the DABM classification list instead; set legalValidity.applicationFrom to 2024-02-12 (art. 21 version start), as on the twin records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in the archived VLAREBO Codex text (flemish-vlarebo-2007): art. 21, version 1494946 from 12 February 2024 (no end date; the only archived version), first paragraph 1° places in Annex I the risk installations whose operation began before 1 June 2015 and 2° sends those begun after 31 May 2015 to column 8 of the DABM art. 5.2.1, § 1 classification list; its second paragraph, 1° to 5°, says the listed installations (closed before 11 February 1946; temporary under DABM art. 5.1.1, 11°; mobile or movable under art. 5.1.1, 10°; functional paving with clearly distinguishable waste on existing soil; installations within soil-remediation works whose conformity certificate counts as notification or environmental permit) are not risk installations. Annex I footnote (4) (version 1356683) applies the VLAREM I (31 May 2015) rubric explanations, notes and exceptions. Added evidence e6 to e15 with exact quotations, the five exclusions as an exception, the footnote (4) import as an UNKNOWN exception (VLAREM I not archived), a condition for art. 21, first paragraph 1° and 2° (column 8 not archived, nothing stated about it) and footnote (1), and moved applicationFrom to 2024-02-12. Row 5.5 and category B unchanged.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e7",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e4"],
+          "explanation": "[Opus claude-w25-rev-b f1] The record states the Annex I row 5.5 (Fabricage van pesticiden, category B) correctly, but it omits the scope article that decides whether an installation is a listed risk installation at all. VLAREBO art. 21 (Codex version 1494946, in force since 12 February 2024, no future version archived; passage p-b564b7b32e629bfb1133cd69), second paragraph, excludes from the Soil Decree and VLAREBO: installations closed before 11 February 1946; temporary installations and activities (DABM art. 5.1.1, 11°); mobile or movable installations or activities (DABM art. 5.1.1, 10°); functional paving with clearly distinguishable waste on existing soil; and installations within soil-remediation works whose conformity certificate counts as notification or permit. Its first paragraph, 2°, sends installations begun after 31 May 2015 to column 8 of the DABM classification list, and Annex I footnote (4) (p-403138232dbe0e5bd7f90790) imports the explanations, notes and exceptions of the VLAREM I rubric as in force on 31 May 2015, which is not archived. The record has an empty exceptions array and only a generic condition, so a reader cannot see these exclusions, which matter for temporary and mobile construction-site installations.",
+          "proposedCorrection": "Add the five art. 21, second-paragraph exclusions as exceptions (version 1494946, p-b564b7b32e629bfb1133cd69), the art. 21, first paragraph, 2° condition that installations begun after 31 May 2015 fall under column 8 of the DABM art. 5.2.1, § 1 classification list (not read, so nothing is stated about them), and the Annex I footnote (4) import of VLAREM I (31 May 2015) rubric exceptions as UNKNOWN (p-403138232dbe0e5bd7f90790). Move legalValidity.applicationFrom to 2024-02-12 with art. 21 as the latest-starting quoted part. Keep the row and category unchanged.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Accepted. Verified in the archived VLAREBO Codex text (flemish-vlarebo-2007): art. 21, version 1494946 from 12 February 2024 (no end date; the only archived version), first paragraph 1° places in Annex I the risk installations whose operation began before 1 June 2015 and 2° sends those begun after 31 May 2015 to column 8 of the DABM art. 5.2.1, § 1 classification list; its second paragraph, 1° to 5°, says the listed installations (closed before 11 February 1946; temporary under DABM art. 5.1.1, 11°; mobile or movable under art. 5.1.1, 10°; functional paving with clearly distinguishable waste on existing soil; installations within soil-remediation works whose conformity certificate counts as notification or environmental permit) are not risk installations. Annex I footnote (4) (version 1356683) applies the VLAREM I (31 May 2015) rubric explanations, notes and exceptions. Added evidence e6 to e15 with exact quotations, the five exclusions as an exception, the footnote (4) import as an UNKNOWN exception (VLAREM I not archived), a condition for art. 21, first paragraph 1° and 2° (column 8 not archived, nothing stated about it) and footnote (1), and moved applicationFrom to 2024-02-12. Row 5.5 and category B unchanged.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e7",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-a f2] Annex I also lists 5.1 (preparing or formulating pesticides, other than 5.4, B) and 5.4 (production of pesticides by annual capacity, B in both bands) in the same table; 5.5 'Fabricage' overlaps 5.4 'Productie'. The category is the same, so no conflict, but a short pointer would help matching an actual installation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Optionally note in limitations that rows 5.1 and 5.4 (both category B) may also describe the same installation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Verified in Annex I version 1356683 (p-fe1280d007e83e5ce2779b9e, p-cf622d7d058916cb5ee273a9): rubric 5.1. 'Inrichtingen voor het bereiden of het formuleren van pesticiden, andere dan die, vermeld in rubriek 5.4' is category B, and rubric 5.4. 'Productie van pesticiden met een jaarcapaciteit' is category B in both capacity bands. Added a limitation that an installation may match more than one of these rows.",
+          "resolutionEvidence": ["p-fe1280d007e83e5ce2779b9e", "p-cf622d7d058916cb5ee273a9"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus claude-20261224-lr7-dates-158 f1] The record does not state the exclusions of VLAREBO art. 21, second paragraph (closed before 11 February 1946; temporary; mobile or movable; functional paving with distinguishable waste; soil-remediation works), nor that column 8 of the classification list applies to operation begun after 31 May 2015. It only says that scope and exceptions must match. The start date is right for the Annex I wording that is quoted.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 21 exclusions and the later-installations route, as on the other Annex I records; the start date then becomes 12 February 2024.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4"],
+          "resolutionNote": "Accepted. Verified in the archived VLAREBO Codex text (flemish-vlarebo-2007): art. 21, version 1494946 from 12 February 2024 (no end date; the only archived version), first paragraph 1° places in Annex I the risk installations whose operation began before 1 June 2015 and 2° sends those begun after 31 May 2015 to column 8 of the DABM art. 5.2.1, § 1 classification list; its second paragraph, 1° to 5°, says the listed installations (closed before 11 February 1946; temporary under DABM art. 5.1.1, 11°; mobile or movable under art. 5.1.1, 10°; functional paving with clearly distinguishable waste on existing soil; installations within soil-remediation works whose conformity certificate counts as notification or environmental permit) are not risk installations. Annex I footnote (4) (version 1356683) applies the VLAREM I (31 May 2015) rubric explanations, notes and exceptions. Added evidence e6 to e15 with exact quotations, the five exclusions as an exception, the footnote (4) import as an UNKNOWN exception (VLAREM I not archived), a condition for art. 21, first paragraph 1° and 2° (column 8 not archived, nothing stated about it) and footnote (1), and moved applicationFrom to 2024-02-12. Row 5.5 and category B unchanged.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e7",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-403138232dbe0e5bd7f90790"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bebb0078352e4f28b8f4d039",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (imported by Annex I footnotes (2) to (4)): not archived; rubric-specific explanations, notes and exceptions for rubric 5.5. stay UNKNOWN.",
+        "DABM (decree of 5 April 1995) art. 5.1.1, 10° and 11° and column 8 of the art. 5.2.1, § 1 classification list: not archived or not read; the record states nothing about installations begun after 31 May 2015.",
+        "Belgian Official Gazette texts of the amending decrees behind the Annex I version of 1 April 2019 and the art. 21 version of 12 February 2024: not archived."
+      ],
+      "notes": "LR5 improvement 2026-12-25: art. 21 VLAREBO scope and exclusions and Annex I footnotes (1) and (4) added; start date moved to 2024-02-12."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-0d4759ff-e49c-4e9b-93d8-5498b3e43d69 and validate.history fr-d5dbdfd6-8df8-4f10-a576-315a824b34e3",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid; local legal-review.py check and legal-factory.py graph 0 errors"
+    }
+  ],
+  "notes": "Improvement of the single IMPROVE record of plan lp-6e59eda8963fdf77b85bce4b. Twin Annex I row records without the art. 21 scope and exclusions are not edited (unassigned)."
+}

@@ -1,0 +1,497 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-58b2c95aab8836ecbbc4e711",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aae41979032e7bbaab5a462742204d98f0868ecc",
+  "startedAt": "2026-12-24T14:23:34Z",
+  "completedAt": "2026-12-24T14:32:04Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-industrial-emissions-decree-2026-10-01",
+      "sourceSha256": "f930a0e89f286c2435ad67828b375137569c5ac5f058222d1bf2e87732bacb86"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    }
+  ],
+  "assigned": [
+    "lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04",
+    "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+    "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+    "lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f",
+    "lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e6f87f5-1aba-41d9-8097-bc87bf474f04",
+      "inputSha256": "89d1323761149f470c8fb7a7bb2ee71fc5e63f44d4a304e3e0065164b24810c7",
+      "outputSha256": "0fc046c4c89e5b2d407a0e6e10286c8e83b9cda088de21d236fccf6c92839156",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e18", "e19", "e20"],
+          "proposedCorrection": "Add a limitation that Soil Decree art. 31 has a future version with a commencement still to be set by the Flemish Government, not read as current law.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] Soil Decree art. 31 also has an archived future version (Codex 1429116, start 3000-01-01, DateToBeDeterminedByFlemishGovernment) that the record does not mention; the current version is correctly used, but the limitation should say that the one-off terms may change when that version commences.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the archive holds a future version of Soil Decree art. 31 (Codex 1429116, StartDatum 3000-01-01, StartDatumConditie 'DateToBeDeterminedByFlemishGovernment') whose §§ 1 and 2 read the same as current version 1329949. A dated limitation now says so and that the one-off terms may change when it commences.",
+          "resolutionEvidence": [
+            "p-7fe3d3d7397eafa5c1229b9d",
+            "p-1d9ca83c9dd69146f4937e09",
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "evidenceIds": ["e5", "e6"],
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] Rubric 2.3.7 c) and d) cover the same storage awaiting treatment and treatment of dredged material as 2.2.8 a) and b) when linked to a mono-landfill of item a); the record says the rows are marked 'A, I' but does not say what the letter I means (VLAREBO art. 22 refers to installations marked I in the 'Categorie' column for the municipal inventory). Small clarity point; the row-choice question is already left open in the limitations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition 3 now explains the letter I: VLAREBO art. 22, first paragraph, 2° (version 1381321 from 1 January 2019) puts in the municipal inventory land on which only installations closed before 11 February 1946 (art. 21, second paragraph, 1°) marked I in the 'Categorie' column were located. Quoted as new evidence.",
+          "resolutionEvidence": ["e5", "e6", "p-689a5098b8e5d5d439f1601d"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "evidenceIds": ["e18", "e19", "e20", "e23"],
+          "proposedCorrection": "Keep the row classification and category A meaning here; move or link the art. 31 owner term and exemptions as DEPENDS_ON/context to their own records.",
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-b f1] The owner's one-off term under Soil Decree art. 31, § 1, 2°, and § 2, 2°, b) (and the art. 31, § 3 owner exemption and art. 64, § 1 transfer cases) are separate, independently amendable rules with another actor and trigger; they are correctly quoted but would be better held in linked records rather than as claims of the rubric 2.2.8 row.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Kept the art. 31 owner term, the art. 31, § 3 exemption and the art. 64, § 1 transfer cases as context, because no separate record of the art. 31, § 2, 2°, b) owner term exists to link to (grep of the corpus for passage p-ebd4450c8c76bf131a38bf47 finds only this record, its two rubric twins, the O-legend record and lk-68560b7a, which covers category O). A dated limitation states that they are separate rules with their own actor and trigger, quoted only as context.",
+          "resolutionEvidence": ["e18", "e19", "e20", "e23"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "proposedCorrection": "Quote headings 2.2 and 2.3 and say that 2.2.8 stands under storage and useful application and 2.3.7 under storage and disposal; keep the mixed-site case as open.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "id": "f4",
+          "explanation": "[Opus claude-20261224-fr20 f1] Rubric 2.2.8 stands under heading 2.2 'Opslag en nuttige toepassing van afvalstoffen' and rubric 2.3.7 under heading 2.3 'Opslag en verwijdering van afvalstoffen'. The record presents 2.3.7 only as a different row for the same material and says the choice between them is not stated. The headings point to useful application (recovery) against disposal. Both rows give category A, so the soil category does not change; only the extra mark I differs.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in annex I fragment version 1540429: block 17 reads '2.2 Opslag en nuttige toepassing van afvalstoffen' and block 91 '2.3 Opslag en verwijdering van afvalstoffen'. Condition 3 now quotes both headings; the mixed-site limitation keeps the row choice open and notes that both rows give category A.",
+          "resolutionEvidence": [
+            "p-69d966f71da0e8828495b495",
+            "p-70d53f886007e65e35b939fd",
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Add to the actor or a condition: on bankruptcy of a trader or company that owns the risk land the curator takes the initiative (arts. 34 and 123, § 1).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "explanation": "[Opus claude-20261224-fr20 f2] The action lists bankruptcy as a trigger, but the actor field names only the operator and the transferor. Soil Decree arts. 34 and 123, § 1, give the initiative on bankruptcy to the curator, within sixty days of establishing that the bankrupt trader or company owns risk land; the trigger is the bankruptcy of the owner of the land, not of an operator who does not own it. The row and legend themselves are rendered correctly, hence minor.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: Soil Decree art. 34 (version 1124453) and art. 123, § 1 (version 1248661) put the investigation on bankruptcy of a trader or company owning risk land on the initiative of the curator, art. 123, § 1 within sixty days after establishing that the bankrupt owns risk land. The actor now says so, with both quoted as evidence.",
+          "resolutionEvidence": ["p-495fa598aba771ad91d1021b", "p-409966f54ae2115b642d6c8b"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/6/text",
+          "proposedCorrection": "Add that the column meant is the one headed 'VLAREBO', numbered column 7 in the list from 3 November 2026.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e11"],
+          "id": "f6",
+          "explanation": "[Opus claude-20261224-fr20 f3] VLAREBO art. 21 speaks of column 8 of the classification list, and the record follows that wording. In the archived VLAREM II annex 1 (legend, version from 3 November 2026) the column headed 'VLAREBO' is numbered column 7. A reader who opens the current list looks in the wrong column.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: the VLAREM II classification list (BIJLAGE 1, 'Art. Toelichting (vanaf 2026-11-03)') has the legend heading 'Kolom 7 “VLAREBO”' (text line 46886); the industrial emissions decree of 1 October 2026, art. 40, 6°, replaces 'Kolom 8 \"VLAREBO\"' by 'Kolom 7 \"VLAREBO\"'. Condition 6 now notes the renumbering, quoting the legend heading.",
+          "resolutionEvidence": ["p-37b7a3974f7eb33e52dd0c1d", "p-53a743f61f08e6347ff5d41c", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70d53f886007e65e35b939fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-689a5098b8e5d5d439f1601d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1f580e7776e7b703968adb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-495fa598aba771ad91d1021b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a743f61f08e6347ff5d41c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe3d3d7397eafa5c1229b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d9ca83c9dd69146f4937e09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREM I classification list as in force on 31 May 2015: not archived."],
+      "notes": "LR5 improvement 2026-12-24: findings verified against the archived texts on main aae4197903; see resolutions."
+    },
+    {
+      "propositionId": "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650",
+      "inputSha256": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d",
+      "outputSha256": "287f5ea9d19853f698de7659a8fbe31f9421bd0c6c35e8edc2e94d0ea285a036",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "State the five exclusions as in art. 21, second paragraph, with evidence e5-e10.",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] The exclusions are summarised loosely ('statutory temporary and mobile activities', 'check full wording') and every claim cites all of e1-e11. The quoted art. 21, second paragraph, is correct; the summary should name the five exclusions precisely (closure before 11 February 1946; temporary installations and activities of DABM art. 5.1.1, 11°; mobile or movable installations of art. 5.1.1, 10°; waste used for a functional hard surface distinguishable from soil material; installations in soil remediation works whose conformity certificate counts as notification or permit) and cite e5-e10 only.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The single exception now states the five exclusions of art. 21, second paragraph, as worded in version 1494946 (closure before 11 February 1946; temporary installations of DABM art. 5.1.1, 11°; mobile or movable installations of art. 5.1.1, 10°; waste for a functional hard surface clearly distinguishable from soil material; installations in soil remediation works whose conformity certificate counts as notification or permit) and cites e5-e10 only.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/evidence/10",
+          "evidenceIds": ["e11"],
+          "id": "f2",
+          "explanation": "[Opus claude-w25-rev-a f2] e11 quotes art. 21, third paragraph (column 8 indicates which risk installations are under the art. 33bis duty and the one-off deadlines of 7 January 2014 and 7 July 2015), but no claim states it; either drop e11 or say that this paragraph is recorded elsewhere (lk-8a13f9bc covers art. 33bis, § 2).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 21, third paragraph (e11, version 1494946) is now stated as a condition: column 8 of the classification list indicates the risk installations under the art. 33bis investigation duty and for which of them the one-off investigation of art. 33bis, § 2, had to be carried out before 7 January 2014 and for which before 7 July 2015; the condition points to lk-8a13f9bc-64e2-446d-992d-26cb0d5a7674, which records that one-off duty.",
+          "resolutionEvidence": ["e11"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "id": "f3",
+          "explanation": "[Opus claude-w25-rev-a f3] 'Persons assessing risk installations' is vague; the provision defines the list for the Soil Decree and VLAREBO and so concerns operators, owners and transferors of risk land.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The actor now states that there is no duty-bearer: art. 21 fixes, for the application of the Soil Decree and VLAREBO, which installations are and are not risk installations ('De lijst van risico-inrichtingen wordt vastgesteld als volgt'; 'worden voor de toepassing van het Bodemdecreet en dit besluit niet beschouwd als risico-inrichtingen'). Operators, owners and transferors are not named in art. 21 and are not added.",
+          "resolutionEvidence": ["e1", "e5"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "State the record as a definition of the list (no duty-bearer), list the five art. 21, second paragraph exclusions in full and add a claim for the third paragraph, or drop e11.",
+          "id": "f4",
+          "explanation": "[Opus claude-w25-rev-b f1] 'Persons assessing risk installations' is not an actor of art. 21, which only fixes the list; the exceptions text ends with 'check full wording' instead of stating the five exclusions plainly, and the third paragraph (e11, column 8 indicates the art. 33bis duty and its two one-off dates) is quoted but not stated in any claim.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Done as proposed: no duty-bearer in the actor, the five exclusions stated in full with e5-e10, and a condition for the third paragraph (e11). The action now lists the three items of the first paragraph, each with its own evidence.",
+          "resolutionEvidence": ["e1", "e5", "e6", "e7", "e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: findings verified against the archived texts on main aae4197903; see resolutions."
+    },
+    {
+      "propositionId": "lk-6c27854f-1936-45ac-9565-3daf96a8d58e",
+      "inputSha256": "b5a3bd80b2442ea81c9224b9b8bd7fa450e444f379f2f07c0e16464e265630cb",
+      "outputSha256": "e9b021cdf520f05517f9e7caf218839ff2e562950ab790c041e7d0fb9c17412e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e14", "e15", "e16"],
+          "proposedCorrection": "Add a limitation that Soil Decree art. 31 has a future version with a commencement still to be set.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] Soil Decree art. 31 also has an archived future version (Codex 1429116, start 3000-01-01, DateToBeDeterminedByFlemishGovernment) that the record does not mention; the current version is correctly used, but the limitation should say that the one-off terms may change when that version commences.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: future version Codex 1429116 of art. 31 (start 3000-01-01, 'DateToBeDeterminedByFlemishGovernment'); §§ 1 and 2 have the same wording as current version 1329949. Dated limitation added.",
+          "resolutionEvidence": [
+            "p-7fe3d3d7397eafa5c1229b9d",
+            "p-1d9ca83c9dd69146f4937e09",
+            "e14",
+            "e15"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Add to the actor or a condition: on bankruptcy of a trader or company that owns the risk land the curator takes the initiative (arts. 34 and 123, § 1).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "explanation": "[Opus claude-20261224-fr20 f1] The action lists bankruptcy as a trigger, but the actor field names only the operator and the transferor. Soil Decree arts. 34 and 123, § 1, give the initiative on bankruptcy to the curator, within sixty days of establishing that the bankrupt trader or company owns risk land; the trigger is the bankruptcy of the owner of the land, not of an operator who does not own it. The row and legend themselves are rendered correctly, hence minor.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 34 (version 1124453) and 123, § 1 (version 1248661): on bankruptcy of a trader or company owning risk land the curator takes the initiative, within sixty days after establishing that the bankrupt owns risk land. Added to the actor with both quoted.",
+          "resolutionEvidence": ["p-495fa598aba771ad91d1021b", "p-409966f54ae2115b642d6c8b"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "proposedCorrection": "Add that the column meant is the one headed 'VLAREBO', numbered column 7 in the list from 3 November 2026.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e7"],
+          "id": "f3",
+          "explanation": "[Opus claude-20261224-fr20 f2] VLAREBO art. 21 speaks of column 8 of the classification list, and the record follows that wording. In the archived VLAREM II annex 1 (legend, version from 3 November 2026) the column headed 'VLAREBO' is numbered column 7. A reader who opens the current list looks in the wrong column.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified the legend heading 'Kolom 7 “VLAREBO”' in the VLAREM II classification list from 3 November 2026 and the renumbering by art. 40, 6°, of the decree of 1 October 2026. Condition 3 now notes it, with the heading quoted.",
+          "resolutionEvidence": ["p-37b7a3974f7eb33e52dd0c1d", "p-53a743f61f08e6347ff5d41c", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-495fa598aba771ad91d1021b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a743f61f08e6347ff5d41c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe3d3d7397eafa5c1229b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d9ca83c9dd69146f4937e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: findings verified against the archived texts on main aae4197903; see resolutions."
+    },
+    {
+      "propositionId": "lk-a0ae05a4-3e08-43e0-bfdf-96884e75f12f",
+      "inputSha256": "b6b7c8f6025c7aa73179eb5b1c8f2655d5f3297d12423c9004e780ac1bde766d",
+      "outputSha256": "7b1337623b01a36ae62e661cd60d4c0a4594a020454cb4fc5d492d683f1cdd9c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/6/text",
+          "proposedCorrection": "Add the proviso (strip from the top edge of the bank to five metres inland) and say that it is read as limiting the exclusions, with the other reading left open.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e11"],
+          "id": "f1",
+          "explanation": "[Opus claude-20261224-fr20 f1] Art. 135 ends with 'voor zover de saneringswerken plaatsvinden binnen een strook vanaf de bovenste rand van het talud van het oppervlaktewaterlichaam tot vijf meter landinwaarts'. The quotation holds it, but the condition text does not mention it. It most naturally limits the exclusions, in which case the statement on art. 71 holds, but the sentence can also be read as limiting the whole application of chapters V and VI.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 135 (version 1248664, the only archived version): the sentence ends with 'voor zover de saneringswerken plaatsvinden binnen een strook vanaf de bovenste rand van het talud van het oppervlaktewaterlichaam tot vijf meter landinwaarts'. Condition 6 now quotes the proviso and states both readings: limiting only the exclusions (art. 71 then applies to waterbed remediation wherever it takes place) or limiting the whole corresponding application of chapters V and VI (art. 71 then applies only within the strip); the text does not settle which is meant, so it stays open.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-872cf3769468a34dd4deb6a1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: findings verified against the archived texts on main aae4197903; see resolutions."
+    },
+    {
+      "propositionId": "lk-c347a932-09c6-4d9a-b75b-d0d00aafb8cd",
+      "inputSha256": "a1da960eee75970d3838959c5d500c20baccffee5e0023c4c81b0cd65f97505f",
+      "outputSha256": "fdf2f2f6f393a34f46572318eeef7a1ca12412c038b64b117e494a5c4fd2ce16",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e14", "e15", "e16"],
+          "proposedCorrection": "Add a limitation that Soil Decree art. 31 has a future version with a commencement still to be set.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "explanation": "[Opus claude-w25-rev-a f1] Soil Decree art. 31 also has an archived future version (Codex 1429116, start 3000-01-01, DateToBeDeterminedByFlemishGovernment) that the record does not mention; the current version is correctly used, but the limitation should say that the one-off terms may change when that version commences.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as the twin lk-6c27854f: future art. 31 version 1429116 verified, §§ 1 and 2 unchanged; dated limitation added.",
+          "resolutionEvidence": [
+            "p-7fe3d3d7397eafa5c1229b9d",
+            "p-1d9ca83c9dd69146f4937e09",
+            "e14",
+            "e15"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "proposedCorrection": "Add to the actor or a condition: on bankruptcy of a trader or company that owns the risk land the curator takes the initiative (arts. 34 and 123, § 1).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "explanation": "[Opus claude-20261224-fr20 f1] The action lists bankruptcy as a trigger, but the actor field names only the operator and the transferor. Soil Decree arts. 34 and 123, § 1, give the initiative on bankruptcy to the curator, within sixty days of establishing that the bankrupt trader or company owns risk land; the trigger is the bankruptcy of the owner of the land, not of an operator who does not own it. The row and legend themselves are rendered correctly, hence minor.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Curator on bankruptcy (arts. 34 and 123, § 1) added to the actor with both quoted.",
+          "resolutionEvidence": ["p-495fa598aba771ad91d1021b", "p-409966f54ae2115b642d6c8b"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "proposedCorrection": "Add that the column meant is the one headed 'VLAREBO', numbered column 7 in the list from 3 November 2026.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e7"],
+          "id": "f3",
+          "explanation": "[Opus claude-20261224-fr20 f2] VLAREBO art. 21 speaks of column 8 of the classification list, and the record follows that wording. In the archived VLAREM II annex 1 (legend, version from 3 November 2026) the column headed 'VLAREBO' is numbered column 7. A reader who opens the current list looks in the wrong column.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition 3 now notes the 'Kolom 7 “VLAREBO”' heading of the current classification list, quoted.",
+          "resolutionEvidence": ["p-37b7a3974f7eb33e52dd0c1d", "p-53a743f61f08e6347ff5d41c", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-495fa598aba771ad91d1021b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a743f61f08e6347ff5d41c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe3d3d7397eafa5c1229b9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d9ca83c9dd69146f4937e09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-24: findings verified against the archived texts on main aae4197903; see resolutions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9497 propositions in the worktree at main aae4197903 with the five corrections; no warning for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 9497 records, 3670 edges, 0 errors, 0 dependency cycles, 35 warnings (none on the changed records)"
+    },
+    {
+      "command": "Factory validate.proposition fr-26ab3b23-cc49-4a5d-b191-48a31e7709e8 and validate.history fr-0241121b-59e2-460e-bfb5-340b6d67569d",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for 5 records at main aae4197903; only DIFFERS_FROM_MAIN (INFO) and IMPROVEMENT_CHAIN_REQUIRED (WARNING) naming these input/output digests; expectedDigests matched"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-58b2c95aab8836ecbbc4e711, fence 1984 (scope improvement:lp-8333c920a67a6ed699549419), routed by improvement.plan fr-0f0ce2d3-5643-41f8-bfd8-57177201765f; rebuilt from current main records (the five IMPROVE members were unchanged by the LR7 start-date work), replacing the stale result of claim lp-6559277cf04717217df04c2a. Findings handled: blind Opus INITIAL_REVIEW claude-w25-rev-a and claude-w25-rev-b and INITIAL_REVIEW claude-20261224-fr20 (all MINOR; no MAJOR, no non-PASS disposition). One MINOR finding BOUNDED (lk-1e6f87f5 atomicity), none dismissed. No split, merge or supersession. Twins outside the package, not edited: about 38 other records (among them lk-7016b71a-2f4a-42a2-af92-000000000003 and lk-12462556-0a51-4887-b581-7eab1a0afa72) say 'column 8 of the classification list' without noting that the current list numbers the VLAREBO column 7; lk-6c27854f and lk-c347a932 also hold the art. 31 owner term as context (same atomicity point as lk-1e6f87f5, not raised for them)."
+}

@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4692398ca32b6a39a79fad7b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-120"
+  },
+  "baseCommit": "fdf9e3f8660f6f86edfd4d01502936e77aa1efbe",
+  "startedAt": "2026-12-24T14:48:48Z",
+  "completedAt": "2026-12-24T14:57:50Z",
+  "assigned": [
+    "lk-b0457a31-1546-4395-9b54-bfe2aa08497f",
+    "lk-b0f630f4-581d-4cc2-a15c-c9a891a8266c",
+    "lk-b15f4c20-45c9-40d9-b549-ba80e82ae409",
+    "lk-c07bdb93-a0c3-4957-88c3-73403218bbe9",
+    "lk-c1945771-37fa-429d-8ce0-c2918f5b4cb7",
+    "lk-c3686199-2942-4885-bbcb-7d051ae292b5",
+    "lk-cad9d7c1-4abe-4433-bcb2-a386c7014171",
+    "lk-d344474a-3f44-4fb3-bee6-12a623bd4d94",
+    "lk-dc960576-2952-47ac-89d6-9a47adefe39e",
+    "lk-f2da9b6b-f592-4c15-a464-3aa255eb10d4",
+    "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6",
+    "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
+    "lk-f8ccf5d7-9d58-472e-8940-dbd7f30e531e",
+    "lk-fd6e9078-6892-493a-b203-699c6da3542e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b0457a31-1546-4395-9b54-bfe2aa08497f",
+      "inputSha256": "e49ad510100703c4e1c3e8d011dfdf5911a75f9b9a24ee38d35259e77ba3c10d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: the 2026 decree did not change rubric 17.4 and the quoted definitions are identical in the version of 3 November 2026. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1a937e271eb4082f070f297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afccabccf53dbfaff318e710",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9be80d4a82f87227ffcdeb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c546f5f657a7bfbdd5f52d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf3607738fe4984153fafef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22135b35a1b520c65918ddbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf07eeeec4bfe8f8acb5bee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dbfe22fa7a2198b2b48bf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37bd316972335af936c808b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. Not blind: the record's own text reports earlier reviewers' findings or a review of this record. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "e49ad510100703c4e1c3e8d011dfdf5911a75f9b9a24ee38d35259e77ba3c10d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors keep paints, solvents and sealants in small packagings.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b0f630f4-581d-4cc2-a15c-c9a891a8266c",
+      "inputSha256": "7f642235be0018eb58552b1827783a13eacf3e4cc6e23cdf4fe08d094b1cf9fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: art. 5.6.2.1.5 is in its 2015 version; the date comes from the definitions article. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e8", "e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78afe8f1b35fb5ef045aa0f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40efb4f0aa966d6e8f616849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b40717bc7250153cd987255d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aac447d9d3afb55857db8ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02db2e97d81049b9126f7286",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eedb8a127291e7d94c33c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eabc25d3e1fbb31d3464472f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768b93a23df1679a7815870d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cecbd5679aef46285dea741",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. Not blind: the record's own text reports earlier reviewers' findings or a review of this record. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "7f642235be0018eb58552b1827783a13eacf3e4cc6e23cdf4fe08d094b1cf9fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's classified yard pump for vehicles falls under section 5.6.2.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b15f4c20-45c9-40d9-b549-ba80e82ae409",
+      "inputSha256": "cdbdfde8fe59b3cb1d7dce27a7853daeb0914bba04a2b84635c0cc2aad351c97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: art. 5.6.2.1.6 is in the version from 1 June 2015; the date comes from the definitions article. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e8", "e9", "e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Arts. 3.1.1 § 5, 3.2.1.1 and 3.2.2.2 of VLAREM II set siting rules (inplantingsregels) aside for certain existing or already permitted installations and changes to them. The record does not mention this, although the 2 m and 3 m fill-point distances may be such rules. It can make the rule look stricter than it is for an older pump.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b40717bc7250153cd987255d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4aac447d9d3afb55857db8ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4a04e8aeeb96b4082e0b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fe55cd0474f3b2d6fe48c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eedb8a127291e7d94c33c59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eabc25d3e1fbb31d3464472f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-768b93a23df1679a7815870d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cecbd5679aef46285dea741",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. Not blind: the record's own text reports earlier reviewers' findings or a review of this record. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "cdbdfde8fe59b3cb1d7dce27a7853daeb0914bba04a2b84635c0cc2aad351c97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor's classified yard pump for vehicles falls under section 5.6.2.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c07bdb93-a0c3-4957-88c3-73403218bbe9",
+      "inputSha256": "69b2c72857228dcb04df3903138860806f87753912b8e760ecca52f485745e1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: art. 5.63.2.4 is in the version from 1 April 2019; the date comes from rubric 63, which the 2026 decree did not change. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4", "e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-992ee1b4cda37b5432635bd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b427a9bf85ba4b754856032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-733c102a70f4b1750de11b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b0d39011865907aed60ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f2955f6e9808199007d67f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60aaf3b2fd71ce3a2b100e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bbb00b1d1c3d048d63f800",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. The record's text mentions the review of the compound record it was split from, not a conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "69b2c72857228dcb04df3903138860806f87753912b8e760ecca52f485745e1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Dredging and earthmoving contractors run or deliver to rubric 63 sites.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c1945771-37fa-429d-8ce0-c2918f5b4cb7",
+      "inputSha256": "6503b17cfc9599781bd8f359ede3f3c49566246f995cfacba90b9720e1f5cb25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: the filling rules are in the version from 1 January 2025; the date comes from the classification rubric that sets the scope. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e785d3dbc855878e30175c6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79d652f0e63ca83410c6a23e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8087dcd65b95b70472648a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. The record's text mentions the review of the compound record it was split from, not a conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "6503b17cfc9599781bd8f359ede3f3c49566246f995cfacba90b9720e1f5cb25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors may keep rubric 6.4 tanks for heating oil or lubricants in a yard, and the rule then applies to them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c3686199-2942-4885-bbcb-7d051ae292b5",
+      "inputSha256": "b45dd8e45eee631133b3420eeb5bfc35f60004e7b012accba4a1cd7d5e11cff3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: art. 5.6.1.1.13 is in the version from 1 June 2015; the date comes from the definitions article. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c80de41d10af3293dd2dcbae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4aeaca627ce4744b4b4277bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da569a922f88b1773fe8e3f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. The record's text mentions the review of the compound record it was split from, not a conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "b45dd8e45eee631133b3420eeb5bfc35f60004e7b012accba4a1cd7d5e11cff3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors may keep rubric 6.4 tanks for heating oil or lubricants in a yard, and the rule then applies to them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cad9d7c1-4abe-4433-bcb2-a386c7014171",
+      "inputSha256": "8b590181a0ae2bad58f92117c0917f0bfa5bd69f57115f4115fd5efece18cf8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: the reporting rule is in the version from 1 January 2025; the date comes from the classification rubric that sets the scope. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e785d3dbc855878e30175c6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79d652f0e63ca83410c6a23e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. The record's text mentions the review of the compound record it was split from, not a conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "8b590181a0ae2bad58f92117c0917f0bfa5bd69f57115f4115fd5efece18cf8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors may keep rubric 6.4 tanks for heating oil or lubricants in a yard, and the rule then applies to them.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d344474a-3f44-4fb3-bee6-12a623bd4d94",
+      "inputSha256": "5dc3909b4e6e37f27f82aba9001f030ee70e4a4b1e20b5ca5ce78023c508e5c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: art. 5.63.2.3 is in the version from 1 April 2019; the date comes from rubric 63, which the 2026 decree did not change. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad1405a0bb6209271abc068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-992ee1b4cda37b5432635bd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b427a9bf85ba4b754856032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b0d39011865907aed60ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f2955f6e9808199007d67f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60aaf3b2fd71ce3a2b100e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bbb00b1d1c3d048d63f800",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. The record's text mentions the review of the compound record it was split from, not a conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "5dc3909b4e6e37f27f82aba9001f030ee70e4a4b1e20b5ca5ce78023c508e5c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Dredging and earthmoving contractors run or deliver to rubric 63 sites.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-dc960576-2952-47ac-89d6-9a47adefe39e",
+      "inputSha256": "ed8756ebc7b96227be0d0e6bec26c6bcf93a04ecb7b1b8688fdb43908825e6fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d83463bfcd1bb8bad820c6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb88769fff4a1e5d194881d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d4e18456919c84f890816a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29eaa3b43345d0b0294f3119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a92fa3d8172b7163529041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01d658f061977259ea56b412",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f3a8665f4e0fdefa9d18311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be1234e9a5ebb748a76f1e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c429cb0dc53b5e68d82258",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac7f84ab608666f916e98bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77429acdab900d1a1e5f00cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b14ca58aef362d6002d201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad4420b8574e9971c7577416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424e323952cb179ee04067eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05b6664667a3b6df1bce17d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af6b04fed955c0c8fdac7dae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2888080a0056a5fe06800d1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f6f7a5c20fb22dd18b2511f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "Searched the archived VLAREM II text for other green-screen provisions; the derogations listed are complete. The record's text mentions the review of the compound record it was split from, not a conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "ed8756ebc7b96227be0d0e6bec26c6bcf93a04ecb7b1b8688fdb43908825e6fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors that run a waste-processing yard under rubric 2, for example a rubble crushing site.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f2da9b6b-f592-4c15-a464-3aa255eb10d4",
+      "inputSha256": "ccbb360eefdd28db11530b552be784b4d4e5be4f15e3511733cd431fa4229131",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fbbbab5b8e4dedd44b2de732",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-499530a5407015b2aa3b9eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-961ecc5829bd9196476e9e27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00322fb9d9cd9b886511fcb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e2ce237b8bef909c2f4e3fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcdc936b1c8b90385cdd2312",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c32d1013634ceb7fe85b07e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d2870ef257f134d0818c805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7180c3fbc6707095fb59794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a636264525e1b3c36a8cb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3d7e3fd1a3f532671fc4ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-723bea6c22ab9d5223feeb49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. Not blind: the record's own text reports earlier reviewers' findings or a review of this record. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "ccbb360eefdd28db11530b552be784b4d4e5be4f15e3511733cd431fa4229131",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limited relevance: binds operators of manure stores under subrubric 28.2; for construction it matters only to a contractor installing such wells.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6",
+      "inputSha256": "a9813286f12fb276b5ef54c0dc3cd83899d3cd63237675a9da03cfd128cb465d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names \"Art. 5.59.1.2\" as the dated article. That is an extraction label; the quoted text belongs to annex 1 (classification list) of VLAREM II. The date itself is right.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e10"],
+          "proposedCorrection": "Name annex 1 to VLAREM II, classification list, instead of Art. 5.59.1.2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-798f11a8784aabc0e5ac34fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bee0f9e7e53cc4cea14e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975b3200927ca5b8a27bb143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11e6d3ad90ad7e477984f0f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817670bd7e2c3b9626974007",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. Not blind: the record's own text reports earlier reviewers' findings or a review of this record. No review files were opened.",
+      "attestation": {
+        "propositionSha256": "a9813286f12fb276b5ef54c0dc3cd83899d3cd63237675a9da03cfd128cb465d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Yards with fuel stores or waste rubrics carry these VLAREBO letters, so transfer or closure can trigger a soil investigation.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "664d526fa2270b980497f90751b3265486961c8ac03aa9b14901b0a4aa3f3e9d"
+      }
+    },
+    {
+      "propositionId": "lk-f863fcd5-7222-434f-a9fb-a0f54a66c72d",
+      "inputSha256": "f0ff84f58d1d3c5f12cda0f0a16c3c6cb9358bc5b765214ac69b818309f5e0a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4904b2337effea02cafe27ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db81d485ae02e4900589b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8969f1c5ffec58f557c8391",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "UNKNOWN is the honest status. The Codex open-data service, read live, shows art. 48 replaced by art. 16 of the decree of 21 September 2018 with start 1 April 2019, as the note says; not archived.",
+      "attestation": {
+        "propositionSha256": "f0ff84f58d1d3c5f12cda0f0a16c3c6cb9358bc5b765214ac69b818309f5e0a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limited relevance: applies to those who evaluate soil remediation techniques, for construction mainly remediation contractors.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f8ccf5d7-9d58-472e-8940-dbd7f30e531e",
+      "inputSha256": "97bdaf2d8bdbdfd29fab4c71faf47e271832de15d6333d4a32bf76f9760c3be6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: the decree of 1 October 2026 did not change rubric 2.1.3; the date is that of the reissued annex. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "explanation": "The note names \"Art. 5.59.1.2\" as the dated article. That is an extraction label; the quoted text belongs to annex 1 (classification list) of VLAREM II. The date itself is right.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name annex 1 to VLAREM II, classification list, instead of Art. 5.59.1.2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be700103fc8829b8136b1ea3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger.",
+      "attestation": {
+        "propositionSha256": "97bdaf2d8bdbdfd29fab4c71faf47e271832de15d6333d4a32bf76f9760c3be6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors store excavated soil temporarily, including soil that fails the use rules.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fd6e9078-6892-493a-b203-699c6da3542e",
+      "inputSha256": "720ab05686435a4960c37495afdfd861af1b772718e023c76ce4081be066e983",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "explanation": "The start date is later than necessary: the repair duty is in the version from 1 January 2025; the date comes from the classification rubric that sets the scope. The note says that an earlier version may have applied, and the date does not hide the rule today.",
+          "resolution": "OPEN",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e785d3dbc855878e30175c6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b9ca247a2b39a0f7d2e1a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79d652f0e63ca83410c6a23e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette texts of the Flemish decrees (Codex Vlaanderen consolidation read instead)"
+      ],
+      "notes": "The version start of every quoted passage was compared with the date; the date is the latest of them and no quoted wording is younger. The record's text mentions the review of the compound record it was split from, not a conclusion on this record.",
+      "attestation": {
+        "propositionSha256": "720ab05686435a4960c37495afdfd861af1b772718e023c76ce4081be066e983",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors may keep rubric 6.4 tanks for heating oil or lubricants in a yard, and the rule then applies to them.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.0,
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.2,
+      "detail": "run by the remote factory executor at fdf9e3f8660f6f86edfd4d01502936e77aa1efbe"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-57-63-2026-11-03",
+      "sourceSha256": "1a8f075d2bb912ebce8687e2823570d3809128d0644bcae86c1ef35d91aa6d66"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-art-1-1-2-2026-12-12",
+      "sourceSha256": "a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0"
+    }
+  ]
+}

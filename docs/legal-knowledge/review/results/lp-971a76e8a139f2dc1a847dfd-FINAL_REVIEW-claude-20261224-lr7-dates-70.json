@@ -1,0 +1,963 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-971a76e8a139f2dc1a847dfd",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-lr7-dates-70"
+  },
+  "baseCommit": "1d035a24fa1671eda5893490c31375f70af9b6a3",
+  "startedAt": "2026-12-24T07:16:30Z",
+  "completedAt": "2026-12-24T07:26:10Z",
+  "assigned": [
+    "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+    "lk-16d499d2-4079-479a-91ae-ea4de0a2357f",
+    "lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220",
+    "lk-214e5dd7-0a62-413c-bd69-45d4d9930a82",
+    "lk-2d4c65ed-750d-49fe-bc61-5cb40f2d9efa",
+    "lk-3198b52c-6d13-4b68-8fe2-93a163b10c4d",
+    "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+    "lk-3fc53bbc-6f92-4190-b4e4-db253080890e",
+    "lk-c36fdd7c-2a04-4ebf-b93d-6e51494f8bf0",
+    "lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540",
+    "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+    "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+    "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962",
+    "lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11",
+    "lk-f5c99bb7-c589-4512-a9a2-9de865c8881c",
+    "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+      "inputSha256": "ae5c0387e29af2b1639f51715d67c5d07d25359ac56ae96b42bc5362c8858434",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8"],
+          "rootCause": "OTHER",
+          "explanation": "The note names \"Art. 65\" as the location of the quoted rule. The two-hour rule is in annex II of the decree (annex VI.3-4, points 3 and 4, replaced by art. 36); art. 65 is only the execution clause. The date itself is right and is set by art. 64.",
+          "proposedCorrection": "Name annex VI.3-4, points 3 and 4 (replaced by art. 36 and annex II), and cite art. 64 (e8) for the date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7369491d43cda0a5e5d451d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-315c51ec6cab8ff62f0daab3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94209ac941dae1ea04ef90b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b71187adbaffdb127bcf4121",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b78326c55fad5a9e8590ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75ff931aeaab6924f4fc05a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746fca20efb77037e88be0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4673e9953f63912e2780462",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68cf8520ac43b9878181fc89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-660f71dbe15d7ccba0ab2768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e061aaeb0b8b2b35102ca90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd2a642b9440042f2fe8897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f708e3f8567fb96ca0372518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b0bec4def42d8a7cd9b9e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Annex VI.3-4 was replaced by art. 36 and annex II of the decree; art. 64 sets 22 December 2025. The only deferred clause (art. 63, 21 December 2027) concerns measurements, not this rule. Art. VI.3-66 has no later marker. Not blind: the Factory lists prior review exposure for this record, and its limitations mention earlier review; no result or verdict on the added date was seen.",
+      "attestation": {
+        "propositionSha256": "ae5c0387e29af2b1639f51715d67c5d07d25359ac56ae96b42bc5362c8858434",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company whose workers work in a hermetically sealed asbestos zone.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-16d499d2-4079-479a-91ae-ea4de0a2357f",
+      "inputSha256": "b058ad5005778e9ccd134c1c51f6c92ec97b3325c0b6a42e854d051289925d52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12617943993343293eab3349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd8357cd6a28774e986e303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da5d6f0620b82076d7217f0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1eb723362e18243764bf2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f50164dcb7ceb3e13715c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86cdc58352d17768a57a753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43dd546d1aa7c650edafa7c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bb769e7e8e017a42b50c74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba0ef3347d569e175c31ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03cf6d4da045900a87c2d27",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Commencement article of the Act of 13 April 2019"],
+      "notes": "Published 14 May 2019, in force 1 November 2020 by the header; none of the quoted articles has a later marker. Not blind: the Factory lists prior review exposure for this record, and its limitations mention earlier review; no result or verdict on the added date was seen.",
+      "attestation": {
+        "propositionSha256": "b058ad5005778e9ccd134c1c51f6c92ec97b3325c0b6a42e854d051289925d52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company as a party to civil proceedings.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220",
+      "inputSha256": "6e7e1525c24bda40c4bc318dd58b06c8dd1b5386817fb4e6c8c75c081b5b455a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-946893e47b54672a0914c1b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95932d6cf94cbe1ff6d35a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55e01744a8f9f2e5db68f3ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930ded451a7a0f02c3f5c921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf311161c031ea68e7eb3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5818f45a79f5b339e9ffdf82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 13 sets 1 September 2024; no amendment marker. Not blind: the Factory lists prior review exposure for this record, and its limitations mention earlier review; no result or verdict on the added date was seen.",
+      "attestation": {
+        "propositionSha256": "6e7e1525c24bda40c4bc318dd58b06c8dd1b5386817fb4e6c8c75c081b5b455a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Duty of the RSZ; context only for a construction company that does cleaning within the regime.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-214e5dd7-0a62-413c-bd69-45d4d9930a82",
+      "inputSha256": "103ca554c413942a1cfc2b1df1ed9f60a208a76bd8c67fd3fd63a36f736bb192",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c592341104ba9553ccff9876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930ded451a7a0f02c3f5c921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf311161c031ea68e7eb3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5818f45a79f5b339e9ffdf82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 13 sets 1 September 2024; no amendment marker.",
+      "attestation": {
+        "propositionSha256": "103ca554c413942a1cfc2b1df1ed9f60a208a76bd8c67fd3fd63a36f736bb192",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it carries out cleaning or maintenance within art. 22 of the Programme Act of 26 December 2022, whatever its joint committee.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2d4c65ed-750d-49fe-bc61-5cb40f2d9efa",
+      "inputSha256": "f63ab8d22cbe5cbb50a94771797c07f3a1fa0d97139e3ea59a86eab1c369cef0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d766a665bd65894d18c75b62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c592341104ba9553ccff9876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930ded451a7a0f02c3f5c921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf311161c031ea68e7eb3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5818f45a79f5b339e9ffdf82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 13 sets 1 September 2024; no amendment marker.",
+      "attestation": {
+        "propositionSha256": "f63ab8d22cbe5cbb50a94771797c07f3a1fa0d97139e3ea59a86eab1c369cef0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it carries out cleaning or maintenance within art. 22 of the Programme Act of 26 December 2022, whatever its joint committee.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3198b52c-6d13-4b68-8fe2-93a163b10c4d",
+      "inputSha256": "f656df434ae84fae062330e99e938d1632460386250c71a775d90d92ab8498af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-273e8ffee38d7aad92867bb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598e2e53e1da91a14f50da5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4a229587f45bd0443c55ec9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c592341104ba9553ccff9876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930ded451a7a0f02c3f5c921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf311161c031ea68e7eb3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5818f45a79f5b339e9ffdf82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 13 sets 1 September 2024; no amendment marker.",
+      "attestation": {
+        "propositionSha256": "f656df434ae84fae062330e99e938d1632460386250c71a775d90d92ab8498af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it carries out cleaning or maintenance within art. 22 of the Programme Act of 26 December 2022, whatever its joint committee.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-3f2939f6-96f3-4e51-894a-1451b3282d8d",
+      "inputSha256": "ffe143426f3702fab472ee9b45e4f60bc1812358e30b28ec6e8501ff8a1fde22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14b82c705a9619f2b4d14511",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b69d524c23a6890f49b0a568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80d4a0404880fcc02827137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e83ade47b98628b706335a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a11c78fba16677e765ec1000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8905a30fe264c5530272ffc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c81ac5a2bc15b9ad8c438b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb7fcbc704b29d2f528c793a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fabf00aeff98e132c05b5dc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c12be7c6df30225ad66203a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85177db561baa04e1858b5e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b41ef1d9c9dbb31a1cc4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d81baa1f4204da378bbfefa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c1b86978080b012ff456302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2596cb3964db4383b81eb82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-252f6a2654b7b6b762bb0ba3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b3cd3df0a6fc1feb985525f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a0a1bad4f2307dbb9de23c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Act of 7 February 2024 arts. 44-45: published 1 July 2024, in force 1 January 2025, for later facts only; the record says so. The quoted paragraphs of art. 18 of the 1978 Act carry no marker; the 2023 markers concern paragraphs that are not quoted. Not blind: the Factory lists prior review exposure for this record, and its limitations mention earlier review; no result or verdict on the added date was seen.",
+      "attestation": {
+        "propositionSha256": "ffe143426f3702fab472ee9b45e4f60bc1812358e30b28ec6e8501ff8a1fde22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every construction company; the art. 18 limit protects its employees.",
+        "blind": false
+      },
+      "dependencyDigests": {
+        "lk-52cf6067-c3a7-4d1a-a839-714cd82ead08": "41f10ec8bd65929677e182df01d5a85e0c15708e16ec0f9f8c9b7edbdac774b4"
+      }
+    },
+    {
+      "propositionId": "lk-3fc53bbc-6f92-4190-b4e4-db253080890e",
+      "inputSha256": "3f9291fd2c3fda273e65658a5253c8b0138f3f819132b3e3deea2231483a7a29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-598e2e53e1da91a14f50da5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4a229587f45bd0443c55ec9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946893e47b54672a0914c1b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95932d6cf94cbe1ff6d35a8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930ded451a7a0f02c3f5c921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf311161c031ea68e7eb3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5818f45a79f5b339e9ffdf82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 13 sets 1 September 2024; no amendment marker.",
+      "attestation": {
+        "propositionSha256": "3f9291fd2c3fda273e65658a5253c8b0138f3f819132b3e3deea2231483a7a29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it carries out cleaning or maintenance within art. 22 of the Programme Act of 26 December 2022, whatever its joint committee.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c36fdd7c-2a04-4ebf-b93d-6e51494f8bf0",
+      "inputSha256": "3eaeba5991594fe29a2773e9be569078a41b085533aa61061b8ca8406ac0e205",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66e47600710f8dc80112f348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d53e69ddffc509797be0be9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c8a0f79c94a6128df858a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 30 August 2013"],
+      "notes": "The quoted supplementary-holiday words apply from 1 April 2012; the RJV/ONVA coordinated text (lju.fgov.be, October 2023) was checked and gives the same date.",
+      "attestation": {
+        "propositionSha256": "3eaeba5991594fe29a2773e9be569078a41b085533aa61061b8ca8406ac0e205",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company with white-collar staff (title III or the white-collar rule); not to its manual workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540",
+      "inputSha256": "2903d7274efe66123c8a6864355cccf88097963f0ce09139a1fb67edf4deef79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-580ccf2ae5512c0da658a840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eab88619d728cb8ad2b025c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9759009819ed6f980576a331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91aeb853771936596915b0a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "No amendment marker in Justel and no amendment history in the RJV text for art. 63; the decree is in force from 1 January 1967.",
+      "attestation": {
+        "propositionSha256": "2903d7274efe66123c8a6864355cccf88097963f0ce09139a1fb67edf4deef79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company with workers of either category, unless another level has already decided the holiday dates.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+      "inputSha256": "f494d9f3165b153272acdd65f8c4290aad3415e424f6c67f67a92108b15fa7c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91f1a86835650338c6caeba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03cfc7f53187f9f1dea30a03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 30 December 2009"],
+      "notes": "The wage-supplement exclusion is stated in the record and dates from 1 July 2009. The RJV text adds that it first applied to holiday year 2010, service year 2009. The general exclusion is older (2003).",
+      "attestation": {
+        "propositionSha256": "f494d9f3165b153272acdd65f8c4290aad3415e424f6c67f67a92108b15fa7c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company with white-collar staff (title III or the white-collar rule); not to its manual workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+      "inputSha256": "50470cc6bb926b8e6f840baf7853d6f306e521773d6362338598e032a48f6f85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The coordinated text of the National Annual Holiday Office says that the royal decree of 8 February 2023 applies from 1 January 2023 and for the first time to holiday year 2024, service year 2023. The note gives only 1 January 2023, so a reader could apply the carry-over sentence to holiday year 2023. The pro rata rule itself is older and unaffected.",
+          "proposedCorrection": "Keep 2023-01-01 and add to the note: the carry-over sentence applies for the first time to holiday year 2024 (service year 2023)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cd4e6139391e95c7e14a58e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dea5fa6fff1957683c97cf1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 8 February 2023 (Gazette text; Justel returned a bot check)"
+      ],
+      "notes": "The date is the formal start and also the first day of the first service year concerned.",
+      "attestation": {
+        "propositionSha256": "50470cc6bb926b8e6f840baf7853d6f306e521773d6362338598e032a48f6f85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company with employees; the art. 36 part covers manual workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962",
+      "inputSha256": "4185a67cf58ccc04aefd3aa06fdcf3b3ca2621d7a58dbe3273c58b00bd3f1137",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05128d434c4b56545bff9048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d91a0aaa46810d50b33aed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fea8fbb79ea1ef2422f98c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70b51cb0a05059211c7bbc4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee222d321a21945b8e8a4988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7f68764a6cb12630203d8d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d2485f5ca3b0b705ec05ed7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11bd264b6be8df23a357693f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be836d663a4f0f15d405a434",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-314ac3c57ec1927ffae9b5a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ff1001e8a92d80c756ea288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d67396e8f055f754387a38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-257daa01d24597abbcc89922",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Implementing instructions of the RSZ"],
+      "notes": "All parts with footnote 57 start on 1 January 2024 and the bill art. 93 sets the same date without a first-application rule. Later footnotes to art. 38 (58-63) mark other paragraphs, not § 3septdecies. Not blind: the Factory lists prior review exposure for this record, and its limitations mention earlier review; no result or verdict on the added date was seen.",
+      "attestation": {
+        "propositionSha256": "4185a67cf58ccc04aefd3aa06fdcf3b3ca2621d7a58dbe3273c58b00bd3f1137",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that releases workers from most or all of their work while keeping them employed; marginal for Flie.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11",
+      "inputSha256": "892f70141212c772304da2c8133fe18f8176745844294ef892f3541d1d7ecbaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c896042ce189fc3f784bbadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60178956327fef8678741b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f62625578fea8ae7a1b4e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b563d7be23efc5f483a5a830",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 7 June 2018"],
+      "notes": "The stated exception to the 66% condition was added from 1 January 2018; the 2020 item 14 is not stated in the record. The RJV/ONVA coordinated text (lju.fgov.be, October 2023) was checked and gives the same date.",
+      "attestation": {
+        "propositionSha256": "892f70141212c772304da2c8133fe18f8176745844294ef892f3541d1d7ecbaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company with manual workers, whose holiday pay runs through the holiday fund.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f5c99bb7-c589-4512-a9a2-9de865c8881c",
+      "inputSha256": "d5437421a165b1866bfcabd71bd62b2982da1008b339a9dc0f3935cf68b67e1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d6747837059091324eb5b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac12092e720cf7628d87a75d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a3df87a90e91d87bb53f14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 19 June 2012"],
+      "notes": "Art. 62ter inserted from 1 April 2012, no later marker.",
+      "attestation": {
+        "propositionSha256": "d5437421a165b1866bfcabd71bd62b2982da1008b339a9dc0f3935cf68b67e1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company with white-collar staff (title III or the white-collar rule); not to its manual workers.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54",
+      "inputSha256": "a756975dce5babc3c787cb756a938b0f0d9f3567b8a2bf95f68ed644f02e3868",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5672cab91f1014977e01cf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3f42e3e4a06e79e0f13e73f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713efade2b2108166422b111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac81728172f63823068fcd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da397854cb62fbaab4e2f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce43c2d256dfac7a6f19a66a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 19 June 2012"],
+      "notes": "Arts. 37undecies and 37duodecies and the quoted art. 3bis condition start on 1 April 2012; the RJV/ONVA coordinated text (lju.fgov.be, October 2023) was checked and gives the same date. The deferred date in art. 35 concerns ordinary holiday of art. 3, not supplementary holiday. Not blind: the Factory lists prior review exposure for this record, and its limitations mention earlier review; no result or verdict on the added date was seen.",
+      "attestation": {
+        "propositionSha256": "a756975dce5babc3c787cb756a938b0f0d9f3567b8a2bf95f68ed644f02e3868",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company with manual workers, whose holiday pay runs through the holiday fund.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 13.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 1d035a24fa1671eda5893490c31375f70af9b6a3",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 5.0
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c"
+    },
+    {
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2"
+    },
+    {
+      "sourceId": "chamber-55-3697-016",
+      "sourceSha256": "ae15ef61a5eeb88549447ce1b73fb2b61e24ad026c3d14d42e49b021bfe6a042"
+    },
+    {
+      "sourceId": "civil-code-book-6-extracontractual-liability-2024",
+      "sourceSha256": "39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde"
+    },
+    {
+      "sourceId": "civil-code-book-8-evidence-2019",
+      "sourceSha256": "6f9408e9a8f913f36342805f0339aeccbc460418a1958f6c422f9755c51d7d2c"
+    },
+    {
+      "sourceId": "cleaning-attendance-royal-decree-2024",
+      "sourceSha256": "d728e36457f0f870f802ffbffc0634f0c1599808622f5fb6c2d8d0394f16eee0"
+    },
+    {
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4"
+    },
+    {
+      "sourceId": "social-security-principles-act-1981",
+      "sourceSha256": "a0cf7eec36c0708902083f0affd3dd6501b255c9686c5d988ecbb522464f3ac4"
+    },
+    {
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d"
+    }
+  ]
+}

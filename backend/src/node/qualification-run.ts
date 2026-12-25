@@ -1,6 +1,6 @@
 /**
  * What the qualification commands share: the company's own access from its shell, and where the
- * evidence goes. Used by `qualify-ciao.ts` and `qualify-billretainment.ts` only.
+ * evidence goes. Used by the `qualify-*.ts` commands only.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

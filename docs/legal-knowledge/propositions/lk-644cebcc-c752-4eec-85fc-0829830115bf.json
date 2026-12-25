@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-644cebcc-c752-4eec-85fc-0829830115bf",
   "kind": "obligation",
   "title": "Royal decree no. 1 on VAT art. 14: taxable persons keep accounts suited to their activity, including an incoming-invoice book, an outgoing-invoice book (invoices, art. 2, 3, 6 and 11 documents and correcting documents) and, for receipts without an invoice, a daily receipts book per business seat, which an electronic cash register that produces daily financial reports and gives the customer a ticket can replace; the receipts book and its supporting documents stay at the seat until the end of the third month after it is closed; taxable persons of VAT Code art. 56ter may keep numbered files instead of the two invoice books",
@@ -95,11 +95,71 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "van het Wetboek ervan ontheven het bedoelde dagboek te houden."
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-14927676543e80804e3e7051",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2024-12-15/05, art. 4, 052; Inwerkingtreding : 01-01-2025>"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-da5c6d5516a64edb8065d836",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De boekhouding van de belastingplichtigen, behalve van degenen die uitsluitend in artikel 8 en 8bis van het Wetboek bedoelde handelingen verrichten, bevat ten minste de volgende registers:"
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-764c6c3b3c9ace797186c718",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 10 januari 2026"
+    },
+    {
+      "id": "e13",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-e01e5c7df24997a8d99795fe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "behalve van degenen die uitsluitend handelingen verrichten bedoeld in artikel 8bis van het Wetboek"
+    },
+    {
+      "id": "e14",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De belastingplichtigen die over meerdere bedrijfszetels beschikken moeten bovendien een centralisatiedagboek bijhouden waarin zij op het einde van elke aangifteperiode, per tarief, het totaalbedrag van de ontvangsten inschrijven van dat tijdvak, ingeschreven in de verschillende dagboeken van ontvangsten."
+    },
+    {
+      "id": "e15",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-399ff3d2e901e953c78d07f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien het dagboek van ontvangsten op elektronische wijze wordt gehouden, dient het binnen voornoemde periode elektronisch toegankelijk te zijn op de bedrijfszetel. Indien een elektronisch kasregister wordt gebruikt, moet dit gedurende bovengenoemde periode op de bedrijfszetel elektronisch toegankelijk zijn."
     }
   ],
   "actor": {
-    "text": "Taxable persons (other than occasional taxable persons of VAT Code art. 8bis).",
-    "evidenceIds": ["e1"]
+    "text": "Taxable persons. The books of § 2 are not required of persons who only perform operations referred to in VAT Code art. 8 or art. 8bis.",
+    "evidenceIds": ["e1", "e11"]
   },
   "action": {
     "text": "Keep accounts adapted to the size of their activities, including the incoming-invoice book, the outgoing-invoice book and, where applicable, the daily receipts book.",
@@ -109,6 +169,10 @@
     {
       "text": "The daily receipts book per business seat records receipts for operations for which no invoice is required and none was issued; using an electronic cash register that generates financial reports at the end of each daily opening period and systematically gives the customer a ticket is treated as keeping it digitally.",
       "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "Taxable persons with several business seats must also keep a centralisation daybook (centralisatiedagboek), in which they enter at the end of each return period, per VAT rate, the total receipts of that period from the different daily receipts books.",
+      "evidenceIds": ["e14"]
     }
   ],
   "exceptions": [
@@ -123,17 +187,21 @@
   ],
   "timing": [
     {
-      "text": "The receipts book and its supporting documents must be at the business seat until the end of the third month after the month in which the receipts book was closed.",
-      "evidenceIds": ["e7"]
+      "text": "The receipts book and its supporting documents must be at the business seat until the end of the third month after the month in which the receipts book was closed. During the same period a receipts book kept electronically, or an electronic cash register if one is used, must be electronically accessible at the business seat.",
+      "evidenceIds": ["e7", "e15"]
+    },
+    {
+      "text": "The exclusion of persons who only perform operations of VAT Code art. 8 applies from 10 January 2026 (royal decree of 17 December 2025, art. 17). Before that date the exclusion covered only persons whose sole operations were those of art. 8bis.",
+      "evidenceIds": ["e11", "e12", "e13"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Research package rq-b4f2f20e4e6568a29cc765c01d90cfa3. Assigned passages cited: p-e01e5c7df24997a8d99795fe, p-399ff3d2e901e953c78d07f0.",
     "Source: royal decree no. 1 of 29 December 1992 on the payment of VAT, Justel consolidated Dutch text marked 'tekstbijwerking tot 31-12-2025'. The Justel copy replaces section signs, degree signs and accented letters with U+FFFD; quotes avoid those characters. Whether every amendment up to that date is included was not verified: art. 28 already shows the change made by the royal decree of 17 December 2025, art. 17, § 2 does not (see the art. 17 proposition).",
-    "The cash-register ticket and financial-report data (art. 14, § 2, 3°) and §§ 5-6 (exempt taxable persons and non-taxable legal persons) are not summarised. Art. 17 of the royal decree of 17 December 2025 replaced the opening sentence of § 2 to also exclude persons performing only operations of VAT Code art. 8 (report passage p-7ae077d8565f985aa4d811b4); the Justel text shown does not yet carry that change. Which persons VAT Code arts. 56 and 56ter cover was not read here.",
+    "The cash-register ticket and financial-report data (art. 14, § 2, 3°) and §§ 5-6 (exempt taxable persons and non-taxable legal persons) are not summarised. Art. 17 of the royal decree of 17 December 2025 replaced the opening sentence of § 2 from 10 January 2026 (report passage p-7ae077d8565f985aa4d811b4). It also calls the books 'registers'; this record keeps the word 'book', which the rest of art. 14 still uses in the archived copy. The archived Justel text of art. 14 does not yet carry that change. Which persons VAT Code arts. 56 and 56ter cover was not read here.",
     "For Flie: invoices Flie produces would be entries for the company's outgoing-invoice book kept by its accounting; Flie is not that book and must not claim to be.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
     {
@@ -143,14 +211,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "6d9933121a66ab7296d0c13aa11ded3a50a6fbfbda8daf1e8fd68facdd6b40e8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: royal decree no. 1 art. 14 read in full; the three books, the cash-register equivalence, the three-month rule and the two exemptions match, and the later change to the opening of § 2 is disclosed. It applies to a company running Flie as a VAT taxable person."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-10",
+      "evidenceIds": ["e10", "e12"],
+      "note": "Start of the newest wording stated in this record: the opening sentence of Art. 14, § 2, as replaced by the royal decree of 17 December 2025 (art. 17). The other quoted parts of Art. 14 applied earlier; the latest of their footnotes gives 1 January 2025."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

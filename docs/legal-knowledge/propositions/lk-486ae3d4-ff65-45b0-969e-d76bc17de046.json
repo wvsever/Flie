@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
   "kind": "definition",
   "title": "Royal decree of 10 June 2001 art. 2: working-time data in hours, days and/or periods; a continuous shift across two calendar days counts as one day; the Report expects full-time work in days and part-time work in hours and days",
@@ -155,6 +155,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Onder \" begindatum van de arbeidsovereenkomst \" wordt verstaan de datum waarop de arbeidsovereenkomst in werking treedt."
+    },
+    {
+      "id": "e16",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432",
+      "passageId": "p-35f3e7f1003edaec5652d066",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding vastgesteld op 01-01-2003 door KB 2002-11-05/41, art. 1"
     }
   ],
   "actor": {
@@ -195,8 +205,9 @@
     "9 December 2026, archived texts: according to docs/texts-to-download.md, Justel's page of the royal decree of 10 June 2001 was retrieved again on 9 December 2026 and is still updated only to 9 March 2022, so the archived copy is Justel's latest consolidated version; an amendment that Justel has not yet consolidated cannot be excluded.",
     "For Flie: a time record that crosses midnight would be one day under this definition for social-security reporting; how Flie groups night shifts for payroll exports is a design choice that the payroll provider must confirm.",
     "LR5 improvement 2026-12-11: the action now states art. 2 as permissive with its hour, day and period definitions; the full-time and start-date conditions now cite operative arts. 9 (p-332ed8e7de355e7016f93c8a) and 3 (p-ba2aad478cc481ede5624fe7), which lie outside the research package and are cited as context, instead of the Report alone.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from working-time-definitions-royal-decree-2001 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from working-time-definitions-royal-decree-2001 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed.",
+    "Change on 23 December 2026: wording about the record's editing history was shortened; no legal content changed."
   ],
   "secondOpinions": [
     {
@@ -212,5 +223,18 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2003-01-01",
+      "evidenceIds": ["e16"],
+      "note": "The royal decree of 10 June 2001 is in force from 1 January 2003 (note under art. 70). Justel shows no later amendment of arts. 2, 3 and 9. The other quotes from this decree come from the Report to the King, which was published with it."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }

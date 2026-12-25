@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c4a7a0d1-dacc-4925-92ed-e8df3afcac24",
   "kind": "obligation",
   "title": "VLAREM II annex 5.17.2, point 2.3 (version from 1 January 2025): a tank without construction control or documents that the operator wants to use as a classified tank, or that is filled with another liquid than designed for, may undergo a construction control by the expert under a code of good practice, ending in an approval or rejection report and a new identification plate (made by the operator if the builder is unknown); every repair or modification of a tank is submitted to the expert, who decides in writing whether it needs a new construction control, important modifications including replacing a corroded part, adding manholes or connections, adding a gas scrubber or changing essential parts, and the tank then gets an additional plate",
@@ -139,7 +139,8 @@
     "The annexes 5.17.2, 5.17.3 and 5.17.7 apply to classified tanks of chapter 5.6 and section 5.17.4 and to private heating-oil tanks of chapter 6.5 as the articles refer to them; much of their text addresses tank and system builders and the recognised experts who inspect them.",
     "Extraction anomaly: the annex text is mechanically labelled 'Art. 6.5.7.2' in the passage index because it follows that article; the annex headings in the text ('BIJLAGE 5.17.x. (vanaf 2025-01-01)') show the real location.",
     "Relevant to contractors who repair, cut into or modify tanks: the annex makes the expert's prior assessment the gate. Annex point 6 limits this version to tanks built from 1 January 2025; the former annex that governs older tanks is not in the archived text, so what it requires for their repair or modification was not read.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-24: split into lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479 (point 2.3.1) and lk-82218606-e5ee-41c9-b3c4-20c4777db0cd (point 2.3.2); this record keeps its original text, evidence and history and is no longer the current statement."
   ],
   "secondOpinions": [
     {
@@ -155,14 +156,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "d4f5e668b2ca59d6f9f58e8980e38cddd290e9f05dc46d217d6fe503c1db0a80",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: annex 5.17.2 points 2.3.1, 2.3.2 and 6 (version from 1 January 2025) were read; the claims are quoted, the expert's construction control is correctly a power, and the scope to tanks built from 2025 was added from point 6. It concerns a company that operates or repairs classified tanks in Flanders."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two separately numbered rules of annex 5.17.2 with different triggers and consequences (point 2.3.1, construction control after a change of destination; point 2.3.2, submission of every repair or modification to the expert); two blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-b64aca53a888bf72f3d697cd) and a GPT-6.2 review asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-b4ff82f1-106e-40c3-b94a-0bd0558a6479",
+      "lk-82218606-e5ee-41c9-b3c4-20c4777db0cd"
+    ]
   }
 }

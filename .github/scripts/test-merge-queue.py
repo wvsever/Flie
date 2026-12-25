@@ -367,6 +367,11 @@ class FailureClassification(unittest.TestCase):
         self.assertEqual(q.classify_failure([npm], {9: EXIT_1})[0], "validation")
         # Only the aggregate check failed: not explained by the runner.
         self.assertEqual(q.classify_failure([job(6, q.CHECK, "failure", ["Require"])], {})[0], "validation")
+        # The aggregate check was cancelled after it had started, or without any other job to decide on.
+        passed = job(5, "Legal knowledge index")
+        started = dict(job(6, q.CHECK, "failure", ["Require"]), conclusion="cancelled")
+        self.assertEqual(q.classify_failure([passed, started], {})[0], "validation")
+        self.assertEqual(q.classify_failure([dict(started, steps=[])], {})[0], "validation")
         timed_out = job(10, "Backend tests and cost workload", "timed_out", ["Backend unit and local D1/R2 tests"])
         self.assertEqual(q.classify_failure([timed_out], {})[0], "validation")
 
@@ -380,6 +385,14 @@ class FailureClassification(unittest.TestCase):
         self.assertEqual(q.classify_failure([lost], {11: shutdown})[0], "infrastructure")
         cancelled = dict(job(12, "Angular unit tests"), conclusion="cancelled")
         self.assertEqual(q.classify_failure([cancelled], {})[0], "infrastructure")
+        # Run 51534625946: every job passed, then the aggregate job's runner hung before its first step.
+        passed = job(5, "Legal knowledge index")
+        for steps in ([], None, [{"name": "Set up job", "status": "queued", "conclusion": None}]):
+            hung = dict(job(6, q.CHECK), conclusion="cancelled", steps=steps)
+            self.assertEqual(q.classify_failure([passed, hung], {})[0], "infrastructure")
+            # A real failure elsewhere still decides.
+            broken = job(7, "Angular unit tests", "failure", ["Test"])
+            self.assertEqual(q.classify_failure([passed, broken, hung], {})[0], "validation")
         checkout = job(13, "Legal knowledge index", "failure", ["Run actions/checkout@3d3c42e5"])
         self.assertEqual(q.classify_failure([checkout], {})[0], "infrastructure")
 
@@ -1677,13 +1690,32 @@ class QueueSimulation(unittest.TestCase):
         self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
         del self.gh.required_checks["h1"]
         self.gh.main = "m1"
-        self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
         self.gh.up_to_date.add("h1")
         q.record_durable_refusal(pull, self.gh.main, self.gh.runs["h1"][-1])
         self.assertFalse(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
         self.assertEqual(self.gh.deleted_labels(), [])
         self.gh.comments.clear()
         self.assertTrue(q.recover_blocked_candidate(pull, OWNER, self.gh.main))
+        self.assertEqual(len(self.gh.deleted_labels()), 1)
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_blocked_candidate_behind_main_returns_only_after_its_ci_passed(self):
+        pull = self.gh.add(1, labels=(q.READY, "queue:blocked"), ci="failure")
+        self.gh.main = "m1"
+        recover = lambda: q.recover_blocked_candidate(pull, OWNER, self.gh.main)  # noqa: E731
+        self.assertFalse(recover())
+        self.gh.runs["h1"][-1]["conclusion"] = "success"  # the failed job was re-run
+        self.gh.required_checks["h1"] = []
+        self.assertFalse(recover())
+        del self.gh.required_checks["h1"]
+        self.gh.threads[1] = 1
+        self.assertFalse(recover())
+        self.gh.threads[1] = 0
+        q.record_sync_refusal(pull, self.gh.main)
+        self.assertFalse(recover())
+        self.gh.comments.clear()
+        self.assertEqual(self.gh.deleted_labels(), [])
+        self.assertTrue(recover())
         self.assertEqual(len(self.gh.deleted_labels()), 1)
         self.assertEqual(self.gh.merges(), [])
 
@@ -1957,6 +1989,48 @@ class QueueSimulation(unittest.TestCase):
                 os.environ.pop("GITHUB_OUTPUT")
         self.assertEqual([m[0] for m in self.gh.merges()], ["/pulls/2/merge"])
 
+    def test_conflicting_publication_is_not_synchronized_again_until_the_conflict_can_change(self):
+        record, index = "docs/legal-knowledge/propositions/lk-x.json", "docs/legal-knowledge/propositions/README.md"
+        text = lambda value: q.base64.b64encode(value.encode()).decode()  # noqa: E731
+        pull, publication = self.publication(1)
+        self.gh.contents.update({record: text("main's correction"), index: text("index 1")})
+        def filed():
+            return [c[1] for c in self.gh.calls if c[0] == "PUT" and c[1].startswith("/contents/factory-requests/")]
+        def refuse(main, conflicts):
+            rid = q.sync_request_id(publication, pull["head"]["sha"], main)
+            self.gh.contents[f"responses/{rid}.json"] = text(json.dumps(
+                {"status": "CONFLICT", "errors": [{"code": "MERGE_CONFLICT"}], "result": {"conflicts": conflicts}}))
+        self.gh.main = "m1"
+        self.sweep()
+        refuse("m1", [index, record])
+        self.sweep()
+        self.sweep()
+        self.assertEqual(len([c for c in self.gh.comments[1] if q.SYNC_CONFLICT_MARKER in c["body"]]), 1)
+        # Main advanced and regenerated the index, but the record still conflicts: no new Factory request.
+        self.gh.main = "m2"
+        self.gh.contents[index] = text("index 2")
+        self.sweep()
+        self.assertEqual(len(filed()), 1)
+        self.assertEqual(self.decisions(1)[-1][0], "queue:blocked")
+        self.assertIn(record, self.decisions(1)[-1][1])
+        # Main changed the record, or the publication has a new head: the Factory is asked again.
+        self.gh.contents[record] = text("main's second correction")
+        self.sweep()
+        self.assertEqual(len(filed()), 2)
+        self.gh.contents[record] = text("main's correction")
+        self.gh.main = "m3"
+        pull["head"]["sha"] = "h1b"
+        self.gh.runs["h1b"] = [dict(run, head_sha="h1b") for run in self.gh.runs["h1"]]
+        self.sweep()
+        self.assertEqual(len(filed()), 3)
+
+    def test_conflict_only_in_generated_navigation_is_not_remembered(self):
+        pull, _ = self.publication(1)
+        q.record_sync_conflict(pull, "m1", {"status": "CONFLICT", "result": {"conflicts": [
+            "docs/legal-knowledge/propositions/README.md", "docs/legal-knowledge/review/navigation/P2.md"]}})
+        q.record_sync_conflict(pull, "m1", {"status": "CONFLICT", "errors": [{"code": "STALE"}]})
+        self.assertIsNone(q.recorded_sync_conflict(pull))
+
     def test_factory_outcomes(self):
         self.assertEqual(q.factory_outcome({"status": "OK", "result": {"merged": True}})[0], "queue:waiting")
         self.assertEqual(q.factory_outcome({"status": "OK", "result": {"merged": False}})[0], "queue:blocked")
@@ -2220,6 +2294,59 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
         self.assertTrue(any("not holding the queue" in n for n in self.notices))
         self.assertEqual(self.gh.merges(), [])
+
+    def reviewed_import_pull(self, number=1):
+        q.DECISIONS.clear()
+        q.IMPORT_CHECKS.clear()
+        self.addCleanup(q.IMPORT_CHECKS.clear)
+        pull = self.gh.add(number, author="github-actions[bot]", state="clean",
+                           branch="legal/reviewed-import/" + "a" * 40 + "-" + "b" * 24)
+        pull["user"].update(type="Bot", id=41898282)
+        return pull
+
+    def test_pending_reviewed_import_holds_queue_only_with_complete_proof(self):
+        pull = self.reviewed_import_pull()
+        self.pending(1)
+        for proof, outcome in ((True, "busy"), (False, "skip")):
+            q.IMPORT_CHECKS.clear()
+            with self.subTest(proof=proof), \
+                    patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                    patch.object(q.reviewed_import, "superseded", return_value=[]), \
+                    patch.object(q.reviewed_import, "verify", return_value=proof) as verify:
+                self.assertEqual(q.consider(pull, OWNER, "app", True, None), outcome)
+                self.assertEqual(q.consider(pull, OWNER, "app", True, None), outcome)
+                verify.assert_called_once()  # polls reuse the result for the same head and main
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_waiting_proof_is_never_reused_for_the_merge(self):
+        pull = self.reviewed_import_pull()
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                patch.object(q.reviewed_import, "superseded", return_value=[]), \
+                patch.object(q.reviewed_import, "verify", return_value=False) as verify:
+            q.remember_import_check(("proof", 1, "h1", self.gh.main, pull.get("body")), True)
+            self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+            verify.assert_called_once()
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_superseded_reviewed_import_is_blocked_without_synchronization(self):
+        pull = self.reviewed_import_pull()
+        self.gh.main = "m1"  # behind main
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                patch.object(q.reviewed_import, "superseded", return_value=["docs/x.md"]) as check:
+            self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+            self.gh.main = "m2"
+            self.assertEqual(q.consider(pull, OWNER, "app", True, None), "skip")
+            check.assert_called_once()  # a later main cannot undo it
+        self.assertEqual({d[0] for d in self.decisions(1)}, {"queue:blocked"})
+        self.assertEqual((self.gh.updates(), self.gh.merges()), ([], []))
+
+    def test_unavailable_import_freshness_keeps_ordinary_synchronization(self):
+        pull = self.reviewed_import_pull()
+        self.gh.main = "m1"
+        with patch.dict(os.environ, {"REVIEWED_IMPORT_PUBLISH_ENABLED": "true"}), \
+                patch.object(q.reviewed_import, "superseded", side_effect=ValueError("synthetic")):
+            self.assertEqual(q.consider(pull, OWNER, "app", True, None), "busy")
+        self.assertEqual(len(self.gh.updates()), 1)
 
     def test_reserved_pending_head_does_not_attempt_batch(self):
         pull = self.gh.add(1)

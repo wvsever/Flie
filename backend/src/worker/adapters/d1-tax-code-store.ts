@@ -1,5 +1,5 @@
 import type { TaxCodeStore } from '../../application/tax-codes';
-import type { TaxCode } from '../../domain/tax-codes';
+import { SHORT_TAX_NOTE_MAX, type TaxCode } from '../../domain/tax-codes';
 
 interface TaxCodeRow {
   id: string;
@@ -19,9 +19,14 @@ const toTaxCode = (r: TaxCodeRow): TaxCode => ({
   version: r.version,
 });
 
+/** The statement for the two columns that hold it: the short one, or the long one. */
+const noteColumns = (note: string | null): [string | null, string | null] =>
+  note !== null && note.length > SHORT_TAX_NOTE_MAX ? [null, note] : [note, null];
+
 /** The list, with any code that only the older quotation list has (see the class comment). */
 const LIST = `(
-  SELECT id, label, rate_basis_points, invoice_note, active, version FROM invoice_tax_codes
+  SELECT id, label, rate_basis_points, COALESCE(long_note, invoice_note) AS invoice_note, active,
+    version FROM invoice_tax_codes
   UNION ALL
   SELECT id, label, rate_basis_points, NULL, state = 'active', version FROM quotation_tax_codes
   WHERE id NOT IN (SELECT id FROM invoice_tax_codes))`;
@@ -95,10 +100,17 @@ export class D1TaxCodeStore implements TaxCodeStore {
       await this.db.batch([
         this.db
           .prepare(
-            `INSERT INTO invoice_tax_codes (id, label, rate_basis_points, invoice_note, active, version, created_at, updated_at)
-             VALUES (?, ?, ?, ?, 1, 1, ?, ?)`,
+            `INSERT INTO invoice_tax_codes (id, label, rate_basis_points, invoice_note, long_note, active, version, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, 1, 1, ?, ?)`,
           )
-          .bind(code.id, code.label, code.rateBasisPoints, code.invoiceNote, now, now),
+          .bind(
+            code.id,
+            code.label,
+            code.rateBasisPoints,
+            ...noteColumns(code.invoiceNote),
+            now,
+            now,
+          ),
         this.audit(actorId, 'tax-code.added', code, now),
         ...mirrorTaxCodes(this.db),
       ]);
@@ -119,10 +131,10 @@ export class D1TaxCodeStore implements TaxCodeStore {
       ...mirrorTaxCodes(this.db),
       this.db
         .prepare(
-          `UPDATE invoice_tax_codes SET invoice_note = ?, active = ?, version = version + 1, updated_at = ?
+          `UPDATE invoice_tax_codes SET invoice_note = ?, long_note = ?, active = ?, version = version + 1, updated_at = ?
            WHERE id = ? AND version = ?`,
         )
-        .bind(code.invoiceNote, code.active ? 1 : 0, now, code.id, expectedVersion),
+        .bind(...noteColumns(code.invoiceNote), code.active ? 1 : 0, now, code.id, expectedVersion),
       this.audit(actorId, 'tax-code.changed', code, now),
       this.db
         .prepare(

@@ -133,3 +133,30 @@ export function declarationPrefill(
     levels: parties.length > 0 ? levelsBelowOwn(parties) : (project?.subcontractingLevels ?? null),
   };
 }
+
+/** A company the own company could have to answer for, and who is called on before it. */
+export interface LiabilityLine {
+  readonly party: ChainParty;
+  /** Who is called on first, from the company that hired it up to the one the own company hired. */
+  readonly before: readonly ChainParty[];
+}
+
+/**
+ * The companies below the own company whose social debts it could be called on for: at once for one
+ * it hired itself (Act of 27 June 1969, art. 30bis, § 3), and after the companies in between for
+ * one further down (§ 3/2). Whether any of them has debts is not known here.
+ */
+export function liabilityLines(parties: readonly ChainParty[]): LiabilityLine[] {
+  const own = parties.find((party) => party.ownCompany);
+  if (own === undefined) return [];
+  const byId = new Map(parties.map((party) => [party.id, party]));
+  return treeOrder(parties).flatMap(({ party }) => {
+    const before: ChainParty[] = [];
+    let parent = party.parentId === null ? undefined : byId.get(party.parentId);
+    while (parent !== undefined && parent.id !== own.id && !before.includes(parent)) {
+      before.push(parent);
+      parent = parent.parentId === null ? undefined : byId.get(parent.parentId);
+    }
+    return parent?.id === own.id ? [{ party, before }] : [];
+  });
+}

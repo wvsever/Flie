@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-025aa8d6-8153-4d7d-9dfd-ec00aed47f3b",
+  "kind": "reference",
+  "title": "Deposit notice (15 December 2023): PSC 149.01 (electricians: installation and distribution) agreement 183589 on workable work and inflow, replacing 173806, valid from 1 January 2024 until agreement 199074 replaces it from 1 January 2026",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "cao-deposit-notice-2023-12-15",
+      "sourceSha256": "c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484",
+      "passageId": "p-75072585d51f96525ed93e55",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "PARITAIR SUBCOMITE VOOR DE ELEKTRICIENS: INSTALLATIE EN DISTRIBUTIE\nCollectieve arbeidsovereenkomst gesloten op 16/10/2023, neergelegd op 18/10/2023 en geregistreerd op 07/11/2023.\n- onderwerp : Werkbaar werk en instroom\n- vervanging van overeenkomst nummer 173806 van 23/02/2022\n- geldigheidsduur : m.i.v. 01/01/2024, voor onbepaalde duur, behoudens andersluidende bepalingen\n- registratienummer : 183589/CO/1490100."
+    },
+    {
+      "id": "e2",
+      "sourceId": "cao-deposit-notice-2026-04-23",
+      "sourceSha256": "40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990",
+      "passageId": "p-97c22ac8b0fdcb6374cbc68c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "PARITAIR SUBCOMITE VOOR DE ELEKTRICIENS: INSTALLATIE EN DISTRIBUTIE\nCollectieve arbeidsovereenkomst gesloten op 26/02/2026, neergelegd op 03/03/2026 en geregistreerd op 07/04/2026.\n- onderwerp : Werkbaar werk en instroom\n- vervanging van overeenkomst nummer 183589 van 16/10/2023\n- geldigheidsduur : m.i.v. 01/01/2026, voor onbepaalde duur, behoudens andersluidende bepalingen\n- registratienummer : 199074/CO/1490100."
+    }
+  ],
+  "actor": {
+    "text": "PSC 149.01 joint subcommittee for electricians (installation and distribution), as identified by the deposit notice.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "The notice identifies agreement 183589/CO/149.01 on workable work and inflow, concluded on 16 October 2023, deposited on 18 October 2023 and registered on 7 November 2023; it replaces agreement 173806 of 23 February 2022.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Valid from 1 January 2024 for an indefinite period, save contrary provisions.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Replaced by agreement 199074 of 26 February 2026, valid from 1 January 2026.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "LR5 improvement 2026-12-24: split from lk-61851787-f495-4337-98dd-7d7ab90e3825, which joined rules with different periods. This record holds agreement 183589 (workable work and inflow) only. The original keeps its text and history.",
+    "Belgian Official Gazette notice of 15 December 2023 (NUMAC 2023205951, per the source manifest) listing deposited collective agreements under art. 25 of the Act of 5 December 1968. A deposit notice records subject, dates, scope and registration number; it is not the text of the collective agreement.",
+    "Whether the agreement is generally binding by royal decree, its full content and later amendments are unverified; the stated validity is the notice's summary only and applies save contrary provisions in the agreement. Under art. 26 of the 1968 Act normative clauses of a joint-committee agreement apply 15 days after the notice (not verified for this entry).",
+    "Relevant to electrical installers and field-service companies under PSC 149.01, not PC 124.",
+    "The replacing agreement 199074 has its own record: lk-a10072a8-40b0-4b22-b2f0-103714a036ec.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "CAO",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+      "evidenceIds": ["e1"],
+      "note": "This record holds agreement 183589 (workable work and inflow) only."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2024-01-01",
+      "evidenceIds": ["e1"],
+      "note": "Start of validity stated in the deposit notice."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e2"],
+      "note": "Exclusive. The notice of 23 April 2026 records that agreement 199074 replaces 183589 and is valid from 1 January 2026. The agreement itself was concluded for an indefinite period; the text of 199074 is not archived."
+    },
+    "verifiedOn": "2026-12-24"
+  }
+}

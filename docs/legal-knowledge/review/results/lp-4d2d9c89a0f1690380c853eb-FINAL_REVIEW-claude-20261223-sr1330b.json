@@ -1,0 +1,401 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-4d2d9c89a0f1690380c853eb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-sr1330b"
+  },
+  "policyVersion": "2.1.0",
+  "baseCommit": "41b036391bc3f7a8a49758dd195d96ed4252553e",
+  "startedAt": "2026-12-23T21:05:30Z",
+  "completedAt": "2026-12-23T21:14:12Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "social-penal-code-2010",
+      "sourceSha256": "099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99"
+    }
+  ],
+  "assigned": [
+    "lk-201ed82d-2455-4c3a-9763-5589611885b2",
+    "lk-2fc8b258-c123-478e-8e65-a65da50c824e",
+    "lk-6083f60d-6d3d-40b6-b9e9-3d47593a0947",
+    "lk-6788d4f0-a123-4f36-8f72-1a4809c4923c",
+    "lk-7aedd97e-2d2f-4a1b-a121-204514c2582d",
+    "lk-aad5e879-a0bd-4321-89aa-4d4d44c19b61",
+    "lk-adf89f59-e3b3-4d7a-bc4a-1af8593f7346",
+    "lk-d459aa84-f6d1-439e-85c2-86122653766e",
+    "lk-d4a17383-d6fb-48a3-b88d-95b02ea8e23c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-201ed82d-2455-4c3a-9763-5589611885b2",
+      "inputSha256": "d9b16c864667041df9d03b6696732d5d30879485cef3a6b1dc7a45daaab299f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e59cdb8e9dc781b0ef1c2bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e32747f3e3f6c9302f61dd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4b5916c26f7e22be69899c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d9b16c864667041df9d03b6696732d5d30879485cef3a6b1dc7a45daaab299f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2fc8b258-c123-478e-8e65-a65da50c824e",
+      "inputSha256": "09ddb51467c0ab4505db3a602f185ea4b52828ddbc9250624cde25e09e5587ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a77c8e3271f616da56914c55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87bd590fedb882b5dcb8ad75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14e19e4fa305f7ce6439158d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "09ddb51467c0ab4505db3a602f185ea4b52828ddbc9250624cde25e09e5587ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6083f60d-6d3d-40b6-b9e9-3d47593a0947",
+      "inputSha256": "b922ebf75ab4b76c71c1e78b3542d14c3714d19bce5c534519132e25da03ebb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 42/1, § 5 (no provocation, necessity and proportionality) and § 6 (help of a person from outside the service) also limit the power. The record openly leaves § 5 unexamined and does not mention § 6.",
+          "proposedCorrection": "Read §§ 5 and 6 and state their limits, or refer to a record on art. 42/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e32747f3e3f6c9302f61dd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e4b5916c26f7e22be69899c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c992b7342dede5672a63780c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff3c74cd8ff547474d51d71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ebc642fb047ec4ce5c86e44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73439c3ef3346ada898e4112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67344442d95fc56a07331d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-786c4abb9f92d8fe3a4f0e5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de94e5f7e3a30b3063fb999f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b922ebf75ab4b76c71c1e78b3542d14c3714d19bce5c534519132e25da03ebb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-6788d4f0-a123-4f36-8f72-1a4809c4923c",
+      "inputSha256": "74b8dfdbcafe48d394b561421f853ca9ebc69e5fa58337649ebbbfcea08722af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ee93de0fd9f67172d9ab109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fea356e9abe17aa11a6d6035",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "74b8dfdbcafe48d394b561421f853ca9ebc69e5fa58337649ebbbfcea08722af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-7aedd97e-2d2f-4a1b-a121-204514c2582d",
+      "inputSha256": "cf7db981e8e571abf83778a1fadc6aaf7ad71bcb0d29a43de25492adad463352",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record joins two rules: the powers during a visit of inhabited rooms (§ 4) and the help of the police (§ 5).",
+          "proposedCorrection": "Consider a separate record for § 5.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-505b2baa3a161f6dea333327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede9cd6a4fbd3862c7893911",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "cf7db981e8e571abf83778a1fadc6aaf7ad71bcb0d29a43de25492adad463352",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-aad5e879-a0bd-4321-89aa-4d4d44c19b61",
+      "inputSha256": "a267299655eca41fbcd461309b08dfb07cd625318ff17aec9130812a55c4f499",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-87bd590fedb882b5dcb8ad75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14e19e4fa305f7ce6439158d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a267299655eca41fbcd461309b08dfb07cd625318ff17aec9130812a55c4f499",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-adf89f59-e3b3-4d7a-bc4a-1af8593f7346",
+      "inputSha256": "79a502409684310b4423047248bd0dea644f6f0be2f6193727ac40446a2eee34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fea356e9abe17aa11a6d6035",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-505b2baa3a161f6dea333327",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "79a502409684310b4423047248bd0dea644f6f0be2f6193727ac40446a2eee34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d459aa84-f6d1-439e-85c2-86122653766e",
+      "inputSha256": "e2a420b0693b5d1e834b31521d42b2f8d84226f12c1988a1e977fb08692059ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 66 makes the special evidential value of an official report depend on sending a copy to the offender within fourteen days. The record does not mention it and says that art. 64 was not examined.",
+          "proposedCorrection": "Add a reference to arts. 64 and 66.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15673ff26b9dec068acb87b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e2a420b0693b5d1e834b31521d42b2f8d84226f12c1988a1e977fb08692059ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d4a17383-d6fb-48a3-b88d-95b02ea8e23c",
+      "inputSha256": "0483255ba29d8caeb526841980c17602d57665972bda0d3915414d0b6bd27e35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c971b4213ad9a2f2b36bcfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee93de0fd9f67172d9ab109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fea356e9abe17aa11a6d6035",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6788d4f0-a123-4f36-8f72-1a4809c4923c": "74b8dfdbcafe48d394b561421f853ca9ebc69e5fa58337649ebbbfcea08722af"
+      },
+      "attestation": {
+        "propositionSha256": "0483255ba29d8caeb526841980c17602d57665972bda0d3915414d0b6bd27e35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Read in the archived text only; amendments after the archive date were not checked.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 41b036391bc3f7a8a49758dd195d96ed4252553e",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 41b036391bc3f7a8a49758dd195d96ed4252553e",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.8
+    }
+  ]
+}

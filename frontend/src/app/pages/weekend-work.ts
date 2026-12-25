@@ -100,6 +100,11 @@ interface Line {
       body.printing-notice * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-notice:has(.weekend-letter)
+        :not(:has(.weekend-letter), .weekend-letter, .weekend-letter *) {
+        display: none;
+      }
       body.printing-notice .weekend-letter,
       body.printing-notice .weekend-letter * {
         visibility: visible;

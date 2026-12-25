@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c23f12fe-4d00-444f-8cb8-89a55ef45ed4",
   "kind": "obligation",
   "title": "Ghent police regulation on the execution of works, art. 11, §§ 1-3: an occupation of the public road for works may in no way serve as parking space for passenger cars; the road may not be occupied earlier than one working day before the works begin (save a justified exception by the mayor) and the occupation ends immediately after the works and at the latest on the permit's expiry date; where less than 1.20 m of free passage remains on the pavement, an obstacle-free, wheelchair-accessible emergency pavement of 1.20 m is laid, save exceptional deviations by the mayor",
@@ -67,7 +67,8 @@
   "limitations": [
     "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
     "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
-    "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan."
+    "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
+    "LR5 improvement 2026-12-24: split into lk-67ebad50-4854-42a5-8ae5-63510d5b46c1 (§ 1, no parking), lk-d44ee91a-4d52-4852-b440-7f36c259b3b5 (§ 2, start and end of the occupation) and lk-d39daded-7d91-4041-b088-44ff1ff423aa (§ 3, emergency pavement) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) found this record compound (ATOMICITY, MAJOR). This record is kept unchanged as history; its successors carry the corrections."
   ],
   "secondOpinions": [
     {
@@ -77,5 +78,14 @@
       "report": "docs/legal-knowledge/research-results/p1-123-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three separately numbered paragraphs of art. 11 with different triggers and their own mayor's derogations (§ 1 no parking; § 2 start and end of the occupation; § 3 emergency pavement), with the two derogations merged into one exception. Two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-2dd140a354661d36fff441e5) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-67ebad50-4854-42a5-8ae5-63510d5b46c1",
+      "lk-d44ee91a-4d52-4852-b440-7f36c259b3b5",
+      "lk-d39daded-7d91-4041-b088-44ff1ff423aa"
+    ]
+  }
 }

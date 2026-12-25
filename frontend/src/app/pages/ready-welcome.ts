@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   input,
+  linkedSignal,
   type OnInit,
   output,
   signal,
@@ -62,6 +63,15 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
     @media print {
       body.printing-welcome * {
         visibility: hidden;
+      }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-welcome:has(.welcome-statement.printing)
+        :not(
+          :has(.welcome-statement.printing),
+          .welcome-statement.printing,
+          .welcome-statement.printing *
+        ) {
+        display: none;
       }
       body.printing-welcome .welcome-statement.printing,
       body.printing-welcome .welcome-statement.printing * {
@@ -133,6 +143,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
         </article>
       } @else {
         <p>{{ i18n.t('welcome.missing') }}</p>
+        @if (mentor() !== null) {
+          <p data-mentor>
+            {{ i18n.t(suggested() === '' ? 'welcome.mentorAway' : 'welcome.mentorPicked') }}
+          </p>
+        }
         <form class="form" (submit)="$event.preventDefault(); save()">
           <div class="form-row">
             <div class="field grow">
@@ -249,6 +264,8 @@ export class ReadyWelcomeEntry implements OnInit {
   readonly name = input.required<string>();
   /** The other people planned that day, the colleagues one can pick. */
   readonly planned = input.required<readonly { readonly id: string; readonly name: string }[]>();
+  /** The mentor of an apprentice, picked beforehand when they are among the colleagues (BC75). */
+  readonly mentor = input<string | null>(null);
   /** A record or sheet was saved or withdrawn: the check reads everything again. */
   readonly changed = output();
 
@@ -257,7 +274,17 @@ export class ReadyWelcomeEntry implements OnInit {
   protected readonly colleagues = computed(() =>
     this.planned().filter((person) => person.id !== this.entry().workerId),
   );
-  protected readonly colleague = signal('');
+  protected readonly suggested = computed(
+    () => this.colleagues().find((person) => person.id === this.mentor())?.id ?? '',
+  );
+  /** A mentor read later is picked only while nobody was chosen. */
+  protected readonly colleague = linkedSignal<string, string>({
+    source: this.suggested,
+    computation: (suggested, previous) =>
+      previous === undefined || previous.value === '' || previous.value === previous.source
+        ? suggested
+        : previous.value,
+  });
   protected readonly day = signal(localToday(this.company.timeZone()));
   protected readonly given = signal(false);
   protected readonly sheetNumber = signal('');

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import type { InvoiceDetail, InvoiceLine } from '../api/models';
 import { InvoiceParticulars } from './invoice-particulars';
-import { invoiceParticulars, type SellerDetails } from './invoice-particulars-rules';
+import { invoiceAdvice, invoiceParticulars, type SellerDetails } from './invoice-particulars-rules';
 
 const LINE: InvoiceLine = {
   id: 'l1',
@@ -25,6 +25,7 @@ const LINE: InvoiceLine = {
   creditsLineId: null,
   releasedByLineId: null,
   creditedBy: null,
+  vat: null,
 };
 
 const SELLER: SellerDetails = {
@@ -78,6 +79,7 @@ function draft(
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
     ...over,
   };
 }
@@ -152,6 +154,22 @@ describe('invoiceParticulars (BC38, royal decree no. 1, art. 5, § 1)', () => {
   });
 });
 
+describe('invoiceAdvice', () => {
+  it('names the last day to issue a draft, and the term between businesses', () => {
+    expect(invoiceAdvice(draft())).toEqual(['issue-by']);
+    expect(invoiceAdvice(draft({ paymentTermDays: 60 }))).toEqual(['issue-by']);
+    expect(invoiceAdvice(draft({ paymentTermDays: 61 }))).toEqual(['issue-by', 'long-term']);
+    expect(invoiceAdvice(draft({ paymentTermDays: null }))).toEqual(['issue-by', 'no-due-date']);
+    expect(invoiceAdvice(draft({ state: 'issued' }))).toEqual([]);
+  });
+
+  it('asks for the register only on a credit note that gives VAT back', () => {
+    expect(invoiceAdvice(draft({ kind: 'credit-note' }))).toEqual(['register']);
+    const zero = { ...LINE, taxRateBasisPoints: 0 };
+    expect(invoiceAdvice(draft({ kind: 'credit-note' }, { lines: [zero] }))).toEqual([]);
+  });
+});
+
 describe('InvoiceParticulars', () => {
   function render(detail: InvoiceDetail): HTMLElement {
     const fixture = TestBed.createComponent(InvoiceParticulars);
@@ -167,6 +185,13 @@ describe('InvoiceParticulars', () => {
     const missing = root.querySelector('[data-particulars="missing"]')?.textContent ?? '';
     expect(missing).toContain('The customer’s name and address (art. 5, § 1, 3°)');
     expect(root.textContent).toContain('There is no payment term');
+  });
+
+  it('offers the renovation statement in the decree’s words beside a 6% line', () => {
+    const root = render(draft({}, { lines: [{ ...LINE, taxRateBasisPoints: 600 }] }));
+    const words = root.querySelector('[data-statement="renovation"]')?.textContent ?? '';
+    expect(words).toContain('Btw-tarief: Bij gebrek aan schriftelijke betwisting');
+    expect(words).toContain('Taux de T.V.A.: En l');
   });
 
   it('never says that a complete invoice is valid', () => {

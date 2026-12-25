@@ -20,6 +20,9 @@ const terms = (over: Record<string, unknown> = {}) => ({
   provisionalOn: null,
   finalOn: null,
   category: null,
+  concludedOn: '2026-02-02',
+  guaranteePostedOn: null,
+  verificationDays: null,
   ...over,
 });
 const facts = (over: Record<string, unknown> = {}) => ({
@@ -194,6 +197,10 @@ describe('public contracts', () => {
       [{ warrantyMonths: 1.5 }, 'warrantyMonths', 'range'],
       [{ processingDays: 45 }, 'processingDays', 'unknown'],
       [{ orderedOn: '2026-02-30' }, 'orderedOn', 'date'],
+      [{ concludedOn: '2026-02-30' }, 'concludedOn', 'date'],
+      [{ guaranteePostedOn: 'soon' }, 'guaranteePostedOn', 'date'],
+      [{ verificationDays: 30 }, 'verificationDays', 'needs-60'],
+      [{ processingDays: 60, verificationDays: 31 }, 'verificationDays', 'range'],
       [{ provisionalOn: '2026-09-02', finalOn: '2026-09-01' }, 'finalOn', 'order'],
       [{ version: undefined }, 'version', 'required'],
     ] as const)
@@ -249,6 +256,7 @@ describe('public contracts', () => {
       contract: null,
       claims: [],
       subcontractors: [],
+      recordsEvents: false,
     });
     await put(PATH, terms());
     await put(claimPath(crypto.randomUUID()), facts());
@@ -262,8 +270,11 @@ describe('public contracts', () => {
           completedOn: null,
           provisionalOn: null,
           finalOn: null,
+          verificationDays: null,
+          decree: 'yes',
         },
         subcontractors: [],
+        recordsEvents: false,
         claims: [
           {
             label: '1',
@@ -275,6 +286,16 @@ describe('public contracts', () => {
           },
         ],
       });
+    // The estimate stays with the office; the site learns only that the decree does not apply.
+    const small = { version: 1, estimatedValueCents: 2_999_999, processingDays: 60 };
+    expect((await put(PATH, terms({ ...small, verificationDays: 30 }))).status).toBe(200);
+    const shown = await (await site(SITE, supervisor)).text();
+    expect(JSON.parse(shown)).toMatchObject({ contract: { decree: 'no', verificationDays: 30 } });
+    expect(shown).not.toMatch(/estimated|2999999|concluded|guarantee/);
+    await put(PATH, terms({ version: 2, estimatedValueCents: null }));
+    expect(await json(await site(SITE, supervisor))).toMatchObject({
+      contract: { decree: 'unknown' },
+    });
     expect((await site(YARD, supervisor)).status).toBe(404);
     expect((await site(SITE, worker)).status).toBe(403);
     expect((await call(`/api/v1/worksites/${SITE}/public-contract`)).status).toBe(401);

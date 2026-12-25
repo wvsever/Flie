@@ -296,6 +296,45 @@ class BatchTests(unittest.TestCase):
         self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
 
     @patch.object(batch, "member_changes")
+    def test_prepared_group_counts_the_older_prs_it_passes(self, changes):
+        # Older PRs 1 and 2 are behind main; preparation synchronized 3 and 5, so these rank first.
+        prs = [source(i, format(i, "040x")) for i in range(1, 7)]
+        prs[1]["labels"] = ["queue:blocked"]
+        comments = {}
+        def api(method, path, body=None):
+            number = int(path.split("/")[2])
+            if method == "POST":
+                comments.setdefault(number, []).append({"user": {"login": batch.BOT}, **body})
+                return {}
+            return prs[number - 1]
+        current = {3, 5}
+        q = SimpleNamespace(labels=lambda p: set(p.get("labels", [])), candidates=lambda p: p, notice=Mock(), api=api,
+                            in_flight_first=lambda p: sorted(p, key=lambda pr: pr["number"] not in current),
+                            pages=lambda path: (prs if path.startswith("/pulls?")
+                                                else comments.get(int(path.split("/")[2]), [])),
+                            main_sha=lambda: BASE, recover_blocked_candidate=Mock(return_value=False))
+        def changed(q, pr, owner, base, cache, **kw):
+            if pr["number"] not in current:
+                raise batch.Ineligible("incompatible")
+            return [{"path": f"docs/{pr['number']}.md"}]
+        changes.side_effect = changed
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "potentially_queue_authorized", return_value=True), \
+                patch.object(batch, "untried_prefix", side_effect=lambda q, data: data), \
+                patch.object(batch._recovery, "blocker", return_value=False), \
+                patch.object(batch, "start", return_value="busy") as start:
+            for count in range(1, batch.MAX_OVERTAKES + 2):
+                self.assertEqual(batch.step(q, "owner", "token", 2, allow_prepare=False), "busy")
+                # 6 is younger than every member, 2 is blocked; the invested group is never refused.
+                self.assertEqual({n: len(c) for n, c in comments.items()},
+                                 {n: min(count, batch.MAX_OVERTAKES) for n in (1, 4)})
+        self.assertEqual([n for n, _ in start.call_args.args[1]["members"]], [3, 5])
+        # Before the next preparation every head is behind main again: the oldest PR gets its turn.
+        current.clear()
+        self.assertEqual(batch.scan(q, prs, "owner", BASE, 2, preparing=True), ([], []))
+        self.assertTrue(any("#1: batch fairness fence" in call.args[0] for call in q.notice.call_args_list))
+
+    @patch.object(batch, "member_changes")
     def test_reserved_head_is_first_and_cannot_be_overtaken(self, changes):
         prs = [source(2, B), source(1, A)]
         q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
@@ -336,6 +375,46 @@ class BatchTests(unittest.TestCase):
             self.assertEqual(batch.step(q, "owner", "token", 4, allow_prepare=False), "fallback")
             q.recover_blocked_candidate.assert_called_once_with(blocked, "owner", BASE)
             self.assertEqual(choose.call_args.args[1], [repaired, ready])
+
+    def test_successor_worker_lets_a_validated_current_head_go_before_preparation(self):
+        def attempt(state="success", behind=0, labels=(), other=(), rejected=True, threads=0, cohort=None, steps=1):
+            single = dict(source(1, A), labels=list(labels))
+            prs = [single, dict(source(2, B), labels=list(other)), source(3, "c" * 40)]
+            q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p, notice=Mock(), api=Mock(),
+                                labels=lambda p: set(p.get("labels", [])), main_sha=Mock(return_value=BASE),
+                                ci_runs=Mock(return_value=[]), ci_state=Mock(return_value=state),
+                                unresolved_threads=Mock(return_value=threads), _batch_prepared_cohort=cohort)
+            if rejected:
+                batch.structural_rejections(q)[(BASE, A)] = "UNSUPPORTED_PATHS"
+            with patch.object(batch, "group_pr", return_value=False), \
+                    patch.object(batch, "potentially_queue_authorized", return_value=True), \
+                    patch.object(batch, "pending_preparation_poll", return_value=False), \
+                    patch.object(batch, "comparison_for", return_value={"behind_by": behind}), \
+                    patch.object(batch, "choose", return_value=None), \
+                    patch.object(batch, "prepare", return_value="busy") as prepare:
+                return [(batch.step(q, "owner", "token", 4), prepare.call_count) for _ in range(steps)]
+        # Green, or validating as the head the previous worker had reserved: the ordinary queue goes first,
+        # but only once, so a head that turns out not to merge cannot stop groups.
+        self.assertEqual(attempt(steps=2), [("fallback", 0), ("preparing", 1)])
+        self.assertEqual(attempt("pending", labels=["queue:waiting"]), [("fallback", 0)])
+        self.assertEqual(attempt(labels=["queue:priority"], other=["queue:priority"]), [("fallback", 0)])
+        for case in (dict(state="pending"), dict(state="failed"), dict(state="held"), dict(behind=1),
+                     dict(rejected=False), dict(threads=1), dict(other=["queue:priority"]),
+                     dict(cohort=(BASE, ()))):
+            with self.subTest(case=case):
+                self.assertEqual(attempt(**case), [("preparing", 1)])
+
+    def test_failed_current_head_check_does_not_stop_preparation(self):
+        q = SimpleNamespace(pages=Mock(return_value=[source(1, A), source(2, B)]), candidates=lambda p: p,
+                            labels=lambda p: set(), notice=Mock(), api=Mock(), main_sha=Mock(return_value=BASE))
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "potentially_queue_authorized", return_value=True), \
+                patch.object(batch, "pending_preparation_poll", return_value=False), \
+                patch.object(batch, "choose", return_value=None), \
+                patch.object(batch, "current_ungroupable_head", side_effect=TimeoutError), \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "preparing")
+        prepare.assert_called_once()
 
     def test_optional_preparation_can_yield_without_disabling_group_admission(self):
         prs = [source(1, A), source(2, B)]
@@ -743,7 +822,7 @@ class BatchTests(unittest.TestCase):
     def test_application_groups_exclude_ci_dependencies_and_deployment(self):
         allowed = ["frontend/src/app/a.ts", "backend/test/worker/a.test.ts", "tests/e2e/a.spec.ts",
                    "contracts/openapi.yaml", "database/migrations/0120_a.sql", "database/seed/demo-company.sql",
-                   "docs/demo-guide.md", "scripts/demo-data.ts", "STATUS.md"]
+                   "docs/demo-guide.md", "docs/demo-guide/worker.md", "scripts/demo-data.ts", "STATUS.md"]
         self.assertTrue(batch.supported_paths(allowed))
         for path in ("package-lock.json", "backend/package.json", "backend/wrangler.jsonc", "scripts/check-docs.ts",
                      "infrastructure/wrangler.example.jsonc", ".github/workflows/ci.yml", "scripts/e2e-server.ts",
@@ -1786,6 +1865,32 @@ class LocalGitTests(unittest.TestCase):
                 else:
                     self.assertRaises(batch._git.GitUnavailable, store.ensure, self.base)
             self.assertEqual(store.fetches, 2)
+
+    def test_blobs_reachable_from_known_commits_are_still_sent(self):
+        # The worker first reads several source heads, then the unchanged records on main.
+        for number in range(3):
+            (self.repo / f"record-{number}.json").write_text(f"{number}\n" * 50)
+            head = self.commit(f"record {number}")
+        heads = []
+        for number in range(3):
+            self.git("checkout", "-q", "-b", f"source-{number}", head)
+            (self.repo / f"source-{number}.json").write_text(f"source {number}\n" * 50)
+            heads.append(self.commit(f"source {number}"))
+        for sha in (head, *heads):
+            self.store.ensure(sha)
+        for sha in (head, *heads):
+            rows = self.store.entries(self.store.tree(sha))
+            blobs = [row["sha"] for row in rows.values()]
+            self.assertEqual(set(self.store.read_blobs(blobs)), set(blobs))
+
+        # Not every server omits such blobs, so also pin that no commits are announced.
+        with patch.object(batch._git.subprocess, "run", wraps=subprocess.run) as run:
+            store = batch._git.GitStore(self.repo.as_uri(), max_files=2000)
+            self.addCleanup(store.close)
+            store.ensure(head)
+            store.read_blobs([store.entries(store.tree(head))["original.md"]["sha"]])
+        fetches = [call.args[0] for call in run.call_args_list if "fetch" in call.args[0]]
+        self.assertEqual(["fetch.negotiationAlgorithm=noop" in command for command in fetches], [False, True])
 
     def test_immutable_object_cache_is_bounded_and_isolated(self):
         cache = batch._git.ImmutableBytesCache(max_entries=2, max_bytes=5)

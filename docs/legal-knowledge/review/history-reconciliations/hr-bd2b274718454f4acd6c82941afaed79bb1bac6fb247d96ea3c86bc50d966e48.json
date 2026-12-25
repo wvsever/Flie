@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-53f9d17ec86e2011845c4e5f35b7d146f95fee7457bcdce0ce93ce8f3f380894",
+        "assessmentSha256": "53f9d17ec86e2011845c4e5f35b7d146f95fee7457bcdce0ce93ce8f3f380894",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json"
+      },
+      {
+        "assessmentId": "qa-bbd464e9202697bf037cabd398d92799ee85678cfb43f818ee02361e72d6c8ef",
+        "assessmentSha256": "bbd464e9202697bf037cabd398d92799ee85678cfb43f818ee02361e72d6c8ef",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json"
+      },
+      {
+        "assessmentId": "qa-c72c5258427e9749b85ff845f6ebf7f1bc93a98b431dc7961e50ff37ff5c0b4b",
+        "assessmentSha256": "c72c5258427e9749b85ff845f6ebf7f1bc93a98b431dc7961e50ff37ff5c0b4b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "ba99ca09611dcd3f6a353bfea717447899eafed1e206555aa9d04102b524ffda",
+    "propositionId": "lk-36a0bcb2-7751-40f3-af19-e7a1db612c1c",
+    "results": [
+      {
+        "completedAt": "2026-12-17T16:27:19Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "555f59a4721f6c1c2cf595e21e9beab55c16832cb0473090ee4766d981bb2e2b",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json",
+        "resultSha256": "f0b82e4f7cb9bc57da3e17f96661bb2a688a4fcf6fe63262b1e4536db29df5c9",
+        "reviewerSession": "gpt62-energy-20261217-a4"
+      },
+      {
+        "completedAt": "2026-12-24T21:31:21Z",
+        "disposition": "PASS",
+        "itemSha256": "b44fa5797c7650d70f75956d38d16a20b791e209065d28e09e457e692b624114",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json",
+        "resultSha256": "30924186772ef740a92c554e2e963096e8b1674b976d75206622ac82f86b3397",
+        "reviewerSession": "claude-20261224-rv365a"
+      },
+      {
+        "completedAt": "2026-12-14T19:32:34.196Z",
+        "disposition": "INCOMPLETE",
+        "itemSha256": "67da7d04575bf54535bda58cdcdcf312e53af75f3261c495aef206ead46511ed",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+        "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+        "reviewerSession": "chatgpt-lr7c-p2-energy-20261214"
+      }
+    ],
+    "sourceDigests": {
+      "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  },
+  "packageId": "lp-2132988e47dde934ed00257a",
+  "fence": 2493,
+  "reviewerSession": "claude-20261224-rc365a",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["ACTOR", "SCOPE", "EVIDENCE_AVAILABILITY", "MATERIALITY"],
+  "scope": "Flemish Energy Decree (flemish-energy-decree-2009), article 12.6.1 §§2, 3 and 4 (Codex version from 27 May 2024). The GDPR and the premium rules were not examined. Not assessed: authentic publication, the amending acts and legal force on any date; the version dates are Codex metadata.",
+  "conclusion": "The reviews agree that article 12.6.1 §3, points 1 to 4, contains the categories in the record. They differ on the limits around that list. The later part of §3 confirms two of them: only staff who assess the applications may request the data, and for a disability only the status, to decide on a specific premium increase. The record does not state these rules in its operative fields, but its limitations tell the reader to consult them. The record does state that income data are allowed only for premiums with an income limit, so the first review is wrong to list that as omitted. All reviews find the actor vague. Paragraphs 2 and 3 name the bodies: the designated services, the distribution network operator or its operating company. One review weighs this as major, two as minor, and one adds the lack of proof of current force. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json": "It objects to the vague actor and to missing limits on staff and disability data; the text confirms that these limits exist. Its statement that the income limit is missing is contradicted by the record, which states it twice. The retention rule it cites, fifteen years with an exception, is in §4. INCOMPLETE reflects the weight given to these limits.",
+    "docs/legal-knowledge/review/results/lp-6daf9dccdddfdc9010bca87b-INITIAL_REVIEW-gpt62-energy-20261217-a4.json": "It confirms the categories of points 1 to 4 and calls the vague actor minor, noting that the limitations already mention authorised staff. That is accurate. INCOMPLETE rests mainly on unproven current force.",
+    "docs/legal-knowledge/review/results/lp-cf262d4eb6b4d3026306cfdd-INITIAL_REVIEW-claude-20261224-rv365a.json": "It passed the record because the categories and the income condition are right. Its two minor findings, on the unnamed bodies and the disability limit, are confirmed by §§2 and 3. It saw the same gaps as the first review but gave them less weight."
+  },
+  "evidence": [
+    {
+      "passageId": "p-9db00e05cf8d7cf30f223c69",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095",
+      "provision": "Article 12.6.1, paragraph 3, points 1 to 4: categories of data",
+      "passageSha256": "36a424326cf341d63db744160b673256eaa25a4e219ef97499a72a2c0e373eb9"
+    },
+    {
+      "passageId": "p-35218e4af3ce3dedd082daad",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095",
+      "provision": "Article 12.6.1, paragraph 3, later part: assessment staff and disability status",
+      "passageSha256": "80d13a134dffdbfa674a999625bb647e4c6adbc9d79262fe38801671ed447501"
+    },
+    {
+      "passageId": "p-5fe265e27ad2c0fee6a192e8",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095",
+      "provision": "Article 12.6.1, paragraph 2: designated services and network operator",
+      "passageSha256": "4c0be1b680898aa79d9c392f8f969a786d59388ed19b2bfc1ed28599bbaecd03"
+    },
+    {
+      "passageId": "p-0bdfd8764df95ba7b277d968",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "versionId": "1504095",
+      "provision": "Article 12.6.1, paragraph 4: retention",
+      "passageSha256": "24fed69baf7e60096734e267897f57e22c62d2141a20131f2b949b4dc53e5414"
+    }
+  ],
+  "blockers": []
+}

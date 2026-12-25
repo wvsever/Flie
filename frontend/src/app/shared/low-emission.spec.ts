@@ -1,4 +1,13 @@
-import type { DayPass, LowEmissionZone, VehicleView, ZoneException, ZoneRule } from '../api/models';
+import type {
+  DayPass,
+  EuroStandard,
+  LezRegion,
+  LowEmissionZone,
+  N2Mass,
+  VehicleView,
+  ZoneException,
+  ZoneRule,
+} from '../api/models';
 import {
   estimateEuro,
   planChecks,
@@ -382,9 +391,120 @@ describe('day passes on the plan', () => {
     expect(check?.passes).toEqual({ used: 1, limit: 12 });
   });
 
+  it('lets a derogation answer the warning from its first to its last day, for its vehicle and zone', () => {
+    const granted = (firstDay: string, lastDay: string, zoneId = 'zone', vehicleId = 'old') => ({
+      id: `${firstDay}/${lastDay}`,
+      vehicleId,
+      zoneId,
+      firstDay,
+      lastDay,
+      reference: null,
+      recordedAt: '2026-12-01T09:00:00.000Z',
+    });
+    const found = (...list: ReturnType<typeof granted>[]) =>
+      planChecks([shift()], [vehicle('old')], [ZONE], [], [], list)[0];
+    expect(found(granted('2026-12-08', '2026-12-08'))?.derogation).not.toBeNull();
+    // Still not allowed: the derogation answers the warning, it does not change the rule.
+    expect(found(granted('2026-12-08', '2026-12-08'))?.outcome.kind).toBe('not-allowed');
+    expect(found(granted('2026-11-01', '2026-12-07'))?.derogation).toBeNull();
+    expect(found(granted('2026-12-09', '2026-12-31'))?.derogation).toBeNull();
+    expect(found(granted('2026-12-01', '2026-12-31', 'elsewhere'))?.derogation).toBeNull();
+    expect(found(granted('2026-12-01', '2026-12-31', 'zone', 'new'))?.derogation).toBeNull();
+    // Of two that cover the day, the one that lasts longest.
+    expect(
+      found(granted('2026-12-01', '2026-12-10'), granted('2026-12-01', '2027-02-01'))?.derogation
+        ?.lastDay,
+    ).toBe('2027-02-01');
+  });
+
   it('shows no count for a vehicle that is let in', () => {
     const [check] = planChecks([shift()], [vehicle('new', { euroStandard: 'euro-6' })], [ZONE], []);
     expect(check?.passes).toBeNull();
     expect(check?.dayPass).toBeNull();
+  });
+});
+
+// ADR 0035 amendment of 5 December 2026, built 24 December 2026; synthetic rules.
+describe('masses, cranes, hybrids and the letters of Euro VI', () => {
+  const none = { euroStandard: null, n1Class: null, firstRegisteredOn: null } as const;
+  const rule = (...criteria: ZoneRule['criteria']): ZoneRule => ({ ...RULE, criteria });
+  const banned = { access: 'banned', minimumEuro: null } as const;
+  const allowed = { access: 'allowed', minimumEuro: null } as const;
+
+  it('checks an N2 lorry against the criterion for its mass, and asks for a missing one', () => {
+    const split = rule(
+      { fuel: 'diesel', categories: ['n2'], ...allowed, n2Masses: ['light'] },
+      { fuel: 'diesel', categories: ['n2'], ...banned, n2Masses: ['heavy'] },
+    );
+    const lorry = { ...none, fuel: 'diesel', category: 'n2' } as const;
+    expect(zoneAccess({ ...lorry, n2Mass: 'light' }, split).kind).toBe('allowed');
+    expect(zoneAccess({ ...lorry, n2Mass: 'heavy' }, split).kind).toBe('not-allowed');
+    expect(zoneAccess(lorry, split)).toMatchObject({ kind: 'unknown', why: 'n2-mass' });
+  });
+
+  it('checks a crane like any lorry until the rule has a criterion for cranes', () => {
+    const crane = {
+      ...none,
+      fuel: 'diesel',
+      category: 'n3',
+      euroStandard: 'euro-5',
+      mobileCrane: true,
+    } as const;
+    const lorries = { fuel: 'diesel', categories: ['n3'], ...banned } as const;
+    expect(zoneAccess(crane, rule(lorries)).kind).toBe('not-allowed');
+    const kind = { fuel: 'diesel', categories: ['n3'], kind: 'mobile-crane' } as const;
+    expect(zoneAccess(crane, rule(lorries, { ...kind, ...allowed })).kind).toBe('allowed');
+    const derogation = rule(lorries, { ...kind, access: 'derogation', minimumEuro: null });
+    expect(zoneAccess(crane, derogation)).toMatchObject({
+      kind: 'not-allowed',
+      criterion: { access: 'derogation' },
+    });
+    // A criterion for cranes alone says nothing about another lorry.
+    const other = { ...crane, mobileCrane: false };
+    expect(zoneAccess(other, rule({ ...kind, ...allowed }))).toMatchObject({ why: 'not-covered' });
+  });
+
+  it('lets a hybrid use its own criterion only up to the CO₂ it names', () => {
+    const hybrids = rule(
+      { fuel: 'diesel', categories: ['m1'], ...allowed, hybridMaxCo2: 50 },
+      { fuel: 'diesel', categories: ['m1'], ...banned },
+    );
+    const car = { ...none, fuel: 'diesel', category: 'm1' } as const;
+    expect(zoneAccess({ ...car, hybridCo2: 50 }, hybrids).kind).toBe('allowed');
+    expect(zoneAccess({ ...car, hybridCo2: 51 }, hybrids).kind).toBe('not-allowed');
+    expect(zoneAccess({ ...car, hybridCo2: null }, hybrids).kind).toBe('not-allowed');
+  });
+
+  it('ranks Euro VI-D with the light Euro 6d, and VI-E above both', () => {
+    const lorry = { ...none, fuel: 'diesel', category: 'n3' } as const;
+    const from = (minimumEuro: EuroStandard) =>
+      rule({ fuel: 'diesel', categories: ['n3'], access: 'minimum', minimumEuro });
+    const access = (euroStandard: EuroStandard, minimum: EuroStandard) =>
+      zoneAccess({ ...lorry, euroStandard }, from(minimum)).kind;
+    expect(access('euro-6', 'euro-vi-d')).toBe('not-allowed');
+    expect(access('euro-6d', 'euro-vi-d')).toBe('allowed');
+    expect(access('euro-vi-d', 'euro-6d')).toBe('allowed');
+    expect(access('euro-vi-d', 'euro-vi-e')).toBe('not-allowed');
+    expect(access('euro-7', 'euro-vi-e')).toBe('allowed');
+  });
+
+  it('estimates an N2 lorry with the table for its mass and region', () => {
+    const estimate = (day: string, region: LezRegion | null, n2Mass: N2Mass | null) =>
+      estimateEuro(
+        { ...none, fuel: 'diesel', category: 'n2', firstRegisteredOn: day, n2Mass },
+        region,
+      )?.standard ?? null;
+    // Euro V: from 1 October 2009 above 2,610 kg, from 1 January 2012 below.
+    expect(estimate('2010-06-01', 'flanders', 'heavy')).toBe('euro-5');
+    expect(estimate('2010-06-01', 'flanders', 'light')).toBe('euro-4');
+    expect(estimate('2022-01-01', 'brussels', 'light')).toBe('euro-6d');
+    expect(estimate('1990-01-01', 'brussels', 'light')).toBe('euro-0');
+    // The misprinted Brussels rows, and Euro VId and VIe by date.
+    expect(estimate('1999-01-01', 'brussels', 'light')).toBeNull();
+    expect(estimate('2020-01-01', 'brussels', 'heavy')).toBeNull();
+    // Wallonia has one column for every lorry.
+    expect(estimate('2010-06-01', 'wallonia', null)).toBe('euro-5');
+    expect(estimate('2010-06-01', 'flanders', null)).toBeNull();
+    expect(estimate('2010-06-01', null, 'heavy')).toBeNull();
   });
 });

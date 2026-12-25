@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-5e5dea03-dea9-439e-bda4-7d7273b4def7",
   "kind": "obligation",
-  "title": "Proof of consultation: no copy or screenshot needed; the RSZ and FOD Financiën public databases have probative force; the FOD attestation is a guidance step for paying a tax withholding",
+  "title": "Proof of consultation: no copy or screenshot needed; the RSZ and FOD Financiën public databases have probative force; the FOD attestation concerns the amount and payment of a tax withholding (from an invoice of EUR 7,143 the payer must by law invite the co-contractor to present one), not proof of the consultation",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -85,6 +85,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "met behulp van de voor het publiek toegankelijke gegevensbank die is opgericht door de Rijksdienst voor sociale zekerheid en die bewijskracht heeft voor de uitvoering van de"
+    },
+    {
+      "id": "e9",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de opdrachtgever of aannemer met behulp van die gegevensbank vaststelt dat hij de in de paragrafen 1 en 2 vermelde inhoudingen moet doen, en wanneer het bedrag van de factuur die hem is voorgelegd hoger is dan of gelijk aan 7.143 euro, nodigt hij zijn medecontractant uit om hem een attest over te leggen dat het bedrag van de schuld weergeeft."
+    },
+    {
+      "id": "e10",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien zijn medecontractant bevestigt dat de fiscale en niet-fiscale schulden hoger zijn dan de te verrichten inhoudingen of wanneer hij het attest niet binnen de maand na de aanvraag overlegt, is de opdrachtgever of de aannemer ertoe gehouden 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde, in te houden en te storten."
     }
   ],
   "actor": {
@@ -92,13 +112,17 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Need not keep a copy or screenshot of the consultation (RSZ guidance). Social part: the RSZ database has probative force (law, art. 30bis § 4; the guidance adds that the consultation reference can be used). Tax part: FOD Financiën's public database has probative force for arts. 54 and 55 (law, Recovery Code art. 55 § 5). The RSZ guidance's 'U moet een attest aanvragen bij de FOD Financiën' refers to the steps of the tax part for paying a withholding (the attestation gives the structured communication for the payment); it is guidance, not a legal proof-of-consultation duty.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+    "text": "Need not keep a copy or screenshot of the consultation (RSZ guidance). Social part: the RSZ database has probative force (law, art. 30bis § 4; the guidance adds that the consultation reference can be used). Tax part: FOD Financiën's public database has probative force for arts. 54 and 55 (law, Recovery Code art. 55 § 5). The RSZ guidance's 'U moet een attest aanvragen bij de FOD Financiën' refers to the steps of the tax part for paying a withholding (the attestation gives the structured communication for the payment); it is guidance, not a legal proof-of-consultation duty; the statutory invitation to present an attestation is in the conditions.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
   },
   "conditions": [
     {
       "text": "The FOD Financiën attestation step applies when a tax withholding is to be paid (RSZ guidance).",
       "evidenceIds": ["e3", "e5", "e6"]
+    },
+    {
+      "text": "By law (Recovery Code art. 55 § 5, second paragraph), a principal or contractor who establishes from FOD Financiën's database that it must withhold, on an invoice of EUR 7,143 or more, invites its co-contractor to present an attestation showing the amount of the debt. If the co-contractor confirms that the debts exceed the withholdings to be made, or does not present the attestation within a month of the request, the payer must withhold and pay over 15 percent of the amount it owes, excluding VAT.",
+      "evidenceIds": ["e9", "e10"]
     }
   ],
   "exceptions": [],

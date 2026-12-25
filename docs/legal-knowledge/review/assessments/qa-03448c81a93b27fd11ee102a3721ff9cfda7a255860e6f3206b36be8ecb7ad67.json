@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-ec1d2af8-7452-42e5-bf1f-c91f7b26435f",
+  "propositionDigest": "b437b990856961cc2dc13aecab540e930b9906f164ad60835eaeff8b164bcc2b",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+    "arei-amendment-royal-decree-2026-07-20-gazette": "4097dbe280f487a4a7c5535ed40e7bc191ef2776c8b0af949ff34e455de8fe8c",
+    "electrical-installations-book-3-2025-nl": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-24",
+  "reviewerSession": "claude-20261224-rv832b",
+  "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+  "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "lifecycleStage": "REASSESSMENT",
+  "dimensions": {
+    "correctness": {
+      "value": "CORRECT",
+      "rationale": "Article 26 removes the title of point 8.1, deletes the word 'moeten' and repeals d.8.2, as the record says.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The amending text is clear, but the wording it replaced cannot be confirmed for the period before 1 October 2026 without the 2023 amending decree.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": [
+        "e1",
+        "e2",
+        "e3",
+        "p-22a5f98a03a3ce1da345486c",
+        "p-b0944917b2c6e77705a46f36",
+        "p-167b966a860b20681e9a22bf",
+        "p-f3582fc9841b941f41f82390",
+        "p-023941382c71827971e97f83"
+      ],
+      "missingSources": [
+        "Royal decree of 5 March 2023 amending Books 1, 2 and 3 of the AREI (be-2023041114-justel-nl)"
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "The quotes cover what the record says, compared with the archived text.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "legalForce": {
+      "value": "IN_FORCE",
+      "rationale": "In force since 1 October 2026: first day of the second month after publication on 10 August 2026 (article 36).",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["p-22a5f98a03a3ce1da345486c", "p-b0944917b2c6e77705a46f36"],
+      "missingSources": []
+    },
+    "applicability": {
+      "value": "VERIFIED",
+      "rationale": "Applies since 1 October 2026 within chapter 7.1 of Book 3.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": [],
+      "scenario": {
+        "actor": "Designer, builder or operator of electricity transmission or distribution installations",
+        "jurisdiction": "BE",
+        "facts": [
+          "The installation falls under chapter 7.1 of Book 3 of the AREI",
+          "The date is 1 October 2026 or later"
+        ],
+        "sectorContext": {
+          "status": "UNKNOWN"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "A removed title, a deleted word and a repeal.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Related records were seen only as titles, not compared in full, to keep this review blind.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1"],
+      "missingSources": []
+    },
+    "logicalCompleteness": {
+      "value": "COMPLETE",
+      "rationale": "All parts of article 26 are named.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Concerns overhead lines for electricity transmission and distribution, not ordinary building work; only a contractor that builds such lines meets it.",
+      "reviewedScope": "The whole record, compared with the cited passages and the context passages listed in the review.",
+      "evidenceRefs": ["e1", "e2", "e3"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "INCORRECT_SCOPE"
+    },
+    {
+      "findingId": "f3",
+      "subcode": "INCORRECT_TIMING"
+    }
+  ]
+}

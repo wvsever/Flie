@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-68e530d1-c2d5-4eef-8b01-b03ad98db04b",
   "kind": "obligation",
   "title": "Simple handlings of asbestos: the work technique must have been evaluated by laboratory air measurements, the method changed if the limit value is exceeded, and workers wear a powered full-face mask with P3 filter (or equivalent or better) unless the risk analysis shows lower efficiency suffices, with showers unless the risk analysis shows they are not needed (Codex annex VI.3-2, point B, as amended by royal decree of 19 December 2025 art. 35)",
@@ -78,6 +78,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Hierbij worden steeds de preventiemaatregelen, zoals bedoeld in bijlage VI.3-2, B, in acht genomen."
+    },
+    {
+      "id": "e8",
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2",
+      "passageId": "p-8e061aaeb0b8b2b35102ca90",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 22 december 2025"
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-bb19f0c489db9f3087b57d4d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 12 juni 2017"
     }
   ],
   "actor": {
@@ -117,14 +137,18 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "428024cc236ee279abcf161c28da5b1d88e7d8da8dbfccb16c1a07cf6e75cfce",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 35 of the royal decree of 19 December 2025 (annex VI.3-2, point B) and Codex art. VI.3-54 state the evaluated technique, the change of method, the P3 full-face mask and the showers with their risk-analysis exceptions. It applies to an employer whose workers do simple asbestos handlings."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-12-22",
+      "evidenceIds": ["e8", "e9"],
+      "note": "Start date that the text itself sets, or that Justel shows for it; the archived copy shows no later amendment for the quoted parts of Art. 35, Art. 64, Art. VI.3-54."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

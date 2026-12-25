@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4b4553683c554ca8b03bc2a5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "4d9d48529667849e6af19d5f70baf5616283d6ae",
+  "startedAt": "2026-12-24T19:05:38Z",
+  "completedAt": "2026-12-24T19:17:21Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-dabm-decree-1995",
+      "sourceSha256": "a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000005",
+    "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000005",
+      "inputSha256": "65d85f8390c3e87115affafe0be63674dcc7d3a5b9ba8c78b406395012d52d24",
+      "outputSha256": "3086d6fd934a580d90aa1d95d215f0dd29236c4c0bff6486dab575f9141f94ca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus claude-w25-rev-a f1] The legend B belongs to the column 'Categorie' of VLAREBO Annex I, which under VLAREBO art. 21, first paragraph, 1° (version 1494946, from 2024-02-12) and the opening sentence of Annex I (version 1356683, from 2019-04-01) lists only risk installations whose operation began before 1 June 2015; installations started later are designated in column 8 of the DABM classification list (art. 21, first paragraph, 2°). The record states neither this scope nor the exclusions of art. 21, second paragraph (installations closed before 11 February 1946, temporary installations of DABM art. 5.1.1, 11° such as those linked to a construction site for at most one year, mobile installations of art. 5.1.1, 10°, functional paving with waste, remediation-works installations), and its actor ('category B in the applicable classification list') extends the Annex I legend to any list. For a construction company the temporary and mobile exclusions are decisive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Limit the actor to installations marked B in the column 'Categorie' of VLAREBO Annex I (risk installations whose operation began before 1 June 2015, art. 21, first paragraph, 1°, with the Annex I opening sentence as evidence); add the five exclusions of art. 21, second paragraph (p-b564b7b32e629bfb1133cd69) as exceptions; state that column 8 installations are designated under art. 21, first paragraph, 2°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title, actor and condition 1 now limit the record to installations marked B in the Annex I 'Categorie' column, i.e. risk installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°; Annex I heading); condition 2 states that column 8 (art. 21, first paragraph, 2°) governs later installations and was not read; the five art. 21, second paragraph, exclusions are exceptions, with the DABM art. 5.1.1, 10° and 11° definitions (temporary installations linked to a construction site for at most one year; mobile installations).",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f",
+            "p-a3b8677900575155d26288ba"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-a f2] The legend only summarises the duties; the operative ten-year schedule for category B, including first-time deadlines that differ from 'every ten years', is VLAREBO art. 61 (Codex 1310285), held in lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a; B* with only above-ground storage falls under art. 62 (twenty years).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation pointing to VLAREBO art. 61 (lk-a2badaac) and art. 62 for the schedule, and say the legend itself sets no deadline.",
+          "resolutionNote": "Timing 1 now says the legend sets no date; timing 2 states the operative VLAREBO art. 61 schedule for Annex I B installations (first time under 1°, a) to d), then every ten years) and points to lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a. Art. 62 is not added: its B* case concerns column 8 of the classification list (p-7c728a530bf1d49eef8e78a9), not the Annex I legend this record covers; limitation 3 already excludes A* and B*.",
+          "resolutionEvidence": [
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-30d19601cf2c99135f1bf068",
+            "p-7c728a530bf1d49eef8e78a9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus claude-w25-rev-b f1] The legend is part of the list in VLAREBO Annex I. Under VLAREBO art. 21, first paragraph, 1° (version 1494946, from 12 February 2024), that list only covers risk installations whose operation began before 1 June 2015. Installations whose operation began after 31 May 2015 are classified in column 8 of the VLAREM classification list (2°). Under the second paragraph, five kinds of installation are not risk installations at all (closed before 11 February 1946; temporary installations; mobile installations; functional paving with waste; remediation installations under a conformity certificate). The record only says the classification applies \"in the applicable classification list\" and \"under the Bodemdecreet and decree\". It gives neither the time scope nor the exclusions, so it can be applied to installations that the Annex I legend does not govern.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "State that the legend applies to installations listed with B in VLAREBO Annex I, i.e. risk installations whose operation began before 1 June 2015 (art. 21, first paragraph, 1°), unless art. 21, second paragraph, excludes them. Name that list in the title and the actor, as the legend O record lk-7016b71a-2f4a-42a2-af92-000000000003 does.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as rev-a f1: Annex I list named in title and actor as in legend O record lk-7016b71a-2f4a-42a2-af92-000000000003, scope before 1 June 2015 and column 8 for later installations stated, art. 21, second paragraph, exclusions added as exceptions.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-b564b7b32e629bfb1133cd69",
+            "p-cb728d0ab4e198c709a5925f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus claude-w25-rev-b f2] \"Every ten years\" is the legend's summary. The operative schedule is VLAREBO art. 61 (version 1310285): a first investigation by 31 December 2011, by 31 December 2015, or within six or ten years of the start of operation, and then every ten years. That schedule is recorded in lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a, which this record does not mention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO art. 61 and lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a for the operative first and periodic investigation dates.",
+          "resolutionNote": "Timing 2 states the VLAREBO art. 61 schedule (version 1310285) with a reference to lk-a2badaac-6b16-48dd-bb3f-1155f5c27e1a.",
+          "resolutionEvidence": ["e20", "e21", "e22", "e23", "p-30d19601cf2c99135f1bf068"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92db4e3b25536d257e3fc1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e9f1b78f2384d2661ac935a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0487c96fb04a101414e9eba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Both MAJOR scope findings verified against VLAREBO art. 21 (version 1494946) and the Annex I heading (version 1356683) and resolved; MINOR timing findings resolved with art. 61. Structure follows the corrected legend O record lk-7016b71a-2f4a-42a2-af92-000000000003.",
+      "unreadSources": [
+        "Column 8 of the classification list of DABM art. 5.2.1, § 1 (VLAREM II annex 1) for installations started after 31 May 2015",
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (Annex I footnote (4))",
+        "Flemish Government designations of temporary and mobile installations under DABM art. 5.1.1, 10° and 11°",
+        "Earlier versions of VLAREBO art. 21"
+      ]
+    },
+    {
+      "propositionId": "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+      "inputSha256": "6e92b7c054d654a7c28f338fe7c12e29d2b59e1be9ff101358460a4f0cca8477",
+      "outputSha256": "749d8cd933ebbd39e8fc9fc10a9568370f2b2dedf8866d4e2425a3d578d218d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a f1] The action counts thirty days 'of notification' without stating that, absent another provision, the term starts and expires under Soil Decree art. 4, § 1 (version 1329939): start the day after presentation of a registered letter with receipt, the third working day after posting of a registered or ordinary letter, or the day after a receipt; expiry at midnight, extended to the next working day after a Saturday, Sunday or legal holiday. Counting from the notification day is earlier, so it never makes an appeal late, but the deadline is not stated exactly.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 4, § 1 start and expiry rules (p-9be3b495b3658523159c337e) as timing, as in lk-1a606400.",
+          "resolutionNote": "Timing 2 and 3 now apply Soil Decree art. 4, § 1 (version 1329939): start day per notification mode and expiry at midnight, extended to the next working day after a Saturday, Sunday or legal holiday; the digital-route start day stays unknown.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7", "e8", "p-9be3b495b3658523159c337e"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus claude-w25-rev-a f2] The second sentence of e2 (the Flemish Government may prescribe further documents on pain of inadmissibility) is quoted but not stated, and the archived implementing rule VLAREBO art. 211 (version from 2026-12-06: registered post or delivery against receipt to the Flemish Government at the address of its legal service, copy of the decision on pain of inadmissibility) is not mentioned; the action ends with an instruction ('verify current procedural channels') instead of a rule, and the title gives no article.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Title 'Soil Decree art. 154, § 1 (version from 20 August 2026): ...'; state the further-documents power and VLAREBO art. 211; state the art. 153 scope (decisions open to appeal under the decree, except arts. 146-152 cases); drop the instruction from the action.",
+          "resolutionNote": "Title names art. 154, § 1 (version from 20 August 2026); condition 1 states the further-documents power and that VLAREBO art. 211 (version 1553785) repeats only the copy requirement; condition 2 states art. 211's service rule (registered post or delivery against receipt to the Flemish Government at its legal service); the actor states the art. 153 scope and arts. 146-152 carve-out; the verification instruction is removed from the action.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e10",
+            "e11",
+            "p-e354834b6aef262b42c395a0",
+            "p-79fe547ed71c75817acf51e2",
+            "p-09747c0604f598c2358fe659"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] This is a deadline record, but it only says \"within thirty days of notification\". Soil Decree art. 4, § 1 (version 1329939, from 1 April 2019; unchanged in the 1 January 2027 Codex snapshot) applies to every term of the decree unless a provision says otherwise, and art. 154, § 1 says nothing else. Under art. 4, § 1, the term starts on the day after the letter is offered (registered letter with acknowledgment), on the third working day after posting (registered or ordinary letter, unless the addressee proves otherwise), or on the day after the receipt (delivery against receipt). A term whose last day is a Saturday, Sunday or legal holiday runs to the next working day. Counting from the notification itself gives a wrong deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "flemish-soil-decree-2006 art. 4, § 1 (passage p-9be3b495b3658523159c337e), not quoted in the record",
+          "proposedCorrection": "Quote art. 4, § 1, and state the start day for each mode of notification and the extension when the last day falls on a weekend or holiday, as lk-1a606400-0e54-43f3-9350-d2153a74d1aa does.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quoted art. 4, § 1 (e4-e8) and stated the start day per notification mode and the weekend/holiday extension, as in lk-1a606400-0e54-43f3-9350-d2153a74d1aa; art. 154, § 1 sets no other start rule.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7", "e8", "p-9be3b495b3658523159c337e"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus claude-w25-rev-b f2] The actor \"Appellant under article 153 regime\" and the action's instruction to \"verify current procedural channels\" are not statements of the law. Art. 153 gives the appeal to any interested party against any OVAM decision open to appeal, except in the cases of arts. 146 to 152. The appeal is non-suspensive. The title cites no article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name Soil Decree art. 154, § 1 (version from 20 August 2026) in the title. Make the actor any interested party appealing under art. 153 (with the arts. 146-152 carve-out and the non-suspensive effect), and drop the verification instruction from the action.",
+          "resolutionNote": "Actor is now any interested party appealing under art. 153 against an OVAM decision open to appeal, except the arts. 146-152 cases; non-suspensive effect is condition 4; title names art. 154, § 1; the verification instruction is removed.",
+          "resolutionEvidence": ["e3", "p-79fe547ed71c75817acf51e2"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f3] VLAREBO art. 211 (archived, versions 1106268 and 1553785 from 6 December 2026) adds that the appeal goes to the Flemish Government at the address of its legal service and repeats the copy requirement. It prescribes no other document under art. 154, § 1, second paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add VLAREBO art. 211 as a condition.",
+          "resolutionNote": "VLAREBO art. 211 (version 1553785, from 6 December 2026) added as conditions 1 and 2: service to the Flemish Government at the address of its legal service and repetition of the copy requirement; no other document prescribed there. Earlier versions are not stated.",
+          "resolutionEvidence": ["e10", "e11", "p-09747c0604f598c2358fe659"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09747c0604f598c2358fe659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd40e711064aa0886ad8a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "MAJOR timing finding (rev-b f1) verified against Soil Decree art. 4, § 1 (version 1329939) and resolved; MINOR findings resolved with arts. 153 and 154, § 1 and VLAREBO art. 211. Only the current art. 211 version (from 6 December 2026) is quoted, so the evidence window does not become empty.",
+      "unreadSources": [
+        "Flemish Government rules on digital notification under Soil Decree art. 4, § 2",
+        "Implementing provisions other than VLAREBO art. 211 that could prescribe further appeal documents",
+        "Earlier versions of Soil Decree art. 154"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-21c249ea-2266-42fe-bc96-5b9fa455f77d",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "allValid true; schema, archived evidence and graph valid for both records"
+    },
+    {
+      "command": "validate.history fr-fbefdb25-40be-432c-acb5-e904a1fcc36a",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true; only the required improvement chain is noted, which this result supplies"
+    }
+  ]
+}

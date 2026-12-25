@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-133af7c10493d811b8c6162c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "e035a736678c5d84c8fbc3e84b31fbf2b566c59e",
+  "startedAt": "2026-12-24T20:19:12Z",
+  "completedAt": "2026-12-24T20:31:33Z",
+  "assigned": [
+    "lk-412d894f-cb25-4ef8-962b-2ed92f30262d",
+    "lk-4164935e-71d2-41ff-a5f6-f3d8518bcb1f",
+    "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
+    "lk-553b0ce3-5ec0-4172-9992-f0d113488c79",
+    "lk-7744aaaf-b632-45fc-9a44-7bb043f1da3f",
+    "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
+    "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+    "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+    "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+    "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-412d894f-cb25-4ef8-962b-2ed92f30262d",
+      "inputSha256": "5db1ea68a51e920bbe92495f8a13e432719d68fc7c267a5b3e8e46b41559fc51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a00565a6330a6f753b1e3658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5522f5806fd40bcf597620a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f769ea18e0e9b6bf410e5858",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex X of the Energiebesluit (the ventilation requirements themselves, amended by art. 54 of the government decree of 29 May 2026) was not read; the record already limits itself accordingly."
+      ],
+      "attestation": {
+        "propositionSha256": "5db1ea68a51e920bbe92495f8a13e432719d68fc7c267a5b3e8e46b41559fc51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exemption bears on EPB ventilation requirements for Flemish agricultural and horticultural building works that a construction company may build.",
+        "blind": true
+      },
+      "notes": "Art. 53 of the ministerial decree of 28 December 2018 (Codex version from 1 January 2019, open-ended) read in Title 3, chapter 1, with arts. 52 and 54; wording, three room types and annex X reference match. No later version in the archive; no other ACTIVE record states this exemption (art. 54 and arts. 58-60 are separate records)."
+    },
+    {
+      "propositionId": "lk-4164935e-71d2-41ff-a5f6-f3d8518bcb1f",
+      "inputSha256": "0fcd5df99062ced5cf4cb327849a1f4682099409e47bfe56b727c14de0dd657b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-284b53d295704c5ef91b0464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-052ed4e978a23e481a05aeee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92e8ac2213e0959c6c71c97d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-420367dbc8bcbb7c3f64894a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-526ebff5237d81539f6cb1ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-715b52d951325de4ee08a2e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e23a9b7c-6acb-4efa-9fc8-eb5bcc39dbca": "3832ff9b8e4fc3a0657dad274b10efa0a050a1690664f768f47c136f757a13af"
+      },
+      "attestation": {
+        "propositionSha256": "0fcd5df99062ced5cf4cb327849a1f4682099409e47bfe56b727c14de0dd657b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or solar company acting as project executor of a participation project under Energiebesluit art. 6.7.4, § 2 carries this duty.",
+        "blind": true
+      },
+      "notes": "Art. 6.7.4, § 2 (version 1536385 from 8 January 2026, unchanged in the 7 January 2027 consolidation) read in full: the list duty is its tenth paragraph and refers back to the ninth paragraph, 1° and 4°. Art. 6.7.1 (version from 8 January 2026), item g), requires the electronic VEKA form. The parallel duty for public organisations sits in art. 6.7.9, § 2, as the limitation says. Dependency lk-e23a9b7c digest computed on the base commit and on current origin/main (unchanged). No duplicate found (lk-1e651c7a, lk-28a2f735 and lk-e23a9b7c state other sentences of § 2)."
+    },
+    {
+      "propositionId": "lk-425dea07-2cdc-4e37-bb59-b524f500fe57",
+      "inputSha256": "8e8467c2e896d4b29f942515e8942b70b25e8ef3990cb2cbbaca029b4a035f67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The renovation obligation, and hence the exemption, rests on the owner, the opstalhouder or the erfpachter (Energiebesluit arts. 9.3.3 and 9.3.6), not only on the owner.",
+          "proposedCorrection": "Name the owner, building-right holder or long leaseholder of the temporary movable construction as actor, citing arts. 9.3.3 and 9.3.6 as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae631de0c04b79e0bda4e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ef7dd0038f80793a0e3108f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eefd681904ae816f391b5ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d78a705446151c2c4ea14da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Versions of Energiebesluit arts. 9.3.1 to 9.3.5 before 1 September 2026 are not in the archived Codex JSON (only current versions)."
+      ],
+      "attestation": {
+        "propositionSha256": "8e8467c2e896d4b29f942515e8942b70b25e8ef3990cb2cbbaca029b4a035f67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies own site cabins and containers that may be temporary movable constructions after a qualifying transfer.",
+        "blind": true
+      },
+      "notes": "Art. 93/1 (Title 7/1, version from 18 November 2024) read; the enabling powers are arts. 9.3.2, fourth paragraph and 9.3.5, fourth paragraph (versions from 1 September 2026, unchanged on 7 January 2027). The '2019' slip is correctly handled. lk-4160b06e mentions art. 93/1 inside a broader multi-exemption definition record and lk-fe2d9d1b is guidance with a different (two-year) test, so neither is a true duplicate."
+    },
+    {
+      "propositionId": "lk-553b0ce3-5ec0-4172-9992-f0d113488c79",
+      "inputSha256": "235c536ead97331ce0845f3dcd41b81802b7029110a31a84fd566d15f5ca5370",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The legal basis and consequence are in Energiebesluit art. 8.6.3 (version from 1 January 2021): annual training at a recognised institution is a condition to remain recognised as reporter, also for each art. 8.6.2 person of a legal-person reporter, and the minister may provide derogations for long illness or maternity rest (none found in the archived ministerial decree). This linked rule is stated in lk-33d7b91e but not linked here.",
+          "proposedCorrection": "Add a relationship or limitation pointing to Energiebesluit art. 8.6.3 (lk-33d7b91e) and note that no illness or maternity derogation appears in the archived ministerial decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b28d5435feab53c7135a586f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a080ea8daa2cd7883ff72ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e580de52bb43d6603ed4e92b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5ada0b4e6a08d5a7ebf0ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d1fdd4892b6b8aa632da3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61be4bfadad17f9efc2c2ba0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a497dee3e2f4db84997af8d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 1 of the ministerial decree of 28 December 2018 (linked annex files not acquired)."
+      ],
+      "attestation": {
+        "propositionSha256": "235c536ead97331ce0845f3dcd41b81802b7029110a31a84fd566d15f5ca5370",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company that employs or is a recognised EPB reporter.",
+        "blind": true
+      },
+      "notes": "Arts. 11 and 15 (versions from 1 January 2026), 12, 13 and 14 read in chapter 2 of Title 2; hours, the 2024 mandatory content, distance-learning conditions, basic-training credit and the once-only carry-over match the text. Not a duplicate of lk-33d7b91e, which states the Energiebesluit condition without hours."
+    },
+    {
+      "propositionId": "lk-7744aaaf-b632-45fc-9a44-7bb043f1da3f",
+      "inputSha256": "4354c6ae363285c9b5725d623526a8f02f131b067f9a799e54f99959681ba41c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-26f26026c7d22257dbd15979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43fbc8b3e5e09fe4e6911dd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40607af5463f5b64e9cedba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8695e5cedf1d316d766af8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95dc99b46995205b12f443dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-397e078a91d393f898d43184",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d6f527c3205d18e8011f534",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 1/1 of the ministerial decree of 28 December 2018 (linked annex files not acquired)."
+      ],
+      "attestation": {
+        "propositionSha256": "4354c6ae363285c9b5725d623526a8f02f131b067f9a799e54f99959681ba41c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a renovation company employs a recognised energy expert type A.",
+        "blind": true
+      },
+      "notes": "Arts. 29 (from 1 January 2025), 30 and 31 (from 1 January 2026), 32 and 33 read in chapter 4 of Title 2. Hours, exemption in the certificate year, counting activities and 20-expert limit match. The actor parenthetical is supported by arts. 20, § 1, 3° and the small non-residential EPC chapter, where type A uses the residential software for small non-residential buildings. Enabling basis Energiebesluit art. 8.1.1/2 is a separate record (lk-04af815b), not a duplicate."
+    },
+    {
+      "propositionId": "lk-7f7fa54b-d6a5-4eed-bb5b-66de31e49c13",
+      "inputSha256": "e61ed290a915412cd5faac52df0584fdc380cf904bad1928bfd50eafe7d804ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 8 of the ministerial decree of 25 February 2026 keeps the ministerial decree of 26 June 2025 applicable to premium applications made before 1 March 2026; for those, art. 4 of the 2025 decree (same content, citing the fourth paragraph of § 2) applies, stated in lk-411cbcdb. The record does not mention this transitional rule.",
+          "proposedCorrection": "Add to timing that applications made before 1 March 2026 remain under the ministerial decree of 26 June 2025 (art. 8) and link lk-411cbcdb.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cd8986e39e69cf8f96d9bad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea710ca3a7ed2eac07b4f4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c513345c6251cedab046f276",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7789b74068464c27b073368",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4392e24cce9dc9abb9732827",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-557acfb0c41390f261f225fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd3bb0c56b72dfd753577538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f0b638e9bafb0b6ca4932b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d096a16b7f2b6783bf1268",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4c38358fa4a3118c20ab83a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-539e54c965100e1ee9e818a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-609c5fecdcdda20b1f09fc52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83dcc83e0af96a036511cedf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f36d55dfde4a6ae2872574a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd23119c211f2b63494b31fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f3d9a55f22243775d9f06ad2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c7dbdbb58b2a29136d983994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-886b53ddda773f4987b49279",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "flemish-epb-annex-18-4-ventilation-gazette: part IX.2 of annex 18/4 has a glyph-code text layer and was not read; its amendment by the ministerial decree of 15 December 2025 from 1 July 2026 is not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "e61ed290a915412cd5faac52df0584fdc380cf904bad1928bfd50eafe7d804ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation contractors install the ventilation provisions on which the higher EPC-label premium depends.",
+        "blind": true
+      },
+      "notes": "All articles of the 2026 ministerial decree read (art. 4 matches; arts. 7-9 repeal, transition, in force 1 March 2026). Energiebesluit art. 6.4.1/1/4 (from 1 January 2026, unchanged on 7 January 2027): the ministerial power is § 2, sixth paragraph; § 2, fourth paragraph major-renovation rule and § 5 cut-off confirmed; art. 12.3.39 read. The 2025 decree's art. 4 was read and has the same content, so the transition is not material to the content. lk-411cbcdb covers the 2025 regime; not a duplicate."
+    },
+    {
+      "propositionId": "lk-b02d3e2f-6bbc-421d-bbd6-aa93226a180b",
+      "inputSha256": "7c1bc7604a449640d411fa1bd9fd8a8831b7705b5c388599ea8f6104f084eb54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title names no instrument, article or version, and the record silently combines the private regime (Energiebesluit art. 6.7.5, § 1) and the identical public-organisation regime (art. 6.7.10, § 1) with the decree basis (Energiedecreet art. 7.7.3, § 1, sixth paragraph).",
+          "proposedCorrection": "Retitle as 'Energiedecreet art. 7.7.3, § 1 and Energiebesluit arts. 6.7.5, § 1 and 6.7.10, § 1 (versions from 21 March and 16 April 2026): five-year deferral of the rooftop PV obligation for demolition with rebuilding or roof replacement' and state that 6.7.10 applies to public organisations.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66a0edf05becc1915f8f41a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e773deb8157133b692a88ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deda41d559a8b5b6a7f0934b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b2e2bc79c2d47c91312df3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e19caa951e6b012c020bda2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-829ed911f692bebcb705ef0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94ef88f7259fac125f3fa6fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede52e90e3340a2fd650a4f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-853e4a6fec33740ad3118db2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7c1bc7604a449640d411fa1bd9fd8a8831b7705b5c388599ea8f6104f084eb54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may own large-consumption buildings or advise owners planning demolition or roof replacement; the contractor's signed offer is evidence for the owner.",
+        "blind": true
+      },
+      "notes": "Energiedecreet art. 7.7.3 (version from 21 March 2026, no future version) and Energiebesluit arts. 6.7.5 and 6.7.10 (versions from 16 April 2026, unchanged on 7 January 2027) read in full, including §§ 2, 2/1 and 2/2. Quotes, 60-day decision period, start at notification, 3/2-year presentation terms, five-year lapse and appeal suspension match; the record properly leaves the interaction of the suspension with the decree's five-year ceiling open. Other deferral grounds are separate records (lk-5a1a15dc, lk-52f6d41f, lk-9a597d82); no duplicate."
+    },
+    {
+      "propositionId": "lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2",
+      "inputSha256": "960742d9c6d1fda1e6db30a45d4bca56ee0dd18ce654db720fa7e9703669d04c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e4", "e5", "e7", "e8", "e9", "e17", "e18"],
+          "explanation": "The record states two distinct rules with different subjects and conditions: (a) art. 9.3.1, § 4: large non-residential units forming a building sold, exchanged, donated, contributed or put wholly under a building right or long lease with a deed from 1 January 2023 also reach a 5% renewable share within six years; (b) art. 9.3.1, § 2, second paragraph, 1° to 5°, b): small non-residential units in a building not transferred as a whole or not wholly non-residential reach D (deeds from 2023), C (2028 and 2035), B (2040) and A (2045). It also carries the § 3 option and the § 5 existing-EPC exception. One rule per record is not met.",
+          "proposedCorrection": "Split into (1) an art. 9.3.1, § 4 threshold record for the 5% renewable share of large units (with the § 5 exception and the note that 'or label E' is guidance only) and (2) an art. 9.3.1, § 2, second paragraph, b) record for the partial/mixed small-unit label schedule (with the § 3 option and § 5 exception). Keep the whole-building small-unit labels (§ 2, first paragraph and second paragraph, a)) out or as a separate record.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631ffa049d7bd30de2feea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b622a04a81e93b2c3818fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8925d7d1da59dd9e835164c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ac43d1d3c75426d279a6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c699504935b8857f61e03d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee957b3fdd557d6fbe00279c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb3bef47bdb76d4e93dd815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2163353dacfe20a89d31ad49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883972d4fd90e42815fdae35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d0a6be45e5193416b10c54",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "The ministerial method for calculating the 5% renewable share was not identified or read."
+      ],
+      "attestation": {
+        "propositionSha256": "960742d9c6d1fda1e6db30a45d4bca56ee0dd18ce654db720fa7e9703669d04c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Renovation companies carry out the works by which buyers of Flemish non-residential units meet these post-transfer thresholds.",
+        "blind": true
+      },
+      "notes": "Art. 9.3.1 (version 1546003 from 1 September 2026, wording set by arts. 43 and 69 of the government decree of 29 May 2026; unchanged on 7 January 2027) read in full. The stated label bands and the 5% condition are correct; guidance (Vlaanderen page, circular OMG/VEKA 2022/1) is correctly treated as not law. The only finding is atomicity. No other ACTIVE record states either threshold."
+    },
+    {
+      "propositionId": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+      "inputSha256": "8aa5e706849cef820c503d95a2752554a52c279e1e23d8a7054a2dafb845a94e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The demolition exemptions of arts. 9.2.6/3 and 9.2.7/3 are also stated as exceptions inside the obligation records lk-25e7344b and lk-afe34239; this cross-article exception record is not linked to them or to an art. 9.2.6/2 obligation record.",
+          "proposedCorrection": "Add EXCEPTION_TO relationships to lk-25e7344b and lk-afe34239 (and to the art. 9.2.6/2 obligation record if one exists).",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0a5296982089445b01b5c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9214ca26b4ce482ab2913d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-449b15b4d242690870e003f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206f4c5b61a9c6a9f64ab63a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-699d0fa4901312a54e95c50f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5c69255d59a4c361b4c4bcc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8eba2b4a4bbfa5b893cef2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0866e6ca03d8162001af2680",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-250ccb99a9311fb47c8e0214",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26c8c70646ccbcfd45e8f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9c53cbccebb173cf83853ed",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-981f9de02d8dd171f9b4b6a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdb3ba48f2d6c801703815bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ce7e93b188b2bc53636011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e172165596d972044ecf078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9e3bb5ce5b8e3ce108c20fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-817b2f4ff9f0fcb02cfaf197",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8912245f8ce6335fba4996ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c52a5fee879fb6b434a3fe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c757b3f86943f6a9ba04474",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-89b731b7f5ceb674cb2e6088",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "8aa5e706849cef820c503d95a2752554a52c279e1e23d8a7054a2dafb845a94e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Demolition contractors and owners of Flemish non-residential units planned for demolition rely on this exemption.",
+        "blind": true
+      },
+      "notes": "Arts. 9.2.6/2 (from 7 September 2023), 9.2.6/3 and 9.2.7/3 (from 5 July 2024), 9.2.8, 9.2.10, 9.2.10/0 and 9.3.2 read; all unchanged in the 7 January 2027 consolidation. Five-year proof term, one-month notification and notice content match; the six-year figure of the renovation-obligation page is correctly marked as guidance. Not a true duplicate: no other record states the exemption across the three duties."
+    },
+    {
+      "propositionId": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "inputSha256": "c843a8ebbc44a17f5c3d941ba7b73a1dc2aa8b7f1262fba9351b248b81a0df8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The title starts with the Vlaanderen guidance page; the binding Energiedecreet art. 11.1/1.2 and Energiebesluit art. 9.4.1 should lead, with the guidance only as a pointer. The guidance is correctly flagged as not law, so this is presentational.",
+          "proposedCorrection": "Retitle as 'Energiedecreet art. 11.1/1.2 (version from 21 March 2026) with Energiebesluit art. 9.4.1 (version from 10 July 2026): ...' and keep e1 only as guidance evidence.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a080dff007baf40de1a3cb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8371c6e7206c456ee5682a9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a619b4a2c3fb9d46eefa4b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3e79ad7243c52a2bbc1ad26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c703115fa52a9af372800f9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "The version of Energiedecreet art. 11.1/1.2 in force before 21 March 2026 is not archived; the ministerial calculation method for nominal power was not identified."
+      ],
+      "attestation": {
+        "propositionSha256": "c843a8ebbc44a17f5c3d941ba7b73a1dc2aa8b7f1262fba9351b248b81a0df8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC and building-services contractors install the covered systems; the duty rests on the system owner, which the record states.",
+        "blind": true
+      },
+      "notes": "Energiedecreet art. 11.1/1.2 (from 21 March 2026, no future version) and Energiebesluit art. 9.4.1 (from 10 July 2026; paragraphs 2-4 inserted by art. 48 of the government decree of 29 May 2026; unchanged on 7 January 2027) read in full. Thresholds, dates, capabilities, single-installation exemption, owner presumption and summing rule match. Inspection-exemption power is in lk-05ff9af8; no duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.9,
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 5.9,
+      "detail": "run by the remote factory executor at e035a736678c5d84c8fbc3e84b31fbf2b566c59e"
+    }
+  ],
+  "notes": "Blind initial review. Read the archived binding texts directly: Energiebesluit Codex JSON (flemish-energy-decree-2010) and its later consolidation valid on 7 January 2027 (flemish-energy-decree-2010-codex-2027-01-07; arts. 6.4.1/1/4, 6.7.1, 6.7.4, 6.7.5, 6.7.10, 8.6.3, 9.2.6/2, 9.2.6/3, 9.2.7/3, 9.3.1, 9.3.2, 9.3.5 and 9.4.1 unchanged), Energiedecreet Codex JSON (arts. 7.7.3, 11.1/1.2; no future versions), the ministerial decree of 28 December 2018 (Codex HTML), the ministerial decree of 25 February 2026 (all articles), the amending government decree of 29 May 2026 (arts. 43-48, 54, 69) and the superseded ministerial decree of 26 June 2025 (art. 4). Duplicate search over all propositions at the base commit with review fields stripped."
+}

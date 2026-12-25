@@ -89,3 +89,26 @@ Read in Brudalex (`brussels-brudalex-2016`), arts. 1.4 to 1.7, 3.1.1, 3.5.15 and
 - **What the card leaves open.** The sixteen streams of art. 3.7.1, § 1, which bind sites with an environmental permit or notification, are not listed; the extra fields for hazardous waste are only mentioned; asbestos waste, soil and recycled aggregates are outside it. Flie weighs nothing and keeps no register.
 
 This replaces "Not built: the Brussels waste transport document" above as far as the advice goes; Flie still makes no such document.
+
+## Amendment, 24 December 2026: archaeological finds in each region
+
+Status: accepted by the agent on 24 December 2026 on the same terms: one more rule with its own choice, off until the administrator switches it on (`regional_finds`, migration 0152). Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+Read in the saved texts: the Flemish Immovable Heritage Decree of 12 July 2013 (`flemish-heritage-decree-2013`), art. 5.1.4, with art. 5.1.1 of its implementing decree of 16 May 2014 (`flemish-heritage-government-decree-2014`); the Brussels Planning Code (`brussels-planning-code-cobat-2004`), art. 246; and the Walloon Heritage Code (`walloon-heritage-code-2023`), arts. D.73, D.74 and D.101.
+
+- **One choice, three texts.** Every region has its own duty, so one choice shows each site the text of its own region. A site without a recorded region shows none, unlike a federal rule.
+- **The terms differ and are shown as written:** three days in Flanders and Brussels, three working days in Wallonia; the find stays untouched until the tenth day after the report in Flanders, for at most twenty-one working days in Brussels, and until the fifteenth day after the service received the report in Wallonia.
+- **The crew comes first:** leave it, protect it, report it. What it can mean for the permit and for compensation sits below, folded. In Wallonia no compensation is due when the owner and the contractor did not report the find.
+- **Flie's own advice is named as such:** stop at that spot and tell the supervisor, and the examples of what a find can look like, are not in the texts.
+- **What the card leaves open:** the archaeological research a permit can require beforehand, metal detecting, the penalties, and the contact details of the services. Flie does not judge whether something is a find, reports nothing and counts no days.
+
+## Amendment, 24 December 2026: construction waste in Flanders and Wallonia
+
+Status: accepted by the agent on 24 December 2026 on the same terms: two more rules, each with its own choice, off until the administrator switches them on (`regional_flemish_waste`, `regional_walloon_waste`, migration 0153). Built locally with synthetic data; not legal advice, and not validated by a specialist.
+
+Read in the saved texts: VLAREMA (`flemish-vlarema-2012`), arts. 1.2.1, 4.3.2, 4.3.3, 4.3.3/1, 5.2.16.1 to 5.2.16.5, 6.1.1.1 to 6.1.1.3 and 7.2.1.1, with the version of art. 4.3.2 from 1 January 2027 (`flemish-vlarema-art-4-3-2-2027-01-01`); the Flemish Materials Decree (`flemish-materials-decree-2011`), art. 25; the Walloon decree of 9 March 2023 (`walloon-waste-circularity-decree-2023`), arts. 33, 35, 47, 51, 72, 75, 100 and 268; and the Walloon government decree of 27 May 2004 (`walloon-construction-waste-storage-2004`).
+
+- **The card of the Brussels rules, with the text of its own region.** The crew's lines come first, the office's sit below, folded. Unlike the finds, each region has its own choice, because a company can want one and not the other, and the Brussels one already existed.
+- **Flanders:** what to keep apart, with the three fractions that join on 1 January 2027 named with their date; when one mixed container is allowed; the form and its two exceptions that a contractor meets; the plan before the start, the demolition certificate, the receipt for five years and the monthly register.
+- **Wallonia says less, on purpose.** Art. 35 refers to sorting rules that are not in the saved texts, and the executing measures of the 1996 decree stay in force until they are changed (art. 268), so the card says that the detailed list was not read. The conditions of 2004 hold only for storage classified under heading 45.92.01; the limit of that heading is not in the saved texts either, so the card names the condition and does not judge whether a site meets it. That copy is an unofficial consolidated text.
+- **What the cards leave open:** excavated soil and asbestos, which have their own rules; who counts as the producer when a subcontractor makes the waste; contracts with a collector; and penalties. Flie weighs nothing, makes no form and keeps no register. A list of removals per site is [BC52](../belgian-construction/bc52.md), which awaits the owner.

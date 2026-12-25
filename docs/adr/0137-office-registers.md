@@ -1,0 +1,44 @@
+# ADR 0137 — One way to keep the office's lists, company papers and the office year
+
+Status: accepted by the agent on 24 December 2026, for [BC67](../belgian-construction/bc67.md), which the project owner accepted that day ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)). Built locally with synthetic data; nothing is deployed. No legal validation.
+
+## Context
+
+BC67, BC72, BC73 and BC78 each ask for lists an administrator types, changes and removes: papers, yearly tasks, tools, things handed over, damage files and van loads. Written like the earlier registers, that is seven copies of the same rules for replays, versions, roles and audit.
+
+## Decision: one register, described per list
+
+- **`backend/src/domain/office-registers.ts` describes each list once**: its table, its fields with their bounds, the order, the most lines it holds and a rule across fields. One use case and one store read that description. Table and column names come from it only, never from a request.
+- **The rules are the same for all.** Administrators only. The browser chooses the id, so a repeat answers with what is stored. A change names the version it was read at. Each change is written with its audit event, which holds kinds and days, never what was typed. Nothing blocks other work.
+- **The pages share a form, a base class and a print button.** Each page still has its own list and words.
+- A register that needs more than this gets code of its own, as the photos of a damage file have.
+
+## Decision: company papers and the office year
+
+- **A paper** (migration 0190) has a kind, a name, the other party, a number, its first and last day, the last day to give notice, where it is kept, to whom a copy went and when. The office types the days; Flie works out no term. A paper without an end is allowed.
+- **A renewal is a new line** that names the paper it takes over from. The old one is then no longer reminded of. Closing a paper stops its reminder too.
+- **The office year** lists four lines from Flie and the company's own. Flie gives its own lines no day and says that it does not know which of them the company owes: the texts read exempt some small employers, and the text on training plans is not saved. A tick says done or not needed, on which day and where the proof is. The company's own line may have a yearly day.
+- **What asks for a look:** a notice or end day within 30 days or passed; an own yearly line within 30 days or passed and not ticked; a hire that ends within 7 days, an inspection within 30; an open damage file whose insurer waits within 14. The Overview shows counts with links.
+- **The weekly e-mail is a company choice, off by default** (`officeMail`, [ADR 0045](0045-company-choices.md)). The nightly run sends it on the first night of a week that something asks for a look, once that week, through the permit reminders' mailer ([ADR 0052](0052-permit-reminders-by-email.md)) and within its nightly limit. It holds counts only. **It holds no link**, which departs from the ticket: the nightly run does not know the installation's public address. It says where to look instead. It costs the nightly run three database calls, so the run now reads the company and the photo policy once.
+
+### Amendment, 24 December 2026: more dates in the weekly e-mail
+
+The same e-mail now also counts three lists other tickets keep, by the days their pages use: dossier documents of active workers and subcontractors that ended or end within 30 days, 120 for a work permit (BC4); equipment whose latest report names a next inspection within 30 days or passed, only while the company keeps that register (BC37); and the company's own recognitions that ended, or provisional ones from a month before the last day to ask the extension (BC31). Still counts only, never a name. One more statement in the call that already reads the counts, so the nightly run makes no extra call.
+
+For a company that has the e-mail on, a week may now bring one where it brought none before. Site permits and vehicle papers keep their own e-mails ([ADR 0052](0052-permit-reminders-by-email.md)). The open paperwork of [ADR 0171](0171-open-paperwork-reminders.md) is counted too. Not counted yet: dates of private-customer contracts (BC24) and trainings other than the diisocyanate training.
+
+### Amendment, 25 December 2026: lines due early in January
+
+Accepted by the agent. The company's own yearly line for next year now counts from 30 days before its day, also when that is still this year, on the Overview and in the weekly e-mail. The page of this year says how many lines of next year are due soon. No migration and no extra database call.
+
+## Retention
+
+Under ended-record retention: a paper closed, ended or renewed before the cutoff, unless a damage file still names it; ticks of earlier years; the log of e-mails. A paper without an end stays until it is closed.
+
+## Alternatives considered
+
+A copy of the existing register code per list; a generic register an administrator designs, which would have no rules or words of its own; a calculated notice day, which depends on each contract.
+
+## Consequences
+
+Not built: attaching the paper, more than one copy sent per paper, and a day for Flie's own yearly lines. For a specialist: which yearly lines a company of a given size owes. The Dutch and French texts need a native speaker's review.

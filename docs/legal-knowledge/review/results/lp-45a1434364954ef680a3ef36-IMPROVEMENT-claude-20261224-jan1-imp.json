@@ -1,0 +1,487 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-45a1434364954ef680a3ef36",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-jan1-imp"
+  },
+  "baseCommit": "2e2e39dabd2c0a69f5f48e76b2b985d17eb36505",
+  "startedAt": "2026-12-24T11:41:40Z",
+  "completedAt": "2026-12-24T11:41:40Z",
+  "assigned": [
+    "lk-16cc5f78-7f0c-44c9-87e2-77f391f39c91",
+    "lk-c3fd8239-c8e4-43b1-b5d5-3de19b071c29",
+    "lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0",
+    "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+    "lk-fe4cb416-2d88-43ce-8909-a44bf828749b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-16cc5f78-7f0c-44c9-87e2-77f391f39c91",
+      "inputSha256": "9b7d4d70dc4611cd14e20e9ccd50ff53c052979eca581bf635a4dc4e626b121f",
+      "outputSha256": "9b7d4d70dc4611cd14e20e9ccd50ff53c052979eca581bf635a4dc4e626b121f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "applicationUntil is open-ended, but from 1 January 2027 art. 5.2.16.7 adds s) zero pieces of glass wool and rock wool and t) zero pieces of bituminous roofing or sealing material over 0.5 m2, so the list is incomplete from that date.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split by period: one successor to 31 December 2026 (exclusive end 2027-01-01) and one from 1 January 2027, both quoted from the dated versions. The 2027 version keeps points a) to r).",
+          "resolutionEvidence": [
+            "p-be8bca91ed8e8c64858a9c1a",
+            "p-a5881f2e17e4a7d9c0933def",
+            "p-bd83bb0af7f26cb4a7eeff6c",
+            "p-02cf5a0514e5295d6c906d16",
+            "p-7125f33977b803594565b016"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The scope of subsection 5.2.16 (art. 5.2.16.1) and the rules on where the limits are measured and on shredding (art. 5.2.16.6 § 3) were missing or only mentioned.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added to both successors with quotations.",
+          "resolutionEvidence": [
+            "p-be8bca91ed8e8c64858a9c1a",
+            "p-a5881f2e17e4a7d9c0933def",
+            "p-bd83bb0af7f26cb4a7eeff6c",
+            "p-02cf5a0514e5295d6c906d16",
+            "p-7125f33977b803594565b016"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exclusions of art. 5.2.16.1 (private household-type waste for collecting, dealing and brokering; waste managed otherwise by law or order) were missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added to both successors with quotations.",
+          "resolutionEvidence": [
+            "p-be8bca91ed8e8c64858a9c1a",
+            "p-a5881f2e17e4a7d9c0933def",
+            "p-bd83bb0af7f26cb4a7eeff6c",
+            "p-02cf5a0514e5295d6c906d16",
+            "p-7125f33977b803594565b016"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be8bca91ed8e8c64858a9c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5881f2e17e4a7d9c0933def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd83bb0af7f26cb4a7eeff6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02cf5a0514e5295d6c906d16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7125f33977b803594565b016",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-c63e3540-ddac-463f-87d4-ca23ead585c0",
+        "lk-62996b94-4c9f-461c-a367-00d3fc7e51f0"
+      ]
+    },
+    {
+      "propositionId": "lk-c3fd8239-c8e4-43b1-b5d5-3de19b071c29",
+      "inputSha256": "e1c63d90b9c8db6f35e3ad28a13ec8667bce26cd39a75543574779abd934d90b",
+      "outputSha256": "c31d30aca7658cb0925e2dc4f4ee44a6f4a94d1a11ac67fc3680d3fe1a910ac9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Said that § 4 of the 2027 version was not compared.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Compared: word for word the same; the 2027 quotations are added and the rule stays open-ended.",
+          "resolutionEvidence": [
+            "p-e1406dde12a32d3cbca01427",
+            "p-8c4d49dc9b4d69836b47340a",
+            "p-4b4f7ba364d27fa1d279f986"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title required a contract in every case; § 4, 3° requires it only where a collector, dealer or broker is used.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title corrected.",
+          "resolutionEvidence": [
+            "p-e1406dde12a32d3cbca01427",
+            "p-8c4d49dc9b4d69836b47340a",
+            "p-4b4f7ba364d27fa1d279f986"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1406dde12a32d3cbca01427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c4d49dc9b4d69836b47340a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b4f7ba364d27fa1d279f986",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0",
+      "inputSha256": "f7139b92b325fa5cb57481d399046008654e735fa8ff4ac36d8c21266dfbe838",
+      "outputSha256": "ba79cf84fa2621d311c11a934705d5c049c7c0fa2ff8c1d2a17b20bb88d0d090",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "Open-ended, although § 1 gains 30° glass wool, 31° rock wool and 32° bituminous roofing or sealing material on 1 January 2027.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exclusive end 2027-01-01, proved by the 2027 text and art. 35, 3° of the decree of 7 June 2024; timing refers to lk-b3d03b98-3111-4f0a-8224-e8ae9573a91b, which already states the new version.",
+          "resolutionEvidence": [
+            "p-34cef835fc8f57119ac4066a",
+            "p-9d71eaf0e6fc2536612fa8da",
+            "p-3e2de0c4f4ada9c52ea3ef6d",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-60a4ceec91ce32caefc18b07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The mixed-container exception left out that the waste must meet the definition of art. 1.2.1 § 2, 11°/1.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with a quotation of § 5, 1°.",
+          "resolutionEvidence": [
+            "p-34cef835fc8f57119ac4066a",
+            "p-9d71eaf0e6fc2536612fa8da",
+            "p-3e2de0c4f4ada9c52ea3ef6d",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-60a4ceec91ce32caefc18b07"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Outdated remarks on versions, on the unread amending decree and on subsection 5.2.16.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Replaced; the 5.2.16.7 limits are referred to by period.",
+          "resolutionEvidence": [
+            "p-34cef835fc8f57119ac4066a",
+            "p-9d71eaf0e6fc2536612fa8da",
+            "p-3e2de0c4f4ada9c52ea3ef6d",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-60a4ceec91ce32caefc18b07"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34cef835fc8f57119ac4066a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d71eaf0e6fc2536612fa8da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e2de0c4f4ada9c52ea3ef6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f488e816cd02e7ebaea103e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60a4ceec91ce32caefc18b07",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+      "inputSha256": "8718981314f5c3fbf8e58901f5f7ef13886c9c62c2e97f2b31a8b2c650596ba4",
+      "outputSha256": "8718981314f5c3fbf8e58901f5f7ef13886c9c62c2e97f2b31a8b2c650596ba4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "applicationUntil is open-ended, but from 1 January 2027 art. 5.5.4.4 adds the zero limits s) and t).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split by period into a record to 31 December 2026 and one from 1 January 2027, each quoted from its own version.",
+          "resolutionEvidence": [
+            "p-02e9ea97f5d2d17760d511ca",
+            "p-924f69bc071cf068795c0e01",
+            "p-882e66e082e820c47e4f227a",
+            "p-926a3ee84e32955fd3f9e56c",
+            "p-2bb47cb7147d59dea3836b96",
+            "p-2a304bfa8860d8b819899652",
+            "p-c6da8c91f95933fd5e8979b9",
+            "p-3d8456abaa8336fc05973f24",
+            "p-b89f15a35ffbb4a6597f2f42",
+            "p-6d333ff0fb01c53658f39aed"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor named the waste producer as indirectly bound, which the quoted text does not support.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The successors name the collector, dealer or broker and the licensed processor, from arts. 5.5.5.1 and 5.5.6.1.",
+          "resolutionEvidence": [
+            "p-02e9ea97f5d2d17760d511ca",
+            "p-924f69bc071cf068795c0e01",
+            "p-882e66e082e820c47e4f227a",
+            "p-926a3ee84e32955fd3f9e56c",
+            "p-2bb47cb7147d59dea3836b96",
+            "p-2a304bfa8860d8b819899652",
+            "p-c6da8c91f95933fd5e8979b9",
+            "p-3d8456abaa8336fc05973f24",
+            "p-b89f15a35ffbb4a6597f2f42",
+            "p-6d333ff0fb01c53658f39aed"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/6",
+          "explanation": "The statement that shredding must demonstrably improve sorting, and the duty to prove the sorting steps, were not quoted; the rule on shredding after sorting was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Quotations and the missing rule added in both successors.",
+          "resolutionEvidence": [
+            "p-02e9ea97f5d2d17760d511ca",
+            "p-924f69bc071cf068795c0e01",
+            "p-882e66e082e820c47e4f227a",
+            "p-926a3ee84e32955fd3f9e56c",
+            "p-2bb47cb7147d59dea3836b96",
+            "p-2a304bfa8860d8b819899652",
+            "p-c6da8c91f95933fd5e8979b9",
+            "p-3d8456abaa8336fc05973f24",
+            "p-b89f15a35ffbb4a6597f2f42",
+            "p-6d333ff0fb01c53658f39aed"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8456abaa8336fc05973f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89f15a35ffbb4a6597f2f42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d333ff0fb01c53658f39aed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-a0570e9c-dbc8-4c55-b5b0-115f012b3328",
+        "lk-56be0c83-9f39-4059-aade-7a589afc5cd3"
+      ]
+    },
+    {
+      "propositionId": "lk-fe4cb416-2d88-43ce-8909-a44bf828749b",
+      "inputSha256": "37a8a930f6ea3af3dd3f03298e6aadea1143ae4fae34eb4c0368acb98ca01f2e",
+      "outputSha256": "50b9f9ffe665f9bac5eff6917dea1e8c7aa0c97195926a168cb775fab90a83b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The contract and information duties cover the fractions of § 1, which gain three streams on 1 January 2027; the record did not say so and said the 2027 version had not been compared.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "§ 2 compared: identical. The 2027 passages are added and the timing states the three streams. The rule itself stays open-ended.",
+          "resolutionEvidence": [
+            "p-82269a31f96e0840b7a98f19",
+            "p-71169da0a13a160cd8fd9d59",
+            "p-30639d5980fe62756e87e7b2",
+            "p-252103293b09c6628950e610",
+            "p-0a9d505770b5c8e9218ce5f3",
+            "p-7ba4de92bbc8481ebffeec65",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-882e66e082e820c47e4f227a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exclusions of art. 5.5.1.1 for section 5.5 were missing although arts. 5.5.2.1 to 5.5.2.4 are stated.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with quotations.",
+          "resolutionEvidence": [
+            "p-82269a31f96e0840b7a98f19",
+            "p-71169da0a13a160cd8fd9d59",
+            "p-30639d5980fe62756e87e7b2",
+            "p-252103293b09c6628950e610",
+            "p-0a9d505770b5c8e9218ce5f3",
+            "p-7ba4de92bbc8481ebffeec65",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-882e66e082e820c47e4f227a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The ban on wrong information was said to bind the collector; art. 5.5.2.3 names no addressee.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Text, title and limitation corrected.",
+          "resolutionEvidence": [
+            "p-82269a31f96e0840b7a98f19",
+            "p-71169da0a13a160cd8fd9d59",
+            "p-30639d5980fe62756e87e7b2",
+            "p-252103293b09c6628950e610",
+            "p-0a9d505770b5c8e9218ce5f3",
+            "p-7ba4de92bbc8481ebffeec65",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-882e66e082e820c47e4f227a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The collector's duty to establish which wastes arise at each producer (art. 5.5.2.2) was missing.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added with a quotation.",
+          "resolutionEvidence": [
+            "p-82269a31f96e0840b7a98f19",
+            "p-71169da0a13a160cd8fd9d59",
+            "p-30639d5980fe62756e87e7b2",
+            "p-252103293b09c6628950e610",
+            "p-0a9d505770b5c8e9218ce5f3",
+            "p-7ba4de92bbc8481ebffeec65",
+            "p-8f488e816cd02e7ebaea103e",
+            "p-882e66e082e820c47e4f227a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82269a31f96e0840b7a98f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71169da0a13a160cd8fd9d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30639d5980fe62756e87e7b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-252103293b09c6628950e610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a9d505770b5c8e9218ce5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba4de92bbc8481ebffeec65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f488e816cd02e7ebaea103e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-550c39e5-5aa2-4945-ab2e-d7a3dbc9c3a0 and validate.history fr-853dbe80-67a4-4335-8c65-e827763ab34f",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects records that quote Flemish article versions ending in December 2026. Drafted by subagents of this session after reading both versions; each new digest needs an independent review."
+}

@@ -129,8 +129,35 @@ describe('retention of ended and archived records', () => {
     )
       .bind(crypto.randomUUID(), old.project, on(cutoff()))
       .run();
-    // So do its public contract and claims (BC25).
+    // So does what was declared in Catena about a company of its chain (BC33).
+    const [client, hired] = [crypto.randomUUID(), crypto.randomUUID()];
     await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO project_chain_parties (id, project_id, parent_id, role, name, created_at, updated_at) VALUES (?1, ?2, NULL, 'client', 'Client (synthetic)', ?3, ?3)",
+      ).bind(client, old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO project_chain_parties (id, project_id, parent_id, role, name, declaration_status, created_at, updated_at) VALUES (?1, ?2, ?3, 'main-contractor', 'Builder (synthetic)', 'not-declared', ?4, ?4)",
+      ).bind(hired, old.project, client, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO catena_submissions (id, project_id, party_id, contract_reference, parent_id, company_number, starts_on, activities, risks, state, created_at, updated_at) VALUES (?1, ?2, ?3, '1SYNTH0000001/1', 'a1', '0100000001', '2020-01-02', '[]', '[]', 'unconfirmed', ?4, ?4)",
+      ).bind(crypto.randomUUID(), old.project, hired, on(cutoff())),
+    ]);
+    // So do its public contract and claims (BC25), its acceptance dates (BC65) and the money held
+    // back with a request to release it (BC68); and a maintenance contract that ended (BC76).
+    const held = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare(
+        'INSERT INTO project_acceptances (project_id, created_at, updated_at) VALUES (?1, ?2, ?2)',
+      ).bind(old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO held_amounts (id, project_id, side, party, form, amount_cents, rule, created_at, updated_at) VALUES (?1, ?2, 'ours', 'Bank (synthetic)', 'deposit', 100, 'breyne', ?3, ?3)",
+      ).bind(held, old.project, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO held_releases (id, held_id, part, amount_cents, asked_on, created_at) VALUES (?1, ?1, 'final', 100, '2020-01-02', ?2)",
+      ).bind(held, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO maintenance_contracts (id, worksite_id, label, starts_on, ends_on, created_at, updated_at) VALUES (?1, ?2, 'Service (synthetic)', '2019-01-02', '2020-01-02', ?3, ?3)",
+      ).bind(crypto.randomUUID(), old.site, on(cutoff())),
       env.DB.prepare(
         "INSERT INTO public_contracts (project_id, authority, guarantee_basis_points, warranty_months, processing_days, updated_at) VALUES (?, 'Town (synthetic)', 500, 12, 30, ?)",
       ).bind(old.project, on(cutoff())),
@@ -232,10 +259,14 @@ describe('retention of ended and archived records', () => {
       env.DB.prepare(
         "INSERT INTO wage_categories (id, worker_id, category, starts_on, created_at) VALUES (?, ?, 'III', '2020-01-06', ?)",
       ).bind(category, old.worker, on(cutoff())),
+      env.DB.prepare(
+        "INSERT INTO own_tools (id, worker_id, trade, starts_on, created_at) VALUES (?, ?, 'joinery', '2020-01-06', ?)",
+      ).bind(category, old.worker, on(cutoff())),
     ]);
     await runMaintenance();
     expect(await exists('working_time_arrangements', agreement)).toBe(false);
     expect(await exists('wage_categories', category)).toBe(false);
+    expect(await exists('own_tools', category)).toBe(false);
     expect(await exists('workers', old.worker)).toBe(false);
   });
 

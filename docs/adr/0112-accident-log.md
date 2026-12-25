@@ -28,3 +28,15 @@ This is not the complete register of first aid that Codex art. I.5-6, § 3 asks 
 - Whether erasure at a former worker's request may delete a line that the company still needs for a claim.
 
 Not in this slice: entry by a foreman or supervisor, entry without a connection, pre-filled hours and joint committee, the link with an absence and its four-day line, the check on serious accidents, and the fitness status. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
+
+## Amendment, 24 December 2026: the steps after an accident
+
+Accepted by the agent within [BC8](../belgian-construction/bc8.md); no migration. Evidence: [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md).
+
+- **A short list of questions under a line of the log.** The answers stay on the screen and are never saved or sent, so the log still holds nothing about the injury.
+- **What it gives:** the steps the answers lead to, with the last day of each: the accident sheet (Codex, art. I.6-12), the report of a serious accident within ten days (Welfare Act, art. 94ter; Codex, arts. I.6-2 and I.6-3) and telling the inspectorate at once after a death or a permanent injury (Welfare Act, art. 94nonies).
+- **The law and the guidance differ.** Fedris advises reporting every serious accident at once. The page gives both and says which is which.
+- **That day's hours.** The office can look up the planned and recorded hours of the day of the accident for the insurer's form, with the joint committee. They are read at that moment and not copied into the log.
+- **It decides nothing.** It points to the prevention service to confirm the outcome, and blocks nothing.
+
+Still not built: entry by a foreman, the link with an absence, and a fitness status. This is an AI reading; no lawyer checked it.

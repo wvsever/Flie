@@ -1,0 +1,530 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b19dd98b9b0e4073da73474d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-im15"
+  },
+  "baseCommit": "2681ca07945b0ad918760b3317b74e3e023800fd",
+  "startedAt": "2026-12-24T00:38:22Z",
+  "completedAt": "2026-12-24T00:46:48Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a"
+    },
+    {
+      "sourceId": "brugel-electricity-technical-regulation-2026-nl",
+      "sourceSha256": "ce2e7392097e8b4618e3b35700a31a8024ccb016d34ee0e6155614805c564d89"
+    },
+    {
+      "sourceId": "brussels-electricity-technical-regulation-2024-gazette",
+      "sourceSha256": "138ba8909a090b7c22728fe79e89806781c739554a1385295a9e0d6edf5f096d"
+    },
+    {
+      "sourceId": "brussels-electricity-technical-regulation-coordinated-2026-04-01",
+      "sourceSha256": "601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc"
+    }
+  ],
+  "assigned": [
+    "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+    "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+    "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+    "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ce1a9c7-2252-4662-8e27-927af72d68b3",
+      "inputSha256": "a0db3f19b039a1e822655e13eb9ea227992c93f80cbd8be8db1200f2b2672221",
+      "outputSha256": "0fad82db6c6018ae0f9ee2481fac9edd34b0a0ef6f6b3910f708aef48b4f240b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The record says that the form of the reasons is not stated. That is true of the paragraph, but art. 1.15 § 1 requires every notice or communication under the regulation to be in writing unless agreed otherwise. Art. 1.15 § 2 allows oral information in urgent cases.",
+          "proposedCorrection": "Add the written form and the exception for urgent cases, with evidence from art. 1.15. Passages in brugel-electricity-technical-regulation-2026-nl: p-cb29e0697dc669c84c7fa919, p-27faa47ca825737e6586d874.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted after reading art. 1.15 in Dutch and French and in the Gazette page images. Added the written form, the contact details and the oral exception for urgent cases. The Dutch text says 'andersluidend beding' (stipulation), the French 'disposition contraire' (provision), so the record does not say 'unless agreed otherwise' but keeps the difference open. Also added arts. 1.17, 1.48 § 2, 3.20 and 4.35 § 1, which concern who is informed and how.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "For an emergency, art. 1.44 § 1 says that the operator justifies its intervention afterwards to the users involved. The record leaves the order of reasons and suspension fully open.",
+          "proposedCorrection": "Add art. 1.44 § 1 for emergencies and keep the other cases open. Passages in brugel-electricity-technical-regulation-2026-nl: p-594b11149fd19a4bbf2dc666.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted. Art. 1.44 § 1 has the operator justify its intervention afterwards in an emergency. For other cases the order of reasons and suspension stays open in the limitations.",
+          "resolutionEvidence": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2fb4899c868f6f723f0ec967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1cd1869105c230f328b28dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb29e0697dc669c84c7fa919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b730bd2b45adf17a70dba392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27faa47ca825737e6586d874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594b11149fd19a4bbf2dc666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6b01b04d8242a70966e60da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e10bf337516a175e86fbe6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The Ordinance of 19 July 2001 is not archived and was not read; its effect is UNKNOWN.",
+        "No official list of amendments after 1 April 2026 was checked; later changes are UNKNOWN.",
+        "The Ordinance of 13 February 2014 on electronic communication, cited in art. 1.15, was not read."
+      ],
+      "dependencyDigests": {
+        "lk-3564fd64-75b1-475a-93a3-6018870a2914": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51"
+      }
+    },
+    {
+      "propositionId": "lk-3564fd64-75b1-475a-93a3-6018870a2914",
+      "inputSha256": "626b6ba20e6aa3957a586d67e8da533eb03fdeea03b84cebf0dc8652d6869f20",
+      "outputSha256": "5fbae78834e397079ba71a46a025f9616fcdd6168aae36fd336d370f7bb1df51",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2/text",
+          "explanation": "The record says that the articles named under 3° have their own steps, but gives them for three of the four. Art. 3.90 is left out without saying so. Its § 3 requires formal notice by registered letter and clear information on the procedure if the adaptations are not done in time. Under § 4 the operator may then put the connection out of service, unless the parties agreed otherwise.",
+          "proposedCorrection": "Add art. 3.90 §§ 3 and 4 with evidence. Passages in brugel-electricity-technical-regulation-2026-nl: p-05639a93bbf67c18e4862ed5, p-a7b785308fd11902e4caabb0.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted. Added art. 3.90 §§ 3 and 4 with exact quotations: formal notice by registered letter, clear information on the procedure, and putting the connection out of service unless agreed otherwise. Also added the first formal notice of art. 1.39, the counting of days (art. 1.3), the definition of emergency (art. 1.44), the cases of ground 8° found in the regulation, the winter rule and the scope under art. 4.35.",
+          "resolutionEvidence": ["e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "For art. 1.46 the record names the formal notice but not the trigger: the user or owner refuses to act in an emergency.",
+          "proposedCorrection": "Add the trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "resolutionNote": "Accepted. The trigger is that the user or owner refuses to act in an emergency; it stands in the passage already quoted.",
+          "resolutionEvidence": ["e7"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The Gazette page images were read independently. The difference in article numbers under 3° is confirmed. The Dutch Gazette text of 10° also says \"intelligente meter\" where the coordinated text says \"slimme meter\", without a mark. The meaning is the same, but the marks do not show every change.",
+          "proposedCorrection": "If the record is revised, mention this second unmarked difference.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "Accepted. The second unmarked difference is named. The first one is now explained: the Dutch Gazette text numbers the same two articles 3.86 and 3.88 (PDF pages 84-85).",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80c633dee1a7ecf29befe8e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c4344940f90e0ee1569bc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8688991247104a5562272cc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fa28c2cdbeb5b1f24cb8afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8714923eeb7fe3e8235e738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2743edb3471169a60331f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ae60a0b577b62eb0310830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27f851ca13b2bdae66479ac0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05639a93bbf67c18e4862ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b785308fd11902e4caabb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-995414996e8594a7807fa888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12b10edbf746057a4d6472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34ca8e0c16f6ae8db955bd0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2244b1b20a8e54bf0e4d66b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6ad7c5599df4f7128ac5a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd182b63ae6ebadb33831636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b754e23c0388be142d2d57e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f84b118090f826187c80666f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ff2ec654909d3dc6ca2c029",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c53c6dfcc1507550003e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594b11149fd19a4bbf2dc666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fbf1eacbff89a8e9d23b414",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The Ordinance of 19 July 2001 is not archived and was not read; its effect is UNKNOWN.",
+        "No official list of amendments after 1 April 2026 was checked; later changes are UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e",
+      "inputSha256": "616dfc11e9b117838488e5f200100d6b3c8555ababf80bdf09e3f13f345cca61",
+      "outputSha256": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The actor field leaves open who installs the street-front cabinet. Other articles of the same regulation answer this. The distribution network operator owns the connection (art. 3.2). Subject to special legal or regulatory provisions, only the operator may lay, adapt, move, replace or remove the equipment it owns (art. 3.3, § 1). On low voltage the works are done under its responsibility; the owner of the building may do preparatory or finishing works on private land, but not the branch itself (art. 3.63). The cabinet is part of the connection (art. 3.21, third paragraph). The operator also approves the route and the arrangement of the parts (art. 3.64). A construction company could read the open point as leaving this work to it.",
+          "proposedCorrection": "State that art. 3.21 itself is silent, and add arts. 3.2, 3.3 § 1, 3.63 and 3.64 with evidence. Passages in brugel-electricity-technical-regulation-2026-nl: p-39b3509103fe2b07922847f1, p-a7402626a7aa1de16f546537, p-059d551a609cfba46cab18a3, p-668a9bec97d7aebe5889a1f3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted after reading arts. 3.2, 3.3 § 1, 3.63 and 3.64 in both languages and in the Gazette page images. The actor field now names the operator and the works left to the owner of the building. Art. 5.2 § 2 (only the operator installs metering equipment) was added as well.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The position of older connections is left entirely open. Art. 3.110 keeps connection agreements made before the regulation took effect in force as far as they do not conflict with it and until a connection contract replaces them. This does not settle the existing cables themselves, which can stay UNKNOWN.",
+          "proposedCorrection": "Add art. 3.110 with evidence and keep only the remaining question open. Passages in brugel-electricity-technical-regulation-2026-nl: p-758583baa56148ed99e9b32d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted. Added art. 3.110 and also art. 3.80 § 3 on renewal because of age. Whether existing cables must be adapted stays UNKNOWN.",
+          "resolutionEvidence": ["e12", "e13"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. 3.13 § 4 has a separate limit of ten metres per cable for the distribution network on private land, measured from the boundary with the public road, unless the operator expressly agrees otherwise. The record does not mention it. The two limits can be confused, and only the second one states a measuring point and an exception.",
+          "proposedCorrection": "Mention art. 3.13 § 4 as a separate rule. Do not carry its measuring point or exception over to art. 3.21. Passages in brugel-electricity-technical-regulation-2026-nl: p-36d8d4ecfcf449e5011831da.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted with a correction. Only the Dutch text of art. 3.13 § 4 speaks of the distribution network; the French text limits the length of the connection. The record cites both, adds the similar limit of art. 3.11 for high voltage, and keeps the relation with art. 3.21 UNKNOWN. The measuring point and the exception are not carried over.",
+          "resolutionEvidence": ["e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b3509103fe2b07922847f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059d551a609cfba46cab18a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-668a9bec97d7aebe5889a1f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-491d0a61edc1aa56c616d441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0cfc72c09579b04eb5fc045",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-758583baa56148ed99e9b32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5669cfa28896a5375251861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d8d4ecfcf449e5011831da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7af11e3bf430f7667f239dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-837960fe770916d51f5345b4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The Ordinance of 19 July 2001 is not archived and was not read; its effect is UNKNOWN.",
+        "No official list of amendments after 1 April 2026 was checked; later changes are UNKNOWN."
+      ]
+    },
+    {
+      "propositionId": "lk-fc8af4ae-b255-4384-8948-d8b79eb05c2e",
+      "inputSha256": "0d65477220583c12f83307bc0c22663062044b8a41c954611faa8f585100dfdb",
+      "outputSha256": "80e3e502e1bcb939ffad97e9776f4afe94fcb67517b17e25eaa37c79fb0b94d2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The actor field names an installer only for the fuse cabinet. Other articles of the same regulation answer this. The distribution network operator owns the connection (art. 3.2). Subject to special legal or regulatory provisions, only the operator may lay, adapt, move, replace or remove the equipment it owns (art. 3.3, § 1). On low voltage the works are done under its responsibility; the owner of the building may do preparatory or finishing works on private land, but not the branch itself (art. 3.63). The cabinet is part of the connection (art. 3.21, third paragraph). The operator also approves the route and the arrangement of the parts (art. 3.64).",
+          "proposedCorrection": "Add arts. 3.2, 3.3 § 1, 3.63 and 3.64 with evidence, so that the installer is not left open. Passages in brugel-electricity-technical-regulation-2026-nl: p-39b3509103fe2b07922847f1, p-a7402626a7aa1de16f546537, p-059d551a609cfba46cab18a3, p-668a9bec97d7aebe5889a1f3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Accepted after reading arts. 3.2, 3.3 § 1, 3.63 and 3.64 in both languages and in the Gazette page images. The actor field now names the operator; the approval under art. 3.64 and the consultation under art. 3.63 are conditions.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The text gives two tests: the stated distances (\"voor zover\" / \"pour autant que\") and technical impossibility. It does not say what applies if a cabinet on private land is technically possible but not at these distances. The record follows the text without naming this gap.",
+          "proposedCorrection": "Add the gap as a limitation.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"],
+          "resolutionNote": "Accepted. The gap between the two tests is a limitation and stays UNKNOWN.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2db110df700d325e4fb1baaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5079bb0cadb4fd9f822eac65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0f3233b674a809c4c41f155",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74913edd4f1b085fd443c19c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39b3509103fe2b07922847f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7402626a7aa1de16f546537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059d551a609cfba46cab18a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-668a9bec97d7aebe5889a1f3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "The Ordinance of 19 July 2001 is not archived and was not read; its effect is UNKNOWN.",
+        "No official list of amendments after 1 April 2026 was checked; later changes are UNKNOWN."
+      ],
+      "dependencyDigests": {
+        "lk-4cb14ffc-e7d4-4131-a909-b44e452c8c2e": "5759fafb8f4784648b5dc8f457f23777737550fda46a28f5f12d7a0c7abc6a27"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-6484d997-84c2-40eb-8624-145eb2dd7b18 (schema)",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "validate.proposition fr-6484d997-84c2-40eb-8624-145eb2dd7b18 (evidence)",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "validate.proposition fr-6484d997-84c2-40eb-8624-145eb2dd7b18 (graph)",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "validate.history fr-5cea0e54-cead-435d-a7d9-925ba1f1c729",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "notes": "Corrects the findings of review submission fr-6a6f4462-6c6c-442f-bf41-9d5fccbc85a5 (session claude-20261224-rev630, package lp-904d1915e51b6bc43cd99587) for four of its nine records. The Gazette of 18 March 2024 was read as page images."
+}

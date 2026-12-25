@@ -38,6 +38,7 @@ const LINE: InvoiceLine = {
   creditsLineId: null,
   releasedByLineId: null,
   creditedBy: null,
+  vat: null,
 };
 const line = (over: Partial<InvoiceLine>): InvoiceLine => ({ ...LINE, ...over });
 const DISCOUNT = line({
@@ -115,6 +116,7 @@ function issued(
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
     ...over,
   };
 }
@@ -133,6 +135,9 @@ const REVERSE_CHARGE: EInvoiceChoices = {
   zeroReasons: { [zeroKey(REVERSE)]: 'reverse-charge' },
 };
 
+const fileOf = (detail: InvoiceDetail, choices: EInvoiceChoices): string | null =>
+  eInvoiceXml(detail, choices, 'nl');
+
 const texts = (xml: string, name: string): string[] =>
   [
     ...new DOMParser().parseFromString(xml, 'application/xml').getElementsByTagNameNS('*', name),
@@ -141,7 +146,7 @@ const texts = (xml: string, name: string): string[] =>
 describe('the structured invoice file', () => {
   it('reads back as the invoice that was issued', () => {
     const detail = issued([LINE, DISCOUNT]);
-    const xml = eInvoiceXml(detail, NONE) ?? '';
+    const xml = fileOf(detail, NONE) ?? '';
     const read = readInvoiceFile(xml);
     expect(read).toEqual({
       file: expect.objectContaining({
@@ -169,7 +174,7 @@ describe('the structured invoice file', () => {
   });
 
   it('keeps the rate and the reverse charge in separate groups, with the statement', () => {
-    const xml = eInvoiceXml(issued([LINE, REVERSE]), REVERSE_CHARGE) ?? '';
+    const xml = fileOf(issued([LINE, REVERSE]), REVERSE_CHARGE) ?? '';
     expect(texts(xml, 'TaxableAmount')).toEqual(['112.50', '370.32']);
     expect(texts(xml, 'TaxExemptionReasonCode')).toEqual(['VATEX-EU-AE']);
     expect(texts(xml, 'TaxExemptionReason')).toEqual(['Btw verlegd']);
@@ -178,13 +183,13 @@ describe('the structured invoice file', () => {
 
   it('puts the statement of a reduced rate in the one note', () => {
     const reduced = line({ taxRateBasisPoints: 600, taxLabel: '6%', taxNote: 'Reduced rate' });
-    const xml = eInvoiceXml(issued([reduced, { ...reduced, id: 'x' }]), NONE) ?? '';
+    const xml = fileOf(issued([reduced, { ...reduced, id: 'x' }]), NONE) ?? '';
     expect(texts(xml, 'Note')).toEqual(['Thank you\nReduced rate']);
     expect(texts(xml, 'TaxExemptionReason')).toEqual([]);
   });
 
   it('gives a credit note positive amounts and the invoice it corrects', () => {
-    const xml = eInvoiceXml(credit(), REVERSE_CHARGE) ?? '';
+    const xml = fileOf(credit(), REVERSE_CHARGE) ?? '';
     expect(texts(xml, 'CreditNoteTypeCode')).toEqual(['381']);
     expect(texts(xml, 'CreditedQuantity')).toEqual(['2.5', '7.333']);
     expect(texts(xml, 'PayableAmount')).toEqual(['506.45']);
@@ -193,25 +198,31 @@ describe('the structured invoice file', () => {
     expect(texts(xml, 'DueDate')).toEqual([]);
   });
 
+  it('tells the customer to pay back the VAT in the note of a credit note (BC10)', () => {
+    expect(texts(fileOf(credit(), REVERSE_CHARGE) ?? '', 'Note')).toEqual([
+      'Thank you\nBtw terug te storten aan de Staat in de mate waarin ze oorspronkelijk in aftrek werd gebracht',
+    ]);
+    expect(texts(fileOf(issued(), NONE) ?? '', 'Note')).toEqual(['Thank you']);
+  });
+
   it('names the earlier progress claims', () => {
     const earlier = { id: 'e', kind: 'invoice', number: '2026-0000', issuedOn: '2026-11-30' };
-    const xml =
-      eInvoiceXml(issued([LINE], {}, { earlierDocuments: [earlier as never] }), NONE) ?? '';
+    const xml = fileOf(issued([LINE], {}, { earlierDocuments: [earlier as never] }), NONE) ?? '';
     expect(texts(xml, 'BillingReference')).toEqual(['2026-00002026-11-30']);
   });
 
   it('carries a public contract’s reference after the earlier invoices, before the parties', () => {
-    const xml = eInvoiceXml(issued(), { ...NONE, contractReference: ' PUB & 1 ' }) ?? '';
+    const xml = fileOf(issued(), { ...NONE, contractReference: ' PUB & 1 ' }) ?? '';
     expect(texts(xml, 'ContractDocumentReference')).toEqual(['PUB & 1']);
     expect(xml.indexOf('BuyerReference')).toBeLessThan(xml.indexOf('ContractDocumentReference'));
     expect(xml.indexOf('ContractDocumentReference')).toBeLessThan(
       xml.indexOf('AccountingSupplierParty'),
     );
-    expect(eInvoiceXml(issued(), NONE)).not.toContain('ContractDocumentReference');
+    expect(fileOf(issued(), NONE)).not.toContain('ContractDocumentReference');
   });
 
   it('drops characters XML has no place for', () => {
-    const xml = eInvoiceXml(issued([line({ description: 'A\u0000B\uffffC' })]), NONE) ?? '';
+    const xml = fileOf(issued([line({ description: 'A\u0000B\uffffC' })]), NONE) ?? '';
     expect(texts(xml, 'Item')[0]).toContain('ABC');
   });
 
@@ -234,7 +245,7 @@ describe('the structured invoice file', () => {
       'unit',
       'zero-reason',
     ]);
-    expect(eInvoiceXml(bare, NONE)).toBeNull();
+    expect(fileOf(bare, NONE)).toBeNull();
     expect(eInvoiceProblems(issued([]), null, NONE)).toEqual(['lines']);
   });
 
@@ -249,7 +260,7 @@ describe('the structured invoice file', () => {
     const draft = issued([LINE], { state: 'draft', number: null, issuedOn: null, dueOn: null });
     expect(eInvoiceProblems(draft, null, NONE)).toEqual(['seller', 'seller-number']);
     expect(eInvoiceProblems(draft, draft.invoice, NONE)).toEqual([]);
-    expect(eInvoiceXml(draft, NONE)).toBeNull();
+    expect(fileOf(draft, NONE)).toBeNull();
   });
 
   it('splits a Belgian address and keeps any other whole', () => {
@@ -294,6 +305,9 @@ describe('the e-invoice card', () => {
       if (contract === 'fails')
         request.flush({}, { status: 500, statusText: 'Internal Server Error' });
       else request.flush({ contract, claims: [] });
+    // No provider is configured here; `e-invoice-send.spec.ts` covers the rest.
+    for (const request of http.match(`/api/v1/invoices/${detail.invoice.id}/sends`))
+      request.flush({ provider: null, sends: [] });
     await settle(fixture);
     return fixture.nativeElement as HTMLElement;
   }

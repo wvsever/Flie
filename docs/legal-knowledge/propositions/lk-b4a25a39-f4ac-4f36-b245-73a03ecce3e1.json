@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b4a25a39-f4ac-4f36-b245-73a03ecce3e1",
   "kind": "deadline",
   "title": "Claim and payment deadlines for prolonged outage compensation",
@@ -46,7 +46,16 @@
   "quantities": [],
   "limitations": [
     "Article 4.1.11/5 §3. Only this assigned passage is cited; verify paragraphs 1–2, applicable amount, indexation and technical-regulation exceptions.",
+    "LR5 improvement 2026-12-24: split into lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87 (art. 4.1.11/5 § 3, first sentence: network user's claim within 30 days, on pain of inadmissibility) and lk-980fbcef-94d1-415d-b74d-63853d1810e8 (§ 3, second sentence: operator pays a well-founded claim within 60 days) after two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b) found that this record joined two rules with different actors. This record keeps its text and history and should not be used on its own.",
     "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two rules of art. 4.1.11/5 § 3 with different actors (network user's 30-day claim, operator's 60-day payment); two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-feccf9c63ed91fe97fce590b), rev-a SPLIT finding f1. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-4ec46eb7-b998-4fb0-acd3-a50739b32d87",
+      "lk-980fbcef-94d1-415d-b74d-63853d1810e8"
+    ]
+  }
 }

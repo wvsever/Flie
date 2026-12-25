@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
   "kind": "exception",
   "title": "Electrical switchgear pre-order derogation",
@@ -35,6 +35,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer de elektrische schakelinrichting in bedrijf worden gesteld bij toepassing van een in lid 11, 12, 14 of 15 bedoelde afwijking, stelt de exploitant de bevoegde autoriteit in de lidstaat daarvan in kennis."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-0544b893f398c4d415cb59fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vanaf 1 januari 2026 middenspanningsschakelaars voor primaire en secundaire verdeling tot en met 24 kV;"
     }
   ],
   "actor": {
@@ -58,16 +68,7 @@
     "Check equipment or foam classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "e035ca1c1ae120b90fd5282ce1598fb407a000e0a2a9feb3e6fc5f0e00b5ca48",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 13(9) to (17) of Regulation 2024/573 read; para. 14 is quoted correctly and, after adding the documentation and notification duties of paras. 16 and 17, the pre-order derogation for switchgear is stated with its consequences."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
@@ -75,5 +76,26 @@
       "verdict": "CORRECTED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e4"],
+      "note": "First date on which the prohibition of Art. 13(9) of Regulation (EU) 2024/573 applies (switchgear up to 24 kV), and so the first date on which this exception matters. The exception itself is in force since 11 March 2024. For other switchgear the prohibition starts in 2028, 2030 or 2032."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  },
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the Art. 13(14) pre-order derogation with the separate Art. 13(16) documentation duty and Art. 13(17) notification duty, which it stated as conditions of the derogation; LR5 initial reviews claude-w25-rev-a (SPLIT) and claude-w25-rev-b (CORRECT), package lp-de60e12e84087b71919b4d16, both asked to remove that condition. The Art. 13(16) duty already has its own record lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-3acdccf1-658e-43b1-9ad5-d33206d6c528",
+      "lk-78f7d9bc-d571-4931-b2c1-23a227b6295b"
+    ]
+  }
 }

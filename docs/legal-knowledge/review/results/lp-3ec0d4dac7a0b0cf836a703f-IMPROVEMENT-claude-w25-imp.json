@@ -1,0 +1,830 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3ec0d4dac7a0b0cf836a703f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "eeaacb431c8367a5c20e0528c542e84d1bfc8951",
+  "startedAt": "2026-12-24T05:54:47Z",
+  "completedAt": "2026-12-24T06:13:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "ghent-infrastructure-works-regulation-2021",
+      "sourceSha256": "907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2"
+    },
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-34213295-6ece-421d-85d7-f434d2cef4ab",
+    "lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26",
+    "lk-4009a054-2ed3-4733-ba50-b711010dfaa1",
+    "lk-43f2f1b0-24a0-4b20-983a-9f331671229f",
+    "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+    "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+    "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+    "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+    "lk-678f460d-4a87-4236-9834-1980e42b62f7",
+    "lk-78b628dd-8992-4475-9c69-3af805912635"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-34213295-6ece-421d-85d7-f434d2cef4ab",
+      "inputSha256": "34cdf5d9da39632c3cd5d762af448bf1dc20c4d6aa19a7149e0fee703577b7ac",
+      "outputSha256": "3e1dc964bfe1f98bf3e5f224d6512a2feae5adc144b74b54c9c38c34c7687e3c",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The lapse by law when the holder no longer carries out the works (art. 65 §6) is a consequence of the status rule, not an exception to it, and kind 'obligation' with action 'holds an authorisation' describes a status rather than a duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the lapse to the action or a condition and consider kind 'reference' or a status wording; keep the college's power to decide otherwise as the only exception.",
+          "resolutionNote": "The lapse by law (art. 65, § 6) moved from exceptions to conditions; the college's power to decide otherwise (§ 5) is the only exception; kind changed to reference.",
+          "resolutionEvidence": ["p-bd63dec8d8070e34a4cbde92", "p-ced83d5701e6d405f71fa621"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. 65 §5 (validity 1 January-31 December, tacit renewal, college may decide otherwise) and §6 (non-transferable, lapses by law when the holder no longer carries out the works) are kept together; this is a justified non-split because both paragraphs define the status of the same authorisation for the same holder, but the lapse by law is a termination rule, not an exception to the validity period, and 'obligation' fits only the non-transferability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move the lapse by law into a condition or consequence rather than exceptions, and consider kind 'reference' or 'prohibition' (non-transferability).",
+          "resolutionNote": "As for the other reviewer's finding: lapse moved to conditions, kind reference; the non-split of §§ 5-6 is kept because both define the status of the same authorisation for the same holder.",
+          "resolutionEvidence": ["p-bd63dec8d8070e34a4cbde92", "p-ced83d5701e6d405f71fa621"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ced83d5701e6d405f71fa621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd63dec8d8070e34a4cbde92",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-3ec51f95-b0b9-4b3e-ace7-08751bd54d26",
+      "inputSha256": "c1c5856f5f1e5d6157c8ccd64e00dd4476f1fbb8b15a22ad77d383b7a9057a28",
+      "outputSha256": "d3c2ccf4fbe16e7ed4b523bfb2477e36276e4b47c1a54bd27be04e46af9f308b",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The reference record joins art. 69 (commencement, transitional validity of earlier permits, biennial evaluation) with the separate repeal in art. 68; acceptable for a reference record on final provisions, but the art. 68 repeal is a distinct article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Optionally name both articles in the title prefix ('arts. 68-69') so the scope label matches the evidence.",
+          "resolutionNote": "Title prefix now 'arts. 68-69'.",
+          "resolutionEvidence": ["p-447b5c75683b8eba0eaa4672"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The record correctly keeps chapter III commencement unknown but does not say that later amendments of the 2021 regulation were not checked, unlike sibling records.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add that no later amendment of the regulation is archived and force on the review date was not verified.",
+          "resolutionNote": "Added a dated limitation: no amendment of the regulation is archived under its source ID, and later amendment and force on 24 December 2026 were not verified.",
+          "resolutionEvidence": ["p-71377f919189b37521664418"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title is labelled 'art. 69' but also states the art. 68 repeal of the 2003 utility-works regulation and the biennial evaluation; as a reference record on commencement this is acceptable, but the art. 68 repeal is a separate provision.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Label the title 'arts. 68-69' or move the art. 68 repeal to its own reference record.",
+          "resolutionNote": "Title prefix now 'arts. 68-69'; the repeal stays in this final-provisions reference record.",
+          "resolutionEvidence": ["p-447b5c75683b8eba0eaa4672"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-4009a054-2ed3-4733-ba50-b711010dfaa1",
+      "inputSha256": "f791aa33681e707b0bbe7163f33e62d818a62f75ca0e814c62779fd64e7b3bf6",
+      "outputSha256": "0903633497864c191bb68c439585c39d460ee231f4201b5b5f727cc4b9c9576c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f1] 'Traffic hindrance' (verkeershinder) is defined in art. 57 and widened by the Ghent interpretative note (hindrance for pedestrians and cyclists needing a safe corridor always counts), which applies to chapter III by art. 62 §3; the record does not point to this definition, and the art. 21 partly derogating provision it refers to concerns bilateral arrangements on signalling-request handling and lets the City always require a signalling permit for certain category 3 works.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation pointing to the art. 57 definition and the Ghent note, and summarise what the art. 21 partly derogating provision actually allows.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition with the art. 57 definition and its Ghent interpretative note (p-fd1ebce99557eb0c366984ec, p-c914d788249cf4d83bbac424), applicable to chapter III by art. 62, § 3 (p-4e5115a820e0af03d567ebbe), and the exception now states what the art. 21 partly derogating provision says (p-89a183b981e86cae49c23ccf).",
+          "resolutionEvidence": [
+            "p-fd1ebce99557eb0c366984ec",
+            "p-c914d788249cf4d83bbac424",
+            "p-4e5115a820e0af03d567ebbe",
+            "p-89a183b981e86cae49c23ccf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e987cb01ddc1c9585b417abb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd1ebce99557eb0c366984ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c914d788249cf4d83bbac424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e5115a820e0af03d567ebbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89a183b981e86cae49c23ccf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-43f2f1b0-24a0-4b20-983a-9f331671229f",
+      "inputSha256": "3833893453dbef7ede4655d3fdcbaf31310544f9d7d67003bf6f637d98e03994",
+      "outputSha256": "9806ea3658f50e16f2b30c318ad90c7b92af167b0eb9e5554b801816a5b3c08e",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] The limitation states the art. 29 working hours 'per the 6 December 2026 reading in the legal-sources register', a secondary reading; the binding art. 29 text (working days 7:00-18:00, with exceptions for urgent works and category 3 customer connections) is in the same archived PDF.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite art. 29 from its own passage (p-b285d69e351670c4c9e74b50) instead of the register reading, and mention its exceptions if the hours are kept in the limitation.",
+          "resolutionNote": "The limitation now cites the binding art. 29 passage (p-b285d69e351670c4c9e74b50), with its exceptions for urgent works and category 3 customer connections, instead of the register reading.",
+          "resolutionEvidence": ["p-b285d69e351670c4c9e74b50"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] The limitation paraphrases art. 26.3 incompletely (it omits the urgent-works report and the 5-calendar-day operator contact) and states the art. 29 working hours 'per the 6 December 2026 reading in the legal-sources register'; the binding art. 29 text (p-b285d69e351670c4c9e74b50) does say working days 7:00-18:00, so the point should be cited from the regulation, not the register.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite arts. 26.3 and 29 from their own passages or drop the paraphrase.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. 26.3 paraphrase is replaced by a pointer to the successors of lk-5e377930 that state it from p-1bd6e7be8caecfab79431f39 and p-4976ed2df784129f371f56a6, and art. 29 is cited from its own passage.",
+          "resolutionEvidence": [
+            "p-b285d69e351670c4c9e74b50",
+            "p-1bd6e7be8caecfab79431f39",
+            "p-4976ed2df784129f371f56a6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ecfa17794aec7337e7f871",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-56462e53-31b0-4239-975c-26c9e2bcf5c9",
+      "inputSha256": "14ff753fcf925cd75ba07011db075e12cb1c2625ab6d7a94476e13ca4fd30ac2",
+      "outputSha256": "66ad0a361f81a82cc93a55f061ab9607c7a11bcbe1bbcbce776488f11576e7ee",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The title states the college's powers (amendment for poor fit, and amendment, suspension or revocation for repeated breaches) while actor and action describe only the holder's defence; amendment for poor fit has no breach trigger and no notice procedure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the college as a co-actor or note that the record's actionable part is the holder's defence before suspension or revocation; optionally separate the no-fault amendment power.",
+          "resolutionNote": "The actor now names the college (amendment, suspension, revocation) and the holder (defence); a limitation says the holder's defence is the actionable part and that the amendment for poor fit needs no breach and has no notice procedure. Not split further: both powers are the college's, by reasoned decision, in one article.",
+          "resolutionEvidence": ["p-58061a16b7c2c842845af468"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-58061a16b7c2c842845af468",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": []
+    },
+    {
+      "propositionId": "lk-5e377930-6684-40f9-baff-e1dc453e9cbb",
+      "inputSha256": "3c792e1bbcca2dce71550e174e75f1b51ba51de1e78b9d7a771bb5a5b06c17ef",
+      "outputSha256": "e0a51fed233c55c2d0666b39ab5d2d335a625366445e98e491797e38b5ba99f9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record joins four independently amendable rules with different triggers and addressees: the immediate phone and e-mail report of urgent works to IPR (and police for serious traffic hindrance), the site board for every category 3 and urgent work, the contractor's letterbox card on the start day, and the 5-calendar-day direct contact with operators for category 3 works not executable under an annual authorisation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7", "e9"],
+          "proposedCorrection": "Split into separate records for (1) urgent-works reporting to IPR and police, (2) the site board, (3) the residents' card by the contractor and (4) the operator contact, each with the annual-authorisation carve-out where it applies; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 26.3 (p-1bd6e7be8caecfab79431f39, p-4976ed2df784129f371f56a6): split into four successors, one rule each: urgent-works report to the IPR and police (lk-e55e4392-f3e3-4ac0-9da4-046a446e476c), site board (lk-2d02afc8-895e-446f-8017-448de87876d9), contractor's letterbox card (lk-de8ffefa-90f8-4c80-a518-632270a82272) and the 5-calendar-day operator contact for category 3 works not executable under an annual authorisation (lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d); the annual-authorisation carve-out is stated as an exception where the text applies it. Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["p-1bd6e7be8caecfab79431f39", "p-4976ed2df784129f371f56a6"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The general Ghent supplementary provision of art. 26 says the adapted rules apply to urgent works and category 3 works that are not part of a larger project; the record omits that qualifier, and the carve-out text covers works 'uitvoerbaar met een jaartoelating' (executable with an annual authorisation) whose chapter III commencement is unknown, not only works actually carried out under one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add the 'not part of a larger project or development' scope and word the carve-out as 'works executable under an annual authorisation (chapter III, commencement unknown)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor now states the scope of the Ghent supplementary provision of art. 26 (p-ebf7f2dbc7f56f0ed74e3fbf: urgent and category 3 works not part of a wider project or development), and the carve-out is worded as works executable under an annual authorisation (chapter III, commencement unknown under art. 69).",
+          "resolutionEvidence": [
+            "p-ebf7f2dbc7f56f0ed74e3fbf",
+            "p-1bd6e7be8caecfab79431f39",
+            "p-71377f919189b37521664418"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins at least four independently amendable rules of art. 26.3 with different actors and triggers: the immediate report of urgent works (client, to IPR and police), the site board for every category 3 and urgent work, the contractor's letterbox card on the start day, and the 5-calendar-day direct contact with operators for category 3 works not under an annual authorisation, plus the annual-authorisation carve-out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7", "e9"],
+          "proposedCorrection": "Split into separate records (urgent-works report; site board; letterbox card; operator contact for category 3 works without annual authorisation) and keep the annual-authorisation carve-out as an exception on each.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272, lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d.",
+          "resolutionEvidence": ["p-1bd6e7be8caecfab79431f39", "p-4976ed2df784129f371f56a6"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The Ghent supplementary provision to art. 26 (p-ebf7f2dbc7f56f0ed74e3fbf) says the adapted rules apply to urgent works and category 3 works 'die geen onderdeel uitmaken van een ruimere aanleg of project'; category 3 work that belongs to a wider project stays under the general art. 26 regime (residents' letter at the latest 7 calendar days before where mobility or access is affected, additional letter for later connections). The record omits this scope limit, so it suggests the start-day card is enough for every category 3 work.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the condition that the art. 26.3 regime covers urgent and category 3 works not part of a wider project or development, with the general art. 26 rules (lk-af5874ec) otherwise.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the Ghent supplementary provision of art. 26 (p-ebf7f2dbc7f56f0ed74e3fbf): 'Voor dringende werken en werken van categorie 3, die geen onderdeel uitmaken van een ruimere aanleg of project, gelden aangepaste regels.' Every successor now carries this as a condition and points to lk-af5874ec-2555-4a6b-9dcd-179269958290 for the general art. 26 rules.",
+          "resolutionEvidence": ["p-ebf7f2dbc7f56f0ed74e3fbf"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus b f3] No evidence quote contains the '5 kalenderdagen' term (the quoted lines e6 and e7 omit it), the IPR addressee and police duty of the urgent-works report are not quoted, and the title lists the operator contact as if it also applied to urgent works, whereas art. 26.3 limits it to category 3 works not executable under an annual authorisation. Other or additional information conditions may also be set via the permits (art. 26.3, Ghent provision).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Quote the full sentences, including '5 kalenderdagen' and the IPR/police wording, and restrict the operator-contact clause in the title to category 3 works without an annual authorisation.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The successors quote the full sentences: the urgent-works report with the IPR addressee and the police duty, and the operator contact with 'ten laatste 5 kalenderdagen', limited to category 3 works not executable under an annual authorisation; the power to set other or additional information conditions via the permits or agreements (28:1-3 of the PDF, same passage) is a condition on each successor.",
+          "resolutionEvidence": ["p-1bd6e7be8caecfab79431f39"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bd6e7be8caecfab79431f39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4976ed2df784129f371f56a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf7f2dbc7f56f0ed74e3fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-e55e4392-f3e3-4ac0-9da4-046a446e476c",
+        "lk-2d02afc8-895e-446f-8017-448de87876d9",
+        "lk-de8ffefa-90f8-4c80-a518-632270a82272",
+        "lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272, lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d; original kept as SPLIT. No typed edges to this record exist in the corpus."
+    },
+    {
+      "propositionId": "lk-6095ba47-8604-4349-88d0-4bab55e9ce40",
+      "inputSha256": "b4943926a4fb637be3e620040b9f3773b91d65a1c2fbb853a88c27c9084be0dc",
+      "outputSha256": "e496e114b00771555eb7a6c5e49eaac19850b138d80a0944bbc9edb75463c585",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 66 §§1-2 is recorded as one 'deadline' although it contains distinct rules with different triggers and actors: the use restriction and the holder's direct liability for subcontractors (§1), showing the authorisation and proof of notification on site (§1), the notification of each planned use within the term set in the authorisation, the next-day registration of urgent works, the prior e-mail consent or portal-failure report when terms cannot be met, and the IPR's power to refuse a use and order removal of signalling (§2, actor IPR).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split at least into (1) use restriction and subcontractor liability, (2) on-site proof, (3) notification terms for planned and urgent use with the consent and portal-failure fallback, and (4) no priority and IPR refusal/removal power; retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 66, §§ 1-2 (p-8a6e7707ab7cc4c4298a5711, p-a40fdfe94250776da4819ed5): split into use limits and subcontractor liability (lk-7ff0d588-464f-4cf9-bed6-64443aee17bb), on-site proof (lk-148fdf4b-7510-4720-b31f-e4df6862da01), notification terms with the prior e-mail consent and portal-failure rules (lk-667bf021-c292-4914-8aaa-ac74f96982d0) and no priority with the IPR refusal and removal power (lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5). Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["p-8a6e7707ab7cc4c4298a5711", "p-a40fdfe94250776da4819ed5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 66 §§1-2 is stated as one record although it holds independently amendable rules with different actors and triggers: use limited to permitted works within the holder's own activities and direct liability for subcontractors; showing the authorisation and proof of notification on site; notification of each use within the college's term and registration of urgent works at the latest the day after; prior e-mail consent when the terms cannot be met and reporting a portal failure; and the IPR's power to refuse a use and order immediate removal of signalling (a power of the City, filed under 'exceptions').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split at least into (a) use limits and subcontractor liability, (b) on-site display, (c) notification and urgent-registration deadlines with the late-consent and portal-failure rules, (d) no priority and the IPR refusal/removal power.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-7ff0d588-464f-4cf9-bed6-64443aee17bb, lk-148fdf4b-7510-4720-b31f-e4df6862da01, lk-667bf021-c292-4914-8aaa-ac74f96982d0, lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5.",
+          "resolutionEvidence": ["p-8a6e7707ab7cc4c4298a5711", "p-a40fdfe94250776da4819ed5"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The IPR refusal and removal power is a discretionary power of the authority, not an exception to the holder's duty, and kind 'deadline' fits only the notification part.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Record the IPR power as a separate authority-power record or as a consequence; set kind per successor.",
+          "resolutionNote": "The IPR refusal and removal power is now its own record (lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5, kind reference, actor the IPR), not an exception to the holder's duty; each successor has its own kind.",
+          "resolutionEvidence": ["p-a40fdfe94250776da4819ed5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a6e7707ab7cc4c4298a5711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a40fdfe94250776da4819ed5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091a92886ab9536122b2c69e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-7ff0d588-464f-4cf9-bed6-64443aee17bb",
+        "lk-148fdf4b-7510-4720-b31f-e4df6862da01",
+        "lk-667bf021-c292-4914-8aaa-ac74f96982d0",
+        "lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-7ff0d588-464f-4cf9-bed6-64443aee17bb, lk-148fdf4b-7510-4720-b31f-e4df6862da01, lk-667bf021-c292-4914-8aaa-ac74f96982d0, lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5; original kept as SPLIT. No typed edges to this record exist in the corpus."
+    },
+    {
+      "propositionId": "lk-65b93859-8a85-4a37-b0c0-25dec156da2b",
+      "inputSha256": "f5c64d1c18cca5b5d25ce4fc2fb5ecc370af90a2cb101fb1ccccc4fbbbc537ea",
+      "outputSha256": "df9db0d0cf5ce02000bdc75fc90bc5f7824a76b357b5cfb91144306878bc72f6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record joins rules from two articles with different triggers and exceptions: start-up of works and signalling outside peak hours (art. 29), avoiding site transport in school environments at school times with its own City-agreement exception (art. 29, repeated by reference in art. 28), the tractor ban in built-up areas, school environments and school cycle routes, use of the higher road network, the duty to consider water transport and the client's proof for water-bound sites, and covering dusty loads (art. 28).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (1) peak-hour start-up (art. 29), (2) school-time site transport with its exception (arts. 28-29), (3) tractor ban (art. 28), and (4) site-route principles: higher road network, water transport and clean routes/load covering (art. 28); retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 28 and 29 (p-7ef260ef3c287ae5df51e714, p-b285d69e351670c4c9e74b50): split into start-up outside peak hours (lk-242db395-7219-482f-860d-5e32f7751679), school-time site transport with its own exception (lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0), tractor ban (lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb), higher road network and water transport (lk-306e2eb3-3238-4099-8f24-a636c58d4a90) and clean site routes with covering of dusty loads (lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f). Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["p-7ef260ef3c287ae5df51e714", "p-b285d69e351670c4c9e74b50"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 29 opens with the City's power to restrict working hours and, on a reasoned request, extend them, and arts. 28 and 34.1 let the City impose deviating conditions in the permits; the load-covering rule is tied to art. 45 of the royal decree of 1 December 1975. These qualifiers are not mentioned.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add the City's power to restrict or extend hours and impose deviating permit conditions, and name the cross-reference to art. 45 of the royal decree of 1 December 1975 for load covering.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor now carries the art. 28 power of the City to impose conditions not provided in the Code or deviating from it, and the conditions set in the permits; the start-up record names the art. 29 power to restrict or extend hours in a limitation with a pointer to lk-d6caaf9a-16d3-4c32-aa4d-3894f613cf75; the load-covering record names art. 45 of the royal decree of 1 December 1975 but does not state its content (not analysed). Art. 34.1 was not read for this improvement and is not added.",
+          "resolutionEvidence": ["p-7ef260ef3c287ae5df51e714", "p-b285d69e351670c4c9e74b50"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins separate rules of arts. 28 and 29 with different triggers and exceptions: start-up outside peak hours unless no traffic hindrance at the location (art. 29); avoiding site transport in school environments at school times, with its own exceptional City agreement (arts. 28-29); the tractor ban in built-up areas, school environments and school cycle routes (art. 28); use of the higher road network as far as possible and considering water transport, with the client's proof for water-bound sites (art. 28); and keeping site routes clean by covering dusty loads (art. 28, with KB 1 December 1975 art. 45).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into separate records for start-up outside peak hours, school-time transport, tractor ban, routing/water transport and covering of loads; attach the school-time exception only to the school-time record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the other reviewer's atomicity finding (five records, the school-time exception only on the school-time record): successors lk-242db395-7219-482f-860d-5e32f7751679, lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0, lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb, lk-306e2eb3-3238-4099-8f24-a636c58d4a90, lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f.",
+          "resolutionEvidence": ["p-7ef260ef3c287ae5df51e714", "p-b285d69e351670c4c9e74b50"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title states that site transport 'uses the higher road network' without the binding 'zoveel mogelijk' (as far as possible) and that the school-time rule yields 'unless the City agrees', omitting 'uitzonderlijk' and the prior discussion with the competent service; the conditions field is more accurate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Align the title with the conditions: 'as far as possible' and 'exceptionally, with the City's agreement after prior discussion with the competent service and flanking safety measures'.",
+          "resolutionNote": "The successor titles follow the text: 'zoveel mogelijk' (as far as possible) for the higher road network, and 'uitzonderlijk' with the City's agreement after prior discussion with the competent service and flanking safety measures for the school-time exception.",
+          "resolutionEvidence": ["p-7ef260ef3c287ae5df51e714", "p-b285d69e351670c4c9e74b50"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b285d69e351670c4c9e74b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dae0ad40e31f9dfec1e810a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "road-code-1975 art. 45 opened; not analysed"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "road-code-1975 art. 45 (royal decree of 1 December 1975, referenced by art. 28): opened but not analysed; its content is not stated"
+      ],
+      "successorIds": [
+        "lk-242db395-7219-482f-860d-5e32f7751679",
+        "lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0",
+        "lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb",
+        "lk-306e2eb3-3238-4099-8f24-a636c58d4a90",
+        "lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-242db395-7219-482f-860d-5e32f7751679, lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0, lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb, lk-306e2eb3-3238-4099-8f24-a636c58d4a90, lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f; original kept as SPLIT. No typed edges to this record exist in the corpus."
+    },
+    {
+      "propositionId": "lk-678f460d-4a87-4236-9834-1980e42b62f7",
+      "inputSha256": "9dcdded6c505d4316f9b633f7eb272d68953655f76f34dfb7ed3ea32e6eda27c",
+      "outputSha256": "75a7da1698c792bc1e38cafff6ba7e1608f2cac1ce3bb8f5af60547896560a66",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The 'prohibition' joins two articles with distinct rules: art. 32 (permission for longitudinal borings; ban on pneumatic borings with its exception) and art. 39.1 (contractor's damage-prevention duty, 60 cm minimum cover with its legislative or City exception, 30 cm founded edge strip around covers in unpaved verges). Actors, triggers and exceptions differ, and the obligations in art. 39.1 do not fit kind 'prohibition'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e6", "e8"],
+          "proposedCorrection": "Split into (1) pneumatic-boring ban with exception and (2) longitudinal-boring permission (art. 32), and (3) 60 cm cover with exceptions, (4) edge strip and (5) damage-prevention duty (art. 39.1), with suitable kinds; retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in arts. 32 and 39.1 (p-b1791cc18234c0bde984bcc9, p-b8cc7d3dc0d64284db57099c): split into longitudinal-boring permission (lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3), pneumatic-boring ban with its exception (lk-d95602e9-88c4-40d0-b289-8cebcf422c42, prohibition), 60 cm cover with its exceptions (lk-08ca0413-c76e-4895-a19a-2ace8dc20689, threshold), edge strip (lk-fc5dd063-d789-4b5c-b158-268183d4bd48) and the contractor's damage-prevention duty (lk-855b1645-f8f7-405f-9fce-d3b1e94733e5). Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["p-b1791cc18234c0bde984bcc9", "p-b8cc7d3dc0d64284db57099c"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f2] The City's exception to the 60 cm cover follows a 'vraag*' of the client; under art. 61 (footnote *) for utility companies covered by art. 4.1.27 §1, second paragraph, of the Energy Decree 'vraag' reads 'aankondiging van werken' (announcement of works). The record does not mention this reading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Note the art. 61 footnote reading of 'vraag*' for network operators covered by art. 4.1.27 §1, second paragraph, Energy Decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The cover record states the art. 61 footnote * reading (p-26deffcd2207b7c4970d34f8): for utility companies covered by art. 4.1.27, § 1, second paragraph of the Energy Decree, 'vraag' is read as 'aankondiging van werken'.",
+          "resolutionEvidence": ["p-26deffcd2207b7c4970d34f8"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins two articles with different actors and triggers: art. 32 (longitudinal borings need the City's permission; pneumatic borings prohibited save exceptional circumstances after consultation and the client's (bouwheer) risk analysis) and art. 39.1 (contractor's damage-prevention measures, 60 cm minimum cover with legal or City-granted exceptions, 30 cm founded edge strip around covers in unpaved verges). Each is independently amendable, and the kind 'prohibition' fits only the pneumatic-boring rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e6", "e8"],
+          "proposedCorrection": "Split into an art. 32 borings record (prohibition) and art. 39.1 records (cover depth with its exceptions; edge strip; damage prevention), each with its own kind.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the other reviewer's atomicity finding: successors lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3, lk-d95602e9-88c4-40d0-b289-8cebcf422c42, lk-08ca0413-c76e-4895-a19a-2ace8dc20689, lk-fc5dd063-d789-4b5c-b158-268183d4bd48, lk-855b1645-f8f7-405f-9fce-d3b1e94733e5.",
+          "resolutionEvidence": ["p-b1791cc18234c0bde984bcc9", "p-b8cc7d3dc0d64284db57099c"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title lists 'traffic loops' (verkeerslussen) among the damage-prevention points, but the quoted line e9 stops before that word; the article also adds that house connections follow the rules of the art.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Extend e9 to include 'verkeerslussen, …'.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "The damage-prevention record quotes the sentence through 'verkeerslussen, …'; the house-connections sentence (rules of the art) is noted in the cover record's limitation without inferring its effect on the 60 cm cover.",
+          "resolutionEvidence": ["p-b8cc7d3dc0d64284db57099c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b1791cc18234c0bde984bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cc7d3dc0d64284db57099c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3",
+        "lk-d95602e9-88c4-40d0-b289-8cebcf422c42",
+        "lk-08ca0413-c76e-4895-a19a-2ace8dc20689",
+        "lk-fc5dd063-d789-4b5c-b158-268183d4bd48",
+        "lk-855b1645-f8f7-405f-9fce-d3b1e94733e5"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3, lk-d95602e9-88c4-40d0-b289-8cebcf422c42, lk-08ca0413-c76e-4895-a19a-2ace8dc20689, lk-fc5dd063-d789-4b5c-b158-268183d4bd48, lk-855b1645-f8f7-405f-9fce-d3b1e94733e5; original kept as SPLIT. No typed edges to this record exist in the corpus."
+    },
+    {
+      "propositionId": "lk-78b628dd-8992-4475-9c69-3af805912635",
+      "inputSha256": "ffd752ad5c1004438165d0696c8edf5a3c6f708027fd0c830871926b19e403cf",
+      "outputSha256": "15bc583199ee317ffbbf70baf35720bfa0c89461bc35663dee0ce1d221e41f14",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record omits the art. 61 footnotes that change art. 17 for utility companies covered by art. 4.1.27 §1, second paragraph, of the Energy Decree: 'vraag*' reads 'aankondiging van werken' (footnote *), 'antwoord***' reads 'overleg' (footnote ***), and without agreement on the start date within a reasonable term they may still notify the start date to the City (footnote **). The Energy Decree art. 4.1.27 §1, second paragraph (version in force from 9 April 2022), grants network operators in which the municipalities hold shares a right to lay, maintain and operate distribution networks on municipal public domain, so for them the City's 'answer' within 6 weeks is a consultation, not a permit.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 61 footnote readings as an exception for network operators covered by art. 4.1.27 §1, second paragraph, Energy Decree, citing p-26deffcd2207b7c4970d34f8, and link the Energy Decree provision; do not present the 6-week answer as a permit decision for those operators.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 61 (p-26deffcd2207b7c4970d34f8, footnotes *, ** and ***) and in the archived Energy Decree art. 4.1.27, § 1, second paragraph (flemish-energy-decree-2009, p-f19bbe04f3a608980dd66e0b, version 1445181 from 9 April 2022): every successor carries the 'vraag' = 'aankondiging van werken' reading; the answer-term successor (lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d) also states that 'antwoord' reads 'overleg' for those operators, so for them the City's answer is a consultation, and that without agreement within a reasonable term they may still communicate the start date. The Energy Decree text is quoted as evidence; the 2012 wording the footnote cites was not compared.",
+          "resolutionEvidence": ["p-26deffcd2207b7c4970d34f8", "p-f19bbe04f3a608980dd66e0b"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The deadline record joins rules with different actors and triggers: the utility company's duty to submit category 1, 2 and specific works before execution, the earliest filing moment after the GIPOD synergy answer period, the City's answer term and its extension, the incomplete-request rule, the no-answer start-date consultation, the one-year start term with extension or new request, and the duty to report changes (City may require a new request).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e10", "e12", "e14"],
+          "proposedCorrection": "Split at least into (1) submission duty and earliest filing moment, (2) City answer term with extension, incomplete-request and no-answer rules, (3) one-year start term, and (4) reporting of changes; retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 17 (p-658c9df2648bbe28862d33cc, p-2c80f4f87d67fad0f638b61c, p-4109fff44837f8ca864f4dcd, p-b8372c142e7e0d48167e6889): split into submission duty and filing moment (lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47), the City's answer term with extension and no-answer rule (lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d), incomplete requests (lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd), the one-year start term (lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f) and reporting changes (lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25). Original kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-658c9df2648bbe28862d33cc",
+            "p-2c80f4f87d67fad0f638b61c",
+            "p-4109fff44837f8ca864f4dcd",
+            "p-b8372c142e7e0d48167e6889"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f3] Each municipality chooses one of the two request systems and Ghent applies the bundled digital request (Ghent supplementary provision of art. 17); the 2-month term of the individual system (17.2) therefore does not apply in Ghent, yet title and timing present it as an alternative term.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "State that only the bundled system's 6-week term applies in Ghent and drop or mark the 2-month term as the Code's non-applicable alternative.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: 'Elke gemeente kiest één van beide systemen' (p-658c9df2648bbe28862d33cc) and 'De Stad Gent past het systeem van de gebundelde digitale aanvraag toe' (p-a82c3bf9e1480eeaedcb3d04). The successors state only the 6-week bundled-system term for Ghent; the 2-month term of art. 17.2 is named only as the Code's other system, not the Ghent system.",
+          "resolutionEvidence": [
+            "p-658c9df2648bbe28862d33cc",
+            "p-a82c3bf9e1480eeaedcb3d04",
+            "p-2c80f4f87d67fad0f638b61c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 17 is stated as one record although it holds rules with different actors and triggers: the utility company's duty to submit category 1, 2 and specific works before execution; the filing moment after the GIPOD synergy answer period; the City's answer term and its extension; what the applicant does when no answer comes; the incomplete-request rule; the one-year start rule with extension or new request; and reporting changes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e10", "e12", "e14"],
+          "proposedCorrection": "Split at least into (a) the submission duty and filing moment, (b) the City's answer term, extension and no-answer rule, (c) the incomplete-request rule, (d) the one-year start rule, (e) reporting changes.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as for the other reviewer's atomicity finding (five records, matching this reviewer's proposal): successors lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47, lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d, lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd, lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f, lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25.",
+          "resolutionEvidence": [
+            "p-658c9df2648bbe28862d33cc",
+            "p-2c80f4f87d67fad0f638b61c",
+            "p-4109fff44837f8ca864f4dcd",
+            "p-b8372c142e7e0d48167e6889"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] Art. 17 says each municipality chooses one of the two systems ('Elke gemeente kiest één van beide systemen'), and the Ghent supplementary provision says Ghent applies the bundled digital request. The 2-month answer term of art. 17.2 (individual request) therefore does not apply in Ghent, but the title and timing present it as an alternative Ghent term.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "State only the bundled-system 6-week term for Ghent, and drop the 2-month term or mark it as not applicable in Ghent.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "As for the other reviewer's scope finding: the 2-month term is no longer presented as a Ghent term; the answer-term successor (lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d) states the bundled-system 6 weeks and marks art. 17.2 as the other system, not applied in Ghent.",
+          "resolutionEvidence": [
+            "p-658c9df2648bbe28862d33cc",
+            "p-a82c3bf9e1480eeaedcb3d04",
+            "p-2c80f4f87d67fad0f638b61c"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f3] The Ghent supplementary provision lets the City attach specific conditions to the domain permit, refuse it or set the period of the works, and for customer requests with a legal term or urgency the City keeps the assessment as short as possible; neither is mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add these as conditions or limitations of the relevant successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The answer-term successor (lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d) adds the Ghent reservation to attach specific conditions to the domain permit, refuse it or set the period (p-a82c3bf9e1480eeaedcb3d04) and the shortest possible assessment for customer requests with a legal term or urgency (p-2c80f4f87d67fad0f638b61c).",
+          "resolutionEvidence": ["p-a82c3bf9e1480eeaedcb3d04", "p-2c80f4f87d67fad0f638b61c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a82c3bf9e1480eeaedcb3d04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-658c9df2648bbe28862d33cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c80f4f87d67fad0f638b61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4109fff44837f8ca864f4dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8372c142e7e0d48167e6889",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26deffcd2207b7c4970d34f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f19bbe04f3a608980dd66e0b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "flemish-energy-decree-2009 art. 4.1.27 § 1, version 1445181"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "successorIds": [
+        "lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47",
+        "lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d",
+        "lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd",
+        "lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f",
+        "lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25"
+      ],
+      "notes": "LR5 improvement 2026-12-24: split into lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47, lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d, lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd, lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f, lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25; original kept as SPLIT. No typed edges to this record exist in the corpus."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9283 propositions, no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9283 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "validate.proposition fr-b7615448-482f-4aad-8cd6-c2d50081b7f5, fr-dc1ba6a0-e84a-4ad3-9346-92c45c646a29; validate.history fr-149a13a4-c7b9-4a2d-a04d-0aa4fef794f8, fr-60e364f8-9a7d-4a13-afd6-1ac33843ce4a",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "allValid true for 33 records; no ERROR diagnostics"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w25/fx/scratch-claude-w25-imp-lp-3ec0d4dac7a0b0cf836a703f/result",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "Successor records: lk-5e377930-6684-40f9-baff-e1dc453e9cbb -> lk-e55e4392-f3e3-4ac0-9da4-046a446e476c, lk-2d02afc8-895e-446f-8017-448de87876d9, lk-de8ffefa-90f8-4c80-a518-632270a82272, lk-cf8911aa-e4a3-4084-8395-c9cf432f2b3d; lk-6095ba47-8604-4349-88d0-4bab55e9ce40 -> lk-7ff0d588-464f-4cf9-bed6-64443aee17bb, lk-148fdf4b-7510-4720-b31f-e4df6862da01, lk-667bf021-c292-4914-8aaa-ac74f96982d0, lk-1bb68545-edc7-4e19-9c90-4df6aa046cd5; lk-65b93859-8a85-4a37-b0c0-25dec156da2b -> lk-242db395-7219-482f-860d-5e32f7751679, lk-0c52b7b3-ad6f-4011-8c59-e7f379fcb3e0, lk-4f0203c2-064e-47b3-8e3a-8db0a3e8a7eb, lk-306e2eb3-3238-4099-8f24-a636c58d4a90, lk-ff8e7068-1fa2-49c1-9f1e-c0066fe5463f; lk-678f460d-4a87-4236-9834-1980e42b62f7 -> lk-6a7495ff-4054-499e-8a26-ba698dc3c3c3, lk-d95602e9-88c4-40d0-b289-8cebcf422c42, lk-08ca0413-c76e-4895-a19a-2ace8dc20689, lk-fc5dd063-d789-4b5c-b158-268183d4bd48, lk-855b1645-f8f7-405f-9fce-d3b1e94733e5; lk-78b628dd-8992-4475-9c69-3af805912635 -> lk-5b269d5c-f4ac-4d0b-b83f-c532d770cc47, lk-d838f2d2-3ebc-4572-8d4b-c67ffa73263d, lk-e4ef145b-5a6b-4071-a66b-addb9dbb54fd, lk-f0d8236f-edae-4cf4-8ee4-936730c51f1f, lk-47ded14e-2d6d-4b5b-8d4b-5e7635704d25. Possible twins (quote vraag*/antwoord*** without the art. 61 footnote reading, not edited): lk-06b8670c-03ea-412a-96c5-414137cff710, lk-a4eb74ff-0415-472d-82aa-024c35d68d96, lk-f91991fb-abaa-4f61-a44e-2a7a5a3720b9."
+}

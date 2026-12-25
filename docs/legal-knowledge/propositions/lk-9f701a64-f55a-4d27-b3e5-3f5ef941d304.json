@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-9f701a64-f55a-4d27-b3e5-3f5ef941d304",
+  "kind": "financial",
+  "title": "Ghent police regulation on the execution of works, art. 12, first sentence: every breach of arts. 1 to 11 of the regulation or of the decisions taken under it by the mayor is sanctioned with an administrative fine of at most €120 for adult offenders and at most €60 for minor offenders, unless a law provides otherwise",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-9b20ee0dcda098dd574b6aa3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Elke inbreuk op artikelen 1. t.e.m. 11 van dit reglement of op de besluiten krachtens\ndit reglement genomen door de burgemeester zal met een maximale\nadministratieve geldboete van 120 euro worden gesanctioneerd voor meerderjarige\novertreders, en een maximale administratieve geldboete van 60 euro voor\nminderjarige overtreders tenzij een wet hieromtrent andere bepalingen voorziet."
+    },
+    {
+      "id": "e2",
+      "sourceId": "ghent-works-execution-police-regulation",
+      "sourceSha256": "a2c35f94b341bacef109086097685a1b5ee12fd22e89bb0e805d7e33ebf0785e",
+      "passageId": "p-7a1c9145092248e7bbdc5826",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit reglement is niet van toepassing in het Havengebied zoals omschreven krachtens"
+    }
+  ],
+  "actor": {
+    "text": "Adult and minor offenders against arts. 1 to 11 of the regulation or the mayor's decisions under it.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Faces an administrative fine of at most €120 (adults) or €60 (minors).",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "A breach of arts. 1 to 11 of the regulation or of a decision taken under it by the mayor.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Unless a law provides otherwise.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Art. 13: the regulation does not apply in the port area defined under the Flemish Port Decree of 2 March 1999, except in its residential streets.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "At most €120 for adult offenders and €60 for minor offenders.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source: City of Ghent, 'Politiereglement betreffende de uitvoering van werken' (council 3 December 1991, amended 21 March 2005, 24 November 2014, 20 February 2017 and 27 June 2023, last published 29 June 2023), PDF archived with SHA-256 a2c35f94…85e, no version IDs and no per-article dates; later amendments not verified.",
+    "The federal framework for municipal administrative sanctions (Act of 24 June 2013) is not archived; the procedure, the competent official and the regime for minors therefore remain unknown.",
+    "Research only, not legal advice. Flie builds no rule from it; dates and checklists the office types stay the company's own records and never block a plan.",
+    "LR5 improvement 2026-12-24: created as an atomic successor of lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1 (split after two blind Opus initial reviews, claude-w25-rev-a and claude-w25-rev-b, package lp-96303a61ae5de47dbd2799a0, found the record compound)."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-d47a6609-7e45-4317-98d4-132ff2e0d3d1",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Atomic successor: art. 12, first sentence, administrative fine."
+    }
+  ]
+}

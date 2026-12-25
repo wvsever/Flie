@@ -1,0 +1,362 @@
+import type { Type } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { localToday, shiftDays } from '../shared/today';
+import { settle } from '../testing/settle';
+import { CompanyPapers } from './company-papers';
+import { DamageFiles } from './damage-files';
+import { OfficeDue } from './office-due';
+import { OfficeYear } from './office-year';
+import { Tools } from './tools';
+import { VehicleLoads } from './vehicle-loads';
+import { WorkerItems } from './worker-items';
+
+// The pages of the office's registers (ADRs 0137 to 0140): each reads its register, adds a line
+// once, and shows what asks for a look.
+const TODAY = localToday('Europe/Brussels');
+const YEAR = Number(TODAY.slice(0, 4));
+type Answers = Readonly<Record<string, unknown>>;
+const list = (...records: unknown[]) => ({ enabled: true, records });
+
+async function render<T>(page: Type<T>, answers: Answers) {
+  TestBed.configureTestingModule({
+    providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+  });
+  const http = TestBed.inject(HttpTestingController);
+  const fixture: ComponentFixture<T> = TestBed.createComponent(page);
+  fixture.detectChanges();
+  /** Answers every read that waits, until the page asks for nothing more. */
+  const answer = async (): Promise<void> => {
+    for (let round = 0; round < 5; round += 1) {
+      for (const request of http.match((one) => one.method === 'GET'))
+        request.flush(answers[request.request.url.replace('/api/v1', '')] ?? list());
+      await settle(fixture);
+    }
+  };
+  await answer();
+  const root = fixture.nativeElement as HTMLElement;
+  const type = (id: string, value: string): void => {
+    const input = root.querySelector<HTMLInputElement>(`#${id}`);
+    if (input === null) throw new Error(id);
+    input.value = value;
+    input.dispatchEvent(new Event(input.tagName === 'SELECT' ? 'change' : 'input'));
+  };
+  const press = async (label: string): Promise<void> => {
+    const button = [...root.querySelectorAll('button')].find(
+      (one) => (one.getAttribute('aria-label') ?? one.textContent.trim()) === label,
+    );
+    if (button === undefined) throw new Error(label);
+    button.click();
+    await settle(fixture);
+  };
+  const submit = async (): Promise<void> => {
+    fixture.detectChanges();
+    root.querySelector('form')?.dispatchEvent(new Event('submit'));
+    await settle(fixture);
+  };
+  return { http, fixture, root, answer, type, press, submit };
+}
+const badges = (root: HTMLElement): string[] =>
+  [...root.querySelectorAll('.badge')].map((badge) => badge.textContent.trim());
+
+const PAPER = {
+  id: 'p1',
+  version: 3,
+  kind: 'lease',
+  name: 'Yard lease (demo)',
+  otherParty: 'Example Lessor (demo)',
+  reference: 'SYNTH-1',
+  startsOn: null,
+  endsOn: shiftDays(TODAY, 90),
+  noticeBy: shiftDays(TODAY, 10),
+  keptAt: 'Green binder',
+  sentTo: null,
+  sentOn: null,
+  closedOn: null,
+  replacesId: null,
+};
+const DIGGER = {
+  id: 't1',
+  version: 1,
+  kind: 'machine',
+  name: 'Mini digger (demo)',
+  identifier: 'SYNTH-9',
+  ownership: 'hired',
+  owner: 'Example Hire (demo)',
+  worksiteId: 's1',
+  vehicleId: null,
+  placedOn: null,
+  hiredOn: shiftDays(TODAY, -4),
+  hireEndsOn: shiftDays(TODAY, 2),
+  dayCostCents: 14_500,
+  goneOn: null,
+  conformity: 'yes',
+  conformityPlace: null,
+  nextInspectionOn: shiftDays(TODAY, -1),
+};
+const LOOKUPS: Answers = {
+  '/worksites': { worksites: [{ id: 's1', label: 'Harbour', state: 'active' }] },
+  '/vehicles': {
+    vehicles: [
+      { id: 'v1', label: 'Van 1', plate: null, assignments: [] },
+      { id: 'v2', label: 'Van 2', plate: 'SYN-002', assignments: [] },
+    ],
+  },
+};
+
+describe('office pages', () => {
+  it('marks a notice day and renews a paper, which keeps the link to the old one', async () => {
+    const page = await render(CompanyPapers, { '/company-papers': list(PAPER) });
+    expect(badges(page.root)).toEqual(['Notice day soon']);
+    await page.press('Renew: Yard lease (demo)');
+    page.type('paper-endsOn', shiftDays(TODAY, 455));
+    await page.submit();
+    const sent = page.http.expectOne({ method: 'POST', url: '/api/v1/company-papers' });
+    expect(sent.request.body).toMatchObject({
+      name: 'Yard lease (demo)',
+      reference: null,
+      noticeBy: null,
+      replacesId: 'p1',
+    });
+    sent.flush({});
+    await page.answer();
+    expect(page.root.querySelector('[role="status"]')?.textContent).toContain('Saved.');
+  });
+
+  it('keeps the id when the same line is sent again, and a new one after a change', async () => {
+    const page = await render(CompanyPapers, {});
+    const send = async () => {
+      await page.submit();
+      const sent = page.http.expectOne({ method: 'POST', url: '/api/v1/company-papers' });
+      sent.flush({ reason: 'too-many-records' }, { status: 409, statusText: 'x' });
+      await page.answer();
+      return (sent.request.body as { id: string }).id;
+    };
+    page.type('paper-name', 'Policy');
+    const first = await send();
+    expect(page.root.querySelector('[role="alert"]')?.textContent).toContain('list is full');
+    expect(await send()).toBe(first);
+    page.type('paper-name', 'Other policy');
+    expect(await send()).not.toBe(first);
+  });
+
+  it('shows the stored line after someone else changed it', async () => {
+    const answers: Record<string, unknown> = { '/company-papers': list(PAPER) };
+    const page = await render(CompanyPapers, answers);
+    await page.press('Change Yard lease (demo)');
+    page.type('paper-name', 'Mine');
+    await page.submit();
+    answers['/company-papers'] = list({ ...PAPER, name: 'Theirs', version: 4 });
+    const sent = page.http.expectOne({ method: 'PUT', url: '/api/v1/company-papers/p1' });
+    expect(sent.request.body).toMatchObject({ name: 'Mine', version: 3 });
+    sent.flush({ reason: 'stale-version' }, { status: 409, statusText: 'x' });
+    await page.answer();
+    expect(page.root.querySelector<HTMLInputElement>('#paper-name')?.value).toBe('Theirs');
+    expect(page.root.querySelector('[role="alert"]')?.textContent).toContain('Someone else');
+  });
+
+  it('ticks a line of the office year, and marks an own line that is due', async () => {
+    const page = await render(OfficeYear, {
+      '/office-tasks': list({
+        id: 'k1',
+        version: 1,
+        name: 'Accounts (demo)',
+        dueMonth: 1,
+        dueDay: 1,
+        firstYear: YEAR,
+        lastYear: null,
+      }),
+      '/office-ticks': list({
+        id: 'x',
+        version: 1,
+        year: YEAR,
+        line: 'training-plan',
+        taskId: null,
+        outcome: 'not-needed',
+        doneOn: TODAY,
+        proof: null,
+      }),
+    });
+    expect(badges(page.root)).toEqual(['Not needed', 'To do']);
+    await page.press('Tick Accounts (demo)');
+    page.type('tick-proof', 'Blue binder');
+    await page.submit();
+    const sent = page.http.expectOne({ method: 'POST', url: '/api/v1/office-ticks' });
+    expect(sent.request.body).toMatchObject({
+      year: YEAR,
+      line: null,
+      taskId: 'k1',
+      outcome: 'done',
+      doneOn: TODAY,
+      proof: 'Blue binder',
+    });
+  });
+
+  it('shows what is on hire with its cost so far, and drops hire facts of an own tool', async () => {
+    const page = await render(Tools, { ...LOOKUPS, '/tools': list(DIGGER) });
+    expect(badges(page.root)).toEqual(['Hire ends soon', 'Inspection day passed']);
+    const sheet = page.root.querySelector('.print-sheet')?.textContent ?? '';
+    expect(sheet).toContain('5 days: €725.00');
+    expect(sheet).toContain('Harbour');
+    await page.press('Change Mini digger (demo) (SYNTH-9)');
+    page.type('tool-ownership', 'own');
+    await page.submit();
+    const sent = page.http.expectOne({ method: 'PUT', url: '/api/v1/tools/t1' });
+    expect(sent.request.body).toMatchObject({
+      ownership: 'own',
+      owner: null,
+      hiredOn: null,
+      hireEndsOn: null,
+      dayCostCents: null,
+      worksiteId: 's1',
+    });
+  });
+
+  it('says that things handed over are not recorded while the choice is off', async () => {
+    const page = await render(WorkerItems, {
+      '/workers': { workers: [] },
+      '/worker-items': { enabled: false, records: [] },
+    });
+    expect(page.root.querySelector('form')).toBeNull();
+    expect(page.root.querySelector('[role="note"] a')?.getAttribute('href')).toBe(
+      '/settings/choices',
+    );
+  });
+
+  it('puts who left with something first, prints a receipt, and takes a thing back', async () => {
+    const worker = (id: string, displayName: string, endsOn: string | null) => ({
+      id,
+      displayName,
+      active: true,
+      engagements: [{ id: `e-${id}`, endsOn }],
+    });
+    const item = (id: string, workerId: string, name: string) => ({
+      id,
+      version: 1,
+      workerId,
+      kind: 'protective',
+      name,
+      identifier: null,
+      quantity: 2,
+      givenOn: shiftDays(TODAY, -30),
+      returnedOn: null,
+    });
+    const page = await render(WorkerItems, {
+      '/workers': { workers: [worker('a', 'Ann', null), worker('b', 'Bo', shiftDays(TODAY, -1))] },
+      '/worker-items': list(item('i1', 'a', 'Helmet'), item('i2', 'b', 'Harness')),
+    });
+    expect([...page.root.querySelectorAll('h3')].map((h) => h.textContent.trim())[0]).toMatch(
+      /^Bo\s+Left on/,
+    );
+    await page.press('Receipt to sign: Ann');
+    const sheet = page.root.querySelector('.print-sheet')?.textContent ?? '';
+    expect(sheet).toContain('2 × Helmet');
+    expect(sheet).not.toContain('Harness');
+    await page.press('Returned today: 2 × Harness');
+    const sent = page.http.expectOne({ method: 'PUT', url: '/api/v1/worker-items/i2' });
+    expect(sent.request.body).toMatchObject({ returnedOn: TODAY, workerId: 'b', version: 1 });
+  });
+
+  it('counts the term of a policy, notes a weekend, and puts the day in the form', async () => {
+    const page = await render(DamageFiles, LOOKUPS);
+    page.type('term-from', '2026-12-18');
+    page.type('term-days', '8');
+    page.fixture.detectChanges();
+    const term = page.root.querySelector('[data-term]')?.textContent ?? '';
+    expect(term).toContain('A weekend day or public holiday');
+    await page.press('Put it in the form');
+    expect(page.root.querySelector<HTMLInputElement>('#damage-reportBy')?.value).toBe('2026-12-26');
+  });
+
+  it('makes a summary of a damage file without the office’s own days', async () => {
+    const page = await render(DamageFiles, {
+      ...LOOKUPS,
+      '/damage-files/d1/photos': { photos: ['f1'] },
+      '/damage-files': list({
+        id: 'd1',
+        version: 1,
+        kind: 'theft',
+        happenedOn: '2026-12-01',
+        happenedAt: null,
+        place: 'Harbour',
+        description: 'Two drills',
+        worksiteId: 's1',
+        vehicleId: null,
+        toolId: null,
+        paperId: null,
+        policeReference: null,
+        claimNumber: null,
+        reportBy: '2026-12-09',
+        reportedOn: null,
+        answerBy: null,
+        estimatedCents: 120_000,
+        ownShareCents: null,
+        paidCents: null,
+        closedOn: null,
+      }),
+    });
+    const open = [...page.root.querySelectorAll('button')].find(
+      (one) => one.textContent.trim() === 'Photos and summary',
+    );
+    open?.click();
+    await page.answer();
+    const sheet = page.root.querySelector('.print-sheet');
+    expect(sheet?.querySelector('img')?.getAttribute('src')).toBe(
+      '/api/v1/damage-files/d1/photos/f1',
+    );
+    expect(sheet?.textContent).toContain('€1,200.00');
+    expect(sheet?.textContent).not.toContain('Tell the insurer by');
+  });
+
+  it('lists a van’s products per unit, with what the sheet lacks, and nothing for an empty van', async () => {
+    const product = (id: string, name: string, transportLine: string | null) => ({
+      id,
+      name,
+      transportLine,
+      hasFile: false,
+      sheetUrl: transportLine === null ? null : 'https://example.invalid/s',
+    });
+    const load = (id: string, productId: string, amountThousandths: number, unit: string) => ({
+      id,
+      version: 1,
+      vehicleId: 'v1',
+      productId,
+      packages: 6,
+      amountThousandths,
+      unit,
+      countedOn: TODAY,
+    });
+    const page = await render(VehicleLoads, {
+      ...LOOKUPS,
+      '/hazardous-products': {
+        products: [product('a', 'Foam', 'UN 1950 (demo)'), product('b', 'Fuel', null)],
+      },
+      '/vehicle-loads': list(load('l1', 'a', 750, 'l'), load('l2', 'b', 1000, 'kg')),
+    });
+    const sheet = page.root.querySelector('.print-sheet')?.textContent ?? '';
+    expect(sheet).toContain('UN 1950 (demo)');
+    expect(sheet).toContain('In all: 4.5 l, 6 kg');
+    expect(page.root.textContent).toContain('No safety data sheet in Flie');
+    page.type('load-van', 'v2');
+    await settle(page.fixture);
+    expect(page.root.querySelector('.print-sheet')).toBeNull();
+    expect(page.root.textContent).toContain('Nothing is recorded for this vehicle.');
+  });
+
+  it('reminds on the Overview with counts, and stays away when nothing is due', async () => {
+    const some = await render(OfficeDue, {
+      '/office-due': { papers: 2, tasks: 0, tools: 1, damage: 0 },
+    });
+    expect([...some.root.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
+      '/company-papers',
+      '/tools',
+    ]);
+    TestBed.resetTestingModule();
+    const none = await render(OfficeDue, {
+      '/office-due': { papers: 0, tasks: 0, tools: 0, damage: 0 },
+    });
+    expect(none.root.textContent.trim()).toBe('');
+  });
+});

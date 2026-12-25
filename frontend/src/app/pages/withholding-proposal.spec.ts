@@ -168,7 +168,7 @@ describe('WithholdingProposal (BC34, ADR 0073)', () => {
     await fill('proposal-payment', '1000');
     await tick(0);
     await fill('proposal-kind', 'advance');
-    expect(text('[data-refusal]')).toContain('nothing about advances');
+    expect(text('[data-refusal]')).toContain('an advance appears to fall under that');
     expect(root.querySelector('[data-line]')).toBeNull();
     fixture.componentRef.setInput('companyNumber', '0876543270');
     await settle(fixture);

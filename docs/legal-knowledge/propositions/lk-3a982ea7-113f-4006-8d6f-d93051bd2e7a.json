@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a",
   "kind": "obligation",
   "title": "VLAREM II arts. 4.1.9.1.1 and 4.1.9.2.1 (replaced by art. 15 of the decree of 1 October 2026, from 3 November 2026): for class 1 and class 2 installations, the operator of an installation marked A in column 5 of the classification list appoints an environmental coordinator of the first level and of one marked B a coordinator of the second level; letter N exempts; for example the class 1 inert-waste storage and crushing subrubric 2.2.2 a) 2° is marked B",
@@ -65,11 +65,21 @@
       "versionStart": "2026-11-03",
       "versionEnd": "",
       "quote": "De volgende regelgevende teksten treden in werking op 3 november 2026:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0",
+      "passageId": "p-2ff4013acf9f2da7caaf1394",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "2° dit besluit, met uitzondering van artikel 51 tot en met 56, 58 tot en met 60 en 64."
     }
   ],
   "actor": {
-    "text": "Operator of a classified installation in class 1 or 2 with an activity marked A or B in column 5 of the classification list.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Operator of a classified installation in class 1 or 2 with an activity marked A or B in column 5 of the classification list (for example, in the consolidated list subrubric 2.2.2 a) 2°, storage and mechanical treatment of inert waste above 1000 m³, is class 1 with letter B in column 5).",
+    "evidenceIds": ["e1", "e2", "e3", "e5"]
   },
   "action": {
     "text": "Appoints an environmental coordinator (milieucoördinator): of the first level for an activity marked A, of the second level for an activity marked B.",
@@ -77,8 +87,8 @@
   },
   "conditions": [
     {
-      "text": "Example from the consolidated list: subrubric 2.2.2 a) 2° (storage and mechanical treatment of inert waste above 1000 m³) is class 1 with letter B in column 5.",
-      "evidenceIds": ["e5"]
+      "text": "The installation or activity is classified in the first or second class and is marked A (first level) or B (second level) in column 5 of the classification list.",
+      "evidenceIds": ["e1", "e2", "e3"]
     }
   ],
   "exceptions": [
@@ -99,6 +109,7 @@
     "The decree restructures and renumbers section 4.1.9; the substantive duty to appoint a coordinator predates it. Qualification requirements (art. 4.1.9.2.2 §§ 2-3) and transitional rules are covered by separate propositions.",
     "Whether a particular yard, depot or site installation is classified under a given rubric, in which class and with which codes, depends on the full VLAREM II classification list and the environmental permit; this was not verified for any company.",
     "The decree-level basis is DABM art. 3.2.1 (version from 3 November 2026, archived as `flemish-dabm-decree-1995`): the operator of a first-class classified installation appoints an environmental coordinator unless the Government exempts the category, second-class installations need one only where the Government designates them, and the permit authority may impose one on other installations; see lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be. Whether the VLAREM II letter N exemptions for first-class rubrics match the exemption power in DABM art. 3.2.1 § 1 was not compared.",
+    "LR5 improvement 2026-12-24: after a blind Opus initial review (claude-w25-rev-b, package lp-9d7f088e9d78029f80321cd9), the subrubric 2.2.2 a) 2° example was moved from the conditions to the actor as an illustration; the condition is now the class and the column-5 marking (A or B).",
     "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that the company falls under the rule or complies with it; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -109,14 +120,18 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8e10252bbaf3e942e595ea738bc777d5ac4449462d344e5750dd7987ce348c0a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 4.1.9.1.1 and 4.1.9.2.1 as replaced by art. 15 of the decree of 1 October 2026, art. 76 on commencement and row 2.2.2 a) 2° of the consolidated classification list were read; letters A, B and N in column 5 and the example row (class 1, letter B) are as quoted. It bears on a company operating such a classified installation, for example an inert-waste crushing yard."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-11-03",
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+      "note": "Art. 76, 2°, of the Flemish government decree of 1 October 2026 brings the decree, except arts. 51 to 56, 58 to 60 and 64, into force on 3 November 2026; art. 15, which replaces VLAREM II arts. 4.1.9.1.1 and 4.1.9.2.1, is not among the exceptions. A duty to appoint a coordinator existed earlier in another wording."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

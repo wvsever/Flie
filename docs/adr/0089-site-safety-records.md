@@ -28,3 +28,11 @@ Nothing is validated by a specialist, and the Dutch and French texts need a nati
 
 - **Two tables.** The fields are the same but for the review day, and the dossier lists both together.
 - **A note in the site diary.** It cannot be listed by subject, and an assessment is not about one day.
+
+## Amendment, 25 December 2026: a reminder for the review day
+
+Accepted by the agent, for the reminder left open above. No migration.
+
+- From the review day, the Overview names each active site with the number of its risk assessments to look at again, for administrators, and the weekly office e-mail counts them without a site ([ADR 0171](0171-open-paperwork-reminders.md)).
+- A later assessment of the same subject on the same site takes the place of an earlier one, on the site's card as well as in the reminder. Capitals and spaces around the subject do not matter.
+- The day is the company's own. Flie still sets no period and does not say that a review is required.

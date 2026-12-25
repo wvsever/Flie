@@ -22,7 +22,7 @@ A payroll office that reads the file by position sees two more columns at the en
 
 The nightly clean-up now also deletes a former worker's overtime and Saturday agreements ([ADR 0044](0044-working-time-advice.md)). Before, such an agreement stopped the deletion of that worker with a database error.
 
-Not in this slice: daily travel (see the amendment), sector allowances, dated minimum wages, a reminder when a starter's term ends, and the change of category as an adjustment after a week was exported. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
+Not in this slice: daily travel (see the amendment), sector allowances, dated minimum wages, a reminder when a starter's term ends (dates shown since, see the last amendment), and the change of category as an adjustment after a week was exported. Nothing is validated by a specialist, and the Dutch and French texts need a native speaker's review.
 
 ## Alternatives considered
 
@@ -51,7 +51,7 @@ Alternatives considered: columns in the payroll file (kilometres counted twice);
 
 Answers item 37: the owner made the count a company setting ([D-4a2d0403-edbe-44a6-8e69-02d820db58e1](../decisions-details.md#d-4a2d0403-edbe-44a6-8e69-02d820db58e1)). Built locally with synthetic data.
 
-The travel agreement of 5 February 2026 (201204/CO/124, `pc124-cao-2026-02-05-travel`), art. 5, in force since 1 January 2026, gives a mobility day to a worker who receives a mobility allowance for 28,500 km or more in a calendar year, taken in agreement with the employer. Under art. 10 of the 2019 agreement the day is taken by 31 March of the next year.
+The travel agreement of 5 February 2026 (198496/CO/124, `pc124-cao-2026-02-05-travel`), art. 5, in force since 1 January 2026, gives a mobility day to a worker who receives a mobility allowance for 28,500 km or more in a calendar year, taken in agreement with the employer. Under art. 10 of the 2019 agreement the day is taken by 31 March of the next year.
 
 - **Off until an administrator switches it on** under **Settings → Company choices** (`mobility_count`, migration 0127, [ADR 0045](0045-company-choices.md)). Off, nothing is added up and the travel page looks as before.
 - **On, the travel page shows each worker's total for the year of the month shown**, against 28,500 km. From that total on, a line says that by these kilometres the worker has a right to a mobility day, and until when.
@@ -59,6 +59,22 @@ The travel agreement of 5 February 2026 (201204/CO/124, `pc124-cao-2026-02-05-tr
 - **From 2026 only.** The earlier thresholds, 43,000 km and 30,000 km from 1 September 2023, are not applied.
 - **Nothing new is stored about a worker.** The total is worked out on request, for administrators only.
 
-**Limits, shown on the page:** only days recorded in Flie and still kept are counted, so a total can be too low. No royal decree making the 2026 agreement generally binding was found among the saved sources; whether there is one is unknown. No specialist has validated the count.
+**Limits, shown on the page:** only days recorded in Flie and still kept are counted, so a total can be too low. The register of the federal labour service of 24 December 2026 shows no royal decree making the 2026 agreement generally binding; since its notice of 1 April 2026 it binds the other PC 124 employers from 16 April 2026, unless a written individual contract departs from it (Act of 5 December 1968, art. 26). No specialist has validated the count.
 
 Not built: planning or recording the mobility day itself, its pay, and the count for a worker who sees their own total.
+
+## Amendment: supplements and own tools (24 December 2026)
+
+[ADR 0118](0118-pay-records-per-worker.md) records hours with a sector supplement and own tools per worker, as company choices. They are a separate file; the columns of the payroll file do not change.
+
+## Amendment, 24 December 2026: dates for a worker who is starting out
+
+Accepted by the agent; nothing new is stored. Built locally with synthetic data.
+
+The page already repeated the terms of the categories agreement; it now works out the dates per active worker from the categories recorded:
+
+- **Category I since the first record:** assess by nine months after that day at the latest (art. 4).
+- **Category I A as the first record:** at least category II from six months, and II A by 24 months at the latest (art. 5, with the amendments of 2019 and 2020 for individual training). Once category II is recorded, only the last date stays.
+- **Nothing** for someone who came to I A from I, because that follows from an assessment, or for any other history.
+
+**Limits, shown on the page:** each line starts with "if this worker is starting out", because Flie does not know who is. The dates count from the first category recorded, so an earlier hiring date makes them earlier. The separate assessments for asbestos work (art. 6 as amended in 2022) are named, not worked out. Flie suggests no category and sends no reminder.

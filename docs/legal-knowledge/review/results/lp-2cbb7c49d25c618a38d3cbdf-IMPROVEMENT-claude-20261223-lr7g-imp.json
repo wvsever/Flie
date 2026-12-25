@@ -1,0 +1,818 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2cbb7c49d25c618a38d3cbdf",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "d6d34197d2808d3d259fde7584c1807937dc0ed3",
+  "startedAt": "2026-12-24T10:27:49Z",
+  "completedAt": "2026-12-24T10:27:49Z",
+  "assigned": [
+    "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+    "lk-053adeb0-2f6c-441a-a732-d8dfcce23302",
+    "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+    "lk-39fb0d38-5c12-4477-b459-56f132054553",
+    "lk-55dccf7e-5ff2-4f8f-9370-176fa7ae12e3",
+    "lk-5a888c57-c1b0-497c-b1ed-f3fb8d02e489",
+    "lk-644cebcc-c752-4eec-85fc-0829830115bf",
+    "lk-6e9744e1-7ade-47e0-96f8-d1aa45ef31a5",
+    "lk-6ed26500-df8b-4164-a5b5-24e739f8fb77",
+    "lk-827c8881-6af9-4bf3-b4ac-9be9ba6bacfb",
+    "lk-8c27d1a8-d5e6-47ed-a9f4-2a3795623cae",
+    "lk-8dcff235-8ee2-4f57-932c-2ced0eb49188",
+    "lk-9437832d-169e-4b56-a5b8-4f279360bf9e",
+    "lk-a75d3fb0-0fbe-41b0-925a-de231cae1166",
+    "lk-ac994167-27c1-4535-bf45-ce95bb4e8173",
+    "lk-ad39a87c-0b17-4b3e-ac57-3137e00f823a",
+    "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+    "lk-b5294550-851e-4211-a693-d9bac83ce581",
+    "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9",
+    "lk-d25856ea-aafe-4793-b74a-045c15555e4f",
+    "lk-dfb19eb9-ba4a-42c9-9c81-237b8a10471d",
+    "lk-e74990ef-b42b-4860-9c4a-46b69d4b8c11",
+    "lk-eb601678-d742-4ee6-b884-3bcf25dc8a11",
+    "lk-f1031c28-0f84-4790-9b09-c733f4a83f90",
+    "lk-ff637aee-3ad8-476d-a9ab-9a83a9f50767"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+      "inputSha256": "2f24f4f1d97b0193a0d002647981acf5c8501fa78e6496d5c46771aaca0f3521",
+      "outputSha256": "83f2a8ea3272403dbc21c0174f60d21c308acd30ef96636c7bce63cad219f404",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "The start date is right, but the timing claim says the duty named only the employer and its appointees before 1 July 2024. The adopted text of the Act of 15 May 2024 (Chamber document 55 3914/007, art. 18) replaces 'of lasthebbers' by ', zijn lasthebbers of de zelfstandige' in art. 31 §§ 1 and 3. Agents were therefore already named; only the self-employed person is new.",
+          "resolutionNote": "The timing claim now says that the Act of 15 May 2024 replaced \"of lasthebbers\" and that only the self-employed person is new; quoted art. 18 of that act.",
+          "resolutionEvidence": ["p-6c679dc4a303e4a78f81cd0c", "p-8ee2ab23a2726cfe9afaa036"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c679dc4a303e4a78f81cd0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ee2ab23a2726cfe9afaa036",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-053adeb0-2f6c-441a-a732-d8dfcce23302",
+      "inputSha256": "8a0a994c45d57026c323acdeb3f1faa0b8e686acda362b5c5cfcf1842ac69124",
+      "outputSha256": "06d8e700179e0a29dd3568d5d16780a06f50c0c9c570716c2a8174956a705e65",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "resolution": "RESOLVED",
+          "explanation": "e7 quotes the footnote of the section heading (royal decree of 19 December 2025, art. 39), not the footnote of art. VI.4-13 itself, which is art. 51 of that decree. Both give 22 December 2025, so the date is right.",
+          "resolutionNote": "e7 now quotes the footnote of the article itself.",
+          "resolutionEvidence": ["p-faa609bd6e87ac040d9373a1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+      "inputSha256": "9d54ac68773b14d2812e9405b73bfe96d3201363f41fbf4115b3eb3c7951ff65",
+      "outputSha256": "7fcf509286fab8536e80ae2c462558a5847ba78dc30fbc4582bc5725313111fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "Art. 54ter § 2 contains a paragraph deleted by KB 2018-03-18/08, art. 7, with effect from 1 January 2016 (marker [2 ...]2). Its text is not in the archive and was not found. If it limited the late-filing indemnity, the date would have to be 2016-01-01. RSZ's employer instructions for the first quarter of 2010 state the same amounts and the same rule for habitual errors without such a limit, so 2010-04-01 is supported for the wording recorded, but the deleted paragraph itself is unverified.",
+          "resolutionNote": "The note now mentions the paragraph deleted from 1 January 2016 and says that its content is unknown; marker (2) is quoted.",
+          "resolutionEvidence": ["p-06b84144933b9151e3ec49ff"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-39fb0d38-5c12-4477-b459-56f132054553",
+      "inputSha256": "a665ac2a8760408bfd8f6d428300dbb3d4fd69a94a992e5a90bf15037e85305c",
+      "outputSha256": "424fe87fffdd57365f375ede1a2369833b8becea88b80a87b51dec52fba41778",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/evidenceIds",
+          "resolution": "RESOLVED",
+          "explanation": "The date rests on e6, the footnote of art. 41 of the Act of 7 October 2022, which belongs to another heading or article. The footnote of art. 174/1 itself is art. 39, quoted in e5. Both give 10 November 2022, so the date is right.",
+          "resolutionNote": "The date now rests on e5, the footnote of art. 174/1 itself; e6 removed and the note names the insertion.",
+          "resolutionEvidence": ["p-257b04d0de4d21d197c9162a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-257b04d0de4d21d197c9162a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-55dccf7e-5ff2-4f8f-9370-176fa7ae12e3",
+      "inputSha256": "909a70caed4351f3a647bc3c67d8aa3e8ac9cb670c626d8fb146cf6ecd735fb9",
+      "outputSha256": "ff826782dfd791e3abc83de635776ce9182b69d6f2f8b889a3b99e96bcb49bf7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note says it covers the quoted parts of 'Art. 72'. The quoted rule is in annex III (Art. 2N3, part B, section II); art. 72 is only the execution clause. The record does not explain this mechanical index label.",
+          "resolutionNote": "The note now names annex III, part B, section II, and art. 50, and explains the index label 'Art. 72'.",
+          "resolutionEvidence": ["p-a00e75c1ec21c8c918c23483", "p-fa36f16447307b86d6f1f33a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5a888c57-c1b0-497c-b1ed-f3fb8d02e489",
+      "inputSha256": "f0f09562c93e4baf3c56a1cf3c0843599e54494a17d28c0bbee5914af66e0fec",
+      "outputSha256": "2e3ef3fb7b1517e0160b911bcacd037888b6217f6e32eb924272a58dfb4f03ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The date is later than the source supports. The 1 July 2024 footnote (Act of 15 May 2024, art. 62) belongs to the heading of section 3/2 'De melders', printed after art. 133. The adopted text of that act (Chamber document 55 3914/007) confirms that art. 62 changes only that heading and the heading of art. 133/1. Art. 133 carries one footnote: Act of 29 February 2016, art. 26, in force 1 May 2016, as the record's own timing claim says. No duty is misstated today.",
+          "resolutionNote": "Start date set to 1 May 2016 on the footnote of art. 133 (e10); e11 removed.",
+          "resolutionEvidence": ["p-85f262073730eb160a05bb39", "p-7743446fb593545aa5cde4f6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85f262073730eb160a05bb39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7743446fb593545aa5cde4f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-644cebcc-c752-4eec-85fc-0829830115bf",
+      "inputSha256": "096929bab0424e60a7d2cf56f60b6caedc4eb9914a18e417d5c393079abca881",
+      "outputSha256": "0d717771a91a087a5795a82db5ad331d1f18a52fc16e9bc5a052672433c34643",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "explanation": "The royal decree of 17 December 2025, art. 17 (chapter 7, in force 10 January 2026 per the Justel title note) replaced the opening sentence of art. 14 § 2. Persons who only perform operations of VAT Code art. 8 are now excluded as well as those of art. 8bis, and the books are called registers. The record states the older exclusion as current with an open end; only a limitation mentions the change, and it gives no start date. The start date 1 January 2025 is right for the consolidated wording quoted.",
+          "resolutionNote": "The actor now also excludes persons who only perform operations of VAT Code art. 8; added the change of 10 January 2026 as a timing claim, quoted the amending decree, set the start date to 10 January 2026 and aligned the limitation.",
+          "resolutionEvidence": [
+            "p-da5c6d5516a64edb8065d836",
+            "p-764c6c3b3c9ace797186c718",
+            "p-7ae077d8565f985aa4d811b4",
+            "p-e01e5c7df24997a8d99795fe"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da5c6d5516a64edb8065d836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ae077d8565f985aa4d811b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01e5c7df24997a8d99795fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6e9744e1-7ade-47e0-96f8-d1aa45ef31a5",
+      "inputSha256": "51f743e6a3c4c5b0a35cc6c9ea21ce916629522549a3b5c165a12a7331a532cc",
+      "outputSha256": "8287055b1d7ffcb5373bbad4a6df271179fe711e0f764c6592e232055b31a83f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note names 'Art. 23bis'. The quoted text and its amendment footnote belong to art. 17bis; 'Art. 23bis' is a wrong mechanical index label.",
+          "resolutionNote": "'Art. 23bis' in the note was replaced by 'Art. 17bis'.",
+          "resolutionEvidence": ["p-c287c94742d6a704410f9234", "p-2f2ee966dc507a7bc4fe10a6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c287c94742d6a704410f9234",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f2ee966dc507a7bc4fe10a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-6ed26500-df8b-4164-a5b5-24e739f8fb77",
+      "inputSha256": "454d5fb75ad04b10f59106763ab29c7343d67d038370197c35c7529b3746c7df",
+      "outputSha256": "f095c0afb81010bc0bf9a501dc39a7bf2095037c93b768ffc2d0adfa9918ea15",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note says it covers the quoted parts of 'Art. 72'. The quoted rule is in annex III (Art. 2N3, part B, section II); art. 72 is only the execution clause. The record does not explain this mechanical index label.",
+          "resolutionNote": "The note now names annex III, part B, section II, and art. 50, and explains the index label 'Art. 72'.",
+          "resolutionEvidence": ["p-a00e75c1ec21c8c918c23483", "p-fa36f16447307b86d6f1f33a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-827c8881-6af9-4bf3-b4ac-9be9ba6bacfb",
+      "inputSha256": "f90568fbc524b064c8d4b41d3076c12d4020049abe02ff2a89d73d1ca9e4db80",
+      "outputSha256": "feb355e011857a48469bf81e1b428710c9903dc5a896cc225dfbc540627b6596",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/value",
+          "resolution": "RESOLVED",
+          "explanation": "The date is later than necessary. Marker 1 at the end of annex I (KB 2023-04-07/02, art. 2, in force 15-04-2023) changed only points 7° and 8° of the list in part A, section III, on the safety and health plan. Part B, the content of the journal that this record states, comes from the replacement of annex I by KB 2005-01-19/31, art. 40, in force 27-01-2005, the same date as arts. 31 to 33. The note also calls the annex 'Art. 72', a mechanical index label. The rule is not hidden today.",
+          "resolutionNote": "Start date set to 2005-01-27, with the annex I marker (royal decree of 19 January 2005, art. 40) quoted; the note names annex I, part B, and explains the 2023 change.",
+          "resolutionEvidence": [
+            "p-7a1aa5793a1454365788ae30",
+            "p-886a9a79f5a082b9ffd4d555",
+            "p-b6d49fe1bf5f9c3b0768ee3d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a1aa5793a1454365788ae30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-886a9a79f5a082b9ffd4d555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6d49fe1bf5f9c3b0768ee3d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c27d1a8-d5e6-47ed-a9f4-2a3795623cae",
+      "inputSha256": "c5a6e35b3374adabe48d525e90d8123f84b1157b70ae48975e11efe1d589abc6",
+      "outputSha256": "14892ff277dc0003277213d7f71c1043023fd2b02619d71935914dbcd8ac5d5b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note names 'Art. 6bis'. What is quoted from that passage is the heading of chapter IIbis, printed after art. 6bis; art. 6bis itself is not used.",
+          "resolutionNote": "'Art. 6bis' in the note was replaced by 'the heading of chapter IIbis'.",
+          "resolutionEvidence": ["p-2721b2268f7c34ea0c131f7d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8dcff235-8ee2-4f57-932c-2ced0eb49188",
+      "inputSha256": "bef7c5426903574810550f4da136c84ceded4a787cd21e3a2f9f1169fc5be3c0",
+      "outputSha256": "13b65b1033849eaf1db0b7aafe477a75bbd2bea8659b4bab29fca24120324113",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note says it covers the quoted parts of 'Art. 72'. The quoted rule is in annex III (Art. 2N3, part B, section II); art. 72 is only the execution clause. The record does not explain this mechanical index label.",
+          "resolutionNote": "The note now names annex III, part B, section II, and art. 50, and explains the index label 'Art. 72'.",
+          "resolutionEvidence": ["p-a00e75c1ec21c8c918c23483", "p-fa36f16447307b86d6f1f33a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9437832d-169e-4b56-a5b8-4f279360bf9e",
+      "inputSha256": "9ed5366bf5f34091359ea50f179f54c399b743e95e16625a636c90b7d53f3f14",
+      "outputSha256": "d141f9f8ce7407df29624a1225dc43e64d2c6049ee467cd008e0911b00f259f8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The marker of KB 2006-09-24, art. 3, a) (1 October 2006) belongs to art. 137 § 1, 2°, c) (second copy of the certificate of temporary unemployment), not to § 2, opening words or 2°, which are quoted here and carry no amendment marker. The note therefore describes the date wrongly, and the date is later than necessary. The duty in force today is not hidden.",
+          "resolutionNote": "Start date set to 1 June 1992, the entry into force of the decree in the Justel title note, now quoted in e3; the note says that § 2, opening words and 2°, show no amendment note.",
+          "resolutionEvidence": [
+            "p-03f9c371ff57b0670446cdde",
+            "p-d7eaf4da05e9ae92efb99919",
+            "p-fac0d45bcee83f674831de33"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7eaf4da05e9ae92efb99919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fac0d45bcee83f674831de33",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a75d3fb0-0fbe-41b0-925a-de231cae1166",
+      "inputSha256": "42b3606458a06367f0659d8f77cfe6bb3c78588ee48d20e4ed63e1828ca6fd68",
+      "outputSha256": "9f794dbdcf98bf0bbad0ea2765b6d19a59773efe5fa1d6cf78c22f4f547ae027",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date 27 January 2005 is right, but the note says the 2005 wording limits the rule to profit-making use. The quoted text lists professional, profit-making and commercial use, so the 2005 change added profit-making use beside the others and the rule covers all three.",
+          "resolutionNote": "The note now says that the 2005 wording names profit-making use beside professional and commercial use.",
+          "resolutionEvidence": ["p-6b45302ac7ae0b5313aa89e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b45302ac7ae0b5313aa89e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ac994167-27c1-4535-bf45-ce95bb4e8173",
+      "inputSha256": "7da27ca304b145d7107a76273ba729d4230aeed178dcc2cd8d98f4b8faff3cbd",
+      "outputSha256": "82d701da23c31ce840ee9735dd0962ed27c3606cab80ca3e3b416833b9e13037",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note names 'Art. 23bis'. The quoted text and its amendment footnote belong to art. 17bis; 'Art. 23bis' is a wrong mechanical index label.",
+          "resolutionNote": "'Art. 23bis' in the note was replaced by 'Art. 17bis'.",
+          "resolutionEvidence": ["p-c287c94742d6a704410f9234", "p-072f5b1e24ca60449d04edec"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c287c94742d6a704410f9234",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072f5b1e24ca60449d04edec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ad39a87c-0b17-4b3e-ac57-3137e00f823a",
+      "inputSha256": "4be5ec5854364edfdf786d04c68b0301d6e708474dea99759816b8ecb321f037",
+      "outputSha256": "239750da994c0ff1627d51c1369e078ab4f41803f316e02ba401696569db19b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "e8 and e14 are the same quote from the same passage.",
+          "resolutionNote": "Removed e14; the start date now cites e8, the same quote.",
+          "resolutionEvidence": ["p-a75689f3439282e2db48e93c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a75689f3439282e2db48e93c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+      "inputSha256": "71ce6aaeefa217bf286bb248089e7d3c02a06a173dd7154e017094abab0a6032",
+      "outputSha256": "9227a3517a94b0589f998d8e0615326e6b304c7bed05977189eaeaaf76bb28e6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "explanation": "Date right for the quoted wording. The record does not say that the certification proof of art. 65 had to be shown only by 31 December 2009 (royal decree of 17 May 2007, in force 17 June 2007). Effect on past periods only.",
+          "resolutionNote": "The date note now gives 31 December 2009 as the latest date for the art. 65 certification proof, with the sentence of art. 65 quoted; the timing text itself is unchanged.",
+          "resolutionEvidence": ["p-8e8debbd1d1feb4b50acc372"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e8debbd1d1feb4b50acc372",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-b5294550-851e-4211-a693-d9bac83ce581",
+      "inputSha256": "af15e571d99bf1ff80150c161f55c63bd3de23a46c68f514df3b962fdaf2f2bc",
+      "outputSha256": "61bd0faed27458d97d3027d76360615967fc744b4712d2fd63d00a82eec56aef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note says it covers the quoted parts of 'Art. 72'. The quoted rule is in annex III (Art. 2N3, part B, section II); art. 72 is only the execution clause. The record does not explain this mechanical index label.",
+          "resolutionNote": "The note now names annex III, part B, section II, and art. 50, and explains the index label 'Art. 72'.",
+          "resolutionEvidence": ["p-a00e75c1ec21c8c918c23483", "p-fa36f16447307b86d6f1f33a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9",
+      "inputSha256": "9de377c9347fdfc17044d1aebde19f3668b165c0cd77f0f799a9a71783534e4a",
+      "outputSha256": "c89998d8dba8bf3f57edba139e0e6b555b4f94017092dfde91446c427565cea3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The date is later than the quoted rule needs. The EUR 7,143 rule in art. 30bis, § 4 has no marker and is older. 11 June 2026 comes only from art. 142 of the Programme Act of 30 May 2026, which in art. 15/1, § 6 of royal decree no. 38 merely changes the reference to the public database from paragraph 2 to paragraph 4. It does not hide the rule today.",
+          "resolutionNote": "Start date set to 2024-07-01, when art. 15/1 of royal decree no. 38 was inserted, with that marker quoted; the note says that the threshold is older and what changed on 11 June 2026.",
+          "resolutionEvidence": [
+            "p-d1fd1bc5f33efbce48d7361d",
+            "p-b318df032fa7a5a808cf9e5c",
+            "p-07a31f6a647d23be01194a45"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d25856ea-aafe-4793-b74a-045c15555e4f",
+      "inputSha256": "f1f4d071e53d96353c00bc98064c6fdc15f559234c811b8bb07547f9893c328e",
+      "outputSha256": "552171aa2c3b36910de49ace9b1b309af1dfde6b0ac280dcfe9509c03ba9a52f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "The start date is right for the quoted § 1 and § 4. The condition on §§ 2 and 3 names only the employer or its representative and quotes the older wording. Justel's future-law version of art. 28 shows note (4): Act of 15 May 2024, art. 17, in force 1 July 2024, which adds the self-employed person in §§ 2 and 3. The adopted text (Chamber document 55 3914/007, art. 17) confirms the replacement. The title calls this the current version and the record does not mention the change; only § 1/1 is without a start date.",
+          "resolutionNote": "The condition now says that since 1 July 2024 §§ 2 and 3 also name the self-employed person, with art. 17 of the Act of 15 May 2024 and Justel note (4) as evidence; start date set to 1 July 2024; a limitation explains why Justel prints this wording only in its future-law version.",
+          "resolutionEvidence": [
+            "p-5f7599824fc469197fb45073",
+            "p-1b0d2753c387d0fa13b3534c",
+            "p-732e04b3119f7e952ca80e64",
+            "p-ec24e2a6ade2ff4ff998d7c1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f7599824fc469197fb45073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b0d2753c387d0fa13b3534c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-732e04b3119f7e952ca80e64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec24e2a6ade2ff4ff998d7c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dfb19eb9-ba4a-42c9-9c81-237b8a10471d",
+      "inputSha256": "48954c09fbc6400f8fbbfb919b6dbb6ccbe8dbfdc711a92bd91ed3af2442b8b5",
+      "outputSha256": "a0620ac3ad11dad2ad148f08f228f60fc3c4804399f7a8f0838345f4a5634362",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "e9 and e20 are the same quote from the same passage.",
+          "resolutionNote": "Removed e20; the start date now cites e9, the same quote.",
+          "resolutionEvidence": ["p-4488061399b91062782ce324"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4488061399b91062782ce324",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e74990ef-b42b-4860-9c4a-46b69d4b8c11",
+      "inputSha256": "b08c81b1a66cd4f185d92a18dd90ccbc9cb8d244370a2aff26a86164fd8dd849",
+      "outputSha256": "4e315cde16e28ee1c3196c04a93f2ebbe9943796d9e1e17b91d35a9eea50ddf8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note says it covers the quoted parts of 'Art. 72'. The quoted rule is in annex III (Art. 2N3, part B, section II); art. 72 is only the execution clause. The record does not explain this mechanical index label.",
+          "resolutionNote": "The note now names annex III, part B, section II, and art. 50, and explains the index label 'Art. 72'.",
+          "resolutionEvidence": ["p-a00e75c1ec21c8c918c23483", "p-fa36f16447307b86d6f1f33a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-eb601678-d742-4ee6-b884-3bcf25dc8a11",
+      "inputSha256": "4769f3a9068cefac083d8d8d98fcde85f462a26f892336e7c44f7c999eca2f72",
+      "outputSha256": "d541834475a4ff8bc95bac1caa53cd4c235156f81e6cfd1c254c182005e25537",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil/note",
+          "resolution": "RESOLVED",
+          "explanation": "The note says the archived consolidation also prints a version that applies from 1 January 2027. The archived PDF (stamped 18 April 2023, amendments published up to 14 April 2023) contains no such version and no 2027 date anywhere. The start date and OPEN_ENDED are supported.",
+          "resolutionNote": "The sentence about a version from 1 January 2027 was removed; the standard note is used.",
+          "resolutionEvidence": ["p-8223994ab218d6a347a74ffe", "p-5276170001d49793ec39ac4d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8223994ab218d6a347a74ffe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5276170001d49793ec39ac4d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f1031c28-0f84-4790-9b09-c733f4a83f90",
+      "inputSha256": "5052a67de93591d30c43470f8532cbfee3286315371c16dc69578e146b934ab1",
+      "outputSha256": "436788f7228cf37184a7dd9aede1bbf4332c595809062b859f674b3b860ea775",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom/note",
+          "resolution": "RESOLVED",
+          "explanation": "The date is right, but the note says it covers the quoted parts of 'Art. 72'. The quoted rule is in annex III (Art. 2N3, part B, section II); art. 72 is only the execution clause. The record does not explain this mechanical index label.",
+          "resolutionNote": "The note now names annex III, part B, section II, and art. 50, and explains the index label 'Art. 72'.",
+          "resolutionEvidence": ["p-a00e75c1ec21c8c918c23483", "p-fa36f16447307b86d6f1f33a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ff637aee-3ad8-476d-a9ab-9a83a9f50767",
+      "inputSha256": "38f26035742113a36952f44338770d055a3c07a281e60bd9f611c7ee22d4d8d9",
+      "outputSha256": "3a470166b316fe04a8b9b681a4d203ca40d0d7c0936f49bd6bcc5aa96ad5fff0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationFrom",
+          "resolution": "RESOLVED",
+          "explanation": "The marker KB 2012-12-19, art. 28 (1 January 2013) belongs to the heading of chapter V (temporary provision) that follows art. 30 in the archived passage. Art. 30 has its own marker: \"(1)<KB 2009-12-09/10, art. 8, 027; Inwerkingtreding : 01-01-2010>\". The date is three years later than the source shows and the evidence concerns another provision. The duty in force today is not hidden.",
+          "resolutionNote": "Start date set to 1 January 2010; e3 now quotes the footnote of art. 30 itself.",
+          "resolutionEvidence": ["p-5e08b9ea55f5adc7cfaef049"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e08b9ea55f5adc7cfaef049",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-d7a2e50b-75be-4124-b48d-80c53d72600a and validate.history fr-16f51874-d22f-4332-a9fb-a79cd28adeab",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Corrects the mistakes that independent reviewers reported on these records. Agents working for this improver session checked each finding against the archived legal text; findings without archived support were left alone and are not in this package. Changed text needs independent review."
+}

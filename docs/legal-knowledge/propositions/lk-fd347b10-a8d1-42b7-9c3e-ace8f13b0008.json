@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-fd347b10-a8d1-42b7-9c3e-ace8f13b0008",
   "kind": "exception",
   "title": "Relocation of existing EU electrical switchgear",
@@ -15,6 +15,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor de toepassing van dit artikel wordt het buiten bedrijf stellen van elektrische schakelinrichtingen die in de Unie in bedrijf zijn en vervolgens op een andere plaats in de Unie in bedrijf stellen van die schakelinrichtingen niet beschouwd als inbedrijfstelling."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-0544b893f398c4d415cb59fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vanaf 1 januari 2026 middenspanningsschakelaars voor primaire en secundaire verdeling tot en met 24 kV;"
     }
   ],
   "actor": {
@@ -33,14 +43,18 @@
     "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "9ca23c6dba0571613d4fb25cf5fd5eff1645bb6a5837561ae8238a8a91464fcb",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 13(9) to (11) of Regulation (EU) 2024/573 were read; para. 10 says moving switchgear already in service in the Union is not putting into service for Art. 13. It matters to electrical contractors who relocate medium- or high-voltage switchgear."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e2", "e1"],
+      "note": "Art. 13(10) of Regulation (EU) 2024/573 has no date of its own. It limits the bans on putting switchgear into service in Art. 13(9), of which the first starts on 1 January 2026 (point (a)); before that it had no effect on them, although the Regulation entered into force on 11 March 2024. For other switchgear the bans start in 2028, 2030 and 2032. The archived text is a consolidation that includes the corrigenda of 2024 and 2025; a corrected wording is read as applying from the start of the rule."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2d4d15d5-8af6-4911-8a62-0c52edc64ea1",
   "kind": "prohibition",
   "title": "Energiebesluit art. 6.4.1/6, § 7 (version 1 July 2025 to 31 December 2026, kept by art. 66 of the decree of 29 May 2026 for art. 6.4.1/5/2, §§ 1, 2 and 4 applications made before 1 January 2027): invoices counted for a premium or housing allowance applied for before 1 July 2025 do not count for a similar premium",
@@ -57,7 +57,7 @@
     "Only the narrow cited claim is proposed; surrounding exceptions, related enactments, later amendments and current applicability must be independently checked. No executable rule or entitlement.",
     "The quoted version is replaced by a later version; see successor lk-ffd6353d-e799-4525-a826-e03746455450. Re-check of 9 December 2026: docs/legal-knowledge/research-results/version-recheck-2026-12-09.md.",
     "Art. 66 of the decree of 29 May 2026 keeps this version of art. 6.4.1/6 (with art. 6.4.1/5/2) applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027; for other applications the successor applies from that date.",
-    "LR5 improvement 2026-12-16: bound the art. 66 transitional rule of the decree of 29 May 2026 as primary evidence (e2), stated the before-1-July-2025 condition and the version period as structured fields, and named the subsection and the Codex Wonen allowance in the action. No relationship to the successor record is added: the graph has no version-succession edge, and SUPERSEDES would wrongly mark this version as no longer applicable while art. 66 keeps it for the listed applications.",
+    "No relationship to the successor record is added: the graph has no version-succession edge, and SUPERSEDES would wrongly mark this version as no longer applicable while art. 66 keeps it for the listed applications.",
     "Evidence repair, 23 December 2026: an earlier extraction had decoded some characters in the quotations from flemish-energy-climate-amending-decree-2026-05-29 wrongly. These quotations now carry the correct characters of the same archived file and passage; nothing else in their wording changed."
   ],
   "review": null,
@@ -74,5 +74,26 @@
       "verdict": "REJECT_RECOMMENDED",
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2025-07-01",
+      "evidenceIds": ["e1"],
+      "note": "Start of the archived Codex Vlaanderen version of art. 6.4.1/6; the rule itself refers to applications before 1 July 2025."
+    },
+    "applicationUntil": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Exclusive: the archived version ends on 31 December 2026. The version from 1 January 2027 has the same § 7 (lk-ffd6353d-e799-4525-a826-e03746455450), so the restriction itself continues."
+    },
+    "transitional": [
+      {
+        "text": "This version stays applicable to applications under art. 6.4.1/5/2, §§ 1, 2 and 4 made before 1 January 2027 (art. 66 of the decree of 29 May 2026).",
+        "evidenceIds": ["e2"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

@@ -36,4 +36,25 @@ export class AccountCache {
       return undefined;
     }
   }
+
+  /** The names kept for this member that start with a prefix. */
+  async names(prefix: string): Promise<string[]> {
+    const key = this.key('');
+    if (key === null) return [];
+    try {
+      return (await (await this.device).keys(key + prefix)).map((one) => one.slice(key.length));
+    } catch {
+      return [];
+    }
+  }
+
+  async drop(name: string): Promise<void> {
+    const key = this.key(name);
+    if (key === null) return;
+    try {
+      await (await this.device).delete(key);
+    } catch {
+      // Storage refused: nothing is kept then either.
+    }
+  }
 }

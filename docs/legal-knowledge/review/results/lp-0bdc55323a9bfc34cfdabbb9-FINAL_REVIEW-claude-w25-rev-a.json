@@ -1,0 +1,518 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0bdc55323a9bfc34cfdabbb9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "17577545105c976f3807cf459ccd3919d1048073",
+  "startedAt": "2026-12-25T05:48:06Z",
+  "completedAt": "2026-12-25T05:53:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-actor-subsidies-amendment-2026-10-16",
+      "sourceSha256": "90383df1c9fbc47f0ffdd6b7e7918407216ec7a4695b6ee5955f4c79a5b5b735"
+    }
+  ],
+  "assigned": [
+    "lk-0b160003-a110-4e16-8016-00000000d420",
+    "lk-0b160003-a110-4e16-8016-00000000d481",
+    "lk-0b160003-a110-4e16-8016-00000000d7a1",
+    "lk-0b160003-a110-4e16-8016-00000000dacd",
+    "lk-0b160003-a110-4e16-8016-00000000dbfb",
+    "lk-0b160003-a110-4e16-8016-00000000dccf",
+    "lk-0b160003-a110-4e16-8016-00000000dcd0",
+    "lk-0b160003-a110-4e16-8016-00000000df0d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d420",
+      "inputSha256": "2533f7390aac342b1ce4bb56fa47ece3b453ef39f4608216a60a3390259f4186",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The third condition folds the separate custody, return and release-suspension rules of article 12.6.4, § 2 (including the cost-payment limit for rightholders who are neither offender nor holder of rights) into the ninety-day condition. They are not conditions of the disposal power of § 3; the record otherwise states one rule correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Keep the condition to 'The rightholder has not claimed the goods within ninety days after the removal' and move the § 2 custody and suspension text to a limitation or a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a8380afe148dd87f508d443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69c9bbbed96f5ceb486df204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02c51cb94b8fc2381a0d77b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96a71af4bde4dc3752af7341",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-888c584b8aa8c1db66b30021",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35dead060dd53ed2a6223cde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e25b2617549f239ff6b21ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14bfaff509c05d9c6c3201d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2533f7390aac342b1ce4bb56fa47ece3b453ef39f4608216a60a3390259f4186",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region heritage enforcement; applies to goods (including a contractor's equipment or materials) removed during ex officio execution of a heritage restoration or security decision.",
+        "blind": true
+      },
+      "notes": "Checked against archived Article 12.6.4 §§ 1-3 (version 1538258, only version archived) and Framework Decree article 71 §§ 1-2 (version 1544797). Actor, 90-day term, sale-first order, disproportionate-cost exception with notice duty, and 14-day bar with its exception match the text. Article 71, § 2, second paragraph (holders of rights on the property, cost recovery up to their enrichment) is archived and was read. No other active record states this heritage rule; the Omgevingshandhavingsbesluit article 17 records concern a different instrument."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d481",
+      "inputSha256": "92428e98d11a744311d8bf4147b12a6268527271124702e37f9217632ce97d13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'Municipality of the establishment' can be read as the municipality of a business establishment; the text means the municipality in which the finding (vaststelling) of the offence was made. The actor text clarifies it with the Dutch term.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'the municipality in which the offence was established (vaststelling)' in the title and actor.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69c9bbbed96f5ceb486df204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02c51cb94b8fc2381a0d77b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ee2ae6b22200c6ad057c0c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "92428e98d11a744311d8bf4147b12a6268527271124702e37f9217632ce97d13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region; allocation of administrative-prosecution proceeds between the Flemish authorities and a municipality, no duty for a construction company (stated in the record).",
+        "blind": false
+      },
+      "notes": "Checked against archived Article 12.7.1 (version 1538259). Listed offences, yearly collection, 60% share, local-staff condition and definition of proceeds match. Not blind: listed in knownReviewExposure; verified independently."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d7a1",
+      "inputSha256": "05524494933a47de633934527c050d025c6dc9d95c695f8b61fc637ac0d9d56f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fdc6de8f31d40275c970a804",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44b62fc537ca20622ba62e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-576f7b8ec00a882e8d499a04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c21912fa6039338795468ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5227b720824589aaaee1f0bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 10.3.10/1 (Finance Inspectorate advice on launch of a call), read in the archived Codex text"
+        }
+      ],
+      "unreadSources": [
+        "Text of the article in force before 15 April 2026 (versions before the decree of 3 April 2026) is not archived; calls launched before that date stay UNKNOWN as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "05524494933a47de633934527c050d025c6dc9d95c695f8b61fc637ac0d9d56f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region heritage project calls; duty of the minister, relevant to a construction company only as a possible applicant or contractor in a subsidised project.",
+        "blind": true
+      },
+      "notes": "Checked against Article 10.3.6 (version 1542446), article 7, 30 and 32 of the decree of 3 April 2026 (archived). All ten elements match; item 10 is optional and the limitation says so. No duplicate: lk-0f770868 (selection date) and lk-4fbf01be (rate limits) state other rules."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dacd",
+      "inputSha256": "2cb5def5ddb05656689bcabbfa2e73f4220992f990dee05866a6e575e8a60ff1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f16daf121e88784c9277c1ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4316a6e3300c809ae3e128b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03782631fcdef38084e23b09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca54d8aa75914a4a9fd26891",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b372020f58867e622e9a5aab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-576f7b8ec00a882e8d499a04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c21912fa6039338795468ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5227b720824589aaaee1f0bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Text of the article in force before 15 April 2026 (versions before the decree of 3 April 2026) is not archived; calls launched before that date stay UNKNOWN as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "2cb5def5ddb05656689bcabbfa2e73f4220992f990dee05866a6e575e8a60ff1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region heritage call project subsidies; power of the minister, indirectly relevant to beneficiaries of subsidised heritage projects.",
+        "blind": true
+      },
+      "notes": "Checked against Article 10.3.13 §§ 1-5 (version 1542459), article 14, 30 and 32 of the decree of 3 April 2026, and Article 10.3.19 § 6 last paragraph, whose parallel power for the special subsidy is a different provision."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dbfb",
+      "inputSha256": "1085770a18ee8f2f8d9e72079ff1a69da04c40f584918ae0864e94d4bf91cc7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ab3c055b908df02664e0955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a60d94269add89c9e541fa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72595d9cb3b4855121149cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be734c063d02f2506550a9ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8fa338279a7a83515644b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e400b4feb485097dc06fd806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e56c51853073279b592c147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a51062051e48937fcf499a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24f4694476a9501aaf3902f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c21912fa6039338795468ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d371d3dc3db90efbb37f2f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5227b720824589aaaee1f0bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Besluit Vlaamse Codex Overheidsfinanciën of 17 May 2019 (other prior financial controls) is not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "1085770a18ee8f2f8d9e72079ff1a69da04c40f584918ae0864e94d4bf91cc7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region special heritage project subsidy; internal budget control before a ministerial grant, indirectly relevant to beneficiaries.",
+        "blind": true
+      },
+      "notes": "Checked against Article 10.3.19 §§ 1-7 (version 1542462) and article 16 and 32 of the decree of 3 April 2026. Threshold, 'only' structure and the distinction from article 10.3.10/1 (call subsidies, lk-59cfc5fe, a different provision) are correct."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dccf",
+      "inputSha256": "17ce1393a494007520501da99a23d393f39b0d51ad7265cfd49d4078c0f26d62",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-11cbe1d587dac6ab61569ad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-176f37940c6bc8c09f702a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bfb23d3c2d746b86d67265e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd6db0c94c6649c3c3afb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7803da689f4f51ac6950899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd9534522ebe12fff9e18543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 12.4.1, § 2"
+        },
+        {
+          "passageId": "p-250dc40266384d8e4073a3c0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 12.4.1, § 5"
+        },
+        {
+          "passageId": "p-d3675e91c6db806c8684cd0f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 12.4.1, § 6"
+        },
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 12.4.1, § 9"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2378e5c4-7746-4bef-8c61-ef82401d3720": "f68e6b9ed365bd144e734a5d50dca77419b0e91f0ebd4198537dffcfb3839184"
+      },
+      "unreadSources": [
+        "The act that inserted 'of inspecteur Onroerend Erfgoed' in article 12.4.1, § 11 (Codex version 1549970, publisher start 2026-09-08) is not archived; the inspector part rests on the Codex consolidation."
+      ],
+      "attestation": {
+        "propositionSha256": "17ce1393a494007520501da99a23d393f39b0d51ad7265cfd49d4078c0f26d62",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region heritage enforcement staff appointment; concerns the supervisors and inspectors who may inspect construction work on protected heritage.",
+        "blind": true
+      },
+      "notes": "Checked against Article 12.4.1 (Codex version 1549970, the only archived version) and § 11 in the archived amending decree of 12 December 2025 (supervisor only). The act adding 'of inspecteur Onroerend Erfgoed' (and the 1 April 2026 wording in § 9) is not archived; the record says so. The Belgian Official Journal page of the 12 December 2025 decree shows publication 27 January 2026 and entry into force 6 February 2026 (publisher metadata; the decree has no own entry-into-force article). lk-2378e5c4 repeats § 11 only as an exception to the § 9 start rule, not a duplicate."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000dcd0",
+      "inputSha256": "33ce464cdf995716a79271122bcfec0a8dbe42696fddf9d6224754b5d9731617",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-176f37940c6bc8c09f702a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bfb23d3c2d746b86d67265e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac0c9d5859e2ebfe4c8210b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db8b6f8a68e5627f32f44734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ef9199cb1359aa130dce4bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1688a50bc23bd59c321a8563",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46721395f8e96006163e0385",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 12.4.1, § 9 (exempted groups still follow training when summoned)"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "33ce464cdf995716a79271122bcfec0a8dbe42696fddf9d6224754b5d9731617",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region heritage enforcement; continuing-training duty of supervisors who may inspect construction work on protected heritage.",
+        "blind": true
+      },
+      "notes": "Checked against Article 12.4.1 § 12 and § 2 (version 1549970) and the decree of 12 December 2025 (same § 12 wording). Six subjects, the article 107 supervisors and the police exclusion match. Distinct from § 9 third paragraph (lk-d7bae88c)."
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000df0d",
+      "inputSha256": "d13524d0d037e6847e1f2ad1438e080dfd65afd6aaf6c3ca1a5ed76886fe0bdb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20c4ef40ed914b607787d283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47d40336cadd2450c2e15833",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e530d66130fbff37ba374e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac0c9d5859e2ebfe4c8210b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-372eff048513144bfb73cd84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de65e17b2aa16b7298fa5dfb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 10.1.48 as inserted by article 2 of the archived government decree of 16 October 2026; same wording as the Codex version"
+        },
+        {
+          "passageId": "p-41127524acab0a3c8f1c3fe2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 10.1.44 as inserted by the decree of 16 October 2026"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d13524d0d037e6847e1f2ad1438e080dfd65afd6aaf6c3ca1a5ed76886fe0bdb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Region heritage operating subsidy for foundations and associations; not a duty of a construction company, scope stated in the record.",
+        "blind": true
+      },
+      "notes": "Checked against Article 10.1.48 (version 1553523) and 10.1.44 (version 1553519) and the archived decree of 16 October 2026 (articles 1-7; no own entry-into-force article; Codex shows 3 December 2026 start). All nine elements match; first paragraph only, as stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 17577545105c976f3807cf459ccd3919d1048073",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 17577545105c976f3807cf459ccd3919d1048073",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 6.9
+    }
+  ],
+  "notes": "Final review of improved revisions against the archived binding texts (Codex JSON of the heritage government decree, Framework Decree, amending decrees of 12 December 2025, 3 April 2026 and 16 October 2026). Only MINOR findings; no MAJOR or CRITICAL. No true duplicates among active records."
+}

@@ -232,6 +232,13 @@ export class D1CounterpartyPaymentStore implements CounterpartyPaymentStore {
              AND resource_id IN (SELECT id FROM counterparty_payments WHERE company_number = ?)`,
         )
         .bind(companyNumber),
+      // Their links to supplier invoices (BC70, ADR 0135): those invoices read as open again.
+      this.db
+        .prepare(
+          `DELETE FROM supplier_invoice_settlements WHERE payment_id IN
+             (SELECT payment_id FROM counterparty_payments WHERE company_number = ?)`,
+        )
+        .bind(companyNumber),
       this.db
         .prepare('DELETE FROM counterparty_payments WHERE company_number = ?')
         .bind(companyNumber),

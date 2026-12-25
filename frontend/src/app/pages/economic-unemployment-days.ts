@@ -11,6 +11,7 @@ import { Api, ApiError } from '../api/api';
 import type { OfficialIdentifiers } from '../api/models';
 import { CompanyProfile } from '../company/company.service';
 import type { MessageKey } from '../i18n/messages';
+import { AgreementLinks } from './agreement-links';
 import { I18n } from '../i18n/i18n.service';
 import { Session } from '../session/session.service';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
@@ -115,7 +116,7 @@ const PERIOD_LABEL: Readonly<Record<EconomicPeriod['kind'], MessageKey>> = {
  */
 @Component({
   selector: 'flie-economic-unemployment-days',
-  imports: [RouterLink, EconomicUnemploymentCrew],
+  imports: [RouterLink, EconomicUnemploymentCrew, AgreementLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     .econ-days {
@@ -175,6 +176,7 @@ const PERIOD_LABEL: Readonly<Record<EconomicPeriod['kind'], MessageKey>> = {
           {{ i18n.t('econDays.nextYear') }} →
         </button>
       </nav>
+      <flie-agreement-links [numbers]="['199120']" />
 
       <section class="card" aria-labelledby="econ-mark-heading">
         <h2 id="econ-mark-heading">{{ i18n.t('econDays.markTitle') }}</h2>

@@ -179,6 +179,18 @@ export class D1PlanningStore implements PlanningStore {
     return rows.results.map(toShift);
   }
 
+  async sitesPlannedBefore(siteIds: readonly string[], day: string): Promise<string[]> {
+    if (siteIds.length === 0) return [];
+    const rows = await this.db
+      .prepare(
+        `SELECT value AS id FROM json_each(?)
+         WHERE EXISTS (SELECT 1 FROM shifts WHERE worksite_id = value AND shift_date < ?)`,
+      )
+      .bind(JSON.stringify(siteIds), day)
+      .all<{ id: string }>();
+    return rows.results.map((row) => row.id);
+  }
+
   async shiftsOn(workerId: string, date: string): Promise<PlannedShift[]> {
     const rows = await this.db
       .prepare('SELECT * FROM shifts WHERE shift_date = ? AND worker_id = ?')
@@ -229,7 +241,8 @@ export class D1PlanningStore implements PlanningStore {
       this.db.prepare('DELETE FROM shifts WHERE id = ?').bind(id),
       this.audit(actorId, 'shift.delete', 'shift', id, at),
     ]);
-    return (result?.meta.changes ?? 0) === 1;
+    // A visit planned from a maintenance contract leaves with it, and counts as a change too.
+    return (result?.meta.changes ?? 0) > 0;
   }
 
   async absencesBetween(from: string, to: string): Promise<Absence[]> {

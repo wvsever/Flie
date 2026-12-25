@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff",
   "kind": "exception",
   "title": "VLAREM II annex 1, rubric 31.1 (stationary combustion engines and gas turbines, version from 3 November 2026): combustion engines set up on a construction site for actual construction, demolition or road works are not classified in rubric 31.1; fixed engines below 1 MW driving emergency generators or fire-water pumps and running less than 100 hours per calendar year are not classified, and their operator records their operating hours; otherwise the class follows the total nominal thermal input (class 3 from 300 kW up to 2,000 kW in an industrial zone or up to 500 kW elsewhere, class 2 up to 5,000 kW, class 1 above), with fixed emergency engines under 500 hours a year counted at 50%",
@@ -159,6 +159,7 @@
     "The construction-site exception is limited to rubric 31.1 ('(in deze rubriek)'); a site generator may still fall under rubric 12.1 for its electricity production, and other rubrics (for example fuel storage in rubric 17 or 6.4) may apply. Rubric 12.1 is in the archived plain-text copy only, with ambiguous columns, and was not read. 'Eigenlijke bouw-, sloop- of wegenwerken' is not defined in the passage; whether a long-term depot generator or a generator on a site office yard counts was not researched.",
     "Sectoral rules for rubric 31.1 are in chapter 5.31 of VLAREM II (articles shown as '...' in the version assigned to P1-076) and chapter 5.43; they were not proposed.",
     "For Flie: a company's equipment list could mark a generator as 'site use' or 'fixed emergency generator' and, for the latter, keep an hours log entered by the office or a supervisor; Flie must not decide that an installation is or is not classified.",
+    "LR5 improvement 2026-12-24: split into lk-708923ba-1ef1-4d1c-b755-bf8942b36da4, lk-d7e19079-af36-424f-b151-8444c17d17e4, lk-925309ab-a523-4454-b163-6762066379ca, lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf (construction-site exclusion; emergency-engine exclusion; operator's hours register; classes with the 50% rule); this record keeps its original text, evidence and history and is no longer the current statement. The successors also record that the decree of 11 September 2026 is archived and replaces only rubric 38.1, the rubric 12.1 exclusion of mobile site generating sets and the remark on overlap with rubric 43.3.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -169,14 +170,15 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-p1-076-080-round-3.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "f1ea3580b73fb3756dfd194c10fb2ed846dbb93fa3c95edefdef48607f240612",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: rubric 31 and all rows and notes of rubric 31.1 in the annex 1 version from 3 November 2026 were read, with art. 41 of the industrial emissions decree of 1 October 2026; the construction-site exception, the emergency-engine exception with its hours log, the 50% rule and the classes by total nominal thermal input match, and art. 41, 150° and 151°, changes only rubrics 31.2, b), and 31.3. Corrected: a limitation named rubric 48 (seaport areas and ports) as a fuel storage rubric; it now names rubrics 17 and 6.4. It applies to a company using generators or pumps on a site or at a depot."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four rules of rubric 31.1 with different triggers and actors (construction-site exclusion, emergency-engine exclusion, the operator's hours register and the classes with the 50% rule); two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-46c47a0159f8ab28e887432d) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-708923ba-1ef1-4d1c-b755-bf8942b36da4",
+      "lk-d7e19079-af36-424f-b151-8444c17d17e4",
+      "lk-925309ab-a523-4454-b163-6762066379ca",
+      "lk-abf2aacc-0f6b-4f85-b704-acbf31f3c4bf"
+    ]
   }
 }

@@ -1,5 +1,10 @@
 import type { PublicContractStore } from '../../application/public-contracts';
-import type { ClaimLine, PublicClaim, PublicContract } from '../../domain/public-contracts';
+import type {
+  ClaimLine,
+  PublicClaim,
+  PublicContract,
+  PublicEvent,
+} from '../../domain/public-contracts';
 
 interface ContractRow {
   project_id: string;
@@ -14,6 +19,9 @@ interface ContractRow {
   provisional_on: string | null;
   final_on: string | null;
   category: string | null;
+  concluded_on: string | null;
+  guarantee_posted_on: string | null;
+  verification_days: number | null;
   version: number;
 }
 interface ClaimRow {
@@ -28,6 +36,25 @@ interface ClaimRow {
   paid_on: string | null;
   version: number;
 }
+
+interface EventRow {
+  id: string;
+  project_id: string;
+  kind: PublicEvent['kind'];
+  occurred_on: string;
+  occurred_at: string | null;
+  description: string;
+  effect: string | null;
+  answer_by: string | null;
+  sent_on: string | null;
+  figures_sent_on: string | null;
+  worksite_id: string | null;
+  site_label: string | null;
+  version: number;
+}
+
+const EVENTS =
+  'SELECT e.*, w.label AS site_label FROM public_events e LEFT JOIN worksites w ON w.id = e.worksite_id';
 
 interface LineRow {
   claim_id: string;
@@ -53,6 +80,9 @@ const toContract = (r: ContractRow): PublicContract => ({
   provisionalOn: r.provisional_on,
   finalOn: r.final_on,
   category: r.category,
+  concludedOn: r.concluded_on,
+  guaranteePostedOn: r.guarantee_posted_on,
+  verificationDays: r.verification_days,
   version: r.version,
 });
 const toClaim = (r: ClaimRow): PublicClaim => ({
@@ -65,6 +95,22 @@ const toClaim = (r: ClaimRow): PublicClaim => ({
   invoiceOn: r.invoice_on,
   suspendedDays: r.suspended_days,
   paidOn: r.paid_on,
+  version: r.version,
+});
+
+const toEvent = (r: EventRow): PublicEvent => ({
+  id: r.id,
+  projectId: r.project_id,
+  kind: r.kind,
+  occurredOn: r.occurred_on,
+  occurredAt: r.occurred_at,
+  description: r.description,
+  effect: r.effect,
+  answerBy: r.answer_by,
+  sentOn: r.sent_on,
+  figuresSentOn: r.figures_sent_on,
+  worksiteId: r.worksite_id,
+  siteLabel: r.site_label,
   version: r.version,
 });
 
@@ -118,15 +164,19 @@ export class D1PublicContractStore implements PublicContractStore {
       .prepare(
         `INSERT INTO public_contracts (project_id, authority, reference, guarantee_basis_points,
            warranty_months, processing_days, estimated_value_cents, ordered_on, completed_on,
-           provisional_on, final_on, version, updated_at, category)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14
+           provisional_on, final_on, version, updated_at, category,
+           concluded_on, guarantee_posted_on, verification_days)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17
          WHERE ?12 = 1 OR EXISTS (SELECT 1 FROM public_contracts WHERE project_id = ?1)
          ON CONFLICT (project_id) DO UPDATE SET authority = excluded.authority,
            reference = excluded.reference, guarantee_basis_points = excluded.guarantee_basis_points,
            warranty_months = excluded.warranty_months, processing_days = excluded.processing_days,
            estimated_value_cents = excluded.estimated_value_cents, ordered_on = excluded.ordered_on,
            completed_on = excluded.completed_on, provisional_on = excluded.provisional_on,
-           final_on = excluded.final_on, category = excluded.category, version = excluded.version, updated_at = excluded.updated_at
+           final_on = excluded.final_on, category = excluded.category,
+           concluded_on = excluded.concluded_on, guarantee_posted_on = excluded.guarantee_posted_on,
+           verification_days = excluded.verification_days, version = excluded.version,
+           updated_at = excluded.updated_at
          WHERE public_contracts.version = excluded.version - 1`,
       )
       .bind(
@@ -144,6 +194,9 @@ export class D1PublicContractStore implements PublicContractStore {
         value.version,
         at,
         value.category,
+        value.concludedOn,
+        value.guaranteePostedOn,
+        value.verificationDays,
       );
     const { projectId, version } = value;
     return this.write(
@@ -157,7 +210,9 @@ export class D1PublicContractStore implements PublicContractStore {
       this.db
         .prepare(
           `DELETE FROM public_contracts WHERE project_id = ?1
-             AND NOT EXISTS (SELECT 1 FROM public_claims WHERE project_id = ?1)`,
+             AND NOT EXISTS (SELECT 1 FROM public_claims WHERE project_id = ?1)
+             AND NOT EXISTS (SELECT 1 FROM public_events WHERE project_id = ?1)
+             AND NOT EXISTS (SELECT 1 FROM public_advances WHERE project_id = ?1)`,
         )
         .bind(projectId),
       this.audit('project.public-contract-removed', projectId, {}, actorId, at),
@@ -223,6 +278,68 @@ export class D1PublicContractStore implements PublicContractStore {
     return this.write(
       this.db.prepare('DELETE FROM public_claims WHERE id = ?').bind(id),
       this.audit('project.public-claim-removed', stored.projectId, { claimId: id }, actorId, at),
+    );
+  }
+
+  async events(projectId: string): Promise<PublicEvent[]> {
+    const rows = await this.db
+      .prepare(
+        `${EVENTS} WHERE e.project_id = ? ORDER BY e.occurred_on DESC, e.occurred_at DESC, e.id LIMIT 200`,
+      )
+      .bind(projectId)
+      .all<EventRow>();
+    return rows.results.map(toEvent);
+  }
+
+  async event(id: string): Promise<PublicEvent | null> {
+    const row = await this.db.prepare(`${EVENTS} WHERE e.id = ?`).bind(id).first<EventRow>();
+    return row === null ? null : toEvent(row);
+  }
+
+  saveEvent(value: PublicEvent, actorId: string, at: string): Promise<boolean> {
+    const statement = this.db
+      .prepare(
+        `INSERT INTO public_events (id, project_id, kind, occurred_on, occurred_at, description,
+           effect, answer_by, sent_on, figures_sent_on, version, updated_at,
+           worksite_id)
+         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13
+         WHERE EXISTS (SELECT 1 FROM public_contracts WHERE project_id = ?2)
+           AND (?11 = 1 OR EXISTS (SELECT 1 FROM public_events WHERE id = ?1))
+         ON CONFLICT (id) DO UPDATE SET kind = excluded.kind, occurred_on = excluded.occurred_on,
+           occurred_at = excluded.occurred_at, description = excluded.description,
+           effect = excluded.effect, answer_by = excluded.answer_by, sent_on = excluded.sent_on,
+           figures_sent_on = excluded.figures_sent_on, version = excluded.version,
+           updated_at = excluded.updated_at
+         WHERE public_events.version = excluded.version - 1`,
+      )
+      .bind(
+        value.id,
+        value.projectId,
+        value.kind,
+        value.occurredOn,
+        value.occurredAt,
+        value.description,
+        value.effect,
+        value.answerBy,
+        value.sentOn,
+        value.figuresSentOn,
+        value.version,
+        at,
+        value.worksiteId,
+      );
+    const metadata = { eventId: value.id, kind: value.kind, version: value.version };
+    return this.write(
+      statement,
+      this.audit('project.public-event-saved', value.projectId, metadata, actorId, at),
+    );
+  }
+
+  async removeEvent(id: string, actorId: string, at: string): Promise<boolean> {
+    const stored = await this.event(id);
+    if (stored === null) return false;
+    return this.write(
+      this.db.prepare('DELETE FROM public_events WHERE id = ?').bind(id),
+      this.audit('project.public-event-removed', stored.projectId, { eventId: id }, actorId, at),
     );
   }
 

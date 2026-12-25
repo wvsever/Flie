@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2ce894b0-b9be-4117-9ff5-4d2bf168573a",
   "kind": "obligation",
   "title": "VLAREMA arts. 6.1.2.1-6.1.2.3 (versions from 8 April 2024 and 5 March 2018) with art. 1.2.1 § 2, 85° and art. 6.1.1.2 § 1, 5° to 7° (versions from 23 July 2026): a waste carrier, defined as a person who professionally transports waste on behalf of third parties, must be registered for waste transport unless it is transit through Flanders; excluded from the duty are the supplier that takes back packaging or discarded goods on a delivery, the holder that returns waste to its supplier under a take-back scheme, and the reuse centre moving pre-selected discarded equipment; municipalities and their associations collecting household waste are registered by law; the application gives administrative data (with the enterprise number for Belgian firms) and a declaration that the applicant will transport on behalf of others, that the data are complete and correct and that it takes note of the transport conditions; registration is electronic through the OVAM registration web counter, counts as not submitted until OVAM's electronic confirmation, and is valid for ten years",
@@ -144,6 +144,7 @@
     "Archived Codex Vlaanderen consolidation of VLAREMA (SHA-256 b36642e6…); art. 6.1.2.1 is shown in a single version (Codex version 1499491, from 8 April 2024, no end date recorded). Whether that version is still in force on 9 December 2026, and any later amendment, was not verified. Arts. 6.1.2.2 and 6.1.2.3 are shown in their versions from 5 March 2018 (Codex versions 1333899 and 1333900), art. 1.2.1 and art. 6.1.1.2 in their versions from 23 July 2026 (1546414 and 1546449), and art. 3 of the Materials Decree (flemish-materials-decree-2011) in its version from 20 August 2026 (1548713).",
     "Second reading by Fable (10 December 2026): the excluded actors of art. 6.1.1.2 § 1, 5° to 7°, are take-back and reuse actors, not builders, so that exclusion does not help a construction company. On the saved texts a construction company that carries the waste of its own works with its own vehicles is nevertheless not a 'vervoerder van afvalstoffen', because the definition requires transport on behalf of third parties; arts. 6.1.1.1, 2° and 7°, and 6.1.1.3, 4°, treat 'the waste producer that transports its own waste with its own means of transport' separately from the carrier, and art. 6.1.3.1 excludes the producer making its own arrangements from registration as collector, dealer or broker (lk-98967093-2fbd-482e-8a41-02c99d9e0050). That producer still has to follow the transport conditions of art. 6.1.1.1 and the identification-form rules. Not settled by the saved texts: who is the producer when a main contractor, subcontractor or client is involved, and so whether a contractor that carries waste from another party's works acts 'on behalf of third parties'; no OVAM guidance on this is archived. This is a reading of the text, not legal advice.",
     "Flie may store a carrier's registration number and expiry as the company's own data; it cannot confirm a registration with OVAM.",
+    "LR5 improvement 2026-12-24: split into lk-6ec50650-bd77-4920-91e3-2974e3067536 (exclusion of the art. 6.1.1.2 § 1, 5° to 7° actors, with the own-transport reading as a limitation), lk-2ff0cce2-bae9-43e9-b559-10917188fdb8 (municipalities registered by law), lk-f9548b46-8728-4e57-b10b-7018ad8dfc00 (content of the application, art. 6.1.2.2) and lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef (electronic registration, deemed non-submission and ten-year validity, art. 6.1.2.3). The registration duty, the transit exception, the carrier definition and the proof duty of a deemed-registered carrier are left to lk-98967093-2fbd-482e-8a41-02c99d9e0050, which already states them. This record keeps its text and history.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [
@@ -154,5 +155,15 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining separate rules of arts. 6.1.2.1 to 6.1.2.3 with different actors (carrier, municipality, applicant, OVAM) and triggers, and partly overlapping lk-98967093-2fbd-482e-8a41-02c99d9e0050; two Opus initial reviews (claude-w25-rev-a and -b, package lp-5bd9dad0b4a14ad01db49aaa) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-6ec50650-bd77-4920-91e3-2974e3067536",
+      "lk-2ff0cce2-bae9-43e9-b559-10917188fdb8",
+      "lk-f9548b46-8728-4e57-b10b-7018ad8dfc00",
+      "lk-d88539ab-6026-4ef1-96ca-b7fb40a20bef"
+    ]
+  }
 }

@@ -60,11 +60,32 @@ export interface QueuedPhoto {
   readonly snagId?: string;
   /** The ground finding the photo belongs to (BC27, ADR 0066), when it is not a work order's. */
   readonly findingId?: string;
+  /** The place in a round of site photos it belongs to (BC54, ADR 0127). */
+  readonly placeId?: string;
+  /**
+   * The API path of the record it belongs to, for a photo in a log of the site (BC84, BC87), or of
+   * the photo itself where a record has one.
+   */
+  readonly owner?: string;
   readonly blob: Blob;
   readonly addedAt: string;
   readonly state: 'waiting' | 'failed';
   /** Problem reason from the server, or null for a network failure. */
   readonly reason: string | null;
+}
+
+/** Where a waiting photo goes; a site photo also says when it was taken, by this phone's clock. */
+function uploadPath(item: QueuedPhoto): string {
+  if (item.owner !== undefined)
+    // A record with one photo names the photo itself, such as the receipt of a waste removal (BC52).
+    return `/api/v1${item.owner}${item.owner.endsWith('/photo') ? '' : `/photos/${item.id}`}`;
+  if (item.placeId !== undefined)
+    return `/api/v1/condition-places/${item.placeId}/photos/${item.id}?takenAt=${encodeURIComponent(item.addedAt)}`;
+  if (item.findingId !== undefined)
+    return `/api/v1/ground-findings/${item.findingId}/photos/${item.id}`;
+  return item.snagId === undefined
+    ? `/api/v1/work-orders/${item.workOrderId}/photos/${item.id}`
+    : `/api/v1/snags/${item.snagId}/photos/${item.id}`;
 }
 
 /**
@@ -112,6 +133,8 @@ export class PhotoQueue {
     blob: Blob,
     snagId?: string,
     findingId?: string,
+    placeId?: string,
+    owner?: string,
   ): Promise<QueuedPhoto | 'full'> {
     const userId = this.session.user()?.id;
     if (userId === undefined) throw new Error('No signed-in member');
@@ -125,6 +148,8 @@ export class PhotoQueue {
       workOrderId,
       ...(snagId === undefined ? {} : { snagId }),
       ...(findingId === undefined ? {} : { findingId }),
+      ...(placeId === undefined ? {} : { placeId }),
+      ...(owner === undefined ? {} : { owner }),
       blob,
       addedAt: new Date().toISOString(),
       state: 'waiting',
@@ -140,17 +165,9 @@ export class PhotoQueue {
     if (item === undefined) return false;
     this.setProgress(id, 0);
     try {
-      const result = await this.uploader(
-        item.findingId !== undefined
-          ? `/api/v1/ground-findings/${item.findingId}/photos/${item.id}`
-          : item.snagId === undefined
-            ? `/api/v1/work-orders/${item.workOrderId}/photos/${item.id}`
-            : `/api/v1/snags/${item.snagId}/photos/${item.id}`,
-        item.blob,
-        (percent) => {
-          this.setProgress(id, percent);
-        },
-      );
+      const result = await this.uploader(uploadPath(item), item.blob, (percent) => {
+        this.setProgress(id, percent);
+      });
       if (result.status === 200 || result.status === 201) {
         await this.remove(id);
         return true;

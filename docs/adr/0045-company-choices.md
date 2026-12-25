@@ -161,3 +161,73 @@ Accepted by the project owner on 23 December 2026 ([D-c2b7f0d4-5e19-4a86-b3f1-8d
 ## Amendment: whole days not worked because of the weather (24 December 2026)
 
 Decided by the project owner on 24 December 2026 as a setting of the company's administrator ([D-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18](../decisions-details.md#d-0c6b1f52-8d3e-4a97-b1c4-6e2f7a905d18)). One more card, off by default, asks whether supervisors and administrators record who was told not to come because of the weather, or arrived and could not start ([ADR 0091 amendment](0091-weather-stops.md#amendment-24-december-2026-whole-days-not-worked-as-a-company-choice)). Like the Limosa card it decides whether personal data is recorded, so it says what is recorded and who sees it, and the server refuses a new record while it is off. Migration 0151 adds `weather_absences` and its change stamp; a body without the field keeps the stored value.
+
+## Amendment: pay records and the log of privacy requests (24 December 2026)
+
+Accepted by the project owner on 24 December 2026 ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)). Two more cards, off by default. One has a box each for hours of special work, hours in shifts or at night, and own tools per worker ([ADR 0118](0118-pay-records-per-worker.md), migration 0166); the other keeps a log of privacy requests and data incidents, with the years a finished line stays ([ADR 0119](0119-privacy-papers.md), migration 0169). Both say what is recorded and who sees it, and the server refuses a new record while they are off. A body without the fields keeps the stored values.
+
+## Amendment: maintenance and energy evidence (24 December 2026)
+
+After the project owner accepted BC57 and BC62 ([D-95f0c843-acdb-4f1d-833b-f4830b14a1e8](../decisions-details.md#d-95f0c843-acdb-4f1d-833b-f4830b14a1e8)), two more cards ask whether the company follows boilers and cooling in service ([ADR 0116](0116-maintenance-register.md), migration 0163) and whether it collects energy performance evidence per project ([ADR 0117](0117-energy-evidence.md), migration 0164). The worker-screen card gains one more line, to photograph insulation before it is covered. All three are off by default, and a body without the fields keeps the stored values.
+
+## Amendment: new choices are rows, not columns (24 December 2026)
+
+Accepted by the agent. `company_choices` has 81 columns, D1 allows at most 100 per table and 100 bound values per query ([limits](https://developers.cloudflare.com/d1/platform/limits/), read on 24 December 2026), and the tickets of this day alone would have passed that. A choice added from migration 0155 on is a row in `company_choice_values` (the API's field name and its value), and its card's last change a row in `company_choice_cards`. Existing columns stay, so an earlier Worker keeps running. The API does not change. Both tables are written only by a save that took the version of `company_choices`, in the same batch. The checks on a value are the server's, no longer also the table's; a choice without a row has its default.
+
+## Amendment: sick-pay refund, part-time work and team work (24 December 2026)
+
+Three more cards. The first holds facts about the company for the sick-pay refund page, all empty at first (migration 0174, [ADR 0123](0123-sick-pay-refund-dates.md)). The second decides whether administrators follow part-time schedules, with the days of notice the work rules state (migration 0175, [ADR 0124](0124-part-time-schedules.md)). The third decides whether they confirm team work on site (migration 0176, [ADR 0125](0125-team-work-list.md)). The last two are off by default and decide whether personal data is recorded, so the server refuses a new record while they are off. A body without the fields keeps the stored values.
+
+## Amendment: safety data sheets on the phone, and waste removals (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0114](0114-hazardous-products.md) and [ADR 0115](0115-waste-removals.md). The card on what a worker's phone shows gains one line, off by default: the safety data sheets of the sites a worker is assigned to today (`worker_product_sheets`, migration 0160). One more card, off by default, decides whether the company keeps its waste removals per site in Flie (`waste_register`, migration 0161); the server lists and accepts nothing while it is off.
+
+## Amendment: complaints and repairs after handover (24 December 2026)
+
+After the project owner accepted BC64 ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)), one more card, off by default, asks whether the company keeps complaints and repairs after handover in Flie, and for how many years a closed one stays, 1 to 11 and 10 by default ([ADR 0130](0130-after-sales.md)). Both are rows of `company_choice_values`, so no column is added. The card on boilers and cooling in service now also covers maintenance contracts ([ADR 0132](0132-maintenance-contracts.md)). A body without the fields keeps the stored values.
+## Amendment: things handed to workers, and the weekly office e-mail (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0138](0138-tools-and-items.md) and [ADR 0137](0137-office-registers.md). Two more cards, off by default: whether administrators record what each worker received and returned (`workerItems`), which the server refuses while it is off, and whether Flie e-mails the company once a week how many office dates need a look (`officeMail`). A body without the fields keeps the stored values.
+
+## Amendment: renovation loans of customers (24 December 2026)
+
+After the project owner accepted BC83, one more card, off by default, asks whether administrators mark on a quotation that a private customer applies for a renovation loan (`renovationLoans`, a row of `company_choice_values`; [ADR 0148](0148-renovation-loans.md)). The record is encrypted, the server refuses it while the choice is off, and switching off deletes nothing. A body without the field keeps the stored value.
+## Amendment: pollution, signs and pumping (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0150](0150-pollution-log.md), [ADR 0151](0151-signs-around-the-work.md) and [ADR 0152](0152-pumping-log.md), for tickets the project owner accepted that day. Three more cards, off by default: whether supervisors and the office record pollution on a site (`pollutionLog`), rounds along the road signs and calls about them, with the years they are kept (`signRounds`, `signRoundYears`, 1 to 10 and 5 by default), and pumping groundwater (`pumpingLog`). The server refuses a new record while its choice is off. Reading, removing, export, erasure and retention go on. A body without the fields keeps the stored values.
+
+## Amendment: the checklist for guiding traffic and the recovery year (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0167](0167-permit-file-and-signal-checklist.md) and [ADR 0168](0168-overtime-counters.md), for tickets the project owner accepted. Two more cards: whether crews read the checklist for the person who guides traffic (`signalChecklist`, off by default), and whether the year for catch-up rest starts on 1 July instead of 1 April (`recoveryYearJuly`, no by default). They change what a page shows and store nothing else. A body without the fields keeps the stored values.
+
+## Amendment: events on public works, recorded on site (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with the amendment of [ADR 0097](0097-public-works-events.md). One more card, off by default: whether supervisors record on site what may cost time or money on a public works contract (`publicSiteEvents`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: a technician's page (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0176](0176-technicians-job-page.md). One more line under what a worker's phone shows, off by default: whether workers open the appliance or complaint of their work order and record the visit or repair (`workerServiceJobs`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: a worker's own catch-up rest (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with the amendment of [ADR 0044](0044-working-time-advice.md). One more card, off by default: whether workers see their own catch-up rest for Sunday and public-holiday work on Today (`workerCatchUp`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: photos of a signed fire permission (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0189](0189-photos-of-events-and-signed-papers.md). One more card, off by default: whether the company keeps photos of a signed fire permission (`signedPaperPhotos`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: letters by e-mail (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0190](0190-letters-by-email.md). One more card, off by default: whether administrators e-mail letters from Flie (`letterMails`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: a reminder about the control card (24 December 2026)
+
+Accepted by the agent with the amendment of [ADR 0091](0091-weather-stops.md). One more card, off by default: whether a worker who comes back after a weather day sees a reminder about the control card (`weatherReturn`, a row of `company_choice_values`). A body without the field keeps its stored value.
+
+## Amendment: defects reported by customers (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0193](0193-defects-reported-by-customers.md). One more card, off by default: whether a customer reports a defect from their own area (`customerDefects`, a row of `company_choice_values`). It needs `afterSales` too. A body without the field keeps its stored value.
+
+## Amendment: own asbestos removal (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md). One more card, off by default: whether the company records asbestos it removes itself (`asbestosRemoval`, a row of `company_choice_values`). It needs `asbestosCheck` too. A body without the field keeps its stored value.

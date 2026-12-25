@@ -20,6 +20,7 @@ import type {
 } from '../api/models';
 import { I18n } from '../i18n/i18n.service';
 import type { MessageKey } from '../i18n/messages';
+import { CatenaDeclare } from './catena-declare';
 import { compareWithCatena, type CatenaLine, type Difference } from './catena-compare';
 import { formatCompanyNumber } from './chain';
 
@@ -32,11 +33,13 @@ const DIFFERENCE: Readonly<Record<Difference, MessageKey>> = {
 
 /**
  * Reads the company's declarations from RSZ's Catena when an administrator asks, and shows one
- * beside the chain typed in Flie (BC33, ADR 0043, first step). Nothing is stored, and nothing is
- * declared or changed at RSZ. The page shows it only where the installation configured Catena.
+ * beside the chain typed in Flie (BC33, ADR 0043). Reading stores nothing and changes nothing at RSZ;
+ * declaring a missing subcontractor is `CatenaDeclare`. The page shows it only where the
+ * installation configured Catena.
  */
 @Component({
   selector: 'flie-project-catena',
+  imports: [CatenaDeclare],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -183,6 +186,13 @@ const DIFFERENCE: Readonly<Record<Difference, MessageKey>> = {
           }
         }
       }
+      <flie-catena-declare
+        [projectId]="projectId()"
+        [parties]="parties()"
+        [chain]="chain()"
+        [missing]="comparison()?.onlyFlie ?? []"
+        (changed)="declared()"
+      />
     </section>
   `,
 })
@@ -194,6 +204,9 @@ export class ProjectCatena {
   readonly parties = input.required<readonly ChainParty[]>();
   /** The administrator wants this reference on this company; they still confirm it with a day. */
   readonly useReference = output<{ readonly party: ChainParty; readonly reference: string }>();
+
+  /** A subcontractor was declared, and the chain in Flie says so now. */
+  readonly changed = output();
 
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -242,6 +255,12 @@ export class ProjectCatena {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  protected declared(): void {
+    this.changed.emit();
+    const reference = this.chain()?.declaration.reference;
+    if (reference !== undefined) void this.read(reference);
   }
 
   private failureText(failure: CatenaFailure): string {

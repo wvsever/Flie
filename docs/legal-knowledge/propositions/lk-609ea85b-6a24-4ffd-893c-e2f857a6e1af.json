@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-609ea85b-6a24-4ffd-893c-e2f857a6e1af",
   "kind": "obligation",
   "title": "Royal decree no. 3 art. 5 (from 1 January 2011): a taxable person revises the initial deduction on goods and services other than capital goods when it was higher or lower than allowed, in the case of VAT Code art. 79, § 1, second paragraph, when deduction factors change (including starting non-deductible operations), and when it loses all right to deduct for goods not yet sold and services not yet used",
@@ -75,6 +75,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "1° lorsque cette déduction est supérieure ou inférieure à celle qu’il était en droit d’opérer au moment"
+    },
+    {
+      "id": "e8",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-a06b51c28954ff75ffe09610",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(Le texte de l’AR n° 3, art. 5, est remplacé à partir du 01.01.2011"
     }
   ],
   "actor": {
@@ -114,14 +124,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "6b9713a5d9276b26af04f4f1c04bb27b9d9feb2d5c933bc46be407525a84d7e7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 5 of royal decree no. 3 was read in full in the unofficial French FisconetPlus collection (a secondary source) and the revision cases match. It applies to a company running Flie as a VAT taxable person that deducted tax on goods and services other than capital goods."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2011-01-01",
+      "evidenceIds": ["e8"],
+      "note": "Art. 5 of royal decree no. 3 was replaced from 1 January 2011. The date is the publisher's own note in the FisconetPlus collection (unofficial, updated to the royal decree of 14 February 2026). An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

@@ -16,13 +16,13 @@ test('an administrator finds an obligation and sees what Flie covers and what is
   ).toBeVisible();
   await expect(page.getByText('This is not a statement of compliance')).toBeVisible();
 
-  await page.getByLabel('Search').fill('safety data sheets');
+  await page.getByLabel('Search').fill('machinery with a declaration');
   await expect(page.getByRole('status')).toContainText('1 of ');
-  const sheets = page.locator('[data-obligation]');
-  await expect(sheets).toHaveCount(1);
-  await expect(sheets).toContainText('Not covered');
-  await sheets.locator('summary').click();
-  await expect(sheets.locator('[data-fact="instrument"]')).toHaveText('Unknown');
+  const machinery = page.locator('[data-obligation]');
+  await expect(machinery).toHaveCount(1);
+  await expect(machinery).toContainText('Not covered');
+  await machinery.locator('summary').click();
+  await expect(machinery.locator('[data-fact="instrument"]')).toHaveText('Unknown');
 
   await page.getByLabel('Search').fill('');
   await page.getByLabel('What Flie does').selectOption('advice');

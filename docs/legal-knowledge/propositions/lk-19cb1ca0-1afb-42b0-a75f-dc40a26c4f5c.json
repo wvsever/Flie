@@ -165,6 +165,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Tijdens de herstelling kan de verkoper, afhankelijk van de specifieke kenmerken van de desbetreffende categorie goederen, met name de noodzaak van de consument om dergelijke goederen permanent beschikbaar te hebben, aan de consument kosteloos een vervangend goed, met inbegrip van een opgeknapt goed, uitlenen."
+    },
+    {
+      "id": "e17",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-9b050d20d4c883a5b70e6267",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van boek 7 van het Burgerlijk Wetboek zijn van toepassing op alle rechtshandelingen en rechtsfeiten die hebben plaatsgevonden na de inwerkingtreding van deze wet."
+    },
+    {
+      "id": "e18",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-9b050d20d4c883a5b70e6267",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "op de toekomstige gevolgen van rechtshandelingen en rechtsfeiten die hebben plaatsgevonden voor de inwerkingtreding van deze wet;"
+    },
+    {
+      "id": "e19",
+      "sourceId": "civil-code-book-7-act-2026",
+      "sourceSha256": "95643a41baa3554fe7d163afd9dc7b445da3211c19bc811d758ea9ff60e38d66",
+      "passageId": "p-9b050d20d4c883a5b70e6267",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in afwijking van het eerste lid, op rechtshandelingen en rechtsfeiten die hebben plaatsgevonden na de inwerkingtreding van deze wet die betrekking hebben op een verbintenis ontstaan uit een rechtshandeling die of een rechtsfeit dat heeft plaatsgevonden voor de inwerkingtreding van deze wet."
     }
   ],
   "actor": {
@@ -213,8 +243,8 @@
     "The schema has no permission kind; 'exception' is used because the paragraph allows, and does not require, a loan. The text does not say whether the consumer can demand a loan; that was not researched.",
     "The information duty inserted by the same article is lk-3ec4e38c-cc64-47a4-ae98-7403bd033f15; the refurbished-good permission is lk-0e0b160e-e3f6-4667-a20b-6bb9460ee77a; the repair and replacement duty is lk-8be934ec-c61b-4500-b155-87346c701919.",
     "For Flie: a warranty work order could note that a replacement good was lent, with dates; Flie must not decide whether one is owed.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-16: split from lk-136120c7-1c00-4dbd-88a3-c9b3d0d9e5a5, which a blind Opus final review (run-lr5-opus-w8-eb591-fin-b, 16 December 2026; fin-a raised the same point as MINOR) found joined the information duty with two separate permissions inserted by art. 15 of the Act of 22 July 2026; this record keeps the permission to lend a replacement good during repair."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "Split from lk-136120c7-1c00-4dbd-88a3-c9b3d0d9e5a5, which joined the information duty with two separate permissions inserted by art. 15 of the Act of 22 July 2026; this record keeps the permission to lend a replacement good during repair."
   ],
   "relationships": [
     {
@@ -224,5 +254,30 @@
       "note": "Atomic successor of the compound original, from the same archived texts."
     }
   ],
-  "review": null
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-10-03",
+      "evidenceIds": ["e11", "e12"],
+      "note": "Art. 15 of the Act of 22 July 2026, which inserts this text, entered into force on the tenth day after publication on 23 September 2026 (art. 50, second paragraph), that is 3 October 2026. The Act has no transitional rule for this article that was found, so whether it covers contracts concluded before that date is not settled."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No single end date: the article is repealed from 1 September 2027 (see repeal), but unless the parties agree otherwise it keeps applying after that date to earlier contracts (see transitional)."
+    },
+    "repeal": {
+      "status": "KNOWN",
+      "value": "2027-09-01",
+      "evidenceIds": ["e13", "e14", "e12"],
+      "note": "Art. 45, 7°, of the Act of 22 July 2026 repeals arts. 1649bis to 1649octies of the old Civil Code, and so art. 1649quinquies § 2, third paragraph. The Act was published on 23 September 2026 and enters into force on the first day of the twelfth month after the month of publication (art. 50, first paragraph), that is 1 September 2027."
+    },
+    "transitional": [
+      {
+        "text": "Unless the parties agree otherwise, the previous rules keep applying to the future effects of legal acts and facts from before the entry into force of the Act of 22 July 2026, and to later legal acts and facts that relate to an obligation that arose from an earlier act or fact (art. 49).",
+        "evidenceIds": ["e17", "e15", "e18", "e19"]
+      }
+    ],
+    "verifiedOn": "2026-12-24"
+  }
 }

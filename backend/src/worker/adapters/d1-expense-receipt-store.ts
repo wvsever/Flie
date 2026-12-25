@@ -46,6 +46,7 @@ interface JoinedRow extends Row {
   work_order_title: string | null;
   decided_by_name: string | null;
   rejections: string | null;
+  repaid_on: string | null;
 }
 
 const toReceipt = (r: Row): ExpenseReceipt => ({
@@ -81,6 +82,7 @@ const toRow = (r: JoinedRow): ExpenseReceiptRow => ({
   projectLabel: r.project_label,
   workOrderTitle: r.work_order_title,
   decidedByName: r.decided_by_name,
+  repaidOn: r.repaid_on,
   rejections: (JSON.parse(r.rejections ?? '[]') as ReceiptRejection[]).sort(
     (a, b) => a.round - b.round,
   ),
@@ -383,6 +385,49 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
         ),
     ]);
     return (updated?.meta.changes ?? 0) === 1;
+  }
+
+  async statesOf(
+    ids: readonly string[],
+  ): Promise<{ id: string; state: ExpenseReceiptState; spentOn: LocalDate }[]> {
+    const rows = await this.db
+      .prepare(
+        `SELECT id, state, spent_on FROM expense_receipts
+         WHERE id IN (SELECT value FROM json_each(?))`,
+      )
+      .bind(JSON.stringify(ids))
+      .all<{ id: string; state: ExpenseReceiptState; spent_on: string }>();
+    return rows.results.map((r) => ({ id: r.id, state: r.state, spentOn: r.spent_on }));
+  }
+
+  async setRepaid(
+    ids: readonly string[],
+    repaidOn: LocalDate | null,
+    actorId: string,
+    at: string,
+  ): Promise<void> {
+    const list = JSON.stringify(ids);
+    const events = JSON.stringify(ids.map((id) => ({ id, event: this.newId() })));
+    const changes = "state = 'approved' AND repaid_on IS NOT ?1";
+    await this.db.batch([
+      this.db
+        .prepare(
+          `INSERT INTO audit_events (id, actor_user_id, action, resource_type, resource_id, occurred_at, metadata)
+           SELECT json_extract(j.value, '$.event'), ?2, 'expense-receipt.repaid', 'expense-receipt',
+             e.id, ?3, json_object('repaidOn', ?1, 'before', e.repaid_on)
+           FROM json_each(?4) j JOIN expense_receipts e ON e.id = json_extract(j.value, '$.id')
+           WHERE ${changes}`,
+        )
+        .bind(repaidOn, actorId, at, events),
+      this.db
+        .prepare(
+          `UPDATE expense_receipts SET repaid_on = ?1,
+             repaid_by = CASE WHEN ?1 IS NULL THEN NULL ELSE ?2 END,
+             repaid_at = CASE WHEN ?1 IS NULL THEN NULL ELSE ?3 END
+           WHERE ${changes} AND id IN (SELECT value FROM json_each(?4))`,
+        )
+        .bind(repaidOn, actorId, at, list),
+    ]);
   }
 
   async findResubmission(

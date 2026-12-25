@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d7f9a18a862e602cb2c7f703",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv1500"
+  },
+  "baseCommit": "d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1",
+  "startedAt": "2026-12-24T12:00:30Z",
+  "completedAt": "2026-12-24T12:05:56Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    },
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-8b617e5a-8d15-47ab-a983-d8c44e6b6240",
+    "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+    "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8b617e5a-8d15-47ab-a983-d8c44e6b6240",
+      "inputSha256": "2cdf863b06282f622ebcfc2e903d38a748ea9bcbbb48d127bbedc30ce3e5602e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Article 78 names no duty-bearer: \"Het technisch ontwerp en de werking van het digitale productpaspoort voldoen aan de volgende essentiële vereisten\". \"Construction digital product passport system participants\" is not in points (a) or (b). The text speaks of authorised participants only in point (d), on stored data. The record so places a duty on an undefined group, which can be read as including contractors who only consult a passport.",
+          "proposedCorrection": "State the technical design and operation of the digital product passport as the regulated object. If an actor is needed, say that Article 78 names none; keep the Commission (Article 75(1)) and the manufacturer (Article 22(7)) in their own records.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Points (a) and (b) are two independent essential requirements: interoperability between passports, and easy and free access for a recipient. They have different beneficiaries and can be met, breached or amended separately, but the record joins them in one action.",
+          "proposedCorrection": "Split into one record for Article 78(a) and one for Article 78(b).",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The action drops the limits of both points. Point (a) requires full interoperability with other digital product passports, for the technical, semantic and organisational aspects of end-to-end communication and data transfer. Point (b) concerns access to the passport by a recipient, based on that recipient's rights of access to the construction digital product passport system. \"Ensure interoperability\" without an object can be read as general interoperability with any software.",
+          "proposedCorrection": "Repeat the object and aspects of point (a), and the recipient and access-right limit of point (b), in the respective successor.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The dates the record leaves for later verification are in the archived text. Article 78 is not among the provisions that Article 96 applies from 7 January 2025, so it applies from 8 January 2026. The system itself still depends on a delegated act (Article 75(1)), and the manufacturer's duty to make a passport available starts at the latest 18 months after that act enters into force (Article 22(7)). Article 95(9) concerns Chapters I to III only, so it does not postpone Article 78.",
+          "proposedCorrection": "Record 8 January 2026 as the date of application and link the dependence on Articles 75(1) and 22(7). Leave the operational date UNKNOWN while no delegated act is archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Products exempt under Article 14 are also exempt from having a digital product passport (Article 76(4)). The record does not mention it; lk-33a8d6ac-8a09-4e16-a1fc-89a8deac9d3e covers that rule.",
+          "proposedCorrection": "Refer to the existing record on Article 76(4) as a scope limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e4b2a9fa920e1cc462ede42",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 78, opening words and points (a) to (h); both quotations match."
+        },
+        {
+          "passageId": "p-837bd4e773f8dbb4470ac5e7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 78(i)."
+        },
+        {
+          "passageId": "p-ad1a4287a700fd2664f73198",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 77(3)."
+        },
+        {
+          "passageId": "p-bdda08d5f4ea468f5408a29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 77(1)(d) and (g) refer to Article 78."
+        },
+        {
+          "passageId": "p-ca0b2b5c209728695bbf2364",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 75(1) and (2): system set up by delegated act."
+        },
+        {
+          "passageId": "p-a45c6a694aaa9c18704fec33",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 76(1) and (2), first part."
+        },
+        {
+          "passageId": "p-9f2e520caaf4f4752866a3d3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 76(2), second part, and (3)."
+        },
+        {
+          "passageId": "p-32ffde030c717707203b6f99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 76(4): exemption."
+        },
+        {
+          "passageId": "p-7b6fac3248b1310607b1d59e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 22(7): 18 months after the delegated act."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 95: transition."
+        },
+        {
+          "passageId": "p-d092721a41fab0b38bc03787",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 96: application dates."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Blindness: the body of issue #1500 was read before the bundle. It says, without details, that the three records still have open material findings, that a source missing earlier is now archived, and how each record might matter to a construction company. No earlier review result, finding text or second opinion was opened before this assessment was written, so this review is not attested as fully blind. The earlier results were opened afterwards, only to see whether a source recheck could be linked; no finding, severity or value was changed because of them. No delegated act under Article 75(1) is archived; whether one has been adopted is UNKNOWN. It is not needed to correct the wording of this record, but it is needed to say when a passport is due in practice."
+    },
+    {
+      "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+      "inputSha256": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "\"Submitter\" is a defined term. Until 31 December 2026 it means importers and downstream users who place mixtures on the market (Part A, point 2.1), and it matters only for mixtures for which a UFI is created: hazardous mixtures under point 3.1, outside the exclusions of point 2.2. The record gives neither the definition nor this limit, so the presentation duty can be read as covering every mixture or every company that uses one. For bespoke paint without its own submission, Article 25(8) instead requires the UFIs of certain component mixtures on the label, in accordance with point 5.",
+          "proposedCorrection": "Define the actor as in point 2.1 and add the condition that a UFI has been created under point 5.1. Refer to points 2.2 and 2.2a and to Article 25(8).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 1 of Part A applies the Annex from 1 January 2021 (consumer and professional use) and 1 January 2024 (industrial use and end uses not subject to notification); the transition in point 1.4 ended on 1 January 2025. The record states none of these dates. The archived text it cites is the consolidation of 1 July 2026. From 1 January 2027, Annex IV to Regulation (EU) 2024/2865, as rescheduled by Regulation (EU) 2025/2439, replaces points 1 and 2.1, so that \"submitters\" also includes the distributors meant in Article 45(1c). Eight days after this review the unqualified actor would therefore silently get a wider meaning.",
+          "proposedCorrection": "Record the application dates of points 1.1 to 1.3, and state separately who the submitters are until 31 December 2026 and from 1 January 2027, citing the archived amending regulations. Keep the date in a validity field or separate version, not in a guess.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 5.3 decides where the UFI goes, and the record is silent on it. It may be placed on the inner packaging with the other label elements, or on outer packaging where the inner packaging cannot carry it. For unpackaged mixtures it goes on the safety data sheet or in the copy of the label elements under Article 29(3), and for packaged mixtures supplied for use at an industrial site it may go on the safety data sheet. Without this, \"place\" can be read as requiring the label in every case.",
+          "proposedCorrection": "Say that the location follows Article 25(7) or an alternative allowed by point 5.3, and link lk-b467bd84-58f3-4adf-9a7b-8ed1acac30a3 and lk-c8d19b0f-f8af-4532-b875-948d31bfc008.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Points 2.4(3) to 5.1, third paragraph: submission trigger in 3.1, creation of the UFI and new-UFI rule."
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Points 5.1, fourth paragraph, to B 1.3: presentation in 5.2 and placement alternatives in 5.3."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 1.1 to 2.4(2): application dates, definition of submitter, exclusions and the bespoke paint option."
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 25(7): the UFI goes in the supplemental label information."
+        },
+        {
+          "passageId": "p-5f11788dd8c44567c7244e4c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 25(8): bespoke paint without its own UFI."
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 29(4a): alternative placement of the UFI."
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 45 as consolidated on 1 July 2026."
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2024/2865, Article 1(24): new Article 45(1b) and (1c)."
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2024/2865, Article 2: application dates."
+        },
+        {
+          "passageId": "p-42261f18ca80ae08fca0d007",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2024/2865, Annex IV: start of the amendments to Annex VIII."
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2024/2865, Annex IV: replaced point 2.1."
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2025/2439: Annex IV of Regulation (EU) 2024/2865 applies from 1 January 2027."
+        },
+        {
+          "passageId": "p-67cc19028c4b748098ba99da",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Part B, points 2 to 3: content of the submission."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Blindness: the body of issue #1500 was read before the bundle. It says, without details, that the three records still have open material findings, that a source missing earlier is now archived, and how each record might matter to a construction company. No earlier review result, finding text or second opinion was opened before this assessment was written, so this review is not attested as fully blind. The earlier results were opened afterwards, only to see whether a source recheck could be linked; no finding, severity or value was changed because of them. The quotation matches point 5.2, and the action states its content correctly."
+    },
+    {
+      "propositionId": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+      "inputSha256": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The record has no trigger. A UFI belongs to a submission, and point 3.1 requires a submission before placing on the market for mixtures classified as hazardous because of their health or physical effects. Point 2.2 excludes mixtures for scientific or product and process oriented research, and mixtures classified only as gases under pressure or explosives. Point 2.2a lets submitters of bespoke paint choose not to submit and not to create a UFI, without prejudice to Article 25(8). As written, the duty would cover every mixture.",
+          "proposedCorrection": "Add the condition of point 3.1, the exclusions of point 2.2 and the option of point 2.2a (lk-92dfc715-a2d4-4652-9886-095defa7b448).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "\"Submitter\" is a defined term that the record does not explain. Until 31 December 2026, point 2.1 limits it to importers and downstream users who place mixtures on the market. The limitation that a company using a purchased product is not automatically a submitter does not say who is.",
+          "proposedCorrection": "Write the actor as defined in point 2.1 and cite that point as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Point 1 of Part A applies the Annex from 1 January 2021 (consumer and professional use) and 1 January 2024 (industrial use and end uses not subject to notification); the transition in point 1.4 ended on 1 January 2025. The record states none of these dates. The archived text it cites is the consolidation of 1 July 2026. From 1 January 2027, Annex IV to Regulation (EU) 2024/2865, as rescheduled by Regulation (EU) 2025/2439, replaces points 1 and 2.1, so that \"submitters\" also includes the distributors meant in Article 45(1c). Eight days after this review the unqualified actor would therefore silently get a wider meaning.",
+          "proposedCorrection": "Record the application dates of points 1.1 to 1.3, and state separately who the submitters are until 31 December 2026 and from 1 January 2027, citing the archived amending regulations. Keep the date in a validity field or separate version, not in a guess.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Only the first sentence of point 5.1 is recorded. The second paragraph requires a new UFI after certain changes in composition (Part B, point 4.1), with two derogations: for fragrances in a group submission, and for components in an already notified interchangeable component group. No other active record was found that states this duty; lk-9df3ec91-020e-4b6b-bd55-502862041ba0 covers updating the submission.",
+          "proposedCorrection": "Keep this record to the first UFI, say so in its title, and put the new-UFI duty and its two derogations in successor records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Points 2.4(3) to 5.1, third paragraph: submission trigger in 3.1, creation of the UFI and new-UFI rule."
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Points 5.1, fourth paragraph, to B 1.3: presentation in 5.2 and placement alternatives in 5.3."
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Points 1.1 to 2.4(2): application dates, definition of submitter, exclusions and the bespoke paint option."
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 25(7): the UFI goes in the supplemental label information."
+        },
+        {
+          "passageId": "p-5f11788dd8c44567c7244e4c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 25(8): bespoke paint without its own UFI."
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 29(4a): alternative placement of the UFI."
+        },
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 45 as consolidated on 1 July 2026."
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2024/2865, Article 1(24): new Article 45(1b) and (1c)."
+        },
+        {
+          "passageId": "p-6d52d21cf001bf1fdaa63a06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2024/2865, Article 2: application dates."
+        },
+        {
+          "passageId": "p-42261f18ca80ae08fca0d007",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2024/2865, Annex IV: start of the amendments to Annex VIII."
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2024/2865, Annex IV: replaced point 2.1."
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation (EU) 2025/2439: Annex IV of Regulation (EU) 2024/2865 applies from 1 January 2027."
+        },
+        {
+          "passageId": "p-f62411c3a343332d03ac7104",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Part B, point 4.1: changes that require an updated submission."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Blindness: the body of issue #1500 was read before the bundle. It says, without details, that the three records still have open material findings, that a source missing earlier is now archived, and how each record might matter to a construction company. No earlier review result, finding text or second opinion was opened before this assessment was written, so this review is not attested as fully blind. The earlier results were opened afterwards, only to see whether a source recheck could be linked; no finding, severity or value was changed because of them. The quotation matches point 5.1, first paragraph."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.0,
+      "detail": "run by the remote factory executor at d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.6,
+      "detail": "run by the remote factory executor at d34aa043ed4a9f684d6622ef4f6c2e4f5975e8b1"
+    }
+  ]
+}

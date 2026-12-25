@@ -1,0 +1,335 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6bdd564e86d8a8c9ca052014",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-fr14"
+  },
+  "baseCommit": "0b8db12a844891b0e88dffe35bb0c263818d4ca8",
+  "startedAt": "2026-12-24T00:18:17Z",
+  "completedAt": "2026-12-24T00:22:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1"
+    },
+    {
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71"
+    },
+    {
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "sourceSha256": "dc9e234297d66e1b4ed4968db401b4810c035be92675faeba6c836ef03b39629"
+    },
+    {
+      "sourceId": "flemish-heritage-subsidy-amendment-2026-04-03",
+      "sourceSha256": "610224c21fbb513ebe7662e59455203ff552c0bf469aa441818e845182514e5c"
+    }
+  ],
+  "assigned": [
+    "lk-43ecb145-1b1b-447f-9643-c0bf252631c8",
+    "lk-e6478aad-e570-43d9-933f-c5af3f683152"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-43ecb145-1b1b-447f-9643-c0bf252631c8",
+      "inputSha256": "ab8ad508e6d0ea5121a87590de8b11a0000807292369ce8f3a1f34df44a77be5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 11.2.35 does not say whether the quotations count with or without VAT when the premium is recalculated. The percentages of subsection 5 are stated on the accepted cost estimate excluding VAT (Articles 11.2.9, 11.2.10 and 11.2.12). The record is silent on this open point; it states nothing wrong.",
+          "proposedCorrection": "Add a limitation: the article does not state the VAT basis of the quotations; the percentages of subsection 5 apply to an estimate excluding VAT.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The separate decree of 2 July 2021 on the 2021 recovery calls is not archived. Whether it derogates from Article 11.2.35 for those calls is UNKNOWN.",
+          "proposedCorrection": "Optionally mention this in the limitations.",
+          "resolution": "OPEN",
+          "missingSource": "Flemish Government decree of 2 July 2021 on the 2021 calls for a heritage premium in the framework of the recovery plan"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-897e00855ef8e063928ba92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf9a33f4a7128579a1a079a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0271f1cea554d337fc53ddc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f31a7d404c83790e195858ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ff0c2fda25ee176a8890ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b57fbc51dc9ede74e036a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f194f58342c6316a88d3aed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e05c0338ae36430cca172e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4e0a5aac38050c91ea89027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e6478aad-e570-43d9-933f-c5af3f683152": "cac74d44ee92bff73aade2d3b7a35116bdde7a6ad6f0a98bae0ef12d9fdf67a1"
+      },
+      "unreadSources": [
+        "Flemish Government decree of 2 July 2021 on the 2021 calls for a heritage premium (recovery plan): not archived. Any derogation for the 2021 calls is UNKNOWN.",
+        "Flemish Government decree of 11 December 2020 in the Official Gazette: not archived. The publisher start date 2020-12-15 and transitional rules for earlier calls were not checked there."
+      ],
+      "attestation": {
+        "propositionSha256": "ab8ad508e6d0ea5121a87590de8b11a0000807292369ce8f3a1f34df44a77be5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The archived Codex consolidation shows Article 11.2.35, version 1413747, from 15 December 2020 without an end date, in the subsection on the grant of the heritage premium via call; it applies in the Flemish Region to works awarded after such a grant. The Official Gazette text was not compared.",
+        "blind": false
+      },
+      "notes": "Not blind: the Factory lists this record under knownReviewExposure and its own limitations mention an earlier review and the correction made after it. No review, second opinion, result file, pull request or history was opened. The law was checked independently. The dependency lk-e6478aad was read at the stated digest; its open finding concerns the percentage a call may set, not the recalculation rule of Article 11.2.35."
+    },
+    {
+      "propositionId": "lk-e6478aad-e570-43d9-933f-c5af3f683152",
+      "inputSha256": "cac74d44ee92bff73aade2d3b7a35116bdde7a6ad6f0a98bae0ef12d9fdf67a1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record says without any limit that the call can set premium percentages that differ from subsection 5. The Immovable Heritage Decree of 12 July 2013, the higher instrument under which this government decree is made, sets a floor in Article 10.2.2, first paragraph (flemish-heritage-decree-2013, p-c5908b76ff9c36840f2f3371, version 1349506, publisher start 2019-01-01, no end date): \"De premies van het Vlaamse Gewest bedragen minstens 40% van de kostprijs van de voor financiële ondersteuning in aanmerking komende beheersmaatregelen, werkzaamheden of diensten aan of in beschermde goederen en erfgoedlandschappen.\" Its second paragraph lets the Flemish Government fix detailed rules and the cases of an increased percentage or an additional premium, not a lower one. Article 10.2.2 makes no exception for a premium via call. The floor is archived but is neither cited nor named as a limitation, so a reader would take a call percentage below 40% as unproblematic. It bears directly on the amount of the premium.",
+          "proposedCorrection": "Cite Article 10.2.2 of the Decree as evidence and add to the exception: the call can set percentages that differ from subsection 5, but the Decree requires premiums of the Flemish Region of at least 40% of the cost of the eligible measures, works or services. Add as limitations: Article 11.2.27/2 does not mention that floor; the Decree speaks of the cost (\"kostprijs\"), not of the accepted cost estimate excluding VAT, and the text does not settle how the two relate, nor how the floor applies to the bases of Article 11.2.8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title places the calculation rule in the third paragraph of Article 11.2.27. The amending decree of 2 September 2022, Article 71 (p-f194f58342c6316a88d3aed0), calls the next paragraph, the derogation on works imposed by other rules, the third paragraph (\"artikel 11.2.27, derde lid\"). In the count of the legislator the calculation rule therefore stands before the third paragraph. The number in the title follows line breaks in the Codex text, which separates the sentence starting \"Enkel onroerend erfgoed\" by a single line break only.",
+          "proposedCorrection": "Write \"Article 11.2.27 (calculation rule)\" without a paragraph number, or state that the number follows the line breaks of the Codex and that Article 71 of the decree of 2 September 2022 counts differently. The same count is used in the titles of lk-a00997ff-28e0-4cff-b644-b4ecff1ecf10 and lk-32c18857-231a-4149-8575-134ddd38cf55.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Three provisions that can change the amount are not named. Article 11.2.28, second paragraph, 5° (p-0ac0c9d5859e2ebfe4c8210b) lets the cost estimate in any call dossier refer to the ministerial list of flat-rate works, and Article 2, 10° says such works qualify on a flat-rate basis under that list; the list therefore also matters outside Article 11.2.8. Article 11.2.15 (p-3666e905fdaa5f47c6426334) forbids a higher percentage after a change of beneficiary and lowers an increased premium if the new beneficiary does not qualify. Article 11.1.2 (p-467b84663d4bffd011691638) reduces the premium when all public contributions together exceed 100% of the demonstrated cost.",
+          "proposedCorrection": "Add one limitation that names these three provisions, with a reference to lk-fe8546b7-f787-439d-8ec8-772d3e421692 for Article 11.1.2.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Article 11.4.7 (p-8b57fbc51dc9ede74e036a45) applies the calculation rules of the premium via call to multi-year premium agreements, where the agreement can set a maximum calculation base for a yearly phase. For the 2021 recovery calls a separate decree of 2 July 2021 exists; it is known here only through Article 84 of the decree of 2 September 2022 and is not archived, so whether it changed the calculation is UNKNOWN.",
+          "proposedCorrection": "Optionally mention both in the limitations.",
+          "resolution": "OPEN",
+          "missingSource": "Flemish Government decree of 2 July 2021 on the 2021 calls for a heritage premium in the framework of the recovery plan"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-529aad8212086a9a778037f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3641d4eee29f1692eb6fa4f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a8fd9f820797d657e666aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32fd83054b57e561b74ae892",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff0c2fda25ee176a8890ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d77919e2dd92b0c4e63bd22f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7325e8e5d016e5634481ffb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01d03c028596980b0e05e7b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24554707c56825446098b599",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-642c44062755c9113d630f8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5908b76ff9c36840f2f3371",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80513826d57eb928397caffd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac0c9d5859e2ebfe4c8210b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3666e905fdaa5f47c6426334",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-467b84663d4bffd011691638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b57fbc51dc9ede74e036a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ead9b535dee7b476e253736",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a1f0bd522afebc50b1dc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13178f1dc933d56b5c16d326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1215e3a1308454601fa32964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88dd710a28962393d0a5e720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bdf9a33f4a7128579a1a079a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c8418d57d659b261990bdb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86a085268bce9be2faa47954",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dd6385670316275e32659bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f194f58342c6316a88d3aed0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e05c0338ae36430cca172e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4e0a5aac38050c91ea89027",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 2 July 2021 on the 2021 calls for a heritage premium (recovery plan): not archived. Any derogation for the 2021 calls is UNKNOWN.",
+        "Flemish Government decree of 11 December 2020 in the Official Gazette: not archived. The publisher start date 2020-12-15 and transitional rules for earlier calls were not checked there.",
+        "The Flemish Government decree behind the version of Article 11.2.27/2 with publisher start 2026-12-03: not archived. Transitional rules for calls launched earlier are UNKNOWN; the record says so.",
+        "The ministerial list of flat-rate works: not archived. Its amounts are UNKNOWN; the record says so."
+      ],
+      "notes": "Not blind: the Factory lists this record under knownReviewExposure and its own limitations mention an earlier review and the correction made after it. No review, second opinion, result file, pull request or history was opened. The law was checked independently. Blindness: false. The cited quotations, percentages (40, 60, 10, 10 and 20%), VAT basis, versions and the exception of Article 11.2.8 agree with the archived text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0b8db12a844891b0e88dffe35bb0c263818d4ca8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0b8db12a844891b0e88dffe35bb0c263818d4ca8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 4.4
+    }
+  ]
+}

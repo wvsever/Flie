@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-2f38ff0a-fb8d-4f07-8e0a-0996a588c9b1",
   "kind": "obligation",
   "title": "Royal decree no. 1 on VAT art. 1: a taxable person must issue an invoice to a private individual for, among others, works in immovable property of art. 20, § 2 and supplies and services for erecting a building of VAT Code art. 64, § 4, when they take place in Belgium or VAT becomes chargeable on an advance payment; the taxable person of VAT Code art. 50, § 4 need not invoice its services",
@@ -85,6 +85,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "van het Wetboek ervan ontheven een factuur uit te reiken voor de diensten die hij verricht."
+    },
+    {
+      "id": "e9",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-abdad900221c584351f5d345",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2025-07-08/02, art. 2, 054; Inwerkingtreding : 01-01-2026>"
     }
   ],
   "actor": {
@@ -125,14 +135,18 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "93b1b9240da73d3e6d0f93c50ec434b90d83af4cd6adf0393da13b512d21b96f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: royal decree no. 1 art. 1 read in full; the invoice duty towards private persons for art. 20, § 2 works and building supplies, the place and advance-payment conditions and the art. 50, § 4 exemption match. It applies to a construction company working for private clients."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e9"],
+      "note": "Start of the wording quoted in this record: the latest start date that the cited texts show for the quoted parts of Art. 1. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

@@ -23,6 +23,13 @@
  * works, in the same scope, with their site's region and whether a plans-received day is
  * recorded; never the day, the KLIP reference or a finding. Of the orders near a transport
  * pipeline planned in the two weeks from that day (ADR 0090), which steps have a day recorded.
+ * An administrator also gets the sites whose first planned day is still ahead, with their permits,
+ * for the countdown of notices before a start (amendment of 24 December 2026).
+ * Of the hazardous products recorded for the planned sites (BC49, ADR 0114) only the name and whether
+ * they contain diisocyanates, where the answer is yes or unknown.
+ * Of the facilities card (BC80, ADR 0149) only who gives first aid and from which day.
+ * Of the installed equipment (BC56, ADR 0122) an administrator gets the orders in Brussels, or on a
+ * site without a region, whose equipment has no day the network operator was told.
  * Workers are refused. Only today and tomorrow, in the company's time zone, can be read.
  */
 import {
@@ -38,11 +45,17 @@ import type { SitePermit } from '../domain/site-permits';
 import { HOME_COUNTRY, type SiteRegion, type Worksite } from '../domain/sites';
 import { effectiveEvents } from '../domain/time';
 import { addDays, weekStart } from '../domain/timesheets';
+import { removalChosen } from './asbestos-check';
+import type { AsbestosCheckStore, PlannedRemoval } from './asbestos-check-ports';
 import type { ChainStore } from './chain';
+import { openWithdrawals, type ContractCheckStore, type OpenWithdrawal } from './contract-checks';
 import { currentChoices, type CompanyChoicesStore } from './company-choices';
 import { limosaSeenDays, type DossierStore } from './dossier';
+import type { FirePermissionStore, PlannedFireWork } from './fire-permissions';
 import type { GroundWorksStore, PipelineWorks } from './ground-works-ports';
+import { readyProducts, type HazardousProductStore, type ReadyProduct } from './hazardous-products';
 import type { Actor } from './identity-ports';
+import type { InstalledDeviceStore, UntoldDevices } from './installed-devices';
 import type { PlanningStore } from './planning-ports';
 import {
   firstDayPerWorker,
@@ -53,6 +66,8 @@ import {
 } from './safety';
 import { fail, ok, type Result } from './result';
 import type { SiteCoordinationStore } from './site-coordination';
+import type { ConditionStart, SiteConditionStore } from './site-condition';
+import type { SiteFacilitiesStore, SiteFirstAid } from './site-facilities';
 import type { SitePermitStore } from './site-permits';
 import { today } from './sites';
 import type { TimesheetDeps } from './timesheets';
@@ -67,9 +82,16 @@ export interface ReadyCheckDeps extends TimesheetDeps {
   readonly welcome: WelcomeStore;
   readonly workOrders: WorkOrderStore;
   readonly groundWorks: GroundWorksStore;
+  readonly firePermissions: FirePermissionStore;
   readonly choices: CompanyChoicesStore;
   readonly coordination: SiteCoordinationStore;
   readonly chain: ChainStore;
+  readonly products: HazardousProductStore;
+  readonly condition: Pick<SiteConditionStore, 'startFacts'>;
+  readonly contractChecks: Pick<ContractCheckStore, 'openWithdrawals'>;
+  readonly facilities: Pick<SiteFacilitiesStore, 'firstAid'>;
+  readonly devices: Pick<InstalledDeviceStore, 'untoldOn'>;
+  readonly asbestos: Pick<AsbestosCheckStore, 'removalsOn'>;
 }
 
 /**
@@ -158,8 +180,35 @@ export interface ReadyGroundWorks {
   readonly plansReceived: boolean;
 }
 
+/** A work order planned that day with no settled answer on asbestos (BC48, ADR 0096). */
+export interface ReadyAsbestos {
+  readonly workOrderId: string;
+  readonly title: string;
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly doubt: boolean;
+}
+
 /** Three working days, whatever weekends and public holidays fall between them (ADR 0090). */
 export const PIPELINE_LOOKAHEAD_DAYS = 14;
+
+/** The longest term read is four weeks; a month more, so a line shows before it is due. */
+export const START_LOOKAHEAD_DAYS = 60;
+
+/**
+ * An open site in Belgium with a recorded region, first planned after today, with the permits
+ * recorded for it. The browser works out which notice is due by when, as advice.
+ */
+export interface ComingStart {
+  readonly worksiteId: string;
+  readonly worksiteLabel: string;
+  readonly region: SiteRegion;
+  /** The first day anyone is planned there in the draft; nobody was planned before it. */
+  readonly firstOn: string;
+  readonly permits: readonly SitePermit[];
+  /** Only while the company records the state of the street and neighbours (BC54, ADR 0127). */
+  readonly condition?: ConditionStart;
+}
 
 /** A planned site's coordination facts as the check reads them (BC23, ADR 0046 amendment). */
 export interface ReadyCoordination {
@@ -212,17 +261,40 @@ export interface ReadyCheckAnswer {
   readonly welcome: readonly EngagementWelcome[];
   /** The day's work orders marked as mechanical ground works (BC27, ADR 0069). */
   readonly groundWorks: readonly ReadyGroundWorks[];
+  /** Products in use at the planned sites that contain diisocyanates, or may (BC49, ADR 0114). */
+  readonly products: readonly ReadyProduct[];
+  /** Who gives first aid at the planned sites, where the office recorded it (BC80, ADR 0149). */
+  readonly firstAid: readonly SiteFirstAid[];
   /** Whether the company wants the note on plans not recorded as received (ADR 0069). */
   readonly groundPlansNote: boolean;
+  /** Orders on Belgian sites to ask about, only while the choice asbestosCheck is on. */
+  readonly asbestos?: readonly ReadyAsbestos[];
+  /** The day's own removal work, while the company records it (ADR 0198). */
+  readonly removals?: readonly PlannedRemoval[];
   /** Administrators only, and only while the company switched the check on (ADR 0045). */
   readonly chainChecks?: readonly ReadyChainCheck[];
+  /** Administrators only, while the company keeps its installer's notices (BC56, ADR 0122). */
+  readonly untoldDevices?: readonly UntoldDevices[];
+  /** Administrators only, while the company keeps flexi-jobs: read `/flexi-jobs/day` too (BC89). */
+  readonly flexiJobs?: true;
+  /** Administrators only, while the company keeps apprentices: read `/apprentices` too (BC75). */
+  readonly apprentices?: true;
   /**
    * Marked orders near a transport pipeline from that day on, up to PIPELINE_LOOKAHEAD_DAYS ahead
    * (BC27, ADR 0090): the phone confirmation is due before the day the works start.
    */
   readonly pipelineWorks: readonly PipelineWorks[];
+  /**
+   * The day's orders in a customer's business with work that can cause fire (BC61, ADR 0121):
+   * whether a signed copy is recorded and the days written on it. The browser asks; it never holds.
+   */
+  readonly fireWorks: readonly PlannedFireWork[];
   /** The planned sites' prior notice and coordination facts, where any were saved (BC23). */
   readonly coordination: readonly ReadyCoordination[];
+  /** Administrators only: contracts the customer may still withdraw from (BC79, ADR 0145). */
+  readonly withdrawals?: readonly OpenWithdrawal[];
+  /** Administrators only: the coming starts with a permit recorded, soonest first. */
+  readonly starts?: readonly ComingStart[];
   /** Administrators only: the abroad days and stays, from `from` on (ADR 0048 amendments). */
   readonly abroad?: AbroadAnswer;
 }
@@ -369,6 +441,7 @@ export async function readyCheckInputs(
   let unpublished = false;
   /** A supervisor's own sites that day; null for an administrator, who sees every site. */
   let scope: ReadonlySet<string> | null = null;
+  let starts: readonly ComingStart[] | null = null;
   if (admin) {
     const [draft, [latest], upcoming] = await Promise.all([
       deps.planning.shiftsBetween(date, date),
@@ -378,6 +451,7 @@ export async function readyCheckInputs(
     shifts = draft;
     const published = latest?.shifts.filter((shift) => shift.date >= first) ?? [];
     unpublished = diffShifts(published, upcoming).length > 0;
+    starts = await comingStarts(deps, upcoming, first);
   } else {
     const [[latest], supervised] = await Promise.all([
       deps.planning.latestRevisions(1),
@@ -404,6 +478,8 @@ export async function readyCheckInputs(
     answers,
     firstSiteDays,
     coordination,
+    products,
+    firstAid,
   ] = await Promise.all([
     deps.store.listWorkers(),
     deps.store.listEngagements(),
@@ -416,6 +492,8 @@ export async function readyCheckInputs(
     siteIds.length === 0 ? Promise.resolve([]) : deps.safety.listTemporaryMobile(),
     workerIds.size === 0 ? Promise.resolve([]) : deps.safety.firstSiteDays([...workerIds]),
     deps.coordination.listForSites(siteIds),
+    readyProducts(deps.products, siteIds),
+    siteIds.length === 0 ? Promise.resolve([]) : deps.facilities.firstAid(siteIds),
   ]);
   const workerName = new Map(workers.map((worker) => [worker.id, worker.displayName]));
   const siteLabel = new Map(worksites.map((site) => [site.id, site.label]));
@@ -431,14 +509,17 @@ export async function readyCheckInputs(
   const agencyIds = covering
     .filter((engagement) => agencies.has(engagement.employerId))
     .map((engagement) => engagement.id);
-  const [welcomes, sheets, orders, pipelines, choices, seen] = await Promise.all([
-    deps.welcome.forEngagements(coveringIds),
-    admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
-    deps.workOrders.listPlannedOn(date),
-    deps.groundWorks.pipelineWorks(date, addDays(date, PIPELINE_LOOKAHEAD_DAYS)),
-    currentChoices(deps.choices),
-    limosaSeenDays(deps),
-  ]);
+  const [welcomes, sheets, orders, pipelines, choices, seen, fireWorks, withdrawals] =
+    await Promise.all([
+      deps.welcome.forEngagements(coveringIds),
+      admin ? deps.welcome.sheets(agencyIds) : Promise.resolve([]),
+      deps.workOrders.listPlannedOn(date),
+      deps.groundWorks.pipelineWorks(date, addDays(date, PIPELINE_LOOKAHEAD_DAYS)),
+      currentChoices(deps.choices),
+      limosaSeenDays(deps),
+      deps.firePermissions.plannedOn(date),
+      admin ? openWithdrawals(deps.contractChecks, date) : Promise.resolve(null),
+    ]);
 
   // BC27, ADR 0069: the day's marked orders in the caller's scope, with their site's region.
   const marked = orders.filter(
@@ -447,8 +528,16 @@ export async function readyCheckInputs(
       order.state !== 'accepted' &&
       (scope === null || scope.has(order.worksiteId)),
   );
+  // BC48, ADR 0096: the day's orders nobody answered the asbestos question for, or in doubt.
+  const unasked = orders.filter(
+    (order) =>
+      order.asbestos !== undefined &&
+      (order.asbestos.answer === null || order.asbestos.answer === 'doubt') &&
+      order.state !== 'accepted' &&
+      (scope === null || scope.has(order.worksiteId)),
+  );
   const siteOf = new Map(worksites.map((site) => [site.id, site]));
-  const unread = [...new Set(marked.map((order) => order.worksiteId))].filter(
+  const unread = [...new Set([...marked, ...unasked].map((order) => order.worksiteId))].filter(
     (id) => !siteOf.has(id),
   );
   if (unread.length > 0)
@@ -564,9 +653,39 @@ export async function readyCheckInputs(
       country: siteOf.get(order.worksiteId)?.country ?? HOME_COUNTRY,
       plansReceived: order.groundPlansReceived,
     })),
+    products,
+    firstAid,
     groundPlansNote: choices.groundPlansNote,
+    ...(choices.asbestosCheck
+      ? {
+          asbestos: unasked
+            .filter(
+              (order) => (siteOf.get(order.worksiteId)?.country ?? HOME_COUNTRY) === HOME_COUNTRY,
+            )
+            .map((order) => ({
+              workOrderId: order.id,
+              title: order.title,
+              worksiteId: order.worksiteId,
+              worksiteLabel: order.worksiteLabel,
+              doubt: order.asbestos?.answer === 'doubt',
+            })),
+        }
+      : {}),
+    ...(removalChosen(choices)
+      ? {
+          removals: (await deps.asbestos.removalsOn(date)).filter(
+            (order) => scope === null || scope.has(order.worksiteId),
+          ),
+        }
+      : {}),
     ...(chainChecks === null ? {} : { chainChecks }),
+    ...(admin && choices.installerNotices
+      ? { untoldDevices: await deps.devices.untoldOn(date) }
+      : {}),
+    ...(admin && choices.flexiJobs ? { flexiJobs: true as const } : {}),
+    ...(admin && choices.apprentices ? { apprentices: true as const } : {}),
     pipelineWorks: pipelines.filter((order) => scope === null || scope.has(order.worksiteId)),
+    fireWorks: fireWorks.filter((order) => scope === null || scope.has(order.worksiteId)),
     coordination: coordination.map((facts) => ({
       worksiteId: facts.worksiteId,
       startsOn: facts.startsOn,
@@ -581,8 +700,53 @@ export async function readyCheckInputs(
       noticeSentOn: facts.noticeSentOn,
       coordinatorAppointedOn: facts.coordinatorAppointedOn,
     })),
+    ...(withdrawals === null ? {} : { withdrawals }),
+    ...(starts === null ? {} : { starts }),
     ...(abroad === null ? {} : { abroad }),
   });
+}
+
+/** The sites that start within START_LOOKAHEAD_DAYS and have a permit recorded. */
+async function comingStarts(
+  deps: ReadyCheckDeps,
+  upcoming: readonly PlannedShift[],
+  first: LocalDate,
+): Promise<ComingStart[]> {
+  const until = addDays(first, START_LOOKAHEAD_DAYS);
+  const firstOn = new Map<string, string>();
+  for (const shift of upcoming) {
+    const known = firstOn.get(shift.worksiteId);
+    if (known === undefined || shift.date < known) firstOn.set(shift.worksiteId, shift.date);
+  }
+  const ahead = [...firstOn].filter(([, day]) => day > first && day <= until).map(([id]) => id);
+  if (ahead.length === 0) return [];
+  const started = new Set(await deps.planning.sitesPlannedBefore(ahead, first));
+  const fresh = ahead.filter((id) => !started.has(id));
+  if (fresh.length === 0) return [];
+  const { neighbourPhotos } = await currentChoices(deps.choices);
+  const [sites, permits, conditions] = await Promise.all([
+    deps.store.listWorksites(fresh),
+    deps.permits.list(fresh),
+    neighbourPhotos ? deps.condition.startFacts(fresh) : null,
+  ]);
+  return sites
+    .flatMap((site): ComingStart[] => {
+      const own = permits.filter((permit) => permit.worksiteId === site.id);
+      if (site.state !== 'active' || site.country !== HOME_COUNTRY) return [];
+      if (site.region === null || own.length === 0) return [];
+      const condition = conditions?.get(site.id);
+      return [
+        {
+          worksiteId: site.id,
+          worksiteLabel: site.label,
+          region: site.region,
+          firstOn: firstOn.get(site.id) ?? first,
+          permits: own,
+          ...(condition === undefined ? {} : { condition }),
+        },
+      ];
+    })
+    .sort((a, b) => a.firstOn.localeCompare(b.firstOn) || a.worksiteId.localeCompare(b.worksiteId));
 }
 
 async function openChainChecks(

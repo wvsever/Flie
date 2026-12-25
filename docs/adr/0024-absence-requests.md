@@ -2,6 +2,8 @@
 
 Status: accepted by the project owner on 30 November 2026, implemented locally for the first slice of ticket E2. Sickness stays outside the request flow, as decided below. Register entry: [D-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9](../decisions-details.md#d-0e315a4b-e83a-4397-9708-fdfe7b7f8ba9).
 
+Exception of 24 December 2026: the project owner allows a list per worker of sick-pay certificates and refunds as a company setting, off by default ([D-e60bf3b6-1b4f-4ec1-a17a-555138526fc5](../decisions-details.md#d-e60bf3b6-1b4f-4ec1-a17a-555138526fc5)). The request flow below does not change.
+
 ## Context
 
 Workers ask their administrator for holiday and other leave, often by phone or a message that gets lost. F1 planning already lets an administrator enter a partial-day absence with free text, and refuses a shift over it ([ADR 0011](0011-shift-planning.md)). A request needs to be asked for by the worker, answered once, possibly withdrawn, and checked against the plan, without collecting more about the person than the decision needs. Payroll mappings and the reconciliation of exported totals, the rest of E2, are a later slice.

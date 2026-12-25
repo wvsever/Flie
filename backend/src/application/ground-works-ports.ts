@@ -40,11 +40,15 @@ export interface FindingPhotoRef {
   readonly createdAt: string;
 }
 
+/** What a finding is about: a cable or pipe, or material that may hold asbestos (ADR 0096). */
+export type FindingSubject = 'ground' | 'asbestos';
+
 /** A cable or pipe found on site, with the names it shows filled in on read. */
 export interface GroundFinding {
   readonly id: string;
   readonly workOrderId: string;
   readonly worksiteId: string;
+  readonly subject: FindingSubject;
   readonly installation: Installation;
   readonly situation: Situation;
   readonly offsetCm: number | null;
@@ -64,6 +68,7 @@ export interface NewGroundFinding {
   readonly id: string;
   readonly workOrderId: string;
   readonly worksiteId: string;
+  readonly subject: FindingSubject;
   readonly installation: Installation;
   readonly situation: Situation;
   readonly offsetCm: number | null;
@@ -109,8 +114,8 @@ export interface GroundWorksStore {
   pipelineWorks(from: LocalDate, to: LocalDate): Promise<PipelineWorks[]>;
 
   getFinding(id: string): Promise<GroundFinding | null>;
-  /** A work order's findings, oldest first, at most 50. */
-  listFindings(workOrderId: string): Promise<GroundFinding[]>;
+  /** A work order's findings on one subject, oldest first, at most 50. */
+  listFindings(workOrderId: string, subject: FindingSubject): Promise<GroundFinding[]>;
   countFindings(workOrderId: string): Promise<number>;
   getChange(id: string): Promise<GroundFindingChange | null>;
   /** Inserts the finding with its first change; 'duplicate-id' when the id exists. */

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e24d6632-194c-424b-be32-4824ecd43e66",
   "kind": "obligation",
   "title": "Unemployment royal decree art. 137 § 6: the employer electronically reports temporary unemployment caused by a strike or lock-out, including the address where the worker would have worked",
@@ -215,6 +215,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "in voorkomend geval, de omstandigheden waardoor het voor de werknemer onmogelijk is om de arbeidsovereenkomst uit te voeren."
+    },
+    {
+      "id": "e22",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-57d9ed6000c604059b6d5265",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2017-06-14/11, art. 3, 263; Inwerkingtreding : 01-01-2018>"
+    },
+    {
+      "id": "e23",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<MB 2017-06-14/12, art. 2, 117; Inwerkingtreding : 01-01-2018>"
     }
   ],
   "actor": {
@@ -288,14 +308,18 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "aac9f1b65e53524203d20b63d774f580e367d34858bc0dcffe6a403315633470",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 137, § 6 of the royal decree of 25 November 1991 on strike and lock-out certificates; quotes for the listed items were added."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2018-01-01",
+      "evidenceIds": ["e22", "e23"],
+      "note": "Start of the wording quoted in this record: the latest start date that the cited texts show for the quoted parts of Art. 137, Art. 92. An earlier wording may have applied before this date."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }

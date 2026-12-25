@@ -1,0 +1,336 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8cba382411c8ada8edbb0484",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "6bfa035cf070e822027c5e97fc2ff94e6ff63cf6",
+  "startedAt": "2026-12-24T01:25:10Z",
+  "completedAt": "2026-12-24T01:35:59Z",
+  "assigned": [
+    "lk-05958d50-a124-4502-a274-812a6716cd4c",
+    "lk-1f1e515b-dc76-407a-9758-62b3e375cf47",
+    "lk-21e600f4-8555-4b25-b593-7dc30712ca3a",
+    "lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b",
+    "lk-52495d4d-b9db-4f9c-bd54-aa40debd297c",
+    "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 9147 propositions (worktree at main 6bfa035cf070 with the corrections); no warning names a changed or new record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "9147 records, 3187 edges, 0 errors, 0 dependency cycles, 31 warnings (unresolved references elsewhere)"
+    },
+    {
+      "command": "validate.proposition fr-3c2670a3-109f-4001-8f6b-7b25377b39b9 and validate.history fr-25bcac42-990b-4d32-bd45-2c19b0bb32e6",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true for all 13 records at main 7eb661a36e0b (expectedDigests matched, 0 errors); history requires an IMPROVEMENT chain for the 6 starting digests; 7 new successor records"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05958d50-a124-4502-a274-812a6716cd4c",
+      "inputSha256": "d2d585224b8f471993ad422a13eee80f9df4b820ee94f6334b1ea6d172640a8c",
+      "outputSha256": "643d4d63fb1f9f9e114348e4b8a6769f798eb7e53082b51d500b931ca261abd6",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2"],
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] 'met inbegrip van de vervanging ervan' follows 'bestaande verlichtingspalen' and is most naturally read as replacing the poles, but 'ervan' could also refer to the installations. The record states the pole reading as the text.",
+          "proposedCorrection": "Keep the pole reading but add a limitation that it is a reading of 'ervan' and that the text could also refer to replacing the installations.",
+          "resolutionNote": "Added a dated limitation: 'met inbegrip van de vervanging ervan' follows 'bestaande verlichtingspalen' and is read as the replacement of the poles; 'ervan' could grammatically also refer to the installations and the text of art. 12.1, 6° does not settle which. The legal statement is unchanged.",
+          "resolutionEvidence": ["e2", "p-605c949c5f9e5c928b77d09d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Interpretation limitation only; the record's statement is unchanged."
+    },
+    {
+      "propositionId": "lk-1f1e515b-dc76-407a-9758-62b3e375cf47",
+      "inputSha256": "542e7f59555b11d174953dc1851e0175d69d941b9ea0c3e254ac6e03d3fea7b7",
+      "outputSha256": "7e21750ddfe03a8362b5913afb75f1ce1aaa2f5c6f332a62c24c4f70b3da851b",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two exemptions of art. 12.1 with distinct triggers and conditions: item 4° (placement on a permitted pylon or mast, height not increasing) and item 5° (placement on an existing permitted high-voltage pylon, height increase up to 5 m, technical installation underground or adjoining, 30 m3 per operator added by the 2018 amendment). They are separately listed and separately amendable, and the record gives no reason for not splitting them, contrary to the ATOMICITY probe its own split note invokes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split into one record for art. 12.1, 4° and one for art. 12.1, 5°, keeping this record as SPLIT with successor edges; content of each item is otherwise accurate.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-4cfef01b (art. 12.1, 4°: permitted pylon or mast, no height increase, with Justel footnote (3) on the words deleted by BVR 28 September 2018, art. 24, in force 22 November 2018) and lk-946a5a68 (art. 12.1, 5°: existing permitted high-voltage pylon, at most 5 m height increase, technical installation underground or adjoining, at most 30 m³ per public telecommunication operator, the volume words dating from the amendment marked (3)). Both reviewers agree and art. 12.1 lists the items separately with different supports and limits. This record is kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["e2", "e3", "p-605c949c5f9e5c928b77d09d"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two distinct exemptions of art. 12.1: item 4° (installation on a permitted pylon or mast, no height increase) and item 5° (installation on an existing permitted high-voltage pylon, height increase of at most 5 m, technical installation underground or adjoining, at most 30 m³ per operator). They concern different supports with different conditions and limits, and each item was amended separately by BVR 28 September 2018 (footnote [3]: words deleted in 4°, volume limit added in 5°); the record gives no reason for not splitting.",
+          "proposedCorrection": "Split into one record for art. 12.1, 4° and one for art. 12.1, 5°, each with its own quantities and the 2018 amendment footnote; keep this record as SPLIT.",
+          "resolutionNote": "Split into lk-4cfef01b (art. 12.1, 4°: permitted pylon or mast, no height increase, with Justel footnote (3) on the words deleted by BVR 28 September 2018, art. 24, in force 22 November 2018) and lk-946a5a68 (art. 12.1, 5°: existing permitted high-voltage pylon, at most 5 m height increase, technical installation underground or adjoining, at most 30 m³ per public telecommunication operator, the volume words dating from the amendment marked (3)). Both reviewers agree and art. 12.1 lists the items separately with different supports and limits. This record is kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["e2", "e3", "p-605c949c5f9e5c928b77d09d"]
+        }
+      ],
+      "successorIds": [
+        "lk-4cfef01b-a725-4702-989e-d7b4a707fdd1",
+        "lk-946a5a68-7a5b-4ea7-8918-79d4c2e9c33e"
+      ],
+      "passages": [
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into two single-item successors; the original keeps its text and history."
+    },
+    {
+      "propositionId": "lk-21e600f4-8555-4b25-b593-7dc30712ca3a",
+      "inputSha256": "926687a0c9f7ad61518d5041bc510e7d480c6fe38b1523079770309221c28409",
+      "outputSha256": "6c7c27f577e418341147bf6207fa8499734674e0999d77caf4377ce5647a4ed3",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins three exemptions of art. 2.1 with distinct triggers: item 5° (any fence up to 2 m in side and rear garden, subject to the 30 m radius), item 6° (gates and open wire fences up to 2 m anywhere, wording replaced in 2016, no radius) and item 7° (closed fences up to 1 m in the front garden, no radius). Different locations, heights, art. 2.2, 1° applicability and amendment history make them independently amendable; no justification of the non-split is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e6"],
+          "proposedCorrection": "Split into separate records for art. 2.1, 5°, 6° and 7° (each with the applicable art. 2.2 conditions), keeping this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-ae22ffc8 (art. 2.1, 5°: fences up to 2 m in side and rear garden, with the art. 2.2, 1° 30 m radius and art. 2.2, 2° and 3°), lk-23bf2424 (art. 2.1, 6°: gates and open fences up to 2 m, the art. 1.1, 8° open-fence definition, the 2016 footnote (2), art. 2.2, 1° not naming item 6°, art. 2.2, 2° and 3°) and lk-3b7c1a2b (art. 2.1, 7°: closed fences up to 1 m in the front garden, art. 2.2, 1° not naming item 7°, art. 2.2, 2° and 3°). Art. 2.2, 5° and 6° name none of these items. Both reviewers agree. This record is kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "p-db62df27f549c3d1595f9a97",
+            "p-2c42d51a7592efffe0efb834",
+            "p-cc97b77cfc8a04a3df02d513"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3", "e5", "e6"],
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins three distinct exemptions of art. 2.1: item 5° (fences up to 2 m in side and rear garden), item 6° (gates and open fences up to 2 m, anywhere; wording replaced in 2016, footnote [2]) and item 7° (closed fences up to 1 m in the front garden). They have different locations, heights and object definitions, item 6° was amended separately, and art. 2.2, 1° (30 m radius) applies to item 5° only, so the conditions already differ by item. The record gives no reason for not splitting and calls itself an atomic successor.",
+          "proposedCorrection": "Split into three records (art. 2.1, 5°; 6° with the art. 1.1, 8° definition of open fence; 7°), each with the art. 2.2 conditions that actually apply to it; keep this record as SPLIT.",
+          "resolutionNote": "Split into lk-ae22ffc8 (art. 2.1, 5°: fences up to 2 m in side and rear garden, with the art. 2.2, 1° 30 m radius and art. 2.2, 2° and 3°), lk-23bf2424 (art. 2.1, 6°: gates and open fences up to 2 m, the art. 1.1, 8° open-fence definition, the 2016 footnote (2), art. 2.2, 1° not naming item 6°, art. 2.2, 2° and 3°) and lk-3b7c1a2b (art. 2.1, 7°: closed fences up to 1 m in the front garden, art. 2.2, 1° not naming item 7°, art. 2.2, 2° and 3°). Art. 2.2, 5° and 6° name none of these items. Both reviewers agree. This record is kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "p-db62df27f549c3d1595f9a97",
+            "p-2c42d51a7592efffe0efb834",
+            "p-cc97b77cfc8a04a3df02d513"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "evidenceIds": ["e3"],
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f2] Art. 2.2, 1° read 'artikel 2.1, 1° tot 5°' until the decree of 6 February 2026 (art. 3, 1°) changed it to '1° tot en met 5°' from 1 March 2026 (footnote [5] in the quoted text). The explicit inclusion of item 5° in the 30 m radius therefore dates from 1 March 2026; the record states it without that date.",
+          "proposedCorrection": "In the successor for item 5°, note that the wording 'tot en met 5°' applies from 1 March 2026 (art. 3, 1°, BVR 6 February 2026) and do not state the earlier position as settled.",
+          "resolutionNote": "Verified: art. 3, 1°, of the decree of 6 February 2026 (archived Codex, p-c31a0b43a5a54e9b870430c0) replaced 'artikel 2.1, 1° tot 5°' with 'artikel 2.1, 1° tot en met 5°'; Justel footnote (5) of art. 2.2 gives entry into force on 1 March 2026. The item 5° successor lk-ae22ffc8 now states this in its timing and leaves open whether the earlier wording 'tot 5°' covered item 5°.",
+          "resolutionEvidence": ["e3", "p-c31a0b43a5a54e9b870430c0", "p-2c42d51a7592efffe0efb834"]
+        }
+      ],
+      "successorIds": [
+        "lk-ae22ffc8-e65b-4bd8-83c5-c2230975a2f4",
+        "lk-23bf2424-fccd-4e23-bda0-f369868a4e62",
+        "lk-3b7c1a2b-16c3-4d21-9b5f-8bb0c3dba488"
+      ],
+      "passages": [
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c42d51a7592efffe0efb834",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc97b77cfc8a04a3df02d513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-198352833445d4dccfdc8429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31a0b43a5a54e9b870430c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into three single-item successors; the original keeps its text and history."
+    },
+    {
+      "propositionId": "lk-47bf749a-49b6-4c09-8f06-f17ebaf9013b",
+      "inputSha256": "771932608e4aaa455ddad75d44ebd2b2bdcf97763c44cc3ca234ba8f9d9fd013",
+      "outputSha256": "427c59fb400845ab8bb45e46746eaec536f824fbd06c267ba811fbccbc5151b2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus claude-w25-rev-a f1] The carve-back for covering or piping a road ditch refers to art. 12/1.3, which itself limits that covering to at most one per property, at most 5 m long (length limit not applying for separate cycle paths) and with a minimum internal diameter of 400 mm. The record may read as if any road-ditch covering is permit-free under item 9°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the road-ditch covering is permit-free only within the limits of art. 12/1.3 (archived Justel p-2a12e8585c34d665e399bc17), or link the record stating art. 12/1.3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 12/1.3 (archived Justel, p-2a12e8585c34d665e399bc17, inserted from 1 March 2026) as evidence e6; the exception now states that the road-ditch covering or piping is exempt only as at most one per property, at most five metres long (not for separate cycle paths), with a minimum internal diameter of 400 mm.",
+          "resolutionEvidence": ["e6", "p-2a12e8585c34d665e399bc17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a12e8585c34d665e399bc17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Exception completed with the art. 12/1.3 limits."
+    },
+    {
+      "propositionId": "lk-52495d4d-b9db-4f9c-bd54-aa40debd297c",
+      "inputSha256": "0092672fb1a36f80fb559580daedf1ea591b8a256242d3ff885e38669e21b588",
+      "outputSha256": "599d3a4eadbd374861bbcd132f4ff2373efa750cec42d6df92bb93b4cf38e36d",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus claude-w25-rev-a f1] The record joins two exemptions of art. 12.1 with distinct triggers: item 1° (complete installation inside existing buildings or constructions, behind radio-transparent look-alike materials where applicable; 2010 wording) and item 2° (installation on the outside, façade or neutral colour, not rising above; wording replaced by the 2016 amendment). They are separately listed and separately amended, and no justification of the non-split is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Split into one record for art. 12.1, 1° and one for art. 12.1, 2°, keeping this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-a4bbd424 (art. 12.1, 1°: complete installation inside existing buildings or constructions, behind radio-transparent look-alike materials where applicable) and lk-d3bc81f3 (art. 12.1, 2°: installation on the outside, façade or neutral colour, not rising above, with Justel footnote (1), BVR 15 July 2016, art. 29, in force 29 September 2016). Both reviewers agree. This record is kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-605c949c5f9e5c928b77d09d"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "resolution": "RESOLVED",
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus claude-w25-rev-b f1] The record joins two distinct exemptions of art. 12.1: item 1° (complete installation inside existing buildings or constructions, original 2010 wording, optionally behind radio-transparent look-alike materials) and item 2° (installation on the outside, colour condition and no protrusion above the building, wording replaced by BVR 15 July 2016, footnote [1], in force 29 September 2016). They have different triggers and conditions and were amended independently; the record gives no reason for not splitting and calls itself an atomic successor.",
+          "proposedCorrection": "Split into one record for art. 12.1, 1° and one for art. 12.1, 2° (each SPLIT_FROM lk-9eb4fc78-583d-4c17-87bb-2ff364c97ac6 or from this record), each with its own conditions and amendment footnote; keep this record as SPLIT.",
+          "resolutionNote": "Split into lk-a4bbd424 (art. 12.1, 1°: complete installation inside existing buildings or constructions, behind radio-transparent look-alike materials where applicable) and lk-d3bc81f3 (art. 12.1, 2°: installation on the outside, façade or neutral colour, not rising above, with Justel footnote (1), BVR 15 July 2016, art. 29, in force 29 September 2016). Both reviewers agree. This record is kept as SPLIT with successorIds; each successor carries SPLIT_FROM.",
+          "resolutionEvidence": ["e2", "e3", "e4", "p-605c949c5f9e5c928b77d09d"]
+        }
+      ],
+      "successorIds": [
+        "lk-a4bbd424-b1b7-49ed-a792-30d011c4475c",
+        "lk-d3bc81f3-c1db-4419-b2c8-b108e5b6ee3c"
+      ],
+      "passages": [
+        {
+          "passageId": "p-605c949c5f9e5c928b77d09d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into two single-item successors; the original keeps its text and history."
+    },
+    {
+      "propositionId": "lk-6de3eaea-96eb-485b-ad8a-5be9359918e4",
+      "inputSha256": "f91a2054bbd229ac1a6162bb7646daae936448e45b895535ca3426dd17c8edd4",
+      "outputSha256": "945ba8d7f386bb78684582660b17aff4a64284a344052c1a919e8fdb2076250e",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e2"],
+          "resolution": "RESOLVED",
+          "explanation": "[Opus claude-w25-rev-b f1] The title translates 'tot op 3 meter / 1 meter van de perceelsgrenzen' as 'up to 3 m / 1 m from the plot boundaries', which can be misread as 'within 3 m'; the conditions correctly say 'at least'.",
+          "proposedCorrection": "Use 'at least 3 m (side garden) or 1 m (rear garden) from the plot boundaries' in the title as in the conditions.",
+          "resolutionNote": "Title now reads 'at least 3 m from the plot boundaries' (side garden) and 'at least 1 m' (rear garden) for 'tot op 3 meter / 1 meter van de perceelsgrenzen', as the conditions already said.",
+          "resolutionEvidence": ["e2", "p-db62df27f549c3d1595f9a97"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db62df27f549c3d1595f9a97",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Title wording only."
+    }
+  ]
+}

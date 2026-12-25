@@ -659,3 +659,126 @@ export function yearlyCounts(input: {
       .sort((a, b) => b.countedMs - a.countedMs || a.workerName.localeCompare(b.workerName))
   );
 }
+
+/** Art. 25bis § 1 (Act of 18 May 2026, in effect from 1 April 2026): voluntary hours a calendar year. */
+export const VOLUNTARY_YEAR_MS = 360 * HOUR;
+/** The first calendar year with that maximum; earlier years had another one. */
+export const VOLUNTARY_FIRST_YEAR = 2026;
+/** Art. 26bis § 1bis: hours above the average at any moment; Flie only reminds of it. */
+export const INTERNAL_LIMIT_MS = 143 * HOUR;
+/** Agreements that started before this day fall under the act's transitional rule (art. 8). */
+export const VOLUNTARY_NEW_AGREEMENTS = '2026-06-01';
+
+/** The time above the limits on one date. */
+export interface OverDay {
+  readonly date: string;
+  readonly ms: number;
+}
+
+/**
+ * One worker's time above the limits per date (ADR 0168), for the week starting `monday`: what is
+ * above the day's limit (9 hours where a recorded 9-hour day covers the date, else 8), and what
+ * brings the rest of the week above 40 hours, on the day that does. No hour counts twice, and the
+ * week's sum is the larger of the two excesses. Saturday and Sunday count as any other day. With
+ * `companyWeek`, the company's own shorter normal week is used instead of 40 hours.
+ */
+export function overDays(
+  monday: string,
+  dailyMs: readonly number[],
+  arrangements: readonly Arrangement[],
+  companyWeek = false,
+): OverDay[] {
+  const minutes = companyWeek
+    ? covering(arrangements, 'normal-week', [monday, shiftDays(monday, 6)])?.weeklyMinutes
+    : null;
+  const week = Math.min(NORMAL_WEEK_MS, (minutes ?? Infinity) * 60_000);
+  let normal = 0;
+  return dailyMs.flatMap((ms, offset) => {
+    const date = shiftDays(monday, offset);
+    const limit =
+      covering(arrangements, 'nine-hour-day', [date]) === undefined
+        ? NORMAL_DAY_MS
+        : NINE_HOUR_DAY_MS;
+    const before = Math.max(0, normal - week);
+    normal += Math.min(ms, limit);
+    const over = Math.max(0, ms - limit) + Math.max(0, normal - week) - before;
+    return over > 0 ? [{ date, ms: over }] : [];
+  });
+}
+
+/** One worker's time above the limits between two dates. */
+export interface OvertimeCount {
+  readonly workerId: string;
+  readonly workerName: string;
+  readonly overMs: number;
+  /** The part on dates the worker's voluntary overtime agreement ran. */
+  readonly agreedMs: number;
+  /** `agreedMs` counted from the company's shorter normal week; equal when there is none. */
+  readonly agreedCompanyWeekMs: number;
+  /** The worker's voluntary overtime agreements that ran between the dates. */
+  readonly agreements: readonly Arrangement[];
+}
+
+/** Every worker with recorded time between the dates, by name. */
+export function overtimeCounts(input: {
+  readonly from: string;
+  readonly to: string;
+  readonly weeks: readonly WeekTotals[];
+  readonly arrangements: readonly Arrangement[];
+}): OvertimeCount[] {
+  const { from, to } = input;
+  const inside = (day: OverDay): boolean => day.date >= from && day.date <= to;
+  const sum = (days: readonly OverDay[]): number => days.reduce((total, day) => total + day.ms, 0);
+  const counts = new Map<string, OvertimeCount>();
+  for (const { monday, rows } of input.weeks) {
+    if (shiftDays(monday, 6) < from || monday > to) continue;
+    for (const row of rows) {
+      const own = arrangementsFor(input.arrangements, row.workerId);
+      const agreements = own.filter(
+        (a) =>
+          a.kind === 'overtime-agreement' &&
+          a.startsOn <= to &&
+          (a.endsOn === null || a.endsOn >= from),
+      );
+      const agreed = (day: OverDay): boolean => agreements.some((a) => covers(a, day.date));
+      const over = overDays(monday, row.dailyMs, own).filter(inside);
+      const company = overDays(monday, row.dailyMs, own, true).filter(inside);
+      const count = counts.get(row.workerId);
+      counts.set(row.workerId, {
+        workerId: row.workerId,
+        workerName: row.workerName === '' ? (count?.workerName ?? '') : row.workerName,
+        overMs: (count?.overMs ?? 0) + sum(over),
+        agreedMs: (count?.agreedMs ?? 0) + sum(over.filter(agreed)),
+        agreedCompanyWeekMs: (count?.agreedCompanyWeekMs ?? 0) + sum(company.filter(agreed)),
+        agreements,
+      });
+    }
+  }
+  return [...counts.values()].sort((a, b) => a.workerName.localeCompare(b.workerName));
+}
+
+/** The recovery year of PC 124 (agreement of 12 June 2014, art. 6) and what follows its end. */
+export interface RecoveryYear {
+  readonly from: string;
+  readonly to: string;
+  /** Three months before the end: when Flie starts to remind (Flie's choice, not the law's). */
+  readonly remindFrom: string;
+  /** Three months after the end (Labour Act, art. 26bis § 3), for some hours only. */
+  readonly lateUntil: string;
+}
+
+/** The recovery year that holds a date: from 1 April, or from 1 July for some installers. */
+export function recoveryYearOf(date: string, july: boolean): RecoveryYear {
+  const start = july ? '-07-01' : '-04-01';
+  const year = Number(date.slice(0, 4)) - (date.slice(4) < start ? 1 : 0);
+  const [end, remind, late] = july
+    ? ['-06-30', '-04-01', '-09-30']
+    : ['-03-31', '-01-01', '-06-30'];
+  const next = String(year + 1);
+  return {
+    from: `${String(year)}${start}`,
+    to: `${next}${end}`,
+    remindFrom: `${next}${remind}`,
+    lateUntil: `${next}${late}`,
+  };
+}

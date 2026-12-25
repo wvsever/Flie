@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-f2b48a77-1bd6-4b01-88e7-5d4ba8227105",
   "kind": "definition",
-  "title": "REACH Annex XVII entry 51: plasticised material for phthalate assessment",
+  "title": "REACH Annex XVII entry 51(5)(a): \"plasticised material\" means any of the listed homogeneous materials, including all other polymers except silicone rubber and natural latex coatings",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
   "evidence": [
@@ -55,24 +55,50 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "kleefstoffen, afdichtingsmiddelen, verf en inkt;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-f1ae219f6e8f5d7819f9ff20",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5. Voor de toepassing van de punten 1, 2, 3 en 4, onder a), wordt verstaan onder:\na)„weekgemaakt materiaal”:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-f1ae219f6e8f5d7819f9ff20",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mogen niet in de handel worden gebracht na 7 juli 2020 in voorwerpen, afzonderlijk of in een combinatie van de in kolom 1 van deze vermelding genoemde ftalaten"
     }
   ],
   "actor": {
-    "text": "Actor assessing entry 51.",
-    "evidenceIds": ["e1"]
+    "text": "Anyone applying points 1, 2, 3 and 4(a) of entry 51.",
+    "evidenceIds": ["e6"]
   },
   "action": {
-    "text": "For entry 51 points 1, 2, 3 and 4(a), assess the homogeneous material using the listed polymer, surface coating, adhesive, sealant, paint and ink categories, including the stated silicone rubber and natural latex coating exclusions.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "For points 1, 2, 3 and 4(a) of entry 51, \"plasticised material\" means any of these homogeneous materials: (i) polyvinyl chloride (PVC), the polymer that the archived Dutch text writes as \"polyvinylideenfluoride (PVDC)\", polyvinyl acetate (PVA) and polyurethanes; (ii) all other polymers, including among others polymer foams and rubber materials, except silicone rubber and natural latex coatings; (iii) surface coatings, anti-slip coatings, finishes, decals and printed designs; (iv) adhesives, sealants, paints and inks.",
+    "evidenceIds": ["e6", "e1", "e2", "e3", "e4", "e5"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Silicone rubber and natural latex coatings are excluded from group (ii), \"all other polymers\". The text does not attach this exclusion to the other groups.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Entry 51 point 5(a). The 0.1% restriction and scope are governed by the linked existing proposition, not the definition alone.",
-    "Multilingual source discrepancy: the Dutch Annex XVII entry 51 point 5(a) in Regulation (EU) 2018/2005 reads polyvinylideenfluoride (PVDC), whereas the Dutch recital 11 and English point 5(a) identify polyvinylidene chloride (PVDC). Preserve the archived quotation verbatim; do not infer polymer identity from the inconsistent wording. Verify any corrigendum and resolve the interpretation before relying on this definition for product-specific decisions (CELEX 32018R2005, NL and EN).",
-    "Archived wording only; verify current legal text, actual product composition and activity. Not an executable rule; independent review pending."
+    "Unresolved wording: the archived Dutch text reads \"polyvinylideenfluoride (PVDC)\", a name and an abbreviation that do not match. An earlier version of this record reported that Dutch recital 11 and the English point 5(a) of Regulation (EU) 2018/2005 name polyvinylidene chloride (PVDC). That could not be verified: Regulation (EU) 2018/2005 (NL and EN) is a missing source. The archived quotation is kept as it stands; do not infer the identity of this polymer from it.",
+    "Archived wording only; verify current legal text, actual product composition and activity. Not an executable rule; independent review pending.",
+    "LR5 improvement 2026-12-23 (Opus, session claude-20261223-b39-im4): the action now states the definition with its four groups, the exclusions are tied to the second group, and the defined term is quoted. Not yet independently reviewed."
   ],
   "review": null,
   "authorityType": "LEGISLATION",
@@ -88,8 +114,21 @@
     {
       "type": "DEFINES",
       "target": "lk-32c087e1-4fa2-43e8-912d-ad5c696170e1",
-      "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+      "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
       "note": "Defines the plasticised-material denominator and material scope in the existing entry 51 restriction."
     }
-  ]
+  ],
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2020-07-08",
+      "evidenceIds": ["e7"],
+      "note": "First day after 7 July 2020, when the ban of entry 51 point 3 starts. The definition also serves points 1 and 2, for which it may have applied earlier: the act that set it, Regulation (EU) 2018/2005, was published on 18 December 2018 and its start clause is not archived."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
+  }
 }
