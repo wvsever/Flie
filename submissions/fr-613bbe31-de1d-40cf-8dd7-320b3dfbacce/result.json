@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ac497e3a59a3adf33605c885",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:16:55Z",
+  "completedAt": "2026-12-25T04:23:50Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 10029 propositions, worktree at main a96b335ee128, no record changed"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 8.8,
+      "detail": "10029 records, 4347 edges, 0 errors, 0 dependency cycles, 62 warnings"
+    },
+    {
+      "command": "Factory validate.proposition fr-7ac587b6-5868-493f-b857-d0bb9213a194 and validate.history fr-46fedfba-dd61-4a26-92fa-79e3104903fb",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "allValid true at main 4127be30033a, digest f9611e7d... matches expectedDigests, no errors or warnings"
+    }
+  ],
+  "notes": "Written under the Factory IMPROVER claim lp-ac497e3a59a3adf33605c885, fence 2674 (scope improvement:lp-ee17d139a95c7a9db08d0c2e), routed by improvement.plan fr-8bdd5215-e4a5-4558-b4ef-57464fc314b8 (IMPROVE: lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 only; 8 NO_EDIT and 1 REMARKS record left unedited). Findings handled: the published blind Opus INITIAL_REVIEW results claude-w25-rev-a and claude-w25-rev-b (MAJOR GRAPH, MERGE). Duplicate verified in the archived source; merge not carried out because the duplicate lk-7016b71a-2f4a-42a2-af92-000000000123 is unassigned and must become MERGED in the same change that adds the MERGED_FROM edge here. The earlier improvement lp-8887d2cd82b1309944d52a35 (claude-w25-imp) on lk-7016b71a-2f4a-42a2-af92-000000000123 hit the mirror-image block. A claim covering both records is needed. Same-defect twin pairs (titles compared; 4.5 and 20.3.8 pairs as named in result lp-8887d2cd82b1309944d52a35), not edited, all ACTIVE: lk-1241ac74-12bd-45b8-9241-925e1d39cefe / lk-7016b71a-2f4a-42a2-af92-000000000125 (rubric 15.5), lk-22b74778-e2a3-425f-87ce-714a2eecdfad / lk-7016b71a-2f4a-42a2-af92-000000000151 (rubric 4.5), lk-889cc951-4068-4c77-9e38-0c8090998d9d / lk-7016b71a-2f4a-42a2-af92-000000000155 (rubric 20.3.8). No split; no record has a typed edge to lk-3ddbbc43-882d-403f-af80-dec29ca41aa3.",
+  "items": [
+    {
+      "propositionId": "lk-3ddbbc43-882d-403f-af80-dec29ca41aa3",
+      "inputSha256": "f9611e7d7309a45e99cea3c07bff5aa89acfd26c5283581b0912f483d716d884",
+      "outputSha256": "f9611e7d7309a45e99cea3c07bff5aa89acfd26c5283581b0912f483d716d884",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000123 ('VLAREBO Annex I (pre-June 2015) 15.2 motor vehicle workshop') states the same rule, the same Annex I row (rubric 15.2, category A) with the same wording, cited from Annex I fragment version 1540305 (p-8321c7c4196dfeb5727f7fc3), which in the archived JSON shows the identical row and category as consolidated version 1356683 cited here.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "MERGE: keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (it already states the art. 21 scope, exclusions and the category legend that the other record lacks); mark lk-7016b71a-2f4a-42a2-af92-000000000123 as merged into it with a MERGED_FROM edge here and successorIds on the merged record, carrying nothing over unless it adds evidence.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified, not merged. In the archived Codex JSON (flemish-vlarebo-2007, sha256 a96a1f95...) the Annex I table of item version 1356683 cited here and the Annex I fragment version 1540305 cited by lk-7016b71a-2f4a-42a2-af92-000000000123 both read '15.2.' / 'Werkplaatsen voor het nazicht, het herstellen en het onderhouden van motorvoertuigen (met inbegrip van carrosseriewerkzaamheden), andere dan deze bedoeld in rubriek 15.3 en 15.5' / 'A', so lk-7016b71a-2f4a-42a2-af92-000000000123 (ACTIVE) states the same rule and this record, which also holds the art. 21 scope and exclusions, footnotes (1) and (4) and the category legend, is the right survivor. The merge needs lk-7016b71a-2f4a-42a2-af92-000000000123 set to MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3] together with a MERGED_FROM edge here; a MERGED_FROM edge alone fails the graph (LIFECYCLE_MISMATCH: the edge requires its target to be MERGED), and lk-7016b71a-2f4a-42a2-af92-000000000123 is not assigned to this claim and may not be edited. Narrowing this record would drop the fuller statement both reviewers want kept. Left OPEN for a claim covering both records; lk-7016b71a-2f4a-42a2-af92-000000000123 already carries a dated limitation pointing here and saying not to count both. This record is unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-5f83ff6dde1a5a1aef8be61f",
+            "p-73f4066aabe0c68c1915ab42",
+            "p-8321c7c4196dfeb5727f7fc3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/relationships",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "explanation": "[Opus claude-w25-rev-b f1] ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000123 states the same VLAREBO Annex I rule (rubric 15.2, motor vehicle workshops other than 15.3 and 15.5, category A) from fragment version 1540305 with identical wording, so the corpus counts one rule twice; this record has no MERGED_FROM edge to it.",
+          "proposedCorrection": "Keep lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 (it carries the consolidated version 1356683 citation, the art. 21 scope and exclusions). Add a MERGED_FROM relationship to lk-7016b71a-2f4a-42a2-af92-000000000123 and set that record to MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3].",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "resolutionNote": "Verified, not merged. In the archived Codex JSON (flemish-vlarebo-2007, sha256 a96a1f95...) the Annex I table of item version 1356683 cited here and the Annex I fragment version 1540305 cited by lk-7016b71a-2f4a-42a2-af92-000000000123 both read '15.2.' / 'Werkplaatsen voor het nazicht, het herstellen en het onderhouden van motorvoertuigen (met inbegrip van carrosseriewerkzaamheden), andere dan deze bedoeld in rubriek 15.3 en 15.5' / 'A', so lk-7016b71a-2f4a-42a2-af92-000000000123 (ACTIVE) states the same rule and this record, which also holds the art. 21 scope and exclusions, footnotes (1) and (4) and the category legend, is the right survivor. The merge needs lk-7016b71a-2f4a-42a2-af92-000000000123 set to MERGED with successorIds [lk-3ddbbc43-882d-403f-af80-dec29ca41aa3] together with a MERGED_FROM edge here; a MERGED_FROM edge alone fails the graph (LIFECYCLE_MISMATCH: the edge requires its target to be MERGED), and lk-7016b71a-2f4a-42a2-af92-000000000123 is not assigned to this claim and may not be edited. Narrowing this record would drop the fuller statement both reviewers want kept. Left OPEN for a claim covering both records; lk-7016b71a-2f4a-42a2-af92-000000000123 already carries a dated limitation pointing here and saying not to count both. This record is unchanged.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-5f83ff6dde1a5a1aef8be61f",
+            "p-73f4066aabe0c68c1915ab42",
+            "p-8321c7c4196dfeb5727f7fc3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE",
+          "note": "Annex I fragment version 1540305 row 15.2 category A, cited by ACTIVE lk-7016b71a-2f4a-42a2-af92-000000000123; same wording as version 1356683 cited here"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes (1) and (4)): not archived, not read; unchanged unknown."
+      ],
+      "notes": "No edit. Both blind reviews found the record's content correct and asked only for the merge of lk-7016b71a-2f4a-42a2-af92-000000000123 into it, which this claim cannot carry out."
+    }
+  ]
+}
