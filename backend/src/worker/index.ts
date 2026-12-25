@@ -2044,6 +2044,7 @@ const SITE_PERMIT_HANDLERS = {
           contractChecks: new D1ContractCheckStore(c.env.DB),
           facilities: new D1SiteFacilitiesStore(c.env.DB),
           devices: new D1InstalledDeviceStore(c.env.DB),
+          apprentices: apprenticeStore(c.env.DB),
         },
         c.actor,
         c.url.searchParams.get('date'),

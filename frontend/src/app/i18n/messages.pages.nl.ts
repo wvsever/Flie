@@ -13040,4 +13040,15 @@ export const pagesNl: PageMessages = {
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',
   'followUps.mailSubject': 'Onze offerte: {title}',
+  'apprentices.siteNote':
+    'Dit is een hulp op basis van de gepubliceerde planning, alleen voor jouw werven. Spreek met kantoor af wat er moet veranderen.',
+  'choices.apprenticeSiteNotes.title': 'Meldingen over leerlingen voor werfleiders',
+  'choices.apprenticeSiteNotes.question':
+    'Mogen werfleiders de meldingen over leerlingen en jonge werknemers op hun eigen werven zien?',
+  'choices.apprenticeSiteNotes.on': 'Ja, voor vandaag en morgen',
+  'choices.apprenticeSiteNotes.what':
+    'Niets nieuws. Een werfleider ziet in de controle Klaar om te starten alleen de melding, zoals een schooldag, geen begeleider op de werf of te lange uren voor een minderjarige. Uit een melding kan blijken dat iemand minderjarig is. De verjaardag, de schooldagen, de begeleider en de overeenkomst blijven bij kantoor. Dit werkt alleen zolang je leerlingen noteert.',
+  'choices.apprenticeSiteNotes.law':
+    'De Arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Zeg de betrokkenen wie deze meldingen ziet. Flie waarschuwt alleen en blokkeert niets. Een AI-lezing; geen jurist keek ze na.',
+  'choices.apprenticeSiteNotes.link': 'Open de leerlingen en jonge werknemers',
 };
