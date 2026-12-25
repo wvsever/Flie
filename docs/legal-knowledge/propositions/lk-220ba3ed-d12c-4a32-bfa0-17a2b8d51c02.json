@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-220ba3ed-d12c-4a32-bfa0-17a2b8d51c02",
   "kind": "prohibition",
-  "title": "Archived model aircraft ban in designated nature and forest areas",
+  "title": "VLAREM II art. 5.32.6.3 (section 5.32.6 model aircraft, installations in subrubric 32.6 of the classification list): all activities with model aircraft are prohibited in the nature and forest areas meant in the royal decree of 28 December 1972 on regional plans, the forest decree of 13 July 1990 and the act of 12 July 1973 on nature conservation",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,22 +15,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Alle activiteiten met modelvlieg­tuigen zijn ­verboden in na­tuur- en bosgebieden zoals be­doeld in het ko­ninklijk besluit van 28 december 1972 betreffen­de de inrichting en de toepas­sing van de ontwerp-ge­west­plannen en gewestplannen, in het bosdecreet van 13 juli 1990 en in de wet van 12 juli 1973 op het na­tuur­behoud."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-53fc571570c220c1f8f84a0f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toepas­sing op de inrich­tin­gen bedoeld in subru­briek 32.6 van de indelingslijst."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-0957185b5815d68252349708",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afdeling 5.32.6. Modelvliegtuigen"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-f3f1a437051261009d9bab88",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5.32.6.3. (... - ...)"
     }
   ],
   "actor": {
-    "text": "Party operating model aircraft",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an installation in subrubric 32.6 of the classification list (section 5.32.6, model aircraft; art. 5.32.6.1); the article names no addressee.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Do not operate model aircraft in the nature and forest areas defined in the cited instruments.",
+    "text": "Carries out no activity with model aircraft of the installation in the nature and forest areas meant in the royal decree of 28 December 1972, the forest decree of 13 July 1990 and the act of 12 July 1973 on nature conservation.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The installation falls under subrubric 32.6 of the classification list (art. 5.32.6.1).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "No start date: the archived consolidation shows art. 5.32.6.3 without a version date, and the Codex copy of 13 December 2026 lists it as '(... - ...)', with no end date.",
+      "evidenceIds": ["e1", "e4"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule."
+    "Archived Codex Vlaanderen consolidation of VLAREM II (flemish-vlarem-ii-1995) and the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13), which holds the same wording; force rests on that consolidation, and the Official Gazette texts were not read. The start date of arts. 5.32.6.1 and 5.32.6.3 is unknown.",
+    "The royal decree of 28 December 1972, the forest decree of 13 July 1990 and the act of 12 July 1973 on nature conservation are not archived, so which areas are covered today is unknown. The classification list (subrubric 32.6) was not read. Model aircraft or drones flown outside a classified installation, and aviation rules, are not covered here.",
+    "Art. 5.32.6.2 (class 2 model-aircraft activities banned from 19:00 to 07:00) is a separate record, lk-02d6e8b8-c0f9-4d5b-a19c-4436a7c49b1e.",
+    "LR5 improvement 2026-12-25: the scope article 5.32.6.1 (subrubric 32.6) and the section heading were added; actor, title and condition are limited to such installations, and the unread area instruments are recorded as unknown.",
+    "Research proposition, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "review": null
 }

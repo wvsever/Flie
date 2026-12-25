@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-49b774d2630501f1a1c815e4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "928ea0a30fd8a8f6df582ea38fb9e835fe4833f8",
+  "startedAt": "2026-12-25T14:30:59Z",
+  "completedAt": "2026-12-25T14:36:03Z",
+  "assigned": [
+    "lk-101f5dba-5413-4e65-b3c2-0ff9b8d51c1a",
+    "lk-1054aa7f-3fee-4a3a-9a35-68905d3d8f10",
+    "lk-12bff5a6-3d0f-468c-b815-4a56b8d51c03",
+    "lk-17b38cdd-ffbc-4f15-b0b4-da57b8d51c23",
+    "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+    "lk-1a6cb9a1-435e-4806-ae6c-1553a7c49b1b",
+    "lk-1c921da6-83f0-49c7-ba1f-d8f6931cccd6",
+    "lk-1e20de52-7da9-406b-a457-2687c9e62d0c",
+    "lk-1e581bf2-6295-4539-b4b0-8be0b8d51c0d",
+    "lk-1e6df3ba-811c-4a32-b432-e45cfde73ec7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101f5dba-5413-4e65-b3c2-0ff9b8d51c1a",
+      "inputSha256": "6bca2d78125e488228d1b4ee919c16b2c5becd2571c87b4da74bd72f488b0d15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.2.5.1.2 sits in section 5.2.5 (monolandfills for dredging spoil from the public hydrographic network; scope art. 5.2.5.1.1, rubric 2.3.7 a)); the record says 'landfill operator' generally. The same cost rule for landfills in general is art. 5.2.4.0.2 (in force, not cited), so the substance holds but the evidence scope is narrower than the wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the dredging-spoil monolandfill scope (art. 5.2.5.1.1, rubric 2.3.7 a)) or add art. 5.2.4.0.2 as evidence for landfills in general.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-101f5dba5413be6563c20ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f38329aab915112d57ae989",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d84d8dca872a099792e8b27",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6bca2d78125e488228d1b4ee919c16b2c5becd2571c87b4da74bd72f488b0d15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Rule addresses landfill operators; a Belgian construction company is not normally the addressee.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 5.2.5.1.2 (version from 1 March 2009), unchanged in the Codex consolidation of 13 December 2026. Read the cited passage in the bundle and the article in the archived Codex consolidations flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 (table of contents shows the version open-ended)."
+    },
+    {
+      "propositionId": "lk-1054aa7f-3fee-4a3a-9a35-68905d3d8f10",
+      "inputSha256": "c713f6da393056a700ecfe672334b1f491531dd9b3821482cad622991764939a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The venting-system rule derogates from art. 5.53.3.1 (tapping point before the meter), not from the per-aquifer volume measurement duty in the action; listing it as an exception to the action blurs the logic. Limitation 1 can now state that the Codex consolidation of 13 December 2026 still shows art. 5.53.6.1.4 in its version from 8 April 2025, open-ended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Describe e4 as a derogation from art. 5.53.3.1 on what counts as a tapping point, and update the currency limitation.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de0cff12491d34fb83946353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d39c921b1966fad187a5c447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052c41a519fa0dac1bcb47a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fafaac3c3276ca2d8722b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79a42471fc7c487230ef0303",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c713f6da393056a700ecfe672334b1f491531dd9b3821482cad622991764939a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction dewatering (subrubric 53.2, scope art. 5.53.6.1.1) is operated on building sites by or for construction companies.",
+        "blind": false
+      },
+      "notes": "Text matches art. 5.53.6.1.4 (from 8 April 2025), unchanged and open-ended in the 13 December 2026 consolidation; subrubric 53.2 read in annex 1 rubrics 46-56.2 (2026-11-03 version). No other active record states this rule. Attested non-blind: listed in knownReviewExposure and the record's limitations name an earlier review."
+    },
+    {
+      "propositionId": "lk-12bff5a6-3d0f-468c-b815-4a56b8d51c03",
+      "inputSha256": "3d36e3bb8a7c491431debdc02c6f5dcd1eb9a5955e8c3aeab788998a1f8ad8ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12bff5a63d0fd68cf8154a56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8341ff4854a270e65b9cc72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06108d05439a19ec28b4557b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3d36e3bb8a7c491431debdc02c6f5dcd1eb9a5955e8c3aeab788998a1f8ad8ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Rule addresses OVAM (reporting to the European Commission); a Belgian construction company is not normally the addressee.",
+        "blind": true
+      },
+      "notes": "Matches art. 2.7.1.2 (from 1 August 2006, open-ended); art. 5.2.4.1.6 § 2 (from 4 October 2014) still provides the up-to-threefold limit-value permits referred to. Read the cited passage in the bundle and the article in the archived Codex consolidations flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 (table of contents shows the version open-ended)."
+    },
+    {
+      "propositionId": "lk-17b38cdd-ffbc-4f15-b0b4-da57b8d51c23",
+      "inputSha256": "2040cba14b4bfeab0a4e17cca0d8dbaec7aab795412fad0fd1959f8fcbada5b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17b38cddffbcef15d0b4da57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b08715ed4bd524d9b88f20f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ac177a99e0aaeb7383776e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2040cba14b4bfeab0a4e17cca0d8dbaec7aab795412fad0fd1959f8fcbada5b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Rule addresses operators of mortuaries (chapter 5.35, rubric 35); a Belgian construction company is not normally the addressee.",
+        "blind": true
+      },
+      "notes": "Matches art. 5.35.1.2 § 4 (from 5 March 2010, open-ended); chapter 5.35 rouwkamers, scope art. 5.35.1.1 (rubric 35); § 1 2° and 3° read. Read the cited passage in the bundle and the article in the archived Codex consolidations flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 (table of contents shows the version open-ended)."
+    },
+    {
+      "propositionId": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+      "inputSha256": "fd309d91b430401a7393194a905144c7446ee1a0bdd01dae6716e8191e9d3585",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.19.2.3.5 belongs to subsection 5.19.2.3 'Behandeling in druktoestellen'; the post-vacuum applies to wood preservation in pressure vessels, not to dipping at atmospheric pressure (subsection 5.19.2.2). The title and conditions do not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition: treatment in pressure vessels (subsection 5.19.2.3, chapter 5.19 wood preservation).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71a5cd3ca7099c51655d3138",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cae96df4ab86f46dc7c5af2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fd309d91b430401a7393194a905144c7446ee1a0bdd01dae6716e8191e9d3585",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Rule addresses operators of classified wood-preservation installations; a Belgian construction company is not normally the addressee.",
+        "blind": true
+      },
+      "notes": "Matches art. 5.19.2.3.5 (from 7 September 2009, open-ended). The passage also carries annex 5.17.12 text, not claimed. Read the cited passage in the bundle and the article in the archived Codex consolidations flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 (table of contents shows the version open-ended)."
+    },
+    {
+      "propositionId": "lk-1a6cb9a1-435e-4806-ae6c-1553a7c49b1b",
+      "inputSha256": "f481f1c0411aa462529456a504179c1e31ac5d0ba365207d02478a93db0c628c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 5.2.5.6.3 is in section 5.2.5 (monolandfills for dredging spoil from the public hydrographic network); 'monolandfill' alone could be read to cover other monolandfills (e.g. asbestos cement) governed by section 5.2.4, whose aftercare rule for category 1-3 landfills also states at least 30 years.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'dredging-spoil monolandfill (VLAREM II section 5.2.5)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a6cb9a1435e28069e6c1553",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e50cef0a6e66de6549382e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-126aea1bd03615119ea944ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "f481f1c0411aa462529456a504179c1e31ac5d0ba365207d02478a93db0c628c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Rule addresses operators of dredging-spoil monolandfills; a Belgian construction company is not normally the addressee.",
+        "blind": true
+      },
+      "notes": "Matches art. 5.2.5.6.3 § 1 (from 1 March 2009, open-ended). Read the cited passage in the bundle and the article in the archived Codex consolidations flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 (table of contents shows the version open-ended)."
+    },
+    {
+      "propositionId": "lk-1c921da6-83f0-49c7-ba1f-d8f6931cccd6",
+      "inputSha256": "282b608a7b3ec10bdeec087a59608ca508ecd54ce7c166f8a8c433415ddf9180",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The later annex 1 version 'Rubriek 46 tot 56.2' from 26 September 2027 is now archived (flemish-vlarem-ii-annex-1-rubrics-46-56-2027-09-26); compared with the 2026-11-03 version it changes only rubric 53.3, so the rubric 53 exceptions and 53.5 thresholds stay the same from that date.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'text not archived, thresholds may change' with the result of that comparison.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The gloss 'normally the owner or user of the building; a contractor only where it operates the pump' is not supported by e3 or other binding text; the rubric names the operation, not the person.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Keep 'the operator of the dewatering' and move the practical gloss to limitations as unverified.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e81a5ebb6b77c37ef6410193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d162f367b04abe444413af8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba4554a7fab5e107f0d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c16efa622a21cc35d4efaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17031be3c8fba332794300aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726c8a726f96d8ab662d07fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-291f56bf02cf85c506305669",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publication of the annex 1 amendments (only the Codex consolidation archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "282b608a7b3ec10bdeec087a59608ca508ecd54ce7c166f8a8c433415ddf9180",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permanent dewatering of basements and car parks is built and sometimes operated by construction companies, and classification determines notification or permit.",
+        "blind": false
+      },
+      "notes": "Exception c, the milieutechnische-eenheid note and 53.5 1° and 3° classes checked against archived annex 1 rubrics 46-56.2 (2026-11-03 to 2027-09-25, in force today) and DABM art. 5.2.1 § 6. No other active record states this classification. Attested non-blind: listed in knownReviewExposure and the record's limitations name an earlier review."
+    },
+    {
+      "propositionId": "lk-1e20de52-7da9-406b-a457-2687c9e62d0c",
+      "inputSha256": "6a49e3cc496d586e9c9bfe92fb68204225d0c312d73548214c41649b77b8d001",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Point 1.2.9 of annex 5.2.4.1, appendix A, holds two rules (separation from mining; no acceptance of waste with health-harming substances such as pathogens); the separation rule is repeated in point 2.4 and pathogens in 2.1 h). Small, but the record could name the annex point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.2.4.1, appendix A, point 1.2.9 (underground storage safety assessment) and, if kept together, say so.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e20de527da9e06bf4572687",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f690caeffafc9e38df7d4dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa2203a8e7942053626ee5ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6a49e3cc496d586e9c9bfe92fb68204225d0c312d73548214c41649b77b8d001",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Rule addresses operators of underground waste storage sites; a Belgian construction company is not normally the addressee.",
+        "blind": true
+      },
+      "notes": "Matches annex 5.2.4.1, appendix A, point 1.2.9 (from 1 August 2006, open-ended). Read the cited passage in the bundle and the article in the archived Codex consolidations flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 (table of contents shows the version open-ended)."
+    },
+    {
+      "propositionId": "lk-1e581bf2-6295-4539-b4b0-8be0b8d51c0d",
+      "inputSha256": "4138163345048c8f06b0463d2eee20f522555d52bf84a911c06365dfa28da1a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e581bf262950539f4b08be0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5f6f53b998938b8706f8122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aed7b51b6bc0391ee11c99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4138163345048c8f06b0463d2eee20f522555d52bf84a911c06365dfa28da1a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Rule addresses competent authorities and the VMM; a Belgian construction company is not normally the addressee.",
+        "blind": true
+      },
+      "notes": "Matches art. 2.3.7.3.3 (from 15 May 2008, open-ended); the 2015 target is historical as the record states. Read the cited passage in the bundle and the article in the archived Codex consolidations flemish-vlarem-ii-1995-codex-2026-12-10 and -2026-12-13 (table of contents shows the version open-ended)."
+    },
+    {
+      "propositionId": "lk-1e6df3ba-811c-4a32-b432-e45cfde73ec7",
+      "inputSha256": "d2d6495c06ca9a332b53a2546d92280f893e46d0f1bbc3d6c579c9f127df430d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The record joins two independent rules: art. 5.53.6.1/2.2 (controllable drainage design from 1 July 2025 in designated areas) and art. 5.53.6.1/2.3 (no flow meter for subrubric 53.3 drainages, a derogation from art. 5.53.3.1). The meter exemption is listed as an exception to the design duty, which it does not qualify, so the Boolean structure is wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Split into one record for art. 5.53.6.1/2.2 (e1-e4) and one for art. 5.53.6.1/2.3 as a derogation from art. 5.53.3.1 (e1, e5).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'and, in practice, the installer' is not in the binding text; the operator is the addressee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Drop the installer gloss or move it to limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea4f02aaa79d9a12b535ce6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4026e9f42b4fc21cec648144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c0d467e1dd4c0c24f6dcdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7710e3981b3572eca59ec52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8eb700680193220d0870d35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial designation of areas under art. 5.53.6.1/2.2, second subparagraph (not archived; whether any area is designated is unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "d2d6495c06ca9a332b53a2546d92280f893e46d0f1bbc3d6c579c9f127df430d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies build drainages that may be classified under subrubric 53.3.",
+        "blind": false
+      },
+      "notes": "Quotes match arts. 5.53.6.1/2.1-2.3 (from 6 October 2024, open-ended in the 13 December 2026 consolidation). Rubric 53.3 read in annex 1 (2026-11-03); its 2027-09-26 version re-splits drainage classes but not this subsection. Attested non-blind: listed in knownReviewExposure and the record's limitations name an earlier review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.4,
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.3,
+      "detail": "run by the remote factory executor at 928ea0a30fd8a8f6df582ea38fb9e835fe4833f8"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Blind for 7 members; 3 members in knownReviewExposure attested non-blind. Law verified against local archived VLAREM II Codex consolidations (2026-12-10, 2026-12-13), annex 1 rubrics 46-56.2 (2026-11-03 and 2027-09-26) and DABM; no source requests sent."
+}

@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f464f336e1ab18a51e22545b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261225-rv1759a"
+  },
+  "baseCommit": "71e5f056b40392de4f93623ea5f0a3a1b2c00dbc",
+  "startedAt": "2026-12-25T13:42:20Z",
+  "completedAt": "2026-12-25T13:48:18Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "be-2025004846-gazette-article",
+      "sourceSha256": "d7189ba7d0ccd7f3718c632bc1df189b6e3d54fad1caf3b11e746641ce4d0075"
+    },
+    {
+      "sourceId": "brussels-planning-code-cobat-2004-recopy-2026-12",
+      "sourceSha256": "bb50f23a0706d3a07651971bbcb1d0b7a3967b8473395dba05d260aac688ba7d"
+    },
+    {
+      "sourceId": "brussels-public-road-works-ordinance-2018-recopy-2026-12",
+      "sourceSha256": "657295a9e1d5de45098b424a45f44bb19abad58a5150e83a6731b9d9e59de52f"
+    },
+    {
+      "sourceId": "brussels-roadworks-delegation-ministerial-decree-2019-04-04",
+      "sourceSha256": "ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc"
+    },
+    {
+      "sourceId": "flemish-soil-decree-2006-codex-2027-01-01",
+      "sourceSha256": "ef96b332e6d973e920156cb388a95cef9809289ae65fea1f40c0305f94869fe2"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "ovam-vlarem-i-annex1-2015-05-31",
+      "sourceSha256": "56b2b8898157177d87d8f991ecfb2930fc365768f60eace550061f203546f1a8"
+    }
+  ],
+  "assigned": [
+    "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+    "lk-7016b71a-2f4a-42a2-af92-000000000111",
+    "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+    "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6ceff5ed-2137-4126-a87a-ece2d342a23f",
+      "inputSha256": "6bade2e9db13a4a15b1b60e267dafef82e37cb2a2dc663186208caf83506f86e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/3/text",
+          "explanation": "The suspension for an amendment is given a start (arts. 177/1 § 2 and 191 § 1) and an outcome for more than minor changes, but not its end for minor changes: the period resumes on the sending of the acknowledgement of the complete amended file (arts. 177/1 § 5 and 191 § 4), or, if the authority stays silent for thirty days, on the day after that period (arts. 177/1 § 4 and 191 § 3). The linked records state this, so nothing here is wrong.",
+          "proposedCorrection": "Optionally add when the suspended period resumes for minor changes and when the authority does not answer.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/4/text",
+          "explanation": "Art. 175/12 § 1, second paragraph: if the amendments after an impact study are not filed within six months, the application lapses. The record gives the six months but not the consequence.",
+          "proposedCorrection": "Optionally add that the application lapses if the amendments are not filed in time.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e30"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1239c96f970cc886ab040ce7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-575aaf4277002fbabb4d47c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dc573ce51b71ec29ed9e547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88193af7aefeb47a68f4c0d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-005e7a01954ee91d154b0028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdbf8898f370633049a6a5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b75e7fefba4b6b17fe10bf37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97783544200de0c7451cd269",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e30bc7d353ac0c5c8c47970d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1401d4044114cd1543b979d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41733b30e5c20a4b6b4e1de6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-959439758e86bbbca794651b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cc37f2952f12d6d2b3a73a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e72fceb7ccf284087bf1937",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392d59bfce48ec35df9dbe03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b922d172c2962a9d4457bac2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c92ce64cef171a2218f6d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9749a58b754ce73a6f3aaa39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87e2dd8f98c214a041c34b22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00c87efe94cce066d7d86daf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db9c6b5ae3836e0926f7c10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f10391c172b243652dedd857",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6338035900330658213df422",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0eba18ae3ff0f073948c471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29201f2b12cd9975d529ee4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d64b0f4581d5906ce4d5b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64f96c328452505fd58f69a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0e606b3cfe7f234ee518b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed8679f4b90e192ed02150e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1c912297a0209db010d0f21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cae5599ca4090f82e80d280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197bb3f6cd0b9fa0383cb3a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95eaf73d4cfb1e1a98ce9dcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3631077d49c41d3b74941e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1f60b36542066ff13f4f900",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 12/1: counting of periods"
+        },
+        {
+          "passageId": "p-adf311887b9df8e4eff39f38",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 188/1: appeal against a tacit refusal"
+        }
+      ],
+      "unreadSources": [
+        "French text of the Brussels Planning Code: not archived.",
+        "Government decree fixing the summer holidays (art. 12/1): not archived."
+      ],
+      "notes": "Read arts. 175/10 to 175/13, 176, 176/1, 177 to 178/2, 188/1, 190/1 to 194/2, 197/1 to 197/22, 123/1 to 123/3 and 12/1. The periods, extensions, suspensions, deemed refusal and the solar exception match the text. The start date 1 September 2019 is the Justel note on art. 178 (ORD 2017-11-30/19, art. 156); arts. 197/21 and 197/22 carry 20 August 2026.",
+      "attestation": {
+        "propositionSha256": "6bade2e9db13a4a15b1b60e267dafef82e37cb2a2dc663186208caf83506f86e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Archived Justel consolidation updated to 27 October 2026 shows art. 178 § 2 in this wording since 1 September 2019; later amendments were not checked."
+      }
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000111",
+      "inputSha256": "85b6f608ad50f93a3bb56c8ecace994816ff00759243c1e3724775c566122093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation on separate rows names rubric 30.6 and point e) of rubric 20.3.2, but not points b), c) and d). In Annex I those points put the manufacture of asbestos cement, asbestos paper or cardboard, the extraction of asbestos and the manufacture of asbestos products in category B, whatever the power. The title and the actor speak of installations that produce asbestos products, so a reader can take category A (twenty years) for a manufacturer up to 200 kW who also falls under a category B row (ten years). The text of point a) itself is stated correctly, and record lk-7016b71a-2f4a-42a2-af92-000000000112 states the other rows.",
+          "proposedCorrection": "Name points b), c) and d) as separate category B rows without a power threshold, and point to record lk-7016b71a-2f4a-42a2-af92-000000000112.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/exceptions/1/text",
+          "explanation": "e17 rests on ovam-vlarem-i-annex1-2015-05-31, a secondary source (EMIS consolidation published by OVAM). Read on page 93 with the column layout kept: point a) has no exception and the heading refers to rubric 30.6, as the record says. The record discloses that the official text is not archived.",
+          "proposedCorrection": "None while the official text of the list of 31 May 2015 is not archived.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a693cadb98dce66e578bebec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b980c61055345a82d1d2f1a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bce739d5710eaf5a8053cb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a039d9ba1058e8421fee64fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7173ed1d6489edd21ff4997",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcb27c7cf08b2caff54e0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a697b216c87cb46fc87513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670f7b4066f693413d7e9a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd2049d10a34e66593de49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045fe57661a60ca50b4c3485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87cdec89e56e0a08bd82462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a4a912de91de26c4547b4e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f68074c5652d1ca3cea9755",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fdadd023277946bea214c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-588b4b5b6e80eff19d825e68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-409966f54ae2115b642d6c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf364c815944e0491f4cc2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4966a958eee4a00e58a0adf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0298685057ec030ad75702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d240da14eceee4bc5c2df5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 64 § 1"
+        },
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31 § 1"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31 § 2"
+        },
+        {
+          "passageId": "p-67350f6d784282e011da0a3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "later art. 122 § 1, same words"
+        },
+        {
+          "passageId": "p-837daf090633e0394bfb6d59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "later art. 122 § 2, same words"
+        },
+        {
+          "passageId": "p-1ca76d0b81c4f801da87bec2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 29 as valid on 1 January 2027, same words"
+        },
+        {
+          "passageId": "p-65c65abc5bec80b818c8d36c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 123 § 1 as valid on 1 January 2027, same words"
+        }
+      ],
+      "unreadSources": [
+        "Official text of annex 1 to VLAREM I as in force on 31 May 2015: not archived.",
+        "Official publications of the acts behind the Codex versions: not archived."
+      ],
+      "notes": "Compared the row in both archived versions of Annex I, arts. 21, 61, 62 (versions of 23 February 2017 and 6 December 2026) and 64 of VLAREBO, and arts. 29, 31, 122 and 123 of the Soil Decree, also as valid on 1 January 2027. Categories, investigation periods, first deadlines, persons bound and the start date 12 February 2024 of the quoted version of art. 21 match.",
+      "attestation": {
+        "propositionSha256": "85b6f608ad50f93a3bb56c8ecace994816ff00759243c1e3724775c566122093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Archived Codex versions of VLAREBO art. 21 (from 12 February 2024) and Annex I have no end date; for installations whose operation began before 1 June 2015."
+      }
+    },
+    {
+      "propositionId": "lk-a3b802ef-1f73-4246-a2e8-dea784f72702",
+      "inputSha256": "1b1fa2fb71d9901527178096f10eb6f9c3de553533782be68efcd25addf01b52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "The title states the power without the doubt about the period since 2 July 2025. Conditions, limitations and applicationUntil say correctly that it is UNKNOWN whether the power to carry out the recovery still exists: art. 3 of the decree of 18 June 2025 names the further conditions for repayment, not carrying it out, and the decree has no repeal clause.",
+          "proposedCorrection": "Optionally add to the title that continued application since 2 July 2025 is UNKNOWN.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2", "e23"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/1/text",
+          "explanation": "Art. 84 § 1 also requires direct and personal contact with customers in the main activity. The summary says 'directly to consumers or small users', which leaves out the personal contact.",
+          "proposedCorrection": "Optionally add the direct and personal contact with customers.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-470e225771e99474dc5ffa15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8fe7553485afb497c37a37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ab4bbef3a0bc34d9536efa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d1b5280e369e0b2e0b13704",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf95df9c7645498b0f1d041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0b2fe9401e92b4d4c3984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e1f34dccaab145f18c3283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246b6f50028dbb9fcf406175",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ae87e5cc3a63808568a17ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e84ba9eb92ad5172f43d09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b75a4eea255ee87f4f2f51e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1df1cf17a6d90d8a1cdb4b28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0751ae05edb8f84ad187c0db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe2aa46caee05496187bbdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f1d06b6d9570c3fbbf0afa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6ee3ae67817e82cdcc296f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a99fa788cb4d2418dfb6fcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d9347c7312f7f1af1b54b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d762a05e2b1854400262cb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2e72f3654888c3226df1cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a56dc71ccbbe0992e2ab35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad281109c8b0f5e9f503074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1205f5616da05ab6e96af28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f5f3e5999a7dc9452e9c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e37c92bc722c863bc8fbd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be477f84e6dfd3c3f42e51f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37c0be171ae4a9fcd4a1b6c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d74425156ccc1559a29679c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4b87f3b5b69f56b0b19905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a936698f6d455e41fb029113",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 86 § 3: ordinance of 8 October 2015 applies to the compensation"
+        }
+      ],
+      "unreadSources": [
+        "Brussels ordinance of 8 October 2015 on withholding and recovering subsidies: not archived.",
+        "Brussels Government decrees of 14 February 2019, 25 March 1999 and 12 November 2020: not archived.",
+        "Act of the Director-General of 25 March 2025 passing on powers: not archived.",
+        "Dutch text of the decree of 4 April 2019 and French text of the decree of 18 June 2025: not archived."
+      ],
+      "notes": "Read both delegation decrees in full and arts. 84 to 86 of the ordinance. Publication on 17 May 2021 and the start on 4 April 2019 are shown on the archived Justel page; the decree of 18 June 2025 was published on 1 July 2025 and started the day after. Applicability is not checked: whether the power still exists since 2 July 2025 is UNKNOWN in the archived sources.",
+      "attestation": {
+        "propositionSha256": "1b1fa2fb71d9901527178096f10eb6f9c3de553533782be68efcd25addf01b52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-bbfa0f92-4dcf-410b-92bd-001784cbc984",
+      "inputSha256": "79053cbb809c6c7937acd03e7f5e2deaf349de779fadc0a03ee24191086a2dda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. 205 § 2 also says that changes after the certificate that fall under annex B need an impact report (arts. 175/15 and following). The record gives only the annex A case, which is the one that leads to an impact study; the linked record states both.",
+          "proposedCorrection": "Optionally add the annex B case.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f00488dae282b22f62f09f76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6dada2869b25d7df4ba84df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cf84f0e196c86d1cb10fcee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e695e24fd2478a02ea3febe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30b4a2b7a457310c52c1338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d0658cf287a25b0f33b3d66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ba0fad6d088164a6ff2e6ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2935b3554a9df53d7a722a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5d0b3e9d4f25844c48c4934",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec2b77c66db91a1f9068101",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6ac01a69d6f69ae2216960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0ac2d0ea1e2ae21bcc8af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa9ca006f8b4ddc3a1c3ce9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 175/5: decisions of the steering committee"
+        }
+      ],
+      "unreadSources": ["French text of the Brussels Planning Code: not archived."],
+      "notes": "Read arts. 175/2, 175/3, 175/5 to 175/8, 175/20, 175/21, 204 and 205. Cost, contract duty, both routes to an impact study and the certificate exception match. The start date 1 September 2019 is the Justel note on art. 175/7 (ORD 2017-11-30/19, art. 116).",
+      "attestation": {
+        "propositionSha256": "79053cbb809c6c7937acd03e7f5e2deaf349de779fadc0a03ee24191086a2dda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Archived Justel consolidation updated to 27 October 2026 shows art. 175/7 in this wording since 1 September 2019; later amendments were not checked."
+      },
+      "dependencyDigests": {
+        "lk-d10a5c87-8c07-4a60-9b74-d1321434d7e8": "53f654149126b005cf376cd1ae330582ba035c30b3cfaa341c53a24b95026694"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run by the remote factory executor at 71e5f056b40392de4f93623ea5f0a3a1b2c00dbc"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 10.1,
+      "detail": "run by the remote factory executor at 71e5f056b40392de4f93623ea5f0a3a1b2c00dbc"
+    }
+  ]
+}
