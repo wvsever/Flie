@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-291f901e-b886-4f8f-befb-11ffb8d51c0f",
   "kind": "obligation",
-  "title": "Environmental warning and alarm phase notifications",
+  "title": "VLAREM II art. 4.4.5.5: the environmental enforcement division tells the operators concerned, the other regions, neighbouring countries and the press when the winter-smog warning or alarm phase (SO2 and NO2) starts and ends",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,6 +15,56 @@
       "versionStart": "2008-05-21",
       "versionEnd": "",
       "quote": "De Afdeling, bevoegd voor milieuhandhaving deelt aan de betrokken exploitanten mee wanneer de waarschu-wingsfase of de alarmfase ingaan en ook wanneer ze eindigen. Deze gegevens worden tegelijkertijd meegedeeld aan de andere gewesten, aan de buurlanden en aan de pers."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-4f413e0598b86dc694f12ed4",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze afdeling zijn van toe­pas­sing op de in de eerste klasse inge­deelde inrichtingen waarvan de totaal door de inrich­ting geloosde emis­sies voor één of meer para­me­ters meer bedragen dan de volgende emis­sie­waarden:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-68572476d17c4d9ba5304937",
+      "versionId": "",
+      "versionStart": "2013-09-20",
+      "versionEnd": "",
+      "quote": "1° ofwel het gemeten glijdend 24-uurgemiddelde (over een periode van 24 opeenvolgende uren) van zwaveldioxyde in de omgevingslucht hoger is dan 190 µg/m3;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-68572476d17c4d9ba5304937",
+      "versionId": "",
+      "versionStart": "2013-09-20",
+      "versionEnd": "",
+      "quote": "2° ofwel gedurende drie opeenvolgende uren het gemeten uurgemiddelde van stikstofdioxide in de omgevingslucht hoger is dan 150 µg/m3."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0ca45d75c7dbd3f9efcfa7d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° ofwel het gemeten glijdend 24-uurgemiddelde (over een periode van 24 opeenvolgende uren) van zwaveldioxyde in de omgevingslucht hoger is dan 250 µg/m3;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0ca45d75c7dbd3f9efcfa7d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° ofwel het gemeten glijdend uurgemiddelde van stikstofdioxyde in de omgevingslucht hoger is dan 200 µg/m3."
     }
   ],
   "actor": {
@@ -25,12 +75,26 @@
     "text": "Notify affected operators of beginning and ending of warning or alarm phases; communicate simultaneously to other regions, neighbouring countries and press.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The operators concerned are those of class 1 installations whose total emissions exceed the values of art. 4.4.5.1 for one or more parameters.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Warning phase (art. 4.4.5.3 § 1): sliding 24-hour average of sulphur dioxide above 190 µg/m³, or hourly average of nitrogen dioxide above 150 µg/m³ during three consecutive hours.",
+      "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "Alarm phase (art. 4.4.5.4 § 1): sliding 24-hour average of sulphur dioxide above 250 µg/m³, or sliding hourly average of nitrogen dioxide above 200 µg/m³.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule."
+    "LR5 improvement 2026-12-25: the smog phases, their thresholds and the operators concerned added. The thresholds at which the phases end and the measures of art. 4.4.5.2 are not claimed.",
+    "Reading of the archived plain-text VLAREM II consolidation. Permit conditions, later amendments and the authentic publication were not checked. Research proposition only; empty arrays do not establish that no other conditions or exceptions exist. Not legal advice and no executable rule."
   ],
   "review": null
 }

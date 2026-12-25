@@ -105,6 +105,36 @@
       "versionStart": "2011-03-31",
       "versionEnd": "",
       "quote": "Bij handelingen aan meergezinswoningen, waarbij de constructie na de handelingen toegangsdeuren tot wooneenheden op meer dan twee niveaus en minstens zes wooneenheden bevat"
+    },
+    {
+      "id": "e11",
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+      "passageId": "p-cca9febd024cd0b9146580a3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor die gebouwen, die uit verschillende aansluitende delen bestaan, zijn de bepalingen van de verordening die gelden voor de verdiepingen en voor de trappen naar andere niveaus alleen van toepassing op de onderdelen die toegangsdeuren tot wooneenheden op meer dan twee niveaus hebben.\nBij handelingen aan kamerwoningen, studentenhuizen en studentengemeenschapshuizen,"
+    },
+    {
+      "id": "e12",
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+      "passageId": "p-86f1ea86b01b2451b022e817",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de gelijkvloerse verdieping, met uitzondering van trappen naar andere niveaus, blijven de toepassingsvoorwaarden van artikel 5 onverkort gelden."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-accessibility-decree-2009",
+      "sourceSha256": "6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060",
+      "passageId": "p-0ddbd4a04389aa4f9f7d576c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de gelijkvloerse verdieping, met uitzondering van trappen naar andere niveaus, blijven de toepassingsvoorwaarden van artikel 5 onverkort gelden."
     }
   ],
   "actor": {
@@ -139,12 +169,12 @@
   ],
   "exceptions": [
     {
-      "text": "In buildings made of several connected parts, the provisions for upper floors and stairs to other levels apply only to the parts with unit doors on more than two levels.",
-      "evidenceIds": ["e3"]
+      "text": "Multi-family dwellings, rooming houses, student houses and student community houses (first and second subparagraphs) made of several connected parts: the provisions for upper floors and for stairs to other levels apply only to the parts that have entrance doors to units on more than two levels. The third subparagraph has no such rule for care, welfare, boarding and penal institutions.",
+      "evidenceIds": ["e11", "e3", "e4"]
     },
     {
-      "text": "Historical transition (art. 35/1): for permit applications filed before 1 January 2013, arts. 15, 16 and 18-26 applied only above three levels (six units or twenty rooms).",
-      "evidenceIds": ["e7", "e8"]
+      "text": "Historical transition (art. 35/1): for permit applications filed before 1 January 2013, arts. 15, 16 and 18-26 applied only above three levels (six units or twenty rooms); for the ground floor, except stairs to other levels, the conditions of art. 5 stayed fully applicable.",
+      "evidenceIds": ["e7", "e8", "e12", "e13"]
     }
   ],
   "timing": [],
@@ -158,8 +188,9 @@
     "Package rq-e665a5d557bfbd537394a1ea10086b06 (p-cca9febd…), rq-76326adb9a58a2e102b57bb7e05e13f8 (p-1d552d7e…, explanatory report) and rq-2a37569f944fddc9bee0bd87e459b267 (p-86f1ea86…, p-0ddbd4a0…). Source: Flemish government decree of 5 June 2009 establishing a regional urban-planning regulation on accessibility (gewestelijke stedenbouwkundige verordening toegankelijkheid), Codex Vlaanderen consolidation 'geldt op 07/12/2026' (archived HTML, SHA-256 6c5bf5bd…). The article's own Codex version date is quoted; amendments after the archive date were not checked.",
     "Applies only to works on publicly accessible constructions that need an urban-planning (now environmental) permit or a notification, within the scope of arts. 2 to 10; the regulation's references to the 1999 planning decree and the 'stedenbouwkundige vergunning' have to be read with the current Flemish Spatial Planning Code and Environmental Permit Decree, which were not read. The permitting authority may grant deviations under art. 33.",
     "Six-unit threshold checked: art. 5 as quoted is the text that art. 5 of the decree of 18 February 2011 (`flemish-accessibility-amendment-decree-2011-02-18`) substituted, with 'minstens zes wooneenheden' on more than two levels. The 2011 report explains the dropped term 'groepswoningbouw', the counting of physically connected buildings and the public side of unit doors, but says nothing about the number of units. The 2009 explanatory report (p-1d552d7e…) is itself inconsistent: 'meer dan 6 wooneenheden' in scope, yet only buildings with 'minder dan 6 wooneenheden' excluded. The original 2009 article is not archived. The article in force ('at least six') governs; the report is quoted only for its explanation of common parts and levels.",
-    "Art. 20 § 5 exempts these buildings from the stair rules when they have a lift meeting art. 21 (see the stair proposition).",
+    "Art. 20 § 5 exempts the buildings of art. 5, first and second subparagraphs, from the stair rules when they have a lift meeting art. 21 (see the stair proposition); it does not name the institutions of the third subparagraph.",
     "Flie could hold these figures as a checklist for the office or site supervisor on a Flemish job whose permit imposes the accessibility regulation (art. 11); the permitted plans and permit conditions prevail, and Flie must not declare a building compliant.",
+    "LR5 improvement 2026-12-25: the rule for connected parts limited to the first and second subparagraphs, and the ground-floor rule of art. 35/1 added.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
   ],
   "secondOpinions": [
@@ -176,14 +207,5 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62",
-    "propositionSha256": "31a91b9e330ed0fc67b53b01c95558b522d0448cb440dcefd75ca9d3cbdfbc0a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): main's quotes of art. 5 of the amending decree of 18 February 2011 confirm that 'at least six units' on more than two levels is the substituted text in force, and the limitation now explains the 2009 report's inconsistency; thresholds and counting rule still match. Register moved with main to the building-accessibility entry; a site checklist for permitted works on publicly accessible buildings in Flanders."
-  }
+  "review": null
 }

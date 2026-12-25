@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c817276aa66e2f25cb3a06ca",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-opus-round7-20261225-c",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b1743448f3e9a210f6c81bd8fdb2cb27114d68a7",
+  "startedAt": "2026-12-25T08:35:46Z",
+  "completedAt": "2026-12-25T08:39:04Z",
+  "assigned": [
+    "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+    "lk-d15624e2-ede4-4f25-a8f7-4c11c9e62d17",
+    "lk-48bcf631-5399-4706-a791-82abc9e62d12",
+    "lk-350ba6c9-6e8c-4f9c-a3be-0ff0a7c49b12",
+    "lk-df66a17f-420f-443e-bc04-79dfb8d51c13",
+    "lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0b",
+    "lk-dc72be72-8b17-4b38-a5d2-b9d9a7c49b1d",
+    "lk-6d7defa0-94e0-4fc5-a186-a852a7c49b11",
+    "lk-b2ac177a-99e0-4aeb-b383-776eb8d51c24",
+    "lk-a5b2d425-3c9a-4450-bd4c-fbafb8d51c28",
+    "lk-0e6d832e-1b3f-49f7-adf3-c6c4c9e62d10",
+    "lk-ddf2acf3-1cd4-46cc-ac04-d058a7c49b10",
+    "lk-4b960715-2235-4b4d-aa5d-6789a7c49b0c",
+    "lk-e8d1f4c1-7964-4346-a27c-22a1a7c49b21",
+    "lk-c7305b85-b891-4177-aae5-3b60c9e62d0e",
+    "lk-ee22fec5-44a6-46d7-a90e-40a5c9e62d19",
+    "lk-8baa740c-3c35-45d5-ae1c-c54ba7c49b25",
+    "lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20",
+    "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+    "lk-78dd78e3-5866-4572-a7ff-e1e0a7c49b29",
+    "lk-9cae96df-4ab8-4f46-ac7c-5af2a7c49b28"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+      "inputSha256": "fd309d91b430401a7393194a905144c7446ee1a0bdd01dae6716e8191e9d3585",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 5.19.2.3.1 limits subsection 5.19.2.3 to wood impregnation installations where treatment takes place in pressure vessels; dipping at atmospheric pressure is governed by subsection 5.19.2.2. The title, action and empty conditions present the post-vacuum as a duty for wood preservation in general; the actor only points to an article number.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition \"wood impregnation installation in which treatment takes place in pressure vessels (art. 5.19.2.3.1)\", name it in the actor and title, and cite art. 5.19.2.3.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71a5cd3ca7099c51655d3138",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cae96df4ab86f46dc7c5af2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd309d91b430401a7393194a905144c7446ee1a0bdd01dae6716e8191e9d3585",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Only wood impregnation plants with pressure vessels; buying or fitting treated wood does not trigger it.",
+        "blind": true
+      },
+      "notes": "Post-vacuum duty itself matches the text. Non-trigger: brushing or atmospheric dipping."
+    },
+    {
+      "propositionId": "lk-d15624e2-ede4-4f25-a8f7-4c11c9e62d17",
+      "inputSha256": "fceeb4a0af50605cecc7a7e90b5094a7e6037c4ee8dbdbdad41081738a447552",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The rule is a siting rule (heading \"Verbods- en afstandsregels\", section 5.9.4 on the location of pig houses). Art. 3.2.1.1 disapplies siting rules (inplantingsregels) for an existing establishment, its permitted change and permit renewal where they would prevent the acquired right to operate, unless the environmental conditions say otherwise; art. 3.2.2.2 disapplies them for changes up to 100 % of the operation allowed on 1 January 1993, and gives a similar rule where the siting rule applies only through a later plan or list change. The record states an unqualified prohibition on operating.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the exceptions of arts. 3.2.1.1 and 3.2.2.2 with their evidence, and the parallel rule for new establishments in art. 3.1.1, paragraph 5, or state expressly that the existing-establishment regime limits the prohibition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abe1c419dcdd3e2b1f23129a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d15624e2ede4cf25c8f74c11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a2a056303b4e3e08c6dade",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fceeb4a0af50605cecc7a7e90b5094a7e6037c4ee8dbdbdad41081738a447552",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addressed to pig farm operators; a contractor only meets it as background when building a pig house for a client.",
+        "blind": true
+      },
+      "notes": "Both location grounds and \"wholly or partly\" are correct and alternative. VLAREM II does not define inplantingsregels in the provisions read; the classification as a siting rule follows from the heading and subject."
+    },
+    {
+      "propositionId": "lk-48bcf631-5399-4706-a791-82abc9e62d12",
+      "inputSha256": "1c130955e281291e3c4a4dbff9e462dbec3a7566d33767f633ed1724c5b1aec8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 5.41.1.1 limits chapter 5.41 to establishments of rubric 41 (textiles). Neither the title, actor, action nor conditions says so; \"Operator within article 5.41.1.5 scope\" is not understandable alone, and the title reads as a general duty for any user of environmentally hazardous substances.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title \"Textile establishments: minimise environmentally hazardous substances\"; actor \"Operator of a textile establishment of rubric 41\"; add this as a condition citing art. 5.41.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2a5e9be407513beec617d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48bcf63153999706b79182ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df5211b697bf0147f795cc1b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c130955e281291e3c4a4dbff9e462dbec3a7566d33767f633ed1724c5b1aec8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to classified textile establishments (rubric 41); not to construction work or to hazardous substances used on sites.",
+        "blind": true
+      },
+      "notes": "Action matches paragraph 1. Paragraphs 2 to 4 (substances to replace or banned) are separate rules."
+    },
+    {
+      "propositionId": "lk-350ba6c9-6e8c-4f9c-a3be-0ff0a7c49b12",
+      "inputSha256": "0cf18df881b4d4094814df63302de8f140a6be383623b78b285758d5a2e7aa6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Two duties with different triggers are combined: continuous record keeping, and transfer of information when the operator changes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split off the transfer duty or record why the two are kept together.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ca2c8ed58b8d8878a5262a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-350ba6c96e8c7f9c43be0ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73e99e509109228d03df1c06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0cf18df881b4d4094814df63302de8f140a6be383623b78b285758d5a2e7aa6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to operators of extractive waste facilities (rubric 2.3.11), such as quarries, not to ordinary construction employers.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.2.6.0.1 and 5.2.6.10.1: art. 5.2.6.9.1 is not among the provisions disapplied for inert or non-hazardous waste."
+    },
+    {
+      "propositionId": "lk-df66a17f-420f-443e-bc04-79dfb8d51c13",
+      "inputSha256": "3d08fff34aef40ad8196e6a584095246484662dc175b732b3ca22099c276f3bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The permission belongs to section 4.2.8, which only covers discharges in a municipality whose municipal zoning plan is final, and to subsection 4.2.8.1, limited to the outlying area still to be optimised individually or collectively. Under arts. 4.2.1.1 and 6.2.2.1.1, household wastewater from dwellings, and other household wastewater up to 600 m3/year, is governed by part 6 and not by this article. None of these limits is recorded, so the permission reads as general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: final municipal zoning plan; individually or collectively to be optimised outlying area; classified household wastewater discharge of part 4 (not from dwellings and above 600 m3/year). Cite arts. 4.2.8.1.1, 4.2.1.1 and 6.2.2.1.1 and refer to art. 6.2.2.1.2 for part 6 discharges.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ade900fb6d850442a939c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df66a17f420f743e8c0479df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c939918421ef9bebe9b391cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d08fff34aef40ad8196e6a584095246484662dc175b732b3ca22099c276f3bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a company site or a building it constructs discharges household wastewater and the road has no public sewer.",
+        "blind": true
+      },
+      "notes": "The two recorded conditions are correctly cumulative (\"en bovendien\"). Art. 4.2.1.3 paragraph 3 (version 1 October 2019) is consistent with the no-sewer condition."
+    },
+    {
+      "propositionId": "lk-ebc1cedf-e7dd-44cf-a647-fb0ea7c49b0b",
+      "inputSha256": "2f62d53b9f8b437882151e33f5e92b8f73fea514f26741e7d3339e83dbcfa333",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The annex can be identified: the passage is part of annex 5.17.5 (corrosion and corrosion protection), point 3.2.1, on underground storage tanks and pipes in contact with the ground. The limitation still calls the label unreliable, and the condition omits \"underground\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name annex 5.17.5, point 3.2.1, and make the condition \"cathodically protected underground metal tank\".",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Point 3.1 describes what follows as \"concrete richtlijnen en vereisten\" and accepts the listed standards or equivalent guidelines as code of good practice; the record states an unqualified obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that annex 5.17.5 point 3.1 also accepts the listed or equivalent guidelines as code of good practice.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac07e306df4ffd434a0a0d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebc1cedfe7ddf4cf4647fb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ab20279cc1ddbee380faa6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f62d53b9f8b437882151e33f5e92b8f73fea514f26741e7d3339e83dbcfa333",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor installing or backfilling an underground metal tank with cathodic protection.",
+        "blind": true
+      },
+      "notes": "Coating properties and removal of stones match the text. The duty to have cathodic protection is laid down elsewhere and is not claimed."
+    },
+    {
+      "propositionId": "lk-dc72be72-8b17-4b38-a5d2-b9d9a7c49b1d",
+      "inputSha256": "127f03621adabbb9ff333e233071911a80b17779f0559259226701631b3ee7dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Section 5.2.5 covers only monolandfills for dredged sediment (rubric 2.3.7, a), art. 5.2.5.1.1). The actor says \"Landfill operator\"; other landfills follow art. 5.2.4.6.1 paragraph 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor \"Operator of a dredged-sediment monolandfill (rubric 2.3.7, a)) in aftercare\".",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The last sentence is not recorded: if the operator does not carry out the measures in time, OVAM may have them carried out at the operator's expense.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add this consequence, or a separate record with OVAM as actor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0b831da3c4246752330e22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc72be728b176b3805d2b9d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f53fd27eec3fbe90b761429",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "127f03621adabbb9ff333e233071911a80b17779f0559259226701631b3ee7dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to the operator of a dredged-sediment monolandfill in aftercare, not to a company that only delivers sediment.",
+        "blind": true
+      },
+      "notes": "Notification, approval split (OVAM for groundwater, supervisor for the rest) and cost rule are supported."
+    },
+    {
+      "propositionId": "lk-6d7defa0-94e0-4fc5-a186-a852a7c49b11",
+      "inputSha256": "a86bdad3725e8a21d52aa2e05d49ab20d812228588e5c57f081824da8d65a50b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.2.6.0.1 paragraph 2 disapplies the whole of art. 5.2.6.8.1 for inert waste, for waste from peat, and for non-hazardous non-inert waste, unless deposited in a category A facility. Art. 5.2.6.10.1 paragraph 3 also disapplies paragraph 4 for certain facilities that stopped accepting waste before 1 May 2006 or were completing closure, and were actually closed by 31 December 2010. The record has no exception, so a guarantee duty appears for facilities that have none.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both exceptions with evidence from arts. 5.2.6.0.1 paragraph 2 and 5.2.6.10.1 paragraph 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88d50218094b45b687def22d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d7defa094e03fc58186a852",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39a18eb7bd0d77dfff9e370c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a86bdad3725e8a21d52aa2e05d49ab20d812228588e5c57f081824da8d65a50b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to extractive waste facilities subject to a financial guarantee, not to ordinary construction companies.",
+        "blind": true
+      },
+      "notes": "Periodic adjustment and its link to the waste management plan match paragraph 4."
+    },
+    {
+      "propositionId": "lk-b2ac177a-99e0-4aeb-b383-776eb8d51c24",
+      "inputSha256": "913c1afd461f9a0e1cb0a7242d7cb24967802f60b4b482e4d8ef78453c13267a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17b38cddffbcef15d0b4da57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2ac177a99e0aaeb7383776e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aa62763a5e874c4980488d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "913c1afd461f9a0e1cb0a7242d7cb24967802f60b4b482e4d8ef78453c13267a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Addressed to funeral homes of rubric 35; relevant to a contractor only as a design requirement of a client.",
+        "blind": true
+      },
+      "notes": "Read arts. 5.35.1.1 to 5.35.1.4. Items 1 to 4 are the loading area, body care room, storage room and viewing room; item 5 (waiting room) is rightly not included."
+    },
+    {
+      "propositionId": "lk-a5b2d425-3c9a-4450-bd4c-fbafb8d51c28",
+      "inputSha256": "52c176ed7166c3bab42bab68be2d289c61da4a7ce5bfafc73d9d5546b2302d1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 2.14.1.1 limits chapter 2.14 to waves of 100 kHz to 300 GHz from fixed and temporary transmitting antennas and excludes mobile antennas and certain medical and industrial sources.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add this scope as a condition citing art. 2.14.1.1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23094e71cba3420ea667b22b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5b2d4253c9ab4500d4cfbaf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-445476e6c7e0245af94c2e77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision laying down the measurement procedure and strategy for electromagnetic waves"
+      ],
+      "attestation": {
+        "propositionSha256": "52c176ed7166c3bab42bab68be2d289c61da4a7ce5bfafc73d9d5546b2302d1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A task of the minister; it puts no duty on a construction company.",
+        "blind": true
+      },
+      "notes": "Actor and action match the text."
+    },
+    {
+      "propositionId": "lk-0e6d832e-1b3f-49f7-adf3-c6c4c9e62d10",
+      "inputSha256": "54881e136c01332709307cc62845420e38e8d381b96b33bc8d3275bb141a09bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "\"Subdepartment\" does not say which part of the decree is meant; it is subsection 5.2.2.3 (subafdeling).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"Subsection 5.2.2.3 (storage and composting of green waste, VFG waste and organic-biological industrial waste) applies to ...\".",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-783ef937ceb5564dc2b2c54b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e6d832e1b3f19f7fdf3c6c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82289a705bd600c29446d272",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54881e136c01332709307cc62845420e38e8d381b96b33bc8d3275bb141a09bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Scope rule for facilities composting green, VFG or organic industrial waste; ordinary construction activity is outside it.",
+        "blind": true
+      },
+      "notes": "Checked against rubric 2.2.3 in the archived list of 3 November 2026: a) green waste, b) VFG waste, c) organic waste. Headings d), e) and f) have their own subsections."
+    },
+    {
+      "propositionId": "lk-ddf2acf3-1cd4-46cc-ac04-d058a7c49b10",
+      "inputSha256": "cf884d300b146ccea014c4a6e891b20e208eb027f2768edd4a411bf921fe40aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-947e30ebf4b0082cb93a782a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddf2acf31cd476ccdc04d058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1991621b8bbbadb164d30096",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf884d300b146ccea014c4a6e891b20e208eb027f2768edd4a411bf921fe40aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Can concern a contractor that puts extractive waste back in quarry voids for rehabilitation or construction purposes.",
+        "blind": true
+      },
+      "notes": "Three aims are correctly cumulative. Read arts. 5.2.6.0.1, 5.2.6.5.1, 5.2.6.6.1 and 5.2.6.7.1; art. 5.2.6.4.1 is not among the provisions disapplied for inert waste. Non-trigger: filling with material that is not extractive waste."
+    },
+    {
+      "propositionId": "lk-4b960715-2235-4b4d-aa5d-6789a7c49b0c",
+      "inputSha256": "c55691b71ea67501ccb8dc11adc301691626b6e008b25432ea2a37e53d187e91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Two duties are combined: use of a recognised laboratory for control analyses, and recognition of the operator for in-house acceptance analyses.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Split, or record why they are kept together.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d03b634d01b0d16ad2f819b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b96071522356b4d5a5d6789",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d6b83ab9b1648295339d474",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c55691b71ea67501ccb8dc11adc301691626b6e008b25432ea2a37e53d187e91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to landfill operators and their laboratories, not to a company delivering waste.",
+        "blind": true
+      },
+      "notes": "The second subparagraph (approval of methods, sampling) is not claimed. Section 5.2.4 covers the operation and aftercare phases."
+    },
+    {
+      "propositionId": "lk-e8d1f4c1-7964-4346-a27c-22a1a7c49b21",
+      "inputSha256": "34d749c31ac88d736c1f10975cd2ca9a9f063613b939668201ab1a044fdf77d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.5.7.1 disapplies the construction and installation rules of chapter 6.5 for existing tanks, that is tanks first filled before 1 August 1995; a replacement tank must comply. The record gives no exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception for tanks first filled before 1 August 1995, with the rule on replacement tanks, citing art. 6.5.7.1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 6.5.1.1 limits the chapter to private storage installations with a heating oil tank under 5,000 kg, serving to heat a property mainly used as a dwelling. Title and actor say \"fuel tank\" and \"in scope of chapter 6.5\" without stating this, so a site diesel tank or a larger tank seems covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in title, actor and conditions: private heating oil tank under 5,000 kg for a property mainly used as a dwelling (art. 6.5.1.1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d72ab8a6af570589a25fd358",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34d749c31ac88d736c1f10975cd2ca9a9f063613b939668201ab1a044fdf77d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor installing or backfilling a domestic heating oil tank.",
+        "blind": true
+      },
+      "notes": "The sieve limit (at most 15 % of dry mass through 1.25 mm) is correct. The article is in section 6.5.3 on underground tanks."
+    },
+    {
+      "propositionId": "lk-c7305b85-b891-4177-aae5-3b60c9e62d0e",
+      "inputSha256": "8595d899d544a0d1a98fc39dc90dab32d6f4e047b53b116392ed1463566e2c08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 5.51.3.1 paragraph 1 places the risk analysis on the user (gebruiker), and the annex concerns GMOs and/or pathogens. The record names neither.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor \"User carrying out contained use of GMOs and/or pathogens\"; name annex 5.51.3, part 1, B, point 7 and drop the note that the annex is unidentified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c38d5718d72e9ec632f8207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7305b85b89161777ae53b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf639296fe836e07187147e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8595d899d544a0d1a98fc39dc90dab32d6f4e047b53b116392ed1463566e2c08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns contained use of genetically modified organisms or pathogens, such as laboratories; not construction work.",
+        "blind": true
+      },
+      "notes": "Confirmation of the final classification by a review of the completed analysis is supported."
+    },
+    {
+      "propositionId": "lk-ee22fec5-44a6-46d7-a90e-40a5c9e62d19",
+      "inputSha256": "eb864f8eec5baec2f78efca7d41d5323933e0a7d8e7e11cc1e181bce1e40994d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 1.3.4.1 (version 24 June 2021) concerns the Flemish Environment Agency entity competent for air, which runs the measuring networks. \"Party conducting immission measurements\" suggests private parties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor \"Flemish Environment Agency entity competent for air, for the measurements of art. 1.3.4.1\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee43945e5b612f891767ea6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee22fec544a676d7a90e40a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb4fa37b2befc673f9a2ddcc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eb864f8eec5baec2f78efca7d41d5323933e0a7d8e7e11cc1e181bce1e40994d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Concerns the government air quality networks of the Flemish Environment Agency, not construction companies.",
+        "blind": true
+      },
+      "notes": "Reference standard correctly reproduced."
+    },
+    {
+      "propositionId": "lk-8baa740c-3c35-45d5-ae1c-c54ba7c49b25",
+      "inputSha256": "21e14a7daf43596cfb34366c6c9a206db755d29a7b47713d0f570472db63af46",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 5.7.3.1 paragraph 1 limits section 5.7.3 to rubric 7 establishments producing sulphur dioxide, sulphur trioxide, sulphuric acid or oleum. No field states this; \"installation covered by article 5.7.3.3\" is circular, so the monitoring duty could be read as applying to any SO2 source, such as combustion plants.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name these production plants in title, actor and conditions, citing art. 5.7.3.1 paragraph 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad30a20f6025448d136739c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8baa740c3c3505d5fe1cc54b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18d02a4e9fe22d487735f4f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "21e14a7daf43596cfb34366c6c9a206db755d29a7b47713d0f570472db63af46",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to plants producing sulphur dioxide, sulphur trioxide, sulphuric acid or oleum.",
+        "blind": true
+      },
+      "notes": "Continuous monitoring, operator cost and the minimum of three years match the text."
+    },
+    {
+      "propositionId": "lk-8de5ce5d-b155-4824-aea5-4e7ea7c49b20",
+      "inputSha256": "983737ef4ed65127403d14108aaff1a71ca498a1cd822477c663ada805d82a15",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.5.7.1 disapplies the construction and installation rules of chapter 6.5 for existing tanks (first filled before 1 August 1995); a replacement tank must comply. Only the exception for above-ground tanks without suction is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exception for tanks first filled before 1 August 1995, with the rule on replacement tanks, citing art. 6.5.7.1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 6.5.1.1 limits the chapter to private storage installations with a heating oil tank under 5,000 kg, serving to heat a property mainly used as a dwelling. Title and actor say \"fuel tank\" and \"in scope of chapter 6.5\" without stating this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in title, actor and conditions: private heating oil tank under 5,000 kg for a property mainly used as a dwelling (art. 6.5.1.1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-708dcd5c53bb0456b9209ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de5ce5db15598241ea54e7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8d1f4c179641346b27c22a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "983737ef4ed65127403d14108aaff1a71ca498a1cd822477c663ada805d82a15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a contractor or installer placing a domestic heating oil tank.",
+        "blind": true
+      },
+      "notes": "The recorded action and local exception match art. 6.5.1.4."
+    },
+    {
+      "propositionId": "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
+      "inputSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action makes recognition for \"discipline article 6, 7°, c)\" the operative test. The binding articles 5.55.1.2 and 6.9.1.1 (version 6 October 2024) require a drilling company recognised for the relevant discipline of art. 6, 7°, a) of VLAREL. In the archived VLAREL, 7°, a), 3) is stability and geotechnical borings and 7°, c) is the fire-protection equipment company. The last limitation mentions this, but the action still states the wrong recognition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the action require recognition as drilling company under art. 6, 7°, a), 3) VLAREL, cite arts. 5.55.1.2 and 6.9.1.1, and keep the annex wording \"7°, c)\" as a noted outdated reference.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Arts. 5.55.1.2 and 6.9.1.1 require recognition only if the activity is not excluded from the drilling company scope. Art. 6, 7°, a) VLAREL excludes borings under the Soil Decree, foundation borings, drainage, hand borings and horizontal borings not subject to a permit; discipline 3) also excludes borings of rubrics 55.2 and 55.3. The exceptions field is empty while the action says \"Only\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add these exclusions as exceptions, with evidence from VLAREM II arts. 5.55.1.2 and 6.9.1.1 and VLAREL art. 6, 7°, a).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The second limitation says the VLAREL recognition rules were not read; the last limitation quotes them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Remove the outdated statement.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca45f1679cce85ee627f1080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af4328cab758ed4881892285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f10454682d6b368ee3757b8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["ISO 22475-1:2006, ISO/TS 22475-2:2006 and SB260 chapter 22"],
+      "attestation": {
+        "propositionSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly relevant to construction companies that carry out or order geotechnical borings.",
+        "blind": true
+      },
+      "notes": "Quality system alternatives, geotechnical expert and 1 January 2015 are correct. A limitation says an earlier version was reviewed; it shows no verdict on this digest."
+    },
+    {
+      "propositionId": "lk-78dd78e3-5866-4572-a7ff-e1e0a7c49b29",
+      "inputSha256": "28dd1cefd02a2fa6283dda1c367030f634024b7c0867364e47ba112967cf2939",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Under arts. 4.2.1.1 and 6.2.2.1.1, discharges from dwellings and other household discharges up to 600 m3/year fall under part 6. Art. 6.2.2.2.1 paragraph 1 sets the same composition limits there, so the outcome does not change, but the legal basis does.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that this article covers part 4 discharges and refer to art. 6.2.2.2.1 for the others.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Item 2°, c) bans substances that can make (kunnen maken) sewer water toxic or dangerous; the action says \"making\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write \"substances that may make sewer water toxic or dangerous\".",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-702c0552d8fcfc3f14a01661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78dd78e358667572e7ffe1e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-739215dc2830ba007c77a3a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "28dd1cefd02a2fa6283dda1c367030f634024b7c0867364e47ba112967cf2939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Household wastewater from company premises or site facilities in a sewered zone is subject to these limits, directly or through the identical part 6 rule.",
+        "blind": true
+      },
+      "notes": "Zoning condition and the limit (above 0.5 g/l) are correct."
+    },
+    {
+      "propositionId": "lk-9cae96df-4ab8-4f46-ac7c-5af2a7c49b28",
+      "inputSha256": "a37be6cc4c8453659bbe2bda8e2ac7ce71500af839c01dc2561e81437634ce04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a672e2bbb41219d98cbca47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cae96df4ab86f46dc7c5af2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0d4a4c29bd4285d81f5a785",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Regulation (EC) No 1907/2006, art. 67 and Annex XVII"],
+      "attestation": {
+        "propositionSha256": "a37be6cc4c8453659bbe2bda8e2ac7ce71500af839c01dc2561e81437634ce04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use restricted substances, mixtures and articles; the REACH Annex XVII conditions then apply.",
+        "blind": true
+      },
+      "notes": "Conditions and both research exceptions match the text. The article repeats REACH art. 67; the regulation itself, including placing on the market, was not checked here."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.2,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 6.5,
+      "detail": "run once by the orchestrator at b1743448f3e9a210f6c81bd8fdb2cb27114d68a7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

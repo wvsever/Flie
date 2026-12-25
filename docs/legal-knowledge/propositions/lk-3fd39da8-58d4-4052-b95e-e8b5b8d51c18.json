@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-3fd39da8-58d4-4052-b95e-e8b5b8d51c18",
   "kind": "deadline",
-  "title": "Historical extractive waste facility transition periods",
+  "title": "VLAREM II art. 5.2.6.10.1 § 1: extractive-waste facilities permitted or operating on 1 May 2008 had to comply with section 5.2.6 by 1 May 2012, some by 1 May 2014 or within their own periods; not for facilities closed on 1 May 2008",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,18 +15,58 @@
       "versionStart": "2008-08-25",
       "versionEnd": "",
       "quote": "§ 1. Een afvalvoorziening waaraan een vergunning is verleend of die al in bedrijf is op 1 mei 2008, moet uiterlijk op 1 mei 2012 aan de bepalingen van deze afdeling voldoen, behalve de afvalvoorzieningen, vermeld in artikel 5.2.6.8.1, § 1, die uiterlijk op 1 mei 2014 aan de bepalingen van deze afdeling moeten voldoen, en de voorzieningen, vermeld in artikel 5.2.6.7.1, § 4, die binnen de daar aangegeven termijnen aan de bepalingen van deze afdeling moeten voldoen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-16a809f212b3d35a4fe16c72",
+      "versionId": "",
+      "versionStart": "2008-08-25",
+      "versionEnd": "",
+      "quote": "§ 1. De bepalingen van deze afdeling zijn van toepassing op de inrichtingen, vermeld in rubriek 2.3.11 van de indelingslijst."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "sourceSha256": "7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5",
+      "passageId": "p-9bc3cc93b68dd128eee8270e",
+      "versionId": "",
+      "versionStart": "2026-12-12",
+      "versionEnd": "",
+      "quote": "1° winningsafval : afval dat afkomstig is van de prospectie, de winning, de behandeling en de opslag van mineralen en de exploitatie van groeven;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-fb07b75d63add8055124b2e7",
+      "versionId": "",
+      "versionStart": "2008-08-25",
+      "versionEnd": "",
+      "quote": "§ 2. § 1 is niet van toepassing op afvalvoorzieningen die op 1 mei 2008 gesloten zijn."
     }
   ],
   "actor": {
-    "text": "Operator of waste facility permitted or operating on 1 May 2008",
-    "evidenceIds": ["e1"]
+    "text": "Operator of an extractive-waste facility that was permitted or already operating on 1 May 2008.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
     "text": "Comply with provisions of the section within applicable transition period.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Section 5.2.6 concerns extractive waste (waste from prospecting, extracting, treating and storing minerals and from working quarries) at installations of rubric 2.3.11 (arts. 5.2.6.0.1 § 1 and 1.1.2).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "§ 1 does not apply to waste facilities that were closed on 1 May 2008 (§ 2).",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "timing": [
     {
       "text": "1 May 2012 generally; 1 May 2014 for article 5.2.6.8.1 §1 facilities; article 5.2.6.7.1 §4 facilities follow their own periods.",
@@ -35,8 +75,9 @@
   ],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule.",
-    "Historical date or transition, not a new future compliance deadline."
+    "Historical date or transition, not a new future compliance deadline.",
+    "LR5 improvement 2026-12-25: extractive waste named and the exception of § 2 added. § 3 sets aside listed provisions for certain facilities that had stopped or were closing; see lk-7cf6a7af-f853-4eb6-a486-a972c9e62d0a.",
+    "Reading of the archived plain-text VLAREM II consolidation. Permit conditions, later amendments and the authentic publication were not checked. Research proposition only; empty arrays do not establish that no other conditions or exceptions exist. Not legal advice and no executable rule."
   ],
   "review": null
 }

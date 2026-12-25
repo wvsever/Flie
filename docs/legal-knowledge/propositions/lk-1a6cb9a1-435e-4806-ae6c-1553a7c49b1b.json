@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1a6cb9a1-435e-4806-ae6c-1553a7c49b1b",
   "kind": "deadline",
-  "title": "Monolandfill aftercare minimum duration",
+  "title": "VLAREM II art. 5.2.5.6.3 § 1: aftercare of a monolandfill for dredged material (rubric 2.3.7, a) lasts at least 30 years from the supervising authority's report on the final finishing and can be extended by the permitting authority",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,11 +15,51 @@
       "versionStart": "2009-03-01",
       "versionEnd": "",
       "quote": "§ 1. De periode van nazorg voor de monostortplaats bedraagt ten minste 30 jaar. De periode van nazorg vangt aan op datum van het proces-verbaal van de toezichthoudende overheid houdende vaststelling van de definitieve afwerking van de monostortplaats. De vergunningverlenende overheid kan de periode van nazorg verlengen op verzoek van de toezichthoudende overheid of van de Openbare Vlaamse Afvalstoffenmaatschappij en op basis van de evolutie van de grondwaterkwaliteit, het gedrag van de stortplaats, zettingen, de vorming van percolaat of stortgassen, of andere gebeurtenissen die een nadelige invloed op het milieu hebben."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a141c62ce520c22f5603ea60",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Tenzij anders bepaald in de toepasselijke reglementeringen of in de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit moeten de inrichtingen bedoeld in de rubriek 2.3.7, a) van de indelingslijst voldoen aan de door deze subafdeling vastgestelde milieuvoorwaarden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a0b74376fdcf3c78108c966e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afdeling 5.2.5. Monostortplaatsen voor baggerspecie afkomstig uit de oppervlaktewateren behorende tot het openbaar hydrografisch net"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a141c62ce520c22f5603ea60",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "kan worden afgeweken van de door deze afdeling vastgestelde milieuvoorwaarden op voorwaarde dat wordt voldaan aan de bepalingen van de Europese richtlijn 1999/31/EG van 26 april 1999 betreffende het storten van afvalstoffen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a494f39963e0c7188997d67c",
+      "versionId": "",
+      "versionStart": "2009-03-01",
+      "versionEnd": "",
+      "quote": "legt de exploitant een nazorgplan ter goedkeuring voor."
     }
   ],
   "actor": {
-    "text": "Party responsible for monolandfill aftercare",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a monolandfill for dredged material (rubric 2.3.7, a): § 1 names no actor, but § 3 has the operator submit the aftercare plan.",
+    "evidenceIds": ["e1", "e5", "e2"]
   },
   "action": {
     "text": "Provide aftercare for the stated minimum period starting on the date of the supervisory authority report establishing final completion.",
@@ -27,20 +67,30 @@
   },
   "conditions": [
     {
+      "text": "Section 5.2.5 concerns monolandfills for dredged material from the surface waters of the public hydrographic network, rubric 2.3.7, a) (art. 5.2.5.1.1).",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
       "text": "Permit authority may extend at the request of supervisory authority or OVAM based on the stated environmental and landfill factors.",
       "evidenceIds": ["e1"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Applicable regulations or the environmental permit may provide otherwise; the permit may deviate if Directive 1999/31/EC is respected (art. 5.2.5.1.1).",
+      "evidenceIds": ["e2", "e4"]
+    }
+  ],
   "timing": [
     {
-      "text": "At least 30 years.",
+      "text": "At least 30 years from the date of the supervising authority's report recording the final finishing of the landfill.",
       "evidenceIds": ["e1"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+    "LR5 improvement 2026-12-25: limited to monolandfills for dredged material and the operator named. Category 1, 2 and 3 landfills follow art. 5.2.4.5.4 § 1.",
+    "Reading of the archived plain-text VLAREM II consolidation. Permit conditions, later amendments and the authentic publication were not checked. Research proposition only; empty arrays do not establish that no other conditions or exceptions exist. Not legal advice and no executable rule."
   ],
   "review": null
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-0d6b83ab-9b16-4829-a339-d474c9e62d08",
   "kind": "deadline",
-  "title": "Landfill guarantee enforcement notice and response",
+  "title": "VLAREM II art. 5.2.4.7.2: how OVAM can claim on a landfill's financial security: notice of default after a breach of the permit conditions is established, one month for the operator to commit in writing, then execution ex officio",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -35,6 +35,16 @@
       "versionStart": "2008-05-21",
       "versionEnd": "",
       "quote": "De beslissing tot ambtshalve uitvoering wordt per aangetekend schrijven meegedeeld aan de exploitant van de stortplaats alsmede aan de verstrekker van de finan­ciële zekerheid en aan de toezichthoudende overheid."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0d6b83ab9b1648295339d474",
+      "versionId": "",
+      "versionStart": "2008-05-21",
+      "versionEnd": "",
+      "quote": "kan op volgende wijze aan­spraak maken op een gestelde financiële zeker­heid:"
     }
   ],
   "actor": {
@@ -45,7 +55,16 @@
     "text": "OVAM sends registered default notice specifying measures and deadline and copies guarantee provider; if operator fails to commit in writing or later fails to adhere, OVAM decides on execution ex officio and notifies the stated parties.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "OVAM gives notice on a reasoned request of the supervising authority establishing that the permit conditions are not met, or on the basis of its own findings.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The procedure is the way in which OVAM can claim on a financial security that has been given.",
+      "evidenceIds": ["e4"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -55,7 +74,8 @@
   ],
   "quantities": [],
   "limitations": [
-    "Draft archived reading only; verify original, applicable version, sector scope, references, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule."
+    "LR5 improvement 2026-12-25: the trigger for the notice and the purpose of the procedure added. The later steps (specifications and price estimate to the provider, payment of invoices) are not claimed.",
+    "Reading of the archived plain-text VLAREM II consolidation. Permit conditions, later amendments and the authentic publication were not checked. Research proposition only; empty arrays do not establish that no other conditions or exceptions exist. Not legal advice and no executable rule."
   ],
   "review": null
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
   "kind": "obligation",
-  "title": "Wood preservation post-vacuum",
+  "title": "VLAREM II art. 5.19.2.3.5: in wood impregnation installations that treat wood in pressure vessels, a post-vacuum must always follow the actual preservation",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,22 +15,48 @@
       "versionStart": "2009-09-07",
       "versionEnd": "",
       "quote": "Na de eigenlijke verduurzaming van het hout moet altijd een navacuüm volgen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-ee3b80a37c4f180be215d694",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van deze subafdeling zijn van toepassing op de houtdrenkingsinstallaties waarbij de behandeling gebeurt in druktoestellen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-2c3d182c7d48797db010244a",
+      "versionId": "",
+      "versionStart": "2012-03-31",
+      "versionEnd": "",
+      "quote": "§ 1. De bepalingen van deze afdeling zijn van toepassing op de inrichtingen bedoeld in rubriek 19."
     }
   ],
   "actor": {
-    "text": "Operator performing wood preservation within article 5.19.2.3.5 scope",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a wood impregnation installation of rubric 19 that treats wood in pressure vessels.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
     "text": "Apply a post-vacuum after actual wood preservation.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The treatment takes place in pressure vessels (art. 5.19.2.3.1). Treatment by immersion at atmospheric pressure is in subsection 5.19.2.2.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+    "LR5 improvement 2026-12-25: the scope of art. 5.19.2.3.1 added.",
+    "Reading of the archived plain-text VLAREM II consolidation. Permit conditions, later amendments and the authentic publication were not checked. Research proposition only; empty arrays do not establish that no other conditions or exceptions exist. Not legal advice and no executable rule."
   ],
   "review": null
 }

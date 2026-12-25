@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-739215dc-2830-4a00-ac77-a3a4a7c49b2a",
   "kind": "obligation",
-  "title": "Municipal individual wastewater pretreatment condition",
+  "title": "VLAREM II art. 4.2.8.2.1 § 2: classified domestic wastewater (rubric 3.2) in the central area or collectively optimised outlying area preferably goes straight into the public sewer; the municipality may impose an individual pretreatment installation where drainage or the treatment technology requires it",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,22 +15,81 @@
       "versionStart": "2010-03-05",
       "versionEnd": "",
       "quote": "§ 2. In het centrale gebied of het collectief geoptimaliseerde buitengebied wordt het huishoudelijk afvalwater bij voorkeur rechtstreeks geloosd in de openbare riolering. Indien de afwateringssituatie of de aard van de toegepaste zuiveringstechnologie dit vereist, kan door het gemeentebestuur opgelegd worden dat het afvalwater via een individuele voorbehandelingsinstallatie moet worden geleid alvorens te lozen in de openbare riolering."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c26d8e280186c83daef79937",
+      "versionId": "",
+      "versionStart": "2025-04-08",
+      "versionEnd": "",
+      "quote": "- huishoudelijk afvalwater zoals bedoeld in de ru­briek 3.2."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c26d8e280186c83daef79937",
+      "versionId": "",
+      "versionStart": "2025-04-08",
+      "versionEnd": "",
+      "quote": "- de voorwaarden voor het lozen van huishoudelijk afvalwater afkomstig van woongelegenheden, met inbegrip van de eventueel bijbehorende afvalwaterzuiveringsinstallatie;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-c26d8e280186c83daef79937",
+      "versionId": "",
+      "versionStart": "2025-04-08",
+      "versionEnd": "",
+      "quote": "- de voorwaarden voor het lozen van huishoudelijk afvalwater, ander dan afkomstig van woongelegenheden, waarvan het debiet maximaal 600 m3/jaar bedraagt, met inbegrip van de eventueel bijbehorende afvalwaterzuiveringsinstallatie."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-78dd78e358667572e7ffe1e0",
+      "versionId": "",
+      "versionStart": "2010-03-05",
+      "versionEnd": "",
+      "quote": "§ 1. In een gemeente waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld is de lozing van huishoudelijk afvalwater gelegen in het centrale gebied of het collectief geoptimaliseerde buitengebied toegelaten onder de volgende algemene voorwaarden :"
     }
   ],
   "actor": {
-    "text": "Party discharging household wastewater in central or collectively optimised outlying area",
-    "evidenceIds": ["e1"]
+    "text": "Whoever discharges classified domestic wastewater (rubric 3.2) in the central area or the collectively optimised outlying area; the municipality for the power to impose pretreatment.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Prefer direct discharge to public sewer; municipality may require individual pretreatment before sewer discharge where drainage or treatment technology requires it.",
+    "text": "Preferably discharges the wastewater directly into the public sewer, and first leads it through an individual pretreatment installation if the municipality has imposed this.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Chapter 4.2 covers the classified discharge of domestic wastewater of rubric 3.2.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Municipality with a final zoning plan (art. 4.2.8.2.1 § 1).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "The municipality may impose pretreatment where the drainage situation or the nature of the treatment technology used requires it; without that decision there is no pretreatment duty under this paragraph.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Domestic wastewater from dwellings, and other domestic wastewater up to 600 m³ a year, falls under part 6, not under this article (art. 4.2.1.1).",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of the archived plain-text VLAREM II version; article scope, current consolidated and authentic publication, permit conditions, amendments, referenced annexes and transitional rules require verification. The role may be implicit in the passage; confirm the responsible actor. Empty arrays are not findings of absence. No executable rule."
+    "LR5 improvement 2026-12-25: zoning plan and the boundary with part 6 added; the preference and the municipal power kept apart. For dwellings and discharges up to 600 m³ a year, art. 6.2.2.2.1 § 2 has a like rule.",
+    "Reading of the archived plain-text VLAREM II consolidation. Permit conditions, later amendments and the authentic publication were not checked. Research proposition only; empty arrays do not establish that no other conditions or exceptions exist. Not legal advice and no executable rule."
   ],
   "review": null
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-4ade900f-b6d8-4044-ba93-9c75b8d51c12",
   "kind": "deadline",
-  "title": "Historical transition for existing permitted or notified discharges",
+  "title": "VLAREM II art. 4.2.2.3.3: for existing permitted or notified discharges of industrial wastewater without dangerous substances, stricter conditions of subsection 4.2.2.3 apply from the first day of the 29th month after the final adoption of the municipal zoning plan",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,17 +15,42 @@
       "versionStart": "2008-08-01",
       "versionEnd": "",
       "quote": "Voor de bestaande vergunde of gemelde lozingen gaan de voorwaarden van deze subafdeling die in strengere zin afwijken van de situatie zoals die bestond voor de definitieve vaststelling van het gemeentelijk zoneringsplan, in voege de eerste van de 29e maand na de definitieve vaststelling van het gemeentelijk zoneringsplan."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f3c31035d6bd16f1f0309ea1",
+      "versionId": "",
+      "versionStart": "2014-04-19",
+      "versionEnd": "",
+      "quote": "In een gemeente waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld, moet de lozing van bedrijfsafvalwater, dat geen gevaarlijke stoffen bevat, gelegen in het centraal gebied, het collectief geoptimaliseerde buitengebied en/of het collectief te optimaliseren buitengebied, beantwoorden aan de volgende algemene voorwaarden :"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-878ac20ba193d46bbf327089",
+      "versionId": "",
+      "versionStart": "2008-08-01",
+      "versionEnd": "",
+      "quote": "In een gemeente waarvoor het gemeentelijk zoneringsplan definitief is vastgesteld, moet de lozing van bedrijfsafvalwater, dat geen gevaarlijke stoffen bevat, gelegen in het individueel te optimaliseren buitengebied, beantwoorden aan de voorwaarden van artikel 4.2.2.1.1."
     }
   ],
   "actor": {
-    "text": "Party responsible for existing permitted or notified discharges",
-    "evidenceIds": ["e1"]
+    "text": "Party responsible for an existing permitted or notified discharge of industrial wastewater without dangerous substances.",
+    "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Apply stricter conditions of the subdepartment following final municipal zoning plan adoption.",
+    "text": "Meet the conditions of subsection 4.2.2.3 that are stricter than the situation before the final adoption of the municipal zoning plan.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Subsection 4.2.2.3 concerns industrial wastewater without dangerous substances in a municipality whose zoning plan is final (arts. 4.2.2.3.1 and 4.2.2.3.2).",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -35,8 +60,9 @@
   ],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule.",
-    "Historical date or transition, not a new future compliance deadline."
+    "The date depends on when the zoning plan of the municipality concerned was finally adopted; check that date for the municipality.",
+    "LR5 improvement 2026-12-25: type of wastewater, the final zoning plan and the subsection named; the wrong statement that this is only a historical date replaced.",
+    "Reading of the archived plain-text VLAREM II consolidation. Permit conditions, later amendments and the authentic publication were not checked. Research proposition only; empty arrays do not establish that no other conditions or exceptions exist. Not legal advice and no executable rule."
   ],
   "review": null
 }

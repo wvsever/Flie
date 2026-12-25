@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-1f30ead0-ad14-4960-b144-4017b8d51c1f",
   "kind": "prohibition",
-  "title": "Brominated flame retardant or antimony process bath discharge",
+  "title": "VLAREM II art. 5.41.1.5 § 4 (textile installations of rubric 41): process baths with brominated flame retardants or antimony may not be discharged",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -15,22 +15,38 @@
       "versionStart": "2009-03-01",
       "versionEnd": "",
       "quote": "§ 4. Procesbaden met broomhoudende vlamvertragers of antimoon mogen niet worden geloosd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-5af6cfb3d03e79ae17c7e034",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit hoofdstuk zijn van toepassing op de inrichtingen bedoeld in rubriek 41 van de indelingslijst."
     }
   ],
   "actor": {
-    "text": "Operator in scope of article 5.41.1.5",
-    "evidenceIds": ["e1"]
+    "text": "Operator of a textile installation classified in rubric 41 of the VLAREM classification list; the article itself names no actor.",
+    "evidenceIds": ["e2"]
   },
   "action": {
     "text": "Do not discharge process baths containing brominated flame retardants or antimony.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Chapter 5.41 applies only to installations of rubric 41 (art. 5.41.1.1).",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Draft reading of archived VLAREM II only. Verify original, applicable version, scope, referenced provisions, amendments, permits and effective dates. Actor may be implicit. Empty arrays do not establish absence. No executable rule."
+    "LR5 improvement 2026-12-25: the scope of rubric 41 (art. 5.41.1.1) added to title, actor and conditions.",
+    "Reading of the archived plain-text VLAREM II consolidation. Permit conditions, later amendments and the authentic publication were not checked. Research proposition only; empty arrays do not establish that no other conditions or exceptions exist. Not legal advice and no executable rule."
   ],
   "review": null
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-3ce2a69f-8ff9-4676-9fd9-f90e31881697",
   "kind": "obligation",
-  "title": "VLAREM archived geotechnical borings by recognised drilling companies",
+  "title": "VLAREM II annex 5.53.1, chapter 4: geotechnical borings are carried out by a drilling company recognised under VLAREL (now art. 6, 7°, a), 3), stability and geotechnical borings), under a quality system and with a geotechnical expert supervising the fieldwork",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
   "evidence": [
@@ -45,6 +45,56 @@
       "versionStart": "2019-10-01",
       "versionEnd": "",
       "quote": "Die boringen worden verricht volgens een eigen kwaliteitssysteem, of volgens een kwaliteitssysteem conform ISO 17025."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-0293e28ca101d7915fcc3061",
+      "versionId": "",
+      "versionStart": "2024-10-06",
+      "versionEnd": "",
+      "quote": "Het uitvoeren van een boring, aanleggen of wijzigen van de constructie in een boorgat en buiten dienst stellen van een boring mag vanaf 1 januari 2015 alleen gebeuren door een boorbedrijf, erkend volgens het VLAREL, voor de desbetreffende discipline, vermeld in artikel 6, 7°, a), van het voormelde besluit, als die activiteit niet uitgesloten is van het toepassingsgebied van een boorbedrijf, vermeld in artikel 6, 7°, a), van het voormelde besluit."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-a4f719620cb1b8ebb3676a11",
+      "versionId": "",
+      "versionStart": "2024-10-06",
+      "versionEnd": "",
+      "quote": "en buiten dienst stellen van een grondwaterwinning of boring mag vanaf 1 januari 2015 alleen gebeuren door een boorbedrijf, erkend volgens het VLAREL, voor de desbetreffende discipline, vermeld in artikel 6, 7°, a) van het voormelde besluit,"
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+      "passageId": "p-adf5222c998169ea3903e6c8",
+      "versionId": "",
+      "versionStart": "2026-12-11",
+      "versionEnd": "2026-12-31",
+      "quote": "3) stabiliteitsboringen en geotechnische boringen, met uitzondering van stabiliteitsboringen en geotechnische boringen als vermeld in rubriek 55.2 en 55.3 van de indelingslijst"
+    },
+    {
+      "id": "e8",
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+      "passageId": "p-adf5222c998169ea3903e6c8",
+      "versionId": "",
+      "versionStart": "2026-12-11",
+      "versionEnd": "2026-12-31",
+      "quote": "waarbij de boringen die uitgevoerd worden in het kader van het Bodemdecreet en de uitvoeringsbesluiten ervan, funderingsboringen, draineringen, handboringen en horizontale boringen voor zover die niet vergunningsplichtig zijn, worden uitgesloten van het toepassingsgebied van deze disciplines :"
+    },
+    {
+      "id": "e9",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-af4328cab758ed4881892285",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De uitvoering is in elk geval conform :\n• ISO 22475-1:2006 – Deel 1\n• ISO/TS 22475-2:2006 – Deel 2\n• Hoofdstuk 22 van het Standaardbestek voor Kunstwerken en Waterbouw SB260 (Belgisch Staatsblad: 29 juni 2012)."
     }
   ],
   "actor": {
@@ -52,16 +102,29 @@
     "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Only a drilling company recognised under VLAREL for discipline article 6, 7°, c) may carry out the borings, working under its own or an ISO 17025 quality system and employing at least one geotechnical expert supervising the fieldwork.",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "text": "Only a drilling company recognised under VLAREL for stability and geotechnical borings, art. 6, 7°, a), 3), may carry out the borings (arts. 5.55.1.2 and 6.9.1.1); it works under its own quality system or one conforming to ISO 17025 and employs at least one expert specialised in geotechnics who supervises the fieldwork (annex 5.53.1, chapter 4).",
+    "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"]
   },
   "conditions": [
     {
       "text": "Covers geotechnical borings, including sampling and placing piezometers, inclinometers and other monitoring equipment.",
       "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Whichever quality system is used, the work conforms to ISO 22475-1:2006, ISO/TS 22475-2:2006 and chapter 22 of the standard specification SB260.",
+      "evidenceIds": ["e9"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "No recognition is required for activities outside the scope of a drilling company: borings under the Soil Decree, foundation borings, drainage, hand borings and horizontal borings; the text adds \"insofar as not subject to a permit\" after horizontal borings.",
+      "evidenceIds": ["e5", "e8"]
+    },
+    {
+      "text": "Discipline 3) does not cover stability and geotechnical borings of rubrics 55.2 and 55.3.",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "timing": [
     {
       "text": "Recognition requirement from 1 January 2015.",
@@ -71,10 +134,11 @@
   "quantities": [],
   "limitations": [
     "Annex 5.53.1 is the code of good practice for drilling; the passage text includes amendment notes dated 2009, 2014, 2017 and 2019, so the archived consolidation may not reflect later changes, including any update of the cited ISO standards or the SB260 standard specification.",
-    "Whether a construction company drilling its own geotechnical holes falls under this annex, and the scope of VLAREL discipline 6, 7°, c), were not verified; the VLAREL recognition rules were not read.",
+    "Whether a construction company drilling its own geotechnical holes falls under this annex was not verified.",
     "Archived VLAREM II consolidation only (source SHA-256 1acee144…); the passage carries the marker 'vanaf 2019-10-01' but no verified end date, and VLAREM II has been amended many times since. Verify the current consolidated text, authentic publication in the Belgisch Staatsblad, the classification rubric and any permit-specific conditions before use.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines.",
-    "VLAREL (source flemish-vlarel-2010, art. 6, 7°, a), 3), wording from 1 January 2026) lists stability and geotechnical borings as discipline 3) of the drilling company recognition of art. 6, 7°, a), except those of rubrics 55.2 and 55.3 and except foundation borings, hand borings and other excluded borings; art. 6, 7°, c) is now the fire-protection equipment company, so this annex's reference to 'artikel 6, 7°, c)' appears outdated. See lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b."
+    "LR5 improvement 2026-12-25: the current recognition, its exclusions and the execution standards added; whether \"insofar as not subject to a permit\" also qualifies the other excluded borings is not decided.",
+    "The annex itself still names 'artikel 6, 7°, c)' (quote e2). In the archived VLAREL that point is the fire-protection equipment company, so the reference is out of date; arts. 5.55.1.2 and 6.9.1.1 (versions from 6 October 2024) refer to art. 6, 7°, a). The VLAREL wording is quoted from the version of 11 to 31 December 2026; the versions from 1 January 2026 and from 1 January 2027 have the same text on these points. See lk-3adfe32a-6449-4417-ba2a-5e9aa7129e7b.",
+    "Research proposition only; not legal advice and not an executable rule. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
   ],
   "secondOpinions": [
     {
@@ -84,14 +148,5 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c",
-    "propositionSha256": "42afa86b5af59afe84197787f294a7ce6116100e88e0f05aaeecc6d54c388045",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: chapter 4 of annex 5.53.1 to VLAREM II was read; it requires geotechnical borings to be done by a VLAREL-recognised drilling company under a quality system, with a geotechnical expert supervising the fieldwork. The annex still names discipline 'artikel 6, 7°, c)', which the limitations rightly flag as outdated against VLAREL art. 6, 7°, a), 3). It bears on a company doing soil investigation borings."
-  }
+  "review": null
 }
