@@ -142,6 +142,38 @@ class RecoveryTest(unittest.TestCase):
         self.assertTrue(wake.dispatch_allowed([own], now, "7"))
         self.assertFalse(wake.dispatch_allowed([own, dict(row, id=8)], now, "7"))
 
+    def test_bulk_wake_backs_off_after_repeated_failures(self):
+        import datetime
+        spec = importlib.util.spec_from_file_location(
+            "bulk_wake", pathlib.Path(__file__).resolve().parents[2] / "scripts/legal-factory-bulk-wake.py")
+        wake = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wake)
+        now = datetime.datetime(2026, 12, 20, 17, 0, tzinfo=datetime.timezone.utc)
+
+        def run(minutes, conclusion="failure"):
+            created = now - datetime.timedelta(minutes=minutes)
+            return {"display_title": wake.RUN_TITLE, "event": "workflow_dispatch", "head_branch": "main",
+                    "status": "completed", "conclusion": conclusion,
+                    "created_at": created.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        self.assertEqual(wake.FAILURE_STREAK, 3)
+        self.assertEqual(wake.FAILURE_WINDOW_SECONDS, 1800)
+        # Fewer than three consecutive failures still continue the chain.
+        self.assertTrue(wake.dispatch_allowed([run(5), run(10)], now))
+        self.assertTrue(wake.dispatch_allowed([run(5)], now, current_failed=True))
+        # Three failures within 30 minutes back off, whether or not the asking run is one of them.
+        self.assertFalse(wake.dispatch_allowed([run(5), run(10), run(15)], now))
+        self.assertFalse(wake.dispatch_allowed([run(5), run(10)], now, current_failed=True))
+        # A success or cancellation in between resets the streak; old failures fall out of the window.
+        self.assertTrue(wake.dispatch_allowed([run(5), run(10, "success"), run(15)], now, current_failed=True))
+        self.assertTrue(wake.dispatch_allowed([run(5), run(10, "cancelled"), run(15)], now))
+        self.assertTrue(wake.dispatch_allowed([run(5), run(10), run(31)], now))
+        self.assertTrue(wake.dispatch_allowed([run(10), run(20)], now + datetime.timedelta(minutes=11),
+                                              current_failed=True))
+        # Order of the API rows does not matter; non-bulk failures do not count.
+        self.assertFalse(wake.dispatch_allowed([run(15), run(5), run(10)], now))
+        self.assertTrue(wake.dispatch_allowed(
+            [run(5), dict(run(10), display_title="Legal factory requests (publication)"), run(15)], now))
+
     def test_bulk_plan_asks_for_a_follow_up_only_while_reviews_remain(self):
         import tempfile
         scripts = pathlib.Path(__file__).resolve().parents[2] / "scripts"
