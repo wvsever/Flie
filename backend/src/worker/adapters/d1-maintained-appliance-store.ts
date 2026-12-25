@@ -42,6 +42,7 @@ const VISIT = {
   gasOrigin: 'gas_origin',
   gasSource: 'gas_source',
   findings: 'findings',
+  parts: 'parts',
 } as const satisfies Record<keyof VisitFields, string>;
 const APPLIANCE_FIELDS = Object.keys(APPLIANCE) as (keyof ApplianceFields)[];
 const VISIT_FIELDS = Object.keys(VISIT) as (keyof VisitFields)[];

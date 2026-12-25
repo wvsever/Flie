@@ -423,6 +423,7 @@ export interface DemoText {
   /** Two invented appliances in service (BC57, ADR 0116) and a product (BC62, ADR 0117). */
   readonly maintenance: {
     readonly boiler: string;
+    readonly boilerParts: string;
     readonly heatPump: string;
     readonly job: string;
     readonly product: string;
@@ -783,6 +784,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     maintenance: {
       boiler: 'Gasketel stookplaats (demo)',
+      boilerParts: 'Ontstekingselektrode, dichting brander (demo)',
       heatPump: 'Warmtepomp dak (demo)',
       job: 'Warmtepomp op het dak nakijken (demo)',
       product: 'Isolatieplaat Voorbeeld 100 (demo)',
@@ -1136,6 +1138,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     maintenance: {
       boiler: 'Chaudière gaz, chaufferie (démo)',
+      boilerParts: 'Électrode d’allumage, joint du brûleur (démo)',
       heatPump: 'Pompe à chaleur, toit (démo)',
       job: 'Contrôler la pompe à chaleur du toit (démo)',
       product: 'Panneau isolant Exemple 100 (démo)',

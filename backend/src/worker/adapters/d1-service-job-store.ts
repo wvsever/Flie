@@ -30,7 +30,7 @@ export class D1ServiceJobStore implements ServiceJobStore {
     const rows = await this.db
       .prepare(
         `SELECT id, done_on AS doneOn, kind, refrigerant, quantity_grams AS quantityGrams, reason,
-           findings
+           findings, parts
          FROM appliance_visits WHERE appliance_id = ?
          ORDER BY done_on DESC, created_at DESC, id LIMIT ?`,
       )
