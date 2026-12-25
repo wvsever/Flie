@@ -1,0 +1,479 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a261e2a335ce5cfbe5befd3d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a96b335ee1285e5d052a61a11f638d280db6aaae",
+  "startedAt": "2026-12-25T04:45:46Z",
+  "completedAt": "2026-12-25T04:51:21Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    },
+    {
+      "sourceId": "be-2017011332-gazette-article",
+      "sourceSha256": "98bb75491d46686a4ac153401b55776aea3487e948832076565299d4c66747eb"
+    },
+    {
+      "sourceId": "flemish-energy-amending-decree-2021-12-17-codex",
+      "sourceSha256": "dee294dd7ff6ebcaed23ba8bb5e897cf3ce4e0e10248b71c9c8c5f30cf02a499"
+    }
+  ],
+  "assigned": [
+    "lk-0e515778-4d8e-4d09-be61-86c983a6734f",
+    "lk-10885ed8-e295-4d8f-9338-c00a6656ca4d",
+    "lk-10b86675-59f5-4427-a0f1-9564dac988df",
+    "lk-3453a663-643e-4742-badf-1a0853148f6f",
+    "lk-43391dac-82b6-47e7-8491-779c8a8689ad",
+    "lk-556e2f24-443e-488f-91e4-96bdcea8c163"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e515778-4d8e-4d09-be61-86c983a6734f",
+      "inputSha256": "0cba1768b4a27058d102712e82db5c8ff8eaf89932c273af8fde0a9c7dc9821d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record faithfully states the binding Codex text, but the reference to item 21° in the forgotten-envelope-part and thermal-insulation sentences dates from the decree of 17 February 2017 (art. 23, 1° to 3°), where 21° was the S-level fine; the decree of 17 December 2021 (art. 21) replaced items 8° to 22°, so the S-level fine is now 23° and 21° is now the fine for an unreported technical-installation requirement, while the archived 2021 and 2023 amending texts did not adjust the non-cumulation sentences. The literal reference therefore no longer points to the S-level item it originally targeted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the literal items as the binding text states them, and add a limitation: the reference to 21° was written when 21° was the S-level fine (decree of 17 February 2017, art. 23); after the renumbering by the decree of 17 December 2021, art. 21, the S-level fine is 23° and 21° is the unreported technical-installation fine; the text was not adjusted, and no reading of the cross-reference is settled here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d068f2266a4f7e42d388716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f301e2475006272a87643e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2017 amending decree art. 23: 21° then was the S-level fine; wording of the non-cumulation sentences"
+        },
+        {
+          "passageId": "p-a015968655581d18654089c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2021 amending decree art. 21: items 8° to 22° replaced, S-level becomes 23°"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees behind Codex version 1540876 of art. 13.4.7 (including the decree of 4 December 2020 and the decree that produced the 21 March 2026 version) are not archived and were not read; the archived 2017, 2021 and 2023 amending texts were read."
+      ],
+      "attestation": {
+        "propositionSha256": "0cba1768b4a27058d102712e82db5c8ff8eaf89932c273af8fde0a9c7dc9821d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as, or engages, the EPB reporter (verslaggever) for a Flemish building project; the rule binds the reporter and VEKA, not the contractor as such.",
+        "blind": true
+      },
+      "notes": "All eight quotations match Codex version 1540876 of art. 13.4.7 (from 21 March 2026, no end date, no future version archived). Grouping the parallel non-cumulation sentences of § 1 in one exception record is acceptable. No active duplicate found; lk-58d38ec8 is SPLIT."
+    },
+    {
+      "propositionId": "lk-10885ed8-e295-4d8f-9338-c00a6656ca4d",
+      "inputSha256": "cd3cfdfb3ec39eac2206db7cd0e1e254f9cb2fd168954ff872f74c7273dd2231",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3684105e16f48011aa3ed40a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119771e54b8b65bab1cd841a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f55b0278c70c54f2d7909d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7475cc176ed6a07fe00ca6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-001705590680ba886ce2c417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65df673ccc6e6f9118963d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c20d8ba7bb48e6e2fab1493b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.15 enforcement of art. 7.7.3 § 1"
+        }
+      ],
+      "unreadSources": [
+        "The amending decree behind Codex version 1540854 of art. 7.7.3 is not archived separately and was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "cd3cfdfb3ec39eac2206db7cd0e1e254f9cb2fd168954ff872f74c7273dd2231",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is bound only if the Energiebesluit implementing rules apply to it as owner, emphyteutic lessee or holder of a building right of a Flemish building above the offtake threshold; the decree text itself only empowers the Flemish Government.",
+        "blind": true
+      },
+      "notes": "All five quotations match Codex version 1540854 of art. 7.7.3 § 1 (from 21 March 2026, no future version archived); the 'meer dan' / 'minimaal' distinction is correctly kept. Paragraphs four to six and §§ 2 to 6 are correctly left out. No active duplicate: lk-9d3139a2 is SPLIT; lk-b02d3e2f and the Energiebesluit records state different rules."
+    },
+    {
+      "propositionId": "lk-10b86675-59f5-4427-a0f1-9564dac988df",
+      "inputSha256": "e6d6a7920555be2213cd3e5435324e6ef231bc4edbc25341ae520ffe46d9804f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d068f2266a4f7e42d388716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees behind Codex version 1540876 of art. 13.4.7 (including the decree of 4 December 2020 and the decree that produced the 21 March 2026 version) are not archived and were not read; the archived 2017, 2021 and 2023 amending texts were read."
+      ],
+      "attestation": {
+        "propositionSha256": "e6d6a7920555be2213cd3e5435324e6ef231bc4edbc25341ae520ffe46d9804f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as, or engages, the EPB reporter (verslaggever) for a Flemish building project; the rule binds the reporter and VEKA, not the contractor as such. Only declarations on buildings whose start declaration was filed in 2006.",
+        "blind": true
+      },
+      "notes": "§ 2 quotation matches Codex version 1540876; halving of the § 1, first paragraph amount with a 250 euro minimum correctly stated as a historical rule. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-3453a663-643e-4742-badf-1a0853148f6f",
+      "inputSha256": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says the annex that defines how each deviation is determined (points 2.1.1 to 2.12) is not archived and was not read. The archived Energy Decree source holds the annex, part 2 'Administratieve geldboeten voor de verslaggever' (Codex version 1490046 from 17 December 2023), with points 2.1.1 to 2.12, including 2.7.11 and 2.12; several active records already state its calculation rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: the annex, part 2 (Codex version 1490046 from 17 December 2023), points 2.1.1 to 2.12, defines how each deviation is determined; its calculation rules are stated in separate records and are not repeated here, so the amounts cannot be computed from this record alone."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d068f2266a4f7e42d388716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2a362024e5a3027fd87faa6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex part 2, point 2.1.2"
+        },
+        {
+          "passageId": "p-53ef370658e8681c41bc845a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "annex part 2, points 2.7.11 to 2.8"
+        },
+        {
+          "passageId": "p-a015968655581d18654089c3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2021 amending decree art. 21 replacing items 8° to 22°"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees behind Codex version 1540876 of art. 13.4.7 (including the decree of 4 December 2020 and the decree that produced the 21 March 2026 version) are not archived and were not read; the archived 2017, 2021 and 2023 amending texts were read."
+      ],
+      "attestation": {
+        "propositionSha256": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as, or engages, the EPB reporter (verslaggever) for a Flemish building project; the rule binds the reporter and VEKA, not the contractor as such.",
+        "blind": true
+      },
+      "notes": "All 26 quotations of § 1 and the art. 1.1.3, 127° definition (version from 13 August 2026) match the archive; amounts, units, caps and the five-year limit are correctly rendered. The 25-item schedule is one fine rule. No active duplicate found; lk-58d38ec8 is SPLIT. Administrative fine: Criminal Code art. 78 does not apply."
+    },
+    {
+      "propositionId": "lk-43391dac-82b6-47e7-8491-779c8a8689ad",
+      "inputSha256": "22923910eaea63457ff7d1f1d8147a29ebc1f50b04de816d573aa12c2c35615e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says the Belgian Official Gazette text of the decree of 17 February 2017 (art. 23, 5°) is not archived and was not read. It is archived as be-2017011332-gazette-article; its art. 23, 5° prints the same 'm' followed by byte 0xAE ('®' in the page's ISO-8859-1 encoding). The authentic text therefore does not resolve the unit either, so the record's caution stands, but the stated reason is wrong.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the archived Gazette text of the decree of 17 February 2017, art. 23, 5° (be-2017011332-gazette-article) also prints 'm®'; the parallel art. 13.4.6 uses 'per m3 ... beschermd volume'; the unit stays unverified and a per-m3 reading is not stated as law."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d068f2266a4f7e42d388716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f301e2475006272a87643e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2017 amending decree art. 23, 5°: same 'm®' rendering"
+        },
+        {
+          "passageId": "p-29b0d3c668ddc8c562597b08",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 13.4.6 maximum 'per m3 ... beschermd volume'"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees behind Codex version 1540876 of art. 13.4.7 (including the decree of 4 December 2020 and the decree that produced the 21 March 2026 version) are not archived and were not read; the archived 2017, 2021 and 2023 amending texts were read."
+      ],
+      "attestation": {
+        "propositionSha256": "22923910eaea63457ff7d1f1d8147a29ebc1f50b04de816d573aa12c2c35615e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as, or engages, the EPB reporter (verslaggever) for a Flemish building project; the rule binds the reporter and VEKA, not the contractor as such.",
+        "blind": true
+      },
+      "notes": "Quotation matches Codex version 1540876; the 20,000 euro ceiling and the unverified unit are correctly stated. No active duplicate found."
+    },
+    {
+      "propositionId": "lk-556e2f24-443e-488f-91e4-96bdcea8c163",
+      "inputSha256": "3a044694fbcb9e802365b0ce50ba4094a2b24b1ee42f754ec418a7ab7f60a89c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a262cc0187d1d6909e27ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b635ddde11d70c6673968c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f50126bd0cf867a5c1ac8b6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3913554242a269a73ef18089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d068f2266a4f7e42d388716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce289a8c65f644aa07002043",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3769da145e3e7ec711719e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3453a663-643e-4742-badf-1a0853148f6f": "8fcf8a1a89b80aac9165cc8aa477fe77230193738cac20174790d49382be99e2"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publications of the amending decrees behind Codex version 1540876 of art. 13.4.7 (including the decree of 4 December 2020 and the decree that produced the 21 March 2026 version) are not archived and were not read; the archived 2017, 2021 and 2023 amending texts were read."
+      ],
+      "attestation": {
+        "propositionSha256": "3a044694fbcb9e802365b0ce50ba4094a2b24b1ee42f754ec418a7ab7f60a89c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it acts as, or engages, the EPB reporter (verslaggever) for a Flemish building project; the rule binds the reporter and VEKA, not the contractor as such.",
+        "blind": true
+      },
+      "notes": "Quotation matches the paragraph after the maximum in § 1 of Codex version 1540876; the 250 euro threshold for establishing the fine is correctly stated. No active duplicate (lk-20462924 states the parallel rule of art. 13.4.5)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 14.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at a96b335ee1285e5d052a61a11f638d280db6aaae",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.6
+    }
+  ]
+}
