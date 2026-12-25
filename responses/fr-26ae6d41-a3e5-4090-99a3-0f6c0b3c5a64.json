@@ -1,0 +1,344 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T19:03:39Z",
+  "executorCommit": "d40f0f8dfa18b2f9b1bae4e36e6f8e56aa47fb32",
+  "requestCommit": "2034c15f49cccf79c3b14273a95e82d9b18a8534",
+  "resourceUsage": {
+   "processCpuNanoseconds": 642933162,
+   "processPeakRssBytes": 1019355136,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 642933032,
+   "waitedChildCpuNanoseconds": 3844000,
+   "waitedChildPeakRssBytes": 1019355136
+  },
+  "runAttempt": "1",
+  "runId": "51833320011",
+  "startedAt": "2026-12-25T19:03:38Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-26ae6d41-a3e5-4090-99a3-0f6c0b3c5a64",
+ "requestSha256": "1a16dfccfb87dfe97a3ad4da71a6dddb9689b44641d9493a773f6f626691c873",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "88dbd1b30db4d17712a0a77a390ad1acbf166197717a3c47363a3c3ad8b66dec",
+   "digestVersion": "2",
+   "executorCommit": "d40f0f8dfa18b2f9b1bae4e36e6f8e56aa47fb32",
+   "mainCommit": "d40f0f8dfa18b2f9b1bae4e36e6f8e56aa47fb32",
+   "propositionDigests": {
+    "lk-4bb778cd-b951-495e-ab16-20117c1fab7d": "a9d031bc6b3517615353217dd9bbae89512ec032740b363a7d99fcd8d89dcfba",
+    "lk-824b16a0-dd6f-40d7-86a0-9ea56788966c": "de12a2394bbf5973699764fa722bec41d8d37191c57204170336d401c40c54c8",
+    "lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17": "ef8ce26e218db7f8d35bcf62e71cc8d685207b1b1a9a5c53f56e735354fcd401",
+    "lk-f686d01b-8ead-433e-810c-5acfaa67ef99": "97c1c4bcf0dfb01b27626331f5375c50294881fbc557e4f6955762faf8a3784e"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "938fd70a7eb86007d15a944dd7c345efa24625c525acda710e66b9d970d41213",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against bbe91f609843; main is d40f0f8dfa18",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "c7a50ee4f37ca78b1a118f1649dbc2122ea43878516d6d09a08113ad8674c1f1",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c7a50ee4f37c; this record has de12a2394bbf",
+      "propositionId": "lk-824b16a0-dd6f-40d7-86a0-9ea56788966c",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "de12a2394bbf5973699764fa722bec41d8d37191c57204170336d401c40c54c8",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b393dce7e28eb2b98af31678",
+      "sourceId": "flemish-lez-decree-2015",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b393dce7e28eb2b98af31678",
+      "sourceId": "flemish-lez-decree-2015",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5736b664188779a284f8df12",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c4b5c293552bad510c250e43",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-c4b5c293552bad510c250e43",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-44f7e9e233a6a0c33e63aefc",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-73690381e41ae8e949c5f69c",
+      "sourceId": "flemish-lez-government-decree-2016",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-824b16a0-dd6f-40d7-86a0-9ea56788966c",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "97c1c4bcf0dfb01b27626331f5375c50294881fbc557e4f6955762faf8a3784e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b393dce7e28eb2b98af31678",
+      "sourceId": "flemish-lez-decree-2015",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b393dce7e28eb2b98af31678",
+      "sourceId": "flemish-lez-decree-2015",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-5736b664188779a284f8df12",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e12",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-3125e58fabc409bc9d5139c9",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-73690381e41ae8e949c5f69c",
+      "sourceId": "flemish-lez-government-decree-2016",
+      "valid": true
+     },
+     {
+      "evidenceId": "e13",
+      "passageId": "p-cecddfd43c81650a198d7d23",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f686d01b-8ead-433e-810c-5acfaa67ef99",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "ef8ce26e218db7f8d35bcf62e71cc8d685207b1b1a9a5c53f56e735354fcd401",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c4b5c293552bad510c250e43",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c4b5c293552bad510c250e43",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-c4b5c293552bad510c250e43",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c4b5c293552bad510c250e43",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-39c0b730522ee33b08f67242",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-028d9b04174da38322faa5a4",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-028d9b04174da38322faa5a4",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-3e6ec4fb0300b26c5ccc4b00",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-5566286e9ed06aec86bcb6e1",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-c1f1ce17-c7e9-4f12-afad-ebc8d5f4cb17",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "a9d031bc6b3517615353217dd9bbae89512ec032740b363a7d99fcd8d89dcfba",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-44f7e9e233a6a0c33e63aefc",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-44f7e9e233a6a0c33e63aefc",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-7e9fd63c04d80dd7c2e7af45",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-5566286e9ed06aec86bcb6e1",
+      "sourceId": "flemish-supplementary-traffic-regulations-decree-2008-05-16",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-4bb778cd-b951-495e-ab16-20117c1fab7d",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 2,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 4,
+   "valid": 4
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
