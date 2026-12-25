@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0.0",
+  "target": {
+    "assessments": [
+      {
+        "assessmentId": "qa-03448c81a93b27fd11ee102a3721ff9cfda7a255860e6f3206b36be8ecb7ad67",
+        "assessmentSha256": "03448c81a93b27fd11ee102a3721ff9cfda7a255860e6f3206b36be8ecb7ad67",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json"
+      },
+      {
+        "assessmentId": "qa-61acde8253fd9c3b4c7bde1d79932429ddd9a24361ae9a5dd2b5b806a1fba954",
+        "assessmentSha256": "61acde8253fd9c3b4c7bde1d79932429ddd9a24361ae9a5dd2b5b806a1fba954",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "resultReference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json"
+      }
+    ],
+    "dependencyDigests": {},
+    "digestVersion": "2",
+    "phase": "INITIAL_REVIEW",
+    "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+    "policyVersion": "2.1.0",
+    "propositionDigest": "b437b990856961cc2dc13aecab540e930b9906f164ad60835eaeff8b164bcc2b",
+    "propositionId": "lk-ec1d2af8-7452-42e5-bf1f-c91f7b26435f",
+    "results": [
+      {
+        "completedAt": "2026-12-23T19:45:48Z",
+        "disposition": "REJECT",
+        "itemSha256": "945811fe2533216f2d0fe64c949b8ee1e0f394d4df30aa6e67ce7eaa456895b6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json",
+        "resultSha256": "6f7498d280a4c5e171e4bc12132524bd327a23fb048e01d2a3facc8350b309ce",
+        "reviewerSession": "claude-20261223-rev832"
+      },
+      {
+        "completedAt": "2026-12-17T16:04:47.087Z",
+        "disposition": "REJECT",
+        "itemSha256": "2d9105a69d80245ca1be7df78fa26bc7c1851c202c564710c540bc451d41dca6",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json",
+        "resultSha256": "e00415e9f7159a4e354730270000997ac12fb3f187e3a8042f335482ff2bf5d6",
+        "reviewerSession": "gpt62-lr7-agent19-20261217"
+      },
+      {
+        "completedAt": "2026-12-24T21:36:28Z",
+        "disposition": "PASS",
+        "itemSha256": "a1d371f3079af190caecd4484a973f64d969a2832e09972fb8b15463f743f488",
+        "policySha256": "df391f9297013a1d18c34a0b83876b76eb8b4d02ad40c92aa8bef31a3cd88f65",
+        "reference": "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json",
+        "resultSha256": "fa8c769320c8f664dc8a9e23d268068340637adc777483aa853062d66c3cb89b",
+        "reviewerSession": "claude-20261224-rv832b"
+      }
+    ],
+    "sourceDigests": {
+      "arei-amendment-royal-decree-2026-07-20": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62"
+    }
+  },
+  "packageId": "lp-b7802192e10a96de05468f63",
+  "fence": 2495,
+  "reviewerSession": "claude-20261224-rc832d",
+  "reviewerFamily": "Opus",
+  "reviewedOn": "2026-12-25",
+  "outcome": "JUSTIFIED_DIFFERENCE",
+  "differenceDimensions": ["MATERIALITY", "EVIDENCE_AVAILABILITY", "SCOPE"],
+  "scope": "Compared article 26 of the royal decree of 20 July 2026 (archived Justel text, VERIFIED) and its articles 17 and 36 with point d.8 of subsection 7.1.6.3 of AREI Book 3, version 05 of 28 October 2024 (VERIFIED), which is the text before the change. Not assessed: the replacement tables of articles 31 and 33, possible changes to Book 3 between version 05 of 28 October 2024 and the 2026 decree, later corrections, and the effect on any real line.",
+  "conclusion": "All three reviews confirm that article 26 removes a title, deletes the word \"moeten\" and repeals point d.8.2. They differ on relevance and on the weight of what is not said. The archived Book 3 shows the content of d.8.2: for wind load, second-category high-voltage lines of at most 70 kV were treated as first-category lines. The record does not say this, so a reader cannot see the effect of the repeal. That objection is right. The safety requirement for reinforced concrete poles in the former d.8.1 stays, so the warning in the record that d.8 is not repealed as a whole is also right. REJECT means that this is a design rule for network lines without use for a construction company. PASS means that the three stated changes are correct and that the missing explanation is a minor gap. This explains why the reviews differ and nothing more. Every finding stays open, the record stays REJECTED and restricted, and no validity period is attested.",
+  "comparisons": {
+    "docs/legal-knowledge/review/results/lp-b6494cca92baa8a439809ddd-INITIAL_REVIEW-gpt62-lr7-agent19-20261217.json": "It confirmed the three changes and said that the remaining obligations could not be seen without Book 3. That was true then; the archived text now shows them. It chose REJECT on relevance.",
+    "docs/legal-knowledge/review/results/lp-269b0afffed343723ea34700-INITIAL_REVIEW-claude-20261223-rev832.json": "It read the repealed point and explained its effect for second-category lines up to 70 kV. The text confirms this. It called the omission minor and kept REJECT because the article concerns poles of network lines.",
+    "docs/legal-knowledge/review/results/lp-f8e5ff40d90009ff9a7a0478-INITIAL_REVIEW-claude-20261224-rv832b.json": "It found the same omission, the unmentioned scope of article 17 and the open date, all supported by the text. It rated them minor and chose PASS because what the record does say is correct. It thus agrees with the review of 23 December on content, not on relevance."
+  },
+  "evidence": [
+    {
+      "passageId": "p-7d92c2a690729fd2be794ea1",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 26 of the royal decree of 20 July 2026",
+      "passageSha256": "1566bb7daace4f07d22a38bce6d66a03292d9a2b875fccecdb8cfb6757eb213c"
+    },
+    {
+      "passageId": "p-f3582fc9841b941f41f82390",
+      "sourceId": "electrical-installations-book-3-2025-nl",
+      "sourceSha256": "5da9ae88167fe3001b5931d3ad3311ed52eb145162ef40655632686ccecf71b9",
+      "versionId": "",
+      "provision": "AREI Book 3, points d.8.1 and d.8.2, text before the change",
+      "passageSha256": "f1fe00f761e48fa621efa146cffa7bde96b21c1980c909d4283d7ea6b1bdc962"
+    },
+    {
+      "passageId": "p-023941382c71827971e97f83",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 17 of the royal decree of 20 July 2026: scope of points d.1 to d.10",
+      "passageSha256": "b83cbe20fd383f7dd79817679b267654eab00b40c553f3eb86a743c00f7a4541"
+    },
+    {
+      "passageId": "p-22a5f98a03a3ce1da345486c",
+      "sourceId": "arei-amendment-royal-decree-2026-07-20",
+      "sourceSha256": "0ff9feb49eb75c471dbd103d302d4e59c35243629368d6266817e6174fe3fa62",
+      "versionId": "",
+      "provision": "Article 36 of the royal decree of 20 July 2026: entry into force",
+      "passageSha256": "06d139073342cd86ebc11859b6665692758625e4bb2838ca5082ce5375247d1d"
+    }
+  ],
+  "blockers": []
+}

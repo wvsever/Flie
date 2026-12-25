@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c2909afd-338b-44c8-8af7-273e319704f6",
   "kind": "obligation",
   "title": "REACH Annex II 15.1 — authorisation restrictions and conditions in SDS",
@@ -25,6 +25,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Indien een op grond van titel VII verleende autorisatie aan een downstreamgebruiker van de stof of het mengsel voorwaarden of monitoringregelingen oplegt, moeten deze worden vermeld."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-cbffb5f457b22c7c3009a9e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "02006R1907 — NL — 22.06.2026 — 069.002"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-046756fe7e69ca2ea27adec8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "VERORDENING (EU) 2020/878 VAN DE COMMISSIE van 18 juni 2020\nL 203\n28\n26.6.2020"
     }
   ],
   "actor": {
@@ -48,14 +68,18 @@
     "Verify current Annex XIV/XVII entries and the actual authorisation decision; the SDS is not the authorisation itself.",
     "Actual locator: Annex II, not the mechanical Art. 135 index label. Draft reading of archived Dutch consolidation of 22 June 2026; verify authentic text, amendments, scope, effective period and exceptions independently. No executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "0c36d7ed0e6efe336a5ae1c94c117632ec780160c049a5bd16e6c49a19702b35",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex II section 15 was read; point 15.1 requires the sheet to state applicable authorisations and restrictions and any conditions or monitoring an authorisation imposes on downstream users. It tells the company where on the sheets it keeps to find conditions that bind it as a downstream user."
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2026-06-22",
+      "evidenceIds": ["e3", "e4"],
+      "note": "The quoted text of REACH Annex II, point 15.1, comes from Regulation (EU) 2020/878, published on 26 June 2020. The start clause of that act is not archived, so the date is that of the archived consolidation, which prints this wording. The rule applied earlier, how much earlier is not proven here. An older version of Annex II applied before that act."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "No end date in the archived text; later amendments not checked."
+    },
+    "verifiedOn": "2026-12-24"
   }
 }
