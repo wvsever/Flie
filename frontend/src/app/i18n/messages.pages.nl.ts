@@ -1624,6 +1624,15 @@ export const pagesNl: PageMessages = {
   'claimStatement.kind.item': 'Post van de opmetingsstaat',
   'claimStatement.kind.order': 'Bijkomend werk op schriftelijk bevel',
   'claimStatement.kind.proposed': 'Werk aan een voorgestelde prijs, nog niet aanvaard',
+  'claimStatement.kind.revision': 'Prijsherziening',
+  'claimStatement.revisionHint':
+    'Alleen als je opdracht een herzieningsclausule heeft. Vul de coëfficiënt p in die de formule geeft; Flie heeft geen indexcijfers en gaat niet na of een herziening verschuldigd is.',
+  'claimStatement.revisionFactor': 'Herzieningscoëfficiënt (bijvoorbeeld 1,0345)',
+  'claimStatement.revisionBase':
+    'Bedrag waarop hij geldt (€), als dat niet het totaal van de regels hierboven is',
+  'claimStatement.revisionCalculator':
+    'De rekenhulp voor prijsherziening openen in een nieuw tabblad',
+  'claimStatement.revisionLine': 'Prijsherziening van {base} met coëfficiënt {factor}',
   'claimStatement.description': 'Omschrijving',
   'claimStatement.unit': 'Eenheid',
   'claimStatement.price': 'Eenheidsprijs zonder btw (€)',
@@ -7696,6 +7705,8 @@ export const pagesNl: PageMessages = {
   'weatherStop.crewAbsent': 'Wie werkte niet',
   'weatherStop.recordAbsent': 'Dag registreren',
   'weatherStop.absentWorked': 'er is die dag tijd geregistreerd, kijk dit na',
+  'timesheets.weatherDay':
+    'Geregistreerd als niet gewerkt door het weer: {days}. Er is die dag ook tijd geregistreerd. Kijk dit na voor je goedkeurt.',
   'weatherStop.absentHint':
     'Een dag waarop iemand niet moest komen of niet kon beginnen, wordt als hele dag geregistreerd, zonder verloren uren. Flie beslist niet of die dag betaald wordt of tijdelijke werkloosheid is, en stuurt geen mededeling naar de RVA.',
   'weatherStop.error.choiceOff':
@@ -10656,6 +10667,13 @@ export const pagesNl: PageMessages = {
   'companyPapers.noticeShown': 'opzeggen tegen {date}',
   'companyPapers.keptShown': 'ligt: {place}',
   'companyPapers.sentShown': 'Kopie gestuurd naar {to} op {date}',
+  'companyPapers.sentToHint': 'Het bedrijf of kantoor volstaat; geen privéadres.',
+  'companyPapers.sentNoDay': 'Kopie gestuurd naar {to}',
+  'companyPapers.hadOld': 'Had het vorige papier: {to}. Nog geen kopie van dit papier genoteerd.',
+  'companyPapers.sentToday': 'Vandaag gestuurd',
+  'companyPapers.sentTodayTo': 'Kopie vandaag gestuurd naar {to}',
+  'companyPapers.addCopy': 'Kopie noteren',
+  'companyPapers.removeCopy': 'De kopie naar {to} verwijderen',
   'companyPapers.copies': 'Wie een kopie van uw verzekering vraagt',
   'companyPapers.copies.tenYear':
     'Woningen met tienjarige aansprakelijkheid: het attest gaat naar de klant en de architect voor het werk begint.',
@@ -13024,4 +13042,15 @@ export const pagesNl: PageMessages = {
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',
   'followUps.mailSubject': 'Onze offerte: {title}',
+  'apprentices.siteNote':
+    'Dit is een hulp op basis van de gepubliceerde planning, alleen voor jouw werven. Spreek met kantoor af wat er moet veranderen.',
+  'choices.apprenticeSiteNotes.title': 'Meldingen over leerlingen voor werfleiders',
+  'choices.apprenticeSiteNotes.question':
+    'Mogen werfleiders de meldingen over leerlingen en jonge werknemers op hun eigen werven zien?',
+  'choices.apprenticeSiteNotes.on': 'Ja, voor vandaag en morgen',
+  'choices.apprenticeSiteNotes.what':
+    'Niets nieuws. Een werfleider ziet in de controle Klaar om te starten alleen de melding, zoals een schooldag, geen begeleider op de werf of te lange uren voor een minderjarige. Uit een melding kan blijken dat iemand minderjarig is. De verjaardag, de schooldagen, de begeleider en de overeenkomst blijven bij kantoor. Dit werkt alleen zolang je leerlingen noteert.',
+  'choices.apprenticeSiteNotes.law':
+    'De Arbeidswet beschermt werknemers onder 18 jaar met kortere dagen en meer rust (art. 31 tot 34ter). Zeg de betrokkenen wie deze meldingen ziet. Flie waarschuwt alleen en blokkeert niets. Een AI-lezing; geen jurist keek ze na.',
+  'choices.apprenticeSiteNotes.link': 'Open de leerlingen en jonge werknemers',
 };

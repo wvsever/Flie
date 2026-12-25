@@ -20,6 +20,8 @@ test.beforeEach(async ({ baseURL }) => {
 test('a worker submits a receipt offline, it arrives once on reconnect, a rejection keeps its reason and the corrected receipt is sent again', async ({
   browser,
 }) => {
+  // Five sign-ins and two trips offline: about 35 seconds, and more on a busy runner.
+  test.setTimeout(120_000);
   const note = `Quay car park ${String(Date.now())} (demo)`;
   const workerContext = await browser.newContext();
   const worker = await workerContext.newPage();

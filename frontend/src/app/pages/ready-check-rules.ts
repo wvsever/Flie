@@ -5,6 +5,7 @@
  * is where the project could not validate a rule. It never says that a government declaration
  * exists, and adds no rule of its own about what the law requires.
  */
+import type { ApprenticeNoteKind } from './apprentice-rules';
 import type {
   ComplianceOverview,
   DossierDocument,
@@ -413,6 +414,11 @@ export interface ReadyCheckAnswer {
   readonly flexiJobs?: true;
   /** Administrators only, while the company keeps apprentices (BC75, ADR 0180). */
   readonly apprentices?: true;
+  /** Supervisors only, while the company chose it (ADR 0144 amendment). */
+  readonly apprenticeNotes?: readonly {
+    readonly workerId: string;
+    readonly kind: ApprenticeNoteKind;
+  }[];
   /** The planned sites' coordination facts (BC23); never the reference, company or person. */
   readonly coordination?: readonly ReadyCoordination[];
   /** Contracts a customer may still withdraw from (BC79); administrators only. */

@@ -36,6 +36,7 @@ export async function resetDatabase(): Promise<void> {
       'office_mails',
       'office_ticks',
       'office_tasks',
+      'company_paper_copies',
       'company_papers',
       'waste_removals',
       'waste_invoices',

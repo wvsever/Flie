@@ -20,6 +20,8 @@ export interface LoadedReadyCheck {
   readonly flexiJobs: boolean;
   /** Whether a newcomer's mentor can be read (BC75, ADR 0180). */
   readonly apprentices: boolean;
+  /** A supervisor's notes about apprentices at their sites that day (ADR 0144 amendment). */
+  readonly apprenticeNotes: NonNullable<ReadyCheckAnswer['apprenticeNotes']>;
   /** Everyone planned that day, by id and name, in planning order. */
   readonly planned: readonly { readonly id: string; readonly name: string }[];
 }
@@ -65,6 +67,7 @@ export async function loadReadyCheck(api: Api, date: string): Promise<LoadedRead
     welcome: answer.welcome ?? [],
     flexiJobs: answer.flexiJobs === true,
     apprentices: answer.apprentices === true,
+    apprenticeNotes: answer.apprenticeNotes ?? [],
     planned: [
       ...new Map(answer.shifts.map((shift) => [shift.workerId, shift.workerName])).entries(),
     ].map(([id, name]) => ({ id, name })),

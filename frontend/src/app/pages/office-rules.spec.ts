@@ -28,8 +28,6 @@ const paper = (over: Partial<CompanyPaper>): CompanyPaper => ({
   endsOn: null,
   noticeBy: null,
   keptAt: null,
-  sentTo: null,
-  sentOn: null,
   closedOn: null,
   replacesId: null,
   ...over,

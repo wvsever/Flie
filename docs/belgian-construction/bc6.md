@@ -24,6 +24,8 @@
 
 **Checked against the code, 24 December 2026:** the month sheet, the sheltered tasks and other open work orders on the page for a weather stop, the choice for the 1981 list, the facts for the monthly notice, its receipt number and the count of 24 days are built ([ADR 0091](../adr/0091-weather-stops.md)). New, as a company choice that starts off: a worker who comes back after a weather day sees a reminder about the control card ([ADR 0091](../adr/0091-weather-stops.md#amendment-24-december-2026-a-reminder-about-the-control-card), [EV-64fcc592-eda5-4c85-a63d-18672c0e1c0a](../evidence/ev-64fcc592-eda5-4c85-a63d-18672c0e1c0a.md)). Older "not built" notes on this page describe the day they were written.
 
+**Built locally, 25 December 2026:** Timesheets names a day recorded as not worked because of the weather on which time was recorded too, before the week is approved ([ADR 0091, amendment](../adr/0091-weather-stops.md#amendment-25-december-2026-a-note-beside-time-to-approve)). Evidence: [EV-8553ac07-696e-4971-86a3-c8b8321d846d](../evidence/ev-8553ac07-696e-4971-86a3-c8b8321d846d.md).
+
 ## Acceptance evidence
 
 Partial day and alternative site, offline interruption, contradictory hours; worker control card remains separate. Third reading (proposed): a synthetic roofer arrives at 07:30 and is stopped at 10:00 with a 16:00 planned end: 2.5 h worked and 6 h lost, labelled for payroll with no amount shown; a painting company that answered "no" sees no 1981 label; a worker who left at 10:30 while "kept available" was tapped shows the art. 4 note to the office only.

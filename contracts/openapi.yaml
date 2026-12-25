@@ -4847,7 +4847,10 @@ paths:
   /weather-stops:
     get:
       operationId: listWeatherStops
-      summary: Every site's weather stops in a period of at most 31 days (administrators), withdrawn ones left out.
+      summary: The weather stops in a period of at most 31 days, withdrawn ones left out.
+      description: >-
+        Administrators get every site and time at any site. A supervisor gets the sites they supervised on each stop's
+        day, with the time at that site only. Workers get 403.
       parameters:
         - name: from
           in: query
@@ -9620,6 +9623,104 @@ paths:
     delete:
       operationId: removeCompanyPaper
       summary: Remove a company paper.
+      responses:
+        '200': { description: Removed; the audit keeps that it was there. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /company-paper-copies:
+    get:
+      operationId: listCompanyPaperCopies
+      summary: Every copy sent of a company paper, latest first (administrators, BC67, ADR 0137).
+      responses:
+        '200':
+          description: Its lines; enabled is always true here.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [enabled, records]
+                properties:
+                  enabled: { type: boolean }
+                  records:
+                    type: array
+                    items: { $ref: '#/components/schemas/CompanyPaperCopy' }
+        '403': { $ref: '#/components/responses/Problem' }
+    post:
+      operationId: addCompanyPaperCopy
+      summary: Record one copy that was sent.
+      description: >-
+        The browser chooses the id; the same id and fields again answers 200 with what is stored, other fields 409
+        mutation-reused. 409 too-many-records at 5000 lines. The audit
+        event never holds what was typed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompanyPaperCopyFields'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: A replay of what is stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaperCopy' }
+                  replayed: { type: boolean }
+        '201':
+          description: Added.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record, replayed]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaperCopy' }
+                  replayed: { type: boolean }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /company-paper-copies/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: updateCompanyPaperCopy
+      summary: Change a recorded copy against the version read (409 stale-version).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CompanyPaperCopyFields'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer }
+      responses:
+        '200':
+          description: As stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [record]
+                properties:
+                  record: { $ref: '#/components/schemas/CompanyPaperCopy' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeCompanyPaperCopy
+      summary: Remove a recorded copy.
       responses:
         '200': { description: Removed; the audit keeps that it was there. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -16122,7 +16223,7 @@ paths:
         (company-choices.update) with the cards it changed. Turning the invoice archive on sets the archive period
         of approved receipts already stored; turning it off changes no period already set. A body without
         workerInvoiceFields keeps its stored value, so a page saved before that choice existed still saves; the same
-        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
+        holds for paymentYears, diaryTemperature, mobilityCount, regionalDust, regionalDewatering, groundPlansNote, equipmentRegister, accidentLog, accidentYears, letterMails, customerDefects, neighbourPhotos, neighbourPhotoYears, neighbourInteriors, vehicleLetters, vehicleLetterDays, vehicleLetterYears, installerNotices, installerNoticeYears, sickPayList, sickPayListYears, leaveBalance, trainingRecords, apprentices, pollutionLog, signRounds, signRoundYears, pumpingLog, signalChecklist, signedPaperPhotos, asbestosRemoval, publicSiteEvents, workerCatchUp, weatherReturn, apprenticeSiteNotes, recoveryYearJuly, companySize, paymentHolds, paymentHoldYears, inspectionVisits, inspectionVisitYears, limosaSeen, chainCheck, weatherAbsences, asbestosCheck, paySpecialWork, payShiftHours, payOwnTools, privacyLog, privacyLogYears, maintenanceRegister, afterSales, afterSalesYears, energyEvidence, workerItems, officeMail, customerPayments, bankruptcyFiles, renovationLoans, sickPaySize, sickPaySizeOn, sickPayOffice, sickPayOfficeUrl, sickPaySender, partTime, partTimeNoticeDays, partTimeAgreement, partTimeAppNotice, teamWork, wasteRegister, regionalWalloonSoil, regionalBrusselsSoil, regionalFlemishSoil, regionalFlemishCrusher, regionalGasProof, federalElectricalCheck, regionalBrusselsWaste, regionalFlemishWaste, regionalWalloonWaste, regionalFinds, regionalFlemishAsbestos, regionalFlemishDischarge, regionalBrusselsHours, regionalBrusselsDewatering, regionalEnergyPapers, federalAsbestos, each worker-screen choice (workerExpenseReceipts and the five after it) and for economicNoticeCount,
         economicNoticeAdvice and weatherListActivity; null clears the count to unknown, and the adviser is kept only with a count.
       requestBody:
         required: true
@@ -16210,6 +16311,7 @@ paths:
                 publicSiteEvents: { type: boolean }
                 workerCatchUp: { type: boolean }
                 weatherReturn: { type: boolean }
+                apprenticeSiteNotes: { type: boolean }
                 recoveryYearJuly: { type: boolean }
                 weatherListActivity: { type: [string, 'null'], enum: ['yes', 'no', null] }
                 limosaSeen: { type: boolean }
@@ -18253,6 +18355,31 @@ paths:
                     description: >-
                       Administrators only, and only while the company's choice apprentices is on: GET /apprentices
                       names the mentor to suggest for a newcomer's welcome (ADR 0180).
+                  apprenticeNotes:
+                    type: array
+                    description: >-
+                      Supervisors only, and only while the company's choices apprentices and apprenticeSiteNotes are
+                      on: the day's notes about apprentices, students and young workers planned at the sites they
+                      supervise (ADR 0144 amendment). Never the record behind a note.
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [workerId, kind]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        kind:
+                          type: string
+                          enum:
+                            [
+                              school-day,
+                              no-mentor,
+                              mentor-absent,
+                              day-hours,
+                              sunday,
+                              holiday,
+                              saturday,
+                              night,
+                            ]
                   chainChecks:
                     type: array
                     description: >-
@@ -21939,13 +22066,27 @@ components:
         endsOn: { type: [string, 'null'], format: date }
         noticeBy: { type: [string, 'null'], format: date }
         keptAt: { type: [string, 'null'], maxLength: 100 }
-        sentTo: { type: [string, 'null'], maxLength: 160 }
-        sentOn: { type: [string, 'null'], format: date, description: Not after today. }
         closedOn: { type: [string, 'null'], format: date, description: Not after today. }
         replacesId: { type: [string, 'null'], format: uuid }
     CompanyPaper:
       allOf:
         - $ref: '#/components/schemas/CompanyPaperFields'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer }
+    CompanyPaperCopyFields:
+      type: object
+      description: A copy goes with its paper when that is removed. sentOn is null when the office did not note the day.
+      required: [paperId, sentTo]
+      properties:
+        paperId: { type: string, format: uuid }
+        sentTo: { type: string, maxLength: 160 }
+        sentOn: { type: [string, 'null'], format: date, description: Not after today. }
+    CompanyPaperCopy:
+      allOf:
+        - $ref: '#/components/schemas/CompanyPaperCopyFields'
         - type: object
           required: [id, version]
           properties:
@@ -23654,6 +23795,7 @@ components:
           publicSiteEvents,
           workerCatchUp,
           weatherReturn,
+          apprenticeSiteNotes,
           recoveryYearJuly,
           weatherListActivity,
           limosaSeen,
@@ -23903,6 +24045,9 @@ components:
         weatherReturn:
           type: boolean
           description: Whether workers read on Today to fill in the control card after a day not worked because of the weather (BC6, ADR 0091); off by default.
+        apprenticeSiteNotes:
+          type: boolean
+          description: Whether supervisors see the day's notes about apprentices at their own sites (BC75, ADR 0144); off by default, and needs apprentices.
         recoveryYearJuly:
           type: boolean
           description: Whether the overtime recovery year runs from 1 July instead of 1 April (BC22, ADR 0168); off by default.
@@ -24181,6 +24326,7 @@ components:
               publicSiteEvents,
               workerCatchUp,
               weatherReturn,
+              apprenticeSiteNotes,
               recoveryYear,
               weatherList,
               limosaSeen,
@@ -24279,6 +24425,7 @@ components:
             publicSiteEvents: { $ref: '#/components/schemas/CompanyChoiceChange' }
             workerCatchUp: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherReturn: { $ref: '#/components/schemas/CompanyChoiceChange' }
+            apprenticeSiteNotes: { $ref: '#/components/schemas/CompanyChoiceChange' }
             recoveryYear: { $ref: '#/components/schemas/CompanyChoiceChange' }
             weatherList: { $ref: '#/components/schemas/CompanyChoiceChange' }
         version: { type: integer, minimum: 0 }
@@ -24937,10 +25084,10 @@ components:
       properties:
         kind:
           type: string
-          enum: [item, order, proposed]
+          enum: [item, order, proposed, revision]
           description: >-
-            An item of the priced list, extra work on a written order, or work at a unit price the authority has not
-            accepted yet.
+            An item of the priced list, extra work on a written order, work at a unit price the authority has not
+            accepted yet, or the price revision by the contract (at most one).
         itemKey:
           type: [string, 'null']
           format: uuid
@@ -24954,6 +25101,14 @@ components:
         quantityThousandths:
           type: integer
           description: Carried out in this claim; negative to correct an earlier one, never 0.
+        revisionFactor:
+          type: [integer, 'null']
+          minimum: 1
+          maximum: 1000000
+          description: For a revision only, the coefficient times 100 000 that the office worked out by its contract.
+        revisionBaseCents:
+          type: [integer, 'null']
+          description: For a revision only, the amount the coefficient applies to; the line holds the difference.
     CertificateKind:
       type: string
       enum:

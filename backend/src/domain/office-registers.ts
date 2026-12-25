@@ -86,8 +86,6 @@ export const REGISTERS = {
       endsOn: { column: 'ends_on', type: 'day' },
       noticeBy: { column: 'notice_by', type: 'day' },
       keptAt: { column: 'kept_place', type: 'text', max: 100 },
-      sentTo: { column: 'sent_to', type: 'text', max: 160 },
-      sentOn: { column: 'sent_on', type: 'day', past: true },
       closedOn: { column: 'closed_on', type: 'day', past: true },
       replacesId: { column: 'replaces_id', type: 'id' },
     },
@@ -99,6 +97,19 @@ export const REGISTERS = {
         ['startsOn', 'endsOn'],
         ['noticeBy', 'endsOn'],
       ]),
+  },
+  /** Who was sent a copy of a paper: they may ask for the next one too. */
+  paperCopies: {
+    table: 'company_paper_copies',
+    resource: 'company-paper-copy',
+    fields: {
+      paperId: { column: 'paper_id', type: 'id', required: true },
+      sentTo: { column: 'sent_to', type: 'text', max: 160, required: true },
+      sentOn: { column: 'sent_on', type: 'day', past: true },
+    },
+    audit: ['paperId', 'sentOn'],
+    order: 'sent_on DESC, created_at DESC, id',
+    max: 5000,
   },
   officeTasks: {
     table: 'office_tasks',

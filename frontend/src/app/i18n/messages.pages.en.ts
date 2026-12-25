@@ -1596,6 +1596,13 @@ export const pagesEn = {
   'claimStatement.kind.item': 'Item of the priced list',
   'claimStatement.kind.order': 'Extra work on a written order',
   'claimStatement.kind.proposed': 'Work at a proposed price, not accepted yet',
+  'claimStatement.kind.revision': 'Price revision',
+  'claimStatement.revisionHint':
+    'Only when your contract has a revision clause. Type the coefficient p that its formula gives; Flie holds no index values and does not check whether a revision is due.',
+  'claimStatement.revisionFactor': 'Revision coefficient (for example 1.0345)',
+  'claimStatement.revisionBase': 'Amount it applies to (€), when not the total of the lines above',
+  'claimStatement.revisionCalculator': 'Open the price revision calculator in a new tab',
+  'claimStatement.revisionLine': 'Price revision of {base} at coefficient {factor}',
   'claimStatement.description': 'Description',
   'claimStatement.unit': 'Unit',
   'claimStatement.price': 'Unit price without VAT (€)',
@@ -7553,6 +7560,8 @@ export const pagesEn = {
   'weatherStop.crewAbsent': 'Who did not work',
   'weatherStop.recordAbsent': 'Record the day',
   'weatherStop.absentWorked': 'time was recorded that day, check',
+  'timesheets.weatherDay':
+    'Recorded as not worked because of the weather: {days}. There is also time that day, so check it before you approve.',
   'weatherStop.absentHint':
     'A day on which someone was told not to come or could not start is recorded as a whole day, without hours lost. Flie does not decide whether that day is paid or is temporary unemployment, and sends no notice to the RVA.',
   'weatherStop.error.choiceOff':
@@ -10470,6 +10479,13 @@ export const pagesEn = {
   'companyPapers.noticeShown': 'notice by {date}',
   'companyPapers.keptShown': 'kept: {place}',
   'companyPapers.sentShown': 'Copy sent to {to} on {date}',
+  'companyPapers.sentToHint': 'The company or office is enough; no private address.',
+  'companyPapers.sentNoDay': 'Copy sent to {to}',
+  'companyPapers.hadOld': 'Had the paper before this one: {to}. No copy of this one noted yet.',
+  'companyPapers.sentToday': 'Sent today',
+  'companyPapers.sentTodayTo': 'Copy sent today to {to}',
+  'companyPapers.addCopy': 'Note a copy',
+  'companyPapers.removeCopy': 'Remove the copy sent to {to}',
   'companyPapers.copies': 'Who asks for a copy of your insurance',
   'companyPapers.copies.tenYear':
     'Homes with ten-year liability: the certificate goes to the client and the architect before the work starts.',
@@ -12802,4 +12818,15 @@ export const pagesEn = {
     'No law asks for this. A consumer’s first reminder may go by e-mail: the fourteen days then start the day after it was sent (art. XIX.2, Economic Law Code). An AI reading; no lawyer checked it.',
   'choices.letterMails.link': 'Open quotations without an answer',
   'followUps.mailSubject': 'Our quotation: {title}',
+  'apprentices.siteNote':
+    'This is a help from the published plan, for your sites only. Agree with the office on what to change.',
+  'choices.apprenticeSiteNotes.title': 'Notes about apprentices for supervisors',
+  'choices.apprenticeSiteNotes.question':
+    'May supervisors see the notes about apprentices and young workers at their own sites?',
+  'choices.apprenticeSiteNotes.on': 'Yes, for today and tomorrow',
+  'choices.apprenticeSiteNotes.what':
+    'Nothing new. A supervisor sees only the note in the check Ready to start, such as a school day, no mentor on site, or hours that are too long for a minor. A note can show that somebody is a minor. The birthday, the school days, the mentor and the agreement stay with the office. This works only while you record apprentices.',
+  'choices.apprenticeSiteNotes.law':
+    'The Labour Act protects workers under 18 with shorter days and more rest (arts. 31 to 34ter). Tell the people concerned who sees these notes. Flie only warns and blocks nothing. An AI reading; no lawyer checked it.',
+  'choices.apprenticeSiteNotes.link': 'Open the apprentices and young workers',
 } as const;
