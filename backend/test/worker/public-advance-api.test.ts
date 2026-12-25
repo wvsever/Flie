@@ -22,6 +22,8 @@ const facts = (over: Fields = {}): Fields => ({
   documentsBasisPoints: null,
   vat: '21',
   ownSetOff: false,
+  higherAdvance: false,
+  higherBasisPoints: null,
   askedOn: null,
   receivedOn: null,
   receivedCents: null,
@@ -134,6 +136,9 @@ describe('the advance on a public contract', () => {
     [{ documentsBasisPoints: 2001 }, 'documentsBasisPoints', 'range'],
     [{ vat: null }, 'vat', 'required'],
     [{ ownSetOff: 'no' }, 'ownSetOff', 'boolean'],
+    [{ higherAdvance: 'no' }, 'higherAdvance', 'boolean'],
+    [{ higherBasisPoints: 3000 }, 'higherBasisPoints', 'not-allowed'],
+    [{ higherAdvance: true, higherBasisPoints: 5001 }, 'higherBasisPoints', 'range'],
     [{ askedOn: addDays(today, 1) }, 'askedOn', 'not-after-today'],
     [{ receivedOn: today }, 'receivedCents', 'required'],
     [{ receivedCents: 100 }, 'receivedOn', 'required'],
@@ -141,6 +146,16 @@ describe('the advance on a public contract', () => {
   ])('refuses %j', async (over: Fields, field, reason) => {
     await mark();
     expect(await refusal(await put(PATH, facts(over)))).toEqual([422, field, reason]);
+  });
+
+  it('keeps a higher advance, and takes a request without it as none', async () => {
+    await mark();
+    const higher = { higherAdvance: true, higherBasisPoints: 5000 };
+    expect(await json(await put(PATH, facts(higher)))).toMatchObject({ advance: higher });
+    expect(await read()).toMatchObject({ advance: { ...higher, version: 1 } });
+    const { higherAdvance, higherBasisPoints, ...older } = facts({ version: 1 });
+    expect((await put(PATH, older)).status).toBe(200);
+    expect(await read()).toMatchObject({ advance: { higherAdvance, higherBasisPoints } });
   });
 
   it('is for administrators, and keeps the contract marked while it is there', async () => {

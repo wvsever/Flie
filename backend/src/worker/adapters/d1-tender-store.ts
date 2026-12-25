@@ -6,6 +6,7 @@ export interface TenderRow {
   authority: string;
   reference: string | null;
   procedure: TenderProcedure;
+  special_sectors: TenderAnswer;
   closes_on: string | null;
   estimate_cents: number | null;
   binding_days: number;
@@ -25,6 +26,7 @@ export const toTender = (r: TenderRow): Tender => ({
   authority: r.authority,
   reference: r.reference,
   procedure: r.procedure,
+  specialSectors: r.special_sectors,
   closesOn: r.closes_on,
   estimateCents: r.estimate_cents,
   bindingDays: r.binding_days,
@@ -45,6 +47,7 @@ const COLUMNS: Readonly<
   authority: (t) => t.authority,
   reference: (t) => t.reference,
   procedure: (t) => t.procedure,
+  special_sectors: (t) => t.specialSectors,
   closes_on: (t) => t.closesOn,
   estimate_cents: (t) => t.estimateCents,
   binding_days: (t) => t.bindingDays,

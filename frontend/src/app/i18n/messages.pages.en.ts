@@ -1676,10 +1676,12 @@ export const pagesEn = {
   'tender.field.authority': 'Authority',
   'tender.field.reference': 'Its reference (optional)',
   'tender.field.procedure': 'Procedure',
+  'tender.field.specialSectors': 'Special sectors (water, energy, transport, post)? See the notice',
   'tender.field.closesOn': 'Last day to submit',
   'tender.field.estimateCents': 'Estimated value without VAT (€)',
   'tender.field.bindingDays': 'Days your price binds you',
-  'tender.field.priceCheck': 'Do the documents apply article 36 on price questions?',
+  'tender.field.priceCheck':
+    'Do the documents apply article 36 (special sectors: 44) on price questions?',
   'tender.field.priceQuestionOn': 'Date of the letter that questions a price',
   'tender.field.priceAnswerDays': 'Days that letter gives you',
   'tender.field.priceAnsweredOn': 'Answered on',
@@ -1689,7 +1691,8 @@ export const pagesEn = {
   'tender.field.reasonsSentOn': 'Date of the letter with the reasons',
   'tender.procedure.open': 'Open procedure',
   'tender.procedure.restricted': 'Restricted procedure',
-  'tender.procedure.competitive-negotiated': 'Competitive procedure with negotiation',
+  'tender.procedure.competitive-negotiated':
+    'Competitive procedure with negotiation (special sectors: negotiated with a prior call)',
   'tender.procedure.simplified-negotiated':
     'Simplified negotiated procedure with prior publication',
   'tender.procedure.negotiated-without-notice': 'Negotiated procedure without prior publication',
@@ -1703,11 +1706,11 @@ export const pagesEn = {
   'tender.date.reasons': 'Ask for the reasons by',
   'tender.date.suspension': 'Ask a court to suspend the decision by',
   'tender.source.errors':
-    'Royal decree of 18 April 2017, art. 81. Report an error as soon as you find it.',
+    'Royal decree of 18 April 2017, art. 81; special sectors: of 18 June 2017, art. 79. Report an error as soon as you find it.',
   'tender.source.bound':
-    'Royal decree of 18 April 2017, art. 58. The period can stop for a while during the standstill before the contract is signed.',
+    'Royal decree of 18 April 2017, art. 58; special sectors: of 18 June 2017, art. 64. The period can stop for a while during the standstill before the contract is signed.',
   'tender.source.price':
-    'Royal decree of 18 April 2017, art. 36, § 2, counted from the date of the letter. You must be able to prove that you sent your answer.',
+    'Royal decree of 18 April 2017, art. 36, § 2; special sectors: of 18 June 2017, art. 44, § 2. Counted from the date of the letter. You must be able to prove that you sent your answer.',
   'tender.source.reasons':
     'Act of 17 June 2013, art. 29/1, § 1, counted from the day the authority sent its letter.',
   'tender.source.suspension':
@@ -1715,15 +1718,17 @@ export const pagesEn = {
   'tender.other.workingDay': 'That day is not a working day; the last one before it is {date}.',
   'tender.other.short': 'In some cases (art. 18) the period is ten days: {date}.',
   'tender.missing.procedure-unknown': 'not known; choose the procedure.',
+  'tender.missing.sector-unknown':
+    'not known; say whether this is a tender in the special sectors, where the legal amount differs.',
   'tender.missing.negotiated': 'no legal date for this procedure; read the documents.',
   'tender.missing.documents':
-    'no legal date for this procedure and value unless the documents apply article 36. Answer within the days of the letter.',
+    'no legal date for this procedure and value unless the documents apply article 36 (special sectors: 44). Answer within the days of the letter.',
   'tender.missing.estimate-unknown': 'not known; fill in the estimated value.',
   'tender.missing.award-unknown': 'not known; fill in the amount awarded.',
   'tender.missing.amounts-unknown': 'not known; the legal amounts for that year are not in Flie.',
   'tender.missing.low-value': 'no legal date, because the estimate is below €30,000.',
   'tender.missing.comes-with-letter':
-    'no need to ask. Above €140,000 the authority sends its reasons itself.',
+    'no need to ask. Above €140,000, or €432,000 in the special sectors, the authority sends its reasons itself.',
   'tender.missing.no-reasons': 'the period starts once the authority has given its reasons.',
   'tender.contest':
     'Do you want to contest the decision? Call a lawyer now. The periods are short and Flie does not know your case.',
@@ -1737,10 +1742,14 @@ export const pagesEn = {
   'tender.before.debtsLink': 'Open the debt checks',
   'tender.before.ownDebts':
     'Your own company: check that no debt above €3,000 is open for social security, nor for taxes, unless it is deferred and you pay on time. The authority looks this up itself; after its notice you have five working days, once, to put it right (Act of 17 June 2016, art. 68; royal decree of 18 April 2017, arts. 62 and 63).',
+  'tender.before.special':
+    'Special sectors: a public authority must turn you down for such debts; another buyer may, if its documents say so. A private company with special or exclusive rights does not fall under the article on recognition (royal decree of 18 June 2017, art. 71, § 5).',
   'tender.before.safety':
     'Safety and health plan: check whether the documents ask for papers with your price.',
   'tender.counting':
     'The day of the letter does not count. A last day on a Saturday, Sunday or public holiday moves to the next working day; a day counted backwards does not move. No specialist has checked these dates.',
+  'tender.special.buyer':
+    'Special sectors: these dates hold when the buyer is a public authority, or a public undertaking buying for its public service. For a private company with special or exclusive rights, a public undertaking’s other contracts and electricity production, the law sets them only from €5,404,000. Below that, follow the documents.',
   'tender.letters': 'Letters to print',
   'tender.letter.errors': 'Errors in the tender documents',
   'tender.letter.price': 'Price justification',
@@ -1752,8 +1761,12 @@ export const pagesEn = {
   'tender.letter.sign': 'Name and signature:',
   'tender.opening.errors':
     'In the documents for the tender that closes on {date} we found the errors or gaps below. They make it impossible to work out a price or to compare the tenders (royal decree of 18 April 2017, art. 81).',
+  'tender.opening.errors.special':
+    'In the documents for the tender that closes on {date} we found the errors or gaps below. They make it impossible to work out a price or to compare the tenders (royal decree of 18 June 2017, art. 79).',
   'tender.opening.price':
     'You questioned our prices by letter of {date}. This is our justification (royal decree of 18 April 2017, art. 36, § 2).',
+  'tender.opening.price.special':
+    'You questioned our prices by letter of {date}. This is our justification (royal decree of 18 June 2017, art. 44, § 2).',
   'tender.opening.reasons':
     'By letter of {date} you told us that our tender was not chosen. Please send us the reasoned decision or, if our tender was rejected, the reasons for that (Act of 17 June 2013, art. 29/1, § 1). The Act gives you fifteen days from receiving this request.',
   'tender.price.choose': 'Lines the authority asks about',
@@ -10621,6 +10634,12 @@ export const pagesEn = {
   'tools.inspectionPassed': 'Inspection day passed',
   'tools.inspectionSoon': 'Inspection soon',
   'tools.siteClosed': 'Still at a closed site',
+  'tools.places': 'Where it was',
+  'tools.places.one': 'Where {name} was',
+  'tools.places.since': '{place}, since {date}',
+  'tools.places.recorded': '{place}, entered on {date}',
+  'tools.places.hint':
+    'Newest first, at most 50 places. It shows sites and vehicles as the office entered them, never who moved it.',
   'tools.check.title': 'Check what is there',
   'tools.check.hint':
     'A list per site or vehicle to print and tick on the spot. Correct the register afterwards; nothing ticked on paper changes Flie.',
@@ -11679,6 +11698,7 @@ export const pagesEn = {
   'publicAdvance.answer.due': 'An advance is due by the Act.',
   'publicAdvance.answer.documents': 'Only if the contract documents say so.',
   'publicAdvance.answer.missing': 'Not known yet: a fact is missing.',
+  'publicAdvance.answer.higher': 'The authority gave you a higher advance.',
   'publicAdvance.notDue.authority':
     'The duty is for the State, the regions, communities and local authorities, and bodies they mainly fund and supervise (art. 12/1).',
   'publicAdvance.notDue.kind':
@@ -11703,7 +11723,8 @@ export const pagesEn = {
   'publicAdvance.amountWithVat': 'With {rate} VAT: {percentage} of {reference} is {amount}.',
   'publicAdvance.reverse':
     'The Act counts all taxes. How that works when the authority charges the VAT itself is not known; ask the authority.',
-  'publicAdvance.capped': 'Stops at €225,000 (art. 12/1).',
+  'publicAdvance.capped':
+    'Stops at €225,000 (art. 12/1), unless the authority gives a higher advance for large investments.',
   'publicAdvance.noAmount':
     '{percentage} applies. Fill in the contract value and the length to see the amount.',
   'publicAdvance.documentsNone': 'No percentage from the documents is filled in.',
@@ -11732,7 +11753,8 @@ export const pagesEn = {
   'publicAdvance.durationHint':
     'One decimal is allowed, such as 1.5. Leave out optional parts and extensions.',
   'publicAdvance.documents': 'Percentage in the documents (optional)',
-  'publicAdvance.documentsHint': 'At most 20%. Leave empty when the documents name none.',
+  'publicAdvance.documentsHint':
+    'At most 20%. Leave empty when the documents name none; a higher advance goes below.',
   'publicAdvance.vat': 'VAT on the contract',
   'publicAdvance.vat.21': '21%',
   'publicAdvance.vat.12': '12%',
@@ -11741,6 +11763,19 @@ export const pagesEn = {
   'publicAdvance.vat.reverse': 'Charged by the authority (reverse charge)',
   'publicAdvance.excluded': 'Financing, leasing, rent, insurance or a subscription?',
   'publicAdvance.ownSetOff': 'Do the documents say themselves when the advance is taken back?',
+  'publicAdvance.higher': 'Did the authority give a higher advance for large investments?',
+  'publicAdvance.higherHint':
+    'Only for very large investments you must make beforehand and use only for this contract (art. 12/4, § 2). The authority may give it but does not have to. Look in the contract documents, or ask before you submit your price.',
+  'publicAdvance.higherRate': 'Percentage of the higher advance (optional)',
+  'publicAdvance.higherRateHint': 'Of the original contract amount, at most 50%.',
+  'publicAdvance.higher.law':
+    'It is for very large investments made beforehand and only for this contract. The size of your company and the length of the contract play no part (art. 12/4, § 2, 4°).',
+  'publicAdvance.higher.granted':
+    '{percentage} of the original contract amount, without VAT: {amount}.',
+  'publicAdvance.higher.limit':
+    'At most half of that amount: {amount}. The limit of €225,000 does not apply. We read the Act as counting without VAT; ask the authority to confirm.',
+  'publicAdvance.higher.noValue':
+    'At most half of the original contract amount. Fill in the contract value to see it.',
   'publicAdvance.no': 'No',
   'publicAdvance.yes': 'Yes',
   'publicAdvance.askedOn': 'Asked on',
@@ -11748,7 +11783,7 @@ export const pagesEn = {
   'publicAdvance.receivedOn': 'Received on',
   'publicAdvance.received': 'Amount received (€)',
   'publicAdvance.badValue':
-    'Check the length (at most one decimal), the percentage (at most 20) and the amount.',
+    'Check the length (at most one decimal), the percentages (at most 20, or 50 for a higher advance) and the amount.',
   'publicAdvance.confirmRemove': 'Remove what is filled in about this advance?',
   'publicAdvance.setOff': 'When it is taken back',
   'publicAdvance.setOff.hint':
@@ -11764,6 +11799,8 @@ export const pagesEn = {
     'For claim {label}, expect about {left} instead of {amount}, without VAT: {taken} of the advance is taken back.',
   'publicAdvance.setOff.own':
     'The contract documents set their own rhythm. Look there before you chase a lower payment.',
+  'publicAdvance.setOff.higher':
+    'The usual steps at 30% and 60% are not written for a higher advance. The authority’s conditions say when it is taken back; if they do not, ask in writing before you plan your cash.',
   'publicAdvance.setOff.noValue':
     'Fill in the contract value under the project’s scope to see the amounts.',
   'publicAdvance.letter': 'The request',

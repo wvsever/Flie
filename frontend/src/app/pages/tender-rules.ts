@@ -1,6 +1,7 @@
 /**
  * The last days of a public tender, worked out in the browser (BC58, ADR 0126) from the royal
- * decree of 18 April 2017 (arts. 36, 58 and 81), the Act of 17 June 2013 (arts. 23, 29 and 29/1)
+ * decree of 18 April 2017 (arts. 36, 58 and 81), for the special sectors that of 18 June 2017
+ * (arts. 44, 64 and 79) with the same days, the Act of 17 June 2013 (arts. 23, 29 and 29/1)
  * and the Act of 17 June 2016 (arts. 92 and 167). Both Acts count by Regulation 1182/71: the day of
  * the event does not count, and a period that would end on a Saturday, Sunday or public holiday
  * ends on the next working day. A day counted backwards never moves. Advice only: a date is shown
@@ -19,11 +20,15 @@ export const TENDER_PROCEDURES = [
 ] as const;
 export type TenderProcedure = (typeof TENDER_PROCEDURES)[number];
 
+export type Sector = 'yes' | 'no' | 'unknown';
+
 export interface Tender {
   readonly quotationId: string;
   readonly authority: string;
   readonly reference: string | null;
   readonly procedure: TenderProcedure;
+  /** Water, energy, transport and postal services; read from the notice, never from a name. */
+  readonly specialSectors: Sector;
   readonly closesOn: string | null;
   readonly estimateCents: number | null;
   readonly bindingDays: number;
@@ -47,12 +52,20 @@ export const ERROR_DAYS = 10;
 export const REASONS_DAYS = 30;
 export const SUSPENSION_DAYS = 15;
 export const SUSPENSION_DAYS_SHORT = 10;
-/** Decree of 2017, art. 36, § 6: works from this estimate, in a negotiated procedure. */
-const PRICE_CHECK_FROM_CENTS = 50_000_000;
+/**
+ * Works from this estimate, in a negotiated procedure: decree of 18 April 2017, art. 36, § 6, and
+ * for the special sectors that of 18 June 2017, art. 44, § 6.
+ */
+const PRICE_CHECK_FROM_CENTS = { no: 50_000_000, yes: 100_000_000 } as const;
 /** Act of 2016, art. 92: below this estimate art. 29/1 does not apply (its § 7). */
 const LOW_VALUE_BELOW_CENTS = 3_000_000;
-/** Act of 2013, art. 29, as set by the royal decree of 12 January 2026. */
-const REASONS_COME_ABOVE_CENTS = 14_000_000;
+/** Act of 2013, art. 29, § 1, as set by the royal decree of 12 January 2026. */
+const REASONS_COME_ABOVE_CENTS = { no: 14_000_000, yes: 43_200_000 } as const;
+/**
+ * Below the European amount for works, title 3 of the Act of 2016 and its decree leave out some
+ * buyers in the special sectors (art. 94, 2°; decree of 18 June 2017, arts. 4 and 11).
+ */
+const EUROPEAN_WORKS_CENTS = 540_400_000;
 /** The amount above is read for these two years; it is set again every two years. */
 const AMOUNTS_FROM = '2026-01-01';
 const AMOUNTS_UNTIL = '2027-12-31';
@@ -61,6 +74,7 @@ export type TenderDateId = 'errors' | 'bound' | 'price' | 'reasons' | 'suspensio
 /** Why a date is not shown. */
 export type Missing =
   | 'procedure-unknown'
+  | 'sector-unknown'
   | 'negotiated'
   | 'documents'
   | 'estimate-unknown'
@@ -105,23 +119,30 @@ function boundDate({ procedure, bindingDays }: Tender, closesOn: string): Tender
 }
 
 function priceDate(tender: Tender, questionOn: string): TenderDate {
-  const { procedure, estimateCents, priceCheck, priceAnswerDays } = tender;
+  const { procedure, estimateCents, priceCheck, priceAnswerDays, specialSectors } = tender;
   if (procedure === 'unknown') return absent('price', 'procedure-unknown');
   const always = procedure === 'open' || procedure === 'restricted' || priceCheck === 'yes';
   if (!always) {
     if (estimateCents === null) return absent('price', 'estimate-unknown');
-    if (estimateCents < PRICE_CHECK_FROM_CENTS) return absent('price', 'documents');
+    if (estimateCents < PRICE_CHECK_FROM_CENTS[specialSectors === 'yes' ? 'yes' : 'no'])
+      return absent('price', 'documents');
+    if (specialSectors === 'unknown' && estimateCents < PRICE_CHECK_FROM_CENTS.yes)
+      return absent('price', 'sector-unknown');
   }
   return shown('price', lastDayAfter(questionOn, priceAnswerDays));
 }
 
-function reasonsDate({ estimateCents, awardCents }: Tender, refusedOn: string): TenderDate {
+function reasonsDate(tender: Tender, refusedOn: string): TenderDate {
+  const { estimateCents, awardCents, specialSectors } = tender;
   if (estimateCents !== null && estimateCents < LOW_VALUE_BELOW_CENTS)
     return absent('reasons', 'low-value');
   if (refusedOn < AMOUNTS_FROM || refusedOn > AMOUNTS_UNTIL)
     return absent('reasons', 'amounts-unknown');
   if (awardCents === null) return absent('reasons', 'award-unknown');
-  if (awardCents > REASONS_COME_ABOVE_CENTS) return absent('reasons', 'comes-with-letter');
+  if (awardCents > REASONS_COME_ABOVE_CENTS[specialSectors === 'no' ? 'no' : 'yes'])
+    return absent('reasons', 'comes-with-letter');
+  if (specialSectors === 'unknown' && awardCents > REASONS_COME_ABOVE_CENTS.no)
+    return absent('reasons', 'sector-unknown');
   if (estimateCents === null) return absent('reasons', 'estimate-unknown');
   return shown('reasons', lastDayAfter(refusedOn, REASONS_DAYS));
 }
@@ -148,6 +169,13 @@ export function tenderDates(tender: Tender): TenderDate[] {
       : [reasonsDate(tender, refusedOn), suspensionDate(tender, refusedOn)]),
   ];
 }
+
+/**
+ * Whether the dates hold only for some buyers: in the special sectors below the European amount, or
+ * while the estimate is not known.
+ */
+export const buyerDecides = ({ specialSectors, estimateCents }: Tender): boolean =>
+  specialSectors === 'yes' && (estimateCents === null || estimateCents < EUROPEAN_WORKS_CENTS);
 
 export interface TenderReminder {
   readonly id: Exclude<TenderDateId, 'bound'> | 'closes';

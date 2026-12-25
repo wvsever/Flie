@@ -1707,10 +1707,13 @@ export const pagesNl: PageMessages = {
   'tender.field.authority': 'Overheid',
   'tender.field.reference': 'Referentie van de overheid (optioneel)',
   'tender.field.procedure': 'Procedure',
+  'tender.field.specialSectors':
+    'Speciale sectoren (water, energie, vervoer, post)? Zie de aankondiging',
   'tender.field.closesOn': 'Laatste dag om in te dienen',
   'tender.field.estimateCents': 'Geraamde waarde zonder btw (€)',
   'tender.field.bindingDays': 'Dagen dat uw prijs u bindt',
-  'tender.field.priceCheck': 'Passen de documenten artikel 36 over prijsvragen toe?',
+  'tender.field.priceCheck':
+    'Passen de documenten artikel 36 (speciale sectoren: 44) over prijsvragen toe?',
   'tender.field.priceQuestionOn': 'Datum van de brief met een vraag over een prijs',
   'tender.field.priceAnswerDays': 'Dagen die de brief u geeft',
   'tender.field.priceAnsweredOn': 'Beantwoord op',
@@ -1720,7 +1723,8 @@ export const pagesNl: PageMessages = {
   'tender.field.reasonsSentOn': 'Datum van de brief met de motieven',
   'tender.procedure.open': 'Openbare procedure',
   'tender.procedure.restricted': 'Niet-openbare procedure',
-  'tender.procedure.competitive-negotiated': 'Mededingingsprocedure met onderhandeling',
+  'tender.procedure.competitive-negotiated':
+    'Mededingingsprocedure met onderhandeling (speciale sectoren: met voorafgaande oproep)',
   'tender.procedure.simplified-negotiated':
     'Vereenvoudigde onderhandelingsprocedure met voorafgaande bekendmaking',
   'tender.procedure.negotiated-without-notice':
@@ -1735,11 +1739,11 @@ export const pagesNl: PageMessages = {
   'tender.date.reasons': 'Vraag de motieven uiterlijk op',
   'tender.date.suspension': 'Vraag de rechter om schorsing uiterlijk op',
   'tender.source.errors':
-    'Koninklijk besluit van 18 april 2017, art. 81. Meld een fout zodra u ze vindt.',
+    'Koninklijk besluit van 18 april 2017, art. 81; speciale sectoren: van 18 juni 2017, art. 79. Meld een fout zodra u ze vindt.',
   'tender.source.bound':
-    'Koninklijk besluit van 18 april 2017, art. 58. De termijn kan een tijd stilstaan tijdens de wachttermijn vóór de sluiting van het contract.',
+    'Koninklijk besluit van 18 april 2017, art. 58; speciale sectoren: van 18 juni 2017, art. 64. De termijn kan een tijd stilstaan tijdens de wachttermijn vóór de sluiting van het contract.',
   'tender.source.price':
-    'Koninklijk besluit van 18 april 2017, art. 36, § 2, geteld vanaf de datum van de brief. U moet kunnen bewijzen dat u uw antwoord hebt verstuurd.',
+    'Koninklijk besluit van 18 april 2017, art. 36, § 2; speciale sectoren: van 18 juni 2017, art. 44, § 2. Geteld vanaf de datum van de brief. U moet kunnen bewijzen dat u uw antwoord hebt verstuurd.',
   'tender.source.reasons':
     'Wet van 17 juni 2013, art. 29/1, § 1, geteld vanaf de dag waarop de overheid haar brief verstuurde.',
   'tender.source.suspension':
@@ -1747,16 +1751,18 @@ export const pagesNl: PageMessages = {
   'tender.other.workingDay': 'Die dag is geen werkdag; de laatste werkdag ervoor is {date}.',
   'tender.other.short': 'In sommige gevallen (art. 18) is de termijn tien dagen: {date}.',
   'tender.missing.procedure-unknown': 'niet bekend; kies de procedure.',
+  'tender.missing.sector-unknown':
+    'niet bekend; geef aan of dit een opdracht in de speciale sectoren is, waar het wettelijke bedrag anders is.',
   'tender.missing.negotiated': 'geen wettelijke dag voor deze procedure; lees de documenten.',
   'tender.missing.documents':
-    'geen wettelijke dag voor deze procedure en waarde, tenzij de documenten artikel 36 toepassen. Antwoord binnen de dagen van de brief.',
+    'geen wettelijke dag voor deze procedure en waarde, tenzij de documenten artikel 36 (speciale sectoren: 44) toepassen. Antwoord binnen de dagen van de brief.',
   'tender.missing.estimate-unknown': 'niet bekend; vul de geraamde waarde in.',
   'tender.missing.award-unknown': 'niet bekend; vul het gegunde bedrag in.',
   'tender.missing.amounts-unknown':
     'niet bekend; de wettelijke bedragen voor dat jaar staan niet in Flie.',
   'tender.missing.low-value': 'geen wettelijke dag, omdat de raming lager is dan € 30.000.',
   'tender.missing.comes-with-letter':
-    'u hoeft niets te vragen. Boven € 140.000 stuurt de overheid haar motieven zelf.',
+    'u hoeft niets te vragen. Boven € 140.000, of € 432.000 in de speciale sectoren, stuurt de overheid haar motieven zelf.',
   'tender.missing.no-reasons': 'de termijn begint zodra de overheid haar motieven heeft gegeven.',
   'tender.contest':
     'Wilt u de beslissing betwisten? Bel nu een advocaat. De termijnen zijn kort en Flie kent uw zaak niet.',
@@ -1770,10 +1776,14 @@ export const pagesNl: PageMessages = {
   'tender.before.debtsLink': 'Open de schuldcontroles',
   'tender.before.ownDebts':
     'Uw eigen onderneming: kijk na of er geen schuld van meer dan € 3.000 openstaat voor sociale zekerheid, en ook niet voor belastingen, tenzij u uitstel kreeg en stipt afbetaalt. De overheid zoekt dit zelf op; na haar melding hebt u één keer vijf werkdagen om dit recht te zetten (wet van 17 juni 2016, art. 68; koninklijk besluit van 18 april 2017, art. 62 en 63).',
+  'tender.before.special':
+    'Speciale sectoren: een overheid moet u voor zulke schulden weigeren; een andere koper mag dat, als zijn documenten het zeggen. Een privébedrijf met speciale of exclusieve rechten valt niet onder het artikel over de erkenning (koninklijk besluit van 18 juni 2017, art. 71, § 5).',
   'tender.before.safety':
     'Veiligheids- en gezondheidsplan: kijk of de documenten papieren bij uw prijs vragen.',
   'tender.counting':
     'De dag van de brief telt niet mee. Een laatste dag op een zaterdag, zondag of feestdag schuift op naar de volgende werkdag; een dag die achteruit wordt geteld schuift niet op. Geen specialist heeft deze dagen nagekeken.',
+  'tender.special.buyer':
+    'Speciale sectoren: deze dagen gelden als de koper een overheid is, of een overheidsbedrijf dat koopt voor zijn openbare dienst. Voor een privébedrijf met speciale of exclusieve rechten, voor andere opdrachten van een overheidsbedrijf en voor elektriciteitsproductie legt de wet ze pas op vanaf € 5.404.000. Volg daaronder de documenten.',
   'tender.letters': 'Brieven om af te drukken',
   'tender.letter.errors': 'Fouten in de aanbestedingsdocumenten',
   'tender.letter.price': 'Prijsverantwoording',
@@ -1786,8 +1796,12 @@ export const pagesNl: PageMessages = {
   'tender.letter.sign': 'Naam en handtekening:',
   'tender.opening.errors':
     'In de documenten voor de aanbesteding die sluit op {date} vonden wij de onderstaande fouten of leemten. Ze maken het onmogelijk een prijs te berekenen of de offertes te vergelijken (koninklijk besluit van 18 april 2017, art. 81).',
+  'tender.opening.errors.special':
+    'In de documenten voor de aanbesteding die sluit op {date} vonden wij de onderstaande fouten of leemten. Ze maken het onmogelijk een prijs te berekenen of de offertes te vergelijken (koninklijk besluit van 18 juni 2017, art. 79).',
   'tender.opening.price':
     'Met uw brief van {date} stelde u vragen over onze prijzen. Dit is onze verantwoording (koninklijk besluit van 18 april 2017, art. 36, § 2).',
+  'tender.opening.price.special':
+    'Met uw brief van {date} stelde u vragen over onze prijzen. Dit is onze verantwoording (koninklijk besluit van 18 juni 2017, art. 44, § 2).',
   'tender.opening.reasons':
     'Met uw brief van {date} meldde u dat onze offerte niet gekozen is. Wij vragen u de gemotiveerde beslissing of, als onze offerte geweerd is, de motieven daarvoor (wet van 17 juni 2013, art. 29/1, § 1). De wet geeft u vijftien dagen vanaf de ontvangst van dit verzoek.',
   'tender.price.choose': 'Posten waarover de overheid vragen stelt',
@@ -10811,6 +10825,12 @@ export const pagesNl: PageMessages = {
   'tools.inspectionPassed': 'Keuringsdag voorbij',
   'tools.inspectionSoon': 'Keuring binnenkort',
   'tools.siteClosed': 'Nog op een afgesloten werf',
+  'tools.places': 'Waar het was',
+  'tools.places.one': 'Waar {name} was',
+  'tools.places.since': '{place}, sinds {date}',
+  'tools.places.recorded': '{place}, ingevoerd op {date}',
+  'tools.places.hint':
+    'Nieuwste eerst, hoogstens 50 plaatsen. De lijst toont werven en voertuigen zoals het kantoor ze invoerde, nooit wie het verplaatste.',
   'tools.check.title': 'Nakijken wat er is',
   'tools.check.hint':
     'Een lijst per werf of voertuig om af te drukken en ter plaatse aan te vinken. Pas daarna het register aan; wat je op papier aanvinkt, verandert niets in Flie.',
@@ -11883,6 +11903,7 @@ export const pagesNl: PageMessages = {
   'publicAdvance.answer.due': 'De wet verplicht een voorschot.',
   'publicAdvance.answer.documents': 'Alleen als de opdrachtdocumenten het bepalen.',
   'publicAdvance.answer.missing': 'Nog niet gekend: er ontbreekt een gegeven.',
+  'publicAdvance.answer.higher': 'Het bestuur gaf je een hoger voorschot.',
   'publicAdvance.notDue.authority':
     'De plicht geldt voor de Staat, de gewesten, gemeenschappen en lokale besturen, en voor instellingen die zij hoofdzakelijk financieren en waarop zij toezicht houden (art. 12/1).',
   'publicAdvance.notDue.kind':
@@ -11908,7 +11929,8 @@ export const pagesNl: PageMessages = {
   'publicAdvance.amountWithVat': 'Met {rate} btw: {percentage} van {reference} is {amount}.',
   'publicAdvance.reverse':
     'De wet telt alle belastingen mee. Hoe dat werkt als het bestuur de btw zelf aangeeft, is niet gekend; vraag het aan het bestuur.',
-  'publicAdvance.capped': 'Stopt bij € 225.000 (art. 12/1).',
+  'publicAdvance.capped':
+    'Stopt bij € 225.000 (art. 12/1), tenzij het bestuur een hoger voorschot geeft voor grote investeringen.',
   'publicAdvance.noAmount':
     '{percentage} is van toepassing. Vul de waarde en de looptijd in om het bedrag te zien.',
   'publicAdvance.documentsNone': 'Er is geen percentage uit de documenten ingevuld.',
@@ -11936,7 +11958,8 @@ export const pagesNl: PageMessages = {
   'publicAdvance.durationHint':
     'Eén decimaal mag, zoals 1,5. Laat voorwaardelijke gedeelten en verlengingen weg.',
   'publicAdvance.documents': 'Percentage in de documenten (optioneel)',
-  'publicAdvance.documentsHint': 'Hoogstens 20%. Laat leeg als de documenten er geen noemen.',
+  'publicAdvance.documentsHint':
+    'Hoogstens 20%. Laat leeg als de documenten er geen noemen; een hoger voorschot vul je hieronder in.',
   'publicAdvance.vat': 'Btw op de opdracht',
   'publicAdvance.vat.21': '21%',
   'publicAdvance.vat.12': '12%',
@@ -11945,6 +11968,19 @@ export const pagesNl: PageMessages = {
   'publicAdvance.vat.reverse': 'Verlegd naar het bestuur',
   'publicAdvance.excluded': 'Financiering, leasing, huur, verzekering of abonnement?',
   'publicAdvance.ownSetOff': 'Bepalen de documenten zelf wanneer het voorschot verrekend wordt?',
+  'publicAdvance.higher': 'Gaf het bestuur een hoger voorschot voor grote investeringen?',
+  'publicAdvance.higherHint':
+    'Alleen voor zeer belangrijke investeringen die vooraf nodig zijn en uitsluitend voor deze opdracht dienen (art. 12/4, § 2). Het bestuur mag het geven, maar hoeft niet. Kijk in de opdrachtdocumenten, of vraag het voor je een prijs indient.',
+  'publicAdvance.higherRate': 'Percentage van het hogere voorschot (optioneel)',
+  'publicAdvance.higherRateHint': 'Van het oorspronkelijke opdrachtbedrag, hoogstens 50%.',
+  'publicAdvance.higher.law':
+    'Het is voor zeer belangrijke investeringen vooraf, uitsluitend voor deze opdracht. De grootte van je onderneming en de looptijd spelen geen rol (art. 12/4, § 2, 4°).',
+  'publicAdvance.higher.granted':
+    '{percentage} van het oorspronkelijke opdrachtbedrag, zonder btw: {amount}.',
+  'publicAdvance.higher.limit':
+    'Hoogstens de helft van dat bedrag: {amount}. De grens van € 225.000 geldt niet. Wij lezen de wet als een bedrag zonder btw; vraag het bestuur dit te bevestigen.',
+  'publicAdvance.higher.noValue':
+    'Hoogstens de helft van het oorspronkelijke opdrachtbedrag. Vul de waarde van de opdracht in om het bedrag te zien.',
   'publicAdvance.no': 'Nee',
   'publicAdvance.yes': 'Ja',
   'publicAdvance.askedOn': 'Gevraagd op',
@@ -11952,7 +11988,7 @@ export const pagesNl: PageMessages = {
   'publicAdvance.receivedOn': 'Ontvangen op',
   'publicAdvance.received': 'Ontvangen bedrag (€)',
   'publicAdvance.badValue':
-    'Controleer de looptijd (hoogstens één decimaal), het percentage (hoogstens 20) en het bedrag.',
+    'Controleer de looptijd (hoogstens één decimaal), de percentages (hoogstens 20, of 50 voor een hoger voorschot) en het bedrag.',
   'publicAdvance.confirmRemove': 'Alles over dit voorschot verwijderen?',
   'publicAdvance.setOff': 'Wanneer het verrekend wordt',
   'publicAdvance.setOff.hint':
@@ -11968,6 +12004,8 @@ export const pagesNl: PageMessages = {
     'Verwacht voor schuldvordering {label} ongeveer {left} in plaats van {amount}, zonder btw: {taken} van het voorschot wordt verrekend.',
   'publicAdvance.setOff.own':
     'De opdrachtdocumenten bepalen een eigen ritme. Kijk daar voor je een lagere betaling opvolgt.',
+  'publicAdvance.setOff.higher':
+    'De gewone stappen bij 30% en 60% zijn niet geschreven voor een hoger voorschot. De voorwaarden van het bestuur zeggen wanneer het verrekend wordt; staat er niets, vraag het dan schriftelijk voor je je kasgeld plant.',
   'publicAdvance.setOff.noValue':
     'Vul de waarde in bij de omvang van het project om de bedragen te zien.',
   'publicAdvance.letter': 'Het verzoek',

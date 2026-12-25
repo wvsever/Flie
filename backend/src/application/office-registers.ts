@@ -26,6 +26,14 @@ export type RegisterRecord = RegisterFields & {
 /** `unknown`: a record it names does not exist. `taken`: another line already has its place. */
 export type RegisterRefusal = 'unknown' | 'taken';
 
+/** Where a tool was, from a day the office typed, or else from when it was recorded. */
+export interface ToolPlace {
+  readonly worksiteId: string | null;
+  readonly vehicleId: string | null;
+  readonly placedOn: LocalDate | null;
+  readonly recordedAt: string;
+}
+
 export interface OfficeRegisterStore {
   list(spec: RegisterSpec): Promise<RegisterRecord[]>;
   get(spec: RegisterSpec, id: string): Promise<RegisterRecord | null>;
@@ -44,6 +52,8 @@ export interface OfficeRegisterStore {
   ): Promise<'changed' | 'stale' | RegisterRefusal>;
   /** False when there was nothing to remove. */
   remove(spec: RegisterSpec, id: string, actorId: string, at: string): Promise<boolean>;
+  /** The newest place first; null when there is no such tool. */
+  toolPlaces(id: string): Promise<ToolPlace[] | null>;
   due(today: LocalDate): Promise<OfficeDue>;
 }
 
@@ -178,6 +188,18 @@ export async function removeFromRegister(
   return isRecordId(id) && (await deps.registers.remove(spec, id, allowed.value.userId, now(deps)))
     ? ok({ removed: true })
     : fail({ kind: 'not-found' });
+}
+
+/** Where a tool was before (BC72, ADR 0138): sites and vehicles, never a person. */
+export async function listToolPlaces(
+  deps: OfficeRegisterDeps,
+  actor: Actor | null,
+  id: string,
+): Promise<Result<{ readonly places: readonly ToolPlace[] }>> {
+  const allowed = administrator(actor);
+  if (!allowed.ok) return allowed;
+  const places = isRecordId(id) ? await deps.registers.toolPlaces(id) : null;
+  return places === null ? fail({ kind: 'not-found' }) : ok({ places });
 }
 
 /** What asks for a look, as counts only. */

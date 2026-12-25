@@ -8,7 +8,7 @@
 import type { LocalDate } from './dates';
 import { monthsFrom } from './inspection-visits';
 import { lastDayAfter } from './last-day';
-import type { TenderFields } from './tenders';
+import type { TenderAnswer, TenderFields } from './tenders';
 import { addDays } from './timesheets';
 import type { VehicleLetter } from './vehicle-letters';
 
@@ -16,19 +16,31 @@ import type { VehicleLetter } from './vehicle-letters';
 const AHEAD_DAYS = 14;
 const MISSED_DAYS = 7;
 
-/** Decree of 18 April 2017, art. 36: whether a price question has the period of that article. */
-function priceQuestionCounts({ procedure, estimateCents, priceCheck }: TenderFields): boolean {
+/**
+ * The estimate from which art. 36 (special sectors: art. 44) covers a negotiated procedure for
+ * works, and the award up to which the company asks for the reasons itself. With the sector not
+ * known, only what is certain in both counts.
+ */
+const AMOUNTS: Readonly<Record<TenderAnswer, { priceFrom: number; reasonsUpTo: number }>> = {
+  no: { priceFrom: 50_000_000, reasonsUpTo: 14_000_000 },
+  yes: { priceFrom: 100_000_000, reasonsUpTo: 43_200_000 },
+  unknown: { priceFrom: 100_000_000, reasonsUpTo: 14_000_000 },
+};
+
+/** Whether a price question has the twelve days of the decrees of 18 April and 18 June 2017. */
+function priceQuestionCounts(tender: TenderFields): boolean {
+  const { procedure, estimateCents, priceCheck } = tender;
   if (procedure === 'unknown') return false;
   if (procedure === 'open' || procedure === 'restricted' || priceCheck === 'yes') return true;
-  return estimateCents !== null && estimateCents >= 50_000_000;
+  return estimateCents !== null && estimateCents >= AMOUNTS[tender.specialSectors].priceFrom;
 }
 
 /**
- * Act of 17 June 2013, art. 29/1: whether the company asks for the reasons itself. The amount of
- * €140,000 is read for 2026 and 2027 only.
+ * Act of 17 June 2013, art. 29/1: whether the company asks for the reasons itself. The amounts are
+ * read for 2026 and 2027 only.
  */
 const reasonsAreAsked = (
-  { estimateCents, awardCents }: TenderFields,
+  { estimateCents, awardCents, specialSectors }: TenderFields,
   refusedOn: LocalDate,
 ): boolean =>
   estimateCents !== null &&
@@ -36,7 +48,7 @@ const reasonsAreAsked = (
   refusedOn >= '2026-01-01' &&
   refusedOn <= '2027-12-31' &&
   awardCents !== null &&
-  awardCents <= 14_000_000;
+  awardCents <= AMOUNTS[specialSectors].reasonsUpTo;
 
 /** How many dates of a tender are due in the coming two weeks, or were missed in the last one. */
 export function tenderDatesDue(tender: TenderFields, today: LocalDate): number {

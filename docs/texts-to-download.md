@@ -801,6 +801,15 @@ Save these from a browser. Wallex drops scripted connections, from here and from
 - [ ] Walloon decree of 21 June 2018 replacing art. 43 of the same decree (the portal), French ([source](https://wallex.wallonie.be/files/pdfs/5/7815_D%c3%a9cret_modifiant_l'article_43_du_d%c3%a9cret_du_30_avril_2009_relatif_%c3%a0_l'information%2c_la_coordination_et_l'organisation_des_chantiers_sous%2c_sur_ou_au-dessus_des_voiries_ou_des_cours_d'eau_09-07-2018-.pdf)). `lk-53080d9d`.
 - [ ] Walloon Government decree of 8 October 2015 on the portal of art. 43, French. Wallex marks this version as valid until 1 January 2018; check whether a later version exists ([source](https://wallex.wallonie.be/files/pdfs/19/1314_Arr%c3%aat%c3%a9_du_Gouvernement_wallon_relatif_au_portail_informatique_pr%c3%a9vu_%c3%a0_l'article_43_du_d%c3%a9cret_du_30_avril_2009_relatif_%c3%a0_l'information%2c_la_coordination_et_l'organisation_des_chantiers_sous%2c_sur_ou_20-10-2015-01-01-2018.pdf)). `lk-53080d9d`.
 
+For the Walloon rules of BC39 and BC57. The addresses came from search results on 25 December 2026; the pages did not open here, so check number and title:
+
+- [ ] Walloon Government decree of 29 January 2009 on central heating, NUMAC 2009202127, version in force from 24 February 2023, French ([source](https://wallex.wallonie.be/eli/arrete/2009/01/29/2009202127/2023/02/24)). The copy listed for download stops at 2014.
+- [ ] Walloon Government decree of 12 July 2007 on installing and servicing fixed cooling equipment, NUMAC 2007202868, version of 26 November 2012, French ([source](https://wallex.wallonie.be/eli/arrete/2007/07/12/2007202868/2012/11/26)).
+- [ ] Walloon Government decree of 12 July 2007 with integral and sectoral conditions for cooling installations, NUMAC 2007202867, latest version, French ([source](https://wallex.wallonie.be/eli/arrete/2007/07/12/2007202867/)).
+- [ ] Walloon Government decree of 4 July 2002 with the list of permit headings, NUMAC 2002027818, latest version, French ([source](https://wallex.wallonie.be/eli/arrete/2002/07/04/2002027818)). It decides under which heading lowering groundwater falls.
+- [ ] Walloon Government decree of 12 February 2009 with sectoral conditions for water intakes, NUMAC 2009027058, latest version, French ([source](https://wallex.wallonie.be/eli/arrete/2009/02/12/2009027058)).
+- [ ] Walloon Government decree of 17 July 2003 with integral conditions for asbestos sites, NUMAC 2003201475, French ([source](https://wallex.wallonie.be/eli/arrete/2003/07/17/2003201475)).
+
 Address not found yet:
 
 - [ ] Council of State judgment no. 252.839 of 1 February 2022 on the Flemish low-emission-zone rules (vehicles older than 40 years). `lk-5f794f4e`, `lk-e111ae95`.
