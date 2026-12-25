@@ -1,0 +1,193 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T22:29:18Z",
+  "executorCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+  "requestCommit": "06cf20f921f40b87bc8da4063ef2b7b45813efc8",
+  "resourceUsage": {
+   "processCpuNanoseconds": 8922477066,
+   "processPeakRssBytes": 1041649664,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 8922476953,
+   "waitedChildCpuNanoseconds": 1249613000,
+   "waitedChildPeakRssBytes": 1041649664
+  },
+  "runAttempt": "1",
+  "runId": "51857422141",
+  "startedAt": "2026-12-25T22:29:05Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-cfd71255-e7af-44a4-b9ec-ea39a4ac0327",
+ "requestSha256": "8eb2925246ff0aabf9cb5f7802f24789629bfce36e97e759f42a81db1659354b",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "147eb01590a3fdbea994619d8f90a65f9e02e0f3c4b5fa33cdc3739eb77fcddd",
+   "digestVersion": "2",
+   "executorCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+   "mainCommit": "babb8865b7ee8ef523173c5a4aa3a9db8e6d5be2",
+   "propositionDigests": {
+    "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+    "lk-290a6499-51fa-4200-9775-9b45211ccaf0": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514"
+   },
+   "sourcesDigest": "1ae6697afab9cd4f5439c5b2fd26b81a8b391fccf33b6ebdb77d7ceb2c63d540",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "327141e20fd6025f785612d57278de68f65b006c8e78d8c78cd6c2dbf489c911",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "da40f62c12039bef50e64b47231d96714aca7c690f6750c39163e6f53b133b3b"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 0e399c6dbbf4; main is babb8865b7ee",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "d315996b60b4ebf7dcc90b6cf0c503aa887344df8a8bba198d8338abbe2939c0",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest d315996b60b4; this record has d8a8bde9b47e",
+      "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "d8a8bde9b47e8c0257008af88fec5bd9b18884d66237fabba04682065a4f509c",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-d6462a4e2b1c2cccaa5a5bd2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-324cd789d45b6f698ef64d1a",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-9825f35ee96adeca1327b5db",
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ab93d0fba0dbc9eab3c3fa41",
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-ab93d0fba0dbc9eab3c3fa41",
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-ab93d0fba0dbc9eab3c3fa41",
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-c61c841647ac93461b6b400e",
+      "sourceId": "flemish-environment-agriculture-amendment-decree-2019-05-03",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-15af6ba6-01fd-4387-9d0d-5b366cd9b7ee",
+    "valid": true
+   },
+   {
+    "currentDigest": "c848cd01179b91b2d7e05ea40990a7ef6d4fb97c935b94841f975416e3180c23",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest c848cd01179b; this record has 3b923f73dbcd",
+      "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3b923f73dbcde8e45edfcf4aaf370f7f6f376907affa8b141db7583e84e18514",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-c67e0db8ea46bb7d9310854e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-3891b22d79b716bd4e93370d",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b91530af477835aa355d543a",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-c67e0db8ea46bb7d9310854e",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-fe63b1fb2b5080806ac03053",
+      "sourceId": "flemish-vlarem-ii-1995-codex-2026-12-13",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-290a6499-51fa-4200-9775-9b45211ccaf0",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1,
+    "DIFFERS_FROM_MAIN": 2
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 3,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
