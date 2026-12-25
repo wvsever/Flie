@@ -1,0 +1,2281 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-fd993367-5cba-49bc-b1fb-cc502411c0ff",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "validate.proposition",
+  "parameters": {
+    "propositions": {
+      "lk-eb12cca9-ef51-4520-bbe0-22c989c3a8fb": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-eb12cca9-ef51-4520-bbe0-22c989c3a8fb",
+        "kind": "exception",
+        "title": "Energiedecreet art. 12.5.1, § 2, second paragraph (version from 21 March 2026): by derogation from the first paragraph, data processed in the database for purpose 8°/1 (following and enforcing obligations imposed by or under art. 7.7.3 on customers, building owners, long leaseholders or building-right holders) are accessible only to VEKA, the Vlaamse Belastingdienst, the building owner and the holder of a real right concerned",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-915fff20ce85f1ea509c6954",
+            "versionId": "1540864",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid, zijn de gegevens die in de databank worden verwerkt voor de doelstelling, vermeld in paragraaf 1, tweede lid, 8°/1, alleen toegankelijk voor het VEKA, de Vlaamse Belastingdienst, de gebouweigenaar en de betrokken houder van een zakelijk recht."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-7cf65eddd6ef23384d538859",
+            "versionId": "1540864",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "8°/1 het volgen en handhaven van verplichtingen die aan afnemers, gebouweigenaars, erfpachters of opstalhouders worden opgelegd door of krachtens artikel 7.7.3;"
+          }
+        ],
+        "actor": {
+          "text": "VEKA, the Vlaamse Belastingdienst, the building owner and the holder of a real right (houder van een zakelijk recht) concerned: the persons and bodies with access to these data.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Only these persons and bodies have access to the data processed in the database for purpose 8°/1.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The data are processed for the purpose of § 1, second paragraph, 8°/1: following and enforcing obligations imposed by or under art. 7.7.3 on customers (afnemers), building owners, long leaseholders (erfpachters) or building-right holders (opstalhouders).",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiedecreet (flemish-energy-decree-2009), art. 12.5.1, Codex Vlaanderen version 1540864 from 21 March 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+          "Compared with the first paragraph, this list names VEKA and the Vlaamse Belastingdienst and does not name the municipality concerned or the services of the Flemish government in general. The content of the art. 7.7.3 obligations was not read for this record. The real-right holder's authorisation of a third party also applies to these data (lk-dc6db03b-fc46-4ffe-8fb3-3cc5788dde43). Flie has no access right of its own under this article.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-3d7e5b10-34c7-4af0-9d8b-479ece923758, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 12.5.1 with different actors and consequences; this record states the different access list for data processed for purpose 8°/1 (§ 2, second paragraph, first sentence). Quotations re-checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the different access list for data processed for purpose 8°/1 (§ 2, second paragraph, first sentence)"
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-29509f3e-b1ae-4902-b79d-996a23c66c11",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "'In afwijking van het eerste lid': a different access list for data processed for purpose 8°/1."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-21",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 12.5.1 of the Energy Decree, which holds both purpose 8°/1 and the separate access list for it. Whether purpose 8°/1 and this list were new on this date or stood in an earlier version is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-ef80f0f7-c2dc-428c-a04c-3aa5b8de45dc": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-ef80f0f7-c2dc-428c-a04c-3aa5b8de45dc",
+        "kind": "reference",
+        "title": "A private distribution network is connected to the upstream network through only one connection point at any time, unless the operators concerned consent to a multiple connection (Energy Decree art. 4.7.2, third paragraph)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-a8d224bac3db9b96f610a209",
+            "versionId": "1175655",
+            "versionStart": "2011-08-26",
+            "versionEnd": "",
+            "quote": "Het privédistributienet is op elk moment slechts via één aansluitingspunt verbonden met het distributienet, het plaatselijk vervoersnet van elektriciteit, het transmissienet of het vervoersnet, tenzij de betrokken beheerders toestemming verlenen voor een meervoudige verbinding."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-676f6c7ad2801aa2cc389340",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "§ 1. De aanleg en het beheer van een privédistributienet is principieel verboden."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "§ 2. In afwijking van paragraaf 1 is de aanleg en het beheer van volgende privédistributienetten toegelaten :"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "1° privédistributienetten waarbij de distributie van elektriciteit of aardgas een inherent en ondergeschikt karakter heeft ten opzichte van het geheel van diensten die door de beheerder van het privédistributienet aan de achterliggende afnemer worden geleverd, zoals bij garageverhuur, bij verhuur van een studentenkamer, een verblijfplaats in een recreatie- of vakantiepark, een kamer in een rusthuis, de terbeschikkingstelling van een standplaats bij markten, evenementen en kermissen;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "2° laadpunten voor voertuigen."
+          }
+        ],
+        "actor": {
+          "text": "The operator of the private distribution network and the operators of the distribution network, the local electricity transmission network, the transmission network or the transport network concerned.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "A private distribution network is at any time connected to the distribution network, the local electricity transmission network, the transmission network or the transport network through only one connection point.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Private distribution networks are prohibited in principle (art. 4.7.1 § 1); only networks where distribution of electricity or natural gas is inherent and ancillary to the whole of the services the operator supplies to the customer behind it, and charging points for vehicles, are allowed (art. 4.7.1 § 2).",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "A multiple connection is allowed if the operators concerned consent to it.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "One connection point at any time, unless the operators concerned consent to a multiple connection.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Research record on art. 4.7.2 of the Energy Decree (original record lk-627f89d2-8d75-4af6-98ee-6dcf14602124). Archived Codex version 1175655 of art. 4.7.2, in force from 26 August 2011 with no end date in the archive; art. 4.7.1 quoted from archived version 1540846 from 21 March 2026. The authentic Belgian Official Gazette text was not read.",
+          "The contractual-relationship rule of the first and second paragraphs is in lk-f4a685ae-c821-4c45-9b80-66fb26136876. The prohibition and its exceptions are stated in lk-f8309631-9650-4389-a7f3-c58ea029d981.",
+          "LR5 improvement 2026-12-24: split from lk-627f89d2-8d75-4af6-98ee-6dcf14602124 after a blind Opus initial review (claude-w25-rev-a, package lp-1e858cfaa01add3f935b7109) found it joined the contractual-relationship rule and the single-connection-point rule; the art. 4.7.1 scope was added. Quotations re-checked against the archived Codex text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-627f89d2-8d75-4af6-98ee-6dcf14602124",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "note": "Art. 4.7.2 governs private distribution networks, which are allowed only within the exceptions of art. 4.7.1 § 2."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-21",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "note": "Latest start among the parts used: art. 4.7.1 of the Energy Decree, which decides which private distribution networks are allowed, is archived in its Codex version from 21 March 2026. The one-connection-point rule itself (art. 4.7.2, third paragraph) is older: its archived version starts on 26 August 2011, so the rule already applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-ef961a23-febd-4beb-85a0-25a771461ead": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-ef961a23-febd-4beb-85a0-25a771461ead",
+        "kind": "deadline",
+        "title": "Energy Decree art. 11.1.8, § 1, fourth paragraph (version from 1 March 2026): for buildings whose planning permit was applied for in 2006, the EPB reporter files the EPB declaration with VEKA on behalf of the declarant at the latest twelve months after the building was taken into use and at the latest six years after the planning permit was granted",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-b2ed84fcd3c122ab99417df9",
+            "versionId": "1540858",
+            "versionStart": "2026-03-01",
+            "versionEnd": "",
+            "quote": "Voor de EPB-aangifte met betrekking tot gebouwen waarvan de stedenbouwkundige vergunning in 2006 werd aangevraagd, dient de verslaggever uiterlijk twaalf maanden na de ingebruikname van het gebouw en uiterlijk zes jaar na het verlenen van de stedenbouwkundige vergunning namens de aangifteplichtige een EPB-aangifte in bij het VEKA."
+          }
+        ],
+        "actor": {
+          "text": "The EPB reporter (verslaggever), on behalf of the declarant (aangifteplichtige), for a building whose planning permit (stedenbouwkundige vergunning) was applied for in 2006.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "File the EPB declaration with VEKA at the latest twelve months after the building was taken into use and at the latest six years after the planning permit was granted.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only buildings whose planning permit was applied for in 2006; the application year decides scope, while the six-year limit runs from the grant of the permit.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Twelve months after occupation (completion of the works is not a trigger in this paragraph) and in any case six years after the grant of the planning permit. Because the outer limit is six years after the grant, the rule can still bear on a file only where a permit applied for in 2006 was granted less than six years before; the archived text gives no grant dates, so whether any such file remains open is a question of fact.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "LR5 improvement 2026-12-24: split from lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7, which three initial reviews (Opus claude-w25-rev-a and claude-w25-rev-b, package lp-ade25fb89094ce3583c34134; GPT-6.2 chatgpt-p1-011-20261214-review, package lp-65da40f019b03f4cffed1424) found joined three deadline rules of art. 11.1.8 and lacked the phasing conditions and the derogation powers. Quotations re-checked against the archived text. This record states the fourth paragraph of § 1 only; the general new-build rule is lk-48d73861-73f9-4685-834d-f7e6d4c94a41 and § 1/1 is lk-2b598193-1e4f-402e-8e75-3547e942dff1.",
+          "Text: Energy Decree (Energiedecreet) of 8 May 2009, art. 11.1.8, Codex Vlaanderen version 1540858, in force from 1 March 2026, the only version of the article in the archive; no future version is archived. The wording in force before 1 March 2026 and any transitional rule of the amending decree are not archived, so which wording governs a permit granted or a notification filed before 1 March 2026 is UNKNOWN.",
+          "The paragraph stands in § 1 (new buildings) but speaks of 'gebouwen' without repeating that restriction, and it does not say how it relates to the first to third paragraphs (for example the phasing rule); both points are UNKNOWN. The derogation powers of art. 11.1.5 and Energiebesluit art. 9.1.30, § 4 concern the filing period of § 1 (see lk-48d73861-73f9-4685-834d-f7e6d4c94a41).",
+          "Research proposition, not validated. Empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 11.1.8, § 1, fourth paragraph (permits applied for in 2006)."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-01",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 11.1.8 of the Energy Decree. The rule concerns permits applied for in 2006, so a deadline for these files very probably existed earlier; that wording and any transitional rule of the amending decree are not archived. Do not use this date to judge declarations that were due before it."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-f0c75c64-64e5-4c54-aa68-0aa3c558ec7f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f0c75c64-64e5-4c54-aa68-0aa3c558ec7f",
+        "kind": "financial",
+        "title": "Fee for legacy green certificate extension applications",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ac7b6205303a0c239b869569",
+            "versionId": "1490020",
+            "versionStart": "2023-12-17",
+            "versionEnd": "",
+            "quote": "§1/1. Om de verlengingsaanvragen, vermeld in paragraaf 1, te behandelen en verwerken, betaalt de aanvrager vóór het indienen van de aanvraag een re tributie aan het Energiefonds, vermeld in artikel 3.2.1. De retributie bedraagt 4000 euro."
+          }
+        ],
+        "actor": {
+          "text": "Applicant for article 7.1.1 §1 extension",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Pay fee to Energy Fund before submitting application.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Before submission.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "EUR 4,000.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 7.1.1.. Verify operative version, precise referenced conditions, implementing rules and project-specific classification. Historical dates, rates and support periods do not establish current eligibility. Where a schedule is cited, use exact source rows, not this summary.",
+          "Archived wording only; independent legal review required. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-12-17",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 7.1.1 of the Energy Decree, whose § 1/1 sets the fee of EUR 4,000 for extension applications. The amending decree is not archived: whether the fee was new on this date, already existed, or also covers applications filed earlier was not verified."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-f4a685ae-c821-4c45-9b80-66fb26136876": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f4a685ae-c821-4c45-9b80-66fb26136876",
+        "kind": "reference",
+        "title": "Users of a private distribution network have a contractual relationship only with its operator, and the upstream network operator only with the private-network operator (Energy Decree art. 4.7.2, first and second paragraphs)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-a8d224bac3db9b96f610a209",
+            "versionId": "1175655",
+            "versionStart": "2011-08-26",
+            "versionEnd": "",
+            "quote": "De gebruikers van een privédistributienet hebben alleen met de beheerder van het privédistributienet een contractuele relatie, en niet met de distributienetbeheerder, de beheerder van het plaatselijk vervoersnet van elektriciteit, de transmissienetbeheerder of de beheerder van het vervoersnet waarop het privédistributienet aangesloten is."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-a8d224bac3db9b96f610a209",
+            "versionId": "1175655",
+            "versionStart": "2011-08-26",
+            "versionEnd": "",
+            "quote": "De distributienetbeheerder, de beheerder van het plaatselijk vervoersnet van elektriciteit, de transmissienetbeheerder of de beheerder van het vervoersnet heeft alleen met de beheerder van het privédistributienet aangesloten op zijn net een reglementaire of contractuele relatie, en niet met de gebruikers van dat privédistributienet."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-676f6c7ad2801aa2cc389340",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "§ 1. De aanleg en het beheer van een privédistributienet is principieel verboden."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "§ 2. In afwijking van paragraaf 1 is de aanleg en het beheer van volgende privédistributienetten toegelaten :"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "1° privédistributienetten waarbij de distributie van elektriciteit of aardgas een inherent en ondergeschikt karakter heeft ten opzichte van het geheel van diensten die door de beheerder van het privédistributienet aan de achterliggende afnemer worden geleverd, zoals bij garageverhuur, bij verhuur van een studentenkamer, een verblijfplaats in een recreatie- of vakantiepark, een kamer in een rusthuis, de terbeschikkingstelling van een standplaats bij markten, evenementen en kermissen;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "2° laadpunten voor voertuigen."
+          }
+        ],
+        "actor": {
+          "text": "Users of a private distribution network; its operator; the distribution system operator, the operator of the local electricity transmission network, the transmission system operator or the transport network operator to whose network the private network is connected.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "The users of a private distribution network have a contractual relationship only with the operator of that network, not with the upstream operators to whose network it is connected. Those upstream operators have a regulatory or contractual relationship only with the operator of the private distribution network connected to their network, not with its users.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Private distribution networks are prohibited in principle (art. 4.7.1 § 1); only networks where distribution of electricity or natural gas is inherent and ancillary to the whole of the services the operator supplies to the customer behind it, and charging points for vehicles, are allowed (art. 4.7.1 § 2).",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Research record on art. 4.7.2 of the Energy Decree (original record lk-627f89d2-8d75-4af6-98ee-6dcf14602124). Archived Codex version 1175655 of art. 4.7.2, in force from 26 August 2011 with no end date in the archive; art. 4.7.1 quoted from archived version 1540846 from 21 March 2026. The authentic Belgian Official Gazette text was not read.",
+          "The single-connection-point rule of the third paragraph is in lk-ef80f0f7-c2dc-428c-a04c-3aa5b8de45dc. The prohibition and its exceptions are stated in lk-f8309631-9650-4389-a7f3-c58ea029d981.",
+          "LR5 improvement 2026-12-24: split from lk-627f89d2-8d75-4af6-98ee-6dcf14602124 after a blind Opus initial review (claude-w25-rev-a, package lp-1e858cfaa01add3f935b7109) found it joined the contractual-relationship rule and the single-connection-point rule; the art. 4.7.1 scope was added. Quotations re-checked against the archived Codex text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-627f89d2-8d75-4af6-98ee-6dcf14602124",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original, from the same archived text."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "note": "Art. 4.7.2 governs private distribution networks, which are allowed only within the exceptions of art. 4.7.1 § 2."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-21",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "note": "Latest start among the parts used: the prohibition and the permitted networks in art. 4.7.1 of the Energy Decree are archived in the Codex version from 21 March 2026. The rule on contractual relationships itself (art. 4.7.2, first and second paragraphs) is older: its archived version starts on 26 August 2011, so it already applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-f4efb026-1a3d-40da-8cfd-f7d80ea10c3c": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f4efb026-1a3d-40da-8cfd-f7d80ea10c3c",
+        "kind": "financial",
+        "title": "Energy Decree art. 13.2.1, 2°: supplying electricity or natural gas to customers connected to a distribution network or local electricity transmission network without a supply licence is a criminal offence (fine 1 to 500 euro and/or one month to one year imprisonment; for facts from 1 September 2026 fine 8 to 4,000 euro under Criminal Code art. 78, level unresolved)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-a9a31b0952c59888273f8658",
+            "versionId": "1507411",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "Worden gestraft met een geldboete van een tot vijfhonderd euro en/of een gevangenisstraf van één maand tot één jaar :"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-a9a31b0952c59888273f8658",
+            "versionId": "1507411",
+            "versionStart": "2025-01-01",
+            "versionEnd": "",
+            "quote": "2° zij die elektriciteit of aardgas leveren aan afnemers die aangesloten zijn op een distributienet of plaatselijk vervoernet van elektriciteit, zonder over een leveringsvergunning te beschikken;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-9a6e1377e8647755f16c613a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "worden de bepalingen van dit boek toegepast op de misdrijven die bij boek II alsook bij die bijzondere wetten en verordeningen strafbaar zijn gesteld."
+          },
+          {
+            "id": "e4",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-2c025f9cf55afa75c207eb8e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien de hoofdstraf in de bijzondere strafwet of in de uitvoering van de bijzondere strafwetten niet is omschreven als een straf van niveau 1 tot 8, moet de in de wet bepaalde straf als volgt worden gelezen:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-2c025f9cf55afa75c207eb8e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien het maximum van de hoofdstraf bestaat uit een jaar gevangenisstraf tot ten hoogste drie jaar gevangenisstraf, moet dit worden gelezen als een straf van niveau 2"
+          },
+          {
+            "id": "e6",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-2c025f9cf55afa75c207eb8e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien het maximum van de hoofdstraf bestaat uit acht dagen gevangenisstraf tot ten hoogste twaalf maanden gevangenisstraf, moet dit worden gelezen als een straf van niveau 1"
+          },
+          {
+            "id": "e7",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-2c025f9cf55afa75c207eb8e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bestaat het minimale en maximale bedrag van de geldboete uit het bedrag dat in de bijzondere strafwet respectievelijk is bepaald, vermenigvuldigd met 8, behoudens indien de feiten dateren van voor de inwerkingtreding van dit Wetboek."
+          },
+          {
+            "id": "e8",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-2c025f9cf55afa75c207eb8e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "In dat laatste geval wordt het bedrag van de geldboete verhoogd overeenkomstig de op het moment van de feiten van toepassing zijnde opdeciemen"
+          },
+          {
+            "id": "e9",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-2c025f9cf55afa75c207eb8e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "legt de rechter geen zwaardere straf op dan diegene die in de bijzondere strafwet is bepaald."
+          },
+          {
+            "id": "e10",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-2c025f9cf55afa75c207eb8e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "kunnen geen verzachtende omstandigheden worden aangenomen voor de misdrijven bestraft met een straf bedoeld in paragraaf 1, eerste lid, 6"
+          },
+          {
+            "id": "e11",
+            "sourceId": "criminal-code-book-1-introduction-act-2024-02-29",
+            "sourceSha256": "ada2157afe2f40942a7cf2a6718ce40fa5dbc8ded41328d9496122c57fb1aa29",
+            "passageId": "p-f0803676ea34e8a468ce19c1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Deze wet treedt in werking [1 op 1 september 2026]1"
+          }
+        ],
+        "actor": {
+          "text": "Anyone who supplies electricity or natural gas to customers connected to a distribution network or a local electricity transmission network without holding a supply licence.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Punishable: supplying electricity or natural gas to customers connected to a distribution network or a local electricity transmission network without holding a supply licence.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Penalty stated in art. 13.2.1 of the Energy Decree (version from 1 January 2025): a fine of 1 to 500 euro and/or imprisonment of one month to one year.",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "text": "Facts from 1 September 2026: art. 13.2.1 sets no penalty level, so the penalty is read under Criminal Code Book I art. 78, § 1 (Book I applies to offences under special laws and regulations, art. 77). The minimum and maximum fine are the decree amounts multiplied by 8, giving 8 to 4,000 euro (arithmetic on the quoted rule, not an amount stated in a saved text). The judge imposes no heavier penalty than the decree sets (art. 78, § 6).",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e4",
+              "e7",
+              "e9",
+              "e11"
+            ]
+          },
+          {
+            "text": "Penalty level: UNKNOWN. The maximum of one year imprisonment falls under both art. 78, § 1, first paragraph, 7° ('een jaar gevangenisstraf tot ten hoogste drie jaar', level 2) and 8° ('acht dagen gevangenisstraf tot ten hoogste twaalf maanden', level 1); no saved text settles which applies. Under either point, mitigating circumstances cannot be admitted unless the special law declares art. 85 of the Criminal Code of 8 June 1867 applicable (art. 78, § 5); the archived Energy Decree articles 13.2.1 and 13.2.2 contain no such provision.",
+            "evidenceIds": [
+              "e1",
+              "e5",
+              "e6",
+              "e10"
+            ]
+          },
+          {
+            "text": "Facts before 1 September 2026: the decree amounts are increased by the surcharges (opdeciemen) of art. 1 of the Act of 5 March 1952 applicable at the time of the facts (art. 78, § 1, second paragraph); the increased amount was not computed.",
+            "evidenceIds": [
+              "e1",
+              "e8"
+            ]
+          }
+        ],
+        "limitations": [
+          "Art. 13.2.1, opening words and 2°, of the Energy Decree (archived Codex version 1507411 from 1 January 2025; no later version archived). The licence requirement itself and its exemptions are in other provisions of the decree, not read here. Supply concerns energy suppliers, not ordinary construction work. Point 3° of art. 13.2.1 is repealed ('...').",
+          "Penalty conversion read in arts. 77, 78 and 38 of the Act of 29 February 2024 introducing Book I of the Criminal Code (criminal-code-book-1-introduction-act-2024-02-29). Open question 49 (closed 10 December 2026) records that the legal instruments multiply by 8; a multiplication by 10 is a parliamentary reading, not law. Not analysed: other level 1 or level 2 penalties the judge may choose instead of the fine, the milder later law for facts straddling 1 September 2026, and any amendment to art. 78 not in the archived text.",
+          "LR5 improvement 2026-12-24: split from lk-f2b89e3e-a739-47f1-bbe6-43070cdbed6e, which blind Opus initial reviews claude-w25-rev-a and -b (package lp-8f4f1fef5343767309b4d048) found joined two offences of art. 13.2.1 with different actors and gave only the nominal penalty; this record keeps art. 13.2.1, opening words and 2° (supply without a supply licence) and states the reading under Criminal Code Book I art. 78.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-f2b89e3e-a739-47f1-bbe6-43070cdbed6e",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor: art. 13.2.1, opening words and 2° (supply without a supply licence)."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-09-01",
+            "evidenceIds": [
+              "e11"
+            ],
+            "note": "Start of the penalty reading stated in this record: Book I of the Criminal Code, with its art. 78, is in force from 1 September 2026 (art. 38 of the Act of 29 February 2024, as amended). The offence itself is older: art. 13.2.1 of the Energy Decree is archived from 1 January 2025. Facts before 1 September 2026 are punished with the decree amounts and the surcharges of that time, as the record says."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the archived text; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-f5e4498b-7b72-44ae-af21-8c5942dd5dd2": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f5e4498b-7b72-44ae-af21-8c5942dd5dd2",
+        "kind": "reference",
+        "title": "Energiedecreet art. 12.5.1, § 2, third and fourth paragraphs (version from 21 March 2026): the Flemish Government may set further conditions on the data released and on which data the persons and bodies with access may see, and sets the conditions for access to, obtaining and use of the processed data, the general organisational and technical measures for their quality, confidentiality and security, and the categories of personal data processed in the database",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-915fff20ce85f1ea509c6954",
+            "versionId": "1540864",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering kan nadere voorwaarden bepalen voor de gegevens die worden vrijgegeven en met betrekking tot welke gegevens de personen of instellingen, vermeld in het eerste en tweede lid, toegang hebben. De Vlaamse Regering bepaalt de voorwaarden voor de toegang, de verkrijging en het gebruik van de verwerkte gegevens. Ze bepaalt ook de algemene organisatorische en technische maatregelen die genomen worden om de kwaliteit, de vertrouwelijkheid en de veiligheid van de gegevens te garanderen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-915fff20ce85f1ea509c6954",
+            "versionId": "1540864",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De Vlaamse Regering bepaalt de categorieën van persoonsgegevens die in de databank voor energiegebruik en energieproductie worden verwerkt."
+          }
+        ],
+        "actor": {
+          "text": "Flemish Government (enabling power).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "May (kan) set further conditions for the data that are released and for which data the persons or bodies named in the first and second paragraphs may access. Sets (bepaalt) the conditions for access to, obtaining and use of the processed data, and the general organisational and technical measures to guarantee their quality, confidentiality and security. Sets (bepaalt) the categories of personal data processed in the database for energy use and energy production.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiedecreet (flemish-energy-decree-2009), art. 12.5.1, Codex Vlaanderen version 1540864 from 21 March 2026, the only archived version of the article; earlier wording and the Belgian Official Gazette text were not read.",
+          "Implementing rules on access conditions, safeguards and personal-data categories were not located in the archive; their content stays UNKNOWN.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-3d7e5b10-34c7-4af0-9d8b-479ece923758, which blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b88f2eb9394531726e861e5c) and the GPT-6.2 initial review chatgpt-p1-011-20261214-review (package lp-8d57a4f8e615a97c7eaed0f2) found joined separate rules of art. 12.5.1 with different actors and consequences; this record states the Government powers on access conditions, safeguards and personal-data categories (§ 2, third and fourth paragraphs). Quotations re-checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-3d7e5b10-34c7-4af0-9d8b-479ece923758",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the Government powers on access conditions, safeguards and personal-data categories (§ 2, third and fourth paragraphs)"
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-03-21",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 12.5.1 of the Energy Decree, whose § 2 gives the Government these powers. It dates the powers only: no implementing decision on access, safeguards or data categories was found in the archive. Earlier wording of the powers is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-f6089f0e-d079-4ac3-bbc8-7833b456f45e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f6089f0e-d079-4ac3-bbc8-7833b456f45e",
+        "kind": "obligation",
+        "title": "Transfer of EPB declaration responsibility before provisional acceptance",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ee9fc4812325e08dc7241f7a",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "Als een gebouw dat gebouwd moet worden of in aanbouw is, door de aangifteplichtige wordt vervreemd voor een EPB-aangifte is ingediend, of als de omgevingsvergunning voor stedenbouwkundige handelingen door de aangifte- plichtige wordt overgedragen voor een EPB-aangifte is ingediend, wordt respectievelijk de nieuwe eigenaar of de nieuwe houder van de omgevingsvergunning voor stedenbouwkundige handelingen de nieuwe aangifteplichtige als aan de volgende voorwaarden is voldaan:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ee9fc4812325e08dc7241f7a",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "1° op het moment van de vervreemding of overdacht van de omgevingsvergunning voor stedenbouwkundige handelingen is het gebouw nog niet voorlopig opgeleverd;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ee9fc4812325e08dc7241f7a",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "2° in de authentieke akte wordt vermeld dat de aangifteplicht wordt overgedragen en aan wie;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ee9fc4812325e08dc7241f7a",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "3° bij de authentieke akte wordt een tussentijds verslag overgedragen dat opgemaakt is door de verslaggever die door de oorspronkelijke aangifteplichtige is aangesteld, en dat is ondertekend door de verslaggever, de oorspronkelijke aangifteplichtige en de nieuwe aangifteplichtige. In het tussentijdse verslag worden alle maatregelen die uitgevoerd zijn of die uitgevoerd moeten worden om aan de EPB-eisen te voldoen, opgesomd en wordt vermeld wie voor de uitvoering van de verschillende maatregelen instaat;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ee9fc4812325e08dc7241f7a",
+            "versionId": "1462758",
+            "versionStart": "2023-04-01",
+            "versionEnd": "",
+            "quote": "4° de oorspronkelijke aangifteplichtige stelt de nodige gegevens van werken die door hem of in zijn opdracht zijn uitgevoerd, ter beschikking van de nieuwe aangifteplichtige om de definitieve EPB-aangifte op te stellen."
+          }
+        ],
+        "actor": {
+          "text": "New owner or new permit holder, and original declarant for data handover",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "action": {
+          "text": "Transfer declaration responsibility to the new owner or permit holder only when all four conditions are met.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Building to be built or under construction is sold or permit transferred before declaration submission.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "Building not yet provisionally accepted at transfer; authentic deed names transfer and recipient; signed interim report lists measures and responsibilities; original declarant supplies necessary works data.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 11.1.9 §1; §2 special promoter-builder regime remains distinct. Verify form of interim report and current wording.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2023-04-01",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 11.1.9 of the Energy Decree, which holds the transfer and all four conditions. An earlier wording may have applied to transfers before this date; it is not archived, nor is any transitional rule of the amending decree."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-f8309631-9650-4389-a7f3-c58ea029d981": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
+        "kind": "prohibition",
+        "title": "Flemish Energy Decree private distribution network prohibition and exceptions",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-676f6c7ad2801aa2cc389340",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "De aanleg en het beheer van een privédistributienet is principieel verboden."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "privédistributienetten waarbij de distributie van elektriciteit of aardgas een inherent en ondergeschikt karakter heeft ten opzichte van het geheel van diensten die door de beheerder van het privédistributienet aan de achterliggende afnemer worden geleverd"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "laadpunten voor voertuigen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Een privédistributienet kan een openbare weg, waterloop, treinspoor of ander openbaar domein alleen kruisen als hiertoe toestemming van de distributienetbeheerder verkregen is."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-73c4159b553688da0b29791b",
+            "versionId": "1540846",
+            "versionStart": "2026-03-21",
+            "versionEnd": "",
+            "quote": "Als door de aanleg van een privédistributienet het openbaar domein of een gemeenteweg moet worden doorkruist, zijn de procedure en de voorwaarden, vermeld in artikel 4.1.27 en artikel 4.1.28, van overeenkomstige toepassing. De procedure kan door de beheerder van het privédistributienet pas worden aangevat als de toelating van de distributienetbeheerder, vermeld in het tweede lid, verworven is."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-f087d6bd40bd71aa217d0238",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "101°/2 privédistributienet : een elektriciteitslijn, aardgasleiding of net voor distributie van elektriciteit of aardgas dat niet wordt uitgebaat door een door de Vlaamse Nutsregulator aangewezen distributienetbeheerder noch door de beheerder van het plaatselijk vervoersnet, en dat geen gesloten distributienet, directe lijn of directe leiding is;"
+          }
+        ],
+        "actor": {
+          "text": "Operator proposing to construct or operate a private electricity or gas distribution network.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Article 4.7.1 prohibits private distribution network construction and operation in principle; exceptions cover networks where distribution is inherent and subordinate to the operator's total services, and vehicle charging points.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The prohibition and its exceptions concern only a 'privédistributienet' as defined in art. 1.1.3, 101°/2 (version from 13 August 2026): an electricity line, gas pipe or network for distributing electricity or gas that is not operated by a distribution network operator designated by the Vlaamse Nutsregulator or by the local transmission network operator, and that is not a closed distribution network, direct line or direct pipe.",
+            "evidenceIds": [
+              "e6"
+            ]
+          },
+          {
+            "text": "Separate rule, not part of the exceptions: a permitted private distribution network may cross a public road, waterway, railway or other public domain only with the distribution network operator's consent, and the procedure of arts. 4.1.27 and 4.1.28 for crossing the public domain or a municipal road may start only after that consent (art. 4.7.1, § 2, second and third paragraphs). The crossing rule, including the operator's decision period, is stated in lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 4.7.1, § 2, first paragraph permits, by way of derogation from § 1, the construction and operation of private distribution networks where the distribution of electricity or gas is inherent and subordinate to the whole of the services the operator provides to the downstream customer, and of vehicle charging points.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
+          "Do not equate every shared temporary construction-site supply with a permitted private distribution network. Establish network classification and check current implementing requirements.",
+          "Independent review required. No executable rule; empty collections do not imply absence.",
+          "LR5 improvement 2026-12-24: review chatgpt-p1-011-20261214-review (INCOMPLETE, scope) and blind Opus reviews claude-w25-rev-a and -b (atomicity, crossing decision period) led to adding the art. 1.1.3, 101°/2 definition of a private distribution network as a condition, and to stating the public-domain crossing consent as a separate rule held in lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f instead of part of the exception. Whether a given installation is such a network still depends on the facts; arts. 4.1.27 and 4.1.28 and their versions were not assessed.",
+          "Scope: a construction or electrical-installation company only where it actually undertakes construction or operation of a legally classified private distribution network. A temporary site connection, direct line, closed distribution network or ordinary customer installation is not classified by this proposition. The crossing consent record lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f remains rejected as a standalone construction-relevance claim; this amendment states the prerequisite of the permitted-network exception, not an independent authorization procedure. Check network classification, related articles 4.7.2–4.7.3 and the full applicable crossing procedures before relying on the exception. No general contractor duty inferred."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-08-13",
+            "evidenceIds": [
+              "e6"
+            ],
+            "note": "Latest start among the parts used: the definition of a private distribution network (Energy Decree art. 1.1.3, 101°/2) is quoted from the Codex version from 13 August 2026. The prohibition, its two exceptions and the crossing consent in art. 4.7.1 are archived from 21 March 2026, so they already applied before this date; earlier wording is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-fc7b7505-bd2a-4539-b954-e315c56f8080": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-fc7b7505-bd2a-4539-b954-e315c56f8080",
+        "kind": "obligation",
+        "title": "Reference-project support agreement with first user",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-586df201b46a69e8f3877521",
+            "versionId": "1135936",
+            "versionStart": "2011-01-01",
+            "versionEnd": "",
+            "quote": "§ 2. Een onderneming, als vermeld in § 1, sluit met de eerste gebruiker een overeenkomst waarin het deel van de tegemoetkoming dat gegeven wordt om de investerings- en installatiekosten te dekken, wordt overgedragen aan de eerste gebruiker en waarin de gebruiker de onderneming toestaat om de resultaten van het project te gebruiken bij commercialisering."
+          }
+        ],
+        "actor": {
+          "text": "Enterprise described in article 8.3.2 §1",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Conclude an agreement with the first user that transfers the portion of support covering investment and installation costs to the first user and permits the enterprise to use project results for commercialisation.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Reference project supported under §1; enterprise is within the statutory class.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Article 8.3.2 §2. Verify §1 and implementing programme; not an unconditional subsidy entitlement.",
+          "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2011-01-01",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 8.3.2 of the Energy Decree, the only one archived. The agreement is only needed for support under a programme that the Government may set up under § 1; whether and when such a programme started is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-07983445-3234-4059-8f52-dec13f724d77": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-07983445-3234-4059-8f52-dec13f724d77",
+        "kind": "deadline",
+        "title": "Energiebesluit art. 6.7.3, § 1, first, sixth and seventh paragraphs (version from 16 April 2026): solar panels must be in service by 1 April 2026 on buildings connected to an offtake point with a gross electricity offtake of more than 1 GWh in calendar year 2021 or 2022, and, where the offtake first exceeds 1 GWh from 2023, by 1 January of the fourth calendar year after the year of exceedance; not if the average consumption of the three years before the first exceedance is more than 10% below 1 GWh unless one of those years had no consumption; the duty rests on the owner, emphyteutic lessee or holder of a building right, jointly and severally (in solidum) if there are several",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-715b52d951325de4ee08a2e6",
+            "versionId": "1536384",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Uiterlijk op 1 april 2026 worden fotovoltaïsche zonnepanelen in dienst genomen op de gebouwen die aangesloten zijn op een afnamepunt met een afgenomen brutohoeveelheid elektriciteit van meer dan 1 GWh tijdens het kalenderjaar 2021 of het kalenderjaar 2022."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-715b52d951325de4ee08a2e6",
+            "versionId": "1536384",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "Als op een afnamepunt de afgenomen brutohoeveelheid elektriciteit pas vanaf het kalenderjaar 2023 meer dan 1 GWh bedraagt, worden uiterlijk op 1 januari van het vierde kalenderjaar dat volgt op het kalenderjaar waarin de afgenomen brutohoeveelheid elektriciteit op een afnamepunt 1 GWh overschrijdt, fotovoltaïsche zonnepanelen in dienst genomen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-715b52d951325de4ee08a2e6",
+            "versionId": "1536384",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De verplichting, vermeld in het eerste en tweede lid, is niet van toepassing als het gemiddelde elektriciteitsverbruik van de drie kalenderjaren voorafgaand aan het kalenderjaar waarin de drempel, vermeld in het eerste lid, voor het eerst werd overschreden, op het afnamepunt meer dan 10% lager is dan 1 GWh. In afwijking hiervan blijft de verplichting, vermeld in het eerste lid en tweede lid, van toepassing als er in minstens één van de voorgaande drie kalenderjaren op het afnamepunt geen elektriciteitsverbruik is."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-715b52d951325de4ee08a2e6",
+            "versionId": "1536384",
+            "versionStart": "2026-04-16",
+            "versionEnd": "",
+            "quote": "De verplichting, vermeld in het eerste en tweede lid, wordt opgelegd aan respectievelijk de eigenaar, de erfpachter of de opstalhouder van de gebouwen. Als er verschillende eigenaars, erfpachters of opstalhouders van de gebouwen zijn, zijn ze in solidum ertoe gehouden om aan de verplichting te voldoen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-a154499f549e6c2870b58841",
+            "versionId": "1471367",
+            "versionStart": "2023-06-24",
+            "versionEnd": "",
+            "quote": "In afwijking van artikel 6.7.2 tot en met 6.7.5 gelden de bepalingen in deze afdeling voor publieke organisaties als vermeld in artikel 7.7.3, §1, derde lid, van het Energiedecreet van 8 mei 2009, die de enige eigenaars, erfpachters of opstalhouders zijn van de gebouwen achter het afnamepunt, vermeld in artikel 6.7.7, eerste lid."
+          }
+        ],
+        "actor": {
+          "text": "The owner, emphyteutic lessee (erfpachter) or holder of a building right (opstalhouder) of the buildings connected to the offtake point; several owners, lessees or holders are bound jointly and severally (in solidum).",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        "action": {
+          "text": "Have photovoltaic solar panels in service on the buildings connected to an offtake point (afnamepunt) whose gross electricity offtake exceeds 1 GWh.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The test is per offtake point and is a strict exceedance: more than 1 GWh gross offtake in calendar year 2021 or 2022, or first more than 1 GWh in a calendar year from 2023.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The obligation does not apply if the average electricity consumption at the offtake point in the three calendar years before the year in which the threshold was first exceeded is more than 10% below 1 GWh; it still applies if in at least one of the three preceding calendar years there was no electricity consumption at the offtake point.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "Arts. 6.7.2 to 6.7.5 do not govern public organisations under Energy Decree art. 7.7.3, § 1, third paragraph, that are the sole owners, emphyteutic lessees or holders of a building right of the buildings behind the offtake point; the provisions of that section (Afdeling III, including art. 6.7.8, lk-3d38da12-216b-43ac-a14b-b5a1a24fc5aa) apply to them instead (Energiebesluit art. 6.7.6, lk-9934b851-0df1-4f09-87f4-30d6aff14bdf).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Offtake of more than 1 GWh in 2021 or 2022: in service by 1 April 2026. First exceedance of 1 GWh from calendar year 2023: in service by 1 January of the fourth calendar year after the year of exceedance (for example exceedance in 2023, deadline 1 January 2027).",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "LR5 improvement 2026-12-24: split from lk-9d3139a2-6af2-41df-b9e0-57b037c4f972, which the Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-ade25fb89094ce3583c34134) found joined the Energy Decree art. 7.7.3, § 1 enabling power with the separate Energiebesluit deadlines of art. 6.7.3, § 1 and art. 6.7.8, § 1; the GPT-6.2 review chatgpt-p1-011-20261214-review (package lp-8c2642b5dfbeffa2bbfd0cad) asked for the version question and the full public right-holder scope. Quotations re-checked against the archived text. This record states art. 6.7.3, § 1, first, sixth and seventh paragraphs; the statutory enabling power is lk-10885ed8-e295-4d8f-9338-c00a6656ca4d.",
+          "Energiebesluit arts. 6.7.3 and 6.7.8 are archived only in the versions in force from 16 April 2026 (Codex 1536384 and 1536390); no future version is archived. The version in force on 1 April 2026, the first deadline, is not archived, so whether it set the same deadline and thresholds is UNKNOWN; do not use this record to judge compliance on dates before 16 April 2026.",
+          "Not stated here: the second paragraph (new deadline when the horizontal roof area at the offtake point grows or changes), the third to fifth paragraphs (ways and locations to meet the duty), the eighth paragraph (no in solidum liability for the period of the art. 6.7.5, § 2/2 deferral where one holder is in bankruptcy or judicial reorganisation), the peak power of § 2 (lk-bfc7f4a5-788b-45e7-a0f3-c6ba0fd4e612), the alternatives of art. 6.7.4 and the exceptions and deferrals of arts. 6.7.5 and 6.7.5/1, which other records hold.",
+          "Relevant to a construction company only as owner, emphyteutic lessee or holder of a building right of buildings at such an offtake point; no obligation for a contractor as such.",
+          "Research proposition, not validated. Empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-9d3139a2-6af2-41df-b9e0-57b037c4f972",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: Energiebesluit art. 6.7.3, § 1 (general deadlines above 1 GWh)."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-04-16",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 6.7.3 of the Energiebesluit. It is not the start of the solar-panel obligation: the first deadline, 1 April 2026, lies before it, and the article was inserted by the Government decree of 17 February 2023. The version in force on 1 April 2026 is not archived, so compliance on that day cannot be judged from this record. Art. 6.7.6, quoted for public organisations, is archived from 24 June 2023."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date, and the Codex text valid on 7 January 2027 still has the quoted words; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-298b8d82-362f-45a8-a34f-593e7ed50005": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-298b8d82-362f-45a8-a34f-593e7ed50005",
+        "kind": "financial",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 7.19.1, § 1 (version from 20 July 2026): premium for the owner who connects an existing building to a heat network; not for housing companies, large enterprises or persons that can receive ecology support",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-bc10b33a42377f59f0fe35b5",
+            "versionId": "1545988",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "De premie wordt verleend aan natuurlijke personen of rechtspersonen, met inbegrip van de natuurlijke personen die een zelfstandig beroep uitoefenen, die eigenaar zijn van het residentieel of niet-residentieel gebouw dat wordt aangesloten op een warmtenet."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-bc10b33a42377f59f0fe35b5",
+            "versionId": "1545988",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "§1. Het Vlaamse Gewest verleent onder de voorwaarden vermeld in de verordening (EU) 2023/2831 een premie voor de aansluiting van een bestaand residentieel of niet-residentieel gebouw op een warmtenet."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-bc10b33a42377f59f0fe35b5",
+            "versionId": "1545988",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "Het VEKA verleent die premie binnen de perken van de op de uitgavenbegroting voor dat jaar ingeschreven middelen en van de middelen van het Energiefonds en tot het budget is opgebruikt."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-bc10b33a42377f59f0fe35b5",
+            "versionId": "1545988",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "Een bestaand gebouw is voor de toepassing van dit artikel een gebouw dat aangesloten is op het elektriciteitsdistributienet vóór 1 januari 2021."
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-3e796e7e3b2226edc04ead38",
+            "versionId": "1545988",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "Het VEKA behandelt de aanvragen in de volgorde waarin ze worden ingediend. De premies worden toegekend tot het krediet dat voor het kalenderjaar beschikbaar is om subsidieaanvragen te financieren, is opgebruikt."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-ce289a8c65f644aa07002043",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "133° /2 warmte- of koudenet: geheel van onderling verbonden leidingen en de daarmee verbonden hulpmiddelen die noodzakelijk zijn voor stadsverwarming of -koeling, met uitsluiting van netwerken op een industriële site;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-c3d6289294de78d0e6eb6f2d",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "§ 1. De begrippen en definities, vermeld in het decreet van 8 mei 2009 houdende algemene bepalingen betreffende het energiebeleid, zijn van toepassing op dit besluit."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-bc10b33a42377f59f0fe35b5",
+            "versionId": "1545988",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "De premie wordt niet verleend aan woonmaatschappijen."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-bc10b33a42377f59f0fe35b5",
+            "versionId": "1545988",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "De premie wordt niet verleend aan natuurlijke personen of rechtspersonen die ecologiesteun kunnen ontvangen."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-bc10b33a42377f59f0fe35b5",
+            "versionId": "1545988",
+            "versionStart": "2026-07-20",
+            "versionEnd": "",
+            "quote": "De premie wordt niet verleend aan grote ondernemingen."
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-0488577c61ea1a0f542c1836",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "62° grote onderneming : onderneming die niet ressorteert onder de categorie kleine of middelgrote onderneming;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-33f5f7bab4c49d41e140256f",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "a) minder dan 250 werknemers tewerkstellen;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-33f5f7bab4c49d41e140256f",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "b) een jaaromzet hebben van maximaal 50 miljoen euro of een jaarlijks balanstotaal van maximaal 43 miljoen euro;"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-33f5f7bab4c49d41e140256f",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "c) beantwoorden aan het zelfstandigheidscriterium;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-33f5f7bab4c49d41e140256f",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "92° /1/0/1 niet-residentieel gebouw: een gebouw met een niet-residentiële hoofdbestemming, met uitzondering van:\na) alleenstaande gebouwen met een totale bruikbare vloeroppervlakte van minder dan 50 m2;\nb) tijdelijke gebouwen die in principe niet langer dan twee jaar worden gebruikt;\nc) gebouwen die worden gebruikt voor erediensten en religieuze activiteiten;\nd) industriële gebouwen;"
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-f172cd927ed50343734f4904",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "e) werkplaatsen;"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-f172cd927ed50343734f4904",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "g) gebouwen van een landbouwbedrijf die niet voor bewoning bestemd zijn;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-f172cd927ed50343734f4904",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "h) elektriciteitscabines;"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-07e151715ad38b7d0955e0bc",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "68° /1/0 industrieel gebouw: gebouw dat bestemd is voor de productie, de bewerking, de opslag of manipulatie van goederen;"
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-f50004e7d9f57bc9a33c9785",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "87° residentieel gebouw : elk gebouw dat bestemd is voor individuele of collectieve bewoning;"
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-energy-decree-2009",
+            "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+            "passageId": "p-2e2b6ba21ddeef2df7a124d2",
+            "versionId": "1547365",
+            "versionStart": "2026-08-13",
+            "versionEnd": "",
+            "quote": "111°/0 residentieel gebouw: elk gebouw dat bestemd is voor individuele of collectieve bewoning;"
+          }
+        ],
+        "actor": {
+          "text": "The owner of the residential or non-residential building that is connected: a natural person, including a self-employed person, or a legal person. The premium is not for the contractor who makes the connection.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Can receive a premium from the Flemish Region, granted by VEKA, for connecting the existing building to a heat network.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The building was connected to the electricity distribution network before 1 January 2021.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The premium is granted under the conditions of Regulation (EU) 2023/2831 on de minimis aid.",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Granted only within the budget of the year and until it is used up; applications are handled in the order in which they are filed.",
+            "evidenceIds": [
+              "e3",
+              "e5"
+            ]
+          },
+          {
+            "text": "In the Energy Decree a heat or cold network is a set of interconnected pipes for district heating or cooling, without networks on an industrial site; the definitions of the Decree apply to the Energy Order.",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "The building is residential or non-residential as defined. A residential building is any building meant for individual or collective habitation (Energy Order art. 1.1.1, § 2, 87°; the same in Energy Decree art. 1.1.3, 111°/0). A non-residential building has a non-residential main use and is not one of the excluded types (Energy Decree art. 1.1.3, 92°/1/0/1). The definitions of the Decree apply to the Order (art. 1.1.1, § 1).",
+            "evidenceIds": [
+              "e20",
+              "e21",
+              "e15",
+              "e7",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Not granted to housing companies (woonmaatschappijen).",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "Not granted to natural or legal persons that can receive ecology support (ecologiesteun).",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "Not granted to large enterprises. In the Energy Decree that is an enterprise that is neither small nor medium-sized; a medium-sized one employs fewer than 250 workers, has a turnover of at most 50 million euro or a balance sheet total of at most 43 million euro, and meets the independence criterion.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14"
+            ]
+          },
+          {
+            "text": "The definition of non-residential building excludes: stand-alone buildings with a total usable floor area below 50 m²; temporary buildings in principle used for no longer than two years; buildings for worship and religious activities; industrial buildings, that is buildings meant for the production, processing, storage or handling of goods; workshops (werkplaatsen); farm buildings not meant for habitation; electricity cabins. On these definitions their owner cannot receive the premium for connecting them.",
+            "evidenceIds": [
+              "e15",
+              "e16",
+              "e17",
+              "e18",
+              "e19",
+              "e7"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "Who \"can receive\" ecology support is not defined in the Energy Order. Whether a given construction company falls under that exclusion was not established. The text excludes persons who can receive it, not only those who did.",
+          "Regulation (EU) 2023/2831 is not saved in the archive. Its aid ceiling and counting period are therefore not stated here.",
+          "The minister may set technical requirements for the network, the connection or the offtake point and decide which costs count (§ 1, second paragraph). No such ministerial decree was found in the archive.",
+          "Art. 7.19.1 uses the word \"warmtenet\", the Decree defines \"warmte- of koudenet\". That the definition fits is a reading. Whether a premium can be combined with other support for the same connection is not stated in the article.",
+          "The amount, the rules for associations of co-owners and the application are separate records. The archived version of art. 1.1.1 quoted here ends on 31 December 2026; the archived version from 1 January 2027 repeats the quoted words.",
+          "That the excluded building types get no premium follows from applying the definition of the Decree to art. 7.19.1 through art. 1.1.1, § 1; art. 7.19.1 does not repeat it and no decision of VEKA on it is archived. How a building with both offices and a workshop or storage is treated is not stated in the texts read; 'werkplaats' is not defined there.",
+          "The definitions of the Energy Decree are cited from the version from 13 August 2026; earlier versions were not compared.",
+          "LR5 improvement 2026-12-24: added the definitions of residential and non-residential building with the excluded building types."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-08-13",
+            "evidenceIds": [
+              "e6",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15",
+              "e16",
+              "e17",
+              "e18",
+              "e19",
+              "e21"
+            ],
+            "note": "Latest start among the parts used: the definitions of art. 1.1.3 of the Energy Decree (heat network, large enterprise, non-residential and industrial building) are quoted from the Codex version from 13 August 2026. The premium rule itself, art. 7.19.1 of the Energiebesluit, is archived from 20 July 2026; the article was inserted by a decree of 2 December 2022, so the premium existed before under wording that is not archived."
+          },
+          "applicationUntil": {
+            "status": "UNKNOWN",
+            "note": "§ 1 of art. 7.19.1 has no end date, but §§ 2 and 3 set an amount only for final invoices up to 31 December 2028, so without a change no amount is set for later invoices. The quoted version of art. 1.1.1 ends on 31 December 2026; the version from 1 January 2027 repeats the quoted words. Later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-4164935e-71d2-41ff-a5f6-f3d8518bcb1f": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-4164935e-71d2-41ff-a5f6-f3d8518bcb1f",
+        "kind": "obligation",
+        "title": "Flemish Energy Order (Energiebesluit) of 19 November 2010, art. 6.7.4, § 2, tenth paragraph (version from 8 January 2026): the executor of a renewable energy project in which holders participate for the solar-panel obligation sends VEKA a list of participants, agreement numbers and offtake points",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-052ed4e978a23e481a05aeee",
+            "versionId": "1536385",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De projectuitvoerder stelt per project een lijst op die al de volgende elementen bevat en bezorgt die lijst aan het VEKA:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-284b53d295704c5ef91b0464",
+            "versionId": "1536385",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "In geval van participatie als vermeld in het eerste lid, legt de eigenaar, erfpachter of opstalhouder een participatieovereenkomst tussen participant en projectuitvoerder voor aan het VEKA. De participatieovereenkomst bevat minstens al de volgende gegevens:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-284b53d295704c5ef91b0464",
+            "versionId": "1536385",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "Het volledige participatiebedrag wordt door de participant uitbetaald aan de projectuitvoerder uiterlijk op de datum waarop de fotovoltaïsche zonnepanelen in dienst moeten worden genomen, als vermeld in artikel 6.7.3, §1."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-284b53d295704c5ef91b0464",
+            "versionId": "1536385",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "§2. Als alternatief voor of in aanvulling van artikel 6.7.3 kan een eigenaar, erfpachter of opstalhouder van gebouwen als vermeld in artikel 6.7.2, ook voldoen aan de verplichting in deze afdeling door zelf of via een met hem verbonden vennootschap of rechtspersoon als vermeld in artikel 1:20 van het Wetboek van vennootschappen en verenigingen te participeren in een project voor het plaatsen van:"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-052ed4e978a23e481a05aeee",
+            "versionId": "1536385",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "1° de participanten;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-052ed4e978a23e481a05aeee",
+            "versionId": "1536385",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "2° de unieke nummers van de participatieovereenkomsten als vermeld in het negende lid, 1°;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-052ed4e978a23e481a05aeee",
+            "versionId": "1536385",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "3° het afnamepunt van het project vermeld in het negende lid, 4°."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-526ebff5237d81539f6cb1ae",
+            "versionId": "1536382",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "De volgende gegevens worden aan het VEKA bezorgd via een elektronisch formulier dat door het VEKA ter beschikking is gesteld:"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-526ebff5237d81539f6cb1ae",
+            "versionId": "1536382",
+            "versionStart": "2026-01-08",
+            "versionEnd": "",
+            "quote": "g) lijst van participanten en participatienummers."
+          }
+        ],
+        "actor": {
+          "text": "The project executor (projectuitvoerder): the party that concludes participation agreements with participants and receives their contributions. A construction or solar company is concerned only if it has that role, not when it merely installs for a project.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Draws up a list per project and sends it to VEKA.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Holders under the solar-panel obligation participate in the project under § 2.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The list contains the participants, the unique numbers of the participation agreements and the offtake point of the project.",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "The list is sent with the electronic form that VEKA provides.",
+            "evidenceIds": [
+              "e8",
+              "e9"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Read on the archived consolidated text of the Flemish Codex; not compared with the Belgian Official Gazette. The version start date is the publisher's date for the article version, not a verified commencement date of each sentence.",
+          "The term \"projectuitvoerder\" is not defined in the article or in the definitions of art. 1.1.1 that were searched. The description of the actor is drawn from the tasks the paragraph gives it.",
+          "The text gives no date or frequency for the list and no sanction of its own. Whether the daily penalty of art. 13.4.15, § 2 of the Energy Decree for missing notifications covers this list was not established.",
+          "The list names participants, who may be natural persons; data protection rules were not read for this record.",
+          "The section for public organisations has its own provision on participation, which was not described here."
+        ],
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-e23a9b7c-6acb-4efa-9fc8-eb5bcc39dbca",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ],
+            "note": "The list uses the agreement numbers and the offtake point of the project from the participation agreement."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-01-08",
+            "evidenceIds": [
+              "e1",
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e4"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 6.7.4 of the Energiebesluit, amended by art. 47 of the Government decree of 12 December 2025, which the Codex dates 8 January 2026. The list and the electronic form are both quoted from this version. Participation existed before; whether the executor already had to send the list then is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date, and the Codex text valid on 7 January 2027 still has the quoted words; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-77df1db1-c8a7-47f9-9391-f72662287b27": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-77df1db1-c8a7-47f9-9391-f72662287b27",
+        "kind": "exception",
+        "title": "Energiebesluit art. 9.2.7/3, fourth and fifth paragraphs (version from 5 July 2024): a small non-residential unit demolished as a whole need not hold the valid small non-residential EPC with the minimum label required from 1 January 2030 if a permit covering demolition has been granted, VEKA is notified at the latest one month before the duty takes effect (or before the EPC must be renewed) and the end of the demolition works is proved within five years after the permit",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-26c8c70646ccbcfd45e8f678",
+            "versionId": "1508363",
+            "versionStart": "2024-07-05",
+            "versionEnd": "",
+            "quote": "Elk klein niet-residentieel gebouw of elke kleine niet-residentiële eenheid beschikt vanaf 1 januari 2030 altijd over een geldig energieprestatiecertificaat kleine niet-residentiële gebouwen"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-26c8c70646ccbcfd45e8f678",
+            "versionId": "1508363",
+            "versionStart": "2024-07-05",
+            "versionEnd": "",
+            "quote": "In afwijking van het eerste lid dienen kleine niet-residentiële eenheden die in hun geheel afgebroken worden, niet te voldoen aan de verplichting, vermeld in het eerste lid, als cumulatief voldaan wordt aan de volgende voorwaarden:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-26c8c70646ccbcfd45e8f678",
+            "versionId": "1508363",
+            "versionStart": "2024-07-05",
+            "versionEnd": "",
+            "quote": "1° voor de sloop van de kleine niet-residentiële eenheid is een omgevingsvergunning verleend dat het aspect afbraak bevat conform artikel 4.2.1, 1°, c) van de Vlaamse Codex Ruimtelijke Ordening;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-26c8c70646ccbcfd45e8f678",
+            "versionId": "1508363",
+            "versionStart": "2024-07-05",
+            "versionEnd": "",
+            "quote": "meldt dat bij het VEKA uiterlijk één maand voor de verplichting, vermeld in het eerste lid, in werking treedt, of in voorkomend geval, één maand voordat het energieprestatiecertificaat vernieuwd moet worden;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-26c8c70646ccbcfd45e8f678",
+            "versionId": "1508363",
+            "versionStart": "2024-07-05",
+            "versionEnd": "",
+            "quote": "bewijst uiterlijk binnen vijf jaar nadat de omgevingsvergunning is verleend als vermeld in 1°, het einde van de sloopwerken van de kleine niet-residentiële eenheid."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-26c8c70646ccbcfd45e8f678",
+            "versionId": "1508363",
+            "versionStart": "2024-07-05",
+            "versionEnd": "",
+            "quote": "De melding, vermeld in het vierde lid, 2°, bevat minstens een kopie van de verleende vergunning, de ligging en de gegevens van de eigenaar, houder van een zakelijk recht, erfpachter of opstalhouder."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-26c8c70646ccbcfd45e8f678",
+            "versionId": "1508363",
+            "versionStart": "2024-07-05",
+            "versionEnd": "",
+            "quote": "De minister kan nadere regels bepalen voor de vorm en de inhoud van de melding."
+          }
+        ],
+        "actor": {
+          "text": "The owner, holder of a real right, long leaseholder (erfpachter) or building-right holder (opstalhouder) of the small non-residential unit.",
+          "evidenceIds": [
+            "e4",
+            "e6"
+          ]
+        },
+        "action": {
+          "text": "Is exempt from the duty to hold, from 1 January 2030, a valid small non-residential EPC showing the minimum label of the first paragraph, for a small non-residential unit that is demolished as a whole, if all conditions below are met cumulatively.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "An environmental permit including the aspect demolition (VCRO art. 4.2.1, 1°, c)) has been granted for the demolition of the small non-residential unit.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "The notice to VEKA contains at least a copy of the granted permit, the location and the details of the owner, real-right holder, erfpachter or opstalhouder; the minister may set further rules on its form and content (none archived here).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "Notify VEKA at the latest one month before the first-paragraph duty takes effect (1 January 2030) or, where applicable, one month before the EPC must be renewed.",
+            "evidenceIds": [
+              "e4",
+              "e1"
+            ]
+          },
+          {
+            "text": "Prove the end of the demolition works at the latest within five years after the environmental permit was granted.",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Split in LR5 from lk-c8fc7cc6-3b58-4232-8088-fde52a529511; passage: p-26c8c70646ccbcfd45e8f678.",
+          "flemish-nonresidential-energy-guidance and flemish-nonresidential-renovation-obligation are text-only snapshots of Vlaanderen.be pages (authority INSTRUCTION): government guidance, not legal instruments, cited as context only. The renovation-obligation page gives six years for the proof of demolition; the article gives five years after the permit. The EPC page adds that the exemption does not apply on a transfer and that every notarial transfer needs an EPC; the article does not address transfers, whose certificate duties are separate provisions (among them art. 9.2.8, § 1, for a notarial transfer in full ownership) not stated here. Art. 9.3.2 (demolition within six years after a transfer exempts from the renovation obligation of art. 9.3.1) is a different exemption. The guidance and art. 9.3.2 wording is quoted in the original record lk-c8fc7cc6-3b58-4232-8088-fde52a529511 (e1, e2, e5, e12).",
+          "Art. 9.2.7/3 in its version from 5 July 2024 (version ID 1508363, no end date in the archived copy). The label duty itself, with the option to follow art. 9.2.6/3, is stated in lk-afe34239-0d12-42db-ba41-5d4e4e117c63. What counts as 'demolished as a whole' and the consequence of missing the five-year proof are not settled by the text.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-c8fc7cc6-3b58-4232-8088-fde52a529511, which the blind Opus initial review claude-w25-rev-a (package lp-133af7c10493d811b8c6162c) found joined three demolition exemptions attached to three duties with different start dates; this record states the art. 9.2.7/3 exemption and links it to its duty, as the review claude-w25-rev-b asked. Quotations re-checked against the archived text.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "authorityType": "LEGISLATION",
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-c8fc7cc6-3b58-4232-8088-fde52a529511",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Atomic successor: art. 9.2.7/3 demolition exemption (label duty for small units from 2030)."
+          },
+          {
+            "type": "EXCEPTION_TO",
+            "target": "lk-afe34239-0d12-42db-ba41-5d4e4e117c63",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Art. 9.2.7/3, fourth paragraph, derogates from the first-paragraph label duty stated in the target."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2030-01-01",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "The certificate duty from which this is an exemption applies from 1 January 2030 (Energiebesluit art. 9.2.7/3, first paragraph), so the exemption has effect from that day. Important: the article is already in the archived Codex text since 5 July 2024 and its notice to VEKA must be given earlier, at the latest one month before 1 January 2030. The date here is therefore not the first day on which an owner must act."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived Codex version shows no end date, and the Codex text valid on 7 January 2027 still has the quoted words; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-9d89f00d-ec0b-467a-8b86-fcef4c3470f1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-9d89f00d-ec0b-467a-8b86-fcef4c3470f1",
+        "kind": "definition",
+        "title": "Energiebesluit art. 1.1.1, § 2, 72°/0/1 (version from 20 July 2026 to 31 December 2026 and version from 1 January 2027, same wording): a non-residential unit is a building unit with a non-residential main purpose, except units in temporary buildings normally used for no more than two years, units used for worship and religious activities, workshops, industrial building units, units of an agricultural building not intended for habitation, and electricity cabins; the excluded units are not non-residential units for the renovation obligation of art. 9.3.1, which applies to non-residential buildings and non-residential units",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-529d425bbe28251596643a74",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "72° /0/1 niet-residentiële eenheid: een gebouweenheid met niet-residentiële hoofdbestemming, met uitzondering van :\na) eenheden in tijdelijke gebouwen die in principe niet langer dan twee jaar worden gebruikt;\nb) eenheden die worden gebruikt voor erediensten en religieuze activiteiten;\nc) werkplaatsen;\nd) industriële gebouweenheden;\ne) eenheden van een landbouwgebouw die niet voor bewoning bestemd zijn;\nf) elektriciteitscabines;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-1a8b2c57a3c1e353525051f7",
+            "versionId": "1552302",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "72° /0/1 niet-residentiële eenheid: een gebouweenheid met niet-residentiële hoofdbestemming, met uitzondering van :\na) eenheden in tijdelijke gebouwen die in principe niet langer dan twee jaar worden gebruikt;\nb) eenheden die worden gebruikt voor erediensten en religieuze activiteiten;\nc) werkplaatsen;\nd) industriële gebouweenheden;\ne) eenheden van een landbouwgebouw die niet voor bewoning bestemd zijn;\nf) elektriciteitscabines;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-5eb3bef47bdb76d4e93dd815",
+            "versionId": "1546003",
+            "versionStart": "2026-09-01",
+            "versionEnd": "",
+            "quote": "§1. Niet-residentiële gebouwen en niet-residentiële eenheden voldoen binnen uiterlijk zes jaar"
+          }
+        ],
+        "actor": {
+          "text": "Owners, building-right holders and long leaseholders of building units with a non-residential main purpose, and their advisers when classifying a unit.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "A building unit counts as a non-residential unit, to which the renovation obligation of art. 9.3.1 applies, only if its main purpose is non-residential and it is none of the excluded types.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "The unit has a non-residential main purpose (hoofdbestemming, defined in art. 1.1.1, § 2, 47°/2/1, lk-d0f5f39c-e254-47e7-8348-151b36b490dd).",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Excluded: a) units in temporary buildings that in principle are used for no more than two years; b) units used for worship and religious activities; c) workshops (werkplaatsen); d) industrial building units; e) units of an agricultural building not intended for habitation; f) electricity cabins.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 1.1.1 in version 1545945 (20 July 2026 to 31 December 2026) and version 1552302 (from 1 January 2027); 72°/0/1 has the same wording in both. Earlier versions were not read.",
+          "'Werkplaatsen' and 'industriële gebouweenheden' are not defined in the passages read; whether a particular construction workshop, depot or site building is excluded depends on the facts and stays UNKNOWN. The temporary-building exclusion is part of the definition of a non-residential unit; the definition of a residential building (87°) has no such exclusion, and for temporary movable constructions ministerial decree art. 93/1 grants a separate exemption (lk-425dea07-2cdc-4e37-bb59-b524f500fe57).",
+          "Whether art. 9.3.1 also reaches a non-residential building as a whole through a separate definition was not established; only the unit definition was read. The non-residential guidance page names 72°/0/1 as the definition but does not list the exclusions.",
+          "For a construction company: workshops and temporary site buildings are relevant when advising clients; Flie must not decide whether a client's building is covered.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-4160b06e-7988-43dd-a4b5-86e905631c13 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the definitional scope of a non-residential unit, which the original left out. Quotations re-checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-4160b06e-7988-43dd-a4b5-86e905631c13",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: the definition of a non-residential unit and its exclusions"
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-d0f5f39c-e254-47e7-8348-151b36b490dd",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "The definition turns on the 'niet-residentiële hoofdbestemming', defined in 47°/2/1 (the target)."
+          },
+          {
+            "type": "DEFINES",
+            "target": "lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ],
+            "note": "Defines the 'niet-residentiële eenheden' to which the art. 9.3.1, § 1 obligation in the target applies."
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-09-01",
+            "evidenceIds": [
+              "e3"
+            ],
+            "note": "Latest start among the parts used: art. 9.3.1 of the Energiebesluit, the renovation obligation for which the classification is stated, is quoted from the Codex version from 1 September 2026. The definition itself (art. 1.1.1, § 2, 72°/0/1) is archived from 20 July 2026 and again, in the same words, from 1 January 2027. Both probably applied earlier in this or similar wording, which is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived version of art. 1.1.1 of the Energiebesluit ends on 31 December 2026, but the version from 1 January 2027 repeats the quoted words; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-d0f5f39c-e254-47e7-8348-151b36b490dd": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-d0f5f39c-e254-47e7-8348-151b36b490dd",
+        "kind": "definition",
+        "title": "Energiebesluit art. 1.1.1, § 2, 47°/2/1 (version from 20 July 2026 to 31 December 2026 and version from 1 January 2027, same wording): the main purpose (hoofdbestemming) of a building unit made up of parts with different purposes is set by the total usable floor area of each purpose: industry if industrial parts take more than 70% of the usable floor area, otherwise the non-industrial purpose with the largest usable floor area, and non-residential if no largest area can be determined",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-13a618f326bae84e2b8c23e0",
+            "versionId": "1545945",
+            "versionStart": "2026-07-20",
+            "versionEnd": "2026-12-31",
+            "quote": "47° /2/1 hoofdbestemming: voor een gebouweenheid die bestaat uit verschillende gebouwdelen met een verschillende bestemming, wordt de hoofdbestemming van de gebouweenheid bepaald op basis van de totale bruikbare vloeroppervlakte die ingenomen is door elke bestemming in de gebouweenheid. Als gebouwdelen met de bestemming industrie meer dan 70% van de bruikbare vloeroppervlakte innemen, is de hoofdbestemming industrie. In alle andere gevallen wordt de hoofdbestemming gelijkgesteld aan de bestemming van de gebouwdelen met een andere bestemming dan industrie die de grootste bruikbare vloeroppervlakte beslaan. Als er geen grootste bruikbare vloeroppervlakte bepaald kan worden, is de hoofdbestemming niet residentieel;"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-decree-2010",
+            "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+            "passageId": "p-468516ec0598161f706a8331",
+            "versionId": "1552302",
+            "versionStart": "2027-01-01",
+            "versionEnd": "",
+            "quote": "47° /2/1 hoofdbestemming: voor een gebouweenheid die bestaat uit verschillende gebouwdelen met een verschillende bestemming, wordt de hoofdbestemming van de gebouweenheid bepaald op basis van de totale bruikbare vloeroppervlakte die ingenomen is door elke bestemming in de gebouweenheid. Als gebouwdelen met de bestemming industrie meer dan 70% van de bruikbare vloeroppervlakte innemen, is de hoofdbestemming industrie. In alle andere gevallen wordt de hoofdbestemming gelijkgesteld aan de bestemming van de gebouwdelen met een andere bestemming dan industrie die de grootste bruikbare vloeroppervlakte beslaan. Als er geen grootste bruikbare vloeroppervlakte bepaald kan worden, is de hoofdbestemming niet residentieel;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-residential-renovation-obligation",
+            "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b",
+            "passageId": "p-b134a154a60949b85135934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Om te weten of een gebouweenheid onder de residentiële of onder de niet-residentiële renovatieverplichting valt, wordt er gekeken naar de hoofdbestemming. Dit is de bestemming die de grootste bruikbare vloeroppervlakte inneemt."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-residential-renovation-obligation",
+            "sourceSha256": "49aa405d457ae94413a40f5a959456608bf5f8a341ee4759234c17184374998b",
+            "passageId": "p-b134a154a60949b85135934a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Als de delen van de eenheid waar een industriële activiteit plaatsvindt meer dan 70% van de bruikbare vloeroppervlakte van de gebouweenheid innemen, is de hoofdbestemming van de gebouweenheid industrie en valt de gebouweenheid sowieso niet onder het toepassingsgebied van de renovatieverplichting."
+          }
+        ],
+        "actor": {
+          "text": "Whoever must classify a mixed-use building unit for the Energiebesluit, such as the owner of a unit subject to a renovation obligation.",
+          "evidenceIds": [
+            "e1",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Determine the main purpose of a unit with parts of different purposes from the total usable floor area per purpose, applying the 70% industry rule first.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "More than 70% of the usable floor area in parts with the purpose industry: the main purpose is industry.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "In all other cases: the purpose of the non-industrial parts with the largest usable floor area; if no largest usable floor area can be determined, the main purpose is non-residential.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "text": "The guidance page uses the main purpose to decide whether the residential or the non-residential renovation obligation applies, and says that a unit whose industrial parts exceed 70% is outside the renovation obligation in any case (guidance).",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Source: Energiebesluit (flemish-energy-decree-2010, Codex Vlaanderen, LEGISLATION), art. 1.1.1 in version 1545945 (20 July 2026 to 31 December 2026) and version 1552302 (from 1 January 2027), same wording. flemish-residential-renovation-obligation is a text-only snapshot of the Vlaanderen.be page 'Renovatieverplichting voor residentiële gebouwen' (authority INSTRUCTION): the administration's explanation, not law; it cannot change what the instruments require, and its snapshot date was not verified.",
+          "The page's statement that a unit more than 70% industrial is outside the renovation obligation is consistent with, but not stated in, the instrument: industrial building units are excluded from the definition of a non-residential unit (72°/0/1, d), lk-9d89f00d-ec0b-467a-8b86-fcef4c3470f1) and a residential building is a building intended for individual or collective habitation (87°). 'Usable floor area' (bruikbare vloeroppervlakte) and 'industrie' as a purpose were not looked up.",
+          "LR5 improvement 2026-12-24: split from the compound record lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714 after the blind Opus initial reviews claude-w25-rev-a and claude-w25-rev-b (package lp-b6a0d47c28327a18351ee108) found separate rules of different authority in one record; this record states the main-purpose classification. Quotations re-checked against the archived text. The original keeps its text and history.",
+          "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-fe2d9d1b-a9d5-4750-acbf-cb08b78df714",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ],
+            "note": "Atomic successor: the main-purpose classification of art. 1.1.1, § 2, 47°/2/1"
+          }
+        ],
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2026-07-20",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Start of the archived Codex Vlaanderen version of art. 1.1.1 of the Energiebesluit, whose § 2, 47°/2/1 sets the 70% industry test and the largest-area test. The version from 1 January 2027 has the same words. The definition may be older: earlier versions are not archived. The Vlaanderen.be page that applies the test to the renovation obligation is guidance and its snapshot has no verified date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The archived version of art. 1.1.1 of the Energiebesluit ends on 31 December 2026, but the version from 1 January 2027 repeats the quoted words; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      }
+    }
+  },
+  "baseCommit": "369f21c876acc140621c8d8d92d6afaa9d5ba692",
+  "createdAt": "2026-12-25T08:26:00Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
