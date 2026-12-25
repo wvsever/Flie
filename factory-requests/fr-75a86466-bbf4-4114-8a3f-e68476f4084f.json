@@ -1,0 +1,1599 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-75a86466-bbf4-4114-8a3f-e68476f4084f",
+  "sessionId": "claude-w25-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2871,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a31066d252810a4222e73159",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-w25-imp"
+      },
+      "baseCommit": "c2d6bd37d80917c970ea188dfd125afdb5ce4b64",
+      "startedAt": "2026-12-25T10:49:00Z",
+      "completedAt": "2026-12-25T10:57:28Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-energy-ministerial-decision",
+          "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36"
+        }
+      ],
+      "assigned": [
+        "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767"
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "exit 0; 10097 propositions, worktree at main c2d6bd37d809 with the split original and 3 new successor records; no warning on them"
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "result": "PASS",
+          "kind": "GRAPH",
+          "detail": "10097 records, 4451 edges, 0 errors, 0 dependency cycles, 66 warnings (none on the changed or new records)"
+        },
+        {
+          "command": "Factory validate.proposition fr-62aea6fd-08fc-4445-9046-d93b5003aa89 and validate.history fr-afa9997f-6bf5-46c9-a1bd-84d8baec361e",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "allValid true at main c2a0ccbd60db: 4 records valid, 0 errors, 0 warnings in validate.proposition; validate.history requires the improvement chain 9884c2ac -> 25ec11cd for the original and reports the 3 successors as new records"
+        }
+      ],
+      "items": [
+        {
+          "propositionId": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+          "inputSha256": "9884c2ac4749fa55e73dd207fbf7966812bc4274ebbb1e9561f48518b845830b",
+          "outputSha256": "25ec11cd0e2a9b19e7bb0b4f795edde2c19fa5ab185e15f53eee50cc71aa7ec5",
+          "digestVersion": "2",
+          "changeKind": "SUBSTANTIVE",
+          "disposition": "SPLIT",
+          "successorIds": [
+            "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+            "lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585",
+            "lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602"
+          ],
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/title",
+              "explanation": "[Opus claude-w25-rev-a f1] The record joins three separately amendable articles with different triggers and different consequences: art. 58 (new construction: all roofs, ceilings and walls not in contact with the ground, all transparent parts, doors and gates), art. 59 (renovation) and art. 60 (change of use after which energy is used for a specific indoor temperature), the last two covering only new, renewed or post-insulated elements. A distinct trigger with a distinct consequence needs its own record, and the record gives no reason for not splitting.",
+              "rootCause": "COMPOUND",
+              "proposedCorrection": "Split into at least a record for art. 58 (new construction) and one for arts. 59-60 (renovation and heating-related change of use, identical requirement lists), or one per article; keep the art. 53 ventilation exemption and the art. 1 definitions and art. 54 boundary in each successor, with the DEPENDS_ON edge to lk-412d894f.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted; claude-w25-rev-b passed the record but the protocol's ATOMICITY rule (distinct trigger or independently amendable consequence gets its own record) supports rev-a. In the archive, arts. 58, 59 and 60 are separate articles, each '(01/01/2019 - ...)', each opening 'In afwijking van de EPB-eisen' with its own trigger: 'nieuw op te richten gebouwen' (art. 58), 'bij de renovatie van gebouwen' (art. 59) and 'bij een functiewijziging ... waarbij na de functiewijziging in tegenstelling tot voordien energie verbruikt wordt om een specifieke binnentemperatuur te verkrijgen' (art. 60). Split one article per successor: lk-1c4e5013-656b-4289-8c31-f1f988ab11ad (art. 58), lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585 (art. 59), lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602 (art. 60), each with SPLIT_FROM, the art. 1 definitions, the art. 54 boundary, the art. 53 exception, the art. 61 actor and a DEPENDS_ON edge to lk-412d894f-cb25-4ef8-962b-2ed92f30262d; quotations of the art. 59 and art. 60 items are taken from their own passages. The original is marked SPLIT and keeps its text and history.",
+              "resolutionEvidence": [
+                "p-503b44fc6324cf9e92905a5b",
+                "p-9fcdb1d390e4827c85426efc",
+                "p-801bc5ef002ea227b49da7af",
+                "p-e5522f5806fd40bcf597620a"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "[Opus claude-w25-rev-a f2] The limitation says force on 9 December 2026 was not verified, but the archived source is the Codex consolidation valid on 7 December 2026, which shows arts. 53, 54 and 58-61 (01/01/2019 - ...) with no end date.",
+              "proposedCorrection": "State that the Codex consolidation valid on 7 December 2026 shows these articles in force from 1 January 2019 with no end date.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted in the successors, whose source limitation now says the archive shows the article, art. 53, art. 54 and art. 61 from 1 January 2019 and art. 1 from 1 January 2024 with no end date, and that changes after acquisition were not checked. The registry title of this source does not say 'applicable on 7 December 2026' (unlike other Codex sources of that run), so the successors say only that it is listed in the reviewed acquisition record of 7 December 2026. The original keeps its text as split history.",
+              "resolutionEvidence": [
+                "p-503b44fc6324cf9e92905a5b",
+                "p-9fcdb1d390e4827c85426efc",
+                "p-801bc5ef002ea227b49da7af",
+                "p-e5522f5806fd40bcf597620a",
+                "p-f769ea18e0e9b6bf410e5858",
+                "p-b56a1f1f17216c9b1d595ca8"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "SCOPE",
+              "severity": "MINOR",
+              "path": "/title",
+              "explanation": "[Opus claude-w25-rev-b f1] The title calls the art. 60 trigger a 'heating-related change of use', but art. 60 covers a change of use after which energy is used to reach a specific indoor temperature, which for energy-intensive storage of plant products can be cooling; the conditions entry states it correctly.",
+              "rootCause": "TRANSLATION",
+              "proposedCorrection": "Replace 'heating-related change of use' in the title with 'change of use after which energy is used to reach a specific indoor temperature'.",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Accepted. Art. 60 reads 'waarbij na de functiewijziging in tegenstelling tot voordien energie verbruikt wordt om een specifieke binnentemperatuur te verkrijgen'. The art. 60 successor lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602 states this trigger in its title and condition and notes that the text does not limit it to heating; the original keeps its text as split history.",
+              "resolutionEvidence": [
+                "p-801bc5ef002ea227b49da7af"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-503b44fc6324cf9e92905a5b",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-9fcdb1d390e4827c85426efc",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-801bc5ef002ea227b49da7af",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e5522f5806fd40bcf597620a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f769ea18e0e9b6bf410e5858",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-58cdedbb6a1e4cc97a292646",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b56a1f1f17216c9b1d595ca8",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ],
+          "dependencyDigests": {
+            "lk-412d894f-cb25-4ef8-962b-2ed92f30262d": "5db1ea68a51e920bbe92495f8a13e432719d68fc7c267a5b3e8e46b41559fc51"
+          },
+          "unreadSources": [
+            "Energiebesluit annexes VII and X (U-values of transparent parts, doors and gates; ventilation requirements): not in this source.",
+            "Versions of art. 1 before 1 January 2024 and of arts. 58-60 before 1 January 2019: not archived."
+          ],
+          "notes": "Split one article per successor. No proposition on main has a typed edge to this record; lk-d182e25c-1905-47a2-a28b-f9b7dea72e5a and lk-fd82c7a6-9b32-4e6a-a19c-df7258a0b461 name it only in limitation text (not edited, unassigned)."
+        }
+      ],
+      "notes": "Splits the compound arts. 58-60 record into one record per article after the Opus final reviews claude-w25-rev-a (SPLIT) and claude-w25-rev-b (PASS with a minor title remark) of package lp-1c7b389a08241a7e236c2eac. The new records need their full independent review."
+    },
+    "propositions": {
+      "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+        "kind": "threshold",
+        "title": "Ministerial decree of 28 December 2018 on energy performance, arts. 58-60 (version from 1 January 2019): for new construction, renovation and heating-related change of use of buildings for energy-intensive production, storage or primary processing of plant products and of pig and poultry stables applied for or notified from 1 January 2015, roofs, ceilings and walls not in contact with the ground need a U-value of at most 0.40 W/m\u00b2K (in new construction all of them; in renovation and change of use new, renewed or post-insulated roofs and ceilings and new or renewed walls), and transparent parts, doors and gates follow annex VII and ventilation annex X of the Energy Decree, instead of the general EPB requirements; art. 53 exempts rooms where animals stay and rooms for energy-intensive storage or production of plant products from the annex X ventilation requirements",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 58. ( 01/01/2019 - ... )"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voldoen nieuw op te richten gebouwen voor energie-intensieve productie-, bewaring of primaire behandeling van plantaardige producten en varkens- en pluimveestallen waarvoor de stedenbouwkundige vergunning wordt aangevraagd of de melding wordt gedaan vanaf 1 januari 2015, aan de volgende eisen:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 daken en plafonds, vermeld in punt 1.2.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 muren niet in contact met de grond, vermeld in punt 1.2.2 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gelden bij de renovatie van gebouwen voor energie-intensieve productie-, bewaring of primaire behandeling van plantaardige producten en varkens- en pluimveestallen waarvoor de stedenbouwkundige vergunning wordt aangevraagd of de melding wordt gedaan vanaf 1 januari 2015, de volgende eisen:"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 de nage\u00efsoleerde daken en plafonds, vermeld in punt 4.1.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gelden bij een functiewijziging van gebouwen voor energie-intensieve productie-, bewaring of primaire behandeling van plantaardige producten en varkens- en pluimveestallen waarbij na de functiewijziging in tegenstelling tot voordien energie verbruikt wordt om een specifieke binnentemperatuur te verkrijgen"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 de nieuwe en vernieuwde transparante scheidingsconstructies voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 deuren en poorten voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De volgende ruimtes worden vrijgesteld van de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010:"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 verblijfsruimtes voor dieren;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 ruimtes voor energie-intensieve bewaring van plantaardige producten;"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 ruimtes voor energie-intensieve productie van plantaardige producten."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 53. ( 01/01/2019 - ... )"
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-f769ea18e0e9b6bf410e5858",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Landbouwgebouwen met lage energiebehoefte zijn vrijgesteld van de geldende EPB-eisen, vermeld in het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 transparante scheidingsconstructies voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 de nieuwe en vernieuwde daken en plafonds, vermeld in punt 1.2.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 de nieuwe en vernieuwde muren niet in contact met de grond, vermeld in punt 1.2.2 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 de nieuwe en vernieuwde deuren en poorten voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 de nage\u00efsoleerde daken en plafonds, vermeld in punt 4.1.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e22",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "6\u00b0 de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e23",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "15\u00b0 landbouwgebouw met lage energiebehoefte: elk gebouw of gebouwdeel van een landbouwbedrijf dat geen EPW-eenheid, EPN-eenheid, serre voor warme teelten, gebouw voor energie-intensieve productie-, bewaring en/of primaire behandeling van plantaardige producten, varkensstal of pluimveestal is;"
+          },
+          {
+            "id": "e24",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 energie-intensieve bewaring van plantaardige producten: het bewaren van plantaardige producten zoals aardappelen, wortelen en ajuinen, waarvoor een constante temperatuur vereist is;"
+          },
+          {
+            "id": "e25",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 energie-intensieve productie van plantaardige producten: het laten groeien of forceren van plantaardige producten zoals witloof en champignons, waarvoor een constante temperatuur vereist is;"
+          },
+          {
+            "id": "e26",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "18\u00b0 primaire behandeling van plantaardige producten: het wassen, snijden of inpakken van land- en tuinbouwproducten zoals witloof, champignons en groenten;"
+          },
+          {
+            "id": "e27",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 1. ( 01/01/2024 - ... )"
+          },
+          {
+            "id": "e28",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-b56a1f1f17216c9b1d595ca8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De aangifteplichtige zal in de gevallen, vermeld in artikel 57 tot en met artikel 60 gebruik kunnen maken van de financi\u00eble ondersteuningsmaatregelen waarvoor hij voor de naleving van de EPB-eisen in aanmerking komt"
+          }
+        ],
+        "actor": {
+          "text": "The declarant (aangifteplichtige) of the EPB file for the building. Arts. 58-60 set requirements for the buildings without naming a duty holder; art. 61 refers to the declarant in the cases of arts. 57-60. Contractors carry out the works but are not named in these articles.",
+          "evidenceIds": [
+            "e2",
+            "e6",
+            "e8",
+            "e28"
+          ]
+        },
+        "action": {
+          "text": "Meet the specific requirements of arts. 58-60 instead of the general EPB requirements.",
+          "evidenceIds": [
+            "e2",
+            "e6",
+            "e8"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "New construction (art. 58), renovation (art. 59), or change of use after which energy is used to reach a specific indoor temperature (art. 60).",
+            "evidenceIds": [
+              "e2",
+              "e6",
+              "e8"
+            ]
+          },
+          {
+            "text": "Building categories as defined in art. 1 (version from 1 January 2024): energy-intensive storage of plant products is storing plant products such as potatoes, carrots and onions for which a constant temperature is required (4\u00b0); energy-intensive production of plant products is growing or forcing plant products such as chicory and mushrooms for which a constant temperature is required (5\u00b0); primary processing of plant products is washing, cutting or packing agricultural and horticultural products such as chicory, mushrooms and vegetables (18\u00b0). A building for storing or growing plant products that needs no constant temperature is not a building for energy-intensive storage or production under these definitions, so arts. 58-60 do not cover it on that ground. Pig and poultry stables are not defined in the passages read.",
+            "evidenceIds": [
+              "e24",
+              "e25",
+              "e26",
+              "e27",
+              "e2"
+            ]
+          },
+          {
+            "text": "New construction (art. 58): roofs and ceilings (annex VII, point 1.2.1) and walls not in contact with the ground (point 1.2.2): U at most 0.40 W/m\u00b2K; transparent elements and doors and gates follow annex VII.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e17",
+              "e10"
+            ]
+          },
+          {
+            "text": "Renovation and change of use (arts. 59 and 60): new and renewed roofs and ceilings (point 1.2.1), post-insulated roofs and ceilings (point 4.1.1) and new and renewed walls not in contact with the ground (point 1.2.2): U at most 0.40 W/m\u00b2K; new and renewed transparent elements and doors and gates follow annex VII.",
+            "evidenceIds": [
+              "e18",
+              "e7",
+              "e21",
+              "e19",
+              "e9",
+              "e20"
+            ]
+          },
+          {
+            "text": "Ventilation follows the requirements of Energy Decree annex X (art. 58, 5\u00b0; arts. 59 and 60, 6\u00b0), except in the rooms exempted by art. 53.",
+            "evidenceIds": [
+              "e5",
+              "e22",
+              "e11"
+            ]
+          },
+          {
+            "text": "The art. 54 exemption does not apply to these buildings: art. 54 (version from 1 January 2019) exempts agricultural buildings with a low energy need from the applicable EPB requirements, and art. 1, 15\u00b0 (version from 1 January 2024) defines such a building as any building or building part of an agricultural business that is not, among others, a building for energy-intensive production, storage and/or primary processing of plant products, a pig stable or a poultry stable. Art. 54 is stated in lk-0cf09d12-dd58-4d4d-a426-fa0d67248010.",
+            "evidenceIds": [
+              "e16",
+              "e23",
+              "e27"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 53 (version from 1 January 2019) exempts from the annex X ventilation requirements: rooms where animals stay (verblijfsruimtes voor dieren), rooms for energy-intensive storage of plant products and rooms for energy-intensive production of plant products. Rooms for primary processing of plant products are not in that list. The same exemption is held on its own in lk-412d894f-cb25-4ef8-962b-2ed92f30262d.",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies where the planning permit is applied for or the notification made from 1 January 2015; article versions from 1 January 2019.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "U-value at most 0.40 W/m\u00b2K.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e7",
+              "e18",
+              "e19",
+              "e21"
+            ]
+          }
+        ],
+        "limitations": [
+          "Archived Codex Vlaanderen consolidation of the ministerial decree of 28 December 2018 on energy performance (SHA-256 c6b1c52a\u2026); linked annex files were not acquired. Article start dates are those shown in the archive; whether the version is still in force on 9 December 2026 was not verified.",
+          "Annexes VII and X of the Energy Decree are not in this source; their values were not checked.",
+          "Arts. 56 (tent tennis halls) and 57 (greenhouses for warm crops) contain comparable specific regimes but were not converted (see the P1-106 report).",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "LR5 improvement 2026-12-24: two blind Opus initial reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-064b84e099103c11a888727f) found that the record stated the annex X ventilation requirement for these buildings without the art. 53 exemption for animal rooms and energy-intensive plant-product storage and production rooms, which is now added, with art. 54 as scope context; the covered elements are now given per trigger, since art. 58 covers all roofs, ceilings and walls not in contact with the ground and arts. 59-60 only new, renewed or post-insulated ones. Article versions as archived (all from 1 January 2019).",
+          "The art. 1 definitions are archived only in the version from 1 January 2024; the wording in force for files from 1 January 2015 to 31 December 2023 is not archived and stays unknown. Arts. 58-60 are archived only in the version from 1 January 2019; the rules for files from 1 January 2015 before that version, and any transitional rule choosing the applicable version, were not read and stay unknown.",
+          "Art. 1, 18\u00b0 defines primary processing of plant products without a constant-temperature criterion; the passages read do not say whether 'energie-intensieve' in arts. 58-60 also qualifies primary processing.",
+          "LR5 improvement 2026-12-25: two Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-81b2c570b6510f9ca78d22e3) found that the record presented the art. 54 exemption as possibly applicable although art. 1, 15\u00b0 excludes these buildings from the definition of an agricultural building with a low energy need, and that the art. 1, 4\u00b0, 5\u00b0 and 18\u00b0 definitions limiting the building categories were missing; art. 54 is now stated as not applicable, the definitions are added as a condition, the actor is the declarant named in art. 61 instead of contractors, the title no longer suggests post-insulated walls are covered in renovation, and a DEPENDS_ON edge to the art. 53 record is added.",
+          "LR5 improvement 2026-12-25: split into lk-1c4e5013-656b-4289-8c31-f1f988ab11ad (art. 58, new construction), lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585 (art. 59, renovation) and lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602 (art. 60, change of use after which energy is used to reach a specific indoor temperature, which the text does not limit to heating), after two Opus final reviews (claude-w25-rev-a and claude-w25-rev-b, package lp-1c7b389a08241a7e236c2eac); the successors also state that the archive shows the articles with no end date. This record keeps its text and history and should not be used on its own."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Claude Opus",
+            "reviewedOn": "2026-12-10",
+            "verdict": "CORRECTED",
+            "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+          }
+        ],
+        "review": null,
+        "relationships": [
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-412d894f-cb25-4ef8-962b-2ed92f30262d",
+            "evidenceIds": [
+              "e11"
+            ],
+            "note": "The annex X ventilation requirement of arts. 58-60 does not apply in the rooms exempted by art. 53 (animal rooms and rooms for energy-intensive storage or production of plant products), stated on its own in the target."
+          }
+        ],
+        "lifecycle": {
+          "state": "SPLIT",
+          "reason": "Compound record joining the separate requirements of art. 58 (new construction), art. 59 (renovation) and art. 60 (change of use after which energy is used to reach a specific indoor temperature); the Opus final review claude-w25-rev-a (25 December 2026) found them separately amendable with distinct triggers. Original meaning and history are kept unchanged.",
+          "successorIds": [
+            "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+            "lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585",
+            "lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602"
+          ]
+        }
+      },
+      "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-1c4e5013-656b-4289-8c31-f1f988ab11ad",
+        "kind": "threshold",
+        "title": "Ministerial decree of 28 December 2018 on energy performance, art. 58 (version from 1 January 2019): newly built buildings for energy-intensive production, storage or primary processing of plant products and pig and poultry stables whose planning permit is applied for or notification made from 1 January 2015 meet, instead of the general EPB requirements of the Energy Decree of 19 November 2010, a U-value of at most 0.40 W/m\u00b2K for roofs and ceilings (annex VII, point 1.2.1) and for walls not in contact with the ground (point 1.2.2), the annex VII requirements for transparent parts and for doors and gates, and the annex X ventilation requirements, from which art. 53 exempts animal rooms and rooms for energy-intensive storage or production of plant products",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 58. ( 01/01/2019 - ... )"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voldoen nieuw op te richten gebouwen voor energie-intensieve productie-, bewaring of primaire behandeling van plantaardige producten en varkens- en pluimveestallen waarvoor de stedenbouwkundige vergunning wordt aangevraagd of de melding wordt gedaan vanaf 1 januari 2015, aan de volgende eisen:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 daken en plafonds, vermeld in punt 1.2.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 muren niet in contact met de grond, vermeld in punt 1.2.2 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 transparante scheidingsconstructies voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 deuren en poorten voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-503b44fc6324cf9e92905a5b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 53. ( 01/01/2019 - ... )"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De volgende ruimtes worden vrijgesteld van de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010:"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 verblijfsruimtes voor dieren;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 ruimtes voor energie-intensieve bewaring van plantaardige producten;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 ruimtes voor energie-intensieve productie van plantaardige producten."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-f769ea18e0e9b6bf410e5858",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Landbouwgebouwen met lage energiebehoefte zijn vrijgesteld van de geldende EPB-eisen, vermeld in het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "15\u00b0 landbouwgebouw met lage energiebehoefte: elk gebouw of gebouwdeel van een landbouwbedrijf dat geen EPW-eenheid, EPN-eenheid, serre voor warme teelten, gebouw voor energie-intensieve productie-, bewaring en/of primaire behandeling van plantaardige producten, varkensstal of pluimveestal is;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 energie-intensieve bewaring van plantaardige producten: het bewaren van plantaardige producten zoals aardappelen, wortelen en ajuinen, waarvoor een constante temperatuur vereist is;"
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 energie-intensieve productie van plantaardige producten: het laten groeien of forceren van plantaardige producten zoals witloof en champignons, waarvoor een constante temperatuur vereist is;"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "18\u00b0 primaire behandeling van plantaardige producten: het wassen, snijden of inpakken van land- en tuinbouwproducten zoals witloof, champignons en groenten;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 1. ( 01/01/2024 - ... )"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-b56a1f1f17216c9b1d595ca8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De aangifteplichtige zal in de gevallen, vermeld in artikel 57 tot en met artikel 60 gebruik kunnen maken van de financi\u00eble ondersteuningsmaatregelen waarvoor hij voor de naleving van de EPB-eisen in aanmerking komt"
+          }
+        ],
+        "actor": {
+          "text": "The declarant (aangifteplichtige) of the EPB file for the building. Art. 58 sets requirements for the buildings without naming a duty holder; art. 61 refers to the declarant in the cases of arts. 57-60. Contractors carry out the works but are not named in these articles.",
+          "evidenceIds": [
+            "e2",
+            "e19"
+          ]
+        },
+        "action": {
+          "text": "Meet the specific requirements of art. 58 instead of the general EPB requirements when newly building such a building.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "New construction: newly built (nieuw op te richten) buildings of the categories named, with the planning permit applied for or the notification made from 1 January 2015 (art. 58).",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Building categories as defined in art. 1 (version from 1 January 2024): energy-intensive storage of plant products is storing plant products such as potatoes, carrots and onions for which a constant temperature is required (4\u00b0); energy-intensive production of plant products is growing or forcing plant products such as chicory and mushrooms for which a constant temperature is required (5\u00b0); primary processing of plant products is washing, cutting or packing agricultural and horticultural products such as chicory, mushrooms and vegetables (18\u00b0). A building for storing or growing plant products that needs no constant temperature is not a building for energy-intensive storage or production under these definitions, so art. 58 does not cover it on that ground. Pig and poultry stables are not defined in the passages read.",
+            "evidenceIds": [
+              "e15",
+              "e16",
+              "e17",
+              "e18",
+              "e2"
+            ]
+          },
+          {
+            "text": "Roofs and ceilings (annex VII, point 1.2.1) and walls not in contact with the ground (annex VII, point 1.2.2): U-value at most 0.40 W/m\u00b2K (art. 58, 1\u00b0 and 2\u00b0).",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "Transparent parts (transparante scheidingsconstructies) and doors and gates meet the requirements of annex VII of the Energy Decree (art. 58, 3\u00b0 and 4\u00b0).",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "Ventilation follows the requirements of annex X of the Energy Decree (art. 58, 5\u00b0), except in the rooms exempted by art. 53.",
+            "evidenceIds": [
+              "e7",
+              "e9"
+            ]
+          },
+          {
+            "text": "The art. 54 exemption does not apply to these buildings: art. 54 (version from 1 January 2019) exempts agricultural buildings with a low energy need from the applicable EPB requirements, and art. 1, 15\u00b0 (version from 1 January 2024) defines such a building as any building or building part of an agricultural business that is not, among others, a building for energy-intensive production, storage and/or primary processing of plant products, a pig stable or a poultry stable. Art. 54 is stated in lk-0cf09d12-dd58-4d4d-a426-fa0d67248010.",
+            "evidenceIds": [
+              "e13",
+              "e14",
+              "e18"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 53 (version from 1 January 2019) exempts from the annex X ventilation requirements: rooms where animals stay (verblijfsruimtes voor dieren), rooms for energy-intensive storage of plant products and rooms for energy-intensive production of plant products. Rooms for primary processing of plant products are not in that list. The same exemption is held on its own in lk-412d894f-cb25-4ef8-962b-2ed92f30262d.",
+            "evidenceIds": [
+              "e9",
+              "e10",
+              "e11",
+              "e12",
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies where the planning permit is applied for or the notification made from 1 January 2015; article version from 1 January 2019.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "U-value at most 0.40 W/m\u00b2K.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          }
+        ],
+        "limitations": [
+          "Split from lk-b7fd46e5-82ff-4c3f-aad9-22749762f767 (LR5 improvement 2026-12-25, package lp-a31066d252810a4222e73159, after the Opus final review claude-w25-rev-a of package lp-1c7b389a08241a7e236c2eac found that arts. 58, 59 and 60 have separate triggers); art. 59 (renovation) is lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585; art. 60 (change of use) is lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602. Passages: p-503b44fc6324cf9e92905a5b (art. 58), p-e5522f5806fd40bcf597620a (art. 53), p-f769ea18e0e9b6bf410e5858 (art. 54), p-58cdedbb6a1e4cc97a292646 (art. 1), p-b56a1f1f17216c9b1d595ca8 (art. 61).",
+          "Archived Codex Vlaanderen consolidation of the ministerial decree of 28 December 2018 on energy performance (SHA-256 c6b1c52a\u2026), listed in the reviewed acquisition record of 7 December 2026; linked annex files were not acquired. The archive shows art. 58, art. 53, art. 54 and art. 61 from 1 January 2019 and art. 1 from 1 January 2024, each with no end date ('... - ...' open); changes after the acquisition were not checked.",
+          "Annexes VII and X of the Energy Decree are not in this source; their values were not checked.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "The art. 1 definitions are archived only in the version from 1 January 2024; the wording in force for files from 1 January 2015 to 31 December 2023 is not archived and stays unknown. Art. 58 is archived only in the version from 1 January 2019; the rules for files from 1 January 2015 before that version, and any transitional rule choosing the applicable version, were not read and stay unknown.",
+          "Art. 1, 18\u00b0 defines primary processing of plant products without a constant-temperature criterion; the passages read do not say whether 'energie-intensieve' in art. 58 also qualifies primary processing."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Atomic successor for new construction (art. 58)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-412d894f-cb25-4ef8-962b-2ed92f30262d",
+            "evidenceIds": [
+              "e9"
+            ],
+            "note": "The annex X ventilation requirement of art. 58 does not apply in the rooms exempted by art. 53 (animal rooms and rooms for energy-intensive storage or production of plant products), stated on its own in the target."
+          }
+        ],
+        "review": null
+      },
+      "lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585",
+        "kind": "threshold",
+        "title": "Ministerial decree of 28 December 2018 on energy performance, art. 59 (version from 1 January 2019): in the renovation of buildings for energy-intensive production, storage or primary processing of plant products and pig and poultry stables whose planning permit is applied for or notification made from 1 January 2015, instead of the general EPB requirements of the Energy Decree of 19 November 2010, new and renewed roofs and ceilings (annex VII, point 1.2.1), post-insulated roofs and ceilings (point 4.1.1) and new and renewed walls not in contact with the ground (point 1.2.2) need a U-value of at most 0.40 W/m\u00b2K, new and renewed transparent parts and doors and gates meet annex VII, and the annex X ventilation requirements apply, from which art. 53 exempts animal rooms and rooms for energy-intensive storage or production of plant products",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 59. ( 01/01/2019 - ... )"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gelden bij de renovatie van gebouwen voor energie-intensieve productie-, bewaring of primaire behandeling van plantaardige producten en varkens- en pluimveestallen waarvoor de stedenbouwkundige vergunning wordt aangevraagd of de melding wordt gedaan vanaf 1 januari 2015, de volgende eisen:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 de nieuwe en vernieuwde daken en plafonds, vermeld in punt 1.2.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 de nage\u00efsoleerde daken en plafonds, vermeld in punt 4.1.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 de nieuwe en vernieuwde muren niet in contact met de grond, vermeld in punt 1.2.2 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 de nieuwe en vernieuwde transparante scheidingsconstructies voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 de nieuwe en vernieuwde deuren en poorten voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-9fcdb1d390e4827c85426efc",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "6\u00b0 de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 53. ( 01/01/2019 - ... )"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De volgende ruimtes worden vrijgesteld van de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010:"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 verblijfsruimtes voor dieren;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 ruimtes voor energie-intensieve bewaring van plantaardige producten;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 ruimtes voor energie-intensieve productie van plantaardige producten."
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-f769ea18e0e9b6bf410e5858",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Landbouwgebouwen met lage energiebehoefte zijn vrijgesteld van de geldende EPB-eisen, vermeld in het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "15\u00b0 landbouwgebouw met lage energiebehoefte: elk gebouw of gebouwdeel van een landbouwbedrijf dat geen EPW-eenheid, EPN-eenheid, serre voor warme teelten, gebouw voor energie-intensieve productie-, bewaring en/of primaire behandeling van plantaardige producten, varkensstal of pluimveestal is;"
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 energie-intensieve bewaring van plantaardige producten: het bewaren van plantaardige producten zoals aardappelen, wortelen en ajuinen, waarvoor een constante temperatuur vereist is;"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 energie-intensieve productie van plantaardige producten: het laten groeien of forceren van plantaardige producten zoals witloof en champignons, waarvoor een constante temperatuur vereist is;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "18\u00b0 primaire behandeling van plantaardige producten: het wassen, snijden of inpakken van land- en tuinbouwproducten zoals witloof, champignons en groenten;"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 1. ( 01/01/2024 - ... )"
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-b56a1f1f17216c9b1d595ca8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De aangifteplichtige zal in de gevallen, vermeld in artikel 57 tot en met artikel 60 gebruik kunnen maken van de financi\u00eble ondersteuningsmaatregelen waarvoor hij voor de naleving van de EPB-eisen in aanmerking komt"
+          }
+        ],
+        "actor": {
+          "text": "The declarant (aangifteplichtige) of the EPB file for the building. Art. 59 sets requirements for the buildings without naming a duty holder; art. 61 refers to the declarant in the cases of arts. 57-60. Contractors carry out the works but are not named in these articles.",
+          "evidenceIds": [
+            "e2",
+            "e20"
+          ]
+        },
+        "action": {
+          "text": "Meet the specific requirements of art. 59 instead of the general EPB requirements when renovating such a building.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Renovation of buildings of the categories named, with the planning permit applied for or the notification made from 1 January 2015 (art. 59).",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "text": "Building categories as defined in art. 1 (version from 1 January 2024): energy-intensive storage of plant products is storing plant products such as potatoes, carrots and onions for which a constant temperature is required (4\u00b0); energy-intensive production of plant products is growing or forcing plant products such as chicory and mushrooms for which a constant temperature is required (5\u00b0); primary processing of plant products is washing, cutting or packing agricultural and horticultural products such as chicory, mushrooms and vegetables (18\u00b0). A building for storing or growing plant products that needs no constant temperature is not a building for energy-intensive storage or production under these definitions, so art. 59 does not cover it on that ground. Pig and poultry stables are not defined in the passages read.",
+            "evidenceIds": [
+              "e16",
+              "e17",
+              "e18",
+              "e19",
+              "e2"
+            ]
+          },
+          {
+            "text": "New and renewed roofs and ceilings (annex VII, point 1.2.1), post-insulated roofs and ceilings (annex VII, point 4.1.1) and new and renewed walls not in contact with the ground (annex VII, point 1.2.2): U-value at most 0.40 W/m\u00b2K (art. 59, 1\u00b0 to 3\u00b0). Post-insulated walls are not listed.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "text": "New and renewed transparent parts (transparante scheidingsconstructies) and new and renewed doors and gates meet the requirements of annex VII of the Energy Decree (art. 59, 4\u00b0 and 5\u00b0).",
+            "evidenceIds": [
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "text": "Ventilation follows the requirements of annex X of the Energy Decree (art. 59, 6\u00b0), except in the rooms exempted by art. 53.",
+            "evidenceIds": [
+              "e8",
+              "e10"
+            ]
+          },
+          {
+            "text": "The art. 54 exemption does not apply to these buildings: art. 54 (version from 1 January 2019) exempts agricultural buildings with a low energy need from the applicable EPB requirements, and art. 1, 15\u00b0 (version from 1 January 2024) defines such a building as any building or building part of an agricultural business that is not, among others, a building for energy-intensive production, storage and/or primary processing of plant products, a pig stable or a poultry stable. Art. 54 is stated in lk-0cf09d12-dd58-4d4d-a426-fa0d67248010.",
+            "evidenceIds": [
+              "e14",
+              "e15",
+              "e19"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 53 (version from 1 January 2019) exempts from the annex X ventilation requirements: rooms where animals stay (verblijfsruimtes voor dieren), rooms for energy-intensive storage of plant products and rooms for energy-intensive production of plant products. Rooms for primary processing of plant products are not in that list. The same exemption is held on its own in lk-412d894f-cb25-4ef8-962b-2ed92f30262d.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e9"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies where the planning permit is applied for or the notification made from 1 January 2015; article version from 1 January 2019.",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "U-value at most 0.40 W/m\u00b2K.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "limitations": [
+          "Split from lk-b7fd46e5-82ff-4c3f-aad9-22749762f767 (LR5 improvement 2026-12-25, package lp-a31066d252810a4222e73159, after the Opus final review claude-w25-rev-a of package lp-1c7b389a08241a7e236c2eac found that arts. 58, 59 and 60 have separate triggers); art. 58 (new construction) is lk-1c4e5013-656b-4289-8c31-f1f988ab11ad; art. 60 (change of use) is lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602. Passages: p-9fcdb1d390e4827c85426efc (art. 59), p-e5522f5806fd40bcf597620a (art. 53), p-f769ea18e0e9b6bf410e5858 (art. 54), p-58cdedbb6a1e4cc97a292646 (art. 1), p-b56a1f1f17216c9b1d595ca8 (art. 61).",
+          "Archived Codex Vlaanderen consolidation of the ministerial decree of 28 December 2018 on energy performance (SHA-256 c6b1c52a\u2026), listed in the reviewed acquisition record of 7 December 2026; linked annex files were not acquired. The archive shows art. 59, art. 53, art. 54 and art. 61 from 1 January 2019 and art. 1 from 1 January 2024, each with no end date ('... - ...' open); changes after the acquisition were not checked.",
+          "Annexes VII and X of the Energy Decree are not in this source; their values were not checked.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "The art. 1 definitions are archived only in the version from 1 January 2024; the wording in force for files from 1 January 2015 to 31 December 2023 is not archived and stays unknown. Art. 59 is archived only in the version from 1 January 2019; the rules for files from 1 January 2015 before that version, and any transitional rule choosing the applicable version, were not read and stay unknown.",
+          "Art. 1, 18\u00b0 defines primary processing of plant products without a constant-temperature criterion; the passages read do not say whether 'energie-intensieve' in art. 59 also qualifies primary processing."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Atomic successor for renovation (art. 59)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-412d894f-cb25-4ef8-962b-2ed92f30262d",
+            "evidenceIds": [
+              "e10"
+            ],
+            "note": "The annex X ventilation requirement of art. 59 does not apply in the rooms exempted by art. 53 (animal rooms and rooms for energy-intensive storage or production of plant products), stated on its own in the target."
+          }
+        ],
+        "review": null
+      },
+      "lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-67d5c8ad-f4c5-44e4-99c2-e0b209e56602",
+        "kind": "threshold",
+        "title": "Ministerial decree of 28 December 2018 on energy performance, art. 60 (version from 1 January 2019): in a change of use of buildings for energy-intensive production, storage or primary processing of plant products and pig and poultry stables after which, unlike before, energy is used to reach a specific indoor temperature, whose planning permit is applied for or notification made from 1 January 2015, instead of the general EPB requirements of the Energy Decree of 19 November 2010, new and renewed roofs and ceilings (annex VII, point 1.2.1), post-insulated roofs and ceilings (point 4.1.1) and new and renewed walls not in contact with the ground (point 1.2.2) need a U-value of at most 0.40 W/m\u00b2K, new and renewed transparent parts and doors and gates meet annex VII, and the annex X ventilation requirements apply, from which art. 53 exempts animal rooms and rooms for energy-intensive storage or production of plant products",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 60. ( 01/01/2019 - ... )"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gelden bij een functiewijziging van gebouwen voor energie-intensieve productie-, bewaring of primaire behandeling van plantaardige producten en varkens- en pluimveestallen waarbij na de functiewijziging in tegenstelling tot voordien energie verbruikt wordt om een specifieke binnentemperatuur te verkrijgen"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "en waarvoor de stedenbouwkundige vergunning wordt aangevraagd of de melding wordt gedaan vanaf 1 januari 2015, de volgende eisen:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 de nieuwe en vernieuwde daken en plafonds, vermeld in punt 1.2.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 de nage\u00efsoleerde daken en plafonds, vermeld in punt 4.1.1 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 de nieuwe en vernieuwde muren niet in contact met de grond, vermeld in punt 1.2.2 van bijlage VII van het Energiebesluit van 19 november 2010, hebben een U-waarde die kleiner dan of gelijk is aan 0,40 W/m2K;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 de nieuwe en vernieuwde transparante scheidingsconstructies voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 de nieuwe en vernieuwde deuren en poorten voldoen aan de eisen zoals vastgelegd in bijlage VII van het Energiebesluit van 19 november 2010;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-801bc5ef002ea227b49da7af",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "6\u00b0 de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 53. ( 01/01/2019 - ... )"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De volgende ruimtes worden vrijgesteld van de ventilatie-eisen, zoals bepaald door bijlage X van het Energiebesluit van 19 november 2010:"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1\u00b0 verblijfsruimtes voor dieren;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "2\u00b0 ruimtes voor energie-intensieve bewaring van plantaardige producten;"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-e5522f5806fd40bcf597620a",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3\u00b0 ruimtes voor energie-intensieve productie van plantaardige producten."
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-f769ea18e0e9b6bf410e5858",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Landbouwgebouwen met lage energiebehoefte zijn vrijgesteld van de geldende EPB-eisen, vermeld in het Energiebesluit van 19 november 2010."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "15\u00b0 landbouwgebouw met lage energiebehoefte: elk gebouw of gebouwdeel van een landbouwbedrijf dat geen EPW-eenheid, EPN-eenheid, serre voor warme teelten, gebouw voor energie-intensieve productie-, bewaring en/of primaire behandeling van plantaardige producten, varkensstal of pluimveestal is;"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "4\u00b0 energie-intensieve bewaring van plantaardige producten: het bewaren van plantaardige producten zoals aardappelen, wortelen en ajuinen, waarvoor een constante temperatuur vereist is;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "5\u00b0 energie-intensieve productie van plantaardige producten: het laten groeien of forceren van plantaardige producten zoals witloof en champignons, waarvoor een constante temperatuur vereist is;"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "18\u00b0 primaire behandeling van plantaardige producten: het wassen, snijden of inpakken van land- en tuinbouwproducten zoals witloof, champignons en groenten;"
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-58cdedbb6a1e4cc97a292646",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Artikel 1. ( 01/01/2024 - ... )"
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-energy-ministerial-decision",
+            "sourceSha256": "c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36",
+            "passageId": "p-b56a1f1f17216c9b1d595ca8",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De aangifteplichtige zal in de gevallen, vermeld in artikel 57 tot en met artikel 60 gebruik kunnen maken van de financi\u00eble ondersteuningsmaatregelen waarvoor hij voor de naleving van de EPB-eisen in aanmerking komt"
+          }
+        ],
+        "actor": {
+          "text": "The declarant (aangifteplichtige) of the EPB file for the building. Art. 60 sets requirements for the buildings without naming a duty holder; art. 61 refers to the declarant in the cases of arts. 57-60. Contractors carry out the works but are not named in these articles.",
+          "evidenceIds": [
+            "e2",
+            "e21"
+          ]
+        },
+        "action": {
+          "text": "Meet the specific requirements of art. 60 instead of the general EPB requirements in such a change of use.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Change of use (functiewijziging) of buildings of the categories named after which, unlike before, energy is used to reach a specific indoor temperature, with the planning permit applied for or the notification made from 1 January 2015 (art. 60). The text does not limit this to heating.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          },
+          {
+            "text": "Building categories as defined in art. 1 (version from 1 January 2024): energy-intensive storage of plant products is storing plant products such as potatoes, carrots and onions for which a constant temperature is required (4\u00b0); energy-intensive production of plant products is growing or forcing plant products such as chicory and mushrooms for which a constant temperature is required (5\u00b0); primary processing of plant products is washing, cutting or packing agricultural and horticultural products such as chicory, mushrooms and vegetables (18\u00b0). A building for storing or growing plant products that needs no constant temperature is not a building for energy-intensive storage or production under these definitions, so art. 60 does not cover it on that ground. Pig and poultry stables are not defined in the passages read.",
+            "evidenceIds": [
+              "e17",
+              "e18",
+              "e19",
+              "e20",
+              "e2"
+            ]
+          },
+          {
+            "text": "New and renewed roofs and ceilings (annex VII, point 1.2.1), post-insulated roofs and ceilings (annex VII, point 4.1.1) and new and renewed walls not in contact with the ground (annex VII, point 1.2.2): U-value at most 0.40 W/m\u00b2K (art. 60, 1\u00b0 to 3\u00b0). Post-insulated walls are not listed.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "New and renewed transparent parts (transparante scheidingsconstructies) and new and renewed doors and gates meet the requirements of annex VII of the Energy Decree (art. 60, 4\u00b0 and 5\u00b0).",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "text": "Ventilation follows the requirements of annex X of the Energy Decree (art. 60, 6\u00b0), except in the rooms exempted by art. 53.",
+            "evidenceIds": [
+              "e9",
+              "e11"
+            ]
+          },
+          {
+            "text": "The art. 54 exemption does not apply to these buildings: art. 54 (version from 1 January 2019) exempts agricultural buildings with a low energy need from the applicable EPB requirements, and art. 1, 15\u00b0 (version from 1 January 2024) defines such a building as any building or building part of an agricultural business that is not, among others, a building for energy-intensive production, storage and/or primary processing of plant products, a pig stable or a poultry stable. Art. 54 is stated in lk-0cf09d12-dd58-4d4d-a426-fa0d67248010.",
+            "evidenceIds": [
+              "e15",
+              "e16",
+              "e20"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Art. 53 (version from 1 January 2019) exempts from the annex X ventilation requirements: rooms where animals stay (verblijfsruimtes voor dieren), rooms for energy-intensive storage of plant products and rooms for energy-intensive production of plant products. Rooms for primary processing of plant products are not in that list. The same exemption is held on its own in lk-412d894f-cb25-4ef8-962b-2ed92f30262d.",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e10"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Applies where the planning permit is applied for or the notification made from 1 January 2015; article version from 1 January 2019.",
+            "evidenceIds": [
+              "e1",
+              "e3"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "U-value at most 0.40 W/m\u00b2K.",
+            "evidenceIds": [
+              "e4",
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "limitations": [
+          "Split from lk-b7fd46e5-82ff-4c3f-aad9-22749762f767 (LR5 improvement 2026-12-25, package lp-a31066d252810a4222e73159, after the Opus final review claude-w25-rev-a of package lp-1c7b389a08241a7e236c2eac found that arts. 58, 59 and 60 have separate triggers); art. 58 (new construction) is lk-1c4e5013-656b-4289-8c31-f1f988ab11ad; art. 59 (renovation) is lk-3785ab8c-2a75-4d0d-ac78-ea0f72224585. Passages: p-801bc5ef002ea227b49da7af (art. 60), p-e5522f5806fd40bcf597620a (art. 53), p-f769ea18e0e9b6bf410e5858 (art. 54), p-58cdedbb6a1e4cc97a292646 (art. 1), p-b56a1f1f17216c9b1d595ca8 (art. 61).",
+          "Archived Codex Vlaanderen consolidation of the ministerial decree of 28 December 2018 on energy performance (SHA-256 c6b1c52a\u2026), listed in the reviewed acquisition record of 7 December 2026; linked annex files were not acquired. The archive shows art. 60, art. 53, art. 54 and art. 61 from 1 January 2019 and art. 1 from 1 January 2024, each with no end date ('... - ...' open); changes after the acquisition were not checked.",
+          "Annexes VII and X of the Energy Decree are not in this source; their values were not checked.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+          "The art. 1 definitions are archived only in the version from 1 January 2024; the wording in force for files from 1 January 2015 to 31 December 2023 is not archived and stays unknown. Art. 60 is archived only in the version from 1 January 2019; the rules for files from 1 January 2015 before that version, and any transitional rule choosing the applicable version, were not read and stay unknown.",
+          "Art. 1, 18\u00b0 defines primary processing of plant products without a constant-temperature criterion; the passages read do not say whether 'energie-intensieve' in art. 60 also qualifies primary processing."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-b7fd46e5-82ff-4c3f-aad9-22749762f767",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Atomic successor for a change of use after which energy is used to reach a specific indoor temperature (art. 60)."
+          },
+          {
+            "type": "DEPENDS_ON",
+            "target": "lk-412d894f-cb25-4ef8-962b-2ed92f30262d",
+            "evidenceIds": [
+              "e11"
+            ],
+            "note": "The annex X ventilation requirement of art. 60 does not apply in the rooms exempted by art. 53 (animal rooms and rooms for energy-intensive storage or production of plant products), stated on its own in the target."
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "c2a0ccbd60db76be01f440c7fedd492bd38a1353",
+  "createdAt": "2026-12-25T10:57:40Z",
+  "actor": {
+    "family": "Opus",
+    "model": "claude-opus-5-5"
+  }
+}
