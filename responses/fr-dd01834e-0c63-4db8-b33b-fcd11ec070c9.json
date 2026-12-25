@@ -1,0 +1,90 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T06:45:40Z",
+  "executorCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+  "requestCommit": "e14cb7dc251106e7cf1fac8b281e0d952b1a18a9",
+  "resourceUsage": {
+   "processCpuNanoseconds": 46778745,
+   "processPeakRssBytes": 957210624,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 46778734,
+   "waitedChildCpuNanoseconds": 4507000,
+   "waitedChildPeakRssBytes": 957210624
+  },
+  "runAttempt": "1",
+  "runId": "51741716660",
+  "startedAt": "2026-12-25T06:45:40Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.history",
+ "requestId": "fr-dd01834e-0c63-4db8-b33b-fcd11ec070c9",
+ "requestSha256": "34ef66763220893aed58b45dbc038dcb4f6def85b8edb533044ac2fc243dec37",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "0b1f1c9c835ae368c48e52bdc3bc0bfc01d155c40b7a080da7a8c83ae0d02c7d",
+   "digestVersion": "2",
+   "executorCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+   "mainCommit": "d0d5e2a87802b69755eb02bd6c0845058484a6da",
+   "propositionDigests": {
+    "lk-1241ac74-12bd-45b8-9241-925e1d39cefe": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+    "lk-22b74778-e2a3-425f-87ce-714a2eecdfad": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10"
+   },
+   "sourcesDigest": "f20d4e8d6045cb700cac2ffe5f8c2dc34414cfcf5d8d1561bcd0990326188c7a",
+   "subject": {
+    "checks": [
+     "history"
+    ],
+    "inputSha256": "1409aac44bcbd498d9a5bfc58761c33914489f716b3570b29691d595192f5436",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "f3f8f3134ba92bea19e18d6c149a685833402dc9aeec4cc435baad802a3f22a0"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 908d450c673e; main is d0d5e2a87802",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+    "diagnostics": [],
+    "digest": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+    "evidence": [],
+    "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "valid": true
+   },
+   {
+    "currentDigest": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+    "diagnostics": [],
+    "digest": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+    "evidence": [],
+    "propositionId": "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
