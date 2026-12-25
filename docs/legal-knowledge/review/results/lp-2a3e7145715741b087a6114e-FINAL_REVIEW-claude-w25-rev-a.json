@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2a3e7145715741b087a6114e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-a"
+  },
+  "baseCommit": "be6efde4e6906af6590863556d500dfc65443519",
+  "startedAt": "2026-12-25T08:10:03Z",
+  "completedAt": "2026-12-25T08:16:15Z",
+  "assigned": [
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+    "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+    "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+    "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "inputSha256": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation says lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 keeps an open end and overlaps this record from 1 January 2027. On current origin/main that record is now bounded (applicationUntil KNOWN 2027-01-01, exclusive), so this sentence is stale. The 2022-wording record lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250 still states the same five-year bar, together with other rules, with an UNKNOWN end. That record covers a different version and is compound, so this record is not a true duplicate of it, but the overlap is worth recording here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the last limitation: lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 now ends before 1 January 2027, so the two records no longer overlap. Note the remaining overlap with lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250, which should be bounded or split on that record.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e27e703488a684083de6f732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Network-operator practice and single-desk procedure (not law; not needed for the rule)."
+      ],
+      "attestation": {
+        "propositionSha256": "205ad3db21df805ee60b1fc16fe4a5c2bf32a50f7fa4531da125c584455451ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any investor, including a construction company that owns a building in Flanders, and bears on premium-funded renovation works that contractors carry out.",
+        "blind": false
+      },
+      "notes": "Blind false: while checking for duplicates I read lk-9f291f8a on origin/main. Its limitations report other reviewers' conclusions about this overlap. My own assessment was already formed from the binding text. Verified against the Energiebesluit JSON: version 1545978 of art. 6.4.1/6 (from 2027-01-01) has the § 3, third paragraph sentence word for word, as do version 1527401 and the Codex consolidation valid on 7 January 2027. A diff shows that only § 5, first paragraph changed (art. 18 of the decree of 29 May 2026; in force 1 January 2027 under art. 69). Art. 66 transition text checked; the art. 6.4.1/5 deadline of 28 February 2026, the art. 6.4.1/1 amount periods and the art. 6.4.1/2, § 2, third paragraph, 1° route were checked in versions 1536097, 1536065 and 1536095. No later future version of art. 6.4.1/6 exists in the archive."
+    },
+    {
+      "propositionId": "lk-8fc31a2b-0ba8-4166-9eee-ce0d9dda0b7d",
+      "inputSha256": "ca6efbc7c459b4ee901feef31d00491f0c37d100a3675820adce43d2f73c4c82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a12ac3093766c8feaf13d6ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 (annexes I-IV, art. 36bis): not archived; which species, habitats and special protection areas are covered stays unknown, as the record states.",
+        "Authentic Belgian Official Gazette texts of the decrees amending DABM title XVI: not archived; the Codex Vlaanderen consolidation (archived 9 December 2026) was read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "ca6efbc7c459b4ee901feef31d00491f0c37d100a3675820adce43d2f73c4c82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company working in the Flemish Region is covered as 'whoever' commits the conduct during works; DABM title XVI applies to Flemish environmental rules (art. 16.1.1).",
+        "blind": true
+      },
+      "notes": "Art. 16.6.3quater, first and second paragraphs, quoted exactly. The third and fourth paragraphs are a separate offence (lk-804d6d04), so the record is atomic. Verified against the archived DABM Codex text (arts. 16.6.1-16.6.6, chapter VI table of contents, art. 16.1.1), Special Act 8 August 1980 art. 11, Criminal Code art. 77, art. 78 §§ 1-8 and art. 38 of the introduction act (in force 1 September 2026), and art. 1-2 of the Act of 5 March 1952. Art. 78 § 1, 6° (max >3 to 5 years: level 3), 7° (1 to 3 years: level 2) and second paragraph (fines x8, surcharges for earlier facts) are applied correctly; x8 follows open question 49. No exception to Book I found in DABM or in the archived Kaderdecreet Vlaamse Handhaving (its art. 28 default for alternative fines yields to the specific range of art. 16.6.5). No amendment of arts. 16.6.2-16.6.6 found in the archived amending decrees of 10 July 2026, 26 June 2026, 1 October 2026 (industrial emissions, air quality), 16 October 2026 or the second enforcement implementation decree 2026. No other ACTIVE record states the same offence; lk-22013a5e restates art. 16.6.5 only, which is a shared consequence, not a duplicate."
+    },
+    {
+      "propositionId": "lk-a05e51a6-92e9-4755-996f-e70f1d7249b0",
+      "inputSha256": "0d16d70a3b81646b309f7ae96e720900ccbd847e4382d48a83df7f98c7c30256",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9295eb383e02ba79cbfd7613",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a12ac3093766c8feaf13d6ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "New Municipality Act art. 119bis (municipal administrative sanctions): not read; only the derogation itself is stated.",
+        "Authentic Belgian Official Gazette texts of the decrees amending DABM title XVI: not archived; the Codex Vlaanderen consolidation (archived 9 December 2026) was read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "0d16d70a3b81646b309f7ae96e720900ccbd847e4382d48a83df7f98c7c30256",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company working in the Flemish Region is covered as 'whoever' commits the conduct during works; DABM title XVI applies to Flemish environmental rules (art. 16.1.1).",
+        "blind": true
+      },
+      "notes": "Art. 16.6.2 §§ 1-2 quoted exactly. The EUR 43.75 fine is read as level 1 under art. 78 § 1, 9° (fine above EUR 25), giving at most EUR 350; this is correct. The art. 16.6.6 § 1, second paragraph, 1° exclusion was checked. Verified against the archived DABM Codex text (arts. 16.6.1-16.6.6, chapter VI table of contents, art. 16.1.1), Special Act 8 August 1980 art. 11, Criminal Code art. 77, art. 78 §§ 1-8 and art. 38 of the introduction act (in force 1 September 2026), and art. 1-2 of the Act of 5 March 1952. Art. 78 § 1, 6° (max >3 to 5 years: level 3), 7° (1 to 3 years: level 2) and second paragraph (fines x8, surcharges for earlier facts) are applied correctly; x8 follows open question 49. No exception to Book I found in DABM or in the archived Kaderdecreet Vlaamse Handhaving (its art. 28 default for alternative fines yields to the specific range of art. 16.6.5). No amendment of arts. 16.6.2-16.6.6 found in the archived amending decrees of 10 July 2026, 26 June 2026, 1 October 2026 (industrial emissions, air quality), 16 October 2026 or the second enforcement implementation decree 2026. No other ACTIVE record states the same offence; lk-22013a5e restates art. 16.6.5 only, which is a shared consequence, not a duplicate."
+    },
+    {
+      "propositionId": "lk-c2a6263a-4096-48c0-af6e-8df043986b2f",
+      "inputSha256": "618f4e5d6cf491fd2610d91049204a8f5808be19121d708e303240af5dfc41b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a12ac3093766c8feaf13d6ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 (annexes I-IV, art. 36bis): not archived; which species, habitats and special protection areas are covered stays unknown, as the record states.",
+        "Authentic Belgian Official Gazette texts of the decrees amending DABM title XVI: not archived; the Codex Vlaanderen consolidation (archived 9 December 2026) was read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "618f4e5d6cf491fd2610d91049204a8f5808be19121d708e303240af5dfc41b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company working in the Flemish Region is covered as 'whoever' commits the conduct during works; DABM title XVI applies to Flemish environmental rules (art. 16.1.1).",
+        "blind": true
+      },
+      "notes": "Art. 16.6.3ter, both paragraphs, 1° and 2° quoted exactly; 3° is repealed in the archived text. Verified against the archived DABM Codex text (arts. 16.6.1-16.6.6, chapter VI table of contents, art. 16.1.1), Special Act 8 August 1980 art. 11, Criminal Code art. 77, art. 78 §§ 1-8 and art. 38 of the introduction act (in force 1 September 2026), and art. 1-2 of the Act of 5 March 1952. Art. 78 § 1, 6° (max >3 to 5 years: level 3), 7° (1 to 3 years: level 2) and second paragraph (fines x8, surcharges for earlier facts) are applied correctly; x8 follows open question 49. No exception to Book I found in DABM or in the archived Kaderdecreet Vlaamse Handhaving (its art. 28 default for alternative fines yields to the specific range of art. 16.6.5). No amendment of arts. 16.6.2-16.6.6 found in the archived amending decrees of 10 July 2026, 26 June 2026, 1 October 2026 (industrial emissions, air quality), 16 October 2026 or the second enforcement implementation decree 2026. No other ACTIVE record states the same offence; lk-22013a5e restates art. 16.6.5 only, which is a shared consequence, not a duplicate."
+    },
+    {
+      "propositionId": "lk-ca9dc713-5291-41eb-9ae0-f837ef14d43f",
+      "inputSha256": "86562b207bcbfcca012152a930ea459dc1966e535dccff963f669f249a5d81f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02d59f5e8d7291bcbd58ad9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c0d7744f0220cf24670c7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-398a6f479c714e7d4c575513",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-700550a09a3e6982f338896b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61aac7361927a334ecbfbb49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b56c866e068f62df50747eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a6e1377e8647755f16c613a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c025f9cf55afa75c207eb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106075a4d6f6db30207f0222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a12ac3093766c8feaf13d6ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "New Municipality Act art. 119bis (municipal administrative sanctions): not read; only the derogation itself is stated.",
+        "Authentic Belgian Official Gazette texts of the decrees amending DABM title XVI: not archived; the Codex Vlaanderen consolidation (archived 9 December 2026) was read instead."
+      ],
+      "attestation": {
+        "propositionSha256": "86562b207bcbfcca012152a930ea459dc1966e535dccff963f669f249a5d81f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company working in the Flemish Region is covered as 'whoever' commits the conduct during works; DABM title XVI applies to Flemish environmental rules (art. 16.1.1).",
+        "blind": true
+      },
+      "notes": "Art. 16.6.3 §§ 1-2 quoted exactly. § 2 has no default fine, unlike art. 16.6.2 § 2, as the record says. The art. 16.6.6 § 1, second paragraph, 2° exclusion was checked; art. 16.6.4 is a separate record. Verified against the archived DABM Codex text (arts. 16.6.1-16.6.6, chapter VI table of contents, art. 16.1.1), Special Act 8 August 1980 art. 11, Criminal Code art. 77, art. 78 §§ 1-8 and art. 38 of the introduction act (in force 1 September 2026), and art. 1-2 of the Act of 5 March 1952. Art. 78 § 1, 6° (max >3 to 5 years: level 3), 7° (1 to 3 years: level 2) and second paragraph (fines x8, surcharges for earlier facts) are applied correctly; x8 follows open question 49. No exception to Book I found in DABM or in the archived Kaderdecreet Vlaamse Handhaving (its art. 28 default for alternative fines yields to the specific range of art. 16.6.5). No amendment of arts. 16.6.2-16.6.6 found in the archived amending decrees of 10 July 2026, 26 June 2026, 1 October 2026 (industrial emissions, air quality), 16 October 2026 or the second enforcement implementation decree 2026. No other ACTIVE record states the same offence; lk-22013a5e restates art. 16.6.5 only, which is a shared consequence, not a duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 15.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at be6efde4e6906af6590863556d500dfc65443519",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 9.5
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}
