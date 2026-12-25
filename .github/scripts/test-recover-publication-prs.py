@@ -250,6 +250,14 @@ class RecoveryTest(unittest.TestCase):
         with mock.patch.object(recover, "api", return_value=commits):
             self.assertEqual(recover.newest_bulk_requests("o/r", "a" * 40), ["r07"])
 
+    def test_newest_requests_include_every_request_of_a_shared_commit(self):
+        ids = [f"fr-{n}0000000-0000-4000-8000-000000000000" for n in (1, 2, 3)]
+        commits = [{"commit": {"message": f"Bulk publication request {ids[0]}"}},
+                   {"commit": {"message": f"Bulk publication requests (2)\n\n{ids[1]}\n{ids[2]}\n"}},
+                   {"commit": {"message": ""}}]
+        with mock.patch.object(recover, "api", return_value=commits):
+            self.assertEqual(recover.newest_bulk_requests("o/r", "a" * 40), ids)
+
     def test_exact_content_classification(self):
         base = {"a": OLD, "b": None}
         prepared = {"a": NEW, "b": NEW}
