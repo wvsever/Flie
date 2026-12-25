@@ -1,0 +1,57 @@
+{
+ "errors": [
+  {
+   "code": "REVIEW_WAITING",
+   "message": "3 record(s) have a passing review that is not on main yet, or a reviewer at work; changing them now would waste it. Correct them after that review is on main, or list them as blocked and submit the others. A CRITICAL or MAJOR finding is never held"
+  }
+ ],
+ "execution": {
+  "completedAt": "2026-12-25T23:11:38Z",
+  "executorCommit": "4a307a8d53511cb19265449725d05e976f7f1abd",
+  "requestCommit": "f5ebe32b902b1430e994cb4b88081b04a43d93f3",
+  "resourceUsage": {
+   "processCpuNanoseconds": 200965371,
+   "processPeakRssBytes": 1334534144,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 200964899,
+   "waitedChildCpuNanoseconds": 217145000,
+   "waitedChildPeakRssBytes": 1334534144
+  },
+  "runAttempt": "1",
+  "runId": "51862139387",
+  "startedAt": "2026-12-25T23:11:37Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "submit.result",
+ "requestId": "fr-e720ab73-5abd-492a-973e-8b106430f714",
+ "requestSha256": "1715565a07f6f47b05db4a8da53d81e7c735e9c7018f7826f3798fd76a5c0a9e",
+ "result": {
+  "held": {
+   "lk-89cb50ab-75fa-4001-ae1b-076790a38d5b": {
+    "resultFiles": [],
+    "reviewers": [
+     "claude-w25-rev-a",
+     "claude-w25-rev-b"
+    ]
+   },
+   "lk-a4d9000f-0b2a-40f6-a23c-4ca81fed03b5": {
+    "resultFiles": [],
+    "reviewers": [
+     "claude-w25-rev-a",
+     "claude-w25-rev-b"
+    ]
+   },
+   "lk-c222253d-cf7f-44b2-bc62-b358df08778e": {
+    "resultFiles": [],
+    "reviewers": [
+     "claude-w25-rev-a",
+     "claude-w25-rev-b"
+    ]
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-20261223-lr7g-imp",
+ "status": "CONFLICT"
+}
