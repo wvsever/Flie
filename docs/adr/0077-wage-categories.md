@@ -43,7 +43,7 @@ The travel agreement of 30 September 2019 (156421/CO/124) pays by means of trave
 - **Kilometres are typed, never taken from a trip or a location.** A vehicle trip ([ADR 0021](0021-vehicles-and-mileage.md)) says what a vehicle drove, not what a passenger is owed.
 - **Privacy.** The audit names the worker and the date, not the role or the distance. The days are in the person's data export (`travelDays`), deleted on erasure, and deleted with the approved time records of their week ([ADR 0012](0012-record-retention.md)).
 
-Not built at the time: the 28,500 km a year that gives a mobility day (built since, see the next amendment). Still not built: the two parts of art. 7, rates and allowances, entry by a crew leader or for a whole crew at once, and a check against vehicle trips.
+Not built at the time: the 28,500 km a year that gives a mobility day (built since, see the next amendment). Still not built: the two parts of art. 7, rates and allowances, entry by a crew leader, entry for a whole crew at once (built since, see the last amendment), and a check against vehicle trips.
 
 Alternatives considered: columns in the payroll file (kilometres counted twice); one role per day (a train and bus trip could not be recorded).
 
@@ -78,3 +78,12 @@ The page already repeated the terms of the categories agreement; it now works ou
 - **Nothing** for someone who came to I A from I, because that follows from an assessment, or for any other history.
 
 **Limits, shown on the page:** each line starts with "if this worker is starting out", because Flie does not know who is. The dates count from the first category recorded, so an earlier hiring date makes them earlier. The separate assessments for asbestos work (art. 6 as amended in 2022) are named, not worked out. Flie suggests no category and sends no reminder.
+
+## Amendment, 25 December 2026: the same day for a whole crew
+
+Accepted by the agent; no migration, no new route and nothing new is stored. It holds for daily travel and for the hours with a supplement of [ADR 0118](0118-pay-records-per-worker.md).
+
+- After choosing a worker, the office can tick others of the crew for whom the same day holds. Nobody is ticked beforehand and Flie proposes no crew: a plan does not say who really travelled together or did the work.
+- The browser sends one request per person, so each has an own record and audit event, and can be corrected alone.
+- Somebody who already has such an entry that day keeps it; the page names them. Another failure stops the row, and the page says for whom it was recorded. Trying again adds only who is missing.
+- The ticks stay for the next day.

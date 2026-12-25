@@ -17,6 +17,8 @@ import type { TravelYear } from './travel-year';
 
 // BC35, ADR 0077 amendment: each worker's daily travel; synthetic data.
 const ANN = '11111111-1111-4111-8111-111111111111';
+const BOB = '22222222-2222-4222-8222-222222222222';
+const CAS = '33333333-3333-4333-8333-333333333333';
 const PATH = '/api/v1/payroll/travel-days';
 const day = (id: string, date: string, role: TravelRole, kilometres: number): TravelDay => ({
   id,
@@ -88,6 +90,8 @@ describe('TravelDays (BC35)', () => {
     http.expectOne('/api/v1/workers').flush({
       workers: [
         { id: ANN, displayName: 'Ann (demo)', userId: null, active: true, erased: false },
+        { id: BOB, displayName: 'Bob (demo)', userId: null, active: true, erased: false },
+        { id: CAS, displayName: 'Cas (demo)', userId: null, active: true, erased: false },
         { id: 'gone', displayName: 'Former worker 1', userId: null, active: false, erased: true },
       ],
     });
@@ -183,6 +187,55 @@ describe('TravelDays (BC35)', () => {
     await settle(fixture);
     expect(root().querySelector('[role="status"]')?.textContent).toContain('74.5 km, on 10 Jun');
     expect(root().querySelector<HTMLInputElement>('#travel-km')?.value).toBe('74,5');
+  });
+
+  it('records the same trip for a crew, and names who already had one', async () => {
+    expect(root().querySelector('flie-crew-picker details')).toBeNull();
+    set('#travel-worker', ANN);
+    set('#travel-km', '40');
+    await settle(fixture);
+    const boxes = [...root().querySelectorAll<HTMLInputElement>('flie-crew-picker input')];
+    expect(boxes).toHaveLength(2);
+    for (const box of boxes) box.click();
+    await settle(fixture);
+    expect(text()).toContain('Same for others of the crew (2 chosen)');
+    submit();
+    const ids = new Set<unknown>();
+    for (const workerId of [ANN, BOB, CAS]) {
+      const request = http.expectOne({ method: 'POST', url: PATH });
+      const body = request.request.body as Record<string, unknown>;
+      expect(body).toMatchObject({ workerId, role: 'passenger', kilometres: 40 });
+      ids.add(body['id']);
+      if (workerId === BOB)
+        request.flush({ reason: 'role-taken' }, { status: 409, statusText: 'Conflict' });
+      else request.flush({}, { status: 201, statusText: 'Created' });
+      await settle(fixture);
+    }
+    expect(ids.size).toBe(3);
+    month(thisMonth, []);
+    await settle(fixture);
+    const notice = root().querySelector('[role="alert"]')?.textContent;
+    expect(notice).toContain('Recorded for Ann (demo) and Cas (demo):');
+    expect(notice).toContain('Not recorded for Bob (demo)');
+  });
+
+  it('stops at a failure and says for whom it was recorded', async () => {
+    set('#travel-worker', ANN);
+    set('#travel-km', '40');
+    await settle(fixture);
+    for (const box of root().querySelectorAll<HTMLInputElement>('flie-crew-picker input'))
+      box.click();
+    submit();
+    http.expectOne({ method: 'POST', url: PATH }).flush({}, { status: 201, statusText: 'Created' });
+    await settle(fixture);
+    http.expectOne({ method: 'POST', url: PATH }).error(new ProgressEvent('error'));
+    await settle(fixture);
+    month(thisMonth, []);
+    await settle(fixture);
+    const notice = root().querySelector('[role="alert"]')?.textContent ?? '';
+    expect(notice).toContain('Recorded for Ann (demo):');
+    expect(notice).not.toContain('Bob');
+    expect(notice.length).toBeGreaterThan('Recorded for Ann (demo): '.length + 20);
   });
 
   it('explains a distance it cannot read, and a total that is already there', async () => {

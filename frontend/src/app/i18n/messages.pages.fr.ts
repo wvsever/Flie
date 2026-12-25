@@ -6386,6 +6386,8 @@ export const pagesFr: PageMessages = {
   'travelDays.on': '{value}, le {date}',
   'travelDays.empty': 'Aucun déplacement enregistré pour ce mois.',
   'travelDays.download': 'Télécharger ce mois (CSV)',
+  'travelDays.crewHint':
+    'Ne cochez que ceux qui se sont déplacés de la même façon et sur la même distance.',
   'travelDays.roleTaken':
     'Ce travailleur a déjà des kilomètres pour ce jour et ce mode de déplacement. Supprimez-les d’abord pour les corriger.',
   'travelDays.future':
@@ -7223,6 +7225,9 @@ export const pagesFr: PageMessages = {
   'payRecords.badTime': 'Indiquez le temps en heures, comme 1:30 ou 1,5, 24 au maximum.',
   'payRecords.future':
     'Choisissez aujourd’hui ou un jour passé : seul le temps réellement presté compte.',
+  'payRecords.crew': 'Idem pour d’autres de l’équipe ({count} choisis)',
+  'payRecords.crewHint': 'Ne cochez que ceux qui ont fait le même travail pendant le même temps.',
+  'payRecords.crewTaken': 'Pas enregistré pour {names} : il y a déjà quelque chose pour ce jour.',
   'payRecords.kindTaken':
     'Cet ouvrier a déjà un temps pour ce travail ce jour-là. Supprimez-le d’abord pour le corriger.',
   'payRecords.value': '{time} heures, {percent} : {work}',
