@@ -1,0 +1,672 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "packageId": "lp-3140248a6b1bfcfe94ef47c2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-20261224-rv832b"
+  },
+  "baseCommit": "606717b61716be963bbdce00ee953b55e0d2a2d8",
+  "startedAt": "2026-12-24T21:26:00Z",
+  "completedAt": "2026-12-24T21:36:28Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0"
+    },
+    {
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51"
+    }
+  ],
+  "assigned": [
+    "lk-b39f1a7d-e8d2-4c71-9a3b-f1e7a9c20001",
+    "lk-bc71f0a2-a37b-4ce2-9d81-b6c21f3a0001",
+    "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009",
+    "lk-c71e8a4b-e8d2-4c71-9a3b-f1e7a9c20002",
+    "lk-c9d2e7a1-c7b1-48d3-9a2e-b7c1d9a30003",
+    "lk-d1b4e8c2-c7b1-48d3-9a2e-b7c1d9a30001",
+    "lk-d9a1f2c8-e8d2-4c71-9a3b-f1e7a9c20003",
+    "lk-e9d7b1c2-a71c-4bd3-9e82-c8d2a7f1000a",
+    "lk-f6d2a319-a37b-4ce2-9d81-b6c21f3a0002",
+    "lk-f8c1d3a7-e8d2-4c71-9a3b-f1e7a9c20005"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b39f1a7d-e8d2-4c71-9a3b-f1e7a9c20001",
+      "inputSha256": "ad48b0ca5aa776f14fc75f53f3222c73ffed702e90947e64646217393f49cc78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Article 39(1) sets these requirements 'for the purposes of notification'. The record presents the insurance as a duty of every conformity assessment body.",
+          "proposedCorrection": "Name the actor as a conformity assessment body that is, or wants to be, notified (article 39(1)).",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: chapter IV (articles 35 to 51) applies since 11 June 2026.",
+          "proposedCorrection": "Add to /timing: applies since 11 June 2026 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f91a95196809d51478706d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        },
+        {
+          "passageId": "p-dbd6799109ecadcf5c259c64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 39(1): requirements for notification"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 39(9) requires the conformity assessment body to take out liability insurance, unless its Member State bears liability under national law or is itself directly responsible for the assessment. The record states the duty and both exceptions correctly.",
+      "attestation": {
+        "propositionSha256": "ad48b0ca5aa776f14fc75f53f3222c73ffed702e90947e64646217393f49cc78",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In application since 11 June 2026 (article 71(2), chapter IV) for the named actor."
+      }
+    },
+    {
+      "propositionId": "lk-bc71f0a2-a37b-4ce2-9d81-b6c21f3a0001",
+      "inputSha256": "5262a5ffd4edd9701a264cb458a51ef4ece73c52e27beae5a41d063de1a62ade",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Module H, last point, lets the manufacturer's authorised representative fulfil point 3.5 on the manufacturer's behalf and under its responsibility if the mandate says so. The record does not mention this.",
+          "proposedCorrection": "Mention that an authorised representative with a matching mandate may do this on the manufacturer's behalf.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: this provision applies from 11 December 2027.",
+          "proposedCorrection": "Add to /timing: applies from 11 December 2027 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f46e27a2726ec6eec3d56d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        },
+        {
+          "passageId": "p-7fceb1a0740aa96791f9d741",
+          "outcome": "CONTEXT_ONLY",
+          "note": "module H: authorised representative may fulfil points 3.1, 3.5, 5 and 6"
+        },
+        {
+          "passageId": "p-1f6585d7606fee7edb887523",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 32: where module H is available"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex VIII, module H, point 3.5 requires the manufacturer to inform the notified body that approved the quality system of each planned change to that system. The record states this correctly.",
+      "attestation": {
+        "propositionSha256": "5262a5ffd4edd9701a264cb458a51ef4ece73c52e27beae5a41d063de1a62ade",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Checked for actor and date: applies to the named actor only from 11 December 2027 (article 71(2)); not applicable before that date."
+      }
+    },
+    {
+      "propositionId": "lk-c2b9e1a7-a71c-4bd3-9e82-c8d2a7f10009",
+      "inputSha256": "f876cc56f44d3dce501857170d256b88cd94e08e7e160ebfc61dd7de676ca65e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The record is of kind 'deadline', but the date of 11 December 2030 and the four-year interval appear only in the action text; /timing and /quantities are empty.",
+          "proposedCorrection": "Put the first date and the four-year interval in /timing with evidence e1 and e2.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: this provision applies from 11 December 2027.",
+          "proposedCorrection": "Add to /timing: applies from 11 December 2027 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b488b4dd223d28584ceeb1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 70(1) requires the Commission to submit a public evaluation report to Parliament and Council by 11 December 2030 and every four years after that. The record states actor, addressees, date and interval correctly.",
+      "attestation": {
+        "propositionSha256": "f876cc56f44d3dce501857170d256b88cd94e08e7e160ebfc61dd7de676ca65e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Checked for actor and date: applies to the named actor only from 11 December 2027 (article 71(2)); not applicable before that date."
+      }
+    },
+    {
+      "propositionId": "lk-c71e8a4b-e8d2-4c71-9a3b-f1e7a9c20002",
+      "inputSha256": "0b3bf8fb65c1784cb401b6da959da6d37f0d1e4a3b8afb29209e52df460e7a41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: chapter IV (articles 35 to 51) applies since 11 June 2026.",
+          "proposedCorrection": "Add to /timing: applies since 11 June 2026 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22d6d27f7da223a7098e26e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        },
+        {
+          "passageId": "p-dbd6799109ecadcf5c259c64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 39: requirements that must be shown"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 42(3) requires a conformity assessment body that cannot provide an accreditation certificate to give the notifying authority all documents needed to verify, recognise and regularly monitor compliance with article 39. The record states this correctly.",
+      "attestation": {
+        "propositionSha256": "0b3bf8fb65c1784cb401b6da959da6d37f0d1e4a3b8afb29209e52df460e7a41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "In application since 11 June 2026 (article 71(2), chapter IV) for the named actor."
+      }
+    },
+    {
+      "propositionId": "lk-c9d2e7a1-c7b1-48d3-9a2e-b7c1d9a30003",
+      "inputSha256": "fc7ec3bd100d3308ecdde64deeecc61d1b297bf2e1af3b050c51956402b948ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The provision is a rule of deemed compliance. The record labels it 'exception' and says the article 'recognises conformity', which blurs the legal effect.",
+          "proposedCorrection": "Use a kind that fits a deemed-compliance rule and write 'is deemed to comply with'.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The archived AI Act dates its high-risk rules separately (article 113), so the link with article 15 of that Act has a practical effect only where both sets of rules apply. The record names neither date, nor the conformity assessment rules in article 12(2) and (3).",
+          "proposedCorrection": "Add the dates of article 113 of the AI Act and point to article 12(2) and (3) for the procedure.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: this provision applies from 11 December 2027.",
+          "proposedCorrection": "Add to /timing: applies from 11 December 2027 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548a313d2e8b270ceb546eb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        },
+        {
+          "passageId": "p-6abc0547ec41fe9c00919b55",
+          "outcome": "CONTEXT_ONLY",
+          "note": "AI Act article 113: application dates of the high-risk rules"
+        },
+        {
+          "passageId": "p-2e7ec8f1ec44edcda85acc97",
+          "outcome": "CONTEXT_ONLY",
+          "note": "AI Act article 42: matching presumption"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 12(1) deems a product with digital elements that is also a high-risk AI system to comply with the cybersecurity requirements of article 15 of the AI Act if the three listed conditions are met, without prejudice to the accuracy and robustness requirements. The record states the three conditions and the reservation correctly.",
+      "attestation": {
+        "propositionSha256": "fc7ec3bd100d3308ecdde64deeecc61d1b297bf2e1af3b050c51956402b948ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Checked for actor and date: applies to the named actor only from 11 December 2027 (article 71(2)); not applicable before that date."
+      }
+    },
+    {
+      "propositionId": "lk-d1b4e8c2-c7b1-48d3-9a2e-b7c1d9a30001",
+      "inputSha256": "dc2f0aacbae0db4dc1701f3d54c5d8fa07ae562c4932e13c7f0bad96bd4b6415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Whether a delegated act under article 8(1) has been adopted is not settled by the archived sources, so whether this fallback route will be the actual one stays UNKNOWN. The record is worded conditionally and remains correct either way.",
+          "proposedCorrection": "Keep the condition; archive any delegated act under article 8(1) once adopted.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Status and text of any delegated act adopted under article 8(1) of Regulation (EU) 2024/2847",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: this provision applies from 11 December 2027.",
+          "proposedCorrection": "Add to /timing: applies from 11 December 2027 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2dc03ba5e5ffec6f81844187",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        },
+        {
+          "passageId": "p-d58d4c99c8b96a7c326aac81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 32(1) to (3): procedures"
+        },
+        {
+          "passageId": "p-1f6585d7606fee7edb887523",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 32(3) and (4)"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Under article 8(1), as long as the delegated acts it provides for have not been adopted, products whose core functionality is in annex IV are subject to the conformity assessment procedures of article 32(3). The record states this correctly and conditionally.",
+      "attestation": {
+        "propositionSha256": "dc2f0aacbae0db4dc1701f3d54c5d8fa07ae562c4932e13c7f0bad96bd4b6415",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-d9a1f2c8-e8d2-4c71-9a3b-f1e7a9c20003",
+      "inputSha256": "bc00baa21a70c9e3e95b2735462f76b9df8514f803af82e8dbd430945e4d15f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: this provision applies from 11 December 2027.",
+          "proposedCorrection": "Add to /timing: applies from 11 December 2027 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-113b96859dd0143fa4935c38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Article 60(1) has market surveillance authorities carry out simultaneous coordinated control actions (sweeps) on certain products with digital elements or categories of them, to check compliance or detect infringements. The record states this correctly.",
+      "attestation": {
+        "propositionSha256": "bc00baa21a70c9e3e95b2735462f76b9df8514f803af82e8dbd430945e4d15f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Checked for actor and date: applies to the named actor only from 11 December 2027 (article 71(2)); not applicable before that date."
+      }
+    },
+    {
+      "propositionId": "lk-e9d7b1c2-a71c-4bd3-9e82-c8d2a7f1000a",
+      "inputSha256": "e5d4ec9de0a69f949b2aadd6ada73acf1400a377a9d14ffdae1727b7ff6931bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1"],
+          "explanation": "The title names only the smart meter gateways, while point 2 and the action also cover other devices for advanced security purposes.",
+          "proposedCorrection": "Name both parts of the category in the title.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The condition is a to-do for the reader ('verify ...'), not a condition stated in annex IV, and evidence e1 does not support it.",
+          "proposedCorrection": "Move this text to the limitations; state as condition that the core functionality must be in the category (article 8(1)).",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "evidenceIds": [],
+          "explanation": "The Commission's technical descriptions of the annex III and IV categories are not archived, so the exact boundary of this category stays UNKNOWN.",
+          "proposedCorrection": "Archive the implementing regulation with the technical descriptions and cite it.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Commission Implementing Regulation (EU) 2025/2392 (technical descriptions of the categories)",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: this provision applies from 11 December 2027.",
+          "proposedCorrection": "Add to /timing: applies from 11 December 2027 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5d1a20ad356a35355a335ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        },
+        {
+          "passageId": "p-2dc03ba5e5ffec6f81844187",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 8: rules for annex IV products"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex IV, point 2, lists smart meter gateways in smart metering systems as defined in article 2(23) of Directive (EU) 2019/944 and other devices for advanced security purposes, including secure cryptoprocessing. The record carries over the category correctly.",
+      "attestation": {
+        "propositionSha256": "e5d4ec9de0a69f949b2aadd6ada73acf1400a377a9d14ffdae1727b7ff6931bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-f6d2a319-a37b-4ce2-9d81-b6c21f3a0002",
+      "inputSha256": "35e8721a407a491857e7f15ee25289d16eb2a886962501c5a13864f8dbe7d7f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: this provision applies from 11 December 2027.",
+          "proposedCorrection": "Add to /timing: applies from 11 December 2027 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f46e27a2726ec6eec3d56d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex VIII, module H, point 4.3 requires the notified body to carry out periodic audits to make sure the manufacturer maintains and applies the quality system, and to give the manufacturer an audit report. The record states this correctly.",
+      "attestation": {
+        "propositionSha256": "35e8721a407a491857e7f15ee25289d16eb2a886962501c5a13864f8dbe7d7f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Checked for actor and date: applies to the named actor only from 11 December 2027 (article 71(2)); not applicable before that date."
+      }
+    },
+    {
+      "propositionId": "lk-f8c1d3a7-e8d2-4c71-9a3b-f1e7a9c20005",
+      "inputSha256": "59cf4aadf38cbe9892b2b2d662866ed76b793f913ba3a0f863957112e566cc64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The action combines two rules: what the quality system must ensure, and how it must be documented. The documentation rule covers all elements, requirements and provisions the manufacturer adopts, recorded in the form of written policies, procedures and instructions; the record makes these forms the thing documented.",
+          "proposedCorrection": "Split into two actions or write: document all adopted elements, requirements and provisions systematically as written policies, procedures and instructions.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": [],
+          "explanation": "The record gives no application date in /timing and only tells the reader to verify article 71. Article 71(2) is archived and settles it: this provision applies from 11 December 2027.",
+          "proposedCorrection": "Add to /timing: applies from 11 December 2027 (article 71(2)), with evidence from that article, and drop the matching 'verify' note.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-886c3c688a250dff41ac2763",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea3848bfd46c583fe14ae28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71: entry into force and general application date"
+        },
+        {
+          "passageId": "p-90b34054b794b3e4673b4c87",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article 71(2): earlier application of article 14 and chapter IV"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Annex VIII, module H, point 3.2 requires the quality system to ensure that products meet annex I, part I, and that vulnerability handling meets part II, and requires systematic written documentation. The record states both correctly.",
+      "attestation": {
+        "propositionSha256": "59cf4aadf38cbe9892b2b2d662866ed76b793f913ba3a0f863957112e566cc64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Checked for actor and date: applies to the named actor only from 11 December 2027 (article 71(2)); not applicable before that date."
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 606717b61716be963bbdce00ee953b55e0d2a2d8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 17.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 606717b61716be963bbdce00ee953b55e0d2a2d8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 8.5
+    }
+  ],
+  "policyVersion": "2.1.0",
+  "notes": "Independent initial review from the blind bundle and the archived sources only."
+}
