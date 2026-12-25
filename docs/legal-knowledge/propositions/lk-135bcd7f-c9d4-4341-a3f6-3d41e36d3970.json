@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-135bcd7f-c9d4-4341-a3f6-3d41e36d3970",
+  "kind": "exception",
+  "title": "Flemish Energiebesluit art. 9.1.22, first paragraph, for files notified or applied for from 1 January 2027: the EPB requirements do not apply to a detached building with a total usable floor area under 50 m², also if it contains a care dwelling (zorgwoning)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-0a1ee4ad800e1e551cfa4c48",
+      "versionId": "1545997",
+      "versionStart": "2026-07-20",
+      "versionEnd": "",
+      "quote": "De EPB-eisen zijn niet van toepassing op alleenstaande gebouwen met een totale bruikbare vloeroppervlakte van minder dan 50 m2."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-2c69bcfac4e2ce5aec1af5dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 37. In artikel 9.1.22, eerste lid, van hetzelfde besluit, gewijzigd bij de besluiten van de Vlaamse Regering van 4 april 2014 en 10 december 2021, wordt de zinsnede \", tenzij het gebouw een zorgwoning bevat\" opgeheven."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-climate-amending-decree-2026-05-29",
+      "sourceSha256": "94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c",
+      "passageId": "p-219aadcb147b3ad7a79603f3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 68. Artikels 33, 34, 36, 37, 38, 39 en 54 zijn uitsluitend van toepassing op dossiers waarvoor de melding wordt gedaan, of de aanvraag van een omgevingsvergunning voor stedenbouwkundige handelingen wordt ingediend vanaf 1 januari 2027."
+    }
+  ],
+  "actor": {
+    "text": "Builder of a detached building with a total usable floor area under 50 m².",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Does not have to meet the EPB requirements for that building, also if it contains a care dwelling (zorgwoning).",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The building is detached and its total usable floor area is under 50 m².",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The notification is made, or the environmental permit for urban-development acts is applied for, from 1 January 2027.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The date of the notification or permit application decides. The words that excluded a building with a care dwelling are deleted, but that change counts only for files from 1 January 2027.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Total usable floor area strictly under 50 m².",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "For a file notified or applied for up to and including 31 December 2026 the older rule stays: lk-b7347284-c73d-41ed-95bc-f87935637dc9. The Codex shows the new wording from 20 July 2026, but art. 68 of the decree of 29 May 2026 limits it to files from 1 January 2027.",
+    "The enabling power is Energy Decree art. 11.1.4, 7° (lk-fc118191-f2d9-475f-9930-09d04bffe484). The second paragraph of art. 9.1.22, on small non-residential units in industrial or agricultural buildings, is not part of this record. How the floor area of several units or a later extension is counted was not examined.",
+    "Archived wording only (Codex Vlaanderen); the Belgian Official Gazette texts were not read, except the decree of 29 May 2026 as archived.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-25d5af94-5f8a-4076-ab9d-49d5bd344598",
+      "evidenceIds": ["e1", "e3"],
+      "note": "Successor for the exemption of art. 9.1.22, first paragraph, for this file period, from the same archived texts."
+    }
+  ],
+  "review": null,
+  "legalValidity": {
+    "applicationFrom": {
+      "status": "KNOWN",
+      "value": "2027-01-01",
+      "evidenceIds": ["e3"],
+      "note": "Art. 68 of the decree of 29 May 2026: the change applies only to files notified or applied for from 1 January 2027."
+    },
+    "applicationUntil": {
+      "status": "OPEN_ENDED",
+      "note": "The archived version shows no end date."
+    },
+    "verifiedOn": "2026-12-25"
+  }
+}
