@@ -31,6 +31,13 @@ concurrency:
 #
 # Downloads that fail transiently (npm registry, Ubuntu mirrors, browser CDN) are retried with backoff by
 # .github/scripts/ci-retry.py and, when every attempt failed, annotated "Infrastructure failure" for the merge queue.
+
+# A checkout whose download stalls gets no data until the job's time limit, which costs the PR a whole CI run.
+# Git gives up after a minute without data and the checkout action tries again (three attempts).
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: '1000'
+  GIT_HTTP_LOW_SPEED_TIME: '60'
+
 jobs:
   scope:
     name: Classify changes and check documentation
