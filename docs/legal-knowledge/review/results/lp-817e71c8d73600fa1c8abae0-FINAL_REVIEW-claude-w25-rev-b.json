@@ -1,0 +1,394 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-817e71c8d73600fa1c8abae0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-w25-rev-b"
+  },
+  "baseCommit": "9de208526f0dba115128471d08f089577621b602",
+  "startedAt": "2026-12-25T09:54:20Z",
+  "completedAt": "2026-12-25T09:59:47Z",
+  "assigned": [
+    "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+    "lk-7016b71a-2f4a-42a2-af92-000000000155",
+    "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+    "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+    "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+    "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000155",
+      "inputSha256": "b7ed1140531ddefa41b77f3e7c8a67208de803bf5b7841c5b316c9b89d83f03d",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "evidenceIds": ["e1"],
+          "explanation": "True duplicate. ACTIVE record lk-889cc951-4068-4c77-9e38-0c8090998d9d states the same rule: VLAREBO Annex I (risk installations whose operation began before 1 June 2015), rubric 20.3.8 (drying or calcining gypsum or producing plasterboard and other gypsum products using combustion units with total rated thermal input above 20 MW), category A. The archived source holds the row twice with identical wording and category: in the rubric-20 article version 1540441 (from 1 February 2016, no end date; cited here, p-9307f8c796479e4404f603f6) and in the whole-annex version 1356683 (from 1 April 2019, no end date; p-49187057208961b4566085e9). Both are the same provision of one instrument, so the two records count the same rule twice.",
+          "proposedCorrection": "Keep lk-7016b71a-2f4a-42a2-af92-000000000155 (it has the art. 21 applicability guard and legalValidity). Merge lk-889cc951-4068-4c77-9e38-0c8090998d9d into it: add a MERGED_FROM edge to lk-889cc951 and mark that record as merged into this one. Bring over its evidence that has no counterpart here: the art. 21, first paragraph, 1° introduction of Annex I and the category legend 'A = exploratory soil investigation required on transfer, closure and bankruptcy, and every twenty years' (p-cb728d0ab4e198c709a5925f, version 1356683). Use it so the action states what category A means. Record that both Codex representations (versions 1540441 and 1356683) carry the identical row. Remove the 'until it is merged' limitation once this is done.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53228315dbd0623d232b9063",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9307f8c796479e4404f603f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c879e7379c29d925ec6f5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes (1)-(4); not archived)"
+      ],
+      "notes": "Verified against archived flemish-vlarebo-2007.json: Annex I rubric-20 version 1540441 and whole-annex version 1356683 both read '20.3.8 ... meer dan 20 MW worden gebruikt A'. Art. 21 (version 1494946 from 12 February 2024) confirms Annex I covers operation begun before 1 June 2015, column 8 of the classification list covers later starts, and the exclusions (closure before 11 February 1946, temporary and mobile installations, functional paving with waste, remediation works). These match the applicability guard. Blindness: this record's own limitations report earlier final-review conclusions on this duplicate and name this session (claude-w25-rev-b) as an earlier reviewer, so this is not a blind review. No attestation is given because the disposition is not PASS."
+    },
+    {
+      "propositionId": "lk-889cc951-4068-4c77-9e38-0c8090998d9d",
+      "inputSha256": "bd33e03d3eeceb96340c6d77748ce83c4ce5df763bfeced002ad67eac9ecd5b6",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/evidence/1",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "True duplicate of ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000155. Both records state VLAREBO Annex I rubric 20.3.8 (gypsum drying or calcining and plasterboard production, combustion units above 20 MW total rated thermal input), category A, for installations whose operation began before 1 June 2015. The wording is identical in whole-annex version 1356683 (quoted here) and in rubric-20 version 1540441 (quoted there).",
+          "proposedCorrection": "Merge this record into lk-7016b71a-2f4a-42a2-af92-000000000155, which is the record to keep, and mark this one as merged. Move its legend evidence e4 and e5 (art. 21 introduction and the category A meaning: exploratory soil investigation on transfer, closure and bankruptcy, and every twenty years) to the kept record. Do not count both records.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2427ff72d41cb373a2815a98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49187057208961b4566085e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5f231af0e1173990f091ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I notes (1)-(4); not archived)"
+      ],
+      "notes": "Quotes e1-e5 verified word for word in archived version 1356683. The content is correct but duplicated. This record has no legalValidity and does not state the art. 21 exclusions, which the kept record does. Blindness: lk-7016b71a-2f4a-42a2-af92-000000000155, which is in this package, reports earlier final-review conclusions that this record is its duplicate, so this is not blind. No attestation is given because the disposition is not PASS."
+    },
+    {
+      "propositionId": "lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684",
+      "inputSha256": "4c303cb03442d52c2589d00b26dc9acfa550e5a2386809db33ddb7c1cbe43236",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/6",
+          "explanation": "For 1 July 2025 to 31 December 2026, this rule is also covered by lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250. That record states the identical 2022 sentence with applicationFrom 1 July 2022 and applicationUntil UNKNOWN. This record is correctly bounded, and the overlap is fixed by bounding or splitting lk-fef3afda (see that item). Once that is done, the 'Open overlap' limitation here should be updated.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f251584f34cf0615c8f2f3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e35217be8bdd125da67a49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7b806b5c9da7a25684c2b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f10e3f5ed7f7517edec9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcf9f3166849e51f554d76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-215ae05d9965497802c88c0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-893a202e173824c08b9cbd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648b5d0470274538d4c83dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4577b1a19432b7e0c57f1fbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a4f4d9a382749bbaf7847",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d80fe10190fb0e8ebef65d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Codex versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4c303cb03442d52c2589d00b26dc9acfa550e5a2386809db33ddb7c1cbe43236",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Energiebesluit premium rule in force for the version quoted; it binds premium applicants (investors), and construction contractors are affected only as invoice issuers.",
+        "blind": false
+      },
+      "notes": "Verified in flemish-energy-decree-2010.json. Art. 6.4.1/6 version 1527401 (1 July 2025 to 31 December 2026), § 3, third paragraph, has the five-year bar quoted. Future version 1545978 differs from 1527401 only in § 5, first paragraph (art. 18 of the decree of 29 May 2026; art. 69 sets 1 January 2027), so the bounding with lk-8048817a is right. Art. 66 is limited to applications under art. 6.4.1/5/2, §§ 1, 2 and 4. Versions 1536097 (art. 6.4.1/5, closing date 28 February 2026), 1536065 (art. 6.4.1/1 amount periods) and 1536095 (art. 6.4.1/2, § 2, third paragraph, 1°, co-owner associations from 1 March 2026) were checked against the table of contents and the text. The Codex snapshot of 7 January 2027 still holds the sentence. Not blind: the record's limitations report earlier review conclusions (MAJOR CURRENCY; MERGE/MAJOR GRAPH) and name this session claude-w25-rev-b as an earlier final reviewer."
+    },
+    {
+      "propositionId": "lk-fef3afda-8a2b-4d69-b5a0-f59ae6901250",
+      "inputSha256": "ff1a047d18376e26d94e3b1f9a64fbf4dd0ccc19bbe8fee631659d6efee917c8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "The record joins three separately amendable rules of art. 6.4.1/6, § 3 (2022 wording, art. 23 of the decree of 4 February 2022). (1) The grouping rule (§ 3, first and second paragraphs): works of art. 6.4.1/1, first paragraph, 2°-4° and of art. 6.4.1/5, first paragraph, 2°-4° count as one category and go in one application. (2) The five-year bar for premiums of arts. 6.4.1/1 and 6.4.1/5 (third paragraph). (3) The ten-year bar for premiums of arts. 6.4.1/1/1 and 6.4.1/5/1 (fourth paragraph). They cover different premiums and periods.",
+          "proposedCorrection": "Split into atomic successors: (a) the grouping rule (§ 3, first and second paragraphs; e1, e2, e5, e6). No other ACTIVE record states it, so it needs its own record, version-bounded like the sibling records. (b) The five-year bar in its 2022 wording (e3, e5, e6). (c) The ten-year bar in its 2022 wording (e4, e5, e6). Keep this record as split history.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "applicationUntil is UNKNOWN from 1 July 2022, so the record keeps covering periods already stated by ACTIVE version records with identical wording. The five-year bar is in lk-9f291f8a-47cb-4bc3-a76d-97cd81f81684 (1 July 2025 to 31 December 2026) and lk-8048817a-c9b4-48ef-9994-c50111bec685 (from 1 January 2027). The ten-year bar is in lk-8dd7889d-af6a-4fb1-a544-18723cc51335 (from 1 July 2025) and lk-bff6e9cc-5066-4ff8-b42b-7573220947cd (from 1 January 2027). Archived versions 1527401 and 1545978 of art. 6.4.1/6, § 3 repeat the 2022 sentences word for word, so the same rule is counted twice from 1 July 2025.",
+          "proposedCorrection": "Bound the five-year and ten-year successors to the 2022 wording period: applicationFrom 1 July 2022 (art. 50, 2°; art. 46 keeps the old text for requests to the network operators before 1 July 2022) and applicationUntil KNOWN 2025-07-01 (exclusive). In the note, say this ends the record's coverage, not the rule: from that date the identical sentence is stated by lk-9f291f8a and lk-8048817a (five years) and lk-8dd7889d and lk-bff6e9cc (ten years), and the Codex versions between 2022 and 2025 are not archived. Another option for the five-year bar: merge the 2022 wording into lk-9f291f8a by adding the art. 23 quote and moving its applicationFrom to 1 July 2022, keeping lk-9f291f8a. Do not leave applicationUntil UNKNOWN beside those records.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4acd3ff82dcc79a686f5f91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6478303d359629789875e008",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dee4fb58c51edc71683b352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8e046a2d64c8cee7989f67d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc021088388a47010cf84a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Codex versions of Energiebesluit art. 6.4.1/6 between 1 July 2022 and 30 June 2025 (not archived)"
+      ],
+      "notes": "Quotes e1-e6 verified in the archived single-desk decree of 4 February 2022 (art. 23 replacing art. 6.4.1/6; art. 50, 2°: in force 1 July 2022, art. 23 not excepted; art. 46 transitional rule read). The 2025 and 2027 Codex versions of § 3 are identical. The legal content is correct; the findings concern atomicity and duplicate coverage. This record's own text shows no earlier review conclusion on this digest, so this assessment is blind; no attestation is given because the disposition is not PASS."
+    },
+    {
+      "propositionId": "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+      "inputSha256": "796e64610d0f1f8dd8259f21d048ac2b4baeb04d23fdd5893ad21e235334157a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "evidenceIds": ["e1"],
+          "explanation": "The title and timing limit this record to version 1527401 (1 July 2025 to 31 December 2026), but applicationUntil is OPEN_ENDED. So from 1 January 2027 it duplicates ACTIVE record lk-29ff227e-c759-4435-8bee-9bc7834be3a9, which states the identical sentence of § 5, fifth paragraph, from version 1545978 for that date onward. Diffing the archived versions shows the only change is § 5, first paragraph (art. 18 of the decree of 29 May 2026, in force 1 January 2027 by art. 69), so the same rule is counted twice from 2027.",
+          "proposedCorrection": "Bound this record as was done for lk-9f291f8a. Set applicationUntil to KNOWN 2027-01-01 (exclusive), with evidence of the version 1545978 sentence (p-340f1787b5a6bce02506ad24) and art. 69 of the decree of 29 May 2026 (p-af3bdf0dcf39ffa497ece9d5). Add a note that the rule continues unchanged and is stated from that date by lk-29ff227e-c759-4435-8bee-9bc7834be3a9, which is the record to keep for 2027 onward. Art. 66 of that decree does not extend this version for these premiums, because it covers only art. 6.4.1/5/2, §§ 1, 2 and 4 applications. (Another option: merge the two version records into lk-29ff227e. Bounding fits the corpus's per-version records.)",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "The quote was verified in version 1527401 of art. 6.4.1/6, § 5. Everything else is correct. Not blind: the record's limitations report an earlier LR5 review conclusion (ATOMICITY, MAJOR) on the compound record it was split from. No attestation is given because the disposition is not PASS."
+    },
+    {
+      "propositionId": "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+      "inputSha256": "15ec95add4b6b6cd5421746c71fe10ad25e331311c4e5803dca9fbf3d982a19e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/legalValidity/applicationFrom",
+          "explanation": "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2 is still OPEN_ENDED and so overlaps this record from 1 January 2027. The fix is to bound that record (see its item). Keep this record for the version from 1 January 2027.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "15ec95add4b6b6cd5421746c71fe10ad25e331311c4e5803dca9fbf3d982a19e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Energiebesluit premium condition in the version from 1 January 2027; it binds premium applicants, and construction contractors are affected only as issuers of the invoices that carry the investment amount.",
+        "blind": false
+      },
+      "notes": "Verified: future version 1545978 (from 1 January 2027) of art. 6.4.1/6, § 5 has the quoted sentence. Art. 18 of the decree of 29 May 2026 changes only § 5, first paragraph, and art. 69 sets 1 January 2027. Art. 66 is limited to art. 6.4.1/5/2 applications. The Codex snapshot of 7 January 2027 still holds the sentence. Not blind: the record's limitations report earlier review conclusions (ATOMICITY MAJOR on the original; 'review B, CURRENCY, MINOR')."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9de208526f0dba115128471d08f089577621b602",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 12.1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9de208526f0dba115128471d08f089577621b602",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 7.6
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
