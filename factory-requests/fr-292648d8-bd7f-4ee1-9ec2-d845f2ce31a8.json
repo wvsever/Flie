@@ -1,0 +1,2290 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-292648d8-bd7f-4ee1-9ec2-d845f2ce31a8",
+  "sessionId": "claude-20261223-lr7g-imp",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 2953,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-d31bb70381c4e476feb435ea",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "Opus",
+        "sessionId": "claude-20261223-lr7g-imp"
+      },
+      "baseCommit": "49bdceb7e7b13b8c6144261ab5cba2f419207bc5",
+      "startedAt": "2026-12-25T16:05:25Z",
+      "completedAt": "2026-12-25T16:05:25Z",
+      "assigned": [
+        "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+        "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+        "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+        "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+        "lk-8ef552e0-68e2-417e-982f-d0d38536c638",
+        "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+        "lk-cdd56278-f35c-457d-8125-97b9d43531b1"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+          "inputSha256": "fd309d91b430401a7393194a905144c7446ee1a0bdd01dae6716e8191e9d3585",
+          "outputSha256": "c283e50ca000219de1a0a3c50b95b0a4955134aa850fad8595d9039cbfca906f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "The title reads as a rule for all wood preservation, but the subsection covers only treatment in pressure vessels.",
+              "resolutionNote": "The title names the article, its version and the limit to pressure vessels.",
+              "resolutionEvidence": [
+                "p-1a672e2bbb41219d98cbca47",
+                "p-ee3b80a37c4f180be215d694"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/actor",
+              "resolution": "RESOLVED",
+              "explanation": "The actor was \"within article 5.19.2.3.5 scope\", without saying that this scope is treatment in pressure vessels.",
+              "resolutionNote": "The actor is the operator of an installation that treats wood in pressure vessels.",
+              "resolutionEvidence": [
+                "p-1a672e2bbb41219d98cbca47",
+                "p-ee3b80a37c4f180be215d694"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "MODALITY",
+              "severity": "MINOR",
+              "path": "/action",
+              "resolution": "RESOLVED",
+              "explanation": "The word \"always\" of the article was missing.",
+              "resolutionNote": "The action says \"always\".",
+              "resolutionEvidence": [
+                "p-1a672e2bbb41219d98cbca47"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions",
+              "resolution": "RESOLVED",
+              "explanation": "The scope condition in art. 5.19.2.3.1 was missing, so the duty seemed to cover dipping at atmospheric pressure too.",
+              "resolutionNote": "Added the condition with its evidence.",
+              "resolutionEvidence": [
+                "p-ee3b80a37c4f180be215d694"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The scope article and the heading with the version date were not quoted.",
+              "resolutionNote": "Added e2 (art. 5.19.2.3.1) and e3 (heading of art. 5.19.2.3.5).",
+              "resolutionEvidence": [
+                "p-1a672e2bbb41219d98cbca47",
+                "p-ee3b80a37c4f180be215d694"
+              ],
+              "evidenceIds": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation called the record a draft whose scope still had to be checked; the scope is now stated.",
+              "resolutionNote": "The limitation says what is not covered and what was not checked.",
+              "resolutionEvidence": [
+                "p-ee3b80a37c4f180be215d694"
+              ]
+            },
+            {
+              "id": "f7",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record has no start date, so default search cannot tell whether it applies today.",
+              "resolutionNote": "Start date 2009-09-07, from the heading of the article in the Codex text; no end date shown.",
+              "resolutionEvidence": [
+                "p-1a672e2bbb41219d98cbca47"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-1a672e2bbb41219d98cbca47",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ee3b80a37c4f180be215d694",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+          "inputSha256": "3c9efe77fd8da0a2f5059b548797bf624448029024a2e568cec9011c5b306a58",
+          "outputSha256": "a4e2e60f53c46072d6f9814514025a9c0f86232e5669d78f74110ff44b38be9f",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record holds an ended wording, but it had no start or end date, so search could show it as current law.",
+              "resolutionNote": "Start 2024-04-27 and exclusive end 2025-12-15 added, each with its archived passage.",
+              "resolutionEvidence": [
+                "p-77edff6124651ccc0d87333c",
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-a054d158df4241ca25d91d1a",
+                "p-4636eb36b2602903b8cccd3a",
+                "p-b310428ff76e687f962ed399"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/conditions/2",
+              "resolution": "RESOLVED",
+              "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+              "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+              "resolutionEvidence": [
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/conditions/3",
+              "resolution": "RESOLVED",
+              "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+              "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+              "resolutionEvidence": [
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-77edff6124651ccc0d87333c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a054d158df4241ca25d91d1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4636eb36b2602903b8cccd3a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b310428ff76e687f962ed399",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+          "inputSha256": "f48e3d602ac9ae25554c7db50dcb8aa166b94fea4d864aad19d827d64325021f",
+          "outputSha256": "e4e6921b3fab2729368cf3d22b3c121991f8fa78917a17168c30bed5030dc5fa",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record holds an ended wording, but it had no start or end date, so search could show it as current law.",
+              "resolutionNote": "Start 2024-04-27 and exclusive end 2025-12-15 added, each with its archived passage.",
+              "resolutionEvidence": [
+                "p-77edff6124651ccc0d87333c",
+                "p-a054d158df4241ca25d91d1a",
+                "p-4636eb36b2602903b8cccd3a",
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/conditions/2",
+              "resolution": "RESOLVED",
+              "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+              "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+              "resolutionEvidence": [
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/conditions/3",
+              "resolution": "RESOLVED",
+              "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+              "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+              "resolutionEvidence": [
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/conditions/4",
+              "resolution": "RESOLVED",
+              "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+              "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+              "resolutionEvidence": [
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/conditions/5",
+              "resolution": "RESOLVED",
+              "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+              "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+              "resolutionEvidence": [
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            },
+            {
+              "id": "f6",
+              "code": "CURRENCY",
+              "severity": "MAJOR",
+              "path": "/conditions/6",
+              "resolution": "RESOLVED",
+              "explanation": "Read on its own, this condition looks like a requirement for a period from 2026, but the wording was replaced before that stage began.",
+              "resolutionNote": "The condition now says that the stage was planned and never applied, with the replacing decree as evidence.",
+              "resolutionEvidence": [
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-77edff6124651ccc0d87333c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a054d158df4241ca25d91d1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4636eb36b2602903b8cccd3a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b310428ff76e687f962ed399",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+          "inputSha256": "b2eda0d67a9f05995da3ea93a7cb47cfb66e8d7871085766c3c0f5c858be717c",
+          "outputSha256": "14968cb3a3756cd56ea8a132f434998b1764b4851d9a0b6a99e82a2cae75905a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record holds an ended wording, but it had no start or end date, so search could show it as current law.",
+              "resolutionNote": "Start 2024-05-16 and exclusive end 2025-12-15 added, each with its archived passage.",
+              "resolutionEvidence": [
+                "p-77edff6124651ccc0d87333c",
+                "p-ac52739bd3a3f411b4e55eb5",
+                "p-47047d7638a6f757253f78fa",
+                "p-a054d158df4241ca25d91d1a",
+                "p-4636eb36b2602903b8cccd3a",
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/title",
+              "resolution": "RESOLVED",
+              "explanation": "The title gave 27 April 2024 as the start of the whole list, but points m) and n) started later.",
+              "resolutionNote": "The title gives the start of both groups.",
+              "resolutionEvidence": [
+                "p-ac52739bd3a3f411b4e55eb5",
+                "p-47047d7638a6f757253f78fa"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-77edff6124651ccc0d87333c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-ac52739bd3a3f411b4e55eb5",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-47047d7638a6f757253f78fa",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a054d158df4241ca25d91d1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4636eb36b2602903b8cccd3a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b310428ff76e687f962ed399",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-8ef552e0-68e2-417e-982f-d0d38536c638",
+          "inputSha256": "ad49603b39326b6ca95fdd358834714e64b7074e5f86030fbf662802e8d52443",
+          "outputSha256": "13ee0506e208474d6fe358eb92eabb7048817e1b7420fee6fad2fa439a8ef6bb",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MAJOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The record holds an ended wording, but it had no start or end date, so search could show it as current law.",
+              "resolutionNote": "Start 2024-04-27 and exclusive end 2025-12-15 added, each with its archived passage.",
+              "resolutionEvidence": [
+                "p-77edff6124651ccc0d87333c",
+                "p-a054d158df4241ca25d91d1a",
+                "p-4636eb36b2602903b8cccd3a",
+                "p-b6f2c08f8db2b3ab8b7bdbf2",
+                "p-b310428ff76e687f962ed399",
+                "p-a354e8a9fef68c3e5fc882bc"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The closing rule of the new § 1 was not quoted, so the record did not show that the same words still apply.",
+              "resolutionNote": "Added e7.",
+              "resolutionEvidence": [
+                "p-a354e8a9fef68c3e5fc882bc"
+              ],
+              "evidenceIds": [
+                "e7"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CURRENCY",
+              "severity": "MINOR",
+              "path": "/limitations/3",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation said that the 2025 sentence was not compared.",
+              "resolutionNote": "It says that the 2025 sentence has the same words.",
+              "resolutionEvidence": [
+                "p-a354e8a9fef68c3e5fc882bc"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-77edff6124651ccc0d87333c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a054d158df4241ca25d91d1a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4636eb36b2602903b8cccd3a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b310428ff76e687f962ed399",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-a354e8a9fef68c3e5fc882bc",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+          "inputSha256": "900b243a4becfd078b6f063bf6f12f587f2832104fc98ade49c5ebf0b31bd2b3",
+          "outputSha256": "9a4f672e1d9b83790781781002935b73b124707b86030d6cef8e885f4003cc50",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The start was given as UNKNOWN although archived notes prove a date, so default search cannot tell whether the rule applies today.",
+              "resolutionNote": "Start 2017-01-23 with its archived passages.",
+              "resolutionEvidence": [
+                "p-3e7cb22a324b8c7f6f9c008c",
+                "p-4dfcdd07287c93158e825a6c",
+                "p-399537f03865a96254ff067e",
+                "p-8a8c23d6a792ded19845b76e",
+                "p-1ff815e6ea54b2455ddb6842"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "EVIDENCE",
+              "severity": "MINOR",
+              "path": "/evidence",
+              "resolution": "RESOLVED",
+              "explanation": "The passages that prove the start date were not quoted.",
+              "resolutionNote": "Added e4, e5, e6, e7, e8.",
+              "resolutionEvidence": [
+                "p-4dfcdd07287c93158e825a6c",
+                "p-399537f03865a96254ff067e",
+                "p-8a8c23d6a792ded19845b76e",
+                "p-1ff815e6ea54b2455ddb6842"
+              ],
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-4dfcdd07287c93158e825a6c",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-399537f03865a96254ff067e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8a8c23d6a792ded19845b76e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-1ff815e6ea54b2455ddb6842",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        },
+        {
+          "propositionId": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+          "inputSha256": "df4dc70be0335548c43ee380c04486fa8b15040d9f920b103d2a24f99e35de77",
+          "outputSha256": "d6401cb17b11e088d65059bce91bf562fa1d69472f611043d6ab478bdfcfb380",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/legalValidity",
+              "resolution": "RESOLVED",
+              "explanation": "The start was given as UNKNOWN although archived notes prove a date, so default search cannot tell whether the rule applies today.",
+              "resolutionNote": "Start 2025-08-01 with its archived passages.",
+              "resolutionEvidence": [
+                "p-8a8c23d6a792ded19845b76e",
+                "p-8965177a059f3d222a656328"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "resolution": "RESOLVED",
+              "explanation": "The limitation said that the start date is UNKNOWN.",
+              "resolutionNote": "It now says only what is still not established: a separate start for single streams.",
+              "resolutionEvidence": [
+                "p-8a8c23d6a792ded19845b76e"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-8a8c23d6a792ded19845b76e",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-8965177a059f3d222a656328",
+              "outcome": "YIELDED_CLAIMS"
+            }
+          ]
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "validate.proposition fr-f60b4acc-c866-4cca-a271-41bffcf4f9a9 and validate.history fr-c366faba-d44c-4311-a56c-dc16557cdebd",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "schema, evidence, graph and history valid"
+        }
+      ],
+      "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+    },
+    "propositions": {
+      "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-1a672e2b-bb41-419d-a8cb-ca47a7c49b27",
+        "kind": "obligation",
+        "title": "VLAREM II art. 5.19.2.3.5 (version from 7 September 2009): in installations that impregnate wood in pressure vessels, a post-vacuum must always follow the actual preservation of the wood",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1a672e2bbb41219d98cbca47",
+            "versionId": "",
+            "versionStart": "2009-09-07",
+            "versionEnd": "",
+            "quote": "Na de eigenlijke verduurzaming van het hout moet altijd een navacuüm volgen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-ee3b80a37c4f180be215d694",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De bepalingen van deze subafdeling zijn van toepassing op de houtdrenkingsinstallaties waarbij de behandeling gebeurt in druktoestellen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-vlarem-ii-1995",
+            "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+            "passageId": "p-1a672e2bbb41219d98cbca47",
+            "versionId": "",
+            "versionStart": "2009-09-07",
+            "versionEnd": "",
+            "quote": "ART. 5.19.2.3.5 (vanaf 2009-09-07)"
+          }
+        ],
+        "actor": {
+          "text": "Operator of a wood impregnation installation that treats the wood in pressure vessels (VLAREM II, subsection 5.19.2.3).",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Always apply a post-vacuum after the actual preservation of the wood.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Only where the treatment takes place in pressure vessels (art. 5.19.2.3.1).",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "Reading of the archived Codex Vlaanderen text of VLAREM II. Installations that dip wood in liquids at atmospheric pressure fall under another subsection (5.19.2.2), which this record does not cover. Permit conditions were not checked. The article does not name the responsible person; the operator is inferred. Empty arrays are not findings of absence. No executable rule."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2009-09-07",
+            "evidenceIds": [
+              "e3",
+              "e1"
+            ],
+            "note": "Start of the version of art. 5.19.2.3.5 of VLAREM II printed in the Codex Vlaanderen text. The scope article 5.19.2.3.1 has no printed start date. An earlier wording may have applied before this date."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "The copy of VLAREM II in the Codex Vlaanderen saved in December 2026 shows no end date for this article; later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-307e7e57-9e3d-491c-a35d-11b6410f0aef",
+        "kind": "threshold",
+        "title": "Flemish low-emission zones, access conditions for category T under the 2023 wording (government decree of 26 February 2016, art. 2 § 1, first paragraph, 3°, as replaced by the decree of 22 September 2023; historical, applicable from 27 April 2024 to 14 December 2025): engine at least stage IIIa from 1 January 2016 to 31 December 2019, at least stage IIIb from 1 January 2020 to 31 December 2025, at least stage IV from 1 January 2026 and at least stage V from 1 January 2028; the stages from 2026 never took effect because the decree of 28 November 2025 replaced § 1 from 15 December 2025",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1° paragraaf 1 wordt vervangen door wat volgt:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "3° de motorvoertuigen van de categorie T die voldoen aan de volgende voorwaarden:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "a) vanaf 1 januari 2016 tot en met 31 december 2019: motorvoertuigen waarvan de motor ten minste voldoet aan de emissienorm van fase IIIa;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "b) vanaf 1 januari 2020 tot en met 31 december 2025: motorvoertuigen waarvan de motor ten minste voldoet aan de emissienorm van fase IIIb;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "c) vanaf 1 januari 2026: motorvoertuigen waarvan de motor ten minste voldoet aan de emissienorm van fase IV;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "d) vanaf 1 januari 2028: motorvoertuigen waarvan de motor ten minste voldoet aan de emissienorm van fase V;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "versionId": "1535065",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "b) vanaf 1 januari 2020: de motorvoertuigen waarvan de motor ten minste voldoet aan de emissienorm van fase IIIb;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-7bbc98139f770ebf4aef1ca9",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "l) tot en met 31 december 2030: de motorvoertuigen van de categorie T met een vermogen lager dan 130kW."
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-a054d158df4241ca25d91d1a",
+            "versionId": "1485905",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking 6 maanden na de bekendmaking ervan in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+            "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4",
+            "passageId": "p-4636eb36b2602903b8cccd3a",
+            "versionId": "1503777",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "omdat op 27 april 2024 de wijzigingen aan het LEZ-besluit in werking treden"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "versionId": "1535065",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "wordt paragraaf 1 vervangen door wat volgt:"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b310428ff76e687f962ed399",
+            "versionId": "1535068",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 15 december 2025."
+          }
+        ],
+        "actor": {
+          "text": "Holder or driver of a motor vehicle of category T entering a Flemish LEZ.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Under the 2023 wording, a T vehicle had access to a LEZ if its engine met at least the emission stage for the period concerned.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "1 January 2016 to 31 December 2019: at least stage IIIa.",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "text": "1 January 2020 to 31 December 2025: at least stage IIIb.",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "Planned, never applied: from 1 January 2026: at least stage IV.",
+            "evidenceIds": [
+              "e5",
+              "e11",
+              "e12"
+            ]
+          },
+          {
+            "text": "Planned, never applied: from 1 January 2028: at least stage V.",
+            "evidenceIds": [
+              "e6",
+              "e11",
+              "e12"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "T vehicles with a power below 130 kW were always admitted until 31 December 2030 under 4°, l), stated in lk-81e0bab0-38ba-4889-8a90-c2e98896e33e.",
+            "evidenceIds": [
+              "e8"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "This wording applied from 27 April 2024: the decree of 22 September 2023 entered into force six months after publication, and the decree of 26 April 2024 states that the changes enter into force on 27 April 2024.",
+            "evidenceIds": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "text": "The decree of 28 November 2025 replaced art. 2 § 1 from 15 December 2025.",
+            "evidenceIds": [
+              "e11",
+              "e12"
+            ]
+          },
+          {
+            "text": "The 2025 wording keeps for T only stage IIIa to 31 December 2019 and stage IIIb from 1 January 2020 without end date, so the stages IV and V of the 2023 wording never took effect.",
+            "evidenceIds": [
+              "e11",
+              "e7",
+              "e12"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Successors of lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036: lk-76c807dd-9df4-4d7c-98b5-a226f334174b (categories M and N, art. 2 § 1, first paragraph, 2°), lk-307e7e57-9e3d-491c-a35d-11b6410f0aef (category T, 3°), lk-81e0bab0-38ba-4889-8a90-c2e98896e33e (vehicles always admitted, 4°, points a) to l), with points m) and n) added in 2024) and lk-8ef552e0-68e2-417e-982f-d0d38536c638 (LPG, natural gas, bio-ethanol and hybrid vehicles, second paragraph), all in the 2023 wording.",
+          "Quoted from the Codex Vlaanderen copy of the Flemish government decree of 22 September 2023 (source flemish-lez-amendment-decree-2023-09-22, Codex document 1038882). The version dates the check prints are Codex's article-version dates; they are the dates the amendments took effect in the consolidated decree, not dates read from a Gazette.",
+          "Historical wording: it applied from 27 April 2024 (six months after publication; the date is stated in the preamble of the decree of 26 April 2024) until the decree of 28 November 2025 replaced art. 2 § 1 from 15 December 2025. The wording in force from 15 December 2025 is lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a (and lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3 for the always-admitted vehicles); the amending decree of 2023 itself is lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3.",
+          "The emission stages are defined in art. 2 § 6 of the government decree, which is not quoted here. The 2017 wording for T is lk-bffff4e5-fd40-4d86-8b02-deca459886f3.",
+          "A pending annulment action against the decree of 28 November 2025 is recorded in Codex metadata (see lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223); what an annulment would mean for the 2023 wording was not examined. Municipal regulations may have announced dates based on the 2023 wording; they were not read here. Flie ships no zone criteria (ADR 0035); this is history and context for a company that records LEZ facts per vehicle.",
+          "LR5 improvement 2026-12-25: split from the compound record lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036, which joined the separately numbered points 2°, 3° and 4° and the second paragraph of art. 2 § 1 in the 2023 wording; this record states only the conditions for category T (3°). Quotations re-read against the archived text.",
+          "Research proposition, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original: the T conditions of the 2023 wording, from the same archived text."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-04-27",
+            "evidenceIds": [
+              "e1",
+              "e9",
+              "e10"
+            ],
+            "note": "The decree of 22 September 2023 replaced art. 2 § 1 of the government decree of 26 February 2016. It started six months after its publication; the preamble of the decree of 26 April 2024 and the Codex give 27 April 2024. Stage IIIb already applied before under an earlier wording."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2025-12-15",
+            "evidenceIds": [
+              "e11",
+              "e12",
+              "e7"
+            ],
+            "note": "Exclusive: 14 December 2025 was the last day. The decree of 28 November 2025 replaced art. 2 § 1 as a whole from 15 December 2025 and has no transitional clause. Stage IIIb stayed the requirement. The wording in force since then is in lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-76c807dd-9df4-4d7c-98b5-a226f334174b": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-76c807dd-9df4-4d7c-98b5-a226f334174b",
+        "kind": "threshold",
+        "title": "Flemish low-emission zones, access conditions for categories M and N under the 2023 wording (government decree of 26 February 2016, art. 2 § 1, first paragraph, 2°, as replaced by the decree of 22 September 2023; historical, applicable from 27 April 2024 to 14 December 2025): diesel at least Euro IV/4 (or Euro III/3 with a certified soot filter capturing at least 30%) or petrol or natural gas at least Euro I/1 from 1 March 2016 to 31 December 2019; diesel at least Euro V/5 or petrol or natural gas at least Euro II/2 from 1 January 2020 to 31 December 2025; stricter stages for 2026, 2027, 2028 to 2030, 2031 to 2034 and from 2035 that never took effect because the decree of 28 November 2025 replaced § 1 from 15 December 2025",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1° paragraaf 1 wordt vervangen door wat volgt:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "2° de motorvoertuigen van de categorie M en N die voldoen aan de volgende voorwaarden:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "a) vanaf 1 maart 2016 tot en met 31 december 2019: een van de volgende soorten motorvoertuigen:"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1) motorvoertuigen waarvan de dieselmotor ten minste voldoet aan Euronorm IV of 4;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "2) motorvoertuigen waarvan de dieselmotor voldoet aan Euronorm III of 3, op voorwaarde dat die voertuigen uitgerust zijn met een roetfilter die de bevoegde instantie heeft gecertificeerd en die minstens 30% van het roet opvangt;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "3) motorvoertuigen waarvan de benzine- of aardgasmotor ten minste voldoet aan Euronorm I of 1;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "b) vanaf 1 januari 2020 tot en met 31 december 2025: een van de volgende soorten motorvoertuigen:"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1) motorvoertuigen waarvan de dieselmotor ten minste voldoet aan Euronorm V of 5;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "2) motorvoertuigen waarvan de benzine- of aardgasmotor ten minste voldoet aan Euronorm II of 2;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "c) vanaf 1 januari 2026 tot en met 31 december 2026: een van de volgende soorten motorvoertuigen:"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1) motorvoertuigen van de categorie M en de categorie N waarvan de dieselmotor ten minste voldoet aan Euronorm VI of 6;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "2) motorvoertuigen van de categorie M en de categorie N waarvan de benzine- of aardgasmotor ten minste voldoet aan Euronorm III of 3;"
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "d) vanaf 1 januari 2027 tot en met 31 december 2027: een van de volgende soorten motorvoertuigen:"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1) motorvoertuigen van de categorie M1, de categorie M2, klasse III of B, de categorie M3, klasse III of B en de categorie N waarvan de dieselmotor ten minste voldoet aan Euronorm VI of 6;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "2) motorvoertuigen van de categorie M1, de categorie M2, klasse III of B, de categorie M3, klasse III of B en de categorie N waarvan de benzine- of aardgasmotor ten minste voldoet aan Euronorm III of 3;"
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "e) vanaf 1 januari 2028 tot en met 31 december 2030: een van de volgende soorten motorvoertuigen:"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1) motorvoertuigen van de categorie M1, de categorie M2, klasse III of B en de categorie N waarvan de dieselmotor ten minste voldoet aan Euronorm 6d;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "2) motorvoertuigen van de categorie M2, klasse III of B, de categorie M3, klasse III of B en de categorie N waarvan de dieselmotor ten minste voldoet aan Euronorm VI;"
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "3) motorvoertuigen van de categorie M1, de categorie M2, klasse III of B, de categorie M3, klasse III of B en de categorie N waarvan de benzine- of aardgasmotor ten minste voldoet aan Euronorm IV of 4;"
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "f) vanaf 1 januari 2031 tot en met 31 december 2034: een van de volgende soorten motorvoertuigen:"
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1) motorvoertuigen van de categorie M2, klasse III of B, de categorie M3, klasse III of B, de categorie N2 en de categorie N3 waarvan de dieselmotor ten minste voldoet aan Euronorm VI;"
+          },
+          {
+            "id": "e22",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "2) motorvoertuigen van de categorie M2, klasse III of B, van de categorie N1, klasse II of III en van de categorie N2 waarvan de dieselmotor ten minste voldoet aan Euronorm 6d;"
+          },
+          {
+            "id": "e23",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "3) motorvoertuigen van de categorie M1, de categorie M2, klasse III of B, de categorie M3, klasse III of B en de categorie N waarvan de benzine- of aardgasmotor ten minste voldoet aan Euronorm VI of 6;"
+          },
+          {
+            "id": "e24",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "g) vanaf 1 januari 2035: motorvoertuigen van de categorie M2, klasse III of klasse B, de categorie M3, klasse III of klasse B, de categorie N2 en de categorie N3 waarvan de benzine-, aardgas- of dieselmotor ten minste voldoet aan Euronorm VIe;"
+          },
+          {
+            "id": "e25",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "versionId": "1535065",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "b) vanaf 1 januari 2020:"
+          },
+          {
+            "id": "e26",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-a054d158df4241ca25d91d1a",
+            "versionId": "1485905",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking 6 maanden na de bekendmaking ervan in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e27",
+            "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+            "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4",
+            "passageId": "p-4636eb36b2602903b8cccd3a",
+            "versionId": "1503777",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "omdat op 27 april 2024 de wijzigingen aan het LEZ-besluit in werking treden"
+          },
+          {
+            "id": "e28",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "versionId": "1535065",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "wordt paragraaf 1 vervangen door wat volgt:"
+          },
+          {
+            "id": "e29",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b310428ff76e687f962ed399",
+            "versionId": "1535068",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 15 december 2025."
+          }
+        ],
+        "actor": {
+          "text": "Holder or driver of a motor vehicle of category M or N entering a Flemish LEZ.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "Under the 2023 wording, an M or N vehicle had access to a LEZ if it met one of the conditions for its fuel and the period concerned.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "1 March 2016 to 31 December 2019: diesel at least Euro IV or 4; diesel Euro III or 3 with a soot filter certified by the competent body capturing at least 30% of soot; petrol or natural gas at least Euro I or 1.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "1 January 2020 to 31 December 2025: diesel at least Euro V or 5; petrol or natural gas at least Euro II or 2.",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "text": "Planned, never applied: 1 January to 31 December 2026: M and N diesel at least Euro VI or 6; petrol or natural gas at least Euro III or 3.",
+            "evidenceIds": [
+              "e10",
+              "e11",
+              "e12",
+              "e28",
+              "e29"
+            ]
+          },
+          {
+            "text": "Planned, never applied: 1 January to 31 December 2027: M1, M2 and M3 of class III or B and N, diesel at least Euro VI or 6, petrol or natural gas at least Euro III or 3.",
+            "evidenceIds": [
+              "e13",
+              "e14",
+              "e15",
+              "e28",
+              "e29"
+            ]
+          },
+          {
+            "text": "Planned, never applied: 1 January 2028 to 31 December 2030: diesel at least Euro 6d for M1, M2 class III or B and N, or at least Euro VI for M2 and M3 class III or B and N; petrol or natural gas at least Euro IV or 4 for M1, M2 and M3 class III or B and N.",
+            "evidenceIds": [
+              "e16",
+              "e17",
+              "e18",
+              "e19",
+              "e28",
+              "e29"
+            ]
+          },
+          {
+            "text": "Planned, never applied: 1 January 2031 to 31 December 2034: diesel at least Euro VI for M2 and M3 class III or B, N2 and N3, or at least Euro 6d for M2 class III or B, N1 class II or III and N2; petrol or natural gas at least Euro VI or 6 for M1, M2 and M3 class III or B and N.",
+            "evidenceIds": [
+              "e20",
+              "e21",
+              "e22",
+              "e23",
+              "e28",
+              "e29"
+            ]
+          },
+          {
+            "text": "Planned, never applied: from 1 January 2035: M2 and M3 of class III or class B, N2 and N3 with a petrol, natural gas or diesel engine of at least Euro VIe.",
+            "evidenceIds": [
+              "e24",
+              "e28",
+              "e29"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "This wording applied from 27 April 2024: the decree of 22 September 2023 entered into force six months after publication, and the decree of 26 April 2024 states that the changes enter into force on 27 April 2024.",
+            "evidenceIds": [
+              "e26",
+              "e27"
+            ]
+          },
+          {
+            "text": "The decree of 28 November 2025 replaced art. 2 § 1 from 15 December 2025.",
+            "evidenceIds": [
+              "e28",
+              "e29"
+            ]
+          },
+          {
+            "text": "The 2025 wording keeps for M and N only the stage from 1 March 2016 to 31 December 2019 and a stage 'from 1 January 2020' without end date, so the stages from 1 January 2026 of the 2023 wording never took effect.",
+            "evidenceIds": [
+              "e28",
+              "e25",
+              "e29"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Successors of lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036: lk-76c807dd-9df4-4d7c-98b5-a226f334174b (categories M and N, art. 2 § 1, first paragraph, 2°), lk-307e7e57-9e3d-491c-a35d-11b6410f0aef (category T, 3°), lk-81e0bab0-38ba-4889-8a90-c2e98896e33e (vehicles always admitted, 4°, points a) to l), with points m) and n) added in 2024) and lk-8ef552e0-68e2-417e-982f-d0d38536c638 (LPG, natural gas, bio-ethanol and hybrid vehicles, second paragraph), all in the 2023 wording.",
+          "Quoted from the Codex Vlaanderen copy of the Flemish government decree of 22 September 2023 (source flemish-lez-amendment-decree-2023-09-22, Codex document 1038882). The version dates the check prints are Codex's article-version dates; they are the dates the amendments took effect in the consolidated decree, not dates read from a Gazette.",
+          "Historical wording: it applied from 27 April 2024 (six months after publication; the date is stated in the preamble of the decree of 26 April 2024) until the decree of 28 November 2025 replaced art. 2 § 1 from 15 December 2025. The wording in force from 15 December 2025 is lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a (and lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3 for the always-admitted vehicles); the amending decree of 2023 itself is lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3.",
+          "Point 1° (motor vehicles outside categories M, N and T are admitted), the always-admitted vehicles of 4° and the fuel and hybrid rule of the second paragraph are not stated here. The 2017 wording for M and N is lk-e0d92153-7351-4c90-af85-44b80950ee16.",
+          "A pending annulment action against the decree of 28 November 2025 is recorded in Codex metadata (see lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223); what an annulment would mean for the 2023 wording was not examined. Municipal regulations may have announced dates based on the 2023 wording; they were not read here. Flie ships no zone criteria (ADR 0035); this is history and context for a company that records LEZ facts per vehicle.",
+          "LR5 improvement 2026-12-25: split from the compound record lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036, which joined the separately numbered points 2°, 3° and 4° and the second paragraph of art. 2 § 1 in the 2023 wording; this record states only the conditions for categories M and N (2°). Quotations re-read against the archived text.",
+          "Research proposition, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original: the M and N conditions of the 2023 wording, from the same archived text."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-04-27",
+            "evidenceIds": [
+              "e1",
+              "e26",
+              "e27"
+            ],
+            "note": "The decree of 22 September 2023 replaced art. 2 § 1 of the government decree of 26 February 2016. It started six months after its publication; the preamble of the decree of 26 April 2024 and the Codex give 27 April 2024. Diesel Euro V/5 and petrol or gas Euro II/2 already applied before under an earlier wording."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2025-12-15",
+            "evidenceIds": [
+              "e28",
+              "e29"
+            ],
+            "note": "Exclusive: 14 December 2025 was the last day. The decree of 28 November 2025 replaced art. 2 § 1 as a whole from 15 December 2025 and has no transitional clause. Those two requirements stayed. The wording in force since then is in lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-81e0bab0-38ba-4889-8a90-c2e98896e33e",
+        "kind": "exception",
+        "title": "Flemish low-emission zones, vehicles always admitted under the 2023 wording (government decree of 26 February 2016, art. 2 § 1, first paragraph, 4°, as replaced by the decree of 22 September 2023 and completed by the decree of 26 April 2024; historical, points a) to l) applicable from 27 April 2024 and points m) and n) from 16 May 2024, all to 14 December 2025): regardless of points 1° to 3°, always admitted were electric and hydrogen vehicles, priority vehicles, exceptional vehicles with a valid permit, armed-forces vehicles, vehicles linked to an increased-allowance holder with the special parking card, adapted vehicles for persons with a disability, vehicles of registered caregivers with social benefit where the person cared for or the plate holder lives in the LEZ, vehicles with automatic transmission for card holders with driving-fitness code 10.02 (each of these four for five years), vehicles used under the 2012 decree on transport of persons with a disability, vehicles with an integrated wheelchair system (not certain M2 and M3 classes; five years), mobile cranes, T vehicles below 130 kW until 31 December 2030 and, from the decree of 26 April 2024, vehicles in use for more than thirty years (foreign-registered for five years; Belgian under an art. 4 § 2 plate of the ministerial decree of 23 July 2001)",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1° paragraaf 1 wordt vervangen door wat volgt:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "4° in afwijking van punt 1°, 2° en 3° zijn al de volgende voertuigen altijd toegelaten:"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "a) elektrische voertuigen of door waterstof aangedreven voertuigen;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "b) de prioritaire voertuigen, vermeld in artikel 37 van de Wegcode;"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "c) uitzonderlijke voertuigen als vermeld in artikel 3 van het koninklijk besluit van 2 juni 2010 betreffende het wegverkeer van uitzonderlijke voertuigen, die beschikken over een geldige vergunning;"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "d) de voertuigen van de krijgsmacht;"
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "e) de voertuigen waarvan de titularis van de nummerplaat of een persoon die gedomicilieerd is of in het verblijfsregister opgenomen is op hetzelfde adres als de titularis van de nummerplaat, recht heeft op een verhoogde tegemoetkoming en houder is van de speciale kaart, vermeld in artikel 27.4.3 van de Wegcode. De toegang geldt voor vijf jaar;"
+          },
+          {
+            "id": "e8",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "f) de voertuigen die aangepast zijn voor het vervoer van personen met een handicap of voor het besturen door een persoon met een handicap, waarvoor de bevoegde overheidsinstantie een goedkeuring van de aanpassing van een voertuig heeft afgeleverd, en waarbij de titularis van de nummerplaat of een persoon die gedomicilieerd is of in het verblijfsregister opgenomen is op het adres van de titularis van de nummerplaat, houder is van de speciale kaart, vermeld in artikel 27.4.3 van de Wegcode, of van een daarmee gelijkgesteld document als vermeld in artikel 27.4.1 van de Wegcode. De toegang geldt voor vijf jaar;"
+          },
+          {
+            "id": "e9",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-f0aae65fc568aab35e5e7188",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "g) de voertuigen waarvan de titularis van de nummerplaat of een persoon die gedomicilieerd is op het adres van de titularis van de nummerplaat, geregistreerd is als mantelzorger met sociaal voordeel en waarbij de zorgvrager of de titularis van de nummerplaat gedomicilieerd is in de LEZ. De toegang geldt voor vijf jaar;"
+          },
+          {
+            "id": "e10",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-7bbc98139f770ebf4aef1ca9",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "h) de voertuigen die voorzien zijn van een automatische schakeling, waarbij de titularis van de nummerplaat of een persoon die gedomicilieerd is op het adres van de titularis van de nummerplaat, houder is van de speciale kaart, vermeld in artikel 27.4.3 van de Wegcode, of van een daarmee gelijkgesteld document als vermeld in artikel 27.4.1 van de Wegcode en bovendien beschikt over een rijgeschiktheidsattest waarop de code 10.02 vermeld wordt. De toegang geldt voor vijf jaar;"
+          },
+          {
+            "id": "e11",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-7bbc98139f770ebf4aef1ca9",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "i) de voertuigen die aangepast zijn voor het vervoer van personen met een handicap en die worden ingeschakeld in het kader van het decreet van 21 december 2012 tot compensatie van de openbaredienstverplichting tot het vervoer van personen met een handicap of een ernstig beperkte mobiliteit;"
+          },
+          {
+            "id": "e12",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-7bbc98139f770ebf4aef1ca9",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "j) de voertuigen die uitgerust zijn met een geïntegreerd systeem dat in of aan het voertuig gemonteerd is en dat bestemd is om te worden gebruikt om de rolstoel samen met de gebruiker in het voertuig te plaatsen, en die geen voertuigen zijn als vermeld in punt e), f), g) of i)."
+          },
+          {
+            "id": "e13",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-7bbc98139f770ebf4aef1ca9",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "De voormelde afwijking wordt niet toegekend aan de voertuigen van de categorie M2 en M3 voor klasse A, koetswerkcode CV, klasse I, koetswerkcode CE, CF, CG en CH en klasse II, koetswerkcode CM, CN, CO en CP als vermeld in artikel 1, §1, van het koninklijk besluit van 15 maart 1968. De toegang geldt voor vijf jaar;"
+          },
+          {
+            "id": "e14",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-7bbc98139f770ebf4aef1ca9",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "k) mobiele kranen als vermeld in artikel 1, §2, 74, van het koninklijk besluit van 15 maart 1968;"
+          },
+          {
+            "id": "e15",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-7bbc98139f770ebf4aef1ca9",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "l) tot en met 31 december 2030: de motorvoertuigen van de categorie T met een vermogen lager dan 130kW."
+          },
+          {
+            "id": "e16",
+            "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+            "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4",
+            "passageId": "p-ac52739bd3a3f411b4e55eb5",
+            "versionId": "1503778",
+            "versionStart": "2024-05-16",
+            "versionEnd": "",
+            "quote": "worden een punt m) en n) toegevoegd, die luiden als volgt:"
+          },
+          {
+            "id": "e17",
+            "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+            "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4",
+            "passageId": "p-ac52739bd3a3f411b4e55eb5",
+            "versionId": "1503778",
+            "versionStart": "2024-05-16",
+            "versionEnd": "",
+            "quote": "m) de voertuigen die niet in België ingeschreven zijn die sedert meer dan dertig jaar in gebruik zijn genomen. De toegang geldt voor 5 jaar;"
+          },
+          {
+            "id": "e18",
+            "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+            "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4",
+            "passageId": "p-ac52739bd3a3f411b4e55eb5",
+            "versionId": "1503778",
+            "versionStart": "2024-05-16",
+            "versionEnd": "",
+            "quote": "n) de voertuigen ingeschreven in België onder één van de kentekenplaten bedoeld in artikel 4, § 2 van het ministerieel besluit van 23 juli 2001 betreffende de inschrijving van voertuigen, indien ze sedert meer dan dertig jaar in gebruik zijn genomen."
+          },
+          {
+            "id": "e19",
+            "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+            "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4",
+            "passageId": "p-47047d7638a6f757253f78fa",
+            "versionId": "1503780",
+            "versionStart": "2024-05-16",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op de datum van de bekendmaking ervan in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e20",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-a054d158df4241ca25d91d1a",
+            "versionId": "1485905",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking 6 maanden na de bekendmaking ervan in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e21",
+            "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+            "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4",
+            "passageId": "p-4636eb36b2602903b8cccd3a",
+            "versionId": "1503777",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "omdat op 27 april 2024 de wijzigingen aan het LEZ-besluit in werking treden"
+          },
+          {
+            "id": "e22",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "versionId": "1535065",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "wordt paragraaf 1 vervangen door wat volgt:"
+          },
+          {
+            "id": "e23",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b310428ff76e687f962ed399",
+            "versionId": "1535068",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 15 december 2025."
+          }
+        ],
+        "actor": {
+          "text": "Holder or driver of a motor vehicle entering a Flemish LEZ that falls under one of the listed groups; for points e) to h) the plate holder or a person at the plate holder's address as specified.",
+          "evidenceIds": [
+            "e2",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        "action": {
+          "text": "Under the 2023 wording, the listed vehicles had access to a LEZ regardless of points 1°, 2° and 3°.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "a) electric or hydrogen-powered vehicles; b) priority vehicles of art. 37 of the Highway Code; c) exceptional vehicles of art. 3 of the royal decree of 2 June 2010 with a valid permit; d) armed-forces vehicles.",
+            "evidenceIds": [
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "text": "e) vehicles whose plate holder, or a person domiciled or in the residence register at the same address, is entitled to an increased allowance and holds the special card of art. 27.4.3 of the Highway Code; access for five years.",
+            "evidenceIds": [
+              "e7"
+            ]
+          },
+          {
+            "text": "f) vehicles adapted for transporting or for being driven by a person with a disability, with an approval of the adaptation by the competent authority, where the plate holder or a person at the holder's address holds the special card of art. 27.4.3 or an equivalent document of art. 27.4.1 of the Highway Code; access for five years.",
+            "evidenceIds": [
+              "e8"
+            ]
+          },
+          {
+            "text": "g) vehicles whose plate holder or a person domiciled at the holder's address is registered as caregiver with social benefit, where the person cared for or the plate holder is domiciled in the LEZ; access for five years.",
+            "evidenceIds": [
+              "e9"
+            ]
+          },
+          {
+            "text": "h) vehicles with automatic transmission where the plate holder or a person domiciled at the holder's address holds the special card or an equivalent document and a driving-fitness certificate stating code 10.02; access for five years.",
+            "evidenceIds": [
+              "e10"
+            ]
+          },
+          {
+            "text": "i) vehicles adapted for transporting persons with a disability used under the decree of 21 December 2012 on the public-service obligation for transport of persons with a disability or severely reduced mobility.",
+            "evidenceIds": [
+              "e11"
+            ]
+          },
+          {
+            "text": "j) vehicles with an integrated system to place the wheelchair with its user in the vehicle, other than vehicles of e), f), g) or i); not granted to M2 and M3 vehicles of class A, body code CV, class I, body codes CE, CF, CG and CH, and class II, body codes CM, CN, CO and CP (art. 1 § 1 of the royal decree of 15 March 1968); access for five years.",
+            "evidenceIds": [
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "text": "k) mobile cranes of art. 1 § 2, 74 of the royal decree of 15 March 1968; l) until 31 December 2030, T vehicles with a power below 130 kW.",
+            "evidenceIds": [
+              "e14",
+              "e15"
+            ]
+          },
+          {
+            "text": "Added by art. 1 of the decree of 26 April 2024: m) vehicles not registered in Belgium first put into service more than thirty years ago, access for five years; n) vehicles registered in Belgium under one of the plates of art. 4 § 2 of the ministerial decree of 23 July 2001, if first put into service more than thirty years ago.",
+            "evidenceIds": [
+              "e16",
+              "e17",
+              "e18"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "This wording applied from 27 April 2024: the decree of 22 September 2023 entered into force six months after publication, and the decree of 26 April 2024 states that the changes enter into force on 27 April 2024.",
+            "evidenceIds": [
+              "e20",
+              "e21"
+            ]
+          },
+          {
+            "text": "Points m) and n) took effect on publication of the decree of 26 April 2024; Codex dates that version 16 May 2024.",
+            "evidenceIds": [
+              "e16",
+              "e19"
+            ]
+          },
+          {
+            "text": "The decree of 28 November 2025 replaced art. 2 § 1 from 15 December 2025.",
+            "evidenceIds": [
+              "e22",
+              "e23"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Five years of access for e), f), g), h), j) and m); T below 130 kW; vehicles over thirty years in m) and n).",
+            "evidenceIds": [
+              "e7",
+              "e8",
+              "e9",
+              "e10",
+              "e13",
+              "e15",
+              "e17",
+              "e18"
+            ]
+          }
+        ],
+        "limitations": [
+          "Successors of lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036: lk-76c807dd-9df4-4d7c-98b5-a226f334174b (categories M and N, art. 2 § 1, first paragraph, 2°), lk-307e7e57-9e3d-491c-a35d-11b6410f0aef (category T, 3°), lk-81e0bab0-38ba-4889-8a90-c2e98896e33e (vehicles always admitted, 4°, points a) to l), with points m) and n) added in 2024) and lk-8ef552e0-68e2-417e-982f-d0d38536c638 (LPG, natural gas, bio-ethanol and hybrid vehicles, second paragraph), all in the 2023 wording.",
+          "Quoted from the Codex Vlaanderen copy of the Flemish government decree of 22 September 2023 (source flemish-lez-amendment-decree-2023-09-22, Codex document 1038882). The version dates the check prints are Codex's article-version dates; they are the dates the amendments took effect in the consolidated decree, not dates read from a Gazette.",
+          "Historical wording: it applied from 27 April 2024 (six months after publication; the date is stated in the preamble of the decree of 26 April 2024) until the decree of 28 November 2025 replaced art. 2 § 1 from 15 December 2025. The wording in force from 15 December 2025 is lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a (and lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3 for the always-admitted vehicles); the amending decree of 2023 itself is lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3.",
+          "Registration duties for some of these groups (art. 4 of the government decree) are in other records, for example lk-9e7a2713-91dc-49d1-9ddb-e3ac19d1d7f6; the definitions used in the points (for example caregiver with social benefit) and the Highway Code and royal decrees referred to were not read. Plug-in hybrids are not in this list. The 2017 wording of the list is lk-676dac31-6049-4efc-8015-6664d1c266d2.",
+          "A pending annulment action against the decree of 28 November 2025 is recorded in Codex metadata (see lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223); what an annulment would mean for the 2023 wording was not examined. Municipal regulations may have announced dates based on the 2023 wording; they were not read here. Flie ships no zone criteria (ADR 0035); this is history and context for a company that records LEZ facts per vehicle.",
+          "LR5 improvement 2026-12-25: split from the compound record lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036, which joined the separately numbered points 2°, 3° and 4° and the second paragraph of art. 2 § 1 in the 2023 wording; this record states only the vehicles always admitted (4°), now with the complete list of points a) to l) and the points m) and n) added in 2024. Quotations re-read against the archived text.",
+          "Research proposition, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
+            "evidenceIds": [
+              "e1",
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original: the always-admitted vehicles of the 2023 wording, from the same archived text."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-05-16",
+            "evidenceIds": [
+              "e16",
+              "e19",
+              "e1",
+              "e20",
+              "e21"
+            ],
+            "note": "Latest start among the parts of the list: points m) and n), for vehicles over thirty years old, were added by the decree of 26 April 2024, which started on its publication (art. 3); the Codex gives 16 May 2024. Points a) to l) applied from 27 April 2024, when the decree of 22 September 2023 replaced art. 2 § 1. The Gazette pages are not archived."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2025-12-15",
+            "evidenceIds": [
+              "e22",
+              "e23"
+            ],
+            "note": "Exclusive: 14 December 2025 was the last day. The decree of 28 November 2025 replaced art. 2 § 1 as a whole from 15 December 2025 and has no transitional clause. The new § 1 keeps the list of points a) to n); it is in lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-8ef552e0-68e2-417e-982f-d0d38536c638": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8ef552e0-68e2-417e-982f-d0d38536c638",
+        "kind": "definition",
+        "title": "Flemish low-emission zones, fuel equivalence under the 2023 wording (government decree of 26 February 2016, art. 2 § 1, second paragraph, as replaced by the decree of 22 September 2023; historical, applicable from 27 April 2024 to 14 December 2025): for the decree, vehicles running on LPG, natural gas or bio-ethanol are treated as vehicles with a petrol engine, and hybrid vehicles get access on the basis of their combustion engine",
+        "jurisdiction": "BE-VLG",
+        "regulatoryIds": [
+          "REG-a369e077-a654-4e3f-b307-d2831aaaa87f"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-77edff6124651ccc0d87333c",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "1° paragraaf 1 wordt vervangen door wat volgt:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-7bbc98139f770ebf4aef1ca9",
+            "versionId": "1485901",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "Voor de toepassing van dit besluit worden voertuigen die werken op lpg, aardgas of bio-ethanol, gelijkgesteld met een voertuig met een benzinemotor. Hybridevoertuigen krijgen toegang op basis van hun verbrandingsmotor.”"
+          },
+          {
+            "id": "e3",
+            "sourceId": "flemish-lez-amendment-decree-2023-09-22",
+            "sourceSha256": "64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366",
+            "passageId": "p-a054d158df4241ca25d91d1a",
+            "versionId": "1485905",
+            "versionStart": "2024-04-27",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking 6 maanden na de bekendmaking ervan in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e4",
+            "sourceId": "flemish-lez-amendment-decree-2024-04-26",
+            "sourceSha256": "1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4",
+            "passageId": "p-4636eb36b2602903b8cccd3a",
+            "versionId": "1503777",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "omdat op 27 april 2024 de wijzigingen aan het LEZ-besluit in werking treden"
+          },
+          {
+            "id": "e5",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b6f2c08f8db2b3ab8b7bdbf2",
+            "versionId": "1535065",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "wordt paragraaf 1 vervangen door wat volgt:"
+          },
+          {
+            "id": "e6",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-b310428ff76e687f962ed399",
+            "versionId": "1535068",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "Dit besluit treedt in werking op 15 december 2025."
+          },
+          {
+            "id": "e7",
+            "sourceId": "flemish-lez-government-decree-2025-11-28",
+            "sourceSha256": "50ba0600b5fb4532ad2e3047e03be855219c18169eabbb253126d4b59ef7c404",
+            "passageId": "p-a354e8a9fef68c3e5fc882bc",
+            "versionId": "1535065",
+            "versionStart": "2025-12-15",
+            "versionEnd": "",
+            "quote": "Voor de toepassing van dit besluit worden voertuigen die werken op lpg, aardgas of bio-ethanol, gelijkgesteld met een voertuig met een benzinemotor. Hybridevoertuigen krijgen toegang op basis van hun verbrandingsmotor."
+          }
+        ],
+        "actor": {
+          "text": "No actor: an interpretation rule for applying the access conditions of the government decree.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        "action": {
+          "text": "LPG, natural gas and bio-ethanol vehicles count as petrol vehicles; hybrid vehicles are judged on their combustion engine.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "This wording applied from 27 April 2024: the decree of 22 September 2023 entered into force six months after publication, and the decree of 26 April 2024 states that the changes enter into force on 27 April 2024.",
+            "evidenceIds": [
+              "e3",
+              "e4"
+            ]
+          },
+          {
+            "text": "The decree of 28 November 2025 replaced art. 2 § 1 from 15 December 2025.",
+            "evidenceIds": [
+              "e5",
+              "e6"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "Successors of lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036: lk-76c807dd-9df4-4d7c-98b5-a226f334174b (categories M and N, art. 2 § 1, first paragraph, 2°), lk-307e7e57-9e3d-491c-a35d-11b6410f0aef (category T, 3°), lk-81e0bab0-38ba-4889-8a90-c2e98896e33e (vehicles always admitted, 4°, points a) to l), with points m) and n) added in 2024) and lk-8ef552e0-68e2-417e-982f-d0d38536c638 (LPG, natural gas, bio-ethanol and hybrid vehicles, second paragraph), all in the 2023 wording.",
+          "Quoted from the Codex Vlaanderen copy of the Flemish government decree of 22 September 2023 (source flemish-lez-amendment-decree-2023-09-22, Codex document 1038882). The version dates the check prints are Codex's article-version dates; they are the dates the amendments took effect in the consolidated decree, not dates read from a Gazette.",
+          "Historical wording: it applied from 27 April 2024 (six months after publication; the date is stated in the preamble of the decree of 26 April 2024) until the decree of 28 November 2025 replaced art. 2 § 1 from 15 December 2025. The wording in force from 15 December 2025 is lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a (and lk-cd79b01a-eebc-4ca1-b72f-0ef742478cc3 for the always-admitted vehicles); the amending decree of 2023 itself is lk-5f794f4e-13c4-4abd-ba45-8a930abeb0d3.",
+          "The 2025 wording (in force from 15 December 2025) closes with the same sentence on LPG, natural gas, bio-ethanol and hybrid vehicles, so the rule itself continues; for today use lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a.",
+          "A pending annulment action against the decree of 28 November 2025 is recorded in Codex metadata (see lk-bafa4bb9-15fd-487e-9d5b-351d96a5b223); what an annulment would mean for the 2023 wording was not examined. Municipal regulations may have announced dates based on the 2023 wording; they were not read here. Flie ships no zone criteria (ADR 0035); this is history and context for a company that records LEZ facts per vehicle.",
+          "LR5 improvement 2026-12-25: split from the compound record lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036, which joined the separately numbered points 2°, 3° and 4° and the second paragraph of art. 2 § 1 in the 2023 wording; this record states only the fuel and hybrid rule (second paragraph). Quotations re-read against the archived text.",
+          "Research proposition, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-8af354ae-d323-4ab8-ac6e-2b9b836c3036",
+            "evidenceIds": [
+              "e2"
+            ],
+            "note": "Atomic successor of the compound original: the fuel and hybrid rule of the 2023 wording, from the same archived text."
+          }
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2024-04-27",
+            "evidenceIds": [
+              "e1",
+              "e3",
+              "e4"
+            ],
+            "note": "The decree of 22 September 2023 replaced art. 2 § 1 of the government decree of 26 February 2016. It started six months after its publication; the preamble of the decree of 26 April 2024 and the Codex give 27 April 2024. How these vehicles were treated before was not examined."
+          },
+          "applicationUntil": {
+            "status": "KNOWN",
+            "value": "2025-12-15",
+            "evidenceIds": [
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "note": "Exclusive: 14 December 2025 was the last day. The decree of 28 November 2025 replaced art. 2 § 1 as a whole from 15 December 2025 and has no transitional clause. The new § 1 closes with the same words, so the rule itself continues. The wording in force since then is in lk-b3713c2a-3d5b-47e4-9d66-5f21c75e2d1a."
+          },
+          "verifiedOn": "2026-12-25"
+        }
+      },
+      "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9",
+        "kind": "obligation",
+        "title": "Brudalex art. 3.7.1 § 2 (sorting of waste listed in chapter 17 of the waste list): the waste holder sorts the waste listed in chapter 17 of the waste list, or transports it or has it transported to a permitted treatment facility for sorting; the exemptions of §§ 3 and 4 refer only to § 1 and do not mention § 2",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 2. De afvalstoffenhouder sorteert de afvalstoffen opgenomen in hoofdstuk 17 van de lijst van afvalstoffen of vervoert ze of laat ze vervoeren naar een toegelaten verwerkingsinrichting voor uitsortering."
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-8a8c23d6a792ded19845b76e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 3. De houder van afvalstoffen geproduceerd op bouw- en afbraakwerven die niet meldings- of milieuvergunningsplichtig zijn in de zin van de ordonnantie milieuvergunningen, is niet onderworpen aan de bepalingen van § 1 met uitzondering van de sortering van de gevaarlijke afvalstoffen."
+          },
+          {
+            "id": "e3",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-8a8c23d6a792ded19845b76e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 4. De houder van afvalstoffen die aan boord van voertuigen, treinen, vliegtuigen en schepen zijn ontstaan, is niet onderworpen aan de bepalingen van § 1 met uitzondering van de sortering van de gevaarlijke afvalstoffen."
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-4dfcdd07287c93158e825a6c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Inwerkingtreding : 23 januari 2017"
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-399537f03865a96254ff067e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 1 Huidig besluit treedt in werking 10 dagen na zijn publicatie in het Belgisch Staatsblad."
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-8a8c23d6a792ded19845b76e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<BESL 2022-06-23/14, art. 1.29, 005; Inwerkingtreding : 08-08-2022>"
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-1ff815e6ea54b2455ddb6842",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Besluit (brussel) van 23-06-2022 gepubliceerd op 29-07-2022"
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-1ff815e6ea54b2455ddb6842",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "3.7.1; 3.8.2"
+          }
+        ],
+        "actor": {
+          "text": "Holder of waste listed in chapter 17 of the waste list, in the Brussels-Capital Region.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Sorts that waste, or transports it or has it transported to a permitted treatment facility for sorting.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "No exemption from § 2 is stated: § 3 (building and demolition sites not subject to a declaration or environmental permit) and § 4 (waste arising on board vehicles, trains, aircraft and ships) exempt holders only from § 1, except for sorting hazardous waste; whether § 2 applies to those holders is therefore not lifted by the text.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [],
+        "quantities": [],
+        "limitations": [
+          "LR5 improvement 2026-12-25: split from lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587 (art. 3.7.1 §§ 1-3); this record holds § 2 only, which the 2022 replacement of § 1 did not change. The sixteen streams of § 1 with the § 3 and § 4 exemptions are lk-cdd56278-f35c-457d-8125-97b9d43531b1. Quotations re-checked against the archived text.",
+          "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (brussels-brudalex-2016, SHA-256 97fb31bc…; text updated to 13 February 2025 per its header), Dutch text. Its amendment list names the decree of 23 June 2022 (published 29 July 2022) as the last act changing art. 3.7.1; the decree of 17 September 2026 changes only arts. 3.8.7 and 3.8.10 to 3.8.12. The amending decrees themselves are not archived.",
+          "The waste list (Commission Decision 2000/532/EC, referred to in Brudalex art. 1.9) is not archived and was not read, so which waste falls under its chapter 17 is not stated here.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2017-01-23",
+            "evidenceIds": [
+              "e1",
+              "e4",
+              "e5",
+              "e6",
+              "e7",
+              "e8"
+            ],
+            "note": "Start of the Brussels waste decree of 1 December 2016 (Brudalex): ten days after its publication (art. 5.7 § 1), 23 January 2017 according to the Justel header. The only decree in the archived amendment list that names art. 3.7.1 is that of 23 June 2022, and the Justel note places its change in § 1 only. §§ 2, 3 and 4 are therefore read as original text. The amending decree is not archived."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the text updated to 13 February 2025; the decree of 17 September 2026 does not change this article. Later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 3.7.1 § 2 (chapter 17 waste sorted or taken to a sorting facility)."
+          }
+        ]
+      },
+      "lk-cdd56278-f35c-457d-8125-97b9d43531b1": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-cdd56278-f35c-457d-8125-97b9d43531b1",
+        "kind": "obligation",
+        "title": "Brudalex art. 3.7.1 §§ 1, 3 and 4 (separate collection of non-household waste, § 1 in the wording of the decree of 23 June 2022): under art. 19 of the waste ordinance, the holder of non-household waste sorts sixteen listed streams (PMD packaging, paper and cardboard, packaging glass, bio-waste, hazardous waste, extended-producer-responsibility waste and used cooking oil, textiles, metals, wood, hard plastics, expanded polystyrene, plastic film, plastic strapping, animal by-products, infectious care waste and rubble); holders of waste from building and demolition sites that need no declaration or environmental permit, and holders of waste arising on board vehicles, trains, aircraft and ships, are exempt from § 1 except for sorting hazardous waste; under art. 3.7.2 the streams may be collected in the same container or vehicle if kept apart in separate receptacles",
+        "jurisdiction": "BE-BRU",
+        "regulatoryIds": [
+          "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Art. 3.7.1.§ 1.[1 . Conform artikel 19 van de ordonnantie afvalstoffen sorteert de afvalstoffenhouder van andere dan huishoudelijke afvalstoffen de volgende stromen:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "1. afvalstoffen van PMD-verpakkingen zonder inhoud met een maximumvolume van 8 liter: plastic verpakkingen, metalen verpakkingen en drankkartons;\n2. afvalstoffen van papier en karton, droog en proper;\n3. afvalstoffen van kleurloos en gekleurd verpakkingsglas;\n4. bioafval bestaande uit volgende fracties:\na) biologisch afbreekbaar tuin- en parkafval;\nb) levensmiddelen- en keukenafval van kantoren, restaurants, groothandel, kantines, cateringfaciliteiten en winkels en vergelijkbare afvalstoffen van de levensmiddelenindustrie;\n5. gevaarlijke afvalstoffen;\n6. afvalstoffen die selectief ingezameld moeten worden in het kader van de uitgebreide producentenverantwoordelijkheid conform titel II van dit besluit en de afgewerkte voedingsolie en -vetten;\n7. textielafvalstoffen;\n8. metaalafvalstoffen;\n9. houtafvalstoffen;\n10. afvalstoffen van harde kunststoffen;\n11. afvalstoffen van geëxpandeerd polystyreen;\n12. afvalstoffen van plasticfolie andere dan de afvalstoffen bedoeld in punt 1;\n13. afvalstoffen van plastic spanbanden;\n14. dierlijke bijproducten, andere dan de afvalstoffen bedoeld in punten 4 en 6, volgens de bepalingen van hoofdstuk 5 van titel IV;\n15. risicohoudende afvalstoffen van de zorg, volgens de bepalingen van hoofdstuk 7 van titel IV;\n16. puin]1."
+          },
+          {
+            "id": "e4",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-8a8c23d6a792ded19845b76e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 3. De houder van afvalstoffen geproduceerd op bouw- en afbraakwerven die niet meldings- of milieuvergunningsplichtig zijn in de zin van de ordonnantie milieuvergunningen, is niet onderworpen aan de bepalingen van § 1 met uitzondering van de sortering van de gevaarlijke afvalstoffen."
+          },
+          {
+            "id": "e5",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-8a8c23d6a792ded19845b76e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<BESL 2022-06-23/14, art. 1.29, 005; Inwerkingtreding : 08-08-2022>"
+          },
+          {
+            "id": "e6",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-8a8c23d6a792ded19845b76e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "§ 4. De houder van afvalstoffen die aan boord van voertuigen, treinen, vliegtuigen en schepen zijn ontstaan, is niet onderworpen aan de bepalingen van § 1 met uitzondering van de sortering van de gevaarlijke afvalstoffen."
+          },
+          {
+            "id": "e7",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-8965177a059f3d222a656328",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "mogen in dezelfde container of in hetzelfde vervoersmiddel verzameld worden, voor zover deze stromen van elkaar gescheiden worden in verschillende houders.]1"
+          },
+          {
+            "id": "e8",
+            "sourceId": "brussels-brudalex-2016",
+            "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+            "passageId": "p-8965177a059f3d222a656328",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "(1)<BESL 2024-10-24/16, art. 1.17, 006; Inwerkingtreding : 01-08-2025>"
+          }
+        ],
+        "actor": {
+          "text": "Holder of non-household waste in the Brussels-Capital Region.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Sorts the listed streams: PMD packaging without contents of at most 8 litres, dry and clean paper and cardboard, colourless and coloured packaging glass, bio-waste (garden and park waste; food and kitchen waste of offices, restaurants, wholesale, canteens, catering and shops and similar food-industry waste), hazardous waste, waste to be collected separately under extended producer responsibility and used cooking oils and fats, textiles, metals, wood, hard plastics, expanded polystyrene, plastic film other than PMD, plastic strapping, animal by-products, infectious care waste, and rubble.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Art. 3.7.2 (in force 1 August 2025 per the archived note): the streams of art. 3.7.1 § 1 collected in the Brussels-Capital Region may be gathered in the same container or the same vehicle, provided they are kept apart in separate receptacles.",
+            "evidenceIds": [
+              "e7",
+              "e8"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "The holder of waste produced on building and demolition sites that are not subject to a declaration or an environmental permit under the permits ordinance is not subject to § 1, except for sorting hazardous waste (§ 3).",
+            "evidenceIds": [
+              "e4"
+            ]
+          },
+          {
+            "text": "The holder of waste arising on board vehicles, trains, aircraft and ships is not subject to § 1, except for sorting hazardous waste (§ 4).",
+            "evidenceIds": [
+              "e6"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "The archived note after the article gives 8 August 2022 as the entry into force of § 1 as replaced by the decree of 23 June 2022 (art. 1.29); whether every listed stream applied from that day is not established on the archived text (see legalValidity).",
+            "evidenceIds": [
+              "e5"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "PMD stream covers empty packaging of at most 8 litres.",
+            "evidenceIds": [
+              "e2"
+            ]
+          }
+        ],
+        "limitations": [
+          "LR5 improvement 2026-12-25: split from lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587 (art. 3.7.1 §§ 1-3); this record holds § 1 with the § 3 and § 4 exemptions, which refer only to § 1. The chapter 17 rule of § 2 is lk-c3f4d968-00b7-4d56-94cd-a3daccbd17d9. Added § 4 (vehicles) and art. 3.7.2 (same container if kept apart). The amending decree of 23 June 2022 with its own start and transitional clauses is not archived, so whether one of the listed streams started later than 8 August 2022 is not established. Quotations re-checked against the archived text.",
+          "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (brussels-brudalex-2016, SHA-256 97fb31bc…; text updated to 13 February 2025 per its header), Dutch text. Its amendment list names the decree of 23 June 2022 (published 29 July 2022) as the last act changing art. 3.7.1; the decree of 17 September 2026 changes only arts. 3.8.7 and 3.8.10 to 3.8.12. The amending decrees themselves are not archived.",
+          "Which building and demolition sites are subject to a declaration or permit is set by the classification list (rubric 28 for worksites; separate proposition) and was not verified here. Art. 19 of the waste ordinance is held by lk-42fec2de-ed96-4293-afd9-a796190dd23a.",
+          "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+        ],
+        "review": null,
+        "legalValidity": {
+          "applicationFrom": {
+            "status": "KNOWN",
+            "value": "2025-08-01",
+            "evidenceIds": [
+              "e8",
+              "e5"
+            ],
+            "note": "Latest start among the parts this record states: art. 3.7.2 (streams in one container or vehicle) has its present wording from 1 August 2025. § 1 with the sixteen streams was replaced by art. 1.29 of the decree of 23 June 2022 from 8 August 2022; §§ 3 and 4 are older. The decrees of 23 June 2022 and 24 October 2024 are not archived; the dates are those in the Justel notes, and a separate start for single streams was not checked."
+          },
+          "applicationUntil": {
+            "status": "OPEN_ENDED",
+            "note": "No end date in the text updated to 13 February 2025; the decree of 17 September 2026 does not change this article. Later amendments not checked."
+          },
+          "verifiedOn": "2026-12-25"
+        },
+        "relationships": [
+          {
+            "type": "SPLIT_FROM",
+            "target": "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+            "evidenceIds": [
+              "e1"
+            ],
+            "note": "Atomic successor: art. 3.7.1 § 1 with the § 3 and § 4 exemptions (sixteen streams for holders of non-household waste)."
+          }
+        ]
+      }
+    }
+  },
+  "baseCommit": "a1e375f364ef201d015b6f6a1c66078b04528960",
+  "createdAt": "2026-12-25T16:05:26Z",
+  "actor": {
+    "family": "Opus"
+  }
+}
