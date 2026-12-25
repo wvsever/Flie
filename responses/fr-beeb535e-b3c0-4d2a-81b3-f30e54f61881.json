@@ -1,0 +1,400 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-25T09:02:30Z",
+  "executorCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+  "requestCommit": "5f15a279c8680a501af4f3abd0f887764a5ac980",
+  "resourceUsage": {
+   "processCpuNanoseconds": 530054180,
+   "processPeakRssBytes": 1004949504,
+   "scope": "LINUX_EXECUTOR_PROCESS_WINDOW_V1",
+   "threadCpuNanoseconds": 530053849,
+   "waitedChildCpuNanoseconds": 8586000,
+   "waitedChildPeakRssBytes": 1004949504
+  },
+  "runAttempt": "1",
+  "runId": "51759463794",
+  "startedAt": "2026-12-25T09:02:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-beeb535e-b3c0-4d2a-81b3-f30e54f61881",
+ "requestSha256": "87d78106968ea5b1abcc9a4609ab5e242d8cea59fcc400a56618424b97b52fc8",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "2aa1b3654b1d13f4b0ab5138874b91bee4d127e9e582a976df3b9f1075578eb7",
+   "digestVersion": "2",
+   "executorCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+   "mainCommit": "b52a12575c4cbe4143df14732ad8348bc4f14f62",
+   "propositionDigests": {
+    "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a": "b107e0a2ff0fc8a11cca9999d50dd6a863d001f9905518e1453fc66161a4d972",
+    "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13": "09f655e24c096aa346300786d923675e258a75d54eded610e2435a8ee82f6e26",
+    "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31": "fbd36a9c0aa70e9f73793dea823615530d66464bc092d13302e4543097f9e507",
+    "lk-b43240ac-5d39-4fab-9abe-19606bedc483": "2d3022f8dc6568663c192b1cd59659eff7ef5ea4b7bdad02505ba3c51d4b66ee",
+    "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5": "3426fec3d45be6a5a0ece0c6c1b8bff5450d909030c3bce655bac67107a320d5",
+    "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec": "867990492caf7aaf3577333d12a85fd54de61de9a8a4ce9c0f53e3b2651eb44e",
+    "lk-fa70c132-f965-450c-bece-cb8492f22bad": "b11c3ae899ad4f01b33cbfbbc46f39fc9dd61fdf8987641b47436bb0b6318369",
+    "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074": "883e8618c3332ffe570d1be2572fc25058a4ab0635342c6441d5f5f3b0a06c88"
+   },
+   "sourcesDigest": "713440a548002cce45c112d109711b642670550ea3610b070f42dcdf27efb096",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "2513f2cf421d6adc123d3a7fc240c6458b7c9053c3739494f98cbdea996ef762",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "3f58d84627106ea97c043ccd0884d2203661a02f9bcff84c68a6d51e50340806"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "40c1024e4eb505ceeec50296aa112427f928561643afca08a57fff187c8cf8b4",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 40c1024e4eb5; this record has fbd36a9c0aa7",
+      "propositionId": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "fbd36a9c0aa70e9f73793dea823615530d66464bc092d13302e4543097f9e507",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8cc0195d918f2709bf13580e",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-08548d3c7884c36666f3d063",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-7b7799ee-2bc4-4dc8-8dfa-cf8ba885ab31",
+    "valid": true
+   },
+   {
+    "currentDigest": "10d7cbe392e58d64ee0908bc900a7a3f2290242d715254d3d7e3acfe9ed30415",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 10d7cbe392e5; this record has 867990492caf",
+      "propositionId": "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "867990492caf7aaf3577333d12a85fd54de61de9a8a4ce9c0f53e3b2651eb44e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0b4caf58b19318f49cd0a8f",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e0b4caf58b19318f49cd0a8f",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f2f2a703-2ac6-46eb-afc6-e43b4f5328ec",
+    "valid": true
+   },
+   {
+    "currentDigest": "aab0fe2069acb42a5ffec8165de88c18e3ae35f7ff0953496dc8171748314e78",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest aab0fe2069ac; this record has 3426fec3d45b",
+      "propositionId": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "3426fec3d45be6a5a0ece0c6c1b8bff5450d909030c3bce655bac67107a320d5",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-021d499dd05e11edb897b204",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-021d499dd05e11edb897b204",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-021d499dd05e11edb897b204",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-021d499dd05e11edb897b204",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-ce46be4facd1c609f4b68412",
+      "sourceId": "flemish-heritage-local-policy-amendment-2022-09-02",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-50ec3d7bdd948fc56bdb34e4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-f1ac6079-096c-428b-a6e0-4f09f3a36ef5",
+    "valid": true
+   },
+   {
+    "currentDigest": "999a7545e1c3c1a2fd1f4d13fe4adc8192c3b43d14b831707d69a4807af4e7ee",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 999a7545e1c3; this record has b11c3ae899ad",
+      "propositionId": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "b11c3ae899ad4f01b33cbfbbc46f39fc9dd61fdf8987641b47436bb0b6318369",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-bbfab584d3e0c34ec645c751",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-bbfab584d3e0c34ec645c751",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-bbfab584d3e0c34ec645c751",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bbfab584d3e0c34ec645c751",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-35603d55157c07652413cd83",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-49750c41df18e486690dea3e",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-fd3df827c718ed3bbcfbb248",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e8",
+      "passageId": "p-fd3df827c718ed3bbcfbb248",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e9",
+      "passageId": "p-fd3df827c718ed3bbcfbb248",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e10",
+      "passageId": "p-108654efafecca40f6170072",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e11",
+      "passageId": "p-41a1f0bd522afebc50b1dc80",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fa70c132-f965-450c-bece-cb8492f22bad",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "b107e0a2ff0fc8a11cca9999d50dd6a863d001f9905518e1453fc66161a4d972",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8cc0195d918f2709bf13580e",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-352af652db8dc45425ac221d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8cc0195d918f2709bf13580e",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-0d7638cf-46a8-4963-8bd3-efc28064f58a",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "2d3022f8dc6568663c192b1cd59659eff7ef5ea4b7bdad02505ba3c51d4b66ee",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-08548d3c7884c36666f3d063",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-48b447cdbbf192925474d73d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-352af652db8dc45425ac221d",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-08548d3c7884c36666f3d063",
+      "sourceId": "antwerp-lez-price-regulation-2026-2027",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-b43240ac-5d39-4fab-9abe-19606bedc483",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "09f655e24c096aa346300786d923675e258a75d54eded610e2435a8ee82f6e26",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0b4caf58b19318f49cd0a8f",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-472c2d62-7207-4e5c-ad77-4c55ff919c13",
+    "valid": true
+   },
+   {
+    "currentDigest": null,
+    "diagnostics": [],
+    "digest": "883e8618c3332ffe570d1be2572fc25058a4ab0635342c6441d5f5f3b0a06c88",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-e0b4caf58b19318f49cd0a8f",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-e0b4caf58b19318f49cd0a8f",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-fb6aced0-9732-4ef7-9caa-9ad6909b8074",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 4
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 4,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 8,
+   "valid": 8
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "claude-w25-imp",
+ "status": "OK"
+}
