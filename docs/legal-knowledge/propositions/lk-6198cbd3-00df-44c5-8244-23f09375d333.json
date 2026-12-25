@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6198cbd3-00df-44c5-8244-23f09375d333",
   "kind": "deadline",
   "title": "Direct-line levy (Energy Decree art. 14.3.1): assessment roll before 1 April of the year after the levy year and payment by the direct-line operator within two months after the assessment notice is sent (art. 14.3.5 § 1)",
@@ -134,7 +134,17 @@
   "limitations": [
     "Article 14.3.5 §§ 1 to 3, for the direct-line levy of article 14.3.1 only. The other mandatory notice contents and the roll particulars are in lk-e3b9289d-a1a8-4ed9-8ee8-44f62d0db4aa (roll) or not stated; the formal requirements of the § 2 appeal and the detailed rules the Flemish Government sets for it were not read.",
     "LR5 improvement 2026-12-24: after blind Opus initial reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-1e858cfaa01add3f935b7109) the record is scoped to the art. 14.3.1 direct-line levy and its operator as levy payer, with the § 2 appeal period and the § 3 reference to title III of the Flemish Tax Code; the roll and payment deadlines stay together as one § 1 assessment sequence with the actor of each named.",
+    "LR5 improvement 2026-12-25: split into lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe (roll deadline of the designated official), lk-bda66716-9753-4478-a796-f77bb6d83823 (payment deadline of the levy payer) and lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5 (administrative appeal, with the § 2 nullity requirements and the decision rules) after blind Opus final reviews (claude-w25-rev-a, claude-w25-rev-b, package lp-d83497430b160cf16a1fd9a3) found the record compound. The original text is kept for history.",
     "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three rules of art. 14.3.5 with different actors and modalities: the designated official's roll deadline (§ 1, first paragraph), the levy payer's payment deadline (§ 1, last paragraph) and the levy payer's administrative appeal (§ 2); blind Opus final reviews claude-w25-rev-a and claude-w25-rev-b (SPLIT) asked for separate records. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-a49b322a-b61d-4f3e-8b9d-5e3ade924afe",
+      "lk-bda66716-9753-4478-a796-f77bb6d83823",
+      "lk-616698a5-b136-42a6-ae3c-3cb4d288b2b5"
+    ]
+  }
 }
