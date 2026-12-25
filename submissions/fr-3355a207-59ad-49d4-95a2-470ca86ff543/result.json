@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fcb9318a4a4ff14a9bbee315",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-w25-imp"
+  },
+  "baseCommit": "908d450c673e0fd11832965509cfb7e7b38beb6b",
+  "startedAt": "2026-12-25T06:39:08Z",
+  "completedAt": "2026-12-25T06:46:27Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+    "lk-22b74778-e2a3-425f-87ce-714a2eecdfad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1241ac74-12bd-45b8-9241-925e1d39cefe",
+      "inputSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+      "outputSha256": "31e739fd23d4cdec067a89e1c4b2e9ddf033e62e66191ba0c0568f78d7768c67",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same VLAREBO Annex I row (rubric 15.5, STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN, category A) from Codex fragment version 1540305, whose row text and category are identical to consolidated version 1356683 cited here. Two ACTIVE records state one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe (it states the art. 21 scope, exclusions and footnotes); mark lk-7016b71a-2f4a-42a2-af92-000000000125 MERGED with this record as successor and add a MERGED_FROM relationship here, as done for rubric 30.4.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Left OPEN; record unchanged. Verified in the archived flemish-vlarebo-2007 (sha256 a96a1f95…): the Annex I table in Codex version 1356683 (p-73f4066aabe0c68c1915ab42) and the per-rubric Codex version 1540305 (p-8321c7c4196dfeb5727f7fc3) give the same row \"15.5.\" / \"STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN\" / \"A\", so the unassigned ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 duplicates this record's row and category. This record also states the art. 21 scope and exclusions, the Annex I footnotes and the legend, which lk-7016b71a-2f4a-42a2-af92-000000000125 lacks, so narrowing this record would remove the more complete statement both reviewers want kept. The proposed fix (mark lk-7016b71a-2f4a-42a2-af92-000000000125 MERGED with this record as successor, MERGED_FROM here) needs an edit of lk-7016b71a-2f4a-42a2-af92-000000000125, which is not assigned to this package; a MERGED_FROM edge here alone fails the graph check (LIFECYCLE_MISMATCH: the target must be MERGED and list this record in successorIds), and marking this record MERGED into lk-7016b71a-2f4a-42a2-af92-000000000125 would need a back-edge there and would retire the fuller record. Reported for a package that holds both records. That record already carries a dated limitation (LR5 improvement 2026-12-24) that names this record for the rule and says not to count both.",
+          "resolutionEvidence": [
+            "p-73f4066aabe0c68c1915ab42",
+            "p-8321c7c4196dfeb5727f7fc3",
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Lifecycle-ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 states the same rule: VLAREBO Annex I rubric 15.5 STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN, category A (quoted from per-rubric Codex version 1540305, wording and letter identical to version 1356683 row 15.5). Two active records for one rule would be counted twice. This record is the more complete one (art. 21 scope, exclusions and legend).",
+          "proposedCorrection": "Keep lk-1241ac74-12bd-45b8-9241-925e1d39cefe. Mark lk-7016b71a-2f4a-42a2-af92-000000000125 MERGED with this record as successor and add a MERGED_FROM relationship on this record to lk-7016b71a-2f4a-42a2-af92-000000000125.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolutionNote": "Left OPEN; record unchanged. Verified in the archived flemish-vlarebo-2007 (sha256 a96a1f95…): the Annex I table in Codex version 1356683 (p-73f4066aabe0c68c1915ab42) and the per-rubric Codex version 1540305 (p-8321c7c4196dfeb5727f7fc3) give the same row \"15.5.\" / \"STANDAARDGARAGES EN -CAROSSERIEBEDRIJVEN\" / \"A\", so the unassigned ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 duplicates this record's row and category. This record also states the art. 21 scope and exclusions, the Annex I footnotes and the legend, which lk-7016b71a-2f4a-42a2-af92-000000000125 lacks, so narrowing this record would remove the more complete statement both reviewers want kept. The proposed fix (mark lk-7016b71a-2f4a-42a2-af92-000000000125 MERGED with this record as successor, MERGED_FROM here) needs an edit of lk-7016b71a-2f4a-42a2-af92-000000000125, which is not assigned to this package; a MERGED_FROM edge here alone fails the graph check (LIFECYCLE_MISMATCH: the target must be MERGED and list this record in successorIds), and marking this record MERGED into lk-7016b71a-2f4a-42a2-af92-000000000125 would need a back-edge there and would retire the fuller record. Reported for a package that holds both records. That record already carries a dated limitation (LR5 improvement 2026-12-24) that names this record for the rule and says not to count both.",
+          "resolutionEvidence": [
+            "p-73f4066aabe0c68c1915ab42",
+            "p-8321c7c4196dfeb5727f7fc3",
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f83ff6dde1a5a1aef8be61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8321c7c4196dfeb5727f7fc3",
+          "outcome": "DUPLICATE",
+          "note": "Cited by duplicate lk-7016b71a-2f4a-42a2-af92-000000000125 (version 1540305); same row 15.5 category A."
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes): not archived; rubric notes and exceptions remain unknown."
+      ],
+      "notes": "Unchanged. True duplicate of unassigned ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000125 (row 15.5, category A, verified in both archived Codex versions); this record is the fuller one and should survive a merge done by a package that holds lk-7016b71a-2f4a-42a2-af92-000000000125."
+    },
+    {
+      "propositionId": "lk-22b74778-e2a3-425f-87ce-714a2eecdfad",
+      "inputSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+      "outputSha256": "f67fbfe8879bb78d76b5a631029aaf867a8897c41d8485b6526ac16ac3af3c10",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-a f1] True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same VLAREBO Annex I row (rubric 4.5, storage of more than 10 t of coating products excluding rubrics 17 and 48, category A) from Codex fragment version 1540435, whose row text and category are identical to consolidated version 1356683 cited here. Two ACTIVE records state one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "proposedCorrection": "Keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad (it states the art. 21 scope, exclusions and footnotes); mark lk-7016b71a-2f4a-42a2-af92-000000000151 MERGED with this record as successor and add a MERGED_FROM relationship here.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Left OPEN; record unchanged. Verified in the archived flemish-vlarebo-2007 (sha256 a96a1f95…): the Annex I table in Codex version 1356683 (p-fe1280d007e83e5ce2779b9e) and the per-rubric Codex version 1540435 (p-a5a6deb19383915e82380568) give the same row \"4.5.\" / \"Opslagplaatsen voor meer dan 10 ton bedekkingsmiddelen met uitzondering van deze bedoeld in rubrieken 17 en 48.\" / \"A\", so the unassigned ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 duplicates this record's row and category. This record also states the art. 21 scope and exclusions, the Annex I footnotes and the legend, which lk-7016b71a-2f4a-42a2-af92-000000000151 lacks, so narrowing this record would remove the more complete statement both reviewers want kept. The proposed fix (mark lk-7016b71a-2f4a-42a2-af92-000000000151 MERGED with this record as successor, MERGED_FROM here) needs an edit of lk-7016b71a-2f4a-42a2-af92-000000000151, which is not assigned to this package; a MERGED_FROM edge here alone fails the graph check (LIFECYCLE_MISMATCH: the target must be MERGED and list this record in successorIds), and marking this record MERGED into lk-7016b71a-2f4a-42a2-af92-000000000151 would need a back-edge there and would retire the fuller record. Reported for a package that holds both records. Unlike the 15.5 twin, that record carries no cross-reference to this record.",
+          "resolutionEvidence": [
+            "p-fe1280d007e83e5ce2779b9e",
+            "p-a5a6deb19383915e82380568",
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus claude-w25-rev-b f1] Lifecycle-ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 states the same rule: VLAREBO Annex I rubric 4.5 (storage of more than 10 tonnes of coating products, except those under rubrics 17 and 48), category A, quoted from per-rubric Codex version 1540435 with wording and letter identical to version 1356683 row 4.5. Two active records for one rule would be counted twice. This record is the more complete one (art. 21 scope, exclusions and legend).",
+          "proposedCorrection": "Keep lk-22b74778-e2a3-425f-87ce-714a2eecdfad. Mark lk-7016b71a-2f4a-42a2-af92-000000000151 MERGED with this record as successor and add a MERGED_FROM relationship on this record to lk-7016b71a-2f4a-42a2-af92-000000000151.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "resolutionNote": "Left OPEN; record unchanged. Verified in the archived flemish-vlarebo-2007 (sha256 a96a1f95…): the Annex I table in Codex version 1356683 (p-fe1280d007e83e5ce2779b9e) and the per-rubric Codex version 1540435 (p-a5a6deb19383915e82380568) give the same row \"4.5.\" / \"Opslagplaatsen voor meer dan 10 ton bedekkingsmiddelen met uitzondering van deze bedoeld in rubrieken 17 en 48.\" / \"A\", so the unassigned ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 duplicates this record's row and category. This record also states the art. 21 scope and exclusions, the Annex I footnotes and the legend, which lk-7016b71a-2f4a-42a2-af92-000000000151 lacks, so narrowing this record would remove the more complete statement both reviewers want kept. The proposed fix (mark lk-7016b71a-2f4a-42a2-af92-000000000151 MERGED with this record as successor, MERGED_FROM here) needs an edit of lk-7016b71a-2f4a-42a2-af92-000000000151, which is not assigned to this package; a MERGED_FROM edge here alone fails the graph check (LIFECYCLE_MISMATCH: the target must be MERGED and list this record in successorIds), and marking this record MERGED into lk-7016b71a-2f4a-42a2-af92-000000000151 would need a back-edge there and would retire the fuller record. Reported for a package that holds both records. Unlike the 15.5 twin, that record carries no cross-reference to this record.",
+          "resolutionEvidence": [
+            "p-fe1280d007e83e5ce2779b9e",
+            "p-a5a6deb19383915e82380568",
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bebc3d888a9c61ad817d7a90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0fa2eb5058836d02b7a1ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23f48e03108987045f06718",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5a6deb19383915e82380568",
+          "outcome": "DUPLICATE",
+          "note": "Cited by duplicate lk-7016b71a-2f4a-42a2-af92-000000000151 (version 1540435); same row 4.5 category A."
+        },
+        {
+          "passageId": "p-30d19601cf2c99135f1bf068",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 61 (B schedule, every ten years), read in the archived JSON"
+        },
+        {
+          "passageId": "p-5c3e48a5bca3b385c4cebe29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version to 2026-12-05 (A schedule, every twenty years)"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 62 version from 2026-12-06, now in force; still every twenty years"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREBO art. 64 section 1 transfer exemptions"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (incorporated by Annex I footnotes): not archived; rubric notes and exceptions remain unknown."
+      ],
+      "notes": "Unchanged. True duplicate of unassigned ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000151 (row 4.5, category A, verified in both archived Codex versions); this record is the fuller one and should survive a merge done by a package that holds lk-7016b71a-2f4a-42a2-af92-000000000151."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 in a worktree at main 908d450c673e (no records changed)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "10051 records, 4373 edges, 0 errors, 66 warnings, 0 dependency cycles"
+    },
+    {
+      "command": "validate.proposition fr-06710474-9549-48b5-b80f-b8edf023b1c8 and validate.history fr-dd01834e-0c63-4db8-b33b-fcd11ec070c9",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "OK, allValid true for 2 records at main d0d5e2a87802, 0 errors; expectedDigests matched; digests unchanged"
+    }
+  ],
+  "notes": "Both assigned records are left unchanged with their MAJOR GRAPH findings OPEN: each duplicates an unassigned ACTIVE record (lk-7016b71a-2f4a-42a2-af92-000000000125, lk-7016b71a-2f4a-42a2-af92-000000000151) that must be marked MERGED into the assigned record, which this package cannot edit. Possible twins with the same pattern (title match only, not verified): rubric 15.2 lk-3ddbbc43-882d-403f-af80-dec29ca41aa3 / lk-7016b71a-2f4a-42a2-af92-000000000123 and rubric 20.3.8 lk-889cc951-4068-4c77-9e38-0c8090998d9d / lk-7016b71a-2f4a-42a2-af92-000000000155."
+}
