@@ -1,0 +1,1522 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-54fa6b3651a0f62a1a51831d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-20261223-lr7g-imp"
+  },
+  "baseCommit": "84211504a91ae18f7ad350f357ebacc630fc9bfb",
+  "startedAt": "2026-12-25T23:23:45Z",
+  "completedAt": "2026-12-25T23:23:45Z",
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000121",
+    "lk-7016b71a-2f4a-42a2-af92-000000000122",
+    "lk-7f187cb1-0c3c-45c1-84be-444ed249ec66",
+    "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+    "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+    "lk-93d6699c-aee8-4ae7-842a-cbe73005e3b0",
+    "lk-9e899ce8-d7f2-432d-868b-54ae9a513844",
+    "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+    "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+    "lk-ef94152b-f3af-4198-bba0-ca99287bef19"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000121",
+      "inputSha256": "eb108008981c8d4d6db5b11563a538dc75a39962aabecd3182dd9b7db4793331",
+      "outputSha256": "dd4d9b04674c7d6d987ebdfb0bf12416ac9539b8e4efd25cb65371f14574b7bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "explanation": "The threshold is 5 tonnes in residential areas and 20 tonnes elsewhere. The record did not say how the areas are determined, although the list does, so a store between 5 and 20 tonnes could be judged wrongly.",
+          "resolutionNote": "Condition added.",
+          "resolutionEvidence": [
+            "p-ee7ff1a03f81626150843c72",
+            "p-3de673add70c699c80fb14e0"
+          ],
+          "evidenceIds": [
+            "e6",
+            "e22"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3/text",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that the remarks and exceptions of the list were not read.",
+          "resolutionNote": "Stated what the consolidation shows, with the scope of rubric 48.",
+          "resolutionEvidence": [
+            "p-ee7ff1a03f81626150843c72",
+            "p-3de673add70c699c80fb14e0",
+            "p-3928100b0c5cf3bb000bd85c"
+          ],
+          "evidenceIds": [
+            "e6",
+            "e22",
+            "e24"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1/text",
+          "resolution": "RESOLVED",
+          "explanation": "The overlap of rubrics 6.2 and 6.3 was only inferred.",
+          "resolutionNote": "The list confirms the overlap; precedence stays open.",
+          "resolutionEvidence": [
+            "p-78d1631d27cfbddc62bf88b0"
+          ],
+          "evidenceIds": [
+            "e23"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations treated the VLAREM I list of 31 May 2015 as not archived or not read, or reported earlier reviews.",
+          "resolutionNote": "Replaced by what the unofficial consolidation shows and leaves open.",
+          "resolutionEvidence": [
+            "p-3de673add70c699c80fb14e0"
+          ],
+          "evidenceIds": [
+            "e22"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015, which annex I footnote (4) applies, was not quoted.",
+          "resolutionNote": "Quotes e22 to e24 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-3de673add70c699c80fb14e0",
+            "p-78d1631d27cfbddc62bf88b0",
+            "p-3928100b0c5cf3bb000bd85c"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23",
+            "e24"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/verifiedOn",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was older than this correction.",
+          "resolutionNote": "Set to 2026-12-25; the proven start date is unchanged.",
+          "resolutionEvidence": [
+            "p-7c728a530bf1d49eef8e78a9"
+          ],
+          "evidenceIds": [
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de673add70c699c80fb14e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3928100b0c5cf3bb000bd85c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78d1631d27cfbddc62bf88b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000122",
+      "inputSha256": "a6c5460f83ec562c241d5515d4b4a04e33138afa4d4fd3e45af83a9723aa3b58",
+      "outputSha256": "78cdb570fc0de31ba13f5a46074ea02811021505dcb72ebfb7420ea04d602196",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/4/text",
+          "resolution": "RESOLVED",
+          "explanation": "The record said that the exceptions of the VLAREM I list were not read. That list excepts solar electricity and installations under rubrics 15.5 and 19.8, so a solar park above 300 kW could wrongly be taken for risk land.",
+          "resolutionNote": "The exceptions are stated with quotes.",
+          "resolutionEvidence": [
+            "p-3056f4dce6665a79e492b4df",
+            "p-6fe3c6edd64bb4d03b87f7d0",
+            "p-e97a3329d3c835550460d12c"
+          ],
+          "evidenceIds": [
+            "e6",
+            "e17",
+            "e18"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "The title named only the nuclear fuel cycle as excepted.",
+          "resolutionNote": "The other exceptions are named.",
+          "resolutionEvidence": [
+            "p-6fe3c6edd64bb4d03b87f7d0",
+            "p-e97a3329d3c835550460d12c"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e18"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "The missing band 1° was not explained.",
+          "resolutionNote": "Band 1° of the list is stated: no soil category.",
+          "resolutionEvidence": [
+            "p-fde1c9d48869a7cd14eab30f"
+          ],
+          "evidenceIds": [
+            "e19"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations treated the VLAREM I list of 31 May 2015 as not archived or not read, or reported earlier reviews.",
+          "resolutionNote": "Replaced by what the unofficial consolidation shows and leaves open.",
+          "resolutionEvidence": [
+            "p-6fe3c6edd64bb4d03b87f7d0",
+            "p-491b8adb303780718ded73d5"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e20"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015, which annex I footnote (4) applies, was not quoted.",
+          "resolutionNote": "Quotes e16 to e21 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-6fe3c6edd64bb4d03b87f7d0",
+            "p-e97a3329d3c835550460d12c",
+            "p-fde1c9d48869a7cd14eab30f",
+            "p-491b8adb303780718ded73d5",
+            "p-73f4066aabe0c68c1915ab42"
+          ],
+          "evidenceIds": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/verifiedOn",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was older than this correction.",
+          "resolutionNote": "Set to 2026-12-25; the proven start date is unchanged.",
+          "resolutionEvidence": [
+            "p-7c728a530bf1d49eef8e78a9"
+          ],
+          "evidenceIds": [
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3056f4dce6665a79e492b4df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe3c6edd64bb4d03b87f7d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e97a3329d3c835550460d12c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde1c9d48869a7cd14eab30f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-491b8adb303780718ded73d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f4066aabe0c68c1915ab42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c728a530bf1d49eef8e78a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7f187cb1-0c3c-45c1-84be-444ed249ec66",
+      "inputSha256": "35eb16ea62df7bfc714f8cff642f2d2f13bd05d1bcde76fcca5987f6c7ae51df",
+      "outputSha256": "33394237d7ba82f861d0510774cf45a333380b208f0a6785ca1399592d1aa8b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that \"manufacture\" only means manufacture on an industrial scale by chemical or biological conversion.",
+          "resolutionNote": "Condition added with a quote.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-e950abb0d61bbd8737f16203"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record called a rubric-specific limit for rubric 5.5 UNKNOWN.",
+          "resolutionNote": "It now says what the archived list holds.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-e950abb0d61bbd8737f16203"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e16"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not say which text of the VLAREM I list was used.",
+          "resolutionNote": "Updated: the unofficial consolidation is named and what stays undecided is stated.",
+          "resolutionEvidence": [
+            "p-e950abb0d61bbd8737f16203"
+          ],
+          "evidenceIds": [
+            "e16"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015 was not quoted.",
+          "resolutionNote": "Quotes e16 to e16 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-e950abb0d61bbd8737f16203"
+          ],
+          "evidenceIds": [
+            "e16"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was that of the earlier version of the record.",
+          "resolutionNote": "Check date set to 25 December 2026; the proven start date and the open end are unchanged.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e950abb0d61bbd8737f16203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+      "inputSha256": "e512705ac23b30bad93d2c0f1095e6de24e7ec26f7aa364d3c9469f7df064b27",
+      "outputSha256": "01eb721645d8f9206eed9c377e9609c34c68835efbfb2043cc3e4cb58f1ce529",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "resolution": "RESOLVED",
+          "explanation": "Annex I footnote (4) applies the exceptions of the VLAREM I list of 31 May 2015. The record did not state them, although the archived consolidation has them: among others, provisional storage of waste at the place of production in function of an organised removal is not a waste installation.",
+          "resolutionNote": "The exceptions of rubric 2 are stated with quotes.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-c071c72be889963d6d2cd669",
+            "p-b39f9caca83ab5eeea53d686",
+            "p-004f6d790b6f12f6b602326e",
+            "p-c8a950830e02e6b36ed5a30b"
+          ],
+          "evidenceIds": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e19",
+            "e18",
+            "e20"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that capacities within one environmental-technical unit are added up for the thresholds of rubric 2.",
+          "resolutionNote": "Condition added with a quote.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-7d0c7c382adf80a2f7016b99"
+          ],
+          "evidenceIds": [
+            "e12",
+            "e21"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record left the installations excluded from the row UNKNOWN.",
+          "resolutionNote": "The excluded installations are named with quotes.",
+          "resolutionEvidence": [
+            "p-87d19db914806cd17cbd267e",
+            "p-d2503244e3d79b6cc2c1ffb1",
+            "p-db3d970e9a49ccbe98cb0f05",
+            "p-92d1de90e24cfba7dc92d838"
+          ],
+          "evidenceIds": [
+            "e22",
+            "e23",
+            "e24",
+            "e25"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not say which text of the VLAREM I list was used, or said it was not archived or not read; some only reported earlier reviews.",
+          "resolutionNote": "Updated: the unofficial consolidation is named and what stays undecided is stated.",
+          "resolutionEvidence": [
+            "p-c071c72be889963d6d2cd669"
+          ],
+          "evidenceIds": [
+            "e13"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015 was not quoted.",
+          "resolutionNote": "Quotes e13 to e25 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-c071c72be889963d6d2cd669",
+            "p-b39f9caca83ab5eeea53d686",
+            "p-004f6d790b6f12f6b602326e",
+            "p-c8a950830e02e6b36ed5a30b",
+            "p-7d0c7c382adf80a2f7016b99",
+            "p-87d19db914806cd17cbd267e",
+            "p-d2503244e3d79b6cc2c1ffb1",
+            "p-db3d970e9a49ccbe98cb0f05",
+            "p-92d1de90e24cfba7dc92d838"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was that of the earlier version of the record.",
+          "resolutionNote": "Check date set to 25 December 2026; the proven start date and the open end are unchanged.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87d19db914806cd17cbd267e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2503244e3d79b6cc2c1ffb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3d970e9a49ccbe98cb0f05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92d1de90e24cfba7dc92d838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+      "inputSha256": "bacf681c95a82fb026f9c30f4d0776bc3dc4ac5c7dbeb3267d4b174159e2a949",
+      "outputSha256": "0c08fcefb060e00c9d0c0807e3e58cc5d8926e162d20f63a0f8b0920dc90360a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not state the remarks to rubric 17: gases are classified under rubric 16, and storage that falls under rubric 15.5 or 19.8 is not classified under rubric 17.",
+          "resolutionNote": "Added with quotes.",
+          "resolutionEvidence": [
+            "p-4b62adab5e717eb82d53e244",
+            "p-30287d36a48288b7d5915696",
+            "p-59b4d521e43a7b9ae14be06f",
+            "p-7032be7ed576d547dfaae75f"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e17",
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not say which text of the VLAREM I list was used.",
+          "resolutionNote": "Updated: the unofficial consolidation is named and what stays undecided is stated.",
+          "resolutionEvidence": [
+            "p-30287d36a48288b7d5915696"
+          ],
+          "evidenceIds": [
+            "e17"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015 was not quoted.",
+          "resolutionNote": "Quotes e17 to e19 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-30287d36a48288b7d5915696",
+            "p-59b4d521e43a7b9ae14be06f",
+            "p-7032be7ed576d547dfaae75f"
+          ],
+          "evidenceIds": [
+            "e17",
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was that of the earlier version of the record.",
+          "resolutionNote": "Check date set to 25 December 2026; the proven start date and the open end are unchanged.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30287d36a48288b7d5915696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4d521e43a7b9ae14be06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7032be7ed576d547dfaae75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-93d6699c-aee8-4ae7-842a-cbe73005e3b0",
+      "inputSha256": "356430e9c8ff9cfe66904547217a7d2648a9b9de5341805defe383baa9439f73",
+      "outputSha256": "5ddae665ae417ac07d644fc421dd504cb244e38ecdb3b5bf80a63a500c1feb9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not state the remarks to rubric 17: gases are classified under rubric 16, and storage that falls under rubric 15.5 or 19.8 is not classified under rubric 17.",
+          "resolutionNote": "Added with quotes.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-30287d36a48288b7d5915696",
+            "p-59b4d521e43a7b9ae14be06f"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e26",
+            "e27"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record named rubric 17.4 as excluded without saying what it covers: small packages up to 5,000 kg or litres in total.",
+          "resolutionNote": "Content of rubric 17.4 added with a quote.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-bc0e3d85a10e5559e67512cc"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e34"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The 1,000 kg and 10,000 kg limits depend on the area, but the record did not say that business parks for offices or retail and buffers do not count as industrial area.",
+          "resolutionNote": "Condition added with quotes.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-59b4d521e43a7b9ae14be06f",
+            "p-963bf3893fe08936299f433e"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e28",
+            "e29"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The rule for products with more than one hazard was missing.",
+          "resolutionNote": "Condition added with quotes.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-1febeb62c8415ab5f21bfd7f",
+            "p-dab8cafebca5cfda885fae8e"
+          ],
+          "evidenceIds": [
+            "e18",
+            "e30",
+            "e31",
+            "e32"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "resolution": "RESOLVED",
+          "explanation": "The lower band was not described.",
+          "resolutionNote": "Band 1° added, without soil category.",
+          "resolutionEvidence": [
+            "p-ec54757447e14735e34bfaa0"
+          ],
+          "evidenceIds": [
+            "e33"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not say which text of the VLAREM I list was used, or said it was not archived or not read.",
+          "resolutionNote": "Updated: the unofficial consolidation is named and what stays undecided is stated.",
+          "resolutionEvidence": [
+            "p-30287d36a48288b7d5915696"
+          ],
+          "evidenceIds": [
+            "e26"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015 was not quoted.",
+          "resolutionNote": "Quotes e26 to e34 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-30287d36a48288b7d5915696",
+            "p-59b4d521e43a7b9ae14be06f",
+            "p-963bf3893fe08936299f433e",
+            "p-1febeb62c8415ab5f21bfd7f",
+            "p-dab8cafebca5cfda885fae8e",
+            "p-ec54757447e14735e34bfaa0",
+            "p-bc0e3d85a10e5559e67512cc"
+          ],
+          "evidenceIds": [
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was that of the earlier version of the record.",
+          "resolutionNote": "Check date set to 25 December 2026; the proven start date and the open end are unchanged.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30287d36a48288b7d5915696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4d521e43a7b9ae14be06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0e3d85a10e5559e67512cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-963bf3893fe08936299f433e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1febeb62c8415ab5f21bfd7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dab8cafebca5cfda885fae8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec54757447e14735e34bfaa0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9e899ce8-d7f2-432d-868b-54ae9a513844",
+      "inputSha256": "39de1f8ae53c8fd60ec0bab10ecf1f1c10f90ba52a81b42cc890ec85d45cd77c",
+      "outputSha256": "8bf2f3db543b39a87d04c0fa23c1fca41a210ef40d6bc8e8fb90f6d9170c8a1f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "resolution": "RESOLVED",
+          "explanation": "The record called the scope of the excluded rubric 48 unknown, so a reader could not tell whether an ordinary glue store above 10 tonnes is risk land. In the list rubric 48 is limited to seaports and transit storage in seaport areas.",
+          "resolutionNote": "The scope of rubric 48 is stated with a quote.",
+          "resolutionEvidence": [
+            "p-3928100b0c5cf3bb000bd85c"
+          ],
+          "evidenceIds": [
+            "e15"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/4/text",
+          "resolution": "RESOLVED",
+          "explanation": "The record called the rubric-specific remarks unknown.",
+          "resolutionNote": "Stated what the consolidation shows.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-133e94da6a7a84bd5895ee1a"
+          ],
+          "evidenceIds": [
+            "e14",
+            "e16"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations treated the VLAREM I list of 31 May 2015 as not archived or not read, or reported earlier reviews.",
+          "resolutionNote": "Replaced by what the unofficial consolidation shows and leaves open.",
+          "resolutionEvidence": [
+            "p-3928100b0c5cf3bb000bd85c",
+            "p-133e94da6a7a84bd5895ee1a"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015, which annex I footnote (4) applies, was not quoted.",
+          "resolutionNote": "Quotes e15 to e16 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-3928100b0c5cf3bb000bd85c",
+            "p-133e94da6a7a84bd5895ee1a"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/verifiedOn",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was older than this correction.",
+          "resolutionNote": "Set to 2026-12-25; the proven start date is unchanged.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69"
+          ],
+          "evidenceIds": [
+            "e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3928100b0c5cf3bb000bd85c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-133e94da6a7a84bd5895ee1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9ffa8263-0bfb-45b5-aa76-f21f2c1e5133",
+      "inputSha256": "71b65ff4d724e6eddad3f0974fda12542efb4b454c47d4a6677fed67afd24998",
+      "outputSha256": "ae47ba72335ba73f69862854f4e4ebb2d4d818010db2cf4000ca7bd846cf5d30",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "resolution": "RESOLVED",
+          "explanation": "The record called the exceptions of row 2.1.1 UNKNOWN and told the reader not to assume any. The archived list of 31 May 2015 excepts storage of inert construction and demolition waste on a contractor's premises and storage that serves a permitted project.",
+          "resolutionNote": "Both exceptions are stated with quotes.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-049449ca54e47bbb777981c6",
+            "p-483f30b3fafe85052edd2b50"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/4",
+          "resolution": "RESOLVED",
+          "explanation": "Annex I footnote (4) applies the exceptions of the VLAREM I list of 31 May 2015. The record did not state them, although the archived consolidation has them: among others, provisional storage of waste at the place of production in function of an organised removal is not a waste installation.",
+          "resolutionNote": "The exceptions of rubric 2 and of the row are stated with quotes.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-c071c72be889963d6d2cd669",
+            "p-b39f9caca83ab5eeea53d686",
+            "p-004f6d790b6f12f6b602326e",
+            "p-c8a950830e02e6b36ed5a30b",
+            "p-d1aa1305f4c36b2ef425e44e",
+            "p-049449ca54e47bbb777981c6"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e32",
+            "e31",
+            "e33",
+            "e41",
+            "e42"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that capacities within one environmental-technical unit are added up for the thresholds of rubric 2.",
+          "resolutionNote": "Condition added with a quote.",
+          "resolutionEvidence": [
+            "p-403138232dbe0e5bd7f90790",
+            "p-7d0c7c382adf80a2f7016b99"
+          ],
+          "evidenceIds": [
+            "e13",
+            "e34"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "resolution": "RESOLVED",
+          "explanation": "The condition said that the legislation referred to is not archived and did not name the Materials Decree that the list of 31 May 2015 uses.",
+          "resolutionNote": "Both decrees are named.",
+          "resolutionEvidence": [
+            "p-0fba26945ce5940abec23440"
+          ],
+          "evidenceIds": [
+            "e35"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "resolution": "RESOLVED",
+          "explanation": "The condition said that the remarks of the VLAREM I list are not archived.",
+          "resolutionNote": "It now says that those remarks do not settle the overlap.",
+          "resolutionEvidence": [
+            "p-049449ca54e47bbb777981c6",
+            "p-d1aa1305f4c36b2ef425e44e"
+          ],
+          "evidenceIds": [
+            "e36",
+            "e41",
+            "e42"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not say which text of the VLAREM I list was used, or said it was not archived or not read; some only reported earlier reviews.",
+          "resolutionNote": "Updated: the unofficial consolidation is named and what stays undecided is stated.",
+          "resolutionEvidence": [
+            "p-c071c72be889963d6d2cd669"
+          ],
+          "evidenceIds": [
+            "e26"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015 was not quoted.",
+          "resolutionNote": "Quotes e26 to e42 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-c071c72be889963d6d2cd669",
+            "p-b39f9caca83ab5eeea53d686",
+            "p-004f6d790b6f12f6b602326e",
+            "p-c8a950830e02e6b36ed5a30b",
+            "p-7d0c7c382adf80a2f7016b99",
+            "p-0fba26945ce5940abec23440",
+            "p-049449ca54e47bbb777981c6",
+            "p-483f30b3fafe85052edd2b50",
+            "p-d1aa1305f4c36b2ef425e44e"
+          ],
+          "evidenceIds": [
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40",
+            "e41",
+            "e42"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was that of the earlier version of the record.",
+          "resolutionNote": "Check date set to 25 December 2026; the proven start date and the open end are unchanged.",
+          "resolutionEvidence": [
+            "p-a3b8677900575155d26288ba"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049449ca54e47bbb777981c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-483f30b3fafe85052edd2b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1aa1305f4c36b2ef425e44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fba26945ce5940abec23440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c127ceea-166a-42a6-9518-e5dc3d65e106",
+      "inputSha256": "b8712d893e273af6fe5bcc158f89dcf527b808bb44f5c406d6cae9825fa01659",
+      "outputSha256": "a58f30018871f5ed73117b396f472e83489a0be941cc6de1fe23f145311e02df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "resolution": "RESOLVED",
+          "explanation": "Annex I footnote (4) applies the exceptions of the VLAREM I list of 31 May 2015. The record did not state them, although the archived consolidation has them: among others, provisional storage of waste at the place of production in function of an organised removal is not a waste installation.",
+          "resolutionNote": "The exceptions of rubric 2 and of the row are stated with quotes.",
+          "resolutionEvidence": [
+            "p-4b62adab5e717eb82d53e244",
+            "p-c071c72be889963d6d2cd669",
+            "p-b39f9caca83ab5eeea53d686",
+            "p-004f6d790b6f12f6b602326e",
+            "p-c8a950830e02e6b36ed5a30b",
+            "p-e992666088291256422b8b12"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e21",
+            "e20",
+            "e22",
+            "e25"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "resolution": "RESOLVED",
+          "explanation": "The record did not say that capacities within one environmental-technical unit are added up for the thresholds of rubric 2.",
+          "resolutionNote": "Condition added with a quote.",
+          "resolutionEvidence": [
+            "p-4b62adab5e717eb82d53e244",
+            "p-7d0c7c382adf80a2f7016b99",
+            "p-5db72949b5e6899066798ef4"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e23",
+            "e24"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "resolution": "RESOLVED",
+          "explanation": "The condition said that the VLAREM I list is not archived.",
+          "resolutionNote": "It now points to the entries that state its remarks and exceptions.",
+          "resolutionEvidence": [
+            "p-c071c72be889963d6d2cd669",
+            "p-7d0c7c382adf80a2f7016b99",
+            "p-e992666088291256422b8b12"
+          ],
+          "evidenceIds": [
+            "e25",
+            "e15",
+            "e23"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations did not say which text of the VLAREM I list was used; some only reported earlier reviews.",
+          "resolutionNote": "Updated: the unofficial consolidation is named and what stays undecided is stated.",
+          "resolutionEvidence": [
+            "p-c071c72be889963d6d2cd669"
+          ],
+          "evidenceIds": [
+            "e15"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015 was not quoted.",
+          "resolutionNote": "Quotes e15 to e25 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-c071c72be889963d6d2cd669",
+            "p-b39f9caca83ab5eeea53d686",
+            "p-004f6d790b6f12f6b602326e",
+            "p-c8a950830e02e6b36ed5a30b",
+            "p-7d0c7c382adf80a2f7016b99",
+            "p-5db72949b5e6899066798ef4",
+            "p-e992666088291256422b8b12"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was that of the earlier version of the record.",
+          "resolutionNote": "Check date set to 25 December 2026; the proven start date and the open end are unchanged.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c071c72be889963d6d2cd669",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b39f9caca83ab5eeea53d686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004f6d790b6f12f6b602326e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8a950830e02e6b36ed5a30b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e992666088291256422b8b12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d0c7c382adf80a2f7016b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5db72949b5e6899066798ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ef94152b-f3af-4198-bba0-ca99287bef19",
+      "inputSha256": "b468b1308de3bc911976a7ffd378c1b61bdbae010e5f218aa0a45df2b9060ddf",
+      "outputSha256": "0b69e0358a98b3dceec1318512220f2c4a4c042c83b78bc2fc9f5d59cc8b9b9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "explanation": "Annex I footnote (4) applies the exceptions of the VLAREM I list. The record did not state the one of rubric 29: metalworking linked to actual building or demolition works is not classified.",
+          "resolutionNote": "Exception added with a quote.",
+          "resolutionEvidence": [
+            "p-4b62adab5e717eb82d53e244",
+            "p-59e918ff339cca14bf8ab17c",
+            "p-47fb6ee60e565957fb295137"
+          ],
+          "evidenceIds": [
+            "e7",
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "resolution": "RESOLVED",
+          "explanation": "The condition mentioned the remarks and exceptions without saying what they are.",
+          "resolutionNote": "States what the consolidation shows for row 29.5.8 and rubric 29.",
+          "resolutionEvidence": [
+            "p-59e918ff339cca14bf8ab17c",
+            "p-47fb6ee60e565957fb295137",
+            "p-05b7812d71599dfd68290a66"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "explanation": "The limitations treated the VLAREM I list of 31 May 2015 as not archived or not read, or reported earlier reviews.",
+          "resolutionNote": "Replaced by what the unofficial consolidation shows and leaves open.",
+          "resolutionEvidence": [
+            "p-59e918ff339cca14bf8ab17c",
+            "p-47fb6ee60e565957fb295137"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "resolution": "RESOLVED",
+          "explanation": "The VLAREM I list of 31 May 2015, which annex I footnote (4) applies, was not quoted.",
+          "resolutionNote": "Quotes e15 to e17 added; existing evidence unchanged.",
+          "resolutionEvidence": [
+            "p-59e918ff339cca14bf8ab17c",
+            "p-47fb6ee60e565957fb295137",
+            "p-05b7812d71599dfd68290a66"
+          ],
+          "evidenceIds": [
+            "e15",
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/verifiedOn",
+          "resolution": "RESOLVED",
+          "explanation": "The check date was older than this correction.",
+          "resolutionNote": "Set to 2026-12-25; the proven start date is unchanged.",
+          "resolutionEvidence": [
+            "p-b564b7b32e629bfb1133cd69"
+          ],
+          "evidenceIds": [
+            "e8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e918ff339cca14bf8ab17c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fb6ee60e565957fb295137",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05b7812d71599dfd68290a66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "validate.proposition fr-849b0a3e-f38d-4a79-9e7f-efe66b8fdb3f and validate.history fr-85d8b12b-c0e3-4585-b2a1-f35cf6a21737",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "schema, evidence, graph and history valid"
+    }
+  ],
+  "notes": "Adds the period in which each rule applies (start and end dates) and corrects wording that showed an ended or future rule as current or left out an exception; records that mixed periods are split. Agents working for this improver session compared each record with the archived texts. These are substantive changes, so each record needs its full independent review."
+}
