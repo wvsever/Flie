@@ -1490,7 +1490,7 @@ export const pagesNl: PageMessages = {
   'bundle.failed':
     'Er is niets opgeslagen, omdat een bestand niet gelezen kon worden. Probeer opnieuw.',
   'handover.notHeld':
-    'Niet in Flie: het postinterventiedossier van de coördinator, plannen die niemand hierboven toevoegde en alles waarvan hier geen bestand is. Voeg die zelf toe.',
+    'Niet in Flie: plannen die niemand hierboven toevoegde en alles waarvan hier geen bestand is. Voeg die zelf toe.',
   'handover.open': 'Opleverdossier openen',
   'handover.photos': 'Foto’s: {count}',
   'handover.proofs': 'Gekoppelde leveringen, materiaal en foto’s: {count}',
@@ -1740,6 +1740,8 @@ export const pagesNl: PageMessages = {
   'tender.before.noRecognition': 'geen opgenomen voor die dag',
   'tender.before.debts': 'Onderaannemers die u noemt: bekijk hun laatste schuldcontrole.',
   'tender.before.debtsLink': 'Open de schuldcontroles',
+  'tender.before.ownDebts':
+    'Uw eigen onderneming: kijk na of er geen schuld van meer dan € 3.000 openstaat voor sociale zekerheid, en ook niet voor belastingen, tenzij u uitstel kreeg en stipt afbetaalt. De overheid zoekt dit zelf op; na haar melding hebt u één keer vijf werkdagen om dit recht te zetten (wet van 17 juni 2016, art. 68; koninklijk besluit van 18 april 2017, art. 62 en 63).',
   'tender.before.safety':
     'Veiligheids- en gezondheidsplan: kijk of de documenten papieren bij uw prijs vragen.',
   'tender.counting':
@@ -3100,12 +3102,15 @@ export const pagesNl: PageMessages = {
   'leaving.absences': 'Afwezigheden gepland na de laatste dag: {days}.',
   'leaving.weeks': 'Weken met uren die niet goedgekeurd zijn, beginnend op: {days}.',
   'leaving.rest': 'Inhaalrust nog niet gegeven, voor werk op: {days}.',
+  'leaving.notGiven':
+    'Goedgekeurde weken die niet gemarkeerd zijn als gegeven aan de loonadministratie, beginnend op: {days}.',
+  'leaving.givenPart': 'weken gegeven aan de loonadministratie',
   'leaving.restPart': 'inhaalrust',
   'leaving.vehicle': 'Voertuig nog toegewezen: {vehicle}.',
   'leaving.login': 'De werknemer kan nog aanmelden.',
   'leaving.unread': 'Kon niet gelezen worden: {parts}.',
   'leaving.openHint':
-    'Flie kijkt naar de planning van de twee maanden na de laatste dag, naar de laatste zes weken met uren, en naar inhaalrust voor werk in de laatste zes weken.',
+    'Flie kijkt naar de planning van de twee maanden na de laatste dag, naar de laatste zes weken met uren, en naar inhaalrust voor werk in de laatste zes weken. Weken die niet aan de loonadministratie gegeven zijn, staan er pas vanaf de eerste week die je bedrijf bij Loonexport markeerde.',
   'leaving.printFacts': 'Deze pagina afdrukken',
   'leaving.certificate': 'Getuigschrift van tewerkstelling',
   'leaving.certificateHint':
@@ -3509,6 +3514,49 @@ export const pagesNl: PageMessages = {
   'payroll.kind.rest-day': 'Rustdag in een vakantie (PC 124)',
   'payroll.kind.construction-catch-up-rest': 'Inhaalrust bouw (PC 124)',
   'payroll.kind.weather-stop': 'Slecht weer na aanvang van het werk (bouw)',
+  'payrollGiven.title': 'Aan de loonadministratie gegeven',
+  'payrollGiven.count':
+    '{given} van de {total} goedgekeurde weken in dit bestand zijn gemarkeerd als gegeven aan de loonadministratie.',
+  'payrollGiven.open': 'Niet gemarkeerd: {names}.',
+  'payrollGiven.changed':
+    'Heropend nadat ze aan de loonadministratie gegeven was: {names}. De loonadministratie heeft misschien nog de vorige uren; laat weten wat er veranderde.',
+  'payrollGiven.mark': 'Deze week markeren als gegeven',
+  'payrollGiven.markPeriod':
+    'Markeren als gegeven aan de loonadministratie: {count} goedgekeurde weken',
+  'payrollGiven.unmark': 'Markering weghalen',
+  'payrollGiven.marked': 'Gemarkeerd als gegeven aan de loonadministratie.',
+  'payrollGiven.unmarked': 'De markering is weggehaald.',
+  'payrollGiven.weekChanged':
+    'Een week is intussen heropend of opnieuw goedgekeurd, dus er is niets gemarkeerd. Laad de pagina opnieuw en download het bestand opnieuw.',
+  'payrollGiven.hint':
+    'Druk hierop nadat je het bestand doorgegeven hebt; downloaden markeert niets. De pagina voor wie uit dienst gaat, toont dan de weken zonder markering.',
+  'payrollGiven.periodHint':
+    'Druk hierop nadat je het bestand doorgegeven hebt. Elke week die in deze periode eindigt, wordt gemarkeerd. Een week die erna doorloopt, markeer je bij het volgende bestand.',
+  'payrollCheck.title': 'De codes uitproberen met een voorbeeld',
+  'payrollCheck.intro':
+    'Flie maakt een bestand van één verzonnen week, met drie mensen die niet bestaan en elke soort uren. Laat je loonprogramma of loonbureau het als test inlezen, zonder iemand te betalen, voordat je echte uren doorstuurt.',
+  'payrollCheck.which': 'Welke codes?',
+  'payrollCheck.form': 'De codes in het formulier hierboven, nog niet bewaard',
+  'payrollCheck.broken':
+    'Het voorbeeld van Flie zelf klopt niet. Gebruik dit bestand niet en meld de fout.',
+  'payrollCheck.shared':
+    'Eén code voor meer soorten: {codes}. De loonadministratie kan die uren niet aan de code onderscheiden.',
+  'payrollCheck.without':
+    'Geen code: {kinds}. Deze lijnen staan in het bestand met een lege code. Laat dat zo als je ze nooit gebruikt.',
+  'payrollCheck.download': 'Voorbeeldbestand downloaden',
+  'payrollCheck.type':
+    'Typ daarna per code de uren die de loonadministratie inlas, zoals 36:32 of 36,53. Flie vergelijkt ze en bewaart niets.',
+  'payrollCheck.row': '{code}: {hours} verwacht',
+  'payrollCheck.same': 'Hetzelfde.',
+  'payrollCheck.different': 'Verschillend. Kijk deze code na met je loonbureau.',
+  'payrollCheck.unreadable': 'Typ uren zoals 36:32 of 36,53.',
+  'payrollCheck.differs': 'Codes met andere uren dan het voorbeeld: {count}.',
+  'payrollCheck.allSame': 'De loonadministratie las elke code zoals in het voorbeeld.',
+  'payrollCheck.progress': '{done} van {total} vergeleken en hetzelfde.',
+  'payrollCheck.wholeDay':
+    'Een hele dag verlof is 24:00 in het bestand, met “yes” in de kolom whole_day. Leest de loonadministratie dat als 24 te betalen uren, vraag dan je loonbureau hoe het hele dagen wil krijgen.',
+  'payrollCheck.limits':
+    'Het voorbeeld toont of de codes en uren aankomen. Het toont niet of het loon juist is.',
   'payroll.mappingTitle': 'Loonkoppeling',
   'payroll.mappingIntro':
     'Vul per soort uren de code in die je loonverwerker gebruikt; Flie kent de codes van geen enkele verwerker. Een bewaarde versie verandert nooit: om een code te wijzigen bewaar je een nieuwe versie vanaf een latere maandag.',
@@ -8128,6 +8176,8 @@ export const pagesNl: PageMessages = {
   'invoices.statement.copy':
     'Kopieer de tekst naar de opmerking op de factuur. Vraag bij twijfel je boekhouder.',
   'invoiceVat.title': 'Btw-regeling per lijn',
+  'invoiceVat.before':
+    'Wat factuur {number} van {date} aan deze klant toont, is al ingevuld. Kijk na of het nog klopt.',
   'invoiceVat.intro':
     'Beantwoord de vragen over de klant, het gebouw en het werk. Flie stelt per lijn een btw-regeling voor; jij bevestigt ze of kiest een andere.',
   'invoiceVat.choose': 'Kies',
@@ -9568,8 +9618,43 @@ export const pagesNl: PageMessages = {
   'teamWork.proof.declared': 'Aangifte van werken: {reference}',
   'teamWork.proof.notRequired': 'Genoteerd als niet verplicht: {reason}',
   'teamWork.proof.none': 'Geen bewijs genoteerd. Voeg de aangifte toe op de pagina van de werf.',
+  'teamWork.statement.title': 'Verklaring voor het uitzendkantoor',
+  'teamWork.statement.hint':
+    'Het uitzendkantoor vraagt de vrijstelling voor zijn uitzendkrachten zelf. Na het werk heeft het een verklaring van u nodig, voordat het de vrijstelling in zijn aangifte toepast. Er staat alleen ploegwerk op dat u hierboven bevestigde. Vink uit wat er niet op hoort.',
+  'teamWork.statement.warning':
+    'Onderteken alleen wat u kunt bewijzen, zoals wie met wie aan welke taak werkte, en bewaar dat bewijs. U hebt ook een schriftelijke overeenkomst met het uitzendkantoor over de vrijstelling nodig. Daarin moet staan wie de schade betaalt als u ploegwerk verklaarde en het niet kunt bewijzen. Flie gaat niet na of die overeenkomst bestaat.',
+  'teamWork.statement.line': '{date}, {name}, {site}: {hours} uur, {task}',
+  'teamWork.statement.unclear':
+    'Niet aangevinkt: zonder de uitzendkracht telde deze ploeg minder dan twee eigen mensen. Geen enkele tekst zegt of dat meetelt. Vraag het uw loonadministratie of het uitzendkantoor voordat u het aanvinkt.',
+  'teamWork.statement.nothing':
+    'Geen bevestigd ploegwerk van uitzendkrachten van dit kantoor in deze maand.',
+  'teamWork.statement.waiting':
+    'Uren in weken die niet goedgekeurd zijn, staan er niet op: {names}.',
+  'teamWork.statement.noProof':
+    'Voor deze werven is geen werfmelding geregistreerd, en ook geen reden waarom ze niet nodig is: {sites}. Het uitzendkantoor heeft dat bewijs per werf nodig.',
+  'teamWork.statement.none': 'geen werfmelding vermeld',
+  'teamWork.statement.paper':
+    'Verklaring over in ploegverband verrichte werken in onroerende staat op locatie',
+  'teamWork.statement.between': 'Van {company} aan {agency}, voor {month}.',
+  'teamWork.statement.declares':
+    '{company} stelt vast dat deze uitzendkrachten de onderstaande werken daadwerkelijk bij ons in ploegverband hebben verricht, als werken in onroerende staat op locatie in de zin van art. 275/5, § 5 van het Wetboek van de inkomstenbelastingen 1992. De prestaties zijn uitgevoerd.',
+  'teamWork.statement.date': 'Datum',
+  'teamWork.statement.worker': 'Uitzendkracht',
+  'teamWork.statement.site': 'Werf',
+  'teamWork.statement.task': 'Gezamenlijke taak',
+  'teamWork.statement.hours': 'Uren',
+  'teamWork.statement.total':
+    '{name}: {team} uur in ploegverband op locatie, van {total} uur die deze maand bij ons via dit uitzendkantoor geregistreerd zijn.',
+  'teamWork.statement.totalWaiting':
+    'Een deel van de uren van deze maand is nog niet goedgekeurd en telt niet mee.',
+  'teamWork.statement.proof':
+    '{company} bevestigt dat zij in de mogelijkheid is om het bewijs te leveren dat voor deze prestaties aan de toepassingsvoorwaarden van het in ploegverband werken in onroerende staat op locatie is voldaan.',
+  'teamWork.statement.made': 'Opgemaakt op {date}.',
+  'teamWork.statement.sign': 'Naam en handtekening voor {company}:',
+  'teamWork.statement.source':
+    'WIB 92, art. 275/5, § 5; KB/WIB 92, art. 95 4/2, voor lonen vanaf 1 januari 2025. Het besluit legt geen vorm op en noemt geen handtekening; Flie voegt er een toe. De circulaire van de fiscus uit 2021 rekent het derde van de uren per bedrijf waar de uitzendkracht werkt, dus het totaal hier geldt alleen voor uw bedrijf. Gelezen door AI; geen jurist keek het na. Flie bewaart en verstuurt geen verklaring.',
   'teamWork.agency':
-    'Voor uitzendkrachten vraagt het uitzendkantoor de vrijstelling. Zij staan niet in deze lijst.',
+    'Voor uitzendkrachten vraagt het uitzendkantoor de vrijstelling. Zij staan niet in deze lijst; de verklaring die het kantoor nodig heeft, verschijnt op deze pagina zodra er in de maand uitzendkrachten zijn.',
   'teamWork.source':
     'WIB 92, art. 275/5, § 5; KB/WIB 92, bijlage IIIter, V/3; hof van beroep Antwerpen, 6 mei 2025, 2023/AR/1570. Niet nagekeken door een specialist. Het minimumuurloon van € 17,64 geldt voor 2026 en mag niet voor 2027 dienen: dat bedrag wordt op 1 januari aangepast aan de gezondheidsindex van september en is nog niet gepubliceerd.',
   'choices.customerPayments.title': 'Betalingen van klanten',
@@ -12552,7 +12637,7 @@ export const pagesNl: PageMessages = {
     'Je beheerder moet eerst de sleutel instellen die bestanden versleutelt. Tot dan kan hier niets bij.',
   'documents.none': 'Nog geen documenten.',
   'documents.hint':
-    'Technische fiches van producten, as-builtplannen en onderhoudshandleidingen. Alleen beheerders zien ze, en een klant alleen wat je deelt.',
+    'Technische fiches van producten, as-builtplannen, onderhoudshandleidingen en het postinterventiedossier van de veiligheidscoördinator. Alleen beheerders zien ze, en een klant alleen wat je deelt.',
   'documents.kind': 'Wat het is',
   'documents.kind.product': 'Productdocument',
   'documents.kind.as-built': 'As-builtdocument',
@@ -12563,7 +12648,8 @@ export const pagesNl: PageMessages = {
   'documents.name': 'Naam van het document',
   'documents.nameHint': 'Bijvoorbeeld het product, of wat het plan toont.',
   'documents.file': 'Bestand',
-  'documents.fileHint': 'Een pdf of een foto, hoogstens 5 MB. Het wordt versleuteld bewaard.',
+  'documents.fileHint':
+    'Een pdf of een foto, hoogstens 5 MB. Het wordt versleuteld bewaard. Voeg een groter bestand in delen toe.',
   'documents.photo': 'Foto',
   'documents.add': 'Document toevoegen',
   'documents.added': 'Document toegevoegd.',
@@ -12590,6 +12676,76 @@ export const pagesNl: PageMessages = {
     'De foto’s, met de naam en de handtekening op het blad. Ze worden versleuteld bewaard en verwijderd met je oude gegevens of na vijf jaar. Zet je dit uit, dan kan niemand ze nog openen en verdwijnen ze pas na die termijn. Verwijder ze eerst als ze vroeger weg moeten.',
   'choices.signedPaperPhotos.law':
     'De Codex over het welzijn op het werk vraagt een schriftelijke vuurvergunning, geen foto ervan. Bewaar ook het blad. Een AI-lezing; geen jurist keek ze na.',
+  'handover.state.not-received': 'Niet ontvangen',
+  'documents.kind.post-intervention': 'Postinterventiedossier van de veiligheidscoördinator',
+  'safety.kind.asbestos-training': 'Asbestverwijdering, basisopleiding (32 uur)',
+  'safety.kind.asbestos-simple-training': 'Asbest, alleen eenvoudige handelingen (8 uur)',
+  'safety.kind.asbestos-refresher': 'Asbest, jaarlijkse bijscholing (8 uur)',
+  'safety.asbestosYear':
+    'De bijscholing is jaarlijks, dus Flie vult één jaar in; pas het aan als het attest iets anders zegt. Wie een bijscholing mist, volgt opnieuw de basisopleiding (codex over het welzijn op het werk, art. VI.3-67 en VI.3-68). De organisator moet op de lijst van de FOD Werkgelegenheid staan. Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice':
+    'Voor je eigen asbestverwijdering op {site} is geen melding aan de arbeidsinspectie geregistreerd. Die gebeurt ten laatste 15 kalenderdagen voor de start (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice-short':
+    'De melding voor je eigen asbestverwijdering op {site} vertrok minder dan 15 kalenderdagen voor de start die erin staat, en er is geen schriftelijk akkoord van de inspectie geregistreerd (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-notice-moved':
+    'De melding voor je eigen asbestverwijdering op {site} vermeldt een andere start dan de geplande dag. De inspectie moet een wijziging zo snel mogelijk vernemen, met de reden (codex over het welzijn op het werk, art. VI.3-27, § 2). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-training':
+    'Je bedrijf verwijdert asbest op {site} en er is geen opleiding voor dat werk geregistreerd. Wie het doet, heeft eerst de opleiding nodig: kijk het na of geef de taak aan iemand die opgeleid is (codex over het welzijn op het werk, art. VI.3-67). Een AI-lezing; geen jurist keek ze na.',
+  'ready.code.asbestos-refresher':
+    'Je bedrijf verwijdert asbest op {site} en de geregistreerde asbestopleiding is afgelopen. Wie de jaarlijkse bijscholing mist, volgt opnieuw de basisopleiding voor dit werk (codex over het welzijn op het werk, art. VI.3-68). Een AI-lezing; geen jurist keek ze na.',
+  'officeReminder.asbestosNotice':
+    'Asbestverwijdering “{title}” op {start}: meld het ten laatste op {last} aan de arbeidsinspectie',
+  'officeReminder.asbestosNoticeLate':
+    'Asbestverwijdering “{title}” op {start}: geen melding geregistreerd, en de laatste dag was {last}',
+  'officeReminder.asbestosNoticeMoved':
+    'Asbestverwijdering “{title}” is nu op {start}: meld de wijziging aan de arbeidsinspectie',
+  'officeReminder.asbestosNoticesMore': 'Nog {count} asbestverwijderingen met een open melding',
+  'officeReminder.asbestosTraining':
+    '{count} werknemers van wie de asbestopleiding binnenkort afloopt of afgelopen is',
+  'officeReminder.asbestosTraining.one':
+    '1 werknemer van wie de asbestopleiding binnenkort afloopt of afgelopen is',
+  'choices.asbestosRemoval.title': 'Asbest dat je zelf verwijdert',
+  'choices.asbestosRemoval.question': 'Verwijdert je bedrijf zelf asbest?',
+  'choices.asbestosRemoval.on':
+    'Ja: volg de melding en de opleidingen op. Hiervoor is ook ‘Asbest: vragen voor elk werk’ nodig.',
+  'choices.asbestosRemoval.what':
+    'Op de asbestpagina van een werkbon: of het je eigen verwijdering is, de laatste dag voor de melding aan de arbeidsinspectie en de melding die je verstuurde. De controle ‘Klaar om te starten’ en het Overzicht tonen een open melding en mensen zonder geldige opleiding. Uitzetten verwijdert niets.',
+  'choices.asbestosRemoval.law':
+    'Codex over het welzijn op het werk, art. VI.3-27, VI.3-28, VI.3-67 en VI.3-68. Flie verstuurt geen melding, controleert geen erkenning en legt geen werk stil. Een AI-lezing; geen jurist keek ze na.',
+  'asbestosRemoval.title': 'Je eigen asbestverwijdering',
+  'asbestosRemoval.off':
+    'Je bedrijf registreert geen eigen asbestverwijdering. Een beheerder kan dit aanzetten bij de bedrijfskeuzes.',
+  'asbestosRemoval.method': 'Verwijder je zelf asbest bij dit werk?',
+  'asbestosRemoval.methodHint':
+    'Eenvoudige handelingen zijn die van de codex over het welzijn op het werk, bijlage VI.3-2, A.',
+  'asbestosRemoval.method.none': 'Nee, of niet bekend',
+  'asbestosRemoval.method.simple': 'Ja, alleen eenvoudige handelingen',
+  'asbestosRemoval.method.other': 'Ja, met een andere techniek',
+  'asbestosRemoval.lastDay':
+    'Gepland op {start}: de melding aan de arbeidsinspectie gebeurt ten laatste op {last}.',
+  'asbestosRemoval.sentOn': 'Melding verstuurd op',
+  'asbestosRemoval.startOn': 'Start die in de melding staat',
+  'asbestosRemoval.startHint':
+    'Verschuift het werk, meld dat dan aan de inspectie en pas daarna deze dag aan.',
+  'asbestosRemoval.reference': 'Referentie van de melding (optioneel)',
+  'asbestosRemoval.agreedOn': 'Schriftelijk akkoord voor dringend werk op (optioneel)',
+  'asbestosRemoval.agreedHint':
+    'Dringend werk mag alleen vroeger starten met het schriftelijke akkoord van de inspectie.',
+  'asbestosRemoval.sent': 'Melding verstuurd op {date}.',
+  'asbestosRemoval.notSent': 'Geen melding geregistreerd.',
+  'asbestosRemoval.issue.missing': 'Er is nog geen melding geregistreerd.',
+  'asbestosRemoval.issue.late':
+    'Er is geen melding geregistreerd en de laatste dag is voorbij. Verplaats het werk, of vraag de inspectie een schriftelijk akkoord als het dringend is.',
+  'asbestosRemoval.issue.short':
+    'De melding vertrok minder dan 15 kalenderdagen voor de start die erin staat, en er is geen schriftelijk akkoord geregistreerd.',
+  'asbestosRemoval.issue.moved':
+    'De melding vermeldt {start}, niet de geplande dag. Meld de wijziging zo snel mogelijk aan de inspectie, met de reden.',
+  'asbestosRemoval.before':
+    'Raadpleeg het comité, of anders de werknemers, voor de melding vertrekt. Geef een kopie aan de werkgever op de plaats en verwittig je preventieadviseurs.',
+  'asbestosRemoval.training':
+    'Wie het werk doet, heeft de basisopleiding gevolgd en elk jaar de bijscholing. Registreer beide in het Dossier.',
+  'asbestosRemoval.source':
+    'Codex over het welzijn op het werk, art. VI.3-27, VI.3-28, VI.3-67 en VI.3-68. Flie verstuurt niets en zegt niet dat het werk mag starten. Een AI-lezing; geen jurist keek ze na.',
   'choices.publicSiteEvents.title': 'Gebeurtenissen bij overheidsopdrachten, genoteerd op de werf',
   'choices.publicSiteEvents.question':
     'Mogen ploegleiders op de werf noteren wat tijd of geld kan kosten bij een overheidsopdracht?',
@@ -12781,6 +12937,8 @@ export const pagesNl: PageMessages = {
   'letterMail.error.mail-not-configured': 'Deze installatie heeft geen e-maildienst.',
   'letterMail.error.site-archived': 'Deze werf is gearchiveerd.',
   'letterMail.error.not-waiting': 'Deze versie van de offerte wacht niet meer op een antwoord.',
+  'letterMail.error.not-renewing':
+    'Dit contract verlengt niet meer vanzelf, of de laatste dag om zich te verzetten is voorbij.',
   'letterMail.error.disputed': 'De klant betwist deze factuur, dus er vertrekt geen herinnering.',
   'letterMail.error.nothing-open': 'Op deze factuur staat niets meer open.',
   'letterMail.error.too-many-records': 'Op deze factuur is geen plaats meer voor een notitie.',
@@ -12818,7 +12976,7 @@ export const pagesNl: PageMessages = {
   'choices.letterMails.off': 'Nee: het kantoor drukt ze af of kopieert ze',
   'choices.letterMails.on': 'Ja: een beheerder kijkt elke brief na en drukt op versturen',
   'choices.letterMails.what':
-    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur en de vraag over een offerte. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, herinneringen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
+    'De uitnodiging om de straat te bekijken, de papieren over een klacht, de herinnering van een factuur, de vraag over een offerte en de verwittiging dat een onderhoudscontract verlengt. Per brief bewaart Flie het adres, de tekst, de dag en of hij verstuurd is. Alleen beheerders zien het. Een brief verdwijnt met het dossier waarover hij gaat, herinneringen en uitnodigingen ook na de jaren gekozen voor betalingen en voor foto’s van de straat. Er vertrekt niets vanzelf, en alleen als deze installatie mails kan sturen. Kies je later Nee, dan zijn de brieven verborgen, niet gewist.',
   'choices.letterMails.law':
     'Geen wet vraagt dit. De eerste herinnering aan een consument mag per e-mail: de veertien dagen beginnen dan de dag na het versturen (art. XIX.2 WER). Gelezen door AI; geen jurist keek het na.',
   'choices.letterMails.link': 'Offertes zonder antwoord openen',

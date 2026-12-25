@@ -191,8 +191,10 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Worksheet for catch-up rest and the limit of 143 hours decision | [docs/adr/0182-recovery-worksheet.md](adr/0182-recovery-worksheet.md) |
 | Estimate of a job against its recorded cost decision | [docs/adr/0191-estimate-against-cost.md](adr/0191-estimate-against-cost.md) |
 | Defects reported by customers decision | [docs/adr/0193-defects-reported-by-customers.md](adr/0193-defects-reported-by-customers.md) |
+| Weeks given to payroll decision | [docs/adr/0199-weeks-given-to-payroll.md](adr/0199-weeks-given-to-payroll.md) |
 | Acceptance records per phase and signed on screen decision | [docs/adr/0194-acceptance-records.md](adr/0194-acceptance-records.md) |
 | Asbestos, pumped water, working hours and dewatering per region decision | [docs/adr/0197-more-regional-rules.md](adr/0197-more-regional-rules.md) |
+| Own asbestos removal and the coordinator's file decision | [docs/adr/0198-own-asbestos-removal-and-coordinator-file.md](adr/0198-own-asbestos-removal-and-coordinator-file.md) |
 | Acceptance and guarantee dates decision | [docs/adr/0129-acceptance-dates.md](adr/0129-acceptance-dates.md) |
 | Complaints and repairs after handover decision | [docs/adr/0130-after-sales.md](adr/0130-after-sales.md) |
 | Money held back and guarantees decision | [docs/adr/0131-held-amounts.md](adr/0131-held-amounts.md) |

@@ -75,6 +75,11 @@ import { inPlaceOfTax } from './invoice-statements';
       body.printing-invoice * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-invoice:has(.invoice-doc)
+        :not(:has(.invoice-doc), .invoice-doc, .invoice-doc *) {
+        display: none;
+      }
       body.printing-invoice .invoice-doc,
       body.printing-invoice .invoice-doc * {
         visibility: visible;

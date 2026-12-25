@@ -37,6 +37,10 @@ const DOTS = '…………………………';
       body.printing-letter * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-letter:has(.letter-doc) :not(:has(.letter-doc), .letter-doc, .letter-doc *) {
+        display: none;
+      }
       body.printing-letter .letter-doc,
       body.printing-letter .letter-doc * {
         visibility: visible;

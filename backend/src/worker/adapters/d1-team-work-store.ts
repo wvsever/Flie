@@ -68,7 +68,9 @@ export class D1TeamWorkStore implements TeamWorkStore {
     if (workerIds.length === 0) return [];
     const rows = await this.db
       .prepare(
-        `SELECT w.id, w.display_name, e.starts_on, e.ends_on, m.own_company, m.temporary_agency
+        `SELECT w.id, w.display_name, e.starts_on, e.ends_on, m.own_company, m.temporary_agency,
+           CASE WHEN m.temporary_agency = 1 THEN m.id END AS agency_id,
+           CASE WHEN m.temporary_agency = 1 THEN m.display_name END AS agency_name
          FROM json_each(?1) j JOIN workers w ON w.id = j.value
          LEFT JOIN engagements e ON e.worker_id = w.id
            AND e.starts_on <= ?3 AND (e.ends_on IS NULL OR e.ends_on >= ?2)
@@ -83,6 +85,8 @@ export class D1TeamWorkStore implements TeamWorkStore {
         ends_on: string | null;
         own_company: number | null;
         temporary_agency: number | null;
+        agency_id: string | null;
+        agency_name: string | null;
       }>();
     return rows.results.map((r) => ({
       workerId: r.id,
@@ -95,6 +99,10 @@ export class D1TeamWorkStore implements TeamWorkStore {
             : r.temporary_agency === 1
               ? 'agency'
               : 'other',
+      agency:
+        r.own_company === 1 || r.agency_id === null
+          ? null
+          : { id: r.agency_id, name: r.agency_name ?? '' },
       startsOn: r.starts_on ?? from,
       endsOn: r.ends_on,
     }));

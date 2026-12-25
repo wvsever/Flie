@@ -36,6 +36,7 @@ import type {
   BillableSources,
   Cap,
   EarlierDocument,
+  VatBefore,
   Invoice,
   InvoiceLine,
   InvoiceLineView,
@@ -114,6 +115,8 @@ export interface InvoiceDetail {
    * Derived from issued documents, which never change, so it reads the same every time.
    */
   readonly earlierDocuments: EarlierDocument[];
+  /** For a draft: what the last invoice of this project to the same customer shows about VAT. */
+  readonly vatBefore: VatBefore | null;
 }
 
 /** One invoice with its lines, for the page, the printable view and the export. */
@@ -133,17 +136,23 @@ async function detail(deps: InvoiceDeps, invoice: Invoice): Promise<InvoiceDetai
   const lines = await deps.invoices.lines(invoice.id);
   const claimsProgress =
     invoice.kind === 'invoice' && lines.some((line) => line.sourceKind === 'progress');
-  const [project, previous, creditNotes, credited, earlierDocuments] = await Promise.all([
-    deps.invoices.project(invoice.projectId),
-    deps.invoices.previousProgress(invoice.projectId, invoice.id, invoice.issuedAt),
-    invoice.kind === 'invoice' ? deps.invoices.creditNotesOf(invoice.id) : Promise.resolve([]),
-    invoice.creditsInvoiceId === null
-      ? Promise.resolve(null)
-      : deps.invoices.get(invoice.creditsInvoiceId),
-    claimsProgress
-      ? deps.invoices.earlierProgressDocuments(invoice.projectId, invoice.id, invoice.issuedAt)
-      : Promise.resolve([]),
-  ]);
+  const [project, previous, creditNotes, credited, earlierDocuments, vatBefore] = await Promise.all(
+    [
+      deps.invoices.project(invoice.projectId),
+      deps.invoices.previousProgress(invoice.projectId, invoice.id, invoice.issuedAt),
+      invoice.kind === 'invoice' ? deps.invoices.creditNotesOf(invoice.id) : Promise.resolve([]),
+      invoice.creditsInvoiceId === null
+        ? Promise.resolve(null)
+        : deps.invoices.get(invoice.creditsInvoiceId),
+      claimsProgress
+        ? deps.invoices.earlierProgressDocuments(invoice.projectId, invoice.id, invoice.issuedAt)
+        : Promise.resolve([]),
+      // Only a draft still asks the questions it helps with.
+      invoice.kind === 'invoice' && invoice.state === 'draft'
+        ? deps.invoices.vatBefore(invoice.id)
+        : Promise.resolve(null),
+    ],
+  );
   return {
     invoice,
     lines,
@@ -159,6 +168,7 @@ async function detail(deps: InvoiceDeps, invoice: Invoice): Promise<InvoiceDetai
         : { invoice: credited, lines: await deps.invoices.lines(credited.id) },
     creditNotes,
     earlierDocuments,
+    vatBefore,
   };
 }
 

@@ -81,6 +81,7 @@ const AUDIT_RECORD_TABLES: Readonly<Record<AuditRecordType, string>> = {
   'working-time-arrangement':
     'SELECT 1 FROM working_time_arrangements r WHERE r.id = a.resource_id',
   'wage-category': 'SELECT 1 FROM wage_categories r WHERE r.id = a.resource_id',
+  'payroll-week': 'SELECT 1 FROM timesheet_approvals r WHERE r.week_start = a.resource_id',
   'team-work-day': 'SELECT 1 FROM team_work_days r WHERE r.id = a.resource_id',
   'travel-day': 'SELECT 1 FROM travel_days r WHERE r.id = a.resource_id',
   'supplement-hours': 'SELECT 1 FROM supplement_hours r WHERE r.id = a.resource_id',
@@ -1628,6 +1629,7 @@ export class D1RetentionStore implements RetentionStore {
       bind(`DELETE FROM work_order_ground_works WHERE work_order_id IN (${orders})`),
       // The asbestos check (BC48, ADR 0096): the office's answer, and what followed a find.
       bind(`DELETE FROM work_order_asbestos WHERE work_order_id IN (${orders})`),
+      bind(`DELETE FROM work_order_asbestos_removals WHERE work_order_id IN (${orders})`),
       bind(
         `DELETE FROM asbestos_finding_outcomes WHERE finding_id IN (
            SELECT id FROM ground_findings WHERE work_order_id IN (${orders}))`,
@@ -1660,6 +1662,7 @@ export class D1RetentionStore implements RetentionStore {
       materials,
       ,
       signatures,
+      ,
       ,
       ,
       ,

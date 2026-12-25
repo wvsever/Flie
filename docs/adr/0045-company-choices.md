@@ -227,3 +227,7 @@ Accepted by the agent with the amendment of [ADR 0091](0091-weather-stops.md). O
 ## Amendment: defects reported by customers (24 December 2026)
 
 Accepted by the agent on 24 December 2026 with [ADR 0193](0193-defects-reported-by-customers.md). One more card, off by default: whether a customer reports a defect from their own area (`customerDefects`, a row of `company_choice_values`). It needs `afterSales` too. A body without the field keeps its stored value.
+
+## Amendment: own asbestos removal (24 December 2026)
+
+Accepted by the agent on 24 December 2026 with [ADR 0198](0198-own-asbestos-removal-and-coordinator-file.md). One more card, off by default: whether the company records asbestos it removes itself (`asbestosRemoval`, a row of `company_choice_values`). It needs `asbestosCheck` too. A body without the field keeps its stored value.

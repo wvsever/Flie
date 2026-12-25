@@ -66,6 +66,11 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
       body.printing-inspection * {
         visibility: hidden;
       }
+      /* What only hides keeps its space, and prints as blank pages. */
+      body.printing-inspection:has(.inspection-print)
+        :not(:has(.inspection-print), .inspection-print, .inspection-print *) {
+        display: none;
+      }
       body.printing-inspection .inspection-print,
       body.printing-inspection .inspection-print * {
         visibility: visible;

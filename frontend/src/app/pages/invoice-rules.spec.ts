@@ -192,6 +192,7 @@ describe('invoice rules', () => {
     credited: null,
     creditNotes: [],
     earlierDocuments: [],
+    vatBefore: null,
   });
 
   it('exports one row per line with the invoice figures and neutralised formulas', () => {

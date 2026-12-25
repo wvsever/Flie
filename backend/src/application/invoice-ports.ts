@@ -90,6 +90,13 @@ export interface InvoiceLineView extends InvoiceLine {
   readonly vat: LineVat | null;
 }
 
+/** What an earlier invoice shows about the VAT of a next one. */
+export interface VatBefore {
+  readonly number: string;
+  readonly issuedOn: string;
+  readonly treatments: readonly VatTreatment[];
+}
+
 /** A line's confirmed treatment with the tax code as it reads now. */
 export interface VatConfirmation {
   readonly lineId: string;
@@ -276,6 +283,11 @@ export interface InvoiceStore {
    * `before` is set, only those issued before that instant.
    */
   previousProgress(projectId: string, invoiceId: string, before: string | null): Promise<number>;
+  /**
+   * The VAT treatments confirmed on the latest issued invoice of the same project to the same
+   * customer (BC10, ADR 0165); null when there is none.
+   */
+  vatBefore(invoiceId: string): Promise<VatBefore | null>;
   /**
    * The project's other issued invoices that claim progress and the issued credit notes that
    * correct such a claim, in the order they were issued; when `before` is set, only those issued

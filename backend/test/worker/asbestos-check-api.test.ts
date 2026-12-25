@@ -22,6 +22,7 @@ interface Page {
   enabled: boolean;
   workOrder: { address?: string };
   record: { answer: string | null; reference: string | null; version: number } | null;
+  removal?: { method: string | null; version: number } | null;
   finds: Find[];
   canEdit: boolean;
   canReport: boolean;
@@ -38,7 +39,7 @@ let robin = '';
 let orderId = '';
 let choicesVersion = 0;
 
-const choose = async (asbestosCheck: boolean): Promise<void> => {
+const choose = async (asbestosCheck: boolean, asbestosRemoval = false): Promise<void> => {
   const response = await call('/api/v1/company-choices', {
     method: 'PUT',
     cookie: admin,
@@ -49,6 +50,7 @@ const choose = async (asbestosCheck: boolean): Promise<void> => {
       withholdingEvidence: 'optional',
       invoiceArchive: false,
       asbestosCheck,
+      asbestosRemoval,
       version: choicesVersion,
     },
   });
@@ -255,5 +257,115 @@ describe('the company choice', () => {
     const page = await read(admin);
     expect(page.record?.answer).toBe('identified');
     expect(page.finds).toHaveLength(1);
+  });
+});
+
+// BC48, ADR 0198: a company that removes asbestos itself, a second choice on top of the first.
+describe('own removal work', () => {
+  const START = addDays(TODAY, 20);
+  const NOTICE = {
+    method: 'other',
+    noticeSentOn: TODAY,
+    noticeStartOn: START,
+    noticeReference: 'TWW-2026-7 (demo)',
+    agreedOn: null,
+  };
+  const remove = (cookie: string, fields: Record<string, unknown> = {}): Promise<Response> =>
+    call(path('-removal'), { method: 'PUT', cookie, body: { version: 0, ...NOTICE, ...fields } });
+  const planned = async (cookie: string): Promise<{ workOrderId: string }[] | undefined> =>
+    (
+      await json<{ removals?: { workOrderId: string }[] }>(
+        await call(`/api/v1/ready-check?date=${TODAY}`, { cookie }),
+      )
+    ).removals;
+
+  it('needs both choices', async () => {
+    expect((await read(admin)).removal).toBeUndefined();
+    expect(await reason(await remove(admin))).toBe('choice-off');
+    expect(await planned(admin)).toBeUndefined();
+    await choose(false, true);
+    expect((await read(admin)).removal).toBeUndefined();
+    expect(await reason(await remove(admin))).toBe('choice-off');
+    expect(await planned(admin)).toBeUndefined();
+  });
+
+  it('is saved by an administrator, versioned, and read by the site’s supervisor', async () => {
+    await choose(true, true);
+    expect((await read(admin)).removal).toBeNull();
+    expect((await remove(sam)).status).toBe(403);
+    expect((await remove(robin)).status).toBe(403);
+    expect(await json(await remove(admin))).toMatchObject({ ...NOTICE, version: 1 });
+    expect(await json(await remove(admin))).toMatchObject({ version: 1 });
+    expect(await reason(await remove(admin, { method: 'simple' }))).toBe('stale-version');
+    expect((await read(sam)).removal).toMatchObject({ method: 'other', version: 1 });
+    expect((await read(robin)).removal).toBeUndefined();
+    const ahead = { ...NOTICE, workOrderId: orderId, worksiteId: HARBOUR };
+    const { noticeReference, ...seen } = ahead;
+    expect(await planned(sam)).toMatchObject([seen]);
+    expect(JSON.stringify(await planned(admin))).not.toContain(noticeReference);
+
+    const audit = await env.DB.prepare(
+      "SELECT metadata FROM audit_events WHERE action = 'asbestos-removal.save'",
+    ).all<{ metadata: string }>();
+    expect(audit.results).toHaveLength(1);
+    expect(audit.results[0]?.metadata).not.toContain('TWW');
+
+    const none = { noticeSentOn: null, noticeStartOn: null, noticeReference: null };
+    const taken = await remove(admin, { version: 1, method: null, ...none });
+    expect(await json(taken)).toMatchObject({ method: null, ...none, version: 2 });
+    expect(await planned(admin)).toEqual([]);
+  });
+
+  it('refuses a notice to come, one without its start and an agreement without a notice', async () => {
+    await choose(true, true);
+    expect(await reason(await remove(admin, { noticeSentOn: addDays(TODAY, 1) }))).toBe('future');
+    expect(await reason(await remove(admin, { noticeStartOn: null }))).toBe('missing');
+    expect(await reason(await remove(admin, { noticeSentOn: null }))).toBe('missing');
+    expect(
+      await reason(
+        await remove(admin, {
+          noticeSentOn: null,
+          noticeStartOn: null,
+          noticeReference: null,
+          agreedOn: TODAY,
+        }),
+      ),
+    ).toBe('missing');
+    expect((await remove(admin, { method: 'burn' })).status).toBe(422);
+    expect((await remove(admin, { noticeReference: 'x'.repeat(201) })).status).toBe(422);
+  });
+
+  it('is not recorded for a site abroad', async () => {
+    await choose(true, true);
+    await env.DB.prepare("UPDATE worksites SET country = 'NL', region = NULL WHERE id = ?")
+      .bind(HARBOUR)
+      .run();
+    expect(await reason(await remove(admin))).toBe('site-abroad');
+    expect((await read(admin)).removal).toBeUndefined();
+  });
+
+  it('records the trainings without an exemption or a requirement per site', async () => {
+    const training = (fields: Record<string, unknown>): Promise<Response> =>
+      call('/api/v1/safety-qualifications', {
+        method: 'POST',
+        cookie: admin,
+        body: {
+          id: crypto.randomUUID(),
+          workerId: ROBIN,
+          obtainedOn: TODAY,
+          validUntil: null,
+          ...fields,
+        },
+      });
+    for (const kind of ['asbestos-training', 'asbestos-simple-training', 'asbestos-refresher']) {
+      expect((await training({ kind })).status).toBe(201);
+      expect((await training({ kind, exemptionReason: 'Years of work (demo)' })).status).toBe(422);
+      const required = await call(`/api/v1/worksites/${HARBOUR}/safety-requirements`, {
+        method: 'PUT',
+        cookie: admin,
+        body: { version: 0, kinds: [kind] },
+      });
+      expect(required.status).toBe(422);
+    }
   });
 });

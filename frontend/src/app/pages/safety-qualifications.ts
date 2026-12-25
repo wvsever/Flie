@@ -25,6 +25,8 @@ import {
   TRAINING_LEVELS,
   exemptionReasonsFor,
   hasFixedValidity,
+  isAsbestosKind,
+  noExemption,
   pc124Refresher,
   safetyValidity,
   suggestedEnd,
@@ -218,7 +220,8 @@ const BADGE: Readonly<Record<Validity, string>> = {
               }
             </select>
           </label>
-        } @else {
+        }
+        @if (!noExemption(kind())) {
           <label class="check small">
             <input
               type="checkbox"
@@ -305,6 +308,9 @@ const BADGE: Readonly<Record<Validity, string>> = {
         @if (kind() === 'diisocyanate-training') {
           <p class="small muted">{{ i18n.t('safety.fiveYears') }}</p>
         }
+        @if (isAsbestosKind(kind())) {
+          <p class="small muted">{{ i18n.t('safety.asbestosYear') }}</p>
+        }
         @if (kind() === 'first-aid') {
           <p class="small muted">{{ i18n.t('safety.firstAidYear') }}</p>
         }
@@ -351,6 +357,8 @@ export class SafetyQualifications {
   protected readonly newValidUntil = signal('');
 
   protected readonly kindKey = safetyKindKey;
+  protected readonly noExemption = noExemption;
+  protected readonly isAsbestosKind = isAsbestosKind;
   /** The decree's exemption reasons for the chosen kind; none for most kinds. */
   protected readonly reasons = computed(() =>
     exemptionReasonsFor(this.kind(), this.profile()?.pc124BlueCollar === true),
@@ -428,10 +436,10 @@ export class SafetyQualifications {
   protected asKind(event: Event): void {
     const value = this.value(event);
     const kind = SAFETY_KINDS.find((known) => known === value) ?? 'basic-safety';
-    // A suggested last day belongs to the diisocyanate training only.
+    // A suggested last day belongs to the kind it was suggested for.
     if (this.newValidUntil() === this.suggested()) this.newValidUntil.set('');
     this.kind.set(kind);
-    if (kind === 'diisocyanate-training') this.exempt.set(false);
+    if (noExemption(kind)) this.exempt.set(false);
     if (this.newValidUntil() === '') this.newValidUntil.set(this.suggested());
   }
 
